@@ -3,7 +3,8 @@ config_version=5
 
 [application]
 config/name="Nobody Knows The Answer"
-config/features=PackedStringArray("4.8", "Forward Plus")
+config/features=PackedStringArray("4.7", "Forward Plus")
+run/main_scene="res://scenes/ui/main_menu.tscn"
 
 [display]
 window/size/viewport_width=1920
@@ -11,3 +12,14 @@ window/size/viewport_height=1080
 
 [rendering]
 anti_aliasing/quality/msaa_3d=2
+
+[autoload]
+
+InputSetup="*res://src/net/input_setup.gd"
+Net="*res://src/net/network_session.gd"
+Session="*res://src/net/session_state.gd"
+DevAutotest="*res://src/dev/autotest.gd"
+
+[physics]
+
+common/physics_ticks_per_second=60

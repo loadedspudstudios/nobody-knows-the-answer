@@ -2,7 +2,7 @@
 
 `CHAR_Base.py` builds the scripted low-poly character mockup (task P2-01, Josh's Q5 answer: Claude scripts it, Josh polishes).
 
-- One armature `CHAR_Rig` (19 bones, rigid-part skinning: every body part follows exactly one bone, so no weight painting).
+- One armature `CHAR_Rig` (17 bones, rigid-part skinning: every body part follows exactly one bone, so no weight painting).
 - `CHAR_Base` body, 1,120 tris, 1.58 m tall without a hat. Material slots `MAT_NKTA_Skin` and `MAT_NKTA_Hair` let Godot recolor for 3 skin tones and 3 hair colors.
 - 8 cosmetics as separate skinned meshes, toggled by visibility in Godot:
   - Hats: `COS_Hat_Fedora`, `COS_Hat_Cap` (no hat = both hidden)

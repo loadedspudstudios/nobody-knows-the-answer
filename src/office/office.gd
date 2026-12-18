@@ -1,0 +1,374 @@
+extends Node3D
+## P1-04: greybox office at final dimensions (14 m x 10 m), built in code so it is easy to iterate.
+## The office is the lobby and the investigation HQ; it is never unloaded during a session.
+
+const W: float = 14.0  # x extent
+const D: float = 10.0  # z extent
+const H: float = 3.0
+const PLAYER_SCENE: PackedScene = preload("res://scenes/player/player.tscn")
+const SPAWN_POINTS: Array[Vector3] = [Vector3(-1.5, 0, 2.5), Vector3(1.5, 0, 2.5), Vector3(-1.5, 0, 3.5), Vector3(1.5, 0, 3.5)]
+
+@onready var players_root: Node3D = $Players
+@onready var spawner: MultiplayerSpawner = $PlayerSpawner
+@onready var hud: CanvasLayer = $HUD
+
+
+func _ready() -> void:
+	_build_environment()
+	_build_room()
+	_build_board_wall()
+	_build_island()
+	_build_desks()
+	_build_fixtures()
+	_build_props()
+	spawner.spawn_function = _spawn_player
+	Net.player_added.connect(_on_player_added)
+	Net.player_removed.connect(_on_player_removed)
+	var err := Net.start()
+	if err != OK:
+		Net.leave("Network error: %s" % error_string(err))
+
+
+# --- players -----------------------------------------------------------------
+
+func _spawn_player(peer_id: int) -> Node:
+	var p := PLAYER_SCENE.instantiate() as Player
+	p.name = str(peer_id)
+	var idx := Net.color_index(peer_id)
+	p.position = SPAWN_POINTS[idx % SPAWN_POINTS.size()]
+	return p
+
+
+func _on_player_added(peer_id: int) -> void:
+	if multiplayer.is_server() and players_root.get_node_or_null(str(peer_id)) == null:
+		spawner.spawn(peer_id)
+
+
+func _on_player_removed(peer_id: int) -> void:
+	if not multiplayer.is_server():
+		return
+	for s: Node in get_tree().get_nodes_in_group("seats"):
+		(s as Seat).host_vacate(peer_id)
+	var node := players_root.get_node_or_null(str(peer_id))
+	if node:
+		node.queue_free()
+
+
+@rpc("authority", "call_local", "reliable")
+func show_ping(point: Vector3, color_index: int, who: String) -> void:
+	var marker := Node3D.new()
+	var arrow := MeshInstance3D.new()
+	var cone := CylinderMesh.new()
+	cone.top_radius = 0.18
+	cone.bottom_radius = 0.0
+	cone.height = 0.4
+	arrow.mesh = cone
+	var m := StandardMaterial3D.new()
+	m.albedo_color = Palette.player_color(color_index)
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.no_depth_test = true
+	arrow.material_override = m
+	arrow.position.y = 0.35
+	marker.add_child(arrow)
+	var label := Label3D.new()
+	label.text = who
+	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	label.no_depth_test = true
+	label.modulate = m.albedo_color
+	label.pixel_size = 0.004
+	label.font_size = 36
+	label.outline_size = 10
+	label.position.y = 0.75
+	marker.add_child(label)
+	add_child(marker)
+	marker.global_position = point
+	var tw := create_tween()
+	tw.tween_property(arrow, "position:y", 0.55, 0.4).set_trans(Tween.TRANS_SINE)
+	tw.tween_property(arrow, "position:y", 0.35, 0.4).set_trans(Tween.TRANS_SINE)
+	tw.set_loops(4)
+	get_tree().create_timer(3.0).timeout.connect(marker.queue_free)
+
+
+# --- greybox construction -----------------------------------------------------
+
+func _box(parent: Node, n: String, size: Vector3, pos: Vector3, color: String, solid: bool = true) -> Node3D:
+	var mesh := MeshInstance3D.new()
+	var bm := BoxMesh.new()
+	bm.size = size
+	mesh.mesh = bm
+	mesh.material_override = Palette.mat(color)
+	if not solid:
+		mesh.name = n
+		mesh.position = pos
+		parent.add_child(mesh)
+		return mesh
+	var body := StaticBody3D.new()
+	body.name = n
+	body.position = pos
+	var col := CollisionShape3D.new()
+	var shape := BoxShape3D.new()
+	shape.size = size
+	col.shape = shape
+	body.add_child(col)
+	body.add_child(mesh)
+	parent.add_child(body)
+	return body
+
+
+func _label(parent: Node3D, text: String, pos: Vector3, size: int = 64, rot_y: float = 0.0) -> void:
+	var l := Label3D.new()
+	l.text = text
+	l.font_size = size
+	l.pixel_size = 0.005
+	l.modulate = Palette.COLORS["charcoal"]
+	l.outline_size = 0
+	l.position = pos
+	l.rotation.y = rot_y
+	parent.add_child(l)
+
+
+func _build_environment() -> void:
+	var env := Environment.new()
+	env.background_mode = Environment.BG_COLOR
+	env.background_color = Color(0.72, 0.84, 0.92)
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color(1, 0.97, 0.92)
+	env.ambient_light_energy = 0.55
+	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	var we := WorldEnvironment.new()
+	we.environment = env
+	add_child(we)
+	var sun := DirectionalLight3D.new()
+	sun.rotation_degrees = Vector3(-55, 35, 0)
+	sun.light_energy = 1.1
+	sun.shadow_enabled = true
+	add_child(sun)
+	for x: float in [-4.0, 0.0, 4.0]:
+		var lamp := OmniLight3D.new()
+		lamp.position = Vector3(x, 2.7, 0)
+		lamp.omni_range = 7.0
+		lamp.light_energy = 0.6
+		lamp.light_color = Color(1, 0.95, 0.85)
+		add_child(lamp)
+
+
+func _build_room() -> void:
+	var room := Node3D.new()
+	room.name = "Room"
+	add_child(room)
+	_box(room, "Floor", Vector3(W, 0.2, D), Vector3(0, -0.1, 0), "floor")
+	_box(room, "Ceiling", Vector3(W, 0.1, D), Vector3(0, H + 0.05, 0), "offwhite", false)
+	_box(room, "WallNorth", Vector3(W, H, 0.2), Vector3(0, H / 2, -D / 2), "wall")
+	_box(room, "WallSouth", Vector3(W, H, 0.2), Vector3(0, H / 2, D / 2), "wall")
+	_box(room, "WallWest", Vector3(0.2, H, D), Vector3(-W / 2, H / 2, 0), "wall")
+	_box(room, "WallEast", Vector3(0.2, H, D), Vector3(W / 2, H / 2, 0), "wall")
+	# Supervisor's glass office in the north-east corner (blinds always closed).
+	_box(room, "SupGlassW", Vector3(0.08, H, 3.0), Vector3(W / 2 - 3.0, H / 2, -D / 2 + 1.5), "glass")
+	_box(room, "SupGlassS", Vector3(3.0, H, 0.08), Vector3(W / 2 - 1.5, H / 2, -D / 2 + 3.0), "glass")
+	_box(room, "SupBlinds", Vector3(2.9, H * 0.8, 0.02), Vector3(W / 2 - 1.5, H / 2, -D / 2 + 2.95), "beige", false)
+	_label(room, "SUPERVISOR\n(do not disturb)", Vector3(W / 2 - 1.5, 2.3, -D / 2 + 3.06), 48)
+	# Case Wall on the south wall.
+	_label(room, "AGENCY CASE WALL", Vector3(0, 2.6, D / 2 - 0.12), 72, PI)
+	for i: int in 5:
+		_box(room, "Frame%d" % i, Vector3(0.7, 0.5, 0.04), Vector3(-2.4 + i * 1.2, 1.8, D / 2 - 0.12), "wood", false)
+
+
+func _build_board_wall() -> void:
+	## The Investigation Board covers the north wall (P4 adds pins, string and notes).
+	var board := _box(self, "InvestigationBoard", Vector3(8.0, 2.2, 0.08), Vector3(-1.5, 1.6, -D / 2 + 0.14), "cork")
+	var zones: Array[String] = ["PEOPLE", "EVIDENCE", "TIMELINE"]
+	for i: int in 3:
+		_label(board, zones[i], Vector3(-2.66 + i * 2.66, 0.95, 0.05), 56)
+	_box(board, "TimeRuler", Vector3(2.4, 0.06, 0.02), Vector3(2.66, -0.95, 0.05), "offwhite", false)
+
+
+func _build_island() -> void:
+	var island := _box(self, "CentralIsland", Vector3(3.0, 0.95, 1.4), Vector3(0, 0.475, 0), "wood")
+	var folder_scene := load("res://assets/models/props/PROP_CaseFolder.glb") as PackedScene
+	for i: int in 5:
+		var f := folder_scene.instantiate() as Node3D
+		f.position = Vector3(-1.1 + i * 0.55, 0.48 + (i % 2) * 0.01, 0.15 - (i % 3) * 0.12)
+		f.rotation.y = randf_range(-0.25, 0.25)
+		island.add_child(f)
+	_label(island, "CASE FILES", Vector3(0, 0.3, 0.71), 48)
+
+
+func _build_desks() -> void:
+	var desks: Array[Dictionary] = [
+		{"id": "LeadDesk", "label": "LEAD INVESTIGATOR", "pos": Vector3(-4.5, 0, 1.5), "color": "mustard"},
+		{"id": "ForensicBench", "label": "FORENSICS LAB", "pos": Vector3(4.5, 0, 1.5), "color": "mint"},
+		{"id": "IntelDesk", "label": "INTELLIGENCE", "pos": Vector3(-4.5, 0, -1.8), "color": "blue"},
+		{"id": "FieldDesk", "label": "FIELD OFFICE", "pos": Vector3(4.5, 0, -1.8), "color": "coral"},
+	]
+	for d: Dictionary in desks:
+		var root := Node3D.new()
+		root.name = d["id"]
+		root.position = d["pos"]
+		add_child(root)
+		_box(root, "Top", Vector3(1.6, 0.06, 0.8), Vector3(0, 0.75, 0), "wood")
+		_box(root, "Base", Vector3(1.5, 0.7, 0.7), Vector3(0, 0.37, -0.05), d["color"])
+		var monitor := Fixture.new()
+		monitor.name = "Computer"
+		monitor.display_name = "computer"
+		monitor.verb = "Use"
+		monitor.lines = PackedStringArray(["{name} checks their email. 4,021 unread.", "Screensaver: 'HANG IN THERE'", "{name} plays solitaire. Professionally."])
+		monitor.position = Vector3(0, 1.0, -0.15)
+		_add_box_shape(monitor, Vector3(0.6, 0.4, 0.08), "charcoal")
+		root.add_child(monitor)
+		_label(root, d["label"], Vector3(0, 0.45, 0.42), 36)
+		_add_chair(root, "Chair", Vector3(0, 0, 0.75), PI)
+
+
+func _add_box_shape(body: StaticBody3D, size: Vector3, color: String) -> void:
+	var col := CollisionShape3D.new()
+	var sh := BoxShape3D.new()
+	sh.size = size
+	col.shape = sh
+	body.add_child(col)
+	var mesh := MeshInstance3D.new()
+	var bm := BoxMesh.new()
+	bm.size = size
+	mesh.mesh = bm
+	mesh.material_override = Palette.mat(color)
+	body.add_child(mesh)
+
+
+func _add_chair(parent: Node3D, n: String, pos: Vector3, rot_y: float) -> void:
+	var chair := Seat.new()
+	chair.name = n
+	chair.display_name = "office chair"
+	chair.position = pos
+	chair.rotation.y = rot_y
+	var seat_shape := CollisionShape3D.new()
+	var sh := BoxShape3D.new()
+	sh.size = Vector3(0.5, 0.5, 0.5)
+	seat_shape.shape = sh
+	seat_shape.position.y = 0.25
+	chair.add_child(seat_shape)
+	for part: Array in [[Vector3(0.5, 0.08, 0.5), Vector3(0, 0.46, 0), "charcoal"], [Vector3(0.5, 0.55, 0.08), Vector3(0, 0.78, 0.22), "charcoal"], [Vector3(0.06, 0.42, 0.06), Vector3(0, 0.21, 0), "offwhite"]]:
+		var m := MeshInstance3D.new()
+		var bm := BoxMesh.new()
+		bm.size = part[0]
+		m.mesh = bm
+		m.position = part[1]
+		m.material_override = Palette.mat(part[2])
+		chair.add_child(m)
+	var sp := Marker3D.new()
+	sp.name = "SeatPoint"
+	sp.position = Vector3(0, 0.05, 0.05)
+	sp.rotation.y = PI  # sit facing away from the backrest
+	chair.add_child(sp)
+	parent.add_child(chair)
+
+
+func _fixture(n: String, label: String, verb: String, lines: Array[String], pos: Vector3, size: Vector3, color: String, model: String = "") -> Fixture:
+	var f := Fixture.new()
+	f.name = n
+	f.display_name = label
+	f.verb = verb
+	f.lines = PackedStringArray(lines)
+	f.position = pos
+	if model.is_empty():
+		_add_box_shape(f, size, color)
+	else:
+		var col := CollisionShape3D.new()
+		var sh := BoxShape3D.new()
+		sh.size = size
+		col.shape = sh
+		col.position.y = size.y / 2
+		f.add_child(col)
+		var vis := (load(model) as PackedScene).instantiate() as Node3D
+		vis.scale = Vector3.ONE * 1.6
+		f.add_child(vis)
+	add_child(f)
+	return f
+
+
+func _build_fixtures() -> void:
+	_fixture("Printer", "printer", "Use", ["The printer prints a cover page: 'WHY ARE YOU LIKE THIS'", "PC LOAD LETTER", "{name} prints a picture of a cat."],
+		Vector3(6.4, 0.5, -3.6), Vector3(0.8, 1.0, 0.7), "offwhite")
+	_fixture("CoffeeMachine", "coffee machine", "Brew", ["{name} makes coffee. It is 40% coffee.", "The machine hisses menacingly.", "Decaf? In THIS economy?"],
+		Vector3(-6.5, 0.6, 3.5), Vector3(0.6, 1.2, 0.5), "charcoal")
+	_fixture("Telephone", "telephone", "Pick up", ["Dial tone. Then distant kazoo music.", "'Is your refrigerator running?' Click.", "{name} orders 14 pizzas. To the wrong office."],
+		Vector3(-4.1, 0.78, 1.35), Vector3(0.3, 0.15, 0.3), "charcoal", "res://assets/models/props/PROP_DeskPhone.glb")
+	_fixture("WardrobeMirror", "wardrobe mirror", "Admire yourself in", ["Looking sharp, {name}. (Customization arrives in Phase 2.)", "The mirror says: 'nice hat'."],
+		Vector3(-6.6, 1.0, -3.8), Vector3(0.2, 2.0, 1.0), "mint")
+	_fixture("SupervisorDoor", "Supervisor's door", "Knock on", ["INTERCOM: 'Go away, I'm in a meeting.'", "INTERCOM: 'Is it lunch? No? Then go away.'", "INTERCOM: 'Paper doesn't grow on trees.'"],
+		Vector3(W / 2 - 2.2, 1.0, -D / 2 + 3.05), Vector3(0.9, 2.0, 0.1), "wood")
+	_fixture("WaterCooler", "water cooler", "Gossip at", ["{name} hears that Dave is 'a lot'.", "Glug. Glug. Gossip."],
+		Vector3(6.5, 0.7, 3.6), Vector3(0.4, 1.4, 0.4), "blue")
+
+
+func _build_props() -> void:
+	var root := Node3D.new()
+	root.name = "Props"
+	add_child(root)
+	var mug_scene := load("res://assets/models/props/PROP_Mug.glb") as PackedScene
+	var specs: Array[Array] = [
+		["Mug1", "coffee mug", Vector3(-4.9, 0.82, 1.4), "mug"],
+		["Mug2", "coffee mug", Vector3(4.8, 0.82, 1.3), "mug"],
+		["Mug3", "coffee mug", Vector3(-6.3, 1.25, 3.3), "mug"],
+		["Stapler", "stapler", Vector3(-4.9, 0.82, -1.7), "stapler"],
+		["Duck", "rubber duck", Vector3(0.6, 1.0, 0.2), "duck"],
+		["PaperBall1", "paper ball", Vector3(4.2, 0.82, -1.7), "paper"],
+		["PaperBall2", "paper ball", Vector3(-0.8, 1.0, -0.2), "paper"],
+	]
+	for s: Array in specs:
+		var visual: Node3D
+		var shape: Shape3D
+		var mass := 0.3
+		match s[3]:
+			"mug":
+				visual = mug_scene.instantiate() as Node3D
+				var cs := CylinderShape3D.new()
+				cs.radius = 0.05
+				cs.height = 0.1
+				shape = cs
+				visual.position.y = -0.05
+			"stapler":
+				visual = _mesh_box(Vector3(0.06, 0.05, 0.18), "coral")
+				var bs := BoxShape3D.new()
+				bs.size = Vector3(0.06, 0.05, 0.18)
+				shape = bs
+				mass = 0.5
+			"duck":
+				visual = Node3D.new()
+				visual.add_child(_mesh_sphere(0.09, "mustard", Vector3.ZERO))
+				visual.add_child(_mesh_sphere(0.055, "mustard", Vector3(0, 0.09, -0.05)))
+				visual.add_child(_mesh_box(Vector3(0.05, 0.02, 0.05), "coral", Vector3(0, 0.085, -0.11)))
+				var ss := SphereShape3D.new()
+				ss.radius = 0.1
+				shape = ss
+				mass = 0.15
+			_:
+				visual = _mesh_sphere(0.06, "offwhite", Vector3.ZERO)
+				var ps := SphereShape3D.new()
+				ps.radius = 0.06
+				shape = ps
+				mass = 0.05
+		var p := Prop.make(s[0], s[1], shape, visual, mass)
+		p.position = s[2]
+		root.add_child(p)
+
+
+func _mesh_box(size: Vector3, color: String, pos: Vector3 = Vector3.ZERO) -> MeshInstance3D:
+	var m := MeshInstance3D.new()
+	var bm := BoxMesh.new()
+	bm.size = size
+	m.mesh = bm
+	m.position = pos
+	m.material_override = Palette.mat(color)
+	return m
+
+
+func _mesh_sphere(r: float, color: String, pos: Vector3) -> MeshInstance3D:
+	var m := MeshInstance3D.new()
+	var sm := SphereMesh.new()
+	sm.radius = r
+	sm.height = r * 2
+	sm.radial_segments = 10
+	sm.rings = 6
+	m.mesh = sm
+	m.position = pos
+	m.material_override = Palette.mat(color)
+	return m

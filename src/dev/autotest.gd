@@ -1,0 +1,216 @@
+extends Node
+## P1-11: headless multiplayer smoke test. Inactive unless launched with `--autotest`.
+##   host:    godot --headless -- --host --autotest --expect=4
+##   clients: godot --headless -- --join=127.0.0.1 --name=Bob --autotest
+## Each client walks, sits, picks up and throws a prop, then reports to the host.
+## The host also checks the session state machine and prints AUTOTEST PASS / FAIL.
+
+const TIMEOUT_S: float = 45.0
+
+var active: bool = false
+var _expect: int = 2
+var _reports: Dictionary = {}
+var _host_checks: Dictionary = {}
+var _started_ms: int = 0
+var _done: bool = false
+
+
+func _ready() -> void:
+	var args := {}
+	for a: String in OS.get_cmdline_user_args():
+		var kv := a.trim_prefix("--").split("=", true, 1)
+		args[kv[0]] = kv[1] if kv.size() > 1 else ""
+	if args.has("screenshot"):
+		_screenshot.call_deferred(str(args["screenshot"]), args)
+	active = args.has("autotest")
+	if not active:
+		return
+	_expect = int(args.get("expect", "2"))
+	_started_ms = Time.get_ticks_msec()
+	_run.call_deferred()
+
+
+func _log(msg: String) -> void:
+	print("[autotest %s] %s" % ["host" if multiplayer.is_server() else str(multiplayer.get_unique_id()), msg])
+
+
+func _wait(seconds: float) -> void:
+	await get_tree().create_timer(seconds).timeout
+
+
+func _run() -> void:
+	while get_tree().current_scene == null or get_tree().current_scene.name != "Office":
+		await _wait(0.2)
+	await _wait(0.5)
+	if Net.mode == Net.Mode.HOST:
+		await _run_host()
+	else:
+		await _run_client()
+
+
+func _timed_out() -> bool:
+	return Time.get_ticks_msec() - _started_ms > TIMEOUT_S * 1000.0
+
+
+# --- host ----------------------------------------------------------------------
+
+func _run_host() -> void:
+	while Net.players.size() < _expect and not _timed_out():
+		await _wait(0.25)
+	_host_checks["all_joined"] = Net.players.size() >= _expect
+	_log("players joined: %d/%d" % [Net.players.size(), _expect])
+	await _wait(1.0)
+	_host_checks["state_lobby_to_vote"] = Session.request_state(Session.State.VOTE)
+	_host_checks["state_illegal_rejected"] = not Session.request_state(Session.State.INVESTIGATION)
+	await _wait(0.3)
+	_host_checks["state_vote_to_lobby"] = Session.request_state(Session.State.LOBBY)
+	_tell_clients_go.rpc()
+	while _reports.size() < _expect - 1 and not _timed_out():
+		await _wait(0.25)
+	for id: int in _reports:
+		var p := Player.find(get_tree(), id)
+		_host_checks["host_sees_%d_moved" % id] = p != null and p.global_position.distance_to(Vector3(0, 0, 0)) > 0.1
+	_finish()
+
+
+func _finish() -> void:
+	if _done:
+		return
+	_done = true
+	var ok := true
+	_log("---- host checks ----")
+	for k: String in _host_checks:
+		_log("%s: %s" % [k, _host_checks[k]])
+		ok = ok and bool(_host_checks[k])
+	for id: int in _reports:
+		_log("---- client %d (%s) ----" % [id, Net.display_name(id)])
+		var r: Dictionary = _reports[id]
+		for k: String in r:
+			_log("%s: %s" % [k, r[k]])
+			if r[k] is bool:
+				ok = ok and bool(r[k])
+	if _reports.size() < _expect - 1:
+		_log("missing reports: got %d of %d" % [_reports.size(), _expect - 1])
+		ok = false
+	print("AUTOTEST %s" % ("PASS" if ok else "FAIL"))
+	_quit_all.rpc()
+	await _wait(0.5)
+	get_tree().quit(0 if ok else 1)
+
+
+@rpc("any_peer", "reliable")
+func _report(result: Dictionary) -> void:
+	if multiplayer.is_server():
+		_reports[multiplayer.get_remote_sender_id()] = result
+
+
+@rpc("authority", "reliable")
+func _quit_all() -> void:
+	get_tree().quit()
+
+
+# --- client --------------------------------------------------------------------
+
+var _go: bool = false
+
+
+@rpc("authority", "reliable")
+func _tell_clients_go() -> void:
+	_go = true
+
+
+func _run_client() -> void:
+	var me := multiplayer.get_unique_id()
+	var r := {}
+	while Player.find(get_tree(), me) == null and not _timed_out():
+		await _wait(0.2)
+	while not _go and not _timed_out():
+		await _wait(0.2)
+	var p := Player.find(get_tree(), me)
+	r["spawned_locally"] = p != null
+	r["sees_all_players"] = get_tree().get_nodes_in_group("players").size() == Net.players.size()
+	r["roster_has_names"] = Net.players.has(1) and Net.players.has(me)
+	r["state_is_lobby"] = Session.state == Session.State.LOBBY
+	if p == null:
+		_report.rpc_id(1, r)
+		return
+	# Spread clients out so they don't collide with each other.
+	var lane := float(Net.color_index(me))
+	# 1) walk
+	p.global_position = Vector3(-3.0 + lane * 2.0, 0.05, 4.0)
+	await _wait(0.4)
+	var start := p.global_position
+	p.forced_input = Vector2(0, -1)
+	await _wait(1.0)
+	p.forced_input = Vector2.ZERO
+	r["walk_distance_m"] = snappedf(p.global_position.distance_to(start), 0.01)
+	r["walked"] = p.global_position.distance_to(start) > 1.5
+	# 2) sit on a chair and stand up
+	var chairs := ["LeadDesk/Chair", "ForensicBench/Chair", "IntelDesk/Chair", "FieldDesk/Chair"]
+	var chair := get_tree().current_scene.get_node(chairs[int(lane) % chairs.size()]) as Seat
+	p.global_position = chair.global_position + Vector3(0, 0.05, 0.9)
+	await _wait(0.3)
+	p.request_interact.rpc_id(1, chair.get_path())
+	await _wait(0.6)
+	r["sat_down"] = p.sitting and chair.occupant_id == me
+	p.request_interact.rpc_id(1, chair.get_path())
+	await _wait(0.6)
+	r["stood_up"] = not p.sitting and chair.occupant_id == 0
+	# 3) pick up a prop and throw it
+	var props := ["Duck", "PaperBall2", "Stapler", "PaperBall1"]
+	var prop := get_tree().current_scene.get_node("Props/" + props[int(lane) % props.size()]) as Prop
+	await _wait(0.3)
+	p.global_position = prop.global_position * Vector3(1, 0, 1) + Vector3(0, 0.05, 1.0)
+	await _wait(0.4)
+	p.request_interact.rpc_id(1, prop.get_path())
+	await _wait(0.6)
+	r["picked_up"] = prop.holder_id == me
+	var before := prop.global_position
+	p.request_release.rpc_id(1, Vector3(0, 0.2, 1).normalized(), true)
+	await _wait(1.5)
+	r["released"] = prop.holder_id == 0
+	r["throw_distance_m"] = snappedf(prop.global_position.distance_to(before), 0.01)
+	r["prop_flew"] = prop.global_position.distance_to(before) > 1.0
+	# 4) ping
+	p.request_ping.rpc_id(1, Vector3(0, 1, -4.9))
+	await _wait(0.3)
+	_log("report: %s" % r)
+	_report.rpc_id(1, r)
+
+
+# --- screenshots (dev only): --screenshot=/path/prefix [--shots=3] ----------------
+
+func _screenshot(prefix: String, args: Dictionary) -> void:
+	while get_tree().current_scene == null or get_tree().current_scene.name != "Office":
+		await _wait(0.2)
+	var me := multiplayer.get_unique_id()
+	while Player.find(get_tree(), me) == null:
+		await _wait(0.2)
+	var p := Player.find(get_tree(), me)
+	await _wait(1.0)
+	# Shot 1: spawn view over the shoulder toward the island and board.
+	await _snap(prefix + "_1.png")
+	# Shot 2: walk toward the board.
+	p.forced_input = Vector2(0, -1)
+	await _wait(0.8)
+	p.forced_input = Vector2.ZERO
+	await _wait(0.5)
+	await _snap(prefix + "_2.png")
+	# Shot 3: pick up the duck and look at the desks.
+	var duck := get_tree().current_scene.get_node("Props/Duck") as Prop
+	p.global_position = duck.global_position * Vector3(1, 0, 1) + Vector3(0, 0.05, 1.0)
+	await _wait(0.3)
+	p.request_interact.rpc_id(1, duck.get_path())
+	p.set("_yaw", 0.9)
+	await _wait(0.8)
+	await _snap(prefix + "_3.png")
+	if args.has("autotest"):
+		return
+	get_tree().quit()
+
+
+func _snap(path: String) -> void:
+	await RenderingServer.frame_post_draw
+	var img := get_viewport().get_texture().get_image()
+	img.save_png(path)
+	_log("saved %s" % path)
