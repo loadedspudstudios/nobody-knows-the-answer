@@ -11,31 +11,27 @@ var _bound_player: Player = null
 
 func _ready() -> void:
 	var root := Control.new()
-	root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(root)
 
 	var cross := ColorRect.new()
 	cross.color = Color(1, 1, 1, 0.8)
-	cross.size = Vector2(6, 6)
-	cross.set_anchors_preset(Control.PRESET_CENTER)
-	cross.position -= Vector2(3, 3)
 	root.add_child(cross)
+	UiKit.place(cross, Vector2(0.5, 0.5), Vector2(-3, -3), Vector2(6, 6))
 
 	_prompt = _make_label(root, 26, Control.PRESET_CENTER)
-	_prompt.position += Vector2(-300, 40)
-	_prompt.size = Vector2(600, 40)
+	UiKit.place(_prompt, Vector2(0.5, 0.5), Vector2(-300, 40), Vector2(600, 40))
 	_prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
 	_roster = _make_label(root, 20, Control.PRESET_TOP_LEFT)
-	_roster.position = Vector2(16, 12)
+	UiKit.place(_roster, Vector2(0, 0), Vector2(16, 12), Vector2(300, 140))
 	_state = _make_label(root, 20, Control.PRESET_TOP_RIGHT)
-	_state.position = Vector2(-280, 12)
-	_state.size = Vector2(264, 30)
+	UiKit.place(_state, Vector2(1, 0), Vector2(-280, 12), Vector2(264, 30))
 	_state.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_hint = _make_label(root, 16, Control.PRESET_BOTTOM_LEFT)
-	_hint.position = Vector2(16, -36)
-	_hint.text = "WASD move · Shift run · E interact · LMB throw · Q drop · Tab ping · Esc menu"
+	UiKit.place(_hint, Vector2(0, 1), Vector2(16, -36), Vector2(1200, 24))
+	_hint.text = "WASD move · Shift run · E interact · LMB throw · Q drop · Tab ping · Esc menu   |   Y/N vote · F swap role · Space skip"
 	_hint.modulate = Color(1, 1, 1, 0.7)
 
 	_build_pause(root)
@@ -47,7 +43,7 @@ func _ready() -> void:
 
 func _make_label(parent: Control, size: int, preset: Control.LayoutPreset) -> Label:
 	var l := Label.new()
-	l.set_anchors_preset(preset)
+	l.set_anchors_and_offsets_preset(preset)
 	l.add_theme_font_size_override("font_size", size)
 	l.add_theme_color_override("font_outline_color", Color.BLACK)
 	l.add_theme_constant_override("outline_size", 6)
@@ -97,7 +93,7 @@ func _set_paused(on: bool) -> void:
 
 func _build_pause(root: Control) -> void:
 	_pause = PanelContainer.new()
-	_pause.set_anchors_preset(Control.PRESET_CENTER)
+	_pause.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 	_pause.position = Vector2(-140, -90)
 	_pause.custom_minimum_size = Vector2(280, 180)
 	_pause.visible = false
