@@ -30,7 +30,7 @@ Items marked **[Josh]** need you to do them on your machine. Everything else Cla
 1. **[Josh]** Install Godot 4.8 stable (standard, not .NET). Put it at a stable path like `C:\Tools\Godot\Godot_v4.8-stable_win64.exe` and note the path.
 2. **[Josh]** Install Blender 4.5 LTS or newer.
 3. **[Josh]** Install the Blender Lab MCP add-on (Edit > Preferences > Add-ons > Install from Disk), enable it, then start its MCP server from inside Blender. Claude can only reach Blender while Blender is open with the server started (it listens on `localhost:9876`).
-4. **[Josh]** Install Git for Windows and Git LFS (`git lfs install`).
+4. **[Josh]** Install Git for Windows and Git LFS (`git lfs install`). LFS is **not enabled in the repo yet** because cloud Claude sessions can't reach GitHub's LFS server. Enable it (see `.gitattributes`) once large `.blend` and audio files arrive, and from then on push art from your PC.
 5. Claude creates the private GitHub repo `nobody-knows-the-answer` in your account (Q6 B).
 6. **[Josh]** Install Node.js 20+ and add the Godot MCP to Claude Code:
    `claude mcp add godot -e GODOT_PATH="C:\Tools\Godot\Godot_v4.8-stable_win64.exe" -- npx @coding-solo/godot-mcp`
