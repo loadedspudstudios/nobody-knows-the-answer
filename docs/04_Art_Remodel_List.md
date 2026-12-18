@@ -16,7 +16,7 @@
 
 **Differences from the current slice:**
 - The concept wardrobe shows 4 options per category, plus pants and shoes. The slice keeps the Rule of Three (3 options); pants and shoes go to cosmetics expansion C4.
-- The concept agency is named "Riverview Detective Agency". **Open question for Josh:** is that the in-game agency name?
+- Agency name (Josh, 2026-12-18): **Nobody Agency**, not the concept art's "Riverview Detective Agency". It's silly on purpose and plays on the game title. Use it on the logo wall, letterheads, mugs and the newspaper.
 
 ## Process
 
@@ -33,7 +33,7 @@ Status: **Needed** → **Scripted** (script written) → **Built** (glb in game)
 | # | Asset | Today | Concept art target | Priority | Status |
 |---|---|---|---|---|---|
 | A01 | Office shell: carpet, walls, ceiling tiles, panel lights, baseboards, window bands with blinds | Flat greybox boxes | Purple-grey carpet tiles, cream walls, recessed ceiling panels, blinds on the windows | 1 | Needed |
-| A02 | Agency logo wall | None | Gold shield crest plus agency name lettering on a dark accent wall behind the island | 1 | Needed |
+| A02 | Agency logo wall | None | Gold shield crest plus "NOBODY AGENCY" lettering on a dark accent wall behind the island | 1 | Needed |
 | A03 | Central island + "OPEN CASES" sign | Wood box | Dark wood counter with a lighter top, folder stacks, angled sign with arrow | 1 | Needed |
 | A04 | Case folder | PROP_CaseFolder.glb | Manila folder with a coloured tab, paper peeking out, stamp area | 1 | Built (refresh) |
 | A05 | Role desks ×4 | Coloured boxes | Wood desks with drawers, a monitor and keyboard, a desk lamp, a role colour accent strip | 1 | Needed |

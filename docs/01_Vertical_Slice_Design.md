@@ -133,7 +133,7 @@ Comic-book transition: the screen shatters into panels with halftone dots and ac
 - **Per player, 2.5 seconds.** A dedicated reveal stage (a small off-screen set) renders that player's actual character with their outfit.
 - Text: `PLAYER 2` / player name in big block letters, prefixed with a random rank (Detective, Inspector, Agent) / a tagline from the role's pool.
 - One of **three** reveal animations at random: adjust hat with a smirk, trip into frame, heroic pose with wind. 
-- After all players: a group panel. "YOUR AGENCY HAS BEEN ASSIGNED A CASE."
+- After all players: a group panel. "THE NOBODY AGENCY HAS BEEN ASSIGNED A CASE."
 - Skip: once every client has finished playing the sequence once in the session, a hold-to-skip prompt appears for later cases.
 
 Role is assigned **before** the reveals so the tagline fits ("The Printer Whisperer" for Forensics, etc.).

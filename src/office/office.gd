@@ -70,7 +70,7 @@ func _refresh_wall() -> void:
 		else:
 			l.text = "(your\nnext case)"
 			l.modulate = Color(0.4, 0.4, 0.4)
-	_rep_label.text = "REPUTATION: %d" % int(director.agency_public.get("reputation", 0))
+	_rep_label.text = "THE NOBODY AGENCY · REPUTATION: %d" % int(director.agency_public.get("reputation", 0))
 
 
 # --- players -----------------------------------------------------------------
