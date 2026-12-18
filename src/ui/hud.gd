@@ -17,6 +17,7 @@ func _ready() -> void:
 
 	var cross := ColorRect.new()
 	cross.color = Color(1, 1, 1, 0.8)
+	cross.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(cross)
 	UiKit.place(cross, Vector2(0.5, 0.5), Vector2(-3, -3), Vector2(6, 6))
 
