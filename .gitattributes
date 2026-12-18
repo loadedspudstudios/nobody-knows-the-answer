@@ -1,0 +1,11 @@
+* text=auto eol=lf
+*.blend binary
+*.glb binary
+*.png binary
+*.jpg binary
+*.wav binary
+*.ogg binary
+*.mp3 binary
+# Git LFS is not enabled yet: cloud Claude sessions can't reach the LFS server.
+# When .blend files and audio start landing, enable it from Josh's PC with:
+#   git lfs migrate import --include="*.blend,*.glb,*.png,*.wav,*.ogg" --everything

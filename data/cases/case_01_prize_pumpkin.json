@@ -1,0 +1,71 @@
+{
+  "id": "case_01",
+  "number": "001",
+  "title": "The Purloined Prize Pumpkin",
+  "type": "Theft",
+  "difficulty": 1,
+  "est_minutes": 10,
+  "timer_seconds": 720,
+  "special_condition": "Tutorial case: every role has one obvious lead",
+  "unlock_reputation": 0,
+  "timeline": { "start": "20:00", "end": "01:00" },
+  "briefing": {
+    "summary": "Big Bertha, a 1,100 lb Atlantic Giant pumpkin and favorite to win the Millbrook County Fair, vanished from her display podium overnight. Judging is at 9 a.m. The Fair Board is 'devastated' and 'also somewhat embarrassed'.",
+    "victim": "Big Bertha (pumpkin), owned by the Millbrook Fair Board",
+    "location": "Millbrook County Fairgrounds, Produce Pavilion",
+    "time_window": "Last seen 22:00. Reported missing 06:30."
+  },
+  "suspects": [
+    { "id": "S1", "name": "Gordon Pike", "occupation": "Rival pumpkin grower, 4-time runner-up", "id_tag": "Exhibitor pass E-31", "look": "Overalls, enormous mustache, permanently squinting" },
+    { "id": "S2", "name": "Wendy Hale", "occupation": "Night security guard", "id_tag": "Staff badge 112", "look": "Oversized security jacket, flashlight, very tired eyes" },
+    { "id": "S3", "name": "Marty Bloom", "occupation": "Pie vendor, 'Marty's Pie-Oneer Pies'", "id_tag": "Vendor pass V-07", "look": "Flour-dusted apron, paper hat, nervous grin" }
+  ],
+  "methods": [
+    { "id": "M1", "label": "Wheeled it on a dolly under a tarp to a food stall" },
+    { "id": "M2", "label": "Drove it out the livestock gate in a pickup truck" },
+    { "id": "M3", "label": "Hoisted it out with the pavilion forklift" }
+  ],
+  "motives": [
+    { "id": "W1", "label": "Sell 'Champion Pumpkin Pie' for profit" },
+    { "id": "W2", "label": "Eliminate the competition to finally win" },
+    { "id": "W3", "label": "Get back at the Fair Board for a firing" }
+  ],
+  "solution": {
+    "who": "S3", "how": "M1", "why": "W1",
+    "explanation": "Marty Bloom returned on his vendor pass at 23:10, wheeled Big Bertha on his pie tent dolly under a tarp to his stall, and planned to sell 'Champion Pumpkin Pie' made from the prize pumpkin. He had pre-ordered 40 pie tins and the banner two days earlier."
+  },
+  "evidence": [
+    { "id": "E01", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Statement: Gordon Pike", "about": ["S1"], "body": "I was home all evening. My wife will tell you. I called the fair hotline around 10:30 to complain about last year's judges, which is a normal thing to do." },
+    { "id": "E02", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Statement: Wendy Hale", "about": ["S2"], "body": "I patrolled the grounds all night, every hour on the hour. Gates locked at 22:00. Nothing unusual. I was fully awake. Why would you ask that." },
+    { "id": "E03", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Statement: Marty Bloom", "about": ["S3"], "body": "I closed my pie stall at 20:00 and went home. Never came back. Vendor pass V-07 is mine, yes, but it was in my apron all night. At home. With me." },
+    { "id": "E04", "role": "intel", "tool": "access_logs", "kind": "log", "title": "Fairground pass scanner log", "timestamp": "23:10", "body": "22:00 GATES LOCKED\n22:04 Staff badge 112 IN (security booth)\n23:10 Vendor pass V-07 IN (food court gate)\n23:55 Vendor pass V-07 OUT (food court gate)\nNo vehicle exits recorded after 22:00." },
+    { "id": "E05", "role": "intel", "tool": "access_logs", "kind": "log", "title": "Security booth camera summary", "timestamp": "22:50", "body": "Booth camera: guard seated, head on desk, motionless 22:50 to 00:40. Faint snoring detected by audio." },
+    { "id": "E06", "role": "intel", "tool": "money_records", "kind": "record", "title": "Purchase records: Marty's Pie-Oneer Pies", "body": "2 days ago: 40 x jumbo pie tins. 1 x vinyl banner, text: 'CHAMPION PUMPKIN PIE - MADE FROM A WINNER!'" },
+    { "id": "E07", "role": "intel", "tool": "comms_logs", "kind": "log", "title": "Fair hotline call log", "timestamp": "22:30", "body": "22:30 incoming call from Pike residence landline, 14 minutes. Caller 'very upset about the 2025 judging'." },
+    { "id": "E08", "role": "forensic", "tool": "print_compare", "kind": "print", "title": "Print lifted from display podium rim", "matches": "S3", "body": "Partial palm print in pumpkin pulp on the podium rim. Compare against the 3 suspect print cards." },
+    { "id": "E09", "role": "forensic", "tool": "evidence_exam", "kind": "photo", "title": "Dolly found behind the food court", "body": "Hand dolly with orange pulp and seeds on the base plate. Stenciled on the handle: 'PIE TENT - DO NOT BORROW'." },
+    { "id": "E10", "role": "forensic", "tool": "lab_request", "kind": "lab", "title": "Lab: residue from pie stall floor", "delay_s": 45, "body": "Residue is Atlantic Giant pumpkin pulp, the prize-growing variety. Not a pie pumpkin. Nobody makes pie from these. They taste like wet cardboard." },
+    { "id": "E11", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness: Lou, night janitor", "timestamp": "23:30", "body": "Around 11:30 I saw a guy pushing something big and round under a blue tarp toward the food stalls. Figured it was a delivery. Is that not normal?" },
+    { "id": "E12", "role": "field", "tool": "scene_photos", "kind": "photo", "title": "Scene photo: tracks in the mud", "body": "Two narrow wheel tracks lead from the empty podium toward the food court. No tire tracks toward the livestock gate." },
+    { "id": "E13", "role": "field", "tool": "location_map", "kind": "map", "title": "Fairgrounds map", "body": "Produce Pavilion in the center. Food court and stalls (incl. stall 7: Pie-Oneer Pies) to the east. Livestock gate to the far west. Security booth at the main gate." }
+  ],
+  "contradictions": [
+    { "a": "E03", "b": "E04", "kind": "lie", "note": "Marty says he never came back; his pass scanned in at 23:10." },
+    { "a": "E02", "b": "E05", "kind": "red_herring", "note": "Wendy says she patrolled all night; the camera shows her asleep. She was napping, not stealing." },
+    { "a": "E12", "b": "E04", "kind": "linked_fact", "note": "No vehicle exits and no tire tracks: rules out the truck method." }
+  ],
+  "key_links": [
+    { "a": "E03", "b": "E04", "type": "contradicts" },
+    { "a": "E08", "b": "E03", "type": "supports" },
+    { "a": "E09", "b": "E10", "type": "supports" }
+  ],
+  "handoffs": [
+    { "from": "intel", "to": "lead", "clue": "Pass V-07 in the log only means something once Lead says V-07 is Marty's." },
+    { "from": "field", "to": "forensic", "clue": "The tarp sighting and wheel tracks point Forensic at the dolly." },
+    { "from": "intel", "to": "field", "clue": "The banner purchase plus the food court map puts the pumpkin at stall 7." }
+  ],
+  "phone_tips": [
+    "Hi, this is Darlene Pike. Gordon was home all night snoring through game show reruns. I have never been so bored in my life.",
+    "Hello? Is this the pie place? I'd like to pre-order one Champion Pumpkin Pie. The flyer says 'made from a winner'."
+  ]
+}

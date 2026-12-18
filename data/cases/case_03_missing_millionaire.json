@@ -1,0 +1,73 @@
+{
+  "id": "case_03",
+  "number": "003",
+  "title": "The Missing Millionaire",
+  "type": "Missing Person",
+  "difficulty": 2,
+  "est_minutes": 12,
+  "timer_seconds": 840,
+  "special_condition": "Conflicting witnesses",
+  "unlock_reputation": 0,
+  "timeline": { "start": "20:00", "end": "00:00" },
+  "briefing": {
+    "summary": "Eccentric shipping millionaire Reginald Vanderhoff vanished from his own 70th birthday party. At 23:50 the family received a ransom email demanding $2 million. The cake has not been cut. Everyone is very upset about the cake.",
+    "victim": "Reginald Vanderhoff, 70, owner of Vanderhoff Shipping",
+    "location": "Vanderhoff Mansion and private boathouse, Harbor Point",
+    "time_window": "Last seen in the ballroom 21:10. Ransom email 23:50."
+  },
+  "suspects": [
+    { "id": "S1", "name": "Percy Vanderhoff", "occupation": "Nephew and heir, 'entrepreneur'", "id_tag": "Family", "look": "Pastel sweater tied over shoulders, boat shoes, smug" },
+    { "id": "S2", "name": "Cassandra Vanderhoff", "occupation": "Reginald's much younger wife", "id_tag": "Family", "look": "Sequined gown, huge sunglasses indoors" },
+    { "id": "S3", "name": "Mr. Higgins", "occupation": "Butler, 31 years of service", "id_tag": "Staff", "look": "Tailcoat, white gloves, eyebrows of disapproval" }
+  ],
+  "methods": [
+    { "id": "M1", "label": "Lured him to the boathouse and took him by yacht to Gull Island" },
+    { "id": "M2", "label": "Smuggled him out in the catering van" },
+    { "id": "M3", "label": "Locked him in a hidden room in the wine cellar" }
+  ],
+  "motives": [
+    { "id": "W1", "label": "Ransom money to pay off loan sharks" },
+    { "id": "W2", "label": "Inherit the fortune early" },
+    { "id": "W3", "label": "Revenge for decades of mistreatment" }
+  ],
+  "solution": {
+    "who": "S1", "how": "M1", "why": "W1",
+    "explanation": "Percy owed $1.8M to Lucky Seven Lending. He left a note luring Reginald to the boathouse, took him on the yacht 'Golden Goose' to Gull Island at 21:25, and sent the ransom email from the Gull Island Marina Cafe's Wi-Fi after returning. Reginald was found safe on Gull Island, eating clams and furious about the cake."
+  },
+  "evidence": [
+    { "id": "E01", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Statement: Percy Vanderhoff", "about": ["S1"], "body": "I was in the ballroom all night. I gave a moving toast. I never left the house. My pants are wet because I spilled punch. A lot of punch." },
+    { "id": "E02", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Statement: Cassandra Vanderhoff", "about": ["S2"], "body": "I was in the ballroom the entire night. I did not leave. Not even for a second. Why is everyone looking at me?" },
+    { "id": "E03", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Statement: Mr. Higgins", "about": ["S3"], "body": "I served drinks in the ballroom. I visited the wine cellar once, at 21:00, for champagne. My bag is heavy because I am carrying my dignity." },
+    { "id": "E04", "role": "intel", "tool": "access_logs", "kind": "log", "title": "Boathouse sensors and yacht GPS", "timestamp": "21:25", "body": "21:15 boathouse side door OPEN\n21:20 boathouse side door OPEN\n21:25 yacht 'Golden Goose' transponder departs dock\n23:05 transponder stationary at Gull Island\n23:30 transponder returns to dock" },
+    { "id": "E05", "role": "intel", "tool": "comms_logs", "kind": "email", "title": "Ransom email", "timestamp": "23:50", "body": "WE HAVE THE OLD MAN. $2,000,000. NO POLICE. NO DETECTIVES. NO INTERNS. Sent 23:47 via network 'GullIsland_MarinaCafe_FREE'." },
+    { "id": "E06", "role": "intel", "tool": "comms_logs", "kind": "log", "title": "Cassandra's phone log", "timestamp": "21:28", "body": "21:28 to 21:41 outgoing call to 'Sis', 13 minutes." },
+    { "id": "E07", "role": "intel", "tool": "money_records", "kind": "record", "title": "Overdue notice: Lucky Seven Lending", "body": "To: P. Vanderhoff. Balance $1,800,000. FINAL NOTICE. 'We know where your yacht is.'" },
+    { "id": "E08", "role": "forensic", "tool": "print_compare", "kind": "print", "title": "Prints on note found in Reginald's coat", "matches": "S1", "body": "Note reads: 'Surprise gift at the boathouse. Come alone ;)'. Clear prints on the paper. Compare against the 3 suspect print cards." },
+    { "id": "E09", "role": "forensic", "tool": "evidence_exam", "kind": "photo", "title": "Higgins's bag", "body": "Three bottles of 1982 Chateau Vanderhoff, the family's rarest vintage, wrapped in a tea towel." },
+    { "id": "E10", "role": "forensic", "tool": "evidence_exam", "kind": "photo", "title": "Coat check: Percy's boat shoes", "body": "Salt water stains and wet sand on the soles. Punch does not usually contain sand." },
+    { "id": "E11", "role": "forensic", "tool": "lab_request", "kind": "lab", "title": "Lab: sand from yacht deck", "delay_s": 45, "body": "Black volcanic sand. Only one beach within 20 miles has it: Gull Island." },
+    { "id": "E12", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness: Mrs. Pemberton, guest", "timestamp": "21:30", "body": "Cassandra was in the garden at half past nine, sneaking around in the dark! Whispering into her phone! Scandalous!" },
+    { "id": "E13", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness: DJ Spinz", "timestamp": "21:30", "body": "Cassandra never left the dance floor, man. Whole night. I'd remember. Probably." },
+    { "id": "E14", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness: Tyler, valet", "timestamp": "23:35", "body": "Percy came in the side door around 11:35. Soaked to the knees. Said he spilled punch. On his knees? Okay, man." },
+    { "id": "E15", "role": "field", "tool": "location_map", "kind": "map", "title": "Harbor Point map", "body": "Mansion, garden and boathouse on the shore. Gull Island 3 miles offshore; the Gull Island Marina Cafe is its only building. Catering van parked at the front gate all night (gate cam)." }
+  ],
+  "contradictions": [
+    { "a": "E01", "b": "E14", "kind": "lie", "note": "Percy says he never left; the valet saw him come in soaked at 23:35." },
+    { "a": "E02", "b": "E12", "kind": "red_herring", "note": "Cassandra says she never left the ballroom; she stepped out to call her sister." },
+    { "a": "E12", "b": "E13", "kind": "witness_conflict", "note": "Witnesses disagree. The phone log settles it: Pemberton is right, the DJ is wrong." }
+  ],
+  "key_links": [
+    { "a": "E08", "b": "E01", "type": "supports" },
+    { "a": "E07", "b": "E05", "type": "supports" },
+    { "a": "E04", "b": "E11", "type": "supports" }
+  ],
+  "handoffs": [
+    { "from": "intel", "to": "field", "clue": "The ransom email's Wi-Fi name only places the sender once Field says the cafe is on Gull Island." },
+    { "from": "forensic", "to": "intel", "clue": "Gull Island sand on the deck matches the yacht stopping at Gull Island." },
+    { "from": "intel", "to": "field", "clue": "Cassandra's call log resolves the conflicting witnesses." }
+  ],
+  "phone_tips": [
+    "Gull Island Marina Cafe. A young man in a pastel sweater used our Wi-Fi last night and didn't buy anything. Also there's an old man here who won't stop yelling about cake.",
+    "This is Lucky Seven Lending calling for Percy Vanderhoff. Tell him we're very patient people. Until Friday."
+  ]
+}

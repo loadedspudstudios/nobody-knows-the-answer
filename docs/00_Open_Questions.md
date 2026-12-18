@@ -1,0 +1,124 @@
+# Answers (Josh, 2026-12-17)
+
+| Q | Answer |
+|---|---|
+| Q1 | A. Confirmed: definitive solutions with optional misleading evidence; individual + team-wide distractions; handcrafted now, procedural later |
+| Q2 | A. 2 to 4 players |
+| Q3 | A. Third-person |
+| Q4 | B. In-game proximity voice |
+| Q5 | C. Claude produces Blender Python low-poly mockup models, Josh polishes |
+| Q6 | B. Claude creates the private repo |
+| Q7 | B. 4 sheets |
+| Q8 | A. One shot. High stakes as the timer ticks down |
+| Q9 | C. Who, How and Why all required, so random guesses don't win |
+| Q10 | B. Claim desks in the lobby. Ties are random. 15-second switch window |
+| Q11 | B. Indicators on for easier cases, off for 3-star cases |
+| Q12 | A. Auto-tack |
+| Q13 | A. Rule of Three trims accepted |
+| Q14 | A. Comedic murders fine. Include stupidly funny cases (e.g. "Where is Mittens, the neighborhood cat") |
+| Q15 | A. Late joiners are ghosts: hear voice, possess items as a fun distraction, full player back in the lobby |
+| Q16 | B. Supervisor is an intercom voice only |
+| Q17 | A. Windows on Steam first |
+
+All answers are applied to the design doc, pipeline doc and phase plan (v0.2).
+
+---
+
+# Open Questions for Josh
+
+Version 0.1 · 2026-12-18
+
+Answer in the thread with the question number and letter, for example `Q1 A, Q4 B, Q7 C`. Anything you skip uses the **recommended** option (marked ★), which is what the docs already assume. Every question has 3 options at most, per the Rule of Three.
+
+## Blocking: answer before Phase 1 starts
+
+**Q1. Your "C, C, C" decisions.** That message referenced questions I can't see. I read them as:
+- Case solutions: definitive answer, with optional misleading evidence
+- Distractions: individual interruptions plus occasional team-wide events
+- Case structure: handcrafted now, procedural variations later
+
+- A ★ That's right
+- B Not quite (tell me which questions the three C's answered)
+
+**Q2. How many players does the slice support?**
+- A ★ 2 to 4 (4 roles, combined roles for 2 or 3). 5 to 6 come after the slice
+- B 2 to 6 from day one (adds 2 thin roles now, more case writing)
+
+**Q3. Camera.**
+- A ★ Third-person over the shoulder, close-up at stations and the board (shows off outfits)
+- B First-person (more immersive at the board, but you rarely see your own character)
+- C Switchable
+
+**Q4. Voice chat.**
+- A Steam voice, everyone hears everyone at full volume
+- B ★ In-game proximity voice (walking over to talk matters, the ringing phone drowns people out)
+- C No in-game voice, players use Discord
+
+**Q5. Who builds the character model and animations?**
+- A You model and animate in Blender, Claude helps by script
+- B ★ Commission a freelance 3D artist for the base character and rig. Claude and Blender MCP do props and cosmetics
+- C Claude blocks out by script and you polish
+
+**Q6. Repo setup.**
+- A You create the private GitHub repo and attach it to the project
+- B ★ I create a private repo named `nobody-knows-the-answer` in your account and attach it
+
+## Before Phase 3 (investigation and scoring)
+
+**Q7. Paper budget (prints per role per case).**
+- A 3 sheets (tight, more talking)
+- B ★ 4 sheets
+- C Unlimited printing, but the printer is slow
+
+**Q8. Accusation attempts.**
+- A ★ One shot. Wrong culprit = case failed
+- B Two attempts, second one halves the score
+- C Unlimited, each wrong guess costs 2 minutes
+
+**Q9. What counts as a win?**
+- A ★ Correct culprit wins. How and Why add score ("Perfect Case" for all three)
+- B Culprit and method both needed
+- C All three needed
+
+**Q10. Role assignment.**
+- A ★ Random, with a 10-second mutual swap window during the briefing
+- B Players claim a desk in the lobby before proposing a case
+- C Host assigns
+
+## Before Phase 4 (board)
+
+**Q11. Contradiction "?!" highlighting.**
+- A ★ Always on (it only says two things don't fit, never who's lying)
+- B Off for 3-star cases
+- C An agency setting the party chooses
+
+**Q12. Thumbtacks.**
+- A ★ Auto-tack when you place a sheet (fast)
+- B Grab a tack from the jar each time (more physical, slower)
+- C Limited tacks in the jar per case (adds a resource to manage)
+
+**Q13. I trimmed your lists to fit the Rule of Three for the slice. OK?**
+- String types: Supports, Contradicts, Linked (from 8). Board zones: People, Evidence, Timeline (from 8). Theory statuses: Open, Supported, Disproven (from 4)
+- A ★ Yes. Add more after the slice if playtests ask for it
+- B No, keep the original lists even though they break the rule
+
+## Can wait (Phase 5 or later)
+
+**Q14. Tone check on crimes.**
+- A ★ Comedic murders are fine (cases 004 and 005 are murders)
+- B Keep the slice to thefts, fraud and missing persons
+
+**Q15. Players who join during an investigation.**
+- A ★ They spawn in the office as a spectator ghost and join fully back in the lobby
+- B They join as an extra helper with no workstation
+- C They wait in a menu until the case ends
+
+**Q16. The Supervisor.**
+- A ★ A visible NPC in the glass office with barked voice lines
+- B Only an intercom voice, never seen
+- C Cut him from the slice
+
+**Q17. Launch platforms.**
+- A ★ Windows on Steam first
+- B Windows plus Linux and Steam Deck verified at launch
+- C Also plan for consoles later (affects UI and controller work early)

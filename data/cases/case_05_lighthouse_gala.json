@@ -1,0 +1,75 @@
+{
+  "id": "case_05",
+  "number": "005",
+  "title": "The Lighthouse Gala",
+  "type": "Murder",
+  "difficulty": 3,
+  "est_minutes": 15,
+  "timer_seconds": 960,
+  "special_condition": "Planted evidence: one clue was forged to frame a suspect",
+  "unlock_reputation": 20,
+  "timeline": { "start": "21:00", "end": "23:00" },
+  "briefing": {
+    "summary": "Professor Edmund Shaw, maritime historian, was found dead at the bottom of the lighthouse stairs during the Harbor Museum's annual gala. It looks like a fall. The coroner is 'not so sure'. The gala's chocolate fountain is now evidence.",
+    "victim": "Prof. Edmund Shaw, 63, maritime historian",
+    "location": "Harbor Museum and its restored lighthouse",
+    "time_window": "Last seen 21:20. Found 22:10. Time of death pending lab."
+  },
+  "suspects": [
+    { "id": "S1", "name": "Dr. Felix Moreau", "occupation": "Rival historian", "id_tag": "Guest pass F-12", "look": "Tweed jacket with elbow patches, pipe he never lights, monocle (ironic)" },
+    { "id": "S2", "name": "Vivian Shaw", "occupation": "The victim's wife", "id_tag": "Guest pass V-01", "look": "Pearls, sharp bob haircut, dance shoes" },
+    { "id": "S3", "name": "Nadia Okafor", "occupation": "Museum director", "id_tag": "Director master key", "look": "Sleek blazer, museum lanyard, clipboard always" }
+  ],
+  "methods": [
+    { "id": "M1", "label": "Struck him with the brass telescope, then staged a fall" },
+    { "id": "M2", "label": "Pushed him down the lighthouse stairs" },
+    { "id": "M3", "label": "Poisoned his champagne" }
+  ],
+  "motives": [
+    { "id": "W1", "label": "Cover up selling the museum's real artifact" },
+    { "id": "W2", "label": "Steal credit for his shipwreck discovery" },
+    { "id": "W3", "label": "Collect his life insurance" }
+  ],
+  "solution": {
+    "who": "S3", "how": "M1", "why": "W1",
+    "explanation": "Shaw discovered the museum's famous Captain's Compass was a replica. Nadia had sold the real one to Meridian Antiquities for $220,000. She printed a fake note signed 'F.M.' to lure Shaw up the lighthouse and frame Felix, went up at 21:41 with her master key, struck Shaw with the display telescope, and staged a fall down the stairs."
+  },
+  "evidence": [
+    { "id": "E01", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Statement: Nadia Okafor", "about": ["S3"], "body": "From 21:30 to 22:15 I was in my office on a long phone call with a donor. I never went near the lighthouse. I have the only key to the display cases, but that's just procedure." },
+    { "id": "E02", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Statement: Felix Moreau", "about": ["S1"], "body": "I never went near the lighthouse. Edmund and I were rivals, yes, but academic rivals. We fought with footnotes." },
+    { "id": "E03", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Statement: Vivian Shaw", "about": ["S2"], "body": "I was in the ballroom all night. Edmund hated dancing, so I danced for both of us. Yes, I know about the life insurance. Everyone has life insurance." },
+    { "id": "E04", "role": "intel", "tool": "access_logs", "kind": "log", "title": "Lighthouse door log", "timestamp": "21:41", "body": "21:28 guest pass F-12 IN\n21:33 guest pass F-12 OUT\n21:41 DIRECTOR MASTER KEY IN\n21:52 DIRECTOR MASTER KEY OUT" },
+    { "id": "E05", "role": "intel", "tool": "comms_logs", "kind": "log", "title": "Director's office phone log", "body": "No incoming or outgoing calls between 20:45 and 22:30." },
+    { "id": "E06", "role": "intel", "tool": "comms_logs", "kind": "email", "title": "Email: Shaw to Okafor (3 days ago)", "body": "Nadia, the Captain's Compass is a replica. The maker's mark is wrong. We need to talk before I say anything at the gala. - Edmund" },
+    { "id": "E07", "role": "intel", "tool": "money_records", "kind": "record", "title": "Financial records (subpoenaed)", "body": "N. Okafor: $220,000 received from 'Meridian Antiquities, Geneva' last year, memo 'consulting'. V. Shaw: beneficiary of $1M life policy on E. Shaw, purchased 2011." },
+    { "id": "E08", "role": "intel", "tool": "access_logs", "kind": "log", "title": "Museum office printer log", "timestamp": "20:55", "body": "20:55 'note_final.docx', 1 page, user NOKAFOR, printer: Director's Office." },
+    { "id": "E09", "role": "forensic", "tool": "print_compare", "kind": "print", "title": "Prints on the brass telescope", "matches": "S3", "body": "The telescope from the lighthouse display case. Handle was wiped, but a print remains under the end cap. Compare against the 3 suspect print cards." },
+    { "id": "E10", "role": "forensic", "tool": "evidence_exam", "kind": "photo", "title": "Autopsy photo: head wound", "body": "A circular wound, 4 cm across, on the back of the head. Other injuries match a fall. A stair edge does not make a circle." },
+    { "id": "E11", "role": "forensic", "tool": "lab_request", "kind": "lab", "title": "Lab: note signed 'F.M.'", "delay_s": 45, "body": "Note reads 'Meet me at the top, 21:40. Come alone. - F.M.' The signature is a printed handwriting font, not ink. Toner matches a museum laser printer." },
+    { "id": "E12", "role": "forensic", "tool": "lab_request", "kind": "lab", "title": "Lab: time of death", "delay_s": 45, "body": "Time of death between 21:40 and 21:55. Champagne in victim's stomach: no toxins." },
+    { "id": "E13", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness: Omar, gala bartender", "timestamp": "21:28", "body": "That professor with the monocle went up the lighthouse around 9:30 looking twitchy. Came back down five minutes later looking even twitchier." },
+    { "id": "E14", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness: gala guest", "body": "Vivian never left the dance floor. She did the worm at 9:45. Twice. Nobody could look away." },
+    { "id": "E15", "role": "field", "tool": "scene_photos", "kind": "photo", "title": "Scene photos: lighthouse", "body": "Body at the foot of the spiral stairs. Telescope display case unlocked, telescope's brass end cap dented. A folded note in Shaw's jacket pocket." },
+    { "id": "E16", "role": "field", "tool": "location_map", "kind": "map", "title": "Museum floor plan", "body": "Ballroom, gallery (Captain's Compass display), Director's Office with the museum's only laser printer, and the lighthouse door at the end of the staff corridor." }
+  ],
+  "contradictions": [
+    { "a": "E01", "b": "E05", "kind": "lie", "note": "Nadia says she was on a long call; her phone log shows no calls." },
+    { "a": "E01", "b": "E04", "kind": "lie", "note": "Nadia says she never went near the lighthouse; her master key opened it at 21:41." },
+    { "a": "E02", "b": "E04", "kind": "red_herring", "note": "Felix lied: he did go up, at 21:28, because of the note. He left at 21:33, before the time of death." },
+    { "a": "E11", "b": "E08", "kind": "forgery", "note": "The 'F.M.' note was printed in the director's office at 20:55." }
+  ],
+  "key_links": [
+    { "a": "E06", "b": "E07", "type": "supports" },
+    { "a": "E09", "b": "E10", "type": "supports" },
+    { "a": "E11", "b": "E08", "type": "linked" }
+  ],
+  "handoffs": [
+    { "from": "forensic", "to": "intel", "clue": "The lab says the note was laser-printed; Intel has the printer log; Field knows the only laser printer is in the director's office." },
+    { "from": "forensic", "to": "intel", "clue": "Time of death (21:40 to 21:55) clears Felix (out at 21:33) and fits the director's key (21:41 to 21:52)." },
+    { "from": "intel", "to": "field", "clue": "Shaw's email about the replica compass only lands once Field points out the Captain's Compass display on the floor plan." }
+  ],
+  "phone_tips": [
+    "Meridian Antiquities, Geneva, returning Ms. Okafor's call about acquiring a second item from the collection. Is she available? No? We'll call back.",
+    "Hello, this is the gala caterer. Someone took a whole tray of shrimp up the staff corridor at 9:40 and never brought the tray back. Not a clue, just upsetting."
+  ]
+}

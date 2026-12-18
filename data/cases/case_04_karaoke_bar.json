@@ -1,0 +1,72 @@
+{
+  "id": "case_04",
+  "number": "004",
+  "title": "Death at the Karaoke Bar",
+  "type": "Murder",
+  "difficulty": 2,
+  "est_minutes": 14,
+  "timer_seconds": 900,
+  "special_condition": "The scene was cleaned before police arrived",
+  "unlock_reputation": 10,
+  "timeline": { "start": "21:00", "end": "23:00" },
+  "briefing": {
+    "summary": "Dean 'The Voice' Castellano, six-time karaoke champion of The Mic Drop, collapsed mid-chorus at 22:15 and died. The coroner says poison. Somebody washed every glass and mug in the bar before police arrived. The karaoke machine is still playing.",
+    "victim": "Dean Castellano, 41, karaoke legend",
+    "location": "The Mic Drop karaoke bar, Main Street",
+    "time_window": "Dean arrived 21:00. Collapsed 22:15."
+  },
+  "suspects": [
+    { "id": "S1", "name": "Rhonda Fiske", "occupation": "Bar owner", "id_tag": "Owner", "look": "Red cardigan, reading glasses, permanent tired smile" },
+    { "id": "S2", "name": "Kyle Brennan", "occupation": "Rival singer, runner-up 5 years running", "id_tag": "Regular", "look": "Bedazzled jacket, frosted tips, microphone-shaped necklace" },
+    { "id": "S3", "name": "Mei Lin", "occupation": "Bartender, Dean's ex-girlfriend", "id_tag": "Staff", "look": "Black apron, sleeve tattoos, unimpressed" }
+  ],
+  "methods": [
+    { "id": "M1", "label": "Poisoned his pre-song honey tea" },
+    { "id": "M2", "label": "Poisoned the cocktail he ordered" },
+    { "id": "M3", "label": "Coated the microphone with a contact poison" }
+  ],
+  "motives": [
+    { "id": "W1", "label": "Collect a $500,000 insurance payout" },
+    { "id": "W2", "label": "Finally win the karaoke championship" },
+    { "id": "W3", "label": "Revenge for a bad breakup" }
+  ],
+  "solution": {
+    "who": "S1", "how": "M1", "why": "W1",
+    "explanation": "The bar was $90,000 in debt. Three weeks ago Rhonda bought a $500,000 'key person' policy on Dean, the bar's biggest draw. At 21:58 she slipped oleander from her office plant into the honey jar for his tea, then washed his mug after he collapsed. She forgot the jar."
+  },
+  "evidence": [
+    { "id": "E01", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Statement: Rhonda Fiske", "about": ["S1"], "body": "I never went behind the bar tonight. I was in my office doing the books all evening. Dean was like family. Very valuable family." },
+    { "id": "E02", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Statement: Kyle Brennan", "about": ["S2"], "body": "During Dean's song I was in the bathroom. The whole time. Washing my hands. Thoroughly." },
+    { "id": "E03", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Statement: Mei Lin", "about": ["S3"], "body": "I haven't talked to Dean in months. I made his drink because it's my job. That's it." },
+    { "id": "E04", "role": "intel", "tool": "access_logs", "kind": "log", "title": "Bar camera log", "timestamp": "21:58", "body": "21:58 figure in a red cardigan enters behind the bar from the staff door, stands at the tea station 40 seconds, exits. Face not visible.\n22:16 same figure collects mugs from the stage area." },
+    { "id": "E05", "role": "intel", "tool": "access_logs", "kind": "log", "title": "Karaoke system log", "timestamp": "22:05", "body": "22:05 user KYLE_B logged into DJ booth terminal. Edited queue: Dean's song changed from 'Bohemian Rhapsody' to 'My Heart Will Go On (Extended)'." },
+    { "id": "E06", "role": "intel", "tool": "comms_logs", "kind": "text", "title": "Text: Mei to Dean", "timestamp": "21:31", "body": "21:31 Mei: 'We are DONE talking about this. Give me my blender back.'" },
+    { "id": "E07", "role": "intel", "tool": "money_records", "kind": "record", "title": "Insurance policy and bar finances", "body": "The Mic Drop LLC: $90,000 overdue to suppliers. Key Person Life policy purchased 3 weeks ago. Insured: Dean Castellano. Beneficiary: The Mic Drop LLC. Payout: $500,000." },
+    { "id": "E08", "role": "forensic", "tool": "print_compare", "kind": "print", "title": "Prints on the honey jar", "matches": "S1", "body": "The only unwashed item at the tea station. Fresh prints on the lid. Compare against the 3 suspect print cards." },
+    { "id": "E09", "role": "forensic", "tool": "evidence_exam", "kind": "photo", "title": "Cocktail glass and microphone", "body": "Cocktail glass: washed. Microphone: swabbed at the scene, no residue, just a lot of saliva. Gross." },
+    { "id": "E10", "role": "forensic", "tool": "lab_request", "kind": "lab", "title": "Lab: honey jar contents", "delay_s": 45, "body": "Honey contains oleander leaf extract, a lethal cardiac poison. Dose consistent with one spoonful." },
+    { "id": "E11", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness: Gary, regular", "timestamp": "21:30", "body": "Dean and the bartender were arguing around 9:30. Something about a blender. Very heated. About a blender." },
+    { "id": "E12", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness: DJ Lance", "body": "Dean always has his honey tea right before he sings. Everyone knows. Rhonda makes it herself, special, every time. She was wearing her red cardigan tonight, she always does." },
+    { "id": "E13", "role": "field", "tool": "scene_photos", "kind": "photo", "title": "Scene photo: owner's office", "body": "Desk covered in overdue bills. Potted oleander plant with several leaves freshly snipped off. Scissors next to it." },
+    { "id": "E14", "role": "field", "tool": "location_map", "kind": "map", "title": "Bar floor plan", "body": "Owner's office connects to the back of the bar through the staff door. Tea station is right next to the staff door. DJ booth is beside the bathrooms." }
+  ],
+  "contradictions": [
+    { "a": "E01", "b": "E04", "kind": "lie", "note": "Rhonda says she never went behind the bar; the camera shows a red cardigan at the tea station (needs DJ Lance's statement to tie the cardigan to Rhonda)." },
+    { "a": "E02", "b": "E05", "kind": "red_herring", "note": "Kyle says he was in the bathroom; he was at the DJ booth sabotaging Dean's song choice." },
+    { "a": "E03", "b": "E06", "kind": "red_herring", "note": "Mei says they hadn't talked in months; they argued about a blender that night." }
+  ],
+  "key_links": [
+    { "a": "E08", "b": "E10", "type": "supports" },
+    { "a": "E01", "b": "E04", "type": "contradicts" },
+    { "a": "E07", "b": "E13", "type": "linked" }
+  ],
+  "handoffs": [
+    { "from": "field", "to": "intel", "clue": "The camera only shows a red cardigan; Field knows whose it is." },
+    { "from": "forensic", "to": "field", "clue": "Oleander in the honey ties to the snipped plant in Rhonda's office." },
+    { "from": "intel", "to": "lead", "clue": "The insurance policy gives the owner a motive nobody would guess." }
+  ],
+  "phone_tips": [
+    "Yeah, this is Green Thumb Nursery. A lady in a red cardigan asked us last month which houseplants are 'the most dangerous, hypothetically'. Thought you should know.",
+    "Hi, I'm calling about the blender? I'm Mei's sister. She just wants the blender back. It's a really good blender."
+  ]
+}

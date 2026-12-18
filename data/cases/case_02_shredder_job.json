@@ -1,0 +1,72 @@
+{
+  "id": "case_02",
+  "number": "002",
+  "title": "The Shredder Job",
+  "type": "Embezzlement",
+  "difficulty": 1,
+  "est_minutes": 12,
+  "timer_seconds": 780,
+  "special_condition": "A suspect has an obvious motive and is lying about something else",
+  "unlock_reputation": 0,
+  "timeline": { "start": "17:00", "end": "22:00" },
+  "briefing": {
+    "summary": "Papyrus & Sons Paper Co. is $48,000 short ahead of Friday's audit. Last night someone shredded the entire payroll binder. The shredder is now 'emotionally unavailable'.",
+    "victim": "Papyrus & Sons Paper Co.",
+    "location": "Papyrus & Sons, 2nd floor accounting office",
+    "time_window": "Binder last seen 17:30. Shredder found full at 08:00."
+  },
+  "suspects": [
+    { "id": "S1", "name": "Linda Crane", "occupation": "Senior accountant", "id_tag": "Badge 201", "look": "Cardigan, reading glasses on a chain, calculator holster" },
+    { "id": "S2", "name": "Theo Marsh", "occupation": "Sales rep, 'Top Seller' (self-awarded)", "id_tag": "Badge 202", "look": "Shiny suit, too much hair gel, lucky dice keychain" },
+    { "id": "S3", "name": "Doug Pruitt", "occupation": "Office manager", "id_tag": "Badge 203", "look": "Short-sleeve dress shirt, green pen in pocket, aggressive mustache" }
+  ],
+  "methods": [
+    { "id": "M1", "label": "Added a fake 'ghost' employee to payroll" },
+    { "id": "M2", "label": "Paid fake vendor invoices to a shell company" },
+    { "id": "M3", "label": "Skimmed cash from the office safe" }
+  ],
+  "motives": [
+    { "id": "W1", "label": "Pay off gambling debts" },
+    { "id": "W2", "label": "Fund a secret side business" },
+    { "id": "W3", "label": "Revenge for being passed over for promotion" }
+  ],
+  "solution": {
+    "who": "S3", "how": "M1", "why": "W2",
+    "explanation": "Doug Pruitt invented employee 'Gus Tavish', paid him $4,000 a month for a year into an account mailed to Doug's own house, and used it to buy a food truck. When Linda asked who Gus was, Doug came back at 19:12 and shredded the payroll binder."
+  },
+  "evidence": [
+    { "id": "E01", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Statement: Linda Crane", "about": ["S1"], "body": "I left at 17:30. Last week I found a payroll name I didn't recognize, Gus Tavish, and I told Doug. He said he'd 'look into it'." },
+    { "id": "E02", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Statement: Theo Marsh", "about": ["S2"], "body": "I worked late making sales calls until 9 p.m. Very dedicated. Ask anyone. Don't ask anyone at a casino." },
+    { "id": "E03", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Statement: Doug Pruitt", "about": ["S3"], "body": "I left at 17:00 sharp, like always. I don't even know how the payroll software works. Home address: 14 Elm Street." },
+    { "id": "E04", "role": "intel", "tool": "access_logs", "kind": "log", "title": "Building keycard log", "timestamp": "19:12", "body": "17:00 Badge 203 OUT\n17:31 Badge 201 OUT\n17:45 Badge 202 OUT\n19:12 Badge 203 IN\n20:05 Badge 203 OUT" },
+    { "id": "E05", "role": "intel", "tool": "money_records", "kind": "record", "title": "Payroll deposits: 'Gus Tavish'", "body": "$4,000 monthly for 12 months to account #8812, holder G. Tavish. Account mailing address: 14 Elm Street." },
+    { "id": "E06", "role": "intel", "tool": "money_records", "kind": "record", "title": "Account #8812 outgoing payment", "body": "$46,500 to 'Rollin' Kitchens Inc.', memo: 'food truck chassis + hot dog grill, deluxe'." },
+    { "id": "E07", "role": "intel", "tool": "comms_logs", "kind": "email", "title": "Email: Linda to Doug (3 days ago)", "body": "Doug, who is Gus Tavish? I can't find his HR file, his desk, or anyone who has met him. - Linda" },
+    { "id": "E08", "role": "forensic", "tool": "print_compare", "kind": "print", "title": "Prints on the shredder bin lid", "matches": "S3", "body": "Clear thumb print on the inside of the shredder bin lid. Compare against the 3 suspect print cards." },
+    { "id": "E09", "role": "forensic", "tool": "evidence_exam", "kind": "photo", "title": "Reassembled shred strips", "body": "Partial page: 'PAYROLL APPROVAL - EMP: G. TAVISH - APPROVED: D.P.' Signed in green ink." },
+    { "id": "E10", "role": "forensic", "tool": "lab_request", "kind": "lab", "title": "Lab: ink on Tavish timesheet", "delay_s": 45, "body": "Green gel ink, brand 'Executive Envy'. The supply closet log shows only one person orders this pen." },
+    { "id": "E11", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness: Rosa, cleaning crew", "timestamp": "19:30", "body": "The manager's car was in the lot around 7:30. Space 3. It has a bumper sticker that says 'I'd rather be grilling'." },
+    { "id": "E12", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness: Lucky Clover Casino bartender", "timestamp": "18:00", "body": "Theo? He was here from 6 p.m. to close. Lost his car keys in a bet. Then won them back. Then lost them again." },
+    { "id": "E13", "role": "field", "tool": "location_map", "kind": "map", "title": "Town map and parking chart", "body": "Parking: space 1 Linda Crane, space 2 Theo Marsh, space 3 Doug Pruitt. Residences: 14 Elm Street = Pruitt residence. No 'Tavish' at any town address." },
+    { "id": "E14", "role": "field", "tool": "scene_photos", "kind": "photo", "title": "Scene photo: accounting office", "body": "Overflowing shredder, payroll binder rings empty on the floor, a green pen under the desk." }
+  ],
+  "contradictions": [
+    { "a": "E03", "b": "E04", "kind": "lie", "note": "Doug says he left at 17:00 and never came back; badge 203 re-entered at 19:12." },
+    { "a": "E03", "b": "E09", "kind": "lie", "note": "Doug says he can't use payroll; the shredded approval is initialed D.P." },
+    { "a": "E02", "b": "E12", "kind": "red_herring", "note": "Theo lied about working late to hide that he was gambling." }
+  ],
+  "key_links": [
+    { "a": "E03", "b": "E04", "type": "contradicts" },
+    { "a": "E05", "b": "E06", "type": "supports" },
+    { "a": "E05", "b": "E13", "type": "linked" }
+  ],
+  "handoffs": [
+    { "from": "intel", "to": "lead", "clue": "Badge 203 means nothing until Lead says it's Doug's." },
+    { "from": "intel", "to": "field", "clue": "The Tavish account's address only matters once Field reads 14 Elm St = Pruitt residence." },
+    { "from": "forensic", "to": "field", "clue": "Green ink on the approval plus the green pen in the scene photo." }
+  ],
+  "phone_tips": [
+    "Hi, this is the Elm Street mail carrier. I keep delivering bank letters for a 'Gus Tavish' to the Pruitt house. Nobody named Gus lives there. There's a dog named Gus, though.",
+    "Rollin' Kitchens here, calling for Mr. Pruitt about the hot dog grill upgrade. Oh, wrong number? Sorry. Tell him the relish dispenser is in."
+  ]
+}

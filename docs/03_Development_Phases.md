@@ -1,0 +1,174 @@
+# Development Phases and Tasks
+
+Version 0.2 · 2026-12-18 · Josh's answers applied
+
+Each phase ends with something **playable** and a clear exit test. Task ids (P2-04) are meant to become GitHub issues. Owner: **C** = Claude Code, **J** = Josh, **C+J** = Claude builds, Josh reviews or tests. Size: S (under half a day of agent work), M (about a day), L (several days).
+
+Order rationale: networking and the session state machine come first because everything else replicates through them. The board comes after the basic investigation loop so it is built against real case data. Art comes late, on top of working greybox.
+
+---
+
+## Phase 0: Pre-production and setup
+
+**Exit test:** repo builds an empty Godot project, Claude Code can run it through Godot MCP, Blender MCP produces and exports one prop, and all 5 cases survived one paper playtest.
+
+| ID | Task | Owner | Size |
+|---|---|---|---|
+| P0-01 | ~~Answer the open questions doc~~ Done 2026-12-17 | J | S |
+| P0-02 | Install Godot 4.8, Blender, Blender Lab MCP add-on, Git + LFS, Node (pipeline doc section 2) | J | S |
+| P0-03 | Create private GitHub repo and attach it to the project | C | S |
+| P0-04 | Scaffold repo layout, `.gitattributes` (LFS), `.gitignore`, `CLAUDE.md`, copy docs | C | S |
+| P0-05 | Add Godot MCP to Claude Code and verify run + error capture | C+J | S |
+| P0-06 | Install GUT; add first test that runs `validate_cases` logic in GDScript | C | S |
+| P0-07 | Write `art/scripts/nkta_helpers.py` (palette material, swatch UVs, bevel, export) and the palette files | C | S |
+| P0-08 | Blender MCP smoke test: generate `PROP_Mug`, render thumbnail, export, import in Godot | C+J | S |
+| P0-09 | Paper playtest cases 001 to 005 with 3 to 4 friends; log stuck points | J | M |
+| P0-10 | Fix case logic from paper playtest notes; re-validate | C | S |
+
+## Phase 1: Networked office sandbox
+
+**Exit test:** 4 instances join one host by IP, walk around a greybox office, pick up and throw props, sit in chairs, and see each other do it smoothly at 150 ms simulated latency.
+
+| ID | Task | Owner | Size |
+|---|---|---|---|
+| P1-01 | `NetworkSession` autoload: host/join via ENet, peer list, player names, disconnect handling | C | M |
+| P1-02 | Main menu (minimal): Host, Join (IP field), Name, Quit. Three buttons + a field | C | S |
+| P1-03 | Session state machine on host (`LOBBY, VOTE, REVEAL, BRIEFING, INVESTIGATION, RESULTS`), replicated enum, state-change signals | C | M |
+| P1-04 | Greybox office scene at final dimensions with all stations, island, board wall, Supervisor's office | C | M |
+| P1-05 | Third-person character controller: walk, run, camera, collision, interact raycast with prompt | C | M |
+| P1-06 | Player replication: MultiplayerSynchronizer for transform + anim state, interpolation | C | M |
+| P1-07 | Interaction framework: `Interactable` base class (prompt text, can_interact, host-validated use) | C | M |
+| P1-08 | Carry system: one item in hand, pick up, drop, throw with physics; host-owned physics props | C | M |
+| P1-09 | Sit in chair / at station (camera snap) | C | S |
+| P1-10 | Ping (Tab): replicated pointing arrow | C | S |
+| P1-11 | 4-instance local test config + latency sim checklist | C | S |
+
+## Phase 2: Lobby loop (customize, pick case, vote, reveal)
+
+**Exit test:** players customize at the mirror, one picks a folder and proposes, all vote Accept, the mugshot reveal plays with correct names and outfits, a stub "investigation" runs 30 s, results show, everyone is back in the lobby and the case appears on the Case Wall.
+
+| ID | Task | Owner | Size |
+|---|---|---|---|
+| P2-01 | Scripted low-poly character: `CHAR_Base` + simple armature + 3 hats, 3 outfits, 3 accessories as swappable meshes (Blender Python) | C | M |
+| P2-02 | Customization data model + replication + local persistence (`user://profile.json`) | C | S |
+| P2-03 | Wardrobe mirror interaction: camera swing, 3 categories × 3 items, skin tone, hair color; locked outside LOBBY | C | M |
+| P2-04 | Case loader: read `data/cases/*.json`, expose folder summaries to all, full case host-only | C | M |
+| P2-05 | Central island with 5 physical folders; pick up opens folder UI (name, stars, time, type, special, lock) | C | M |
+| P2-06 | Propose + vote: stamp animation, Accept/Decline prompt for all, unanimous rule, 30 s timeout, sad trombone | C | M |
+| P2-07 | Reputation store (host saves `user://agency.json`), locked folders, dev `unlock_all` | C | S |
+| P2-08 | Role claiming at desks in the lobby (name tags), random tie-break, combined roles for 2/3 players, 15 s switch window in briefing, rank + tagline pools | C | M |
+| P2-09 | Mugshot reveal: off-screen reveal stage, per-player camera shot, halftone + action-line shader, bold text, 3 random reveal anims (placeholders), group panel, hold-to-skip rule | C | L |
+| P2-10 | Briefing overlay (animated case document, 20 s) + role swap window | C | M |
+| P2-11 | Results overlay stub + return to LOBBY, folder flies to Case Wall | C | M |
+| P2-12 | Case Wall: frames from `agency.json` (number, title, stamp, names, score) | C | S |
+| P2-13 | Playtest the loop 3 times in a row without restarting | J | S |
+| P2-14 | Proximity voice v1: mic capture, Opus encode, host relay, `AudioStreamPlayer3D` on heads, 4 m to 18 m falloff, push-to-talk option | C | L |
+
+## Phase 3: Investigation core (stations, printer, accusation)
+
+**Exit test:** with 2, 3 and 4 players, each player sees only their role's evidence, can print findings (paper budget enforced), carry sheets, and the Lead can submit an accusation that scores correctly and archives the case. Case 001 is solvable by voice alone.
+
+| ID | Task | Owner | Size |
+|---|---|---|---|
+| P3-01 | Private evidence distribution: host sends each peer only its roles' items via targeted RPC. Test that clients never hold other roles' data or the solution | C | M |
+| P3-02 | Workstation UI shell: 3 tool tabs, document viewer, Print button, paper budget counter | C | M |
+| P3-03 | Lead tools: Suspect Files viewer, Theory Card writer (prints free), Accusation Form (3 × 3 shuffled, one shot, hold-to-confirm, "FINAL ANSWER?" banner for all) | C | M |
+| P3-04 | Forensic tools: Print Compare mini-game (pick 1 of 3 cards, then reveal), Evidence Exam viewer with zoom, Lab Request with 45 s timer and auto-print | C | L |
+| P3-05 | Intel tools: three log/record viewers with search highlight | C | M |
+| P3-06 | Field tools: witness statements, scene photo viewer with zoom, location map | C | M |
+| P3-07 | Document generator: render an evidence item to a paper texture (title, excerpt, photo placeholder, timestamp) | C | M |
+| P3-08 | Printer: host queue, print time 3 s per page, sheets eject as physical carryable items | C | M |
+| P3-09 | Briefing freebies: victim card, 3 suspect mugshots, location card spawn on island | C | S |
+| P3-10 | Investigation timer (host-authoritative), HUD, timeout → Case Failed | C | S |
+| P3-11 | Scoring + reputation per design section 11 (win needs Who + How + Why); results screen shows which of the three were right, key links found/missed, Gold Badge at 90+ | C | M |
+| P3-12 | Newspaper headline transition | C | S |
+| P3-13 | Wardrobe lock + "No changing during work hours!" line | C | S |
+| P3-14 | Playtest cases 001 and 002 in greybox with 2 and 4 players | J | S |
+
+## Phase 4: The Investigation Board
+
+**Exit test:** a 4-player team builds a board with 15+ items and 10+ strings without desync; contradictions flag correctly for every pair in cases 001 to 005; the board snapshot appears on results and on the Case Wall.
+
+| ID | Task | Owner | Size |
+|---|---|---|---|
+| P4-01 | Board data model on host: items (id, evidence ref, position, zone), strings (a, b, type), notes; delta RPCs + late-join full sync | C | M |
+| P4-02 | Board close-up camera mode, per-player colored hand cursors (replicated) | C | M |
+| P4-03 | Place + auto-tack with "thunk" (sound + squash anim), drag to rearrange, right-click unpin to hand | C | M |
+| P4-04 | String tool: drag item to item, 3-option radial (Supports / Contradicts / Linked), sagging rope mesh with tacks | C | L |
+| P4-05 | Sticky notes on items and strings (60-char text, replicated) | C | S |
+| P4-06 | Zones + time ruler from case `timeline`; timestamp snapping in Timeline zone | C | M |
+| P4-07 | Contradiction check on host: any string between a listed pair → "?!" glow for everyone (never reveals which side lies). Disabled for 3-star cases | C | S |
+| P4-08 | Theory cards: pin, strings count as support/contradict, Lead's rubber stamp with 3 statuses | C | M |
+| P4-09 | Key-link scoring hook | C | S |
+| P4-10 | Board snapshot (SubViewport render) for results + Case Wall frame thumbnail | C | M |
+| P4-11 | Board clear animation on return to lobby; lobby "doodle mode" board that resets | C | S |
+| P4-12 | Concurrency tests: 4 players dragging/stringing the same items at once | C | S |
+| P4-13 | Playtest cases 003 and 004; judge board feel (is it fun to pin and string?) | J | S |
+
+## Phase 5: Distractions and a living office
+
+**Exit test:** in a 15-minute case, each player gets 2 to 4 individual distractions and the team gets one Fire Drill; playtesters describe at least one "chaos story" moment.
+
+| ID | Task | Owner | Size |
+|---|---|---|---|
+| P5-01 | Distraction director on host: cadence 60 to 120 s, per-player cooldown 60 s, team event at 60% of timer | C | M |
+| P5-02 | Printer Jam: red light, blocked queue, open panel + mash E 3 s, second player halves it | C | M |
+| P5-03 | Ringing Phone: ring + voice muffling near the phone, Supervisor names a player, answer → private tip-off audio/text (1 in 3) or joke call | C | M |
+| P5-04 | Fire Drill: alarm, sprinkler particles, 20 s to reach assembly point, stations locked 25 s, paper penalty | C | M |
+| P5-05 | Coffee machine: 5 s brew, "Caffeinated" 3 min (instant jam fix, +10% speed), steam VFX | C | S |
+| P5-06 | Supervisor intercom: speaker prop, barks for paper budget, phone, fire drill; locked office door gag | C | S |
+| P5-07 | Lobby fun pass: throwables sounds, chair spin, prank phone, silly cover-page print | C | S |
+| P5-08 | Playtest case 005 (hardest) with full distractions | J | S |
+| P5-09 | Office ghosts for late joiners: ghost spawn during investigation, hear-only voice, no evidence data, Possess / Rattle / Flicker with cooldowns, become a player on return to lobby | C | M |
+
+## Phase 6: Art, audio, Steam and voice
+
+**Exit test:** the slice looks like the target art style in every room and screen, runs at 60 fps at 1080p on a GTX 1060-class GPU, and friends can join through a Steam invite with in-game voice.
+
+| ID | Task | Owner | Size |
+|---|---|---|---|
+| P6-01 | Toon shader (2-band + rim) and inverted-hull outline material | C | M |
+| P6-02 | Generate all slice props with Blender MCP (pipeline section 6), review contact sheets | C+J | L |
+| P6-03 | Character polish pass on the scripted mockup: silhouette, weights, face decals | J | M |
+| P6-04 | Cosmetics on final rig: 3 hats, 3 outfits, 3 accessories | C+J | M |
+| P6-05 | Animation set: Claude scripts first-pass clips, Josh polishes key ones (pipeline section 7) | C+J | L |
+| P6-06 | Office lighting, set dressing, comedic details (motivational posters, sad plant, label maker chaos) | C+J | M |
+| P6-07 | Reveal sequence final: real anims, SFX stingers, typography | C | M |
+| P6-08 | Audio: SFX set (thunk, string twang, stamp, printer, phone, alarm), lobby music loop, investigation tension loop | C+J | M |
+| P6-09 | GodotSteam + SteamMultiplayerPeer: lobbies, invites, join-in-progress to LOBBY only | C | L |
+| P6-10 | Move proximity voice transport onto Steam voice when running through Steam | C | M |
+| P6-11 | Performance pass: profile, batch, occlusion, target met | C | M |
+| P6-12 | **[J]** Steamworks partner account + app ID (needed for P6-09 beyond test app 480) | J | S |
+
+## Phase 7: Vertical slice playtest and tuning
+
+**Exit test (= slice complete):** 3 external groups play all 5 cases in one session, 70%+ of cases end in a solve, and the "would you play again" answer is yes from most players.
+
+| ID | Task | Owner | Size |
+|---|---|---|---|
+| P7-01 | Playtest build export (Windows) + short tester guide | C | S |
+| P7-02 | Run 3 external group sessions; collect playtest logs and survey | J | M |
+| P7-03 | Analyze logs: solve rate, time, prints used, stuck points per case | C | S |
+| P7-04 | Tune: timers, paper budget, distraction cadence, case clues | C+J | M |
+| P7-05 | Bug bash and crash fixes | C | M |
+| P7-06 | Slice retrospective and content roadmap update | C+J | S |
+
+---
+
+## After the slice: content phases (systems already exist)
+
+| Phase | Content |
+|---|---|
+| C1 | Cases 006 to 015, special conditions library, more phone tips |
+| C2 | Roles 5 and 6 (Records Clerk with filing cabinets, Phone Desk), 5 to 6 player balancing |
+| C3 | More distractions (coffee spill, power outage, computer crash, delivery, filing disaster, supervisor visit, broken coffee machine) |
+| C4 | Cosmetics expansion, body types, hairstyles, more reveal animations |
+| C5 | Office growth: rooms and furniture unlocked by reputation, bigger board |
+| C6 | Procedural case variations (swap culprit, shuffle red herrings, rename suspects) on top of handcrafted templates |
+| C7 | Controller support, accessibility, localization, Steam achievements |
+
+## Critical path
+
+P0-03 → P0-04 → P1-01 → P1-03 → P2-04 → P3-01 → P3-02 → P3-08 → P4-01 → P4-04 → P5-01 → P7
+
+The two biggest risks are **board feel** (P4-03, P4-04: if pinning and stringing isn't satisfying, the signature mechanic fails) and **case clarity** (paper playtests in P0-09 de-risk this cheaply). Prototype P4-03 and P4-04 as a single-player toy in Phase 1 spare time if possible.

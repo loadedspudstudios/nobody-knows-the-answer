@@ -1,0 +1,74 @@
+{
+  "id": "case_06",
+  "number": "006",
+  "title": "Where Is Mittens?",
+  "type": "Missing Cat",
+  "difficulty": 1,
+  "est_minutes": 10,
+  "timer_seconds": 720,
+  "special_condition": "Everyone is lying about something. None of it is serious. Except one thing.",
+  "unlock_reputation": 0,
+  "timeline": { "start": "06:00", "end": "10:00" },
+  "briefing": {
+    "summary": "Mittens, an orange tabby of considerable size and zero loyalty, has vanished from Maple Court. The Hendersons have offered a $50 reward. The Supervisor has called this 'the most important case this agency will ever take'. It is his cat's cousin.",
+    "victim": "Mittens, 7, orange tabby, on a diet",
+    "location": "Maple Court cul-de-sac",
+    "time_window": "Last seen 07:00 asleep on a car hood. Reported missing 09:00."
+  },
+  "suspects": [
+    { "id": "S1", "name": "Kevin Pham", "occupation": "Age 9. Paperboy. Founder of Kev's Pet Finders", "id_tag": "Paper route 3", "look": "Oversized bike helmet, business-card lanyard, red wagon" },
+    { "id": "S2", "name": "Dennis Trout", "occupation": "HOA president, author of 212 rules", "id_tag": "Car: silver sedan", "look": "Polo tucked into khakis, clipboard, whistle" },
+    { "id": "S3", "name": "Barb Kowalski", "occupation": "Retired neighbor, 'not a cat lady'", "id_tag": "House 4", "look": "Cat-print cardigan, cat earrings, cat tote bag" }
+  ],
+  "methods": [
+    { "id": "M1", "label": "Lured her into a wagon with tuna" },
+    { "id": "M2", "label": "Trapped her in a garage under a cardboard box" },
+    { "id": "M3", "label": "Shooed her into a moving truck" }
+  ],
+  "motives": [
+    { "id": "W1", "label": "'Find' her later and collect the reward" },
+    { "id": "W2", "label": "Stop her sleeping on a car hood" },
+    { "id": "W3", "label": "Keep her as a secret pet" }
+  ],
+  "solution": {
+    "who": "S1", "how": "M1", "why": "W1",
+    "explanation": "Kev's Pet Finders has a 100% success rate because Kevin hides the pets first. At 07:40 he lured Mittens into his red wagon with a can of tuna, parked her in his tree house with a cushion and more tuna, and planned to 'find' her once the reward went up. He'd already logged her as '$50 pending' before the poster existed."
+  },
+  "evidence": [
+    { "id": "E01", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Statement: Kevin Pham", "about": ["S1"], "body": "I was delivering newspapers all morning, like a professional. Mittens? Who's Mittens? Anyway, here is my business card. Kev's Pet Finders. 100% success rate." },
+    { "id": "E02", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Statement: Dennis Trout", "about": ["S2"], "body": "I was home all morning. I did NOT wash my car. Washing cars before 10 a.m. is a violation of HOA rule 14b, which I wrote, and which I love." },
+    { "id": "E03", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Statement: Barb Kowalski", "about": ["S3"], "body": "I haven't seen Mittens in weeks. I certainly don't feed her. She's on a diet. I respect that. I respect the Hendersons. I respect diets." },
+    { "id": "E04", "role": "intel", "tool": "access_logs", "kind": "log", "title": "Doorbell camera, house 2", "timestamp": "07:42", "body": "07:00 orange cat asleep on silver sedan hood\n07:38 silver sedan leaves (cat jumps off)\n07:42 small child pulls a red wagon past, blanket over the top. Audio: the wagon meows\n09:15 same child runs past with newspapers" },
+    { "id": "E05", "role": "intel", "tool": "access_logs", "kind": "log", "title": "Sudsy's Car Wash loyalty card", "timestamp": "07:45", "body": "Card holder: D. Trout. Visits: every Saturday 07:45. Package: 'Ultimate Shine + Undercarriage + Secret Wax'." },
+    { "id": "E06", "role": "intel", "tool": "money_records", "kind": "record", "title": "Kev's Pet Finders ledger (from piggy bank)", "body": "Garcia dog: FOUND! +$40\nPemberton parrot: FOUND! +$25\nMittens: $50 pending (written in crayon, dated Saturday 07:50)" },
+    { "id": "E07", "role": "intel", "tool": "money_records", "kind": "record", "title": "Pet store receipts: B. Kowalski", "body": "Every week: 40 cans of Gourmet Salmon Supreme cat food. Barb does not own a cat." },
+    { "id": "E08", "role": "intel", "tool": "comms_logs", "kind": "post", "title": "Maple Court neighborhood app", "timestamp": "09:30", "body": "09:30 Hendersons: 'MITTENS IS MISSING. $50 reward. She is on a diet, do not feed her.'\n09:34 Kevin Pham: 'Lost a cat? Kev's Pet Finders can find ANY pet. Rates negotiable.'" },
+    { "id": "E09", "role": "forensic", "tool": "print_compare", "kind": "print", "title": "Prints on tuna can under the hedge", "matches": "S1", "body": "Small, sticky prints on an empty tuna can found under the Hendersons' hedge. Compare against the 3 suspect print cards." },
+    { "id": "E10", "role": "forensic", "tool": "evidence_exam", "kind": "photo", "title": "Red wagon (Pham driveway)", "body": "A blanket covered in orange fur. A faint smell of tuna. A sticker: 'Kev's Pet Finders Official Vehicle'." },
+    { "id": "E11", "role": "forensic", "tool": "lab_request", "kind": "lab", "title": "Lab: fur from the wagon blanket", "delay_s": 45, "body": "Orange tabby fur. Matches the fur sample the Hendersons provided from Mittens's favorite (and only permitted) cushion." },
+    { "id": "E12", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness: Mrs. Ono, paper route 3 customer", "timestamp": "09:15", "body": "My paper always comes at 7 o'clock. Today it came at 9:15. The boy was out of breath and smelled strongly of tuna." },
+    { "id": "E13", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness: Lily Henderson, age 6", "body": "Mittens sleeps on Mr. Trout's car every morning. Mr. Trout yells 'SHOO' but she does not shoo. Also Miss Barb gives her fish when Mom isn't looking." },
+    { "id": "E14", "role": "field", "tool": "scene_photos", "kind": "photo", "title": "Scene photos: Maple Court", "body": "Empty tuna can under the Henderson hedge. Thin wagon-wheel tracks in the dew leading toward the Pham house. A tree house in the Pham backyard with a 'NO GROWNUPS' sign." },
+    { "id": "E15", "role": "field", "tool": "location_map", "kind": "map", "title": "Maple Court map", "body": "House 1 Hendersons, house 2 Trout, house 3 Pham (backyard tree house), house 4 Kowalski. Paper route 3 starts at house 1 at 07:00." }
+  ],
+  "contradictions": [
+    { "a": "E01", "b": "E12", "kind": "lie", "note": "Kevin says he was delivering papers all morning; his route was two hours late." },
+    { "a": "E01", "b": "E06", "kind": "lie", "note": "Kevin says 'Who's Mittens?' but logged her as $50 pending at 07:50, before the reward was posted at 09:30." },
+    { "a": "E02", "b": "E05", "kind": "red_herring", "note": "Dennis broke his own HOA rule by washing his car at 07:45. Embarrassing, not criminal." },
+    { "a": "E03", "b": "E07", "kind": "red_herring", "note": "Barb secretly feeds Mittens. A diet crime, not a catnapping." }
+  ],
+  "key_links": [
+    { "a": "E09", "b": "E01", "type": "supports" },
+    { "a": "E04", "b": "E11", "type": "supports" },
+    { "a": "E06", "b": "E08", "type": "linked" }
+  ],
+  "handoffs": [
+    { "from": "intel", "to": "forensic", "clue": "The meowing red wagon on camera matches the furry wagon Forensic is examining." },
+    { "from": "intel", "to": "lead", "clue": "The ledger's '$50 pending' at 07:50 only lands once Lead reads Kevin's 'Who's Mittens?'." },
+    { "from": "field", "to": "intel", "clue": "Mrs. Ono's late paper plus the 07:38 car leaving explains the window: Dennis was at the car wash, not the cat." }
+  ],
+  "phone_tips": [
+    "Hello? This is Barb. I may have been feeding Mittens. Daily. Twice. But I haven't seen her since Friday, and I'm worried sick, and I have 40 cans of salmon and nobody to give them to.",
+    "Hi, is this the agency? This is the tree house. I mean, this is NOT the tree house. There's no cat in here. Meow. That was me. Bye."
+  ]
+}
