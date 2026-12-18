@@ -91,7 +91,7 @@ Physics props (stapler, mugs, paper balls, rubber duck) can be picked up and thr
 
 ## 5. Players and controls
 
-Third-person over-the-shoulder camera, switching to a fixed close-up when seated at a workstation or standing at the board.
+First-person camera (changed from third-person after the Phase 1 playtest). Your own body is hidden from your own view but still casts a shadow; other players see your full character and where you're looking. Held items float in the lower right of your view. Workstations and the board switch to a fixed close-up. Your outfit is seen by others, in the wardrobe mirror, and in the mugshot reveal.
 
 | Input (KB/M) | Action |
 |---|---|
