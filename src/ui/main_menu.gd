@@ -92,6 +92,7 @@ func _load_profile() -> void:
 	if data is Dictionary:
 		Net.local_profile["name"] = Net._clean_name(str((data as Dictionary).get("name", "Intern")))
 		Net.local_profile["cosmetics"] = Net._clean_cosmetics((data as Dictionary).get("cosmetics", {}))
+		Net.local_profile["voice_mode"] = clampi(int((data as Dictionary).get("voice_mode", 0)), 0, 2)
 
 
 func _save_profile() -> void:

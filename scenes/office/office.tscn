@@ -1,9 +1,10 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://src/office/office.gd" id="1_office"]
 [ext_resource type="Script" path="res://src/ui/hud.gd" id="2_hud"]
 [ext_resource type="Script" path="res://src/case/director.gd" id="3_director"]
 [ext_resource type="Script" path="res://src/ui/lobby_ui.gd" id="4_lobby_ui"]
+[ext_resource type="Script" path="res://src/voice/voice_chat.gd" id="5_voice"]
 
 [node name="Office" type="Node3D"]
 script = ExtResource("1_office")
@@ -16,6 +17,9 @@ spawn_limit = 4
 
 [node name="Director" type="Node" parent="."]
 script = ExtResource("3_director")
+
+[node name="Voice" type="Node" parent="."]
+script = ExtResource("5_voice")
 
 [node name="HUD" type="CanvasLayer" parent="."]
 script = ExtResource("2_hud")
