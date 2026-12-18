@@ -1,7 +1,7 @@
 class_name Agency
 ## P2-07/P2-12: the host's persistent agency (reputation + case history) in user://agency.json.
 
-const PATH: String = "user://agency.json"
+static var path: String = "user://agency.json"  # the autotest swaps in its own file
 const WALL_SIZE: int = 10
 
 var reputation: int = 0
@@ -10,8 +10,8 @@ var history: Array = []  # [{case_id, number, title, solved, score, team, when}]
 
 static func load_or_new() -> Agency:
 	var a := Agency.new()
-	if FileAccess.file_exists(PATH):
-		var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(PATH))
+	if FileAccess.file_exists(path):
+		var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
 		if d is Dictionary:
 			a.reputation = int((d as Dictionary).get("reputation", 0))
 			a.history = (d as Dictionary).get("history", [])
@@ -19,16 +19,16 @@ static func load_or_new() -> Agency:
 
 
 func save() -> void:
-	var f := FileAccess.open(PATH, FileAccess.WRITE)
+	var f := FileAccess.open(path, FileAccess.WRITE)
 	if f:
 		f.store_string(JSON.stringify({"reputation": reputation, "history": history}, "  "))
 
 
-func record(case_data: Dictionary, solved: bool, score: int, rep: int, team: Array) -> void:
+func record(case_data: Dictionary, solved: bool, score: int, rep: int, team: Array, gold: bool = false) -> void:
 	reputation += rep
 	history.append({
 		"case_id": case_data["id"], "number": case_data["number"], "title": case_data["title"],
-		"solved": solved, "score": score, "team": team, "when": Time.get_datetime_string_from_system(),
+		"solved": solved, "score": score, "team": team, "gold": gold, "when": Time.get_datetime_string_from_system(),
 	})
 	save()
 

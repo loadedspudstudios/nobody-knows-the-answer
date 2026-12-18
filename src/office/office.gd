@@ -28,6 +28,7 @@ func _ready() -> void:
 	_build_fixtures()
 	_build_props()
 	spawner.spawn_function = _spawn_player
+	($SheetSpawner as MultiplayerSpawner).spawn_function = func(d: Dictionary) -> Node: return Sheet.make_sheet(d)
 	Net.player_added.connect(_on_player_added)
 	Net.player_removed.connect(_on_player_removed)
 	director.catalog_changed.connect(_refresh_folders)
@@ -62,7 +63,7 @@ func _refresh_wall() -> void:
 		var l := _wall_labels[i]
 		if i < recent.size():
 			var h: Dictionary = recent[i]
-			l.text = "#%s\n%s\n%s" % [h["number"], h["title"], "SOLVED" if h["solved"] else "UNSOLVED"]
+			l.text = "#%s\n%s\n%s%s" % [h["number"], h["title"], "SOLVED" if h["solved"] else "UNSOLVED", "\n★ GOLD ★" if h.get("gold", false) else ""]
 			l.modulate = Palette.COLORS["charcoal"]
 		else:
 			l.text = "(your\nnext case)"

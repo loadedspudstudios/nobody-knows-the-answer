@@ -49,6 +49,11 @@ func refresh() -> void:
 
 
 func get_prompt(player: Player) -> String:
+	if Session.state == Session.State.INVESTIGATION:
+		var d := _director()
+		if d and role in d.roles.get(player.peer_id, []):
+			return "[E] Use %s" % Roles.STATIONS[role]
+		return "%s (not your station)" % Roles.STATIONS[role]
 	if Session.state != Session.State.LOBBY:
 		return "%s computer" % Roles.NAMES[role]
 	if player.peer_id in claimants():
@@ -58,5 +63,17 @@ func get_prompt(player: Player) -> String:
 
 func host_interact(player: Player) -> void:
 	var d := _director()
-	if d:
-		d.host_claim(player.peer_id, role)
+	if d == null:
+		return
+	if Session.state == Session.State.INVESTIGATION:
+		if role in d.roles.get(player.peer_id, []):
+			_open_station.rpc_id(player.peer_id)
+		return
+	d.host_claim(player.peer_id, role)
+
+
+@rpc("authority", "call_local", "reliable")
+func _open_station() -> void:
+	var ui := get_tree().current_scene.get_node_or_null("StationUI")
+	if ui:
+		ui.call("open", role)

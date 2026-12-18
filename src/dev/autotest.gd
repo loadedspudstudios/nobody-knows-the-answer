@@ -143,7 +143,24 @@ func _run_host_loop() -> void:
 		swapped = swapped or d.roles[id] != roles_before[id]
 	_host_checks["briefing_role_swap"] = swapped
 	_host_checks["briefing_to_investigation"] = await _await_state(Session.State.INVESTIGATION, 5.0)
-	_host_checks["investigation_to_results"] = await _await_state(Session.State.RESULTS, 5.0)
+	var inv := get_tree().current_scene.get_node("Investigation") as Investigation
+	var private_ok := true
+	for peer: int in inv.sent_ids:
+		for eid: String in inv.sent_ids[peer]:
+			var e: Dictionary = inv._by_id[eid]
+			private_ok = private_ok and e["role"] in d.roles.get(peer, [])
+		var expected := 0
+		for e: Dictionary in d._current["evidence"]:
+			if e["role"] in d.roles.get(peer, []):
+				expected += 1
+		private_ok = private_ok and (inv.sent_ids[peer] as Array).size() == expected
+	_host_checks["evidence_sent_only_to_role_holders"] = private_ok
+	await _wait(0.5)
+	_host_checks["freebies_on_island"] = get_tree().get_nodes_in_group("sheets").size() >= 5
+	_host_checks["investigation_times_out_to_results"] = await _await_state(Session.State.RESULTS, 18.0)
+	var res: Dictionary = (get_tree().current_scene.get_node("LobbyUI").get("last_result") as Dictionary)
+	_host_checks["timeout_is_a_failed_case"] = res.get("solved", true) == false
+	_host_checks["paper_enforced"] = inv.paper.values().min() >= 0
 	_host_checks["case_recorded"] = d._agency.history.size() == history_before + 1
 	d.request_continue()
 	_host_checks["results_to_lobby"] = await _await_state(Session.State.LOBBY, 5.0)
@@ -155,7 +172,28 @@ func _run_host_loop() -> void:
 	_host_checks["second_reveal_skippable"] = d._current.get("skippable", false) == true
 	d.request_skip()
 	_host_checks["unanimous_skip_to_briefing"] = await _await_state(Session.State.BRIEFING, 0.25 * Net.players.size() + 0.25)
-	await _await_state(Session.State.RESULTS, 8.0)
+	await _await_state(Session.State.INVESTIGATION, 6.0)
+	# The host is the Lead this time (claims persist). Try a cancelled hold, then the right answer.
+	await _wait(0.3)
+	_host_checks["lead_got_shuffled_options"] = (inv.accusation_options.get("who", []) as Array).size() == 3
+	var opts_text := JSON.stringify(inv.accusation_options)
+	_host_checks["options_hide_case_ids"] = not (opts_text.contains("\"S1\"") or opts_text.contains("\"M1\"") or opts_text.contains("\"W1\""))
+	var sol: Dictionary = d._current["solution"]
+	var picks := {}
+	for field: String in ["who", "how", "why"]:
+		for token: String in inv._tokens[field]:
+			if inv._tokens[field][token] == sol[field]:
+				picks[field] = token
+	inv.request_final(picks)
+	await _wait(0.5)
+	inv.request_final_cancel()
+	await _wait(3.0)
+	_host_checks["final_answer_cancel_works"] = Session.state == Session.State.INVESTIGATION and not inv.submitted
+	inv.request_final(picks)
+	_host_checks["accusation_submits_after_hold"] = await _await_state(Session.State.RESULTS, 5.0)
+	res = (get_tree().current_scene.get_node("LobbyUI").get("last_result") as Dictionary)
+	_host_checks["correct_accusation_solves"] = res.get("solved", false) == true and int(res.get("score", 0)) >= 60
+	_host_checks["reputation_earned"] = int(res.get("rep", 0)) == int(res.get("score", 0)) / 10 and d._agency.reputation >= 6
 	d.request_continue()
 	await _await_state(Session.State.LOBBY, 5.0)
 	while _loop_reports.size() < _expect - 1 and not _timed_out():
@@ -326,6 +364,9 @@ func _tell_clients_loop() -> void:
 		elif lane == 2:
 			d.request_swap.rpc_id(1, _peer_with_lane(1)))
 	d.investigation_started.connect(func(_s: float) -> void:
+		_investigations += 1
+		if _investigations == 1:
+			_client_investigate()
 		var hat2: Dictionary = Net.players[me]["cosmetics"].duplicate()
 		hat2["hat"] = 0
 		d.request_cosmetics.rpc_id(1, hat2)
@@ -347,6 +388,57 @@ func _tell_clients_loop() -> void:
 			_lr["back_in_lobby"] = Session.state == Session.State.LOBBY
 			_log("loop report: %s" % _lr)
 			_loop_report.rpc_id(1, _lr))
+
+
+var _investigations: int = 0
+
+
+func _client_investigate() -> void:
+	## Phase 3 checks from a client's seat: private evidence, sanitizing, paper budget, compare, lab.
+	var d := get_tree().current_scene.get_node("Director") as Director
+	var inv := get_tree().current_scene.get_node("Investigation") as Investigation
+	var mine: Array = d.my_roles()
+	var only_mine := not inv.evidence.is_empty()
+	var clean := true
+	for e: Dictionary in inv.evidence:
+		only_mine = only_mine and e["role"] in mine
+		clean = clean and not (e.has("matches") or e.has("about") or e.has("delay_s"))
+		if e["kind"] == "lab":
+			clean = clean and str(e["body"]).begins_with("Sample bagged")
+	_lr["evidence_only_my_roles"] = only_mine
+	_lr["evidence_sanitized"] = clean
+	_lr["no_accusation_unless_lead"] = (Roles.LEAD in mine) or inv.accusation_options.is_empty()
+	await _wait(0.6)
+	_lr["sees_freebie_sheets"] = get_tree().get_nodes_in_group("sheets").size() >= 5
+	# Paper budget: try to print the same item 5 times from one role; only 4 may print.
+	var first: Dictionary = {}
+	for e: Dictionary in inv.evidence:
+		if e["kind"] != "lab":
+			first = e
+			break
+	if not first.is_empty():
+		var role: String = first["role"]
+		for i: int in 5:
+			inv.request_print.rpc_id(1, str(first["id"]))
+		await _wait(3.5)  # the shared printer queue serves every player's pages one at a time
+		_lr["paper_budget_enforced"] = int(inv.paper[role]) == 0
+		_lr["prints_became_sheets"] = get_tree().get_nodes_in_group("sheets").filter(func(n: Node) -> bool: return (n as Sheet).data.get("eid", "") == first["id"]).size() == 4
+	# Forensic: print compare finds exactly one match; the lab result comes back and auto-prints.
+	if Roles.FORENSIC in mine:
+		for e: Dictionary in inv.evidence:
+			if e["tool"] == "print_compare":
+				for i: int in inv.suspects.size():
+					inv.request_compare.rpc_id(1, str(e["id"]), i)
+				await _wait(0.5)
+				_lr["print_compare_one_match"] = (inv.compares.get(e["id"], {}) as Dictionary).values().count(true) == 1
+				break
+		for e: Dictionary in inv.evidence:
+			if e["kind"] == "lab":
+				inv.request_lab.rpc_id(1, str(e["id"]))
+				await _wait(3.5)
+				_lr["lab_result_returned"] = inv.labs.get(e["id"], {}).get("state", "") == "done" and not str(inv.evidence.filter(func(x: Dictionary) -> bool: return x["id"] == e["id"])[0]["body"]).begins_with("Sample bagged")
+				_lr["lab_result_auto_printed"] = get_tree().get_nodes_in_group("sheets").any(func(n: Node) -> bool: return (n as Sheet).data.get("eid", "") == e["id"])
+				break
 
 
 func _peer_with_lane(lane: int) -> int:
@@ -395,7 +487,7 @@ func _loop_shots(prefix: String) -> void:
 	var ui := get_tree().current_scene.get_node("LobbyUI")
 	var p := Player.find(get_tree(), multiplayer.get_unique_id())
 	p.request_release.rpc_id(1, Vector3.FORWARD, false)
-	d._t = {"panel": 1.2, "group": 1.5, "briefing": 3.0, "swap": 2.0, "investigation": 1.0, "results": 6.0}
+	d._t = {"panel": 1.2, "group": 1.5, "briefing": 3.0, "swap": 2.0, "investigation": 40.0, "results": 6.0}
 	ui.call("open_folder", d.catalog[5])
 	await _wait(0.4)
 	await _snap(prefix + "_folder.png")
@@ -416,7 +508,61 @@ func _loop_shots(prefix: String) -> void:
 	await _await_state(Session.State.BRIEFING, 4.0)
 	await _wait(0.4)
 	await _snap(prefix + "_briefing.png")
+	await _await_state(Session.State.INVESTIGATION, 5.0)
+	await _wait(0.5)
+	var station := get_tree().current_scene.get_node("StationUI")
+	station.call("open", Roles.INTEL)
+	await _wait(0.2)
+	station.call("_show_tool", "access_logs")
+	station.set("_search", "07:")
+	station.call("_refresh_viewer")
+	await _wait(0.3)
+	await _snap(prefix + "_station_intel.png")
+	var inv := get_tree().current_scene.get_node("Investigation") as Investigation
+	inv.request_print(str(station.get("_item")["id"]))
+	station.call("close")
+	station.call("open", Roles.FORENSIC)
+	for e: Dictionary in inv.evidence:
+		if e["tool"] == "print_compare":
+			for i: int in 3:
+				inv.request_compare(str(e["id"]), i)
+	await _wait(0.4)
+	await _snap(prefix + "_station_forensic.png")
+	station.call("close")
+	station.call("open", Roles.LEAD)
+	station.call("_show_tool", "accusation")
+	await _wait(0.3)
+	await _snap(prefix + "_station_accusation.png")
+	station.call("close")
+	await _wait(3.5)
+	p.global_position = Vector3(5.6, 0.05, -2.4)
+	p.set("_yaw", -0.6)
+	p.set("_pitch", -0.55)
+	await _wait(0.8)
+	await _snap(prefix + "_printer.png")
+	for n: Node in get_tree().get_nodes_in_group("sheets"):
+		if (n as Sheet).data.get("kind", "") != "mugshot" and (n as Sheet).data.get("kind", "") != "freebie":
+			ui.call("toggle_reader", n)
+			break
+	await _wait(0.3)
+	await _snap(prefix + "_reader.png")
+	ui.call("toggle_reader", null)
+	p.global_position = Vector3(0, 0.05, 1.3)
+	p.set("_yaw", 0.0)
+	p.set("_pitch", -0.7)
+	await _wait(0.5)
+	await _snap(prefix + "_island.png")
+	var sol: Dictionary = d._current["solution"]
+	var picks := {}
+	for field: String in ["who", "how", "why"]:
+		for token: String in inv._tokens[field]:
+			if inv._tokens[field][token] == (sol[field] if field != "why" else "W3"):
+				picks[field] = token
+	inv.request_final(picks)
+	await _wait(1.0)
+	await _snap(prefix + "_final.png")
 	await _await_state(Session.State.RESULTS, 6.0)
+	await _wait(1.0)
 	await _wait(0.4)
 	await _snap(prefix + "_results.png")
 	d.request_continue()

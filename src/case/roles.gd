@@ -18,6 +18,15 @@ const TAGLINES: Dictionary = {
 	FIELD: ["Has Met A Witness Once", "Takes Blurry Photos", "Lost Their Car Keys At A Crime Scene"],
 }
 const RANKS: Array[String] = ["Detective", "Inspector", "Agent"]
+## P3-02: every station has exactly three tools (Rule of Three). [tool id, label].
+const TOOLS: Dictionary = {
+	LEAD: [["suspect_files", "Suspect Files"], ["theory", "Theory Cards"], ["accusation", "Accusation Form"]],
+	FORENSIC: [["print_compare", "Print Compare"], ["evidence_exam", "Evidence Exam"], ["lab_request", "Lab Request"]],
+	INTEL: [["comms_logs", "Phone & Email Logs"], ["money_records", "Bank & Purchase Records"], ["access_logs", "Camera & Keycard Logs"]],
+	FIELD: [["witness_statements", "Witness Statements"], ["scene_photos", "Scene Photos"], ["location_map", "Location Map"]],
+}
+const STATIONS: Dictionary = {LEAD: "Case Desk", FORENSIC: "Lab Bench", INTEL: "Intel Computer", FIELD: "Field Desk"}
+const PAPER_PER_ROLE: int = 4
 
 
 static func slots_for(player_count: int) -> Array:

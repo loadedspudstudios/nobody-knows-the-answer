@@ -1,0 +1,64 @@
+class_name Sheet
+extends Prop
+## P3-07/P3-08: a printed sheet of paper. Its content is public (printing is how private evidence
+## becomes shared). Every peer renders the page to a texture locally from the replicated data.
+
+const SIZE: Vector2 = Vector2(0.21, 0.297)
+const TEX_SIZE: Vector2i = Vector2i(420, 594)
+
+var data: Dictionary = {}
+var _mesh: MeshInstance3D
+
+
+static func make_sheet(d: Dictionary) -> Sheet:
+	var shape := BoxShape3D.new()
+	shape.size = Vector3(SIZE.x, 0.01, SIZE.y)
+	var visual := Node3D.new()
+	var mesh := MeshInstance3D.new()
+	var bm := BoxMesh.new()
+	bm.size = Vector3(SIZE.x, 0.003, SIZE.y)
+	mesh.mesh = bm
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color(0.98, 0.97, 0.93)
+	mat.roughness = 0.95
+	mesh.material_override = mat
+	visual.add_child(mesh)
+	var s := Sheet.new()
+	# Prop.make builds collision, visual and the transform synchronizer; copy its children over.
+	var base := Prop.make(str(d["name"]), "", shape, visual, 0.05)
+	for c: Node in base.get_children():
+		base.remove_child(c)
+		s.add_child(c)
+	base.free()
+	s.name = str(d["name"])
+	s.mass = 0.05
+	s.data = d
+	s.display_name = "sheet: %s" % str(d["title"]).left(32)
+	s._mesh = mesh
+	s.position = d["pos"]
+	s.linear_damp = 1.5
+	s.angular_damp = 3.0
+	return s
+
+
+func _ready() -> void:
+	super._ready()
+	add_to_group("sheets")
+	if multiplayer.is_server() and data.has("vel"):
+		linear_velocity = data["vel"]
+	if DisplayServer.get_name() != "headless":
+		_render.call_deferred()
+
+
+func _render() -> void:
+	var tex := await SheetRenderer.render(self, data)
+	if tex and is_instance_valid(_mesh):
+		var mat := _mesh.material_override as StandardMaterial3D
+		mat.albedo_texture = tex
+		mat.albedo_color = Color.WHITE
+
+
+func get_prompt(player: Player) -> String:
+	if holder_id != 0 or player.is_holding():
+		return ""
+	return "[E] Pick up %s" % display_name
