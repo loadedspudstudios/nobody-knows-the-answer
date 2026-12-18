@@ -12,6 +12,8 @@ signal lab_changed(evidence_id: String)
 signal accusation_options_changed
 signal final_answer(state: String, who_name: String, seconds: float)
 signal printer_changed(queue: int)
+signal digs_changed
+signal dig_result(dig_id: String, index: int, reply: String)
 
 const PRINT_SECONDS: float = 3.0
 const FINAL_HOLD_SECONDS: float = 3.0
@@ -28,6 +30,8 @@ var compares: Dictionary = {}  # evidence_id -> {suspect_index: bool}
 var accusation_options: Dictionary = {}  # "who"|"how"|"why" -> [[token, label] x3] (Lead only)
 var submitted: bool = false
 var suspects: Array = []  # public suspect names, in briefing order
+var digs: Array = []  # P3B: this peer's open minigames, sanitized (labels only, never replies or unlocks)
+var dig_state: Dictionary = {}  # dig_id -> {"replies": {index: reply}, "lock_until_ms": int, "done": bool}
 
 # --- host only ---
 var sent_ids: Dictionary = {}  # peer -> [evidence ids] (autotest checks this)
@@ -42,6 +46,10 @@ var _tokens: Dictionary = {}  # field -> {token: real id}
 var _final: Dictionary = {}  # {peer, picks, until_ms}
 var _rng := RandomNumberGenerator.new()
 var _on_submit: Callable
+var _digs_by_id: Dictionary = {}
+var _dig_host: Dictionary = {}  # dig_id -> {"used": {index: true}, "lock_ms": int, "done": bool, "solved": bool, "open": bool}
+var _unlocked: Dictionary = {}  # evidence_id -> true once a hidden item has been earned
+var _unlock_due: Dictionary = {}  # evidence_id -> [ticks_msec, print?]
 
 
 func _director() -> Director:
@@ -72,23 +80,35 @@ func host_begin(case_data: Dictionary, roles: Dictionary, on_submit: Callable) -
 	for r: String in Roles.ALL:
 		paper[r] = Roles.PAPER_PER_ROLE
 	_build_accusation()
+	_digs_by_id = {}
+	_dig_host = {}
+	_unlocked = {}
+	_unlock_due = {}
+	for g: Dictionary in case_data.get("digs", []):
+		_digs_by_id[g["id"]] = g
+		_dig_host[g["id"]] = {"used": {}, "lock_ms": 0, "done": false, "solved": false, "open": str(g.get("requires", "")) == ""}
 	var names: Array = (case_data["suspects"] as Array).map(func(s: Dictionary) -> String: return s["name"])
 	sent_ids = {}
 	for peer: int in Net.players:
 		var mine: Array = []
 		var held: Array = roles.get(peer, [])
 		for e: Dictionary in case_data["evidence"]:
-			if e["role"] in held:
+			if e["role"] in held and not e.get("hidden", false):
 				mine.append(_sanitize(e))
 		sent_ids[peer] = mine.map(func(e: Dictionary) -> String: return e["id"])
 		var opts: Dictionary = _public_options() if Roles.LEAD in held else {}
-		_c_begin.rpc_id(peer, mine, paper, names, opts)
+		var my_digs: Array = []
+		for g: Dictionary in case_data.get("digs", []):
+			if g["role"] in held and _dig_host[g["id"]]["open"]:
+				my_digs.append(_sanitize_dig(g))
+		_c_begin.rpc_id(peer, mine, paper, names, opts, my_digs)
 	_spawn_freebies()
 
 
 func host_end() -> void:
 	_queue = []
 	_lab_due = {}
+	_unlock_due = {}
 	_final = {}
 	_c_end.rpc()
 	for n: Node in get_tree().get_nodes_in_group("sheets"):
@@ -102,6 +122,32 @@ func _sanitize(e: Dictionary) -> Dictionary:
 		out["timestamp"] = e["timestamp"]
 	if e["kind"] == "lab":
 		out["body"] = "Sample bagged and labelled. Send it to the lab to get a result."
+	return out
+
+
+func _sanitize_dig(g: Dictionary) -> Dictionary:
+	## P3B: a minigame as the player sees it. Replies, unlock targets and timings stay on the host.
+	var opts: Array = []
+	for o: Dictionary in g["options"]:
+		var po := {"label": o["label"]}
+		if o.has("pos"):
+			po["pos"] = o["pos"]
+		opts.append(po)
+	return {
+		"id": g["id"], "role": g["role"], "tool": g["tool"], "action": g["action"], "title": g["title"],
+		"prompt": g.get("prompt", ""), "repeat": g.get("repeat", false), "options": opts,
+	}
+
+
+func _visible(e: Dictionary) -> bool:
+	return not e.get("hidden", false) or _unlocked.has(e["id"])
+
+
+func _holders(role: String) -> Array:
+	var out: Array = []
+	for peer: int in _roles:
+		if role in _roles[peer] and Net.players.has(peer):
+			out.append(peer)
 	return out
 
 
@@ -150,6 +196,12 @@ func _process(_delta: float) -> void:
 				if e["role"] in _roles[peer]:
 					_c_lab_done.rpc_id(peer, eid, e["body"])
 			_enqueue(_sheet_data(e, true))  # lab results auto-print, free
+	# P3B: delayed unlocks (lab tests, warrants).
+	for eid: String in _unlock_due.keys():
+		if now >= int(_unlock_due[eid][0]):
+			var auto_print: bool = _unlock_due[eid][1]
+			_unlock_due.erase(eid)
+			_unlock(eid, auto_print)
 	# Final answer hold.
 	if not _final.is_empty() and now >= int(_final["until_ms"]):
 		var f := _final
@@ -174,7 +226,7 @@ func request_print(evidence_id: String) -> void:
 		return
 	var peer := _sender()
 	var e: Dictionary = _by_id.get(evidence_id, {})
-	if e.is_empty() or not (e["role"] in _roles.get(peer, [])):
+	if e.is_empty() or not (e["role"] in _roles.get(peer, [])) or not _visible(e):
 		return  # can't print what you can't see
 	if e["kind"] == "lab" and labs_done_host(evidence_id) == false:
 		_c_toast.rpc_id(peer, "Nothing to print yet. Send the sample to the lab first.")
@@ -207,7 +259,7 @@ func request_compare(evidence_id: String, suspect_index: int) -> void:
 		return
 	var peer := _sender()
 	var e: Dictionary = _by_id.get(evidence_id, {})
-	if e.is_empty() or e["tool"] != "print_compare" or not (e["role"] in _roles.get(peer, [])):
+	if e.is_empty() or e["tool"] != "print_compare" or not (e["role"] in _roles.get(peer, [])) or not _visible(e):
 		return
 	var list: Array = _case["suspects"]
 	if suspect_index < 0 or suspect_index >= list.size():
@@ -222,7 +274,7 @@ func request_lab(evidence_id: String) -> void:
 		return
 	var peer := _sender()
 	var e: Dictionary = _by_id.get(evidence_id, {})
-	if e.is_empty() or e["kind"] != "lab" or not (e["role"] in _roles.get(peer, [])) or _lab_due.has(evidence_id) or labs_done_host(evidence_id):
+	if e.is_empty() or e["kind"] != "lab" or not (e["role"] in _roles.get(peer, [])) or not _visible(e) or _lab_due.has(evidence_id) or labs_done_host(evidence_id):
 		return
 	var secs: float = float(e.get("delay_s", 45)) * _director().lab_scale()
 	_lab_due[evidence_id] = Time.get_ticks_msec() + int(secs * 1000)
@@ -237,6 +289,81 @@ var _lab_started_host: Dictionary = {}
 
 func labs_done_host(evidence_id: String) -> bool:
 	return _lab_started_host.has(evidence_id) and not _lab_due.has(evidence_id)
+
+
+## P3B-01: one pick in a minigame. Picks are one at a time per dig; a wrong pick can lock the dig for a
+## few seconds (retry_s), the right one unlocks a hidden item (maybe after delay_s) and opens any follow-up dig.
+@rpc("any_peer", "call_local", "reliable")
+func request_dig(dig_id: String, index: int) -> void:
+	if not _active():
+		return
+	var peer := _sender()
+	var g: Dictionary = _digs_by_id.get(dig_id, {})
+	if g.is_empty() or not (g["role"] in _roles.get(peer, [])):
+		return
+	var st: Dictionary = _dig_host[dig_id]
+	var options: Array = g["options"]
+	if not st["open"] or st["done"] or index < 0 or index >= options.size():
+		return
+	var repeat: bool = g.get("repeat", false)
+	if st["used"].has(index) and not repeat:
+		return
+	var now := Time.get_ticks_msec()
+	if now < int(st["lock_ms"]):
+		_c_toast.rpc_id(peer, "Hang on, that's still going. %ds." % ceili((int(st["lock_ms"]) - now) / 1000.0))
+		return
+	st["used"][index] = true
+	var o: Dictionary = options[index]
+	var scale := _director().lab_scale()
+	var lock_s := 0.0
+	var unlocks: String = str(o.get("unlocks", ""))
+	if unlocks != "" and _by_id.has(unlocks) and not _unlocked.has(unlocks) and not _unlock_due.has(unlocks):
+		var delay := float(o.get("delay_s", 0.0)) * scale
+		if delay <= 0.0:
+			_unlock(unlocks, o.get("print", false))
+		else:
+			_unlock_due[unlocks] = [now + int(delay * 1000), o.get("print", false)]
+		st["solved"] = true
+		st["done"] = true
+	elif o.get("next", false):
+		st["solved"] = true  # follow-the-money hop: opens the next dig
+		st["done"] = true
+	elif g.get("single", false):
+		st["done"] = true
+	else:
+		lock_s = float(o.get("retry_s", 0.0)) * scale
+		st["lock_ms"] = now + int(lock_s * 1000)
+	if not repeat and (st["used"] as Dictionary).size() >= options.size():
+		st["done"] = true
+	for p: int in _holders(g["role"]):
+		_c_dig.rpc_id(p, dig_id, index, str(o.get("reply", "")), lock_s, st["done"])
+	if st["solved"]:
+		_open_followups(dig_id)
+
+
+func _open_followups(dig_id: String) -> void:
+	for g: Dictionary in _digs_by_id.values():
+		if str(g.get("requires", "")) == dig_id and not _dig_host[g["id"]]["open"]:
+			_dig_host[g["id"]]["open"] = true
+			for p: int in _holders(g["role"]):
+				_c_dig_open.rpc_id(p, _sanitize_dig(g))
+
+
+func _unlock(eid: String, auto_print: bool) -> void:
+	if _unlocked.has(eid) or not _active():
+		return
+	_unlocked[eid] = true
+	var e: Dictionary = _by_id[eid]
+	for p: int in _holders(e["role"]):
+		if not (sent_ids.get(p, []) as Array).has(eid):
+			(sent_ids.get_or_add(p, []) as Array).append(eid)
+		_c_unlock.rpc_id(p, _sanitize(e))
+	if auto_print:
+		_enqueue(_sheet_data(e, false))  # free copy (MATCH cards, warrant returns)
+
+
+func unlocked_ids() -> Array:
+	return _unlocked.keys()
 
 
 @rpc("any_peer", "call_local", "reliable")
@@ -342,8 +469,10 @@ func _spawn_freebies() -> void:
 # --- host -> client -------------------------------------------------------------------
 
 @rpc("authority", "call_local", "reliable")
-func _c_begin(items: Array, p: Dictionary, names: Array, options: Dictionary) -> void:
+func _c_begin(items: Array, p: Dictionary, names: Array, options: Dictionary, my_digs: Array) -> void:
 	evidence = items
+	digs = my_digs
+	dig_state = {}
 	paper = p
 	suspects = names
 	accusation_options = options
@@ -358,9 +487,40 @@ func _c_begin(items: Array, p: Dictionary, names: Array, options: Dictionary) ->
 @rpc("authority", "call_local", "reliable")
 func _c_end() -> void:
 	evidence = []
+	digs = []
+	dig_state = {}
 	accusation_options = {}
 	labs = {}
 	compares = {}
+	evidence_changed.emit()
+
+
+@rpc("authority", "call_local", "reliable")
+func _c_dig(dig_id: String, index: int, reply: String, lock_s: float, done: bool) -> void:
+	var st: Dictionary = dig_state.get_or_add(dig_id, {"replies": {}, "lock_until_ms": 0, "done": false})
+	st["replies"][index] = reply
+	st["lock_until_ms"] = Time.get_ticks_msec() + int(lock_s * 1000)
+	st["done"] = done
+	dig_result.emit(dig_id, index, reply)
+
+
+@rpc("authority", "call_local", "reliable")
+func _c_dig_open(g: Dictionary) -> void:
+	for x: Dictionary in digs:
+		if x["id"] == g["id"]:
+			return
+	digs.append(g)
+	_director().toast.emit("New lead: %s" % g["title"])
+	digs_changed.emit()
+
+
+@rpc("authority", "call_local", "reliable")
+func _c_unlock(e: Dictionary) -> void:
+	for x: Dictionary in evidence:
+		if x["id"] == e["id"]:
+			return
+	evidence.append(e)
+	_director().toast.emit("NEW EVIDENCE: %s" % e["title"])
 	evidence_changed.emit()
 
 

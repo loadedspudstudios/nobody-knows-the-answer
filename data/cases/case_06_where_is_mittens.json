@@ -49,7 +49,16 @@
     { "id": "E12", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness: Mrs. Ono, paper route 3 customer", "timestamp": "09:15", "body": "My paper always comes at 7 o'clock. Today it came at 9:15. The boy was out of breath and smelled strongly of tuna." },
     { "id": "E13", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness: Lily Henderson, age 6", "body": "Mittens sleeps on Mr. Trout's car every morning. Mr. Trout yells 'SHOO' but she does not shoo. Also Miss Barb gives her fish when Mom isn't looking." },
     { "id": "E14", "role": "field", "tool": "scene_photos", "kind": "photo", "title": "Scene photos: Maple Court", "body": "Empty tuna can under the Henderson hedge. Thin wagon-wheel tracks in the dew leading toward the Pham house. A tree house in the Pham backyard with a 'NO GROWNUPS' sign." },
-    { "id": "E15", "role": "field", "tool": "location_map", "kind": "map", "title": "Maple Court map", "body": "House 1 Hendersons, house 2 Trout, house 3 Pham (backyard tree house), house 4 Kowalski. Paper route 3 starts at house 1 at 07:00." }
+    { "id": "E15", "role": "field", "tool": "location_map", "kind": "map", "title": "Maple Court map", "body": "House 1 Hendersons, house 2 Trout, house 3 Pham (backyard tree house), house 4 Kowalski. Paper route 3 starts at house 1 at 07:00." },
+    { "id": "E16", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Kevin Pham (cracked)", "hidden": true, "body": "Okay, FINE. I have a tree house. There's a cushion in it. And tuna. The tuna is for ME. I am a growing boy. The cushion is also for me. I like orange cushions. That meow you heard was also me." },
+    { "id": "E17", "role": "intel", "tool": "money_records", "kind": "record", "title": "Warrant: Copy Cat Print Shop order", "hidden": true, "body": "Saturday 08:10. Customer: Kev's Pet Finders. 50 color flyers: 'MITTENS FOUND! Reward collected by Kev's Pet Finders.' Pickup: Monday. Paid in quarters.", "timestamp": "08:10" },
+    { "id": "E18", "role": "forensic", "tool": "print_compare", "kind": "print", "title": "Clean lift: wagon handle", "hidden": true, "body": "A clean, small set of prints from the wagon handle, sticky with something fishy. Compare against the 3 suspect print cards.", "matches": "S1" },
+    { "id": "E19", "role": "forensic", "tool": "evidence_exam", "kind": "photo", "title": "Detail: note under the wagon blanket", "hidden": true, "body": "Tucked under the blanket: a note in orange crayon. 'MITTENS - TREE HOUSE - FEED AT 12 AND 5 - DO NOT TELL MOM.'" },
+    { "id": "E20", "role": "forensic", "tool": "lab_request", "kind": "record", "title": "Lab result: tuna can residue", "hidden": true, "body": "Tuna brand 'Captain Chunk Kids' Pack', sold only in 4-can lunchbox packs. The Pham recycling bin holds three empty ones. Nobody else on Maple Court buys them." },
+    { "id": "E21", "role": "intel", "tool": "access_logs", "kind": "match", "title": "MATCH: meowing wagon → $50 pending", "hidden": true, "body": "Doorbell cam, house 2: meowing red wagon passes at 07:42.\nKev's ledger: 'Mittens: $50 pending' written at 07:50.\nThe reward was not posted until 09:30.", "timestamp": "07:50" },
+    { "id": "E22", "role": "intel", "tool": "money_records", "kind": "record", "title": "Kev's Pet Finders business plan", "hidden": true, "body": "Found in the piggy bank under the ledger. 'Step 1: Pet goes missing. Step 2: Reward. Step 3: Find pet. Step 4: PROFIT.' Step 1 is circled twice. Someone has written 'how??' next to it, then crossed it out." },
+    { "id": "E23", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness follow-up: Mrs. Ono", "hidden": true, "body": "He didn't come from the paper depot. He came from the Pham backyard, pulling an empty wagon, with a can opener on a string around his neck like a medal.", "timestamp": "09:15" },
+    { "id": "E24", "role": "field", "tool": "scene_photos", "kind": "photo", "title": "Enhanced: tree house window", "hidden": true, "body": "ENHANCED. Two green eyes and an orange tail in the tree house window. Above it, a cardboard sign: 'KEV'S PET HOTEL (SECRET)'." }
   ],
   "contradictions": [
     { "a": "E01", "b": "E12", "kind": "lie", "note": "Kevin says he was delivering papers all morning; his route was two hours late." },
@@ -70,5 +79,91 @@
   "phone_tips": [
     "Hello? This is Barb. I may have been feeding Mittens. Daily. Twice. But I haven't seen her since Friday, and I'm worried sick, and I have 40 cans of salmon and nobody to give them to.",
     "Hi, is this the agency? This is the tree house. I mean, this is NOT the tree house. There's no cat in here. Meow. That was me. Bye."
+  ],
+  "digs": [
+    { "id": "D1", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Interview: Kevin Pham", "prompt": "Kevin sits down and slides a business card across the table. Ask one question at a time.",
+      "options": [
+        { "label": "Where exactly did you deliver papers?", "reply": "Houses! Doors! The usual! (He checks a crayon map drawn on his hand. It is smudged.)", "retry_s": 20 },
+        { "label": "Why does your wagon smell like tuna?", "reply": "Because... wagons... like tuna? Lots of wagons do. OKAY FINE.", "unlocks": "E16" },
+        { "label": "What's your rate for finding cats?", "reply": "Fifty dollars, cash, no questions. Fifty-five if the cat is on a diet. Diet cats are harder." }
+      ] },
+    { "id": "D2", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Interview: Dennis Trout", "prompt": "Dennis taps his clipboard. He has brought a copy of the HOA rules. All 212.",
+      "options": [
+        { "label": "Did you wash your car this morning?", "reply": "I... was at Sudsy's at 07:45. Every Saturday. Please don't tell the HOA. I AM the HOA. This is a crisis." },
+        { "label": "Do you dislike Mittens?", "reply": "She sleeps on my hood every morning. Rule 31: no animals on vehicles. She has read the rules. She does not care.", "retry_s": 20 },
+        { "label": "How many rules is too many?", "reply": "There is no such number." }
+      ] },
+    { "id": "D3", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Interview: Barb Kowalski", "prompt": "Barb's cardigan has 14 cats on it. She insists it's 'a pattern'.",
+      "options": [
+        { "label": "Do you feed Mittens?", "reply": "...Twice a day. Gourmet Salmon Supreme. She's on a diet and I'm a monster. But I haven't seen her since Friday. I'm worried sick." },
+        { "label": "Where were you at 07:40?", "reply": "Watering my petunias. The petunias can confirm. They won't, but they could.", "retry_s": 20 },
+        { "label": "Are you a cat lady?", "reply": "I am a lady who has many cat-themed items. That is different." }
+      ] },
+    { "id": "D4", "role": "lead", "tool": "suspect_files", "action": "warrant", "title": "Warrant request (the judge signs one)", "prompt": "The judge will sign exactly one warrant today. The records go to Intel.", "single": true,
+      "options": [
+        { "label": "Copy Cat Print Shop orders", "reply": "Warrant granted. The print shop records reach Intel in about 30 seconds.", "unlocks": "E17", "delay_s": 30 },
+        { "label": "Sudsy's Car Wash member list", "reply": "Granted, but Intel already has the loyalty card. The judge says 'you're welcome' sarcastically." },
+        { "label": "The Hendersons' cat food budget", "reply": "Denied. The judge says 'that's just mean'." }
+      ] },
+    { "id": "D5", "role": "forensic", "tool": "print_compare", "action": "lift", "title": "Lift the print: wagon handle", "prompt": "Dust the handle, then pick the best of three lifts. Only a clean lift can be compared.",
+      "options": [
+        { "label": "Lift 1: smudged half thumb", "reply": "Too smudged to compare. The card is mostly jelly.", "retry_s": 15 },
+        { "label": "Lift 2: small fingers, full ridges", "reply": "Clean lift! It's in Print Compare now.", "unlocks": "E18" },
+        { "label": "Lift 3: a perfect paw print", "reply": "That's a cat paw. Compelling, but Mittens is not a suspect." }
+      ] },
+    { "id": "D6", "role": "forensic", "tool": "evidence_exam", "action": "hotspot", "title": "Examine: red wagon", "prompt": "Zoom in and click the spot that matters.",
+      "options": [
+        { "label": "The sticker", "reply": "It says 'Official Vehicle'. Officially of what remains unclear.", "pos": [0.25, 0.35] },
+        { "label": "Under the blanket", "reply": "Something papery under the blanket. Detail note added.", "unlocks": "E19", "pos": [0.62, 0.55] },
+        { "label": "The wheels", "reply": "Dew and grass. Wheels gonna wheel.", "retry_s": 10, "pos": [0.42, 0.82] }
+      ] },
+    { "id": "D7", "role": "forensic", "tool": "lab_request", "action": "labtest", "title": "Lab test: empty tuna can", "prompt": "Pick one test. The wrong test wastes the lab's 45 seconds.",
+      "options": [
+        { "label": "Residue and brand trace", "reply": "Sample sent. The lab will print the result when it's back.", "unlocks": "E20", "delay_s": 45 },
+        { "label": "Fibers", "reply": "The lab found one orange cat hair. Thanks. We knew there was a cat.", "retry_s": 45 },
+        { "label": "Blood / DNA", "reply": "No blood. The lab is relieved and a little annoyed.", "retry_s": 45 }
+      ] },
+    { "id": "D8", "role": "intel", "tool": "access_logs", "action": "crossref", "title": "Cross-reference two logs", "prompt": "Pick a pair of entries. If the times or names line up, the station prints a MATCH card for the board.",
+      "options": [
+        { "label": "Doorbell 07:42 wagon + Kev's ledger 07:50", "reply": "MATCH! Printing a timeline card.", "unlocks": "E21", "print": true },
+        { "label": "Doorbell 07:38 sedan + Car wash 07:45", "reply": "They line up, but that's just Dennis going to the car wash. Not a cat crime.", "retry_s": 15 },
+        { "label": "Barb's salmon receipts + app post 09:30", "reply": "No match. Unrelated, unless salmon can read." }
+      ] },
+    { "id": "D9", "role": "intel", "tool": "money_records", "action": "money", "title": "Follow the money: Kev's ledger (hop 1)", "prompt": "Kev's Pet Finders has earned $65 this year. Where did it go?",
+      "options": [
+        { "label": "Into the piggy bank", "reply": "The piggy bank has $3 and a note: 'see the plan'. Follow it.", "next": true },
+        { "label": "Spent on Captain Chunk tuna", "reply": "$62 of Captain Chunk Kids' Packs. That's a lot of tuna for one boy.", "retry_s": 15 },
+        { "label": "Donated to the animal shelter", "reply": "The shelter has never heard of Kev. They'd like to, though." }
+      ] },
+    { "id": "D10", "role": "intel", "tool": "money_records", "action": "money", "title": "Follow the money: the piggy bank (hop 2)", "prompt": "Inside the piggy bank: $3, a crayon, and some folded papers.", "requires": "D9",
+      "options": [
+        { "label": "The folded papers", "reply": "A business plan. A very honest one.", "unlocks": "E22" },
+        { "label": "The crayon", "reply": "Orange. Of course it's orange.", "retry_s": 10 },
+        { "label": "The $3", "reply": "Three dollars. Not evidence. Just sad." }
+      ] },
+    { "id": "D11", "role": "intel", "tool": "comms_logs", "action": "phone", "title": "Phone trace: numbers from the app", "prompt": "Dial a number from the neighborhood app. You can call each one.", "repeat": true,
+      "options": [
+        { "label": "House 4 (Barb)", "reply": "\"Hello? This is Barb. I may have been feeding Mittens. Daily. Twice. I have 40 cans of salmon and nobody to give them to.\"" },
+        { "label": "Unknown number (Pham backyard)", "reply": "\"Hi, is this the agency? This is the tree house. I mean, this is NOT the tree house. There's no cat in here. Meow. That was me. Bye.\"" },
+        { "label": "House 1 (Hendersons)", "reply": "\"You've reached the Hendersons. If this is about Mittens: please do not feed her, she is on a diet.\"" }
+      ] },
+    { "id": "D12", "role": "field", "tool": "witness_statements", "action": "reinterview", "title": "Re-interview: Mrs. Ono", "prompt": "Mrs. Ono has agreed to one more question. Maybe two. Choose wisely.",
+      "options": [
+        { "label": "Which way did the paperboy come from?", "reply": "Oh! Now that you mention it...", "unlocks": "E23" },
+        { "label": "Was anything else late today?", "reply": "My husband. Every day. Since 1987.", "retry_s": 20 },
+        { "label": "Do YOU smell like tuna?", "reply": "Young person, I will be calling your supervisor." }
+      ] },
+    { "id": "D13", "role": "field", "tool": "scene_photos", "action": "enhance", "title": "Enhance: Pham backyard photo", "prompt": "Pick a region, then shout ENHANCE until it's clear.",
+      "options": [
+        { "label": "Tree house window", "reply": "ENHANCE... ENHANCE... ENHANCE! There's something in there.", "unlocks": "E24", "pos": [0.7, 0.28] },
+        { "label": "The hedge", "reply": "ENHANCE... ENHANCE... it's a pixelated pigeon.", "pos": [0.2, 0.7] },
+        { "label": "The garage door", "reply": "ENHANCE... it is a garage. It remains a garage.", "retry_s": 10, "pos": [0.45, 0.6] }
+      ] },
+    { "id": "D14", "role": "field", "tool": "location_map", "action": "travel", "title": "Alibi travel check", "prompt": "Pick a route. The map shows walking, bike and car times.", "repeat": true,
+      "options": [
+        { "label": "Hendersons' hedge → Pham tree house", "reply": "Walk 1 min. Wagon 2 min (with a cat in it, 3)." },
+        { "label": "Pham house → end of paper route 3", "reply": "Bike 15 min. Starting 07:00, the route should be done by 07:15, not 09:15." },
+        { "label": "Trout house → Sudsy's Car Wash", "reply": "Drive 6 min. Left 07:38, there by 07:44. The 07:45 loyalty swipe checks out." }
+      ] }
   ]
 }

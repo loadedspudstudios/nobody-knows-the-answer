@@ -5,6 +5,10 @@ TOOLS = {"lead":["suspect_files"],"forensic":["print_compare","evidence_exam","l
 TN = {"suspect_files":"Suspect Files","print_compare":"Print Compare","evidence_exam":"Evidence Exam","lab_request":"Lab Request",
       "comms_logs":"Phone and Email Logs","money_records":"Bank and Purchase Records","access_logs":"Camera and Keycard Logs",
       "witness_statements":"Witness Statements","scene_photos":"Scene Photos","location_map":"Location Map"}
+# P3B: which minigame actions each tool offers
+ACTIONS = {"suspect_files":["interview","warrant"],"print_compare":["lift"],"evidence_exam":["hotspot"],"lab_request":["labtest"],
+           "comms_logs":["phone","crossref"],"money_records":["money","crossref"],"access_logs":["crossref"],
+           "witness_statements":["reinterview"],"scene_photos":["enhance"],"location_map":["travel"]}
 src, out = sys.argv[1], sys.argv[2]
 errs = []
 for f in sorted(glob.glob(os.path.join(src,"case_*.json"))):
@@ -26,6 +30,40 @@ for f in sorted(glob.glob(os.path.join(src,"case_*.json"))):
         for k in ("a","b"):
             if p[k] not in ids: errs.append(f"{cid}: link refs missing {p[k]}")
     if len(c["key_links"])!=3: errs.append(f"{cid}: need 3 key links")
+    # P3B-01: hidden evidence + minigames ("digs")
+    digs = c.get("digs", []); dg = {g["id"]: g for g in digs}
+    if len(dg) != len(digs): errs.append(f"{cid}: duplicate dig ids")
+    hidden = {e["id"] for e in c["evidence"] if e.get("hidden")}
+    if len(hidden) < 3: errs.append(f"{cid}: needs 3+ hidden items (has {len(hidden)})")
+    for p in c["key_links"]:
+        for k in ("a","b"):
+            if p[k] in hidden: errs.append(f"{cid}: key link uses hidden item {p[k]} (key links must stay reachable without minigames)")
+    unlocked_by = {}
+    for g in digs:
+        gid = g["id"]
+        if g["role"] not in TOOLS or g["tool"] not in TOOLS[g["role"]]: errs.append(f"{cid}: {gid} tool {g['tool']} not in role {g['role']}")
+        if g.get("action") not in ACTIONS.get(g["tool"], []): errs.append(f"{cid}: {gid} action {g.get('action')} not allowed on {g['tool']}")
+        if not 2 <= len(g["options"]) <= 3: errs.append(f"{cid}: {gid} has {len(g['options'])} options (Rule of Three: 2-3)")
+        if g.get("requires") and g["requires"] not in dg: errs.append(f"{cid}: {gid} requires missing dig {g['requires']}")
+        for i, o in enumerate(g["options"]):
+            if not o.get("label") or not o.get("reply"): errs.append(f"{cid}: {gid} option {i} needs label + reply")
+            if len(o["label"]) > 60: errs.append(f"{cid}: {gid} option {i} label too long")
+            if g["action"] in ("hotspot", "enhance") and not (isinstance(o.get("pos"), list) and len(o["pos"]) == 2): errs.append(f"{cid}: {gid} option {i} needs pos [x,y]")
+            if o.get("next") and o.get("unlocks"): errs.append(f"{cid}: {gid} option {i} can't both unlock and open the next hop")
+            u = o.get("unlocks")
+            if u:
+                if u not in hidden: errs.append(f"{cid}: {gid} unlocks {u}, which is not a hidden item")
+                unlocked_by.setdefault(u, []).append(f"{gid}#{i+1}")
+    for h in hidden:
+        if h not in unlocked_by: errs.append(f"{cid}: hidden item {h} can never be unlocked")
+    for g in digs:  # every dig reachable (no cycles, chain ends at an open dig)
+        seen, cur = set(), g
+        while cur.get("requires"):
+            if cur["id"] in seen or cur["requires"] not in dg: errs.append(f"{cid}: {g['id']} is unreachable"); break
+            seen.add(cur["id"]); prev = cur; cur = dg[cur["requires"]]
+            if not any(o.get("unlocks") or o.get("next") for o in cur["options"]): errs.append(f"{cid}: {g['id']} requires {cur['id']}, which never gets solved")
+    for r in ROLES:
+        if not any(g["role"]==r for g in digs): errs.append(f"{cid}: role {r} has no minigame")
     if len(c["handoffs"])<3: errs.append(f"{cid}: need >=3 handoffs")
     # write sheets
     sus = {x["id"]:x for x in c["suspects"]}; ev = {e["id"]:e for e in c["evidence"]}
@@ -50,11 +88,25 @@ for f in sorted(glob.glob(os.path.join(src,"case_*.json"))):
             for e in items:
                 ts = f" · {e['timestamp']}" if e.get("timestamp") else ""
                 extra = f" · lab result arrives after {e['delay_s']}s" if e.get("delay_s") else ""
-                L.append(f"- **[{e['id']}] {e['title']}**{ts}{extra}  ")
+                hid = f" · *hidden until unlocked by {', '.join(unlocked_by.get(e['id'], ['?']))}*" if e.get("hidden") else ""
+                L.append(f"- **[{e['id']}] {e['title']}**{ts}{extra}{hid}  ")
                 L.append("  " + e["body"].replace("\n","  \n  "))
                 if e.get("matches"): L.append(f"  *Print Compare answer (shown to Forensic only after they pick): matches {sus[e['matches']]['name']}.*")
             L.append("")
         if r=="lead": L += ["**Theory Cards** and **Accusation Form** are tools, not evidence.", ""]
+        mine = [g for g in digs if g["role"]==r]
+        if mine:
+            L += ["**Minigames** (one pick at a time; ✔ unlocks hidden evidence)", ""]
+            for g in mine:
+                req = f" · opens after {g['requires']} is solved" if g.get("requires") else ""
+                L.append(f"- **[{g['id']}] {g['title']}** ({g['action']}, {TN[g['tool']]}){req}  ")
+                if g.get("prompt"): L.append(f"  _{g['prompt']}_  ")
+                for o in g["options"]:
+                    if o.get("next"): mark = " ✔ → next hop"
+                    elif o.get("unlocks"): mark = f" ✔ → {o['unlocks']}" + (f" after {o['delay_s']}s" if o.get("delay_s") else "")
+                    else: mark = f" (locks {o['retry_s']}s)" if o.get("retry_s") else ""
+                    L.append(f"  - {o['label']}{mark}: \"{o['reply']}\"  ")
+            L.append("")
     L += ["## Phone tip-offs (whoever answers hears one)", ""] + [f"- \"{t}\"" for t in c["phone_tips"]]
     L += ["", "---", "", "## GM answer key (do not show players)", "",
           f"**Solution:** {sus[s['who']]['name']} · {next(m['label'] for m in c['methods'] if m['id']==s['how'])} · {next(m['label'] for m in c['motives'] if m['id']==s['why'])}", "", s["explanation"], "",

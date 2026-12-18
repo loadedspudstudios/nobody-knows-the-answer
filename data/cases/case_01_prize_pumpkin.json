@@ -47,7 +47,16 @@
     { "id": "E10", "role": "forensic", "tool": "lab_request", "kind": "lab", "title": "Lab: residue from pie stall floor", "delay_s": 45, "body": "Residue is Atlantic Giant pumpkin pulp, the prize-growing variety. Not a pie pumpkin. Nobody makes pie from these. They taste like wet cardboard." },
     { "id": "E11", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness: Lou, night janitor", "timestamp": "23:30", "body": "Around 11:30 I saw a guy pushing something big and round under a blue tarp toward the food stalls. Figured it was a delivery. Is that not normal?" },
     { "id": "E12", "role": "field", "tool": "scene_photos", "kind": "photo", "title": "Scene photo: tracks in the mud", "body": "Two narrow wheel tracks lead from the empty podium toward the food court. No tire tracks toward the livestock gate." },
-    { "id": "E13", "role": "field", "tool": "location_map", "kind": "map", "title": "Fairgrounds map", "body": "Produce Pavilion in the center. Food court and stalls (incl. stall 7: Pie-Oneer Pies) to the east. Livestock gate to the far west. Security booth at the main gate." }
+    { "id": "E13", "role": "field", "tool": "location_map", "kind": "map", "title": "Fairgrounds map", "body": "Produce Pavilion in the center. Food court and stalls (incl. stall 7: Pie-Oneer Pies) to the east. Livestock gate to the far west. Security booth at the main gate." },
+    { "id": "E14", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Marty Bloom (cracked)", "hidden": true, "body": "Okay. I came back. For my apron. Which I was wearing. And my dolly. Which I needed for... apron reasons. The tarp was for the apron too. It's a big apron." },
+    { "id": "E15", "role": "intel", "tool": "money_records", "kind": "record", "title": "Warrant: Millbrook Equipment Rental", "hidden": true, "body": "Pie-Oneer Pies rented 1 industrial pie oven for Saturday. Order note: 'big batch, very big, like 1,100 lbs big'." },
+    { "id": "E16", "role": "forensic", "tool": "print_compare", "kind": "print", "title": "Clean lift: dolly handle", "hidden": true, "body": "A clean palm print on the dolly handle, sticky with pumpkin pulp. Compare against the 3 suspect print cards.", "matches": "S3" },
+    { "id": "E17", "role": "forensic", "tool": "evidence_exam", "kind": "photo", "title": "Detail: tarp threads on the dolly", "hidden": true, "body": "Blue tarp threads caught in the dolly's axle. Same blue as the tarp the janitor saw." },
+    { "id": "E18", "role": "forensic", "tool": "lab_request", "kind": "record", "title": "Lab result: pie stall oven", "hidden": true, "body": "The oven holds 40 lbs of Atlantic Giant pulp, pre-heated to 425°F. Somebody was about to bake a champion." },
+    { "id": "E19", "role": "intel", "tool": "access_logs", "kind": "match", "title": "MATCH: pass V-07 inside 23:10 to 23:55", "hidden": true, "body": "Pass scanner: V-07 IN at 23:10, OUT at 23:55.\nThe gates were locked at 22:00. Marty's pass spent 45 minutes inside a closed fair.", "timestamp": "23:10" },
+    { "id": "E20", "role": "intel", "tool": "money_records", "kind": "record", "title": "Pie-Oneer pre-sale ledger", "hidden": true, "body": "212 slices of 'Champion Pumpkin Pie' pre-sold at $9 each: $1,908. Delivery: Saturday, right after judging. Customer note: 'Is it really made from the winner?' Reply: 'Trust me.'" },
+    { "id": "E21", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness follow-up: Lou, night janitor", "hidden": true, "body": "Now you mention it, he had an apron on. Pie-colored. And he was humming that jingle. 'Pie-Oneer, the pie is here.'", "timestamp": "23:30" },
+    { "id": "E22", "role": "field", "tool": "scene_photos", "kind": "photo", "title": "Enhanced: food court stall 7", "hidden": true, "body": "ENHANCED. Stall 7's back flap is open. Inside, a huge round orange shape under a blue tarp, and a sign: 'COMING SOON: CHAMPION PIE'." }
   ],
   "contradictions": [
     { "a": "E03", "b": "E04", "kind": "lie", "note": "Marty says he never came back; his pass scanned in at 23:10." },
@@ -67,5 +76,91 @@
   "phone_tips": [
     "Hi, this is Darlene Pike. Gordon was home all night snoring through game show reruns. I have never been so bored in my life.",
     "Hello? Is this the pie place? I'd like to pre-order one Champion Pumpkin Pie. The flyer says 'made from a winner'."
+  ],
+  "digs": [
+    { "id": "D1", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Interview: Marty Bloom", "prompt": "Marty is wearing his apron. He says it's a coincidence.",
+      "options": [
+        { "label": "How do you explain the 23:10 pass scan?", "reply": "Pass scan? Passes scan themselves sometimes. Ghosts. OKAY, FINE.", "unlocks": "E14" },
+        { "label": "What's in a Champion Pumpkin Pie?", "reply": "Pumpkin. Champion... spirit. It's a figure of speech.", "retry_s": 20 },
+        { "label": "Can I get a discount?", "reply": "Ten percent off for law enforcement. Twenty if you stop asking questions." }
+      ] },
+    { "id": "D2", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Interview: Gordon Pike", "prompt": "Gordon squints. He might be angry. He might just look like that.",
+      "options": [
+        { "label": "Why did you call the hotline at 22:30?", "reply": "To complain about the 2025 judging. For fourteen minutes. From my kitchen. My wife timed it. She was not pleased." },
+        { "label": "Did you want Bertha gone?", "reply": "Every year I lose to Bertha. But I want to BEAT her, not steal her. Where's the glory in that?", "retry_s": 20 },
+        { "label": "How big is your mustache?", "reply": "Award-winning. Unlike my pumpkins." }
+      ] },
+    { "id": "D3", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Interview: Wendy Hale", "prompt": "Wendy is very, very awake right now. Suspiciously awake.",
+      "options": [
+        { "label": "Were you asleep on duty?", "reply": "...From about 22:50 to 00:40. I had a long day. Please don't tell the Fair Board. I didn't take anything. Except a nap." },
+        { "label": "Who has gate passes?", "reply": "Staff, exhibitors and vendors. Vendors use the food court gate.", "retry_s": 20 },
+        { "label": "Rate your patrol out of 10.", "reply": "Eleven." }
+      ] },
+    { "id": "D4", "role": "lead", "tool": "suspect_files", "action": "warrant", "title": "Warrant request (the judge signs one)", "prompt": "The judge will sign exactly one warrant today. The records go to Intel.", "single": true,
+      "options": [
+        { "label": "Pike family phone bills", "reply": "Granted, but Intel already has the hotline log. The judge sighs." },
+        { "label": "Millbrook Equipment Rental", "reply": "Warrant granted. The rental records reach Intel in about 30 seconds.", "unlocks": "E15", "delay_s": 30 },
+        { "label": "The Fair Board's snack budget", "reply": "Denied. 'They've been through enough.'" }
+      ] },
+    { "id": "D5", "role": "forensic", "tool": "print_compare", "action": "lift", "title": "Lift the print: dolly handle", "prompt": "Dust the handle, then pick the best of three lifts.",
+      "options": [
+        { "label": "Lift 1: a full palm, clean ridges", "reply": "Clean lift! It's in Print Compare now.", "unlocks": "E16" },
+        { "label": "Lift 2: smeared with pulp", "reply": "Mostly pumpkin. The card smells like autumn.", "retry_s": 15 },
+        { "label": "Lift 3: a glove pattern", "reply": "Garden glove. Nobody's prints, just very tidy." }
+      ] },
+    { "id": "D6", "role": "forensic", "tool": "evidence_exam", "action": "hotspot", "title": "Examine: the dolly", "prompt": "Zoom in and click the spot that matters.",
+      "options": [
+        { "label": "The stencil", "reply": "'PIE TENT - DO NOT BORROW'. Somebody borrowed it.", "pos": [0.3, 0.3] },
+        { "label": "The base plate", "reply": "Seeds and pulp. Already in the photo notes.", "retry_s": 10, "pos": [0.5, 0.78] },
+        { "label": "The axle", "reply": "Something blue is caught in the axle. Detail note added.", "unlocks": "E17", "pos": [0.72, 0.62] }
+      ] },
+    { "id": "D7", "role": "forensic", "tool": "lab_request", "action": "labtest", "title": "Lab test: pie stall oven", "prompt": "Pick one test. The wrong test wastes the lab's 45 seconds.",
+      "options": [
+        { "label": "Fibers", "reply": "Apron lint. So much apron lint.", "retry_s": 45 },
+        { "label": "Blood / DNA", "reply": "Pumpkin DNA. Very large pumpkin DNA. The lab says this is not their department.", "retry_s": 45 },
+        { "label": "Residue and variety", "reply": "Sample sent. The lab will print the result when it's back.", "unlocks": "E18", "delay_s": 45 }
+      ] },
+    { "id": "D8", "role": "intel", "tool": "access_logs", "action": "crossref", "title": "Cross-reference two logs", "prompt": "Pick a pair of entries. If they line up, the station prints a MATCH card for the board.",
+      "options": [
+        { "label": "Badge 112 IN 22:04 + booth camera 22:50", "reply": "They line up: Wendy went to the booth and fell asleep. Napping isn't stealing.", "retry_s": 15 },
+        { "label": "Pass V-07 IN 23:10 + pass V-07 OUT 23:55", "reply": "MATCH! Printing a timeline card.", "unlocks": "E19", "print": true },
+        { "label": "Pike hotline call 22:30 + gate lock 22:00", "reply": "No match. Gordon was on his kitchen phone." }
+      ] },
+    { "id": "D9", "role": "intel", "tool": "money_records", "action": "money", "title": "Follow the money: the banner (hop 1)", "prompt": "Somebody paid for a banner that says 'MADE FROM A WINNER'. Follow it.",
+      "options": [
+        { "label": "The Fair Board's grant fund", "reply": "The Fair Board gave nobody a grant. They gave Gordon a ribbon once. Second place.", "retry_s": 15 },
+        { "label": "Pie-Oneer Pies business account", "reply": "Paid from Marty's business account, two days before the theft. Keep going.", "next": true },
+        { "label": "Gordon Pike's credit card", "reply": "Gordon's card bought one (1) mustache comb." }
+      ] },
+    { "id": "D10", "role": "intel", "tool": "money_records", "action": "money", "title": "Follow the money: Pie-Oneer account (hop 2)", "prompt": "Marty's account has three recent entries.", "requires": "D9",
+      "options": [
+        { "label": "Pie tin supplier refund", "reply": "No refund. All 40 tins kept. For a reason.", "retry_s": 10 },
+        { "label": "Online pre-sales", "reply": "A pre-sale ledger. Very confident pre-sales.", "unlocks": "E20" },
+        { "label": "Monthly apron subscription", "reply": "$12 a month. He loves aprons." }
+      ] },
+    { "id": "D11", "role": "intel", "tool": "comms_logs", "action": "phone", "title": "Phone trace: numbers from the logs", "prompt": "Dial a number. You can call each one.", "repeat": true,
+      "options": [
+        { "label": "Pike residence", "reply": "\"This is Darlene Pike. Gordon was home all night snoring through game show reruns. I have never been so bored in my life.\"" },
+        { "label": "Unknown caller (food court payphone)", "reply": "\"Is this the pie place? I'd like to pre-order one Champion Pumpkin Pie. The flyer says 'made from a winner'.\"" },
+        { "label": "Millbrook Fair Board", "reply": "\"You've reached the Fair Board. We are devastated. Also somewhat embarrassed. Press 2 for the funnel cake hotline.\"" }
+      ] },
+    { "id": "D12", "role": "field", "tool": "witness_statements", "action": "reinterview", "title": "Re-interview: Lou, night janitor", "prompt": "Lou has a mop and time for one more question.",
+      "options": [
+        { "label": "Do you get paid enough?", "reply": "No. Thank you for asking. Nobody asks.", "retry_s": 20 },
+        { "label": "Is mopping at midnight relaxing?", "reply": "It's the only time nobody walks on my floor. Bliss." },
+        { "label": "What was the man wearing?", "reply": "Now you mention it...", "unlocks": "E21" }
+      ] },
+    { "id": "D13", "role": "field", "tool": "scene_photos", "action": "enhance", "title": "Enhance: fairgrounds wide shot", "prompt": "Pick a region, then shout ENHANCE until it's clear.",
+      "options": [
+        { "label": "The livestock gate", "reply": "ENHANCE... ENHANCE... a goat. A very smug goat.", "pos": [0.15, 0.55] },
+        { "label": "Food court stall 7", "reply": "ENHANCE... ENHANCE... ENHANCE! Something big under a tarp.", "unlocks": "E22", "pos": [0.75, 0.45] },
+        { "label": "The empty podium", "reply": "ENHANCE... it's still empty. Bertha is still gone.", "retry_s": 10, "pos": [0.45, 0.6] }
+      ] },
+    { "id": "D14", "role": "field", "tool": "location_map", "action": "travel", "title": "Alibi travel check", "prompt": "Pick a route. The map shows walking, bike and car times.", "repeat": true,
+      "options": [
+        { "label": "Podium → stall 7 (food court)", "reply": "Walk 3 min. Pushing a 1,100 lb pumpkin on a dolly: about 12 min." },
+        { "label": "Pike farm → fairgrounds", "reply": "Drive 25 min. A 14-minute call from home at 22:30 leaves no way to be here by 23:10." },
+        { "label": "Security booth → podium", "reply": "Walk 4 min. Asleep: never." }
+      ] }
   ]
 }

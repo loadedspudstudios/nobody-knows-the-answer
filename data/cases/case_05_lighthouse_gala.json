@@ -50,7 +50,16 @@
     { "id": "E13", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness: Omar, gala bartender", "timestamp": "21:28", "body": "That professor with the monocle went up the lighthouse around 9:30 looking twitchy. Came back down five minutes later looking even twitchier." },
     { "id": "E14", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness: gala guest", "body": "Vivian never left the dance floor. She did the worm at 9:45. Twice. Nobody could look away." },
     { "id": "E15", "role": "field", "tool": "scene_photos", "kind": "photo", "title": "Scene photos: lighthouse", "body": "Body at the foot of the spiral stairs. Telescope display case unlocked, telescope's brass end cap dented. A folded note in Shaw's jacket pocket." },
-    { "id": "E16", "role": "field", "tool": "location_map", "kind": "map", "title": "Museum floor plan", "body": "Ballroom, gallery (Captain's Compass display), Director's Office with the museum's only laser printer, and the lighthouse door at the end of the staff corridor." }
+    { "id": "E16", "role": "field", "tool": "location_map", "kind": "map", "title": "Museum floor plan", "body": "Ballroom, gallery (Captain's Compass display), Director's Office with the museum's only laser printer, and the lighthouse door at the end of the staff corridor." },
+    { "id": "E17", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Nadia Okafor (cracked)", "hidden": true, "body": "I may have stepped out of my office. Briefly. To check on the lighthouse. Because I care about lighthouses. A normal amount. The phone call was... also brief. And imaginary." },
+    { "id": "E18", "role": "intel", "tool": "comms_logs", "kind": "email", "title": "Warrant: Meridian Antiquities emails", "hidden": true, "body": "From N. Okafor: 'The Captain's Compass is yours for $220,000. The replica is excellent. Nobody will ever know.' Reply: 'Pleasure doing business. Let us know about the telescope.'" },
+    { "id": "E19", "role": "forensic", "tool": "print_compare", "kind": "print", "title": "Clean lift: lighthouse railing", "hidden": true, "body": "A clean print on the top-landing railing, right where someone would steady themselves. Compare against the 3 suspect print cards.", "matches": "S3" },
+    { "id": "E20", "role": "forensic", "tool": "evidence_exam", "kind": "photo", "title": "Detail: brass flakes in the wound", "hidden": true, "body": "Tiny flakes of brass in the edge of the circular head wound. Stairs are made of stone." },
+    { "id": "E21", "role": "forensic", "tool": "lab_request", "kind": "record", "title": "Lab result: brass flakes vs. telescope", "hidden": true, "body": "The brass flakes match the telescope's dented end cap: same alloy, same tarnish, same 1880s maker's polish." },
+    { "id": "E22", "role": "intel", "tool": "access_logs", "kind": "match", "title": "MATCH: the note's printer → the lighthouse key", "hidden": true, "body": "Printer log: 'note_final.docx' printed by NOKAFOR at 20:55.\nLighthouse door: DIRECTOR MASTER KEY in at 21:41.\nThe note said 21:40.", "timestamp": "21:41" },
+    { "id": "E23", "role": "intel", "tool": "money_records", "kind": "record", "title": "Invoice: Okafor Villa Renovations", "hidden": true, "body": "'Okafor Villa, Lake Como. Infinity pool, tiled with tiny compass mosaics. $210,000. Paid in full.'" },
+    { "id": "E24", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness follow-up: Omar, gala bartender", "hidden": true, "body": "After the professor came down, around 9:40, the director went up the staff corridor. She had a key ring the size of a donut. She came back without her shrimp.", "timestamp": "21:40" },
+    { "id": "E25", "role": "field", "tool": "scene_photos", "kind": "photo", "title": "Enhanced: lighthouse top landing", "hidden": true, "body": "ENHANCED. A museum lanyard snagged on the railing at the top: 'N. OKAFOR - DIRECTOR - ALL ACCESS'." }
   ],
   "contradictions": [
     { "a": "E01", "b": "E05", "kind": "lie", "note": "Nadia says she was on a long call; her phone log shows no calls." },
@@ -71,5 +80,91 @@
   "phone_tips": [
     "Meridian Antiquities, Geneva, returning Ms. Okafor's call about acquiring a second item from the collection. Is she available? No? We'll call back.",
     "Hello, this is the gala caterer. Someone took a whole tray of shrimp up the staff corridor at 9:40 and never brought the tray back. Not a clue, just upsetting."
+  ],
+  "digs": [
+    { "id": "D1", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Interview: Nadia Okafor", "prompt": "Nadia is calm. Very calm. Practiced calm.",
+      "options": [
+        { "label": "Who was the donor on the phone?", "reply": "A donor. A generous one. Anonymous. Very anonymous. Fine. There was no call.", "unlocks": "E17" },
+        { "label": "Is the Captain's Compass real?", "reply": "Of course. Our most treasured artifact. Please don't touch the maker's mark.", "retry_s": 20 },
+        { "label": "Can I have the telescope?", "reply": "It's evidence now. Also it was never for sale. Probably." }
+      ] },
+    { "id": "D2", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Interview: Felix Moreau", "prompt": "Felix adjusts his monocle. It falls out. He puts it back.",
+      "options": [
+        { "label": "Why did you go up the lighthouse?", "reply": "A note said to meet Edmund at the top! I went up at 21:28, nobody there, I came down. I'm twitchy by nature." },
+        { "label": "Did you want his discovery?", "reply": "I wanted to footnote it to death, not him.", "retry_s": 20 },
+        { "label": "Why the monocle?", "reply": "Brand recognition." }
+      ] },
+    { "id": "D3", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Interview: Vivian Shaw", "prompt": "Vivian is still in her dancing shoes.",
+      "options": [
+        { "label": "About the life insurance...", "reply": "Bought in 2011, when we got the boat. Everyone has insurance. I have insurance on my dance shoes." },
+        { "label": "Where were you at 21:45?", "reply": "Doing the worm. Twice. There are witnesses. And a video. And regrets.", "retry_s": 20 },
+        { "label": "Can you teach me the worm?", "reply": "Later. You're working." }
+      ] },
+    { "id": "D4", "role": "lead", "tool": "suspect_files", "action": "warrant", "title": "Warrant request (the judge signs one)", "prompt": "The judge will sign exactly one warrant today. The records go to Intel.", "single": true,
+      "options": [
+        { "label": "Meridian Antiquities emails", "reply": "Warrant granted. The emails reach Intel in about 30 seconds.", "unlocks": "E18", "delay_s": 30 },
+        { "label": "Vivian's insurance file", "reply": "Granted. Intel already has it. The judge says 'read your own files'." },
+        { "label": "The caterer's shrimp invoice", "reply": "Denied. 'We will never know who took the shrimp.'" }
+      ] },
+    { "id": "D5", "role": "forensic", "tool": "print_compare", "action": "lift", "title": "Lift the print: lighthouse railing", "prompt": "Dust the railing, then pick the best of three lifts.",
+      "options": [
+        { "label": "Lift 1: a monocle smudge", "reply": "A perfect circle of nose grease. Very Felix. Not a print.", "retry_s": 15 },
+        { "label": "Lift 2: rail dust and salt", "reply": "Sea air ruined this one." },
+        { "label": "Lift 3: clean full fingertip", "reply": "Clean lift! It's in Print Compare now.", "unlocks": "E19" }
+      ] },
+    { "id": "D6", "role": "forensic", "tool": "evidence_exam", "action": "hotspot", "title": "Examine: autopsy photo", "prompt": "Zoom in and click the spot that matters.",
+      "options": [
+        { "label": "The edge of the wound", "reply": "Something metallic in the wound edge. Detail note added.", "unlocks": "E20", "pos": [0.55, 0.35] },
+        { "label": "His wrist", "reply": "Bruised. Consistent with the fall.", "retry_s": 10, "pos": [0.25, 0.7] },
+        { "label": "His monocle pocket", "reply": "Empty. Only Felix has a monocle.", "pos": [0.78, 0.55] }
+      ] },
+    { "id": "D7", "role": "forensic", "tool": "lab_request", "action": "labtest", "title": "Lab test: brass flakes", "prompt": "Pick one test. The wrong test wastes the lab's 45 seconds.",
+      "options": [
+        { "label": "Fibers", "reply": "Tweed. He was a historian. Of course it's tweed.", "retry_s": 45 },
+        { "label": "Metal comparison", "reply": "Sample sent. The lab will print the result when it's back.", "unlocks": "E21", "delay_s": 45 },
+        { "label": "Toxicology", "reply": "Champagne. No toxins. Lovely vintage, though.", "retry_s": 45 }
+      ] },
+    { "id": "D8", "role": "intel", "tool": "access_logs", "action": "crossref", "title": "Cross-reference two logs", "prompt": "Pick a pair of entries. If they line up, the station prints a MATCH card for the board.",
+      "options": [
+        { "label": "Guest pass F-12 21:28 + pass F-12 21:33", "reply": "They line up: Felix went up and came down five minutes later. Twitchy, not deadly.", "retry_s": 15 },
+        { "label": "Printer log 20:55 + master key 21:41", "reply": "MATCH! Printing a timeline card.", "unlocks": "E22", "print": true },
+        { "label": "Director phone log + Vivian's policy", "reply": "No match. That policy is from 2011." }
+      ] },
+    { "id": "D9", "role": "intel", "tool": "money_records", "action": "money", "title": "Follow the money: $220,000 from Geneva (hop 1)", "prompt": "Meridian Antiquities paid N. Okafor $220,000. Where did it go?",
+      "options": [
+        { "label": "Where did it go?", "reply": "Into her personal account, then out to 'Okafor Villa Renovations'. Keep going.", "next": true },
+        { "label": "What was it for?", "reply": "Memo: 'consulting'. Consulting on what, it doesn't say.", "retry_s": 15 },
+        { "label": "Was it taxed?", "reply": "No. Bold." }
+      ] },
+    { "id": "D10", "role": "intel", "tool": "money_records", "action": "money", "title": "Follow the money: Okafor Villa Renovations (hop 2)", "prompt": "The renovation company sent three documents.", "requires": "D9",
+      "options": [
+        { "label": "Building permit", "reply": "Lake Como. Approved. Very scenic.", "retry_s": 10 },
+        { "label": "Final invoice", "reply": "An invoice. With a very specific pool design.", "unlocks": "E23" },
+        { "label": "Customer review", "reply": "'Five stars. The pool is a work of art. Unlike some things in my museum.'" }
+      ] },
+    { "id": "D11", "role": "intel", "tool": "comms_logs", "action": "phone", "title": "Phone trace: numbers from the logs", "prompt": "Dial a number. You can call each one.", "repeat": true,
+      "options": [
+        { "label": "Meridian Antiquities, Geneva", "reply": "\"Returning Ms. Okafor's call about acquiring a second item from the collection. Is she available? No? We'll call back.\"" },
+        { "label": "Gala caterer", "reply": "\"Someone took a whole tray of shrimp up the staff corridor at 9:40 and never brought it back. Not a clue, just upsetting.\"" },
+        { "label": "Vivian's dance instructor", "reply": "\"Vivian? My best student. The worm at 9:45 was historic. Two worms. I cried.\"" }
+      ] },
+    { "id": "D12", "role": "field", "tool": "witness_statements", "action": "reinterview", "title": "Re-interview: Omar, gala bartender", "prompt": "Omar is restocking the champagne. One more question.",
+      "options": [
+        { "label": "Did anyone else go up after the professor?", "reply": "Actually, yes...", "unlocks": "E24" },
+        { "label": "Best drink at the gala?", "reply": "The 'Shipwreck'. It's rum and regret.", "retry_s": 20 },
+        { "label": "Who took the shrimp?", "reply": "I don't want to talk about the shrimp." }
+      ] },
+    { "id": "D13", "role": "field", "tool": "scene_photos", "action": "enhance", "title": "Enhance: lighthouse photo", "prompt": "Pick a region, then shout ENHANCE until it's clear.",
+      "options": [
+        { "label": "The display case", "reply": "ENHANCE... ENHANCE... it's unlocked. We knew that.", "retry_s": 10, "pos": [0.25, 0.6] },
+        { "label": "The top landing", "reply": "ENHANCE... ENHANCE... ENHANCE! Something caught on the railing.", "unlocks": "E25", "pos": [0.6, 0.18] },
+        { "label": "The window", "reply": "ENHANCE... a pixelated seagull. Not a pigeon. Professional upgrade.", "pos": [0.85, 0.45] }
+      ] },
+    { "id": "D14", "role": "field", "tool": "location_map", "action": "travel", "title": "Alibi travel check", "prompt": "Pick a route on the museum plan.", "repeat": true,
+      "options": [
+        { "label": "Director's Office → lighthouse door", "reply": "Walk 2 min down the staff corridor." },
+        { "label": "Ballroom → lighthouse door", "reply": "Walk 4 min, past the gallery and the bar." },
+        { "label": "Lighthouse top → foot of the stairs", "reply": "Walk 1 min. Falling is faster. Not recommended." }
+      ] }
   ]
 }

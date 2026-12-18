@@ -105,6 +105,8 @@ Added 2026-12-18 at Josh's request. Phase 3 gives each role three tools that mos
 | Why (motive) | Money records (Intel), statements | Motive is often only implied. Added: follow-the-money trace, Lead's suspect interview |
 | When (timeline) | Timestamps scattered across roles | Nothing assembles them. Board timeline zone arrives in Phase 4; Intel cross-reference produces timestamped "match" cards for it |
 
+_Status 2026-12-18: P3B-01 to P3B-14 built in a first pass (greybox UI). One generic minigame engine ("digs") drives all eleven minigames: each is up to 3 options, a wrong pick can lock it for a few seconds, the right pick unlocks a hidden item (optionally after a delay, optionally auto-printed), and money trails open their next hop. All 6 cases have 14 minigames and 9 hidden items each. Simplified for now: photos are labelled placeholders with clickable spots; the alibi travel check picks 1 of 3 routes instead of dropping pins; "follow the money" is 2 hops, not 3. P3B-15 is Josh's playtest._
+
 **Case data change (P3B-01).** Evidence items can be `hidden` and carry an `unlock` rule (which tool, which choice). Hidden items never leave the host until a player earns them; then they arrive like any other item. Each case gets 3 to 5 hidden items so minigames always pay off with real data.
 
 | ID | Task | Owner | Size |

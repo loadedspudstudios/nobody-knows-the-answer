@@ -48,7 +48,16 @@
     { "id": "E11", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness: Rosa, cleaning crew", "timestamp": "19:30", "body": "The manager's car was in the lot around 7:30. Space 3. It has a bumper sticker that says 'I'd rather be grilling'." },
     { "id": "E12", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness: Lucky Clover Casino bartender", "timestamp": "18:00", "body": "Theo? He was here from 6 p.m. to close. Lost his car keys in a bet. Then won them back. Then lost them again." },
     { "id": "E13", "role": "field", "tool": "location_map", "kind": "map", "title": "Town map and parking chart", "body": "Parking: space 1 Linda Crane, space 2 Theo Marsh, space 3 Doug Pruitt. Residences: 14 Elm Street = Pruitt residence. No 'Tavish' at any town address." },
-    { "id": "E14", "role": "field", "tool": "scene_photos", "kind": "photo", "title": "Scene photo: accounting office", "body": "Overflowing shredder, payroll binder rings empty on the floor, a green pen under the desk." }
+    { "id": "E14", "role": "field", "tool": "scene_photos", "kind": "photo", "title": "Scene photo: accounting office", "body": "Overflowing shredder, payroll binder rings empty on the floor, a green pen under the desk." },
+    { "id": "E15", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Doug Pruitt (cracked)", "hidden": true, "body": "Fine. I came back at 19:12. To shred. Recreationally. It's relaxing. Who is Gus? Gus is my dog. I mean Gus is an employee. A very good employee. Who is a dog." },
+    { "id": "E16", "role": "intel", "tool": "money_records", "kind": "record", "title": "Warrant: Rollin' Kitchens customer file", "hidden": true, "body": "Customer: Douglas Pruitt, 14 Elm Street. Truck name: 'GUS'S DOGS'. Paid from account #8812. Opening day: next Monday. Note: 'Customer asked us to keep this quiet from his job.'" },
+    { "id": "E17", "role": "forensic", "tool": "print_compare", "kind": "print", "title": "Clean lift: payroll binder rings", "hidden": true, "body": "A clean thumb print on the empty binder rings, inked green. Compare against the 3 suspect print cards.", "matches": "S3" },
+    { "id": "E18", "role": "forensic", "tool": "evidence_exam", "kind": "photo", "title": "Detail: doodle on a shred strip", "hidden": true, "body": "On one strip, in the margin: a doodle of a hot dog truck named 'GUS'S DOGS', drawn in green gel ink." },
+    { "id": "E19", "role": "forensic", "tool": "lab_request", "kind": "record", "title": "Lab result: 'Gus Tavish' W-4 signature", "hidden": true, "body": "Pen pressure, slant and the loopy capital G match Doug Pruitt's signature on the office supply orders. Gus Tavish writes exactly like Doug." },
+    { "id": "E20", "role": "intel", "tool": "money_records", "kind": "match", "title": "MATCH: Gus's pay → food truck", "hidden": true, "body": "Account #8812 received $48,000 as 'Gus Tavish' payroll.\nThe same account paid $46,500 to Rollin' Kitchens Inc.\nGus Tavish's wages bought a food truck." },
+    { "id": "E21", "role": "intel", "tool": "money_records", "kind": "record", "title": "Vehicle registration: food truck", "hidden": true, "body": "Food truck 'GUS'S DOGS'. Registered owner: Douglas Pruitt, 14 Elm Street. Insurance listed under 'side business'." },
+    { "id": "E22", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness follow-up: Rosa, cleaning crew", "hidden": true, "body": "Mr. Pruitt was in accounting at 7:30, feeding the shredder like it owed him money. He told me to skip his office tonight. He never tells me to skip anything.", "timestamp": "19:30" },
+    { "id": "E23", "role": "field", "tool": "scene_photos", "kind": "photo", "title": "Enhanced: green pen under the desk", "hidden": true, "body": "ENHANCED. The green pen under the desk has a label-maker sticker: 'D. PRUITT - DO NOT TOUCH - THIS MEANS YOU, THEO'." }
   ],
   "contradictions": [
     { "a": "E03", "b": "E04", "kind": "lie", "note": "Doug says he left at 17:00 and never came back; badge 203 re-entered at 19:12." },
@@ -68,5 +77,91 @@
   "phone_tips": [
     "Hi, this is the Elm Street mail carrier. I keep delivering bank letters for a 'Gus Tavish' to the Pruitt house. Nobody named Gus lives there. There's a dog named Gus, though.",
     "Rollin' Kitchens here, calling for Mr. Pruitt about the hot dog grill upgrade. Oh, wrong number? Sorry. Tell him the relish dispenser is in."
+  ],
+  "digs": [
+    { "id": "D1", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Interview: Doug Pruitt", "prompt": "Doug is sweating. He says the room is warm. It is not.",
+      "options": [
+        { "label": "Do you have a dog?", "reply": "Yes, a beagle named... Rex. Definitely Rex. Not Gus.", "retry_s": 20 },
+        { "label": "Why does the keycard log say 19:12?", "reply": "Keycards make mistakes. Like people. Like me, right now. Okay.", "unlocks": "E15" },
+        { "label": "Do you like hot dogs?", "reply": "I have no feelings about hot dogs. (He is wearing a hot dog tie.)" }
+      ] },
+    { "id": "D2", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Interview: Theo Marsh", "prompt": "Theo slides a business card across the table. It says 'Top Seller'. He printed it himself.",
+      "options": [
+        { "label": "Where were you really at 21:00?", "reply": "...The Lucky Clover Casino. From 6 to close. I lost my car keys in a bet. Twice. But I didn't touch payroll." },
+        { "label": "Who got promoted instead of you?", "reply": "Nobody. They just didn't promote me. It's fine. It's FINE.", "retry_s": 20 },
+        { "label": "What's your best sales tip?", "reply": "Never let them see you lose your car keys." }
+      ] },
+    { "id": "D3", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Interview: Linda Crane", "prompt": "Linda has brought a binder labelled 'THINGS I WARNED PEOPLE ABOUT'.",
+      "options": [
+        { "label": "What did Doug say about Gus?", "reply": "'I'll look into it.' Then he changed the subject to hot dogs. Twice." },
+        { "label": "When did you leave?", "reply": "17:30. Badge 201. Check the log.", "retry_s": 20 },
+        { "label": "Is that binder evidence?", "reply": "Everything is evidence if you laminate it." }
+      ] },
+    { "id": "D4", "role": "lead", "tool": "suspect_files", "action": "warrant", "title": "Warrant request (the judge signs one)", "prompt": "The judge will sign exactly one warrant today. The records go to Intel.", "single": true,
+      "options": [
+        { "label": "Rollin' Kitchens customer file", "reply": "Warrant granted. The file reaches Intel in about 30 seconds.", "unlocks": "E16", "delay_s": 30 },
+        { "label": "Theo's casino tab", "reply": "Granted. It's $3,400 and a pair of car keys. Not this case, though." },
+        { "label": "The office coffee fund", "reply": "Denied. 'Leave the coffee fund alone.'" }
+      ] },
+    { "id": "D5", "role": "forensic", "tool": "print_compare", "action": "lift", "title": "Lift the print: binder rings", "prompt": "Dust the rings, then pick the best of three lifts.",
+      "options": [
+        { "label": "Lift 1: shredder dust smear", "reply": "Confetti. Beautiful, useless confetti.", "retry_s": 15 },
+        { "label": "Lift 2: a partial pinky", "reply": "Too small. Could be anyone's pinky. Could be a raccoon." },
+        { "label": "Lift 3: full green-inked thumb", "reply": "Clean lift! It's in Print Compare now.", "unlocks": "E17" }
+      ] },
+    { "id": "D6", "role": "forensic", "tool": "evidence_exam", "action": "hotspot", "title": "Examine: reassembled shred strips", "prompt": "Zoom in and click the spot that matters.",
+      "options": [
+        { "label": "The margin doodle", "reply": "That's a doodle. A very specific doodle. Detail note added.", "unlocks": "E18", "pos": [0.78, 0.3] },
+        { "label": "The approval line", "reply": "'APPROVED: D.P.' Already in the notes.", "retry_s": 10, "pos": [0.35, 0.5] },
+        { "label": "A coffee ring", "reply": "Coffee. Hazelnut. Someone has taste.", "pos": [0.55, 0.78] }
+      ] },
+    { "id": "D7", "role": "forensic", "tool": "lab_request", "action": "labtest", "title": "Lab test: 'Gus Tavish' W-4 form", "prompt": "Pick one test. The wrong test wastes the lab's 45 seconds.",
+      "options": [
+        { "label": "Handwriting analysis", "reply": "Sample sent. The lab will print the result when it's back.", "unlocks": "E19", "delay_s": 45 },
+        { "label": "Fibers", "reply": "Office carpet fibers. Every form in the building has them.", "retry_s": 45 },
+        { "label": "Blood / DNA", "reply": "Mustard. It's mustard. The lab is hungry now.", "retry_s": 45 }
+      ] },
+    { "id": "D8", "role": "intel", "tool": "money_records", "action": "crossref", "title": "Cross-reference two records", "prompt": "Pick a pair of entries. If they line up, the station prints a MATCH card for the board.",
+      "options": [
+        { "label": "Badge 201 OUT 17:31 + Linda's email", "reply": "They line up: Linda asked questions, then went home. Not a crime. Usually.", "retry_s": 15 },
+        { "label": "Badge 202 OUT 17:45 + Theo's 'sales calls'", "reply": "No match. Theo's 'sales calls' appear in no log anywhere." },
+        { "label": "#8812 deposits + #8812 outgoing payment", "reply": "MATCH! Printing a card for the board.", "unlocks": "E20", "print": true }
+      ] },
+    { "id": "D9", "role": "intel", "tool": "money_records", "action": "money", "title": "Follow the money: account #8812 (hop 1)", "prompt": "Gus Tavish's account. Who is behind it?",
+      "options": [
+        { "label": "Who opened it?", "reply": "Opened online. Security question: 'Name of your dog?' Answer: 'Gus'. Keep going.", "next": true },
+        { "label": "ATM withdrawals", "reply": "None. Whoever this is doesn't want cash. They want a truck.", "retry_s": 15 },
+        { "label": "Interest earned", "reply": "$0.12. Not a motive." }
+      ] },
+    { "id": "D10", "role": "intel", "tool": "money_records", "action": "money", "title": "Follow the money: Rollin' Kitchens (hop 2)", "prompt": "The $46,500 payment has three attachments.", "requires": "D9",
+      "options": [
+        { "label": "Hot dog grill model", "reply": "The Deluxe. Of course it's the Deluxe.", "retry_s": 10 },
+        { "label": "Relish dispenser upgrade", "reply": "Pending. The relish dispenser is 'in'." },
+        { "label": "Vehicle registration", "reply": "A registration certificate. With a name on it.", "unlocks": "E21" }
+      ] },
+    { "id": "D11", "role": "intel", "tool": "comms_logs", "action": "phone", "title": "Phone trace: numbers from the logs", "prompt": "Dial a number. You can call each one.", "repeat": true,
+      "options": [
+        { "label": "Elm Street post office", "reply": "\"I keep delivering bank letters for a 'Gus Tavish' to the Pruitt house. Nobody named Gus lives there. There's a dog named Gus, though.\"" },
+        { "label": "Rollin' Kitchens", "reply": "\"Calling for Mr. Pruitt about the hot dog grill upgrade. Oh, wrong number? Tell him the relish dispenser is in.\"" },
+        { "label": "Lucky Clover Casino", "reply": "\"Lucky Clover. Theo? He's here right now. He just bet his tie.\"" }
+      ] },
+    { "id": "D12", "role": "field", "tool": "witness_statements", "action": "reinterview", "title": "Re-interview: Rosa, cleaning crew", "prompt": "Rosa is on her break. She'll give you one more question.",
+      "options": [
+        { "label": "Did you see anyone inside?", "reply": "Yes. Let me tell you...", "unlocks": "E22" },
+        { "label": "What's the worst office to clean?", "reply": "Sales. Theo leaves lottery tickets everywhere.", "retry_s": 20 },
+        { "label": "Can you clean my desk?", "reply": "No." }
+      ] },
+    { "id": "D13", "role": "field", "tool": "scene_photos", "action": "enhance", "title": "Enhance: accounting office photo", "prompt": "Pick a region, then shout ENHANCE until it's clear.",
+      "options": [
+        { "label": "The shredder", "reply": "ENHANCE... ENHANCE... it's full. Very full. Emotionally unavailable.", "retry_s": 10, "pos": [0.25, 0.5] },
+        { "label": "Under the desk", "reply": "ENHANCE... ENHANCE... ENHANCE! There's a label on that pen.", "unlocks": "E23", "pos": [0.6, 0.78] },
+        { "label": "The window", "reply": "ENHANCE... a pixelated pigeon. It's judging you.", "pos": [0.82, 0.25] }
+      ] },
+    { "id": "D14", "role": "field", "tool": "location_map", "action": "travel", "title": "Alibi travel check", "prompt": "Pick a route. The map shows walking, bike and car times.", "repeat": true,
+      "options": [
+        { "label": "Office → 14 Elm Street", "reply": "Drive 8 min. Out at 17:00, home by 17:08, back for 19:12 with time to spare." },
+        { "label": "Office → Lucky Clover Casino", "reply": "Drive 20 min. Theo left at 17:45 and the bartender has him by 18:00. It checks out." },
+        { "label": "Parking space 3 → accounting office", "reply": "Walk 1 min." }
+      ] }
   ]
 }
