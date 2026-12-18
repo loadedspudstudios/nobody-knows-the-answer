@@ -22,6 +22,11 @@ var _swap_end_ms: int = 0
 var _briefing_data: Dictionary = {}
 var _results_end_ms: int = 0
 var _results_hint: Label
+var _final_banner: PanelContainer
+var _final_text: Label
+var _final_end_ms: int = 0
+var _printer_label: Label
+var _reader: PanelContainer
 ## Exposed for the autotest's privacy checks.
 var last_briefing: Dictionary = {}
 var last_result: Dictionary = {}
@@ -39,7 +44,7 @@ func _ready() -> void:
 	add_child(_root)
 
 	_timer = UiKit.outlined("", 26, _root)
-	UiKit.place(_timer, Vector2(0.5, 0), Vector2(-280, 44), Vector2(560, 80))
+	UiKit.place(_timer, Vector2(0.5, 0), Vector2(-400, 44), Vector2(800, 80))
 	_timer.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
 	_banner = UiKit.panel()
@@ -91,6 +96,24 @@ func _ready() -> void:
 	_root.add_child(_wardrobe)
 	_reveal = RevealSequence.new()
 	_root.add_child(_reveal)
+
+	_final_banner = UiKit.panel(Color(0.85, 0.15, 0.15), Color.BLACK, 6)
+	_final_banner.visible = false
+	_root.add_child(_final_banner)
+	UiKit.place(_final_banner, Vector2(0.5, 0.5), Vector2(-360, -200), Vector2(720, 120))
+	_final_text = UiKit.outlined("", 40, _final_banner)
+	_final_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_printer_label = UiKit.outlined("", 18, _root)
+	UiKit.place(_printer_label, Vector2(1, 0), Vector2(-360, 44), Vector2(344, 30))
+	_printer_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_reader = UiKit.panel()
+	_reader.visible = false
+	_root.add_child(_reader)
+	UiKit.place(_reader, Vector2(0.5, 0.5), Vector2(-230, -330), Vector2(460, 660))
+	var inv := get_parent().get_node("Investigation") as Investigation
+	inv.final_answer.connect(_on_final)
+	inv.printer_changed.connect(func(q: int) -> void: _printer_label.text = "Printer: %d page%s queued" % [q, "" if q == 1 else "s"] if q > 0 else "")
+	inv.paper_changed.connect(_refresh_paper_hud)
 
 	var d := _director()
 	d.toast.connect(show_toast)
@@ -262,7 +285,8 @@ func _on_investigation(seconds: float) -> void:
 	_briefing.visible = false
 	_timer_end_ms = Time.get_ticks_msec() + int(seconds * 1000)
 	_timer_title = "CASE TIMER"
-	show_toast("Investigation stub: the evidence tools arrive in Phase 3.")
+	_refresh_paper_hud()
+	show_toast("Go to your station and press E. The briefing cards are on the island.")
 
 
 func _on_results(r: Dictionary) -> void:
@@ -280,22 +304,85 @@ func _on_results(r: Dictionary) -> void:
 	h.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	UiKit.label(str(r["reason"]), 20, UiKit.INK, box)
 	var sol: Dictionary = r["solution"]
+	var correct: Dictionary = r.get("correct", {})
+	var chosen: Dictionary = r.get("chosen", {})
+	if not chosen.is_empty():
+		for field: String in ["who", "how", "why"]:
+			var ok: bool = correct.get(field, false)
+			UiKit.label("%s  %s: you said \"%s\"" % ["✔" if ok else "✘", field.to_upper(), chosen[field]], 20, Color(0.15, 0.5, 0.2) if ok else Color(0.7, 0.15, 0.15), box)
 	UiKit.label("THE TRUTH: It was %s. How: %s. Why: %s." % [sol["who"], sol["how"], sol["why"]], 22, UiKit.INK, box)
 	UiKit.label(str(sol["explanation"]), 18, UiKit.INK, box)
 	box.add_child(HSeparator.new())
 	UiKit.label("Agents on the case: %s" % ", ".join(r["team"]), 18, UiKit.INK, box)
-	UiKit.label("Score %d   ·   Reputation +%d (agency total %d)" % [int(r["score"]), int(r["rep"]), int(r["reputation"])], 20, UiKit.INK, box)
+	var parts: Dictionary = r.get("parts", {})
+	if not parts.is_empty():
+		UiKit.label("Solved %d + Board links %d + Time %d + Paper left %d = %d / 100" % [parts["solved"], parts["links"], parts["time"], parts["paper"], parts["total"]], 18, UiKit.INK, box)
+	UiKit.label("Score %d   ·   Reputation +%d (agency total %d)%s" % [int(r["score"]), int(r["rep"]), int(r["reputation"]), "   ·   GOLD BADGE!" if r.get("gold", false) else ""], 20, UiKit.INK, box)
 	_results_hint = UiKit.label("[Space] Back to the office", 18, UiKit.INK, box)
 	_results.visible = true
+	_results.pivot_offset = _results.size / 2
+	_results.rotation = -TAU * 1.5
+	_results.scale = Vector2.ONE * 0.05
+	var tw := create_tween().set_parallel()
+	tw.tween_property(_results, "rotation", 0.0, 0.9).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tw.tween_property(_results, "scale", Vector2.ONE, 0.9).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
 func _on_lobby() -> void:
 	_results.visible = false
+	_reader.visible = false
+	_final_banner.visible = false
+	_final_end_ms = 0
+	_paper_text = ""
+	_printer_label.text = ""
 	_briefing.visible = false
 	_briefing_data = {}
 	_timer_end_ms = 0
 	_end_reveal()
 	show_toast("Back at the office. Somebody fix the printer.")
+
+
+# --- Phase 3 overlays -----------------------------------------------------------------------
+
+func _on_final(state: String, who_name: String, seconds: float) -> void:
+	match state:
+		"start":
+			_final_banner.visible = true
+			_final_end_ms = Time.get_ticks_msec() + int(seconds * 1000)
+			_final_text.set_meta("who", who_name)
+		"cancel":
+			_final_banner.visible = false
+			_final_end_ms = 0
+			show_toast("%s let go. Not final yet." % who_name)
+		"done":
+			_final_banner.visible = false
+			_final_end_ms = 0
+
+
+func _refresh_paper_hud() -> void:
+	var inv := get_parent().get_node("Investigation") as Investigation
+	var mine: Array = _director().my_roles()
+	if mine.is_empty() or Session.state != Session.State.INVESTIGATION:
+		_printer_label.tooltip_text = ""
+		return
+	var parts: PackedStringArray = []
+	for r: String in mine:
+		parts.append("%s %d/%d" % [Roles.NAMES[r].split(" ")[0], int(inv.paper.get(r, 0)), Roles.PAPER_PER_ROLE])
+	_paper_text = "Paper: " + ", ".join(parts)
+
+
+var _paper_text: String = ""
+
+
+func toggle_reader(sheet: Sheet) -> void:
+	for c: Node in _reader.get_children():
+		c.queue_free()
+	if _reader.visible or sheet == null:
+		_reader.visible = false
+		return
+	var page := SheetRenderer.build_page(sheet.data)
+	_reader.add_child(page)
+	_reader.visible = true
 
 
 # --- per-frame + input ----------------------------------------------------------------------
@@ -308,10 +395,25 @@ func _process(_delta: float) -> void:
 			_timer.text += "\nSwap roles: look at a teammate, press [F] (%ds)" % ((_swap_end_ms - Time.get_ticks_msec()) / 1000)
 	else:
 		_timer.text = ""
+	if Session.state == Session.State.INVESTIGATION and _paper_text != "":
+		_timer.text += "\n" + _paper_text
+	if _final_end_ms > 0:
+		var secs := maxf(0.0, (_final_end_ms - Time.get_ticks_msec()) / 1000.0)
+		_final_text.text = "FINAL ANSWER?\n%s is filing the accusation… %.1f" % [_final_text.get_meta("who", "The Lead"), secs]
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	var d := _director()
+	if event.is_action_pressed("inspect"):
+		var p := _local_player()
+		var held: Sheet = null
+		for n: Node in get_tree().get_nodes_in_group("sheets"):
+			if (n as Sheet).holder_id == multiplayer.get_unique_id():
+				held = n as Sheet
+		if held or _reader.visible:
+			toggle_reader(held)
+			get_viewport().set_input_as_handled()
+			return
 	match Session.state:
 		Session.State.LOBBY:
 			if event.is_action_pressed("pause_menu") and _modal:

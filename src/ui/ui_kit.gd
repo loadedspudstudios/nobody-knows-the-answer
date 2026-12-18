@@ -22,7 +22,8 @@ static func label(text: String, size: int = 20, color: Color = INK, parent: Cont
 	l.text = text
 	l.add_theme_font_size_override("font_size", size)
 	l.add_theme_color_override("font_color", color)
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	# Wrapping labels collapse to zero width inside an HBox, so only wrap in vertical layouts.
+	l.autowrap_mode = TextServer.AUTOWRAP_OFF if parent is HBoxContainer else TextServer.AUTOWRAP_WORD_SMART
 	if parent:
 		parent.add_child(l)
 	return l

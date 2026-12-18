@@ -2,7 +2,7 @@ class_name Director
 extends Node
 ## Phase 2 lobby loop, host-authoritative:
 ## folders on the island -> propose -> unanimous vote -> role assignment -> mugshot reveal
-## -> briefing (+15 s role switch window) -> investigation (stub until Phase 3) -> results -> office.
+## -> briefing (+15 s role switch window) -> investigation (case timer, see Investigation) -> results -> office.
 ## Clients only ever receive public data: folder summaries, the public briefing, roles, and the
 ## solution once the case is over. Full case files stay on the host.
 
@@ -58,7 +58,7 @@ func _ready() -> void:
 		"group": 0.3 if fast else 3.0,
 		"briefing": 2.5 if fast else 20.0,
 		"swap": 1.5 if fast else 15.0,
-		"investigation": 2.0 if fast else 30.0,  # Phase 3 replaces this stub with the case timer
+		"investigation": 12.0 if fast else -1.0,  # -1 = the case file's timer_seconds
 		"results": 1.5 if fast else 10.0,
 	}
 
@@ -71,6 +71,9 @@ func setup() -> void:
 	for c: Dictionary in CaseLibrary.load_all():
 		_cases[c["id"]] = c
 		catalog.append(CaseLibrary.summary(c))
+	if OS.get_cmdline_user_args().has("--autotest"):
+		Agency.path = "user://agency_autotest.json"
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(Agency.path))
 	_agency = Agency.load_or_new()
 	agency_public = _agency.public()
 	Net.player_added.connect(_on_player_added)
@@ -243,7 +246,7 @@ func _process(_delta: float) -> void:
 		Session.State.BRIEFING:
 			_to_investigation()
 		Session.State.INVESTIGATION:
-			_finish_case(false, "Time ran out. (The investigation tools arrive in Phase 3.)")
+			_finish_case(false, "Time ran out before the Lead filed an accusation.", {}, {})
 		Session.State.RESULTS:
 			_to_lobby()
 
@@ -308,24 +311,49 @@ func _to_briefing() -> void:
 	_c_briefing.rpc(CaseLibrary.briefing(_current), _t["briefing"], _t["swap"])
 
 
+var _case_seconds: float = 0.0
+
+
+func lab_scale() -> float:
+	return 0.05 if float(_t["investigation"]) > 0.0 and float(_t["investigation"]) < 60.0 else 1.0
+
+
+func _investigation() -> Investigation:
+	return get_parent().get_node("Investigation") as Investigation
+
+
 func _to_investigation() -> void:
 	Session.request_state(Session.State.INVESTIGATION)
-	_deadline_ms = Time.get_ticks_msec() + int(_t["investigation"] * 1000)
-	_c_investigation.rpc(_t["investigation"])
+	_case_seconds = float(_t["investigation"]) if float(_t["investigation"]) > 0.0 else float(_current["timer_seconds"])
+	_deadline_ms = Time.get_ticks_msec() + int(_case_seconds * 1000)
+	_investigation().host_begin(_current, roles, _on_accusation)
+	_c_investigation.rpc(_case_seconds)
 
 
-func _finish_case(solved: bool, reason: String) -> void:
+func _on_accusation(correct: Dictionary, chosen: Dictionary) -> void:
+	if Session.state != Session.State.INVESTIGATION:
+		return
+	var solved: bool = correct["who"] and correct["how"] and correct["why"]
+	var reason := "The Lead nailed Who, How and Why." if solved else "The accusation didn't hold up in court."
+	_finish_case(solved, reason, correct, chosen)
+
+
+func _finish_case(solved: bool, reason: String, correct: Dictionary, chosen: Dictionary) -> void:
 	var team: Array = []
 	for p: int in roles:
 		team.append(Net.display_name(p))
-	var score := 0
-	var rep := 0
-	_agency.record(_current, solved, score, rep, team)
+	var left := maxf(0.0, (_deadline_ms - Time.get_ticks_msec()) / 1000.0)
+	var parts := _investigation().score(solved, left, _case_seconds)
+	var score: int = parts["total"]
+	var rep: int = score / 10
+	var gold := solved and score >= 90
+	_agency.record(_current, solved, score, rep, team, gold)
 	agency_public = _agency.public()
 	var result := {
 		"number": _current["number"], "title": _current["title"], "solved": solved, "reason": reason,
 		"solution": CaseLibrary.solution_text(_current), "score": score, "rep": rep,
 		"reputation": _agency.reputation, "team": team,
+		"correct": correct, "chosen": chosen, "parts": parts, "gold": gold,
 	}
 	Session.request_state(Session.State.RESULTS)
 	_continues = {}
@@ -337,6 +365,7 @@ func _to_lobby() -> void:
 	if Session.state != Session.State.RESULTS:
 		return
 	_deadline_ms = 0
+	_investigation().host_end()
 	_current = {}
 	_proposal = {}
 	roles = {}

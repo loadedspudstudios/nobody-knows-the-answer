@@ -72,6 +72,8 @@ _Status 2026-12-18: P2-01 to P2-12 built in a first pass (greybox UI, placeholde
 
 **Exit test:** with 2, 3 and 4 players, each player sees only their role's evidence, can print findings (paper budget enforced), carry sheets, and the Lead can submit an accusation that scores correctly and archives the case. Case 001 is solvable by voice alone.
 
+_Status 2026-12-18: P3-01 to P3-13 built in a first pass (greybox UI). 2, 3 and 4-player headless loop test passes, including privacy checks. Simplified for now: photos are labelled placeholders; board key links score 0 until Phase 4; the accusation hold uses the mouse button on the form instead of E. P3-14 is Josh's playtest._
+
 | ID | Task | Owner | Size |
 |---|---|---|---|
 | P3-01 | Private evidence distribution: host sends each peer only its roles' items via targeted RPC. Test that clients never hold other roles' data or the solution | C | M |
