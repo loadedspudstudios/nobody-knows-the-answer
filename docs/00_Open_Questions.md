@@ -4,7 +4,7 @@
 |---|---|
 | Q1 | A. Confirmed: definitive solutions with optional misleading evidence; individual + team-wide distractions; handcrafted now, procedural later |
 | Q2 | A. 2 to 4 players |
-| Q3 | A. Third-person |
+| Q3 | ~~A. Third-person~~ → **First person** (Josh changed this 2026-12-17 after playing Phase 1) |
 | Q4 | B. In-game proximity voice |
 | Q5 | C. Claude produces Blender Python low-poly mockup models, Josh polishes |
 | Q6 | B. Claude creates the private repo |

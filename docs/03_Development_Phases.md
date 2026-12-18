@@ -37,7 +37,7 @@ _Status 2026-12-18: all tasks built; 4-player headless autotest passes. Waiting 
 | P1-02 ✅ | Main menu (minimal): Host, Join (IP field), Name, Quit. Three buttons + a field | C | S |
 | P1-03 ✅ | Session state machine on host (`LOBBY, VOTE, REVEAL, BRIEFING, INVESTIGATION, RESULTS`), replicated enum, state-change signals | C | M |
 | P1-04 ✅ | Greybox office scene at final dimensions with all stations, island, board wall, Supervisor's office | C | M |
-| P1-05 ✅ | Third-person character controller: walk, run, camera, collision, interact raycast with prompt | C | M |
+| P1-05 ✅ | First-person character controller (was third-person, switched after playtest): walk, run, camera, collision, interact raycast with prompt | C | M |
 | P1-06 ✅ | Player replication: MultiplayerSynchronizer for transform + anim state, interpolation | C | M |
 | P1-07 ✅ | Interaction framework: `Interactable` base class (prompt text, can_interact, host-validated use) | C | M |
 | P1-08 ✅ | Carry system: one item in hand, pick up, drop, throw with physics; host-owned physics props | C | M |
