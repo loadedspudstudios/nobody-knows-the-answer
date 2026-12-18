@@ -71,7 +71,7 @@ func set_prompt(text: String) -> void:
 
 
 func _refresh_roster() -> void:
-	var lines: PackedStringArray = ["THE AGENCY (%d/4)" % Net.players.size()]
+	var lines: PackedStringArray = ["THE NOBODY AGENCY (%d/4)" % Net.players.size()]
 	var ids: Array = Net.players.keys()
 	ids.sort()
 	for id: int in ids:
