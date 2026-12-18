@@ -19,10 +19,6 @@ const MOUSE_SENS: float = 0.0025
 const EYE_HEIGHT: float = 1.45
 const SIT_EYE_HEIGHT: float = 1.05
 const SELF_LAYER: int = 1 << 19  # render layer 20: own body, hidden from own camera
-const CHARACTER_SCENE: String = "res://assets/models/characters/CHAR_Base.glb"
-const HATS: Array[String] = ["COS_Hat_Fedora", "COS_Hat_Cap", ""]
-const OUTFITS: Array[String] = ["COS_Outfit_ShirtTie", "COS_Outfit_Hawaiian", "COS_Outfit_Trench"]
-const ACCESSORIES: Array[String] = ["COS_Acc_Glasses", "COS_Acc_Lanyard", "COS_Acc_Headset"]
 
 ## Replicated from the owning peer (see scenes/player/player.tscn).
 @export var anim_speed: float = 0.0
@@ -109,26 +105,8 @@ func refresh_profile() -> void:
 
 
 func apply_cosmetics(c: Dictionary) -> void:
-	if _visual == null:
-		return
-	var show: Array[String] = [HATS[c["hat"]], OUTFITS[c["outfit"]], ACCESSORIES[c["accessory"]]]
-	for list: Array[String] in [HATS, OUTFITS, ACCESSORIES]:
-		for mesh_name: String in list:
-			if mesh_name.is_empty():
-				continue
-			var m := _visual.find_child(mesh_name, true, false) as MeshInstance3D
-			if m:
-				m.visible = mesh_name in show
-	var body := _visual.find_child("CHAR_Base", true, false) as MeshInstance3D
-	if body:
-		# Surface order from Blender: 0 palette, 1 skin slot, 2 hair slot.
-		for i: int in body.mesh.get_surface_count():
-			var mname := body.mesh.surface_get_material(i).resource_name if body.mesh.surface_get_material(i) else ""
-			if mname.begins_with("MAT_NKTA_Skin") or mname.begins_with("MAT_NKTA_Hair"):
-				var tint := StandardMaterial3D.new()
-				tint.albedo_color = Palette.SKIN[c["skin"]] if mname.begins_with("MAT_NKTA_Skin") else Palette.HAIR[c["hair"]]
-				tint.roughness = 0.85
-				body.set_surface_override_material(i, tint)
+	if _visual:
+		CharacterLook.apply(_visual, c)
 
 
 # --- input (local player only) ---------------------------------------------
@@ -165,6 +143,13 @@ func _try_interact() -> void:
 		request_interact.rpc_id(1, seat.get_path())
 	elif _focus != null:
 		request_interact.rpc_id(1, _focus.get_path())
+
+
+func looked_at_player() -> Player:
+	var hit := _raycast(8.0)
+	if not hit.is_empty() and hit["collider"] is Player:
+		return hit["collider"] as Player
+	return null
 
 
 func _raycast(length: float) -> Dictionary:
@@ -318,8 +303,7 @@ func _pose(bone: String, angle: float) -> void:
 # --- construction ------------------------------------------------------------
 
 func _build_visual() -> void:
-	var scene := load(CHARACTER_SCENE) as PackedScene
-	_visual = scene.instantiate() as Node3D
+	_visual = CharacterLook.instantiate()
 	_visual.name = "Visual"
 	_visual.rotation.y = PI  # model faces +Z, gameplay forward is -Z
 	add_child(_visual)

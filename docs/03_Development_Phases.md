@@ -49,6 +49,8 @@ _Status 2026-12-18: all tasks built; 4-player headless autotest passes. Waiting 
 
 **Exit test:** players customize at the mirror, one picks a folder and proposes, all vote Accept, the mugshot reveal plays with correct names and outfits, a stub "investigation" runs 30 s, results show, everyone is back in the lobby and the case appears on the Case Wall.
 
+_Status 2026-12-18: P2-01 to P2-12 built in a first pass (greybox UI, placeholder animation). 2, 3 and 4-player headless loop test passes. Simplified for now: folder UI opens on E instead of pick up, stamp/trombone sounds and the folder-to-wall flight wait for audio and polish, reveal poses are 3 static poses. P2-13 is Josh's playtest. P2-14 voice is next._
+
 | ID | Task | Owner | Size |
 |---|---|---|---|
 | P2-01 | Scripted low-poly character: `CHAR_Base` + simple armature + 3 hats, 3 outfits, 3 accessories as swappable meshes (Blender Python) | C | M |

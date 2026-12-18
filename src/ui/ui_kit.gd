@@ -1,0 +1,113 @@
+class_name UiKit
+## Small helpers so every lobby screen shares the same flat, paper-and-ink look.
+
+const INK: Color = Color(0.09, 0.09, 0.11)
+const PAPER: Color = Color(0.97, 0.95, 0.89)
+
+
+static func panel(bg: Color = PAPER, border: Color = INK, border_w: int = 4) -> PanelContainer:
+	var p := PanelContainer.new()
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = bg
+	sb.border_color = border
+	sb.set_border_width_all(border_w)
+	sb.set_corner_radius_all(6)
+	sb.set_content_margin_all(18)
+	p.add_theme_stylebox_override("panel", sb)
+	return p
+
+
+static func label(text: String, size: int = 20, color: Color = INK, parent: Control = null) -> Label:
+	var l := Label.new()
+	l.text = text
+	l.add_theme_font_size_override("font_size", size)
+	l.add_theme_color_override("font_color", color)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	if parent:
+		parent.add_child(l)
+	return l
+
+
+static func outlined(text: String, size: int, parent: Control) -> Label:
+	var l := label(text, size, Color.WHITE, parent)
+	l.add_theme_color_override("font_outline_color", Color.BLACK)
+	l.add_theme_constant_override("outline_size", 8)
+	return l
+
+
+static func button(text: String, cb: Callable, parent: Control) -> Button:
+	var b := Button.new()
+	b.text = text
+	b.custom_minimum_size = Vector2(200, 44)
+	b.add_theme_font_size_override("font_size", 20)
+	b.pressed.connect(cb)
+	parent.add_child(b)
+	return b
+
+
+static func vbox(parent: Control, sep: int = 8) -> VBoxContainer:
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", sep)
+	parent.add_child(v)
+	return v
+
+
+static func hbox(parent: Control, sep: int = 8) -> HBoxContainer:
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", sep)
+	parent.add_child(h)
+	return h
+
+
+## A small self-contained 3D stage (own world) that renders characters for portraits and previews.
+static func stage(size: Vector2i, bg: Color) -> SubViewport:
+	var vp := SubViewport.new()
+	vp.size = size
+	vp.own_world_3d = true
+	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	var env := Environment.new()
+	env.background_mode = Environment.BG_COLOR
+	env.background_color = bg
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color(1, 0.97, 0.92)
+	env.ambient_light_energy = 0.6
+	var we := WorldEnvironment.new()
+	we.environment = env
+	vp.add_child(we)
+	var key := DirectionalLight3D.new()
+	key.rotation_degrees = Vector3(-30, 25, 0)
+	key.light_energy = 1.2
+	vp.add_child(key)
+	return vp
+
+
+## Poses a character for the comic reveal: 0 arms crossed, 1 pointing at you, 2 hands up.
+static func pose(visual: Node3D, which: int) -> void:
+	var b := CharacterLook.bones(visual)
+	var sk := b["skeleton"] as Skeleton3D
+	if sk == null:
+		return
+	var angles: Dictionary = {}
+	match which:
+		0:
+			angles = {"upper_arm.L": -1.2, "upper_arm.R": -1.2, "forearm.L": -1.3, "forearm.R": -1.3}
+		1:
+			angles = {"upper_arm.R": -1.55, "forearm.R": -0.1, "upper_arm.L": 0.15, "head": 0.15}
+		_:
+			angles = {"upper_arm.L": -2.7, "upper_arm.R": -2.7, "forearm.L": -0.4, "forearm.R": -0.4}
+	for bone: String in angles:
+		if b["index"].has(bone):
+			sk.set_bone_pose_rotation(b["index"][bone], (b["rest"][bone] as Quaternion) * Quaternion(Vector3.RIGHT, angles[bone]))
+
+
+## Places a control relative to an anchor point of its parent (0-1 on each axis), in pixels.
+## Safe to call whether or not the control is already in the tree.
+static func place(c: Control, anchor: Vector2, pos: Vector2, size: Vector2) -> void:
+	c.anchor_left = anchor.x
+	c.anchor_right = anchor.x
+	c.anchor_top = anchor.y
+	c.anchor_bottom = anchor.y
+	c.offset_left = pos.x
+	c.offset_top = pos.y
+	c.offset_right = pos.x + size.x
+	c.offset_bottom = pos.y + size.y

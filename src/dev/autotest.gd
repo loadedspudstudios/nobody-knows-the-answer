@@ -4,8 +4,11 @@ extends Node
 ##   clients: godot --headless -- --join=127.0.0.1 --name=Bob --autotest
 ## Each client walks, sits, picks up and throws a prop, then reports to the host.
 ## The host also checks the session state machine and prints AUTOTEST PASS / FAIL.
+## Phase 2 adds the full lobby loop (pass --fast for short timers): desk claims, cosmetics,
+## a locked folder, a declined vote, a unanimous vote, reveal, briefing role swap, results,
+## a second case with a unanimous reveal skip, and privacy checks on every client.
 
-const TIMEOUT_S: float = 45.0
+const TIMEOUT_S: float = 120.0
 
 var active: bool = false
 var _expect: int = 2
@@ -70,7 +73,99 @@ func _run_host() -> void:
 	for id: int in _reports:
 		var p := Player.find(get_tree(), id)
 		_host_checks["host_sees_%d_moved" % id] = p != null and p.global_position.distance_to(Vector3(0, 0, 0)) > 0.1
+	await _run_host_loop()
 	_finish()
+
+
+# --- Phase 2 lobby loop (host side) -------------------------------------------------
+
+var _loop_reports: Dictionary = {}
+
+
+func _director() -> Director:
+	return get_tree().current_scene.get_node("Director") as Director
+
+
+func _await_state(s: Session.State, seconds: float) -> bool:
+	var end := Time.get_ticks_msec() + int(seconds * 1000)
+	while Session.state != s and Time.get_ticks_msec() < end:
+		await _wait(0.05)
+	return Session.state == s
+
+
+func _run_host_loop() -> void:
+	var d := _director()
+	var tie := Roles.assign([1, 2], {1: Roles.LEAD, 2: Roles.LEAD}, RandomNumberGenerator.new())
+	_host_checks["roles_tie_resolved"] = (Roles.LEAD in tie[1]) != (Roles.LEAD in tie[2])
+	_host_checks["host_has_catalog"] = d.catalog.size() == 6
+	_tell_clients_loop.rpc()
+	d.host_claim(1, Roles.LEAD)
+	await _wait(1.0)
+	var claimed := d.claims.duplicate()
+	_host_checks["claims_received"] = claimed.size() == Net.players.size()
+	var hat_ok := true
+	for id: int in Net.players:
+		if id != 1:
+			hat_ok = hat_ok and int(Net.players[id]["cosmetics"]["hat"]) == 2
+	_host_checks["lobby_cosmetics_applied"] = hat_ok
+	# Locked folder (needs 20 reputation) is refused.
+	d.request_propose("case_05")
+	await _wait(0.3)
+	_host_checks["locked_case_rejected"] = Session.state == Session.State.LOBBY
+	# Declined vote returns to the lobby.
+	_host_checks["vote_started"] = false
+	d.vote_started.connect(func(_i: Dictionary) -> void: _host_checks["vote_started"] = true, CONNECT_ONE_SHOT)
+	d.request_propose("case_02")
+	_host_checks["vote_decline_returns_lobby"] = await _await_state(Session.State.LOBBY, 3.0)
+	# Unanimous vote starts the case.
+	await _wait(0.3)
+	var history_before: int = d._agency.history.size()
+	d.request_propose("case_06")
+	_host_checks["vote_unanimous_starts_reveal"] = await _await_state(Session.State.REVEAL, 3.0)
+	_host_checks["first_reveal_not_skippable"] = d._current.get("skippable", true) == false
+	var honored := true
+	for id: int in claimed:
+		honored = honored and claimed[id] in d.roles.get(id, [])
+	_host_checks["claims_honored"] = honored
+	var roles_before := d.roles.duplicate(true)
+	_host_checks["reveal_to_briefing"] = await _await_state(Session.State.BRIEFING, 6.0)
+	if Net.players.size() == 2:
+		for id: int in Net.players:
+			if id != 1:
+				d.request_swap(id)
+	await _wait(1.0)
+	var swapped := false
+	for id: int in d.roles:
+		swapped = swapped or d.roles[id] != roles_before[id]
+	_host_checks["briefing_role_swap"] = swapped
+	_host_checks["briefing_to_investigation"] = await _await_state(Session.State.INVESTIGATION, 5.0)
+	_host_checks["investigation_to_results"] = await _await_state(Session.State.RESULTS, 5.0)
+	_host_checks["case_recorded"] = d._agency.history.size() == history_before + 1
+	d.request_continue()
+	_host_checks["results_to_lobby"] = await _await_state(Session.State.LOBBY, 5.0)
+	_host_checks["roles_cleared"] = d.roles.is_empty()
+	# Second case: everyone has seen the reveal, so a unanimous skip works.
+	await _wait(0.5)
+	d.request_propose("case_01")
+	await _await_state(Session.State.REVEAL, 3.0)
+	_host_checks["second_reveal_skippable"] = d._current.get("skippable", false) == true
+	d.request_skip()
+	_host_checks["unanimous_skip_to_briefing"] = await _await_state(Session.State.BRIEFING, 0.25 * Net.players.size() + 0.25)
+	await _await_state(Session.State.RESULTS, 8.0)
+	d.request_continue()
+	await _await_state(Session.State.LOBBY, 5.0)
+	while _loop_reports.size() < _expect - 1 and not _timed_out():
+		await _wait(0.25)
+	for id: int in _loop_reports:
+		var r: Dictionary = _reports.get(id, {})
+		r.merge(_loop_reports[id])
+		_reports[id] = r
+
+
+@rpc("any_peer", "reliable")
+func _loop_report(result: Dictionary) -> void:
+	if multiplayer.is_server():
+		_loop_reports[multiplayer.get_remote_sender_id()] = result
 
 
 func _finish() -> void:
@@ -178,6 +273,68 @@ func _run_client() -> void:
 	_report.rpc_id(1, r)
 
 
+# --- Phase 2 lobby loop (client side) --------------------------------------------------
+
+var _lr: Dictionary = {}
+var _lobby_returns: int = 0
+
+
+@rpc("authority", "reliable")
+func _tell_clients_loop() -> void:
+	var d := get_tree().current_scene.get_node("Director") as Director
+	var me := multiplayer.get_unique_id()
+	var lane := Net.color_index(me)
+	var peers: Array = Net.players.keys()
+	peers.sort()
+	_lr["got_catalog"] = d.catalog.size() == 6
+	_lr["catalog_is_public_only"] = not JSON.stringify(d.catalog).contains("solution")
+	d.request_claim.rpc_id(1, [Roles.LEAD, Roles.FORENSIC, Roles.INTEL, Roles.FIELD][lane])
+	var c: Dictionary = Net.players[me]["cosmetics"].duplicate()
+	c["hat"] = 2
+	d.request_cosmetics.rpc_id(1, c)
+	d.vote_started.connect(func(info: Dictionary) -> void:
+		var decline: bool = info["case_id"] == "case_02" and lane == 1
+		d.request_vote.rpc_id(1, not decline))
+	d.reveal_started.connect(func(_p: Array, _s: float, skippable: bool) -> void:
+		if skippable:
+			d.request_skip.rpc_id(1))
+	d.briefing_started.connect(func(_b: Dictionary, _s: float, _w: float) -> void:
+		# Lanes 1 and 2 swap with each other; with only two players, lane 1 swaps with the host.
+		if lane == 1:
+			d.request_swap.rpc_id(1, _peer_with_lane(2) if Net.players.size() > 2 else 1)
+		elif lane == 2:
+			d.request_swap.rpc_id(1, _peer_with_lane(1)))
+	d.investigation_started.connect(func(_s: float) -> void:
+		var hat2: Dictionary = Net.players[me]["cosmetics"].duplicate()
+		hat2["hat"] = 0
+		d.request_cosmetics.rpc_id(1, hat2)
+		_lr["my_role_received"] = not d.my_roles().is_empty()
+		var ui := get_tree().current_scene.get_node("LobbyUI")
+		var b: Dictionary = ui.get("last_briefing")
+		_lr["briefing_received"] = b.has("suspects") and b.has("summary")
+		_lr["briefing_has_no_secrets"] = not (b.has("solution") or b.has("evidence") or b.has("contradictions") or JSON.stringify(b).contains("\"motive_id\""))
+		_lr["reveal_panels_all_players"] = (ui.get("last_panels") as Array).size() == Net.players.size() + 1)
+	d.results_shown.connect(func(r: Dictionary) -> void:
+		_lr["results_reveal_solution"] = str(r["solution"]["who"]) != "?" and str(r["solution"]["who"]) != ""
+		_lr["no_wardrobe_change_mid_case"] = int(Net.players[me]["cosmetics"]["hat"]) == 2
+		d.request_continue.rpc_id(1))
+	d.returned_to_lobby.connect(func() -> void:
+		_lobby_returns += 1
+		if _lobby_returns == 2:
+			_lr["never_received_case_files"] = d._cases.is_empty() and d._current.is_empty()
+			_lr["case_wall_updated"] = (d.agency_public["wall"] as Array).size() >= 2
+			_lr["back_in_lobby"] = Session.state == Session.State.LOBBY
+			_log("loop report: %s" % _lr)
+			_loop_report.rpc_id(1, _lr))
+
+
+func _peer_with_lane(lane: int) -> int:
+	for id: int in Net.players:
+		if Net.color_index(id) == lane:
+			return id
+	return 1
+
+
 # --- screenshots (dev only): --screenshot=/path/prefix [--shots=3] ----------------
 
 func _screenshot(prefix: String, args: Dictionary) -> void:
@@ -204,9 +361,50 @@ func _screenshot(prefix: String, args: Dictionary) -> void:
 	p.set("_yaw", 0.9)
 	await _wait(0.8)
 	await _snap(prefix + "_3.png")
+	if args.has("loop_shots"):
+		await _loop_shots(prefix)
 	if args.has("autotest"):
 		return
 	get_tree().quit()
+
+
+func _loop_shots(prefix: String) -> void:
+	## Solo host only: folder, wardrobe, reveal panel, group panel, briefing, results.
+	var d := _director()
+	var ui := get_tree().current_scene.get_node("LobbyUI")
+	var p := Player.find(get_tree(), multiplayer.get_unique_id())
+	p.request_release.rpc_id(1, Vector3.FORWARD, false)
+	d._t = {"panel": 1.2, "group": 1.5, "briefing": 3.0, "swap": 2.0, "investigation": 1.0, "results": 6.0}
+	ui.call("open_folder", d.catalog[5])
+	await _wait(0.4)
+	await _snap(prefix + "_folder.png")
+	ui.call("close_folder")
+	ui.call("open_wardrobe")
+	await _wait(0.6)
+	await _snap(prefix + "_wardrobe.png")
+	ui.get("_wardrobe").call("close")
+	p.global_position = Vector3(-3.6, 0.05, 0.6)
+	p.set("_yaw", -2.2)
+	await _wait(0.4)
+	await _snap(prefix + "_desks.png")
+	d.request_propose("case_06")
+	await _wait(0.9)
+	await _snap(prefix + "_reveal.png")
+	await _wait(1.0)
+	await _snap(prefix + "_group.png")
+	await _await_state(Session.State.BRIEFING, 4.0)
+	await _wait(0.4)
+	await _snap(prefix + "_briefing.png")
+	await _await_state(Session.State.RESULTS, 6.0)
+	await _wait(0.4)
+	await _snap(prefix + "_results.png")
+	d.request_continue()
+	await _await_state(Session.State.LOBBY, 3.0)
+	p.global_position = Vector3(0, 0.05, 2.0)
+	p.set("_yaw", PI)
+	p.set("_pitch", 0.05)
+	await _wait(0.5)
+	await _snap(prefix + "_casewall.png")
 
 
 func _snap(path: String) -> void:
