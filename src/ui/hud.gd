@@ -32,7 +32,7 @@ func _ready() -> void:
 	_state.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_hint = _make_label(root, 16, Control.PRESET_BOTTOM_LEFT)
 	UiKit.place(_hint, Vector2(0, 1), Vector2(16, -36), Vector2(1200, 24))
-	_hint.text = "WASD move · Shift run · E interact · LMB throw · Q drop · Tab ping · Esc menu   |   Y/N vote · F swap role · Space skip · M voice mode"
+	_hint.text = "WASD move · Shift run · E interact · LMB throw · Q place/drop · Tab ping · Esc menu   |   Y/N vote · F swap role · Space skip · M voice mode"
 	_hint.modulate = Color(1, 1, 1, 0.7)
 
 	_build_pause(root)

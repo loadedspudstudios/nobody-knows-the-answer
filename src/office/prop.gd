@@ -5,6 +5,10 @@ extends RigidBody3D
 
 @export var holder_id: int = 0
 var display_name: String = "Thing"
+## Half-extents of the walkable office (set by the office). Anything outside, or below the floor, is put back.
+static var bounds: Vector2 = Vector2(9.7, 6.7)
+## How far the prop's center sits above a surface it rests on (used by place()).
+var rest_height: float = 0.06
 
 
 static func make(prop_name: String, label: String, shape: Shape3D, visual: Node3D, mass_kg: float) -> Prop:
@@ -57,9 +61,30 @@ func host_release(throw_dir: Vector3, strength: float) -> void:
 	angular_velocity = Vector3(randf_range(-6, 6), randf_range(-6, 6), randf_range(-6, 6)) * clampf(strength / 8.0, 0.0, 1.0)
 
 
+## Host: put the prop down gently on a surface the player is aiming at.
+func host_place(point: Vector3, normal: Vector3, yaw: float) -> void:
+	holder_id = 0
+	freeze = false
+	global_transform = Transform3D(Basis(Vector3.UP, yaw), point + normal.normalized() * rest_height)
+	linear_velocity = Vector3.ZERO
+	angular_velocity = Vector3.ZERO
+
+
+func _rescue_if_lost() -> void:
+	## Safety net: if physics ever loses an item (through the floor, behind a wall), bring it back.
+	var p := global_position
+	if p.y > -0.3 and absf(p.x) <= bounds.x + 0.25 and absf(p.z) <= bounds.y + 0.25:
+		return
+	global_position = Vector3(clampf(p.x, -bounds.x, bounds.x), 0.4, clampf(p.z, -bounds.y, bounds.y))
+	linear_velocity = Vector3.ZERO
+	angular_velocity = Vector3.ZERO
+
+
 func _physics_process(_delta: float) -> void:
 	# Held props don't collide (so the holder doesn't bump into them), on every peer.
 	collision_layer = 0 if holder_id != 0 else 1
+	if multiplayer.is_server() and holder_id == 0:
+		_rescue_if_lost()
 	if not multiplayer.is_server() or holder_id == 0:
 		return
 	var holder := Player.find(get_tree(), holder_id)

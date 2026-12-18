@@ -18,11 +18,11 @@ Or just press F5 with one instance and use the menu: **Host an office**, then ru
 - Voice: in-game proximity voice (P2-14). Press M to cycle Open mic (voice activated) → Push-to-talk (hold V) → Muted. Teammates are at full volume within 4 m and silent past 18 m. Your mode is saved. Voice uses the TwoVoIP addon (Opus, MIT) in `addons/twovoip`; only the Windows and Linux x64 libraries are included.
 
 ## Controls
-WASD move · Shift run · Mouse look · E interact (sit, pick up, use) · LMB throw · Q drop · Tab ping · Esc menu (Resume, Leave, Quit)
+WASD move · Shift run · Mouse look · E interact (sit, pick up, use) · LMB throw · Q place on the desk/floor you aim at (or drop) · Tab ping · Esc menu (Resume, Leave, Quit)
 Y / N vote on a proposed case · F offer a role swap (look at a teammate during the briefing) · Space skip the reveal (everyone must press it) and leave the results screen
 
 ## Things to try
-Sit at every desk, throw the rubber duck at someone, knock on the Supervisor's door, brew coffee, ping the board, pick up a mug and drop it on the island.
+Sit at every desk, throw the rubber duck at someone, knock on the Supervisor's door, brew coffee, ping the board, pick up a mug and place it on the island with Q. Lost items (thrown out of the room or under the floor) pop back onto the floor by themselves.
 
 Phase 2 lobby loop: change your outfit at the wardrobe mirror, claim a role at a desk computer, open a case folder on the island and propose it, vote, watch the comic reveal, read the briefing (swap roles in the first 15 s), then investigate: press E at your own station (3 tools per role), print findings at the shared printer (4 sheets per role), pick up sheets and right-click to read them, and have the Lead file the accusation (Who + How + Why, hold the button for 3 s) before the case timer runs out. The newspaper shows what you got right and your score. Back in the office, the Case Wall shows the case. Cases 4 and 5 are locked until the agency has reputation; launch with `-- --unlock_all` to open every folder for playtests.
 

@@ -157,6 +157,14 @@ func _run_host_loop() -> void:
 	_host_checks["evidence_sent_only_to_role_holders"] = private_ok
 	await _wait(0.5)
 	_host_checks["freebies_on_island"] = get_tree().get_nodes_in_group("sheets").size() >= 5
+	# Paper must never fall through the floor: slam one down, and drop one below the floor on purpose.
+	inv.spawn_sheet({"title": "TEST", "text": "", "kind": "theory", "stamp": "", "eid": "", "role": ""}, Vector3(0, 2.5, 5.0), Vector3(0, -25, 0))
+	var slam: Sheet = Sheet.find_last(get_tree())
+	inv.spawn_sheet({"title": "TEST", "text": "", "kind": "theory", "stamp": "", "eid": "", "role": ""}, Vector3(1, -3.0, 5.0), Vector3.ZERO)
+	var lost: Sheet = Sheet.find_last(get_tree())
+	await _wait(1.2)
+	_host_checks["fast_paper_stays_above_floor"] = slam.global_position.y > -0.02
+	_host_checks["lost_paper_is_rescued"] = lost.global_position.y > -0.02
 	_host_checks["investigation_times_out_to_results"] = await _await_state(Session.State.RESULTS, 18.0)
 	var res: Dictionary = (get_tree().current_scene.get_node("LobbyUI").get("last_result") as Dictionary)
 	_host_checks["timeout_is_a_failed_case"] = res.get("solved", true) == false
@@ -320,6 +328,18 @@ func _run_client() -> void:
 	r["released"] = prop.holder_id == 0
 	r["throw_distance_m"] = snappedf(prop.global_position.distance_to(before), 0.01)
 	r["prop_flew"] = prop.global_position.distance_to(before) > 1.0
+	# 3b) pick it up again and place it on the island top
+	p.global_position = prop.global_position * Vector3(1, 0, 1) + Vector3(0, 0.05, 1.0)
+	await _wait(0.4)
+	p.request_interact.rpc_id(1, prop.get_path())
+	await _wait(0.5)
+	var island := get_tree().current_scene.get_node("CentralIsland") as Node3D
+	var spot := island.global_position + Vector3(0.9 - 0.6 * lane, 0.475, 0.55)
+	p.global_position = spot * Vector3(1, 0, 1) + Vector3(0, 0.05, 1.3)
+	await _wait(0.4)
+	p.request_place.rpc_id(1, spot, Vector3.UP)
+	await _wait(1.0)
+	r["placed_on_island"] = prop.holder_id == 0 and prop.global_position.distance_to(spot) < 0.25
 	# 4) ping
 	p.request_ping.rpc_id(1, Vector3(0, 1, -4.9))
 	await _wait(0.3)
@@ -496,7 +516,17 @@ func _loop_shots(prefix: String) -> void:
 	await _wait(0.6)
 	await _snap(prefix + "_wardrobe.png")
 	ui.get("_wardrobe").call("close")
-	p.global_position = Vector3(-3.6, 0.05, 0.6)
+	p.global_position = Vector3(-8.6, 0.05, 6.0)
+	p.set("_yaw", -0.95)
+	p.set("_pitch", -0.12)
+	await _wait(0.4)
+	await _snap(prefix + "_overview.png")
+	p.global_position = Vector3(-4.0, 0.05, 0.3)
+	p.set("_yaw", 1.75)
+	p.set("_pitch", 0.0)
+	await _wait(0.4)
+	await _snap(prefix + "_doors.png")
+	p.global_position = Vector3(-4.6, 0.05, 0.4)
 	p.set("_yaw", -2.2)
 	await _wait(0.4)
 	await _snap(prefix + "_desks.png")
@@ -535,9 +565,9 @@ func _loop_shots(prefix: String) -> void:
 	await _snap(prefix + "_station_accusation.png")
 	station.call("close")
 	await _wait(3.5)
-	p.global_position = Vector3(5.6, 0.05, -2.4)
-	p.set("_yaw", -0.6)
-	p.set("_pitch", -0.55)
+	p.global_position = (get_tree().current_scene.get_node("Printer") as Node3D).global_position * Vector3(1, 0, 1) + Vector3(-0.3, 0.05, 2.0)
+	p.set("_yaw", 0.0)
+	p.set("_pitch", -0.6)
 	await _wait(0.8)
 	await _snap(prefix + "_printer.png")
 	for n: Node in get_tree().get_nodes_in_group("sheets"):

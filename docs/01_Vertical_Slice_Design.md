@@ -70,7 +70,7 @@ All six states live inside **one** networked session. Nobody disconnects between
 
 ## 4. The office (one room for the slice)
 
-One open-plan office, roughly 14 m × 10 m, with a small glass-walled Supervisor's office in one corner. Its blinds are always closed. The Supervisor is never seen; he only speaks over the office intercom.
+One open-plan office, 20 m × 14 m (widened 2026-12-18 so four players can move freely between desks, island and board), with a small glass-walled Supervisor's office in one corner. Future rooms (Interrogation, Forensics Lab, CCTV Room, Records Archive) open off the side walls; in the slice they are locked doors with a joke line. Visual target: `docs/img/concept_art_v1.png` (see `docs/04_Art_Remodel_List.md`). Its blinds are always closed. The Supervisor is never seen; he only speaks over the office intercom.
 
 | Object | Lobby behavior | Investigation behavior |
 |---|---|---|
@@ -87,7 +87,7 @@ One open-plan office, roughly 14 m × 10 m, with a small glass-walled Supervisor
 | Case Wall | Framed past cases | Same |
 | Supervisor's office + intercom | Door is locked; knock and the intercom tells you to go away | Intercom announces distractions, paper budget, Fire Drill |
 
-Physics props (stapler, mugs, paper balls, rubber duck) can be picked up and thrown in all states. Throwing is the main "mess around" verb in the lobby.
+Physics props (stapler, mugs, paper balls, rubber duck, printed sheets) can be picked up and thrown in all states. Q places the held item on whatever surface you aim at (desk, island, floor); anything that ever ends up outside the room or under the floor is put back automatically. Throwing is the main "mess around" verb in the lobby.
 
 ## 5. Players and controls
 
