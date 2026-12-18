@@ -235,6 +235,18 @@ func _run_client() -> void:
 		return
 	# Spread clients out so they don't collide with each other.
 	var lane := float(Net.color_index(me))
+	# 0) mouse look: real motion events must turn the camera (a HUD control once swallowed them)
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	var yaw0: float = p.get("_yaw")
+	var look := InputEventMouseMotion.new()
+	look.relative = Vector2(40, 0)
+	look.position = get_viewport().get_visible_rect().size / 2
+	Input.parse_input_event(look)
+	await _wait(0.1)
+	var captured := Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
+	r["mouse_look_checked"] = "yes" if captured else "skipped (headless can't capture the mouse)"
+	r["mouse_look_turns"] = not captured or absf(float(p.get("_yaw")) - yaw0) > 0.05
+	p.set("_yaw", yaw0)
 	# 1) walk
 	p.global_position = Vector3(-3.0 + lane * 2.0, 0.05, 4.0)
 	await _wait(0.4)

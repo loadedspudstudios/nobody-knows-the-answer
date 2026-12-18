@@ -111,13 +111,25 @@ func apply_cosmetics(c: Dictionary) -> void:
 
 # --- input (local player only) ---------------------------------------------
 
-func _unhandled_input(event: InputEvent) -> void:
-	if not is_local():
+func _input(event: InputEvent) -> void:
+	## Mouse look runs in _input, before the GUI, so no HUD control under the (captured) cursor can eat it.
+	if not is_local() or Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		return
-	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+	if event is InputEventMouseMotion:
 		var mm := event as InputEventMouseMotion
 		_yaw -= mm.relative.x * MOUSE_SENS
 		_pitch = clampf(_pitch - mm.relative.y * MOUSE_SENS, -1.45, 1.45)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not is_local():
+		return
+	# Clicking back into the window re-captures the mouse (e.g. after alt-tab) unless a menu is open.
+	if event is InputEventMouseButton and event.is_pressed() and input_enabled \
+			and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		get_viewport().set_input_as_handled()
+		return
 	if not input_enabled:
 		return
 	if event.is_action_pressed("interact"):

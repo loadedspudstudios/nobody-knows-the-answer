@@ -10,9 +10,9 @@ func _ready() -> void:
 	_tag = Label3D.new()
 	_tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	_tag.font_size = 36
-	_tag.pixel_size = 0.004
+	_tag.pixel_size = 0.0022
 	_tag.outline_size = 10
-	_tag.position = Vector3(0, 0.55, 0)
+	_tag.position = Vector3(0, 0.42, 0)
 	add_child(_tag)
 	refresh()
 
