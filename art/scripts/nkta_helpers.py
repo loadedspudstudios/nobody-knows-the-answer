@@ -8,7 +8,7 @@ Style rules: flat colors from one shared palette texture, chunky silhouettes,
 """
 import bpy, bmesh, math, os
 
-# 8-swatch shared palette (index order = column in palette.png)
+# 16-swatch shared palette (index order = column in palette.png)
 PALETTE = {
     "beige":    (0.93, 0.86, 0.72),
     "mint":     (0.60, 0.86, 0.74),
@@ -18,6 +18,15 @@ PALETTE = {
     "wood":     (0.58, 0.40, 0.26),
     "offwhite": (0.97, 0.96, 0.92),
     "charcoal": (0.18, 0.18, 0.21),
+    # characters
+    "skin_light": (0.98, 0.84, 0.72),
+    "skin_mid":   (0.84, 0.62, 0.45),
+    "skin_dark":  (0.47, 0.31, 0.21),
+    "hair_dark":  (0.14, 0.11, 0.10),
+    "hair_brown": (0.45, 0.29, 0.17),
+    "hair_ginger": (0.85, 0.45, 0.20),
+    "khaki":      (0.78, 0.68, 0.48),
+    "red":        (0.85, 0.15, 0.15),  # investigation string
 }
 SWATCHES = list(PALETTE.keys())
 MAT_NAME = "MAT_NKTA_Palette"

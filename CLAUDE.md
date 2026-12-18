@@ -1,6 +1,6 @@
 # Nobody Knows The Answer — Claude Code rules
 
-- Engine: Godot 4.8, GDScript only, static typing everywhere.
+- Engine: Godot 4.7.2, GDScript only, static typing everywhere.
 - Read docs/01_Vertical_Slice_Design.md before touching gameplay. Task ids come from docs/03_Development_Phases.md.
 - Rule of Three: no player-facing choice has more than 3 options in the slice.
 - Host is authoritative. Never send a client data for a role it doesn't hold.

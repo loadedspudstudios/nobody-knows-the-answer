@@ -1,0 +1,37 @@
+extends Node
+## Registers the game's input actions at startup so project.godot stays readable.
+
+const KEYS: Dictionary = {
+	"move_forward": [KEY_W, KEY_UP],
+	"move_back": [KEY_S, KEY_DOWN],
+	"move_left": [KEY_A, KEY_LEFT],
+	"move_right": [KEY_D, KEY_RIGHT],
+	"run": [KEY_SHIFT],
+	"interact": [KEY_E],
+	"drop": [KEY_Q],
+	"ping": [KEY_TAB],
+	"pause_menu": [KEY_ESCAPE],
+}
+const MOUSE: Dictionary = {
+	"throw": MOUSE_BUTTON_LEFT,
+	"inspect": MOUSE_BUTTON_RIGHT,
+}
+
+
+func _ready() -> void:
+	for action: String in KEYS:
+		_ensure(action)
+		for key: int in KEYS[action]:
+			var ev := InputEventKey.new()
+			ev.physical_keycode = key as Key
+			InputMap.action_add_event(action, ev)
+	for action: String in MOUSE:
+		_ensure(action)
+		var mev := InputEventMouseButton.new()
+		mev.button_index = MOUSE[action] as MouseButton
+		InputMap.action_add_event(action, mev)
+
+
+func _ensure(action: String) -> void:
+	if not InputMap.has_action(action):
+		InputMap.add_action(action)

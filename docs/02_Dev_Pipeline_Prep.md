@@ -10,7 +10,7 @@ Items marked **[Josh]** need you to do them on your machine. Everything else Cla
 
 | Tool | Version | Purpose |
 |---|---|---|
-| Godot | 4.8 stable (released 2026-12-10). Standard build, GDScript | Engine |
+| Godot | 4.7.2 stable (Josh's pick). Standard build, GDScript | Engine |
 | Blender | 4.5 LTS or newer (5.3 is current) | Modeling, rigging, animation, export |
 | Blender MCP (official, Blender Lab) | Current add-on from lab.blender.org/mcp-server | Lets Claude run Python inside your open Blender, inspect scenes, render previews |
 | MCP for Blender (community, optional) | `uvx mcp-for-blender` | Extra tools: asset search/import (Poly Haven, Poly Pizza), AI mesh generation. Optional, see section 4 |
@@ -27,13 +27,13 @@ Items marked **[Josh]** need you to do them on your machine. Everything else Cla
 
 ## 2. One-time setup checklist
 
-1. **[Josh]** Install Godot 4.8 stable (standard, not .NET). Put it at a stable path like `C:\Tools\Godot\Godot_v4.8-stable_win64.exe` and note the path.
+1. ~~**[Josh]** Install Godot~~ Done: 4.7.2 at `C:\Users\joshu\OneDrive\Desktop\Game Dev\Godot_v4.7.2-stable_win64.exe`.
 2. **[Josh]** Install Blender 4.5 LTS or newer.
 3. **[Josh]** Install the Blender Lab MCP add-on (Edit > Preferences > Add-ons > Install from Disk), enable it, then start its MCP server from inside Blender. Claude can only reach Blender while Blender is open with the server started (it listens on `localhost:9876`).
 4. **[Josh]** Install Git for Windows and Git LFS (`git lfs install`). LFS is **not enabled in the repo yet** because cloud Claude sessions can't reach GitHub's LFS server. Enable it (see `.gitattributes`) once large `.blend` and audio files arrive, and from then on push art from your PC.
 5. Claude creates the private GitHub repo `nobody-knows-the-answer` in your account (Q6 B).
 6. **[Josh]** Install Node.js 20+ and add the Godot MCP to Claude Code:
-   `claude mcp add godot -e GODOT_PATH="C:\Tools\Godot\Godot_v4.8-stable_win64.exe" -- npx @coding-solo/godot-mcp`
+   `claude mcp add godot -e GODOT_PATH="C:\Users\joshu\OneDrive\Desktop\Game Dev\Godot_v4.7.2-stable_win64.exe" -- npx @coding-solo/godot-mcp`
 7. Claude: scaffold the repo (section 3), `.gitattributes` for LFS, `CLAUDE.md`, and copy these docs into `docs/`.
 
 ## 3. Repository layout
@@ -147,7 +147,8 @@ Plan: Claude keyframes first-pass clips by script on the scripted rig, Josh poli
 - **Local multiplayer testing:** Godot's Debug > Customize Run Instances, 4 instances (1 host, 3 clients) on one PC.
 - **Dev console** (backtick): `unlock_all`, `skip_reveal`, `set_role <peer> <role>`, `trigger <distraction>`, `timer <seconds>`, `reveal_solution`.
 - **Unit tests** with GUT: case validator, scoring, contradiction checks, role split for 2/3/4 players, vote logic.
-- **Network sim:** Godot's built-in network latency sim, tested at 150 ms and 2% loss before each playtest.
+- **Network sim:** Godot has no built-in latency simulator for ENet. On Windows use [clumsy](https://jagt.github.io/clumsy/) on UDP port 24680 (150 ms lag, 2% drop) before each playtest.
+- **Headless autotest:** `godot --headless -- --host --autotest --expect=4` plus 3 × `godot --headless -- --join=127.0.0.1 --name=X --autotest`. Prints `AUTOTEST PASS` or `FAIL` (see `src/dev/autotest.gd`).
 - **Playtest log:** every case writes a JSON log (who printed what, board links, time to solve, distractions fired) to `user://playtests/` for later analysis.
 - **Paper playtests** of all 5 cases before Phase 4 (see `cases/README.md`).
 
@@ -155,7 +156,7 @@ Plan: Claude keyframes first-pass clips by script on the scripted rig, Josh poli
 
 ```
 # Nobody Knows The Answer — Claude Code rules
-- Engine: Godot 4.8, GDScript only, static typing everywhere.
+- Engine: Godot 4.7.2, GDScript only, static typing everywhere.
 - Read docs/01_Vertical_Slice_Design.md before touching gameplay.
 - Rule of Three: no player-facing choice has more than 3 options in the slice.
 - Host is authoritative. Never send a client data for a role it doesn't hold.

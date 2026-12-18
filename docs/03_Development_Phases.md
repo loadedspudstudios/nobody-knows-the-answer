@@ -15,33 +15,35 @@ Order rationale: networking and the session state machine come first because eve
 | ID | Task | Owner | Size |
 |---|---|---|---|
 | P0-01 | ~~Answer the open questions doc~~ Done 2026-12-17 | J | S |
-| P0-02 | Install Godot 4.8, Blender, Blender Lab MCP add-on, Git + LFS, Node (pipeline doc section 2) | J | S |
+| P0-02 | ~~Install Godot 4.7.2~~ (done), Blender, Blender Lab MCP add-on, Git + LFS, Node (pipeline doc section 2) | J | S |
 | P0-03 | Create private GitHub repo and attach it to the project | C | S |
 | P0-04 | Scaffold repo layout, `.gitattributes` (LFS), `.gitignore`, `CLAUDE.md`, copy docs | C | S |
 | P0-05 | Add Godot MCP to Claude Code and verify run + error capture | C+J | S |
 | P0-06 | Install GUT; add first test that runs `validate_cases` logic in GDScript | C | S |
-| P0-07 | Write `art/scripts/nkta_helpers.py` (palette material, swatch UVs, bevel, export) and the palette files | C | S |
-| P0-08 | Blender MCP smoke test: generate `PROP_Mug`, render thumbnail, export, import in Godot | C+J | S |
+| P0-07 | ~~Write `art/scripts/nkta_helpers.py`~~ Done (16-swatch palette) | C | S |
+| P0-08 | ~~Blender MCP smoke test~~ Done 2026-12-18: character built live in Josh's Blender 5.3 via MCP. (Godot import check pending Godot install) | C+J | S |
 | P0-09 | Paper playtest cases 001 to 005 with 3 to 4 friends; log stuck points | J | M |
 | P0-10 | Fix case logic from paper playtest notes; re-validate | C | S |
 
 ## Phase 1: Networked office sandbox
 
+_Status 2026-12-18: all tasks built; 4-player headless autotest passes. Waiting on Josh's hands-on test and a 150 ms latency check._
+
 **Exit test:** 4 instances join one host by IP, walk around a greybox office, pick up and throw props, sit in chairs, and see each other do it smoothly at 150 ms simulated latency.
 
 | ID | Task | Owner | Size |
 |---|---|---|---|
-| P1-01 | `NetworkSession` autoload: host/join via ENet, peer list, player names, disconnect handling | C | M |
-| P1-02 | Main menu (minimal): Host, Join (IP field), Name, Quit. Three buttons + a field | C | S |
-| P1-03 | Session state machine on host (`LOBBY, VOTE, REVEAL, BRIEFING, INVESTIGATION, RESULTS`), replicated enum, state-change signals | C | M |
-| P1-04 | Greybox office scene at final dimensions with all stations, island, board wall, Supervisor's office | C | M |
-| P1-05 | Third-person character controller: walk, run, camera, collision, interact raycast with prompt | C | M |
-| P1-06 | Player replication: MultiplayerSynchronizer for transform + anim state, interpolation | C | M |
-| P1-07 | Interaction framework: `Interactable` base class (prompt text, can_interact, host-validated use) | C | M |
-| P1-08 | Carry system: one item in hand, pick up, drop, throw with physics; host-owned physics props | C | M |
-| P1-09 | Sit in chair / at station (camera snap) | C | S |
-| P1-10 | Ping (Tab): replicated pointing arrow | C | S |
-| P1-11 | 4-instance local test config + latency sim checklist | C | S |
+| P1-01 ✅ | `NetworkSession` autoload: host/join via ENet, peer list, player names, disconnect handling | C | M |
+| P1-02 ✅ | Main menu (minimal): Host, Join (IP field), Name, Quit. Three buttons + a field | C | S |
+| P1-03 ✅ | Session state machine on host (`LOBBY, VOTE, REVEAL, BRIEFING, INVESTIGATION, RESULTS`), replicated enum, state-change signals | C | M |
+| P1-04 ✅ | Greybox office scene at final dimensions with all stations, island, board wall, Supervisor's office | C | M |
+| P1-05 ✅ | Third-person character controller: walk, run, camera, collision, interact raycast with prompt | C | M |
+| P1-06 ✅ | Player replication: MultiplayerSynchronizer for transform + anim state, interpolation | C | M |
+| P1-07 ✅ | Interaction framework: `Interactable` base class (prompt text, can_interact, host-validated use) | C | M |
+| P1-08 ✅ | Carry system: one item in hand, pick up, drop, throw with physics; host-owned physics props | C | M |
+| P1-09 ✅ | Sit in chair / at station (camera snap) | C | S |
+| P1-10 ✅ | Ping (Tab): replicated pointing arrow | C | S |
+| P1-11 ✅ | 4-instance local test config + latency sim checklist | C | S |
 
 ## Phase 2: Lobby loop (customize, pick case, vote, reveal)
 
