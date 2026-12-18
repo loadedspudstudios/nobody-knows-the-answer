@@ -20,8 +20,8 @@ Order rationale: networking and the session state machine come first because eve
 | P0-04 | Scaffold repo layout, `.gitattributes` (LFS), `.gitignore`, `CLAUDE.md`, copy docs | C | S |
 | P0-05 | Add Godot MCP to Claude Code and verify run + error capture | C+J | S |
 | P0-06 | Install GUT; add first test that runs `validate_cases` logic in GDScript | C | S |
-| P0-07 | Write `art/scripts/nkta_helpers.py` (palette material, swatch UVs, bevel, export) and the palette files | C | S |
-| P0-08 | Blender MCP smoke test: generate `PROP_Mug`, render thumbnail, export, import in Godot | C+J | S |
+| P0-07 | ~~Write `art/scripts/nkta_helpers.py`~~ Done (16-swatch palette) | C | S |
+| P0-08 | ~~Blender MCP smoke test~~ Done 2026-12-18: character built live in Josh's Blender 5.3 via MCP. (Godot import check pending Godot install) | C+J | S |
 | P0-09 | Paper playtest cases 001 to 005 with 3 to 4 friends; log stuck points | J | M |
 | P0-10 | Fix case logic from paper playtest notes; re-validate | C | S |
 
