@@ -11,6 +11,12 @@ const KEYS: Dictionary = {
 	"drop": [KEY_Q],
 	"ping": [KEY_TAB],
 	"pause_menu": [KEY_ESCAPE],
+	"vote_yes": [KEY_Y],
+	"vote_no": [KEY_N],
+	"swap_role": [KEY_F],
+	"skip": [KEY_SPACE],
+	"push_to_talk": [KEY_V],
+	"voice_mode": [KEY_M],
 }
 const MOUSE: Dictionary = {
 	"throw": MOUSE_BUTTON_LEFT,

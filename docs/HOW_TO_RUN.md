@@ -15,13 +15,20 @@ Or just press F5 with one instance and use the menu: **Host an office**, then ru
 ## Play with friends
 - Host: click **Host an office**. Friends need your IP address and UDP port **24680** open/forwarded (Steam lobbies replace this in Phase 6).
 - Friends: type the host's IP, click **Join an office**.
-- Voice: Discord until in-game proximity voice lands (P2-14).
+- Voice: in-game proximity voice (P2-14). Press M to cycle Open mic (voice activated) → Push-to-talk (hold V) → Muted. Teammates are at full volume within 4 m and silent past 18 m. Your mode is saved. Voice uses the TwoVoIP addon (Opus, MIT) in `addons/twovoip`; only the Windows and Linux x64 libraries are included.
 
 ## Controls
 WASD move · Shift run · Mouse look · E interact (sit, pick up, use) · LMB throw · Q drop · Tab ping · Esc menu (Resume, Leave, Quit)
+Y / N vote on a proposed case · F offer a role swap (look at a teammate during the briefing) · Space skip the reveal (everyone must press it) and leave the results screen
 
 ## Things to try
 Sit at every desk, throw the rubber duck at someone, knock on the Supervisor's door, brew coffee, ping the board, pick up a mug and drop it on the island.
 
+Phase 2 lobby loop: change your outfit at the wardrobe mirror, claim a role at a desk computer, open a case folder on the island and propose it, vote, watch the comic reveal, read the briefing (swap roles in the first 15 s), and sit through the 30 s investigation stub until the newspaper results. Back in the office, the Case Wall shows the case. Cases 4 and 5 are locked until the agency has reputation; launch with `-- --unlock_all` to open every folder for playtests.
+
 ## Automated check
-`godot --headless -- --host --autotest --expect=4` and 3 × `godot --headless -- --join=127.0.0.1 --name=X --autotest` → prints `AUTOTEST PASS`.
+`godot --headless -- --host --autotest --expect=4 --fast` and 3 × `godot --headless -- --join=127.0.0.1 --name=X --autotest --fast` → prints `AUTOTEST PASS`. The test covers movement, seats, props, pings, desk claims, cosmetics, a locked folder, a declined vote, two full cases (reveal, role swap, results, unanimous reveal skip) and checks that clients never receive case files or the solution before the results. `--fast` shortens the reveal, briefing, investigation and results timers.
+
+Opus codec check: `godot --headless -s res://src/dev/voice_codec_check.gd` → `VOICE CODEC PASS`.
+
+Screenshots of every Phase 2 screen: `godot -- --host --screenshot=/tmp/shot --loop_shots`.

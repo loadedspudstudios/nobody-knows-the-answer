@@ -1,0 +1,78 @@
+class_name Roles
+## P2-08: the four slice roles, combined for smaller parties, and claim resolution.
+
+const LEAD: String = "lead"
+const FORENSIC: String = "forensic"
+const INTEL: String = "intel"
+const FIELD: String = "field"
+const ALL: Array[String] = [LEAD, FORENSIC, INTEL, FIELD]
+const NAMES: Dictionary = {
+	LEAD: "Lead Investigator", FORENSIC: "Forensic Analyst", INTEL: "Intelligence Analyst", FIELD: "Field Investigator",
+}
+const DESKS: Dictionary = {LEAD: "LeadDesk", FORENSIC: "ForensicBench", INTEL: "IntelDesk", FIELD: "FieldDesk"}
+## Three taglines per role for the mugshot reveal (Rule of Three).
+const TAGLINES: Dictionary = {
+	LEAD: ["The Clipboard Commander", "Professional Hunch-Haver", "Signs Things Dramatically"],
+	FORENSIC: ["The Printer Whisperer", "Licks Evidence (Allegedly)", "Owns Eleven Magnifying Glasses"],
+	INTEL: ["Has Never Seen Daylight", "Reply-All Survivor", "Knows Your Wi-Fi Password"],
+	FIELD: ["Has Met A Witness Once", "Takes Blurry Photos", "Lost Their Car Keys At A Crime Scene"],
+}
+const RANKS: Array[String] = ["Detective", "Inspector", "Agent"]
+
+
+static func slots_for(player_count: int) -> Array:
+	## Each slot is a group of roles one player holds.
+	match player_count:
+		1, 2:
+			return [[LEAD, FIELD], [FORENSIC, INTEL]]
+		3:
+			return [[LEAD, FIELD], [FORENSIC], [INTEL]]
+		_:
+			return [[LEAD], [FORENSIC], [INTEL], [FIELD]]
+
+
+static func slot_of(slots: Array, role: String) -> int:
+	for i: int in slots.size():
+		if role in slots[i]:
+			return i
+	return -1
+
+
+static func assign(peers: Array, claims: Dictionary, rng: RandomNumberGenerator) -> Dictionary:
+	## peers: [peer_id]; claims: {peer_id: role}. Returns {peer_id: [roles]}.
+	## Claimed slots are honored; ties and unclaimed players are resolved randomly.
+	var slots := slots_for(peers.size())
+	var result := {}
+	var free_slots: Array = range(slots.size())
+	var order: Array = peers.duplicate()
+	_shuffle(order, rng)
+	# Pass 1: claims (random order breaks ties).
+	for p: int in order:
+		if not claims.has(p):
+			continue
+		var s := slot_of(slots, claims[p])
+		if s in free_slots:
+			result[p] = slots[s].duplicate()
+			free_slots.erase(s)
+	# Pass 2: everyone else gets a random free slot.
+	_shuffle(free_slots, rng)
+	for p: int in order:
+		if result.has(p):
+			continue
+		if free_slots.is_empty():
+			result[p] = []  # more players than slots (post-slice)
+		else:
+			result[p] = slots[free_slots.pop_back()].duplicate()
+	return result
+
+
+static func display(roles: Array) -> String:
+	return " + ".join(roles.map(func(r: String) -> String: return NAMES[r]))
+
+
+static func _shuffle(a: Array, rng: RandomNumberGenerator) -> void:
+	for i: int in range(a.size() - 1, 0, -1):
+		var j := rng.randi_range(0, i)
+		var t: Variant = a[i]
+		a[i] = a[j]
+		a[j] = t

@@ -37,7 +37,7 @@ _Status 2026-12-18: all tasks built; 4-player headless autotest passes. Waiting 
 | P1-02 ✅ | Main menu (minimal): Host, Join (IP field), Name, Quit. Three buttons + a field | C | S |
 | P1-03 ✅ | Session state machine on host (`LOBBY, VOTE, REVEAL, BRIEFING, INVESTIGATION, RESULTS`), replicated enum, state-change signals | C | M |
 | P1-04 ✅ | Greybox office scene at final dimensions with all stations, island, board wall, Supervisor's office | C | M |
-| P1-05 ✅ | Third-person character controller: walk, run, camera, collision, interact raycast with prompt | C | M |
+| P1-05 ✅ | First-person character controller (was third-person, switched after playtest): walk, run, camera, collision, interact raycast with prompt | C | M |
 | P1-06 ✅ | Player replication: MultiplayerSynchronizer for transform + anim state, interpolation | C | M |
 | P1-07 ✅ | Interaction framework: `Interactable` base class (prompt text, can_interact, host-validated use) | C | M |
 | P1-08 ✅ | Carry system: one item in hand, pick up, drop, throw with physics; host-owned physics props | C | M |
@@ -48,6 +48,8 @@ _Status 2026-12-18: all tasks built; 4-player headless autotest passes. Waiting 
 ## Phase 2: Lobby loop (customize, pick case, vote, reveal)
 
 **Exit test:** players customize at the mirror, one picks a folder and proposes, all vote Accept, the mugshot reveal plays with correct names and outfits, a stub "investigation" runs 30 s, results show, everyone is back in the lobby and the case appears on the Case Wall.
+
+_Status 2026-12-18: P2-01 to P2-12 built in a first pass (greybox UI, placeholder animation). 2, 3 and 4-player headless loop test passes. Simplified for now: folder UI opens on E instead of pick up, stamp/trombone sounds and the folder-to-wall flight wait for audio and polish, reveal poses are 3 static poses. P2-13 is Josh's playtest. P2-14 voice built with the TwoVoIP Opus addon (Josh's pick); the relay is tested headless, and real mics need Josh's test._
 
 | ID | Task | Owner | Size |
 |---|---|---|---|

@@ -11,6 +11,12 @@ const SPAWN_POINTS: Array[Vector3] = [Vector3(-1.5, 0, 2.5), Vector3(1.5, 0, 2.5
 @onready var players_root: Node3D = $Players
 @onready var spawner: MultiplayerSpawner = $PlayerSpawner
 @onready var hud: CanvasLayer = $HUD
+@onready var director: Director = $Director
+
+var _folders: Array[CaseFolder] = []
+var _desks: Array[RoleDesk] = []
+var _wall_labels: Array[Label3D] = []
+var _rep_label: Label3D
 
 
 func _ready() -> void:
@@ -24,9 +30,44 @@ func _ready() -> void:
 	spawner.spawn_function = _spawn_player
 	Net.player_added.connect(_on_player_added)
 	Net.player_removed.connect(_on_player_removed)
+	director.catalog_changed.connect(_refresh_folders)
+	director.agency_changed.connect(_refresh_folders)
+	director.agency_changed.connect(_refresh_wall)
+	director.claims_changed.connect(_refresh_desks)
+	director.roles_changed.connect(_refresh_desks)
+	Net.roster_changed.connect(_refresh_desks)
 	var err := Net.start()
 	if err != OK:
 		Net.leave("Network error: %s" % error_string(err))
+		return
+	director.setup()
+	_refresh_wall()
+
+
+func _refresh_folders() -> void:
+	for f: CaseFolder in _folders:
+		f.refresh()
+
+
+func _refresh_desks() -> void:
+	for d: RoleDesk in _desks:
+		d.refresh()
+
+
+func _refresh_wall() -> void:
+	## P2-12: the Case Wall shows the most recent five cases as frames.
+	var wall: Array = director.agency_public.get("wall", [])
+	var recent: Array = wall.slice(maxi(0, wall.size() - _wall_labels.size()))
+	for i: int in _wall_labels.size():
+		var l := _wall_labels[i]
+		if i < recent.size():
+			var h: Dictionary = recent[i]
+			l.text = "#%s\n%s\n%s" % [h["number"], h["title"], "SOLVED" if h["solved"] else "UNSOLVED"]
+			l.modulate = Palette.COLORS["charcoal"]
+		else:
+			l.text = "(your\nnext case)"
+			l.modulate = Color(0.4, 0.4, 0.4)
+	_rep_label.text = "REPUTATION: %d" % int(director.agency_public.get("reputation", 0))
 
 
 # --- players -----------------------------------------------------------------
@@ -170,7 +211,26 @@ func _build_room() -> void:
 	# Case Wall on the south wall.
 	_label(room, "AGENCY CASE WALL", Vector3(0, 2.6, D / 2 - 0.12), 72, PI)
 	for i: int in 5:
-		_box(room, "Frame%d" % i, Vector3(0.7, 0.5, 0.04), Vector3(-2.4 + i * 1.2, 1.8, D / 2 - 0.12), "wood", false)
+		var frame := _box(room, "Frame%d" % i, Vector3(0.9, 0.6, 0.04), Vector3(2.4 - i * 1.2, 1.8, D / 2 - 0.12), "wood", false)
+		_box(frame, "Paper", Vector3(0.8, 0.5, 0.01), Vector3(0, 0, -0.025), "offwhite", false)
+		var l := Label3D.new()
+		l.font_size = 24
+		l.pixel_size = 0.003
+		l.outline_size = 0
+		l.width = 220
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.rotation.y = PI
+		l.position = Vector3(0, 0, -0.035)
+		frame.add_child(l)
+		_wall_labels.append(l)
+	_rep_label = Label3D.new()
+	_rep_label.font_size = 48
+	_rep_label.pixel_size = 0.005
+	_rep_label.outline_size = 0
+	_rep_label.modulate = Palette.COLORS["charcoal"]
+	_rep_label.rotation.y = PI
+	_rep_label.position = Vector3(0, 1.2, D / 2 - 0.12)
+	room.add_child(_rep_label)
 
 
 func _build_board_wall() -> void:
@@ -185,20 +245,21 @@ func _build_board_wall() -> void:
 func _build_island() -> void:
 	var island := _box(self, "CentralIsland", Vector3(3.0, 0.95, 1.4), Vector3(0, 0.475, 0), "wood")
 	var folder_scene := load("res://assets/models/props/PROP_CaseFolder.glb") as PackedScene
-	for i: int in 5:
-		var f := folder_scene.instantiate() as Node3D
-		f.position = Vector3(-1.1 + i * 0.55, 0.48 + (i % 2) * 0.01, 0.15 - (i % 3) * 0.12)
-		f.rotation.y = randf_range(-0.25, 0.25)
+	for i: int in 6:
+		var f := CaseFolder.make(i, folder_scene.instantiate() as Node3D)
+		f.position = Vector3(-1.15 + (i % 3) * 1.15, 0.48, -0.3 + (i / 3) * 0.55)
+		f.rotation.y = [0.12, -0.2, 0.05, -0.08, 0.18, -0.15][i]
 		island.add_child(f)
+		_folders.append(f)
 	_label(island, "CASE FILES", Vector3(0, 0.3, 0.71), 48)
 
 
 func _build_desks() -> void:
 	var desks: Array[Dictionary] = [
-		{"id": "LeadDesk", "label": "LEAD INVESTIGATOR", "pos": Vector3(-4.5, 0, 1.5), "color": "mustard"},
-		{"id": "ForensicBench", "label": "FORENSICS LAB", "pos": Vector3(4.5, 0, 1.5), "color": "mint"},
-		{"id": "IntelDesk", "label": "INTELLIGENCE", "pos": Vector3(-4.5, 0, -1.8), "color": "blue"},
-		{"id": "FieldDesk", "label": "FIELD OFFICE", "pos": Vector3(4.5, 0, -1.8), "color": "coral"},
+		{"id": "LeadDesk", "label": "LEAD INVESTIGATOR", "pos": Vector3(-4.5, 0, 1.5), "color": "mustard", "role": Roles.LEAD},
+		{"id": "ForensicBench", "label": "FORENSICS LAB", "pos": Vector3(4.5, 0, 1.5), "color": "mint", "role": Roles.FORENSIC},
+		{"id": "IntelDesk", "label": "INTELLIGENCE", "pos": Vector3(-4.5, 0, -1.8), "color": "blue", "role": Roles.INTEL},
+		{"id": "FieldDesk", "label": "FIELD OFFICE", "pos": Vector3(4.5, 0, -1.8), "color": "coral", "role": Roles.FIELD},
 	]
 	for d: Dictionary in desks:
 		var root := Node3D.new()
@@ -207,11 +268,10 @@ func _build_desks() -> void:
 		add_child(root)
 		_box(root, "Top", Vector3(1.6, 0.06, 0.8), Vector3(0, 0.75, 0), "wood")
 		_box(root, "Base", Vector3(1.5, 0.7, 0.7), Vector3(0, 0.37, -0.05), d["color"])
-		var monitor := Fixture.new()
+		var monitor := RoleDesk.new()
 		monitor.name = "Computer"
-		monitor.display_name = "computer"
-		monitor.verb = "Use"
-		monitor.lines = PackedStringArray(["{name} checks their email. 4,021 unread.", "Screensaver: 'HANG IN THERE'", "{name} plays solitaire. Professionally."])
+		monitor.role = d["role"]
+		_desks.append(monitor)
 		monitor.position = Vector3(0, 1.0, -0.15)
 		_add_box_shape(monitor, Vector3(0.6, 0.4, 0.08), "charcoal")
 		root.add_child(monitor)
@@ -291,8 +351,14 @@ func _build_fixtures() -> void:
 		Vector3(-6.5, 0.6, 3.5), Vector3(0.6, 1.2, 0.5), "charcoal")
 	_fixture("Telephone", "telephone", "Pick up", ["Dial tone. Then distant kazoo music.", "'Is your refrigerator running?' Click.", "{name} orders 14 pizzas. To the wrong office."],
 		Vector3(-4.1, 0.78, 1.35), Vector3(0.3, 0.15, 0.3), "charcoal", "res://assets/models/props/PROP_DeskPhone.glb")
-	_fixture("WardrobeMirror", "wardrobe mirror", "Admire yourself in", ["Looking sharp, {name}. (Customization arrives in Phase 2.)", "The mirror says: 'nice hat'."],
-		Vector3(-6.6, 1.0, -3.8), Vector3(0.2, 2.0, 1.0), "mint")
+	var wardrobe := Wardrobe.new()
+	wardrobe.name = "WardrobeMirror"
+	wardrobe.position = Vector3(-6.6, 1.0, -3.8)
+	_add_box_shape(wardrobe, Vector3(0.2, 2.0, 1.0), "mint")
+	var glass := _mesh_box(Vector3(0.02, 1.5, 0.7), "glass", Vector3(0.11, 0.1, 0))
+	wardrobe.add_child(glass)
+	add_child(wardrobe)
+	_label(wardrobe, "WARDROBE", Vector3(0.12, 1.05, 0), 40, PI / 2)
 	_fixture("SupervisorDoor", "Supervisor's door", "Knock on", ["INTERCOM: 'Go away, I'm in a meeting.'", "INTERCOM: 'Is it lunch? No? Then go away.'", "INTERCOM: 'Paper doesn't grow on trees.'"],
 		Vector3(W / 2 - 2.2, 1.0, -D / 2 + 3.05), Vector3(0.9, 2.0, 0.1), "wood")
 	_fixture("WaterCooler", "water cooler", "Gossip at", ["{name} hears that Dave is 'a lot'.", "Glug. Glug. Gossip."],

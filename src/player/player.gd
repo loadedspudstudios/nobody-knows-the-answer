@@ -1,6 +1,8 @@
 class_name Player
 extends CharacterBody3D
-## P1-05/06/07/08/09/10: third-person office worker.
+## P1-05/06/07/08/09/10: first-person office worker (Josh switched Q3 to first person on 2026-12-17).
+## Your own body is hidden from your own camera (render layer 20) but still casts a shadow;
+## everyone else sees your full character, with head pitch replicated.
 ## Movement is owned by the player's own peer (smooth on every connection);
 ## every interaction is a request to the host, which validates and applies it.
 
@@ -10,19 +12,18 @@ const WALK_SPEED: float = 3.2
 const RUN_SPEED: float = 5.6
 const ACCEL: float = 14.0
 const GRAVITY: float = 18.0
-const TURN_SPEED: float = 12.0
 const INTERACT_RANGE: float = 2.6
 const THROW_STRENGTH: float = 9.0
 const DROP_STRENGTH: float = 1.0
 const MOUSE_SENS: float = 0.0025
-const CHARACTER_SCENE: String = "res://assets/models/characters/CHAR_Base.glb"
-const HATS: Array[String] = ["COS_Hat_Fedora", "COS_Hat_Cap", ""]
-const OUTFITS: Array[String] = ["COS_Outfit_ShirtTie", "COS_Outfit_Hawaiian", "COS_Outfit_Trench"]
-const ACCESSORIES: Array[String] = ["COS_Acc_Glasses", "COS_Acc_Lanyard", "COS_Acc_Headset"]
+const EYE_HEIGHT: float = 1.45
+const SIT_EYE_HEIGHT: float = 1.05
+const SELF_LAYER: int = 1 << 19  # render layer 20: own body, hidden from own camera
 
 ## Replicated from the owning peer (see scenes/player/player.tscn).
 @export var anim_speed: float = 0.0
 @export var sitting: bool = false
+@export var look_pitch: float = 0.0
 
 var peer_id: int = 1
 var hold_point: Marker3D
@@ -37,8 +38,8 @@ var _bones: Dictionary = {}
 var _rest: Dictionary = {}
 var _walk_phase: float = 0.0
 var _yaw: float = 0.0
-var _pitch: float = -0.25
-var _spring: SpringArm3D
+var _pitch: float = 0.0
+var _head: Node3D
 var _camera: Camera3D
 var _name_tag: Label3D
 var _prompt: String = ""
@@ -60,10 +61,14 @@ func _enter_tree() -> void:
 func _ready() -> void:
 	add_to_group("players")
 	_build_visual()
+	_head = Node3D.new()
+	_head.name = "Head"
+	_head.position = Vector3(0, EYE_HEIGHT, 0)
+	add_child(_head)
 	hold_point = Marker3D.new()
 	hold_point.name = "HoldPoint"
-	hold_point.position = Vector3(0.0, 1.0, -0.55)
-	add_child(hold_point)
+	hold_point.position = Vector3(0.28, -0.3, -0.6)  # lower right of the view
+	_head.add_child(hold_point)
 	_name_tag = Label3D.new()
 	_name_tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	_name_tag.position = Vector3(0, 2.0, 0)
@@ -100,26 +105,8 @@ func refresh_profile() -> void:
 
 
 func apply_cosmetics(c: Dictionary) -> void:
-	if _visual == null:
-		return
-	var show: Array[String] = [HATS[c["hat"]], OUTFITS[c["outfit"]], ACCESSORIES[c["accessory"]]]
-	for list: Array[String] in [HATS, OUTFITS, ACCESSORIES]:
-		for mesh_name: String in list:
-			if mesh_name.is_empty():
-				continue
-			var m := _visual.find_child(mesh_name, true, false) as MeshInstance3D
-			if m:
-				m.visible = mesh_name in show
-	var body := _visual.find_child("CHAR_Base", true, false) as MeshInstance3D
-	if body:
-		# Surface order from Blender: 0 palette, 1 skin slot, 2 hair slot.
-		for i: int in body.mesh.get_surface_count():
-			var mname := body.mesh.surface_get_material(i).resource_name if body.mesh.surface_get_material(i) else ""
-			if mname.begins_with("MAT_NKTA_Skin") or mname.begins_with("MAT_NKTA_Hair"):
-				var tint := StandardMaterial3D.new()
-				tint.albedo_color = Palette.SKIN[c["skin"]] if mname.begins_with("MAT_NKTA_Skin") else Palette.HAIR[c["hair"]]
-				tint.roughness = 0.85
-				body.set_surface_override_material(i, tint)
+	if _visual:
+		CharacterLook.apply(_visual, c)
 
 
 # --- input (local player only) ---------------------------------------------
@@ -130,7 +117,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		var mm := event as InputEventMouseMotion
 		_yaw -= mm.relative.x * MOUSE_SENS
-		_pitch = clampf(_pitch - mm.relative.y * MOUSE_SENS, -1.2, 0.6)
+		_pitch = clampf(_pitch - mm.relative.y * MOUSE_SENS, -1.45, 1.45)
 	if not input_enabled:
 		return
 	if event.is_action_pressed("interact"):
@@ -156,6 +143,13 @@ func _try_interact() -> void:
 		request_interact.rpc_id(1, seat.get_path())
 	elif _focus != null:
 		request_interact.rpc_id(1, _focus.get_path())
+
+
+func looked_at_player() -> Player:
+	var hit := _raycast(8.0)
+	if not hit.is_empty() and hit["collider"] is Player:
+		return hit["collider"] as Player
+	return null
 
 
 func _raycast(length: float) -> Dictionary:
@@ -248,13 +242,14 @@ func _physics_process(delta: float) -> void:
 
 
 func _local_move(delta: float) -> void:
-	if _spring:
-		_spring.global_rotation = Vector3(_pitch, _yaw, 0.0)
+	look_pitch = _pitch
 	if seat != null:
 		velocity = Vector3.ZERO
-		global_transform = seat.seat_point.global_transform
+		global_position = seat.seat_point.global_position
+		rotation.y = _yaw
 		anim_speed = 0.0
 		return
+	rotation.y = _yaw
 	var input := Vector2.ZERO
 	if input_enabled and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		input = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
@@ -268,11 +263,7 @@ func _local_move(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y -= GRAVITY * delta
 	move_and_slide()
-	var flat := Vector2(velocity.x, velocity.z)
-	if flat.length() > 0.2:
-		var target_yaw := atan2(-velocity.x, -velocity.z)
-		rotation.y = lerp_angle(rotation.y, target_yaw, clampf(TURN_SPEED * delta, 0, 1))
-	anim_speed = flat.length()
+	anim_speed = Vector2(velocity.x, velocity.z).length()
 
 
 func _animate(delta: float) -> void:
@@ -292,6 +283,12 @@ func _animate(delta: float) -> void:
 	_pose("forearm.L", -0.3 if holding else 0.0)
 	_pose("forearm.R", -0.3 if holding else 0.0)
 	_visual.position.y = (absf(sin(_walk_phase)) * 0.04 * moving) - (0.45 if sitting else 0.0)
+	# Head follows the (replicated) look direction.
+	_head.rotation.x = look_pitch
+	_head.position.y = lerpf(_head.position.y, SIT_EYE_HEIGHT if sitting else EYE_HEIGHT, 0.2)
+	if _bones.has("head"):
+		var hi: int = _bones["head"]
+		_skeleton.set_bone_pose_rotation(hi, _rest["head"] * Quaternion(Vector3.RIGHT, clampf(-look_pitch, -0.6, 0.6)))
 
 
 func _pose(bone: String, angle: float) -> void:
@@ -306,8 +303,7 @@ func _pose(bone: String, angle: float) -> void:
 # --- construction ------------------------------------------------------------
 
 func _build_visual() -> void:
-	var scene := load(CHARACTER_SCENE) as PackedScene
-	_visual = scene.instantiate() as Node3D
+	_visual = CharacterLook.instantiate()
 	_visual.name = "Visual"
 	_visual.rotation.y = PI  # model faces +Z, gameplay forward is -Z
 	add_child(_visual)
@@ -320,22 +316,21 @@ func _build_visual() -> void:
 
 
 func _build_camera() -> void:
-	_spring = SpringArm3D.new()
-	_spring.name = "CameraArm"
-	_spring.spring_length = 3.2
-	_spring.margin = 0.2
-	_spring.add_excluded_object(get_rid())
-	_spring.position = Vector3(0, 1.55, 0)
-	_spring.top_level = true
-	add_child(_spring)
 	_camera = Camera3D.new()
-	_camera.position = Vector3(0.45, 0.1, 0)  # over the right shoulder
-	_camera.fov = 70
+	_camera.name = "Camera"
+	_camera.fov = 75
+	_camera.near = 0.05
+	_camera.position = Vector3(0, 0, -0.12)  # just in front of the face
+	_camera.cull_mask &= ~SELF_LAYER
 	_camera.current = true
-	_spring.add_child(_camera)
+	_head.add_child(_camera)
 	_yaw = rotation.y
+	_hide_self(_visual)
 
 
-func _process(_delta: float) -> void:
-	if _spring:
-		_spring.global_position = global_position + Vector3(0, 1.55, 0)
+func _hide_self(n: Node) -> void:
+	## Own body: invisible to own camera, still casts shadows and shows in mirrors later.
+	if n is VisualInstance3D:
+		(n as VisualInstance3D).layers = SELF_LAYER
+	for c: Node in n.get_children():
+		_hide_self(c)
