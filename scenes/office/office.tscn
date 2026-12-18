@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/office/office.gd" id="1_office"]
+[ext_resource type="Script" path="res://src/ui/hud.gd" id="2_hud"]
+
+[node name="Office" type="Node3D"]
+script = ExtResource("1_office")
+
+[node name="Players" type="Node3D" parent="."]
+
+[node name="PlayerSpawner" type="MultiplayerSpawner" parent="."]
+spawn_path = NodePath("../Players")
+spawn_limit = 4
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("2_hud")

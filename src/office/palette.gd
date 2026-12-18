@@ -1,0 +1,44 @@
+class_name Palette
+## Shared flat colors, same values as art/scripts/nkta_helpers.py.
+
+const COLORS: Dictionary = {
+	"beige": Color(0.93, 0.86, 0.72),
+	"mint": Color(0.60, 0.86, 0.74),
+	"coral": Color(0.96, 0.49, 0.42),
+	"mustard": Color(0.95, 0.76, 0.25),
+	"blue": Color(0.42, 0.58, 0.93),
+	"wood": Color(0.58, 0.40, 0.26),
+	"offwhite": Color(0.97, 0.96, 0.92),
+	"charcoal": Color(0.18, 0.18, 0.21),
+	"cork": Color(0.76, 0.58, 0.38),
+	"floor": Color(0.55, 0.62, 0.66),
+	"wall": Color(0.90, 0.88, 0.80),
+	"glass": Color(0.70, 0.88, 0.95, 0.35),
+	"khaki": Color(0.78, 0.68, 0.48),
+	"red": Color(0.85, 0.15, 0.15),
+}
+## Player colors (cursor, name tag, ping): one per seat in a 4-player party.
+const PLAYER_COLORS: Array[Color] = [
+	Color(0.96, 0.49, 0.42), Color(0.42, 0.58, 0.93), Color(0.60, 0.86, 0.74), Color(0.95, 0.76, 0.25),
+]
+const SKIN: Array[Color] = [Color(0.98, 0.84, 0.72), Color(0.84, 0.62, 0.45), Color(0.47, 0.31, 0.21)]
+const HAIR: Array[Color] = [Color(0.14, 0.11, 0.10), Color(0.45, 0.29, 0.17), Color(0.85, 0.45, 0.20)]
+
+static var _cache: Dictionary = {}
+
+
+static func mat(name: String) -> StandardMaterial3D:
+	if _cache.has(name):
+		return _cache[name]
+	var m := StandardMaterial3D.new()
+	var c: Color = COLORS.get(name, Color.MAGENTA)
+	m.albedo_color = c
+	m.roughness = 0.85
+	if c.a < 1.0:
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	_cache[name] = m
+	return m
+
+
+static func player_color(index: int) -> Color:
+	return PLAYER_COLORS[index % PLAYER_COLORS.size()]

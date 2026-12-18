@@ -42,7 +42,7 @@ Any time a player chooses between things, there are **2 or 3 options, never more
 |---|---|
 | Genre | Co-op asymmetric detective game, inspired by Keep Talking and Nobody Explodes |
 | Players | 2 to 6, ideal 4. **Slice supports 2 to 4** |
-| Engine | Godot 4 (target 4.8 stable) |
+| Engine | Godot 4 (4.7.2 stable) |
 | Networking | One persistent host-authoritative session that moves between lobby and investigation states |
 | Communication | Voice-first |
 | Environment | One shared physical office. Private role workstations |

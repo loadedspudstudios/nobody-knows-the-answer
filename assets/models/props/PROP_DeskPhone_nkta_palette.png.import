@@ -2,24 +2,23 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dwpakri6h2ifp"
-path.s3tc="res://.godot/imported/PROP_DeskPhone_nkta_palette.png-23f0d38a98c2dd669f6cf0b03df70df8.s3tc.ctex"
+uid="uid://c3b2tv1kfnt31"
+path="res://.godot/imported/PROP_DeskPhone_nkta_palette.png-23f0d38a98c2dd669f6cf0b03df70df8.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 generator_parameters={
-"md5": "544cd0636de2c47104ad2ecf366e0406"
+"md5": "f560614272d147e91cb167129be3e627"
 }
 
 [deps]
 
 source_file="res://assets/models/props/PROP_DeskPhone_nkta_palette.png"
-dest_files=["res://.godot/imported/PROP_DeskPhone_nkta_palette.png-23f0d38a98c2dd669f6cf0b03df70df8.s3tc.ctex"]
+dest_files=["res://.godot/imported/PROP_DeskPhone_nkta_palette.png-23f0d38a98c2dd669f6cf0b03df70df8.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -41,4 +40,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=0
+detect_3d/compress_to=1
