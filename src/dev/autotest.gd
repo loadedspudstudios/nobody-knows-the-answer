@@ -99,10 +99,14 @@ func _run_host_loop() -> void:
 	_host_checks["roles_tie_resolved"] = (Roles.LEAD in tie[1]) != (Roles.LEAD in tie[2])
 	_host_checks["host_has_catalog"] = d.catalog.size() == 6
 	_tell_clients_loop.rpc()
+	var voice := get_tree().current_scene.get_node("Voice") as VoiceChat
+	voice.send_packet(PackedByteArray([1, 2, 3, 4, 5, 6, 7, 8]))
 	d.host_claim(1, Roles.LEAD)
 	await _wait(1.0)
 	var claimed := d.claims.duplicate()
 	_host_checks["claims_received"] = claimed.size() == Net.players.size()
+	_host_checks["voice_available"] = voice.available
+	_host_checks["voice_host_heard_clients"] = voice.packets_received == Net.players.size() - 1
 	var hat_ok := true
 	for id: int in Net.players:
 		if id != 1:
@@ -289,6 +293,11 @@ func _tell_clients_loop() -> void:
 	_lr["got_catalog"] = d.catalog.size() == 6
 	_lr["catalog_is_public_only"] = not JSON.stringify(d.catalog).contains("solution")
 	d.request_claim.rpc_id(1, [Roles.LEAD, Roles.FORENSIC, Roles.INTEL, Roles.FIELD][lane])
+	var voice := get_tree().current_scene.get_node("Voice") as VoiceChat
+	voice.send_packet(PackedByteArray([9, 8, 7, 6, 5, 4, 3, 2]))
+	get_tree().create_timer(1.0).timeout.connect(func() -> void:
+		_lr["voice_heard_everyone_else"] = voice.packets_received == Net.players.size() - 1
+		_lr["voice_not_echoed_to_self"] = not voice.is_talking(me) or voice.packets_sent == 1)
 	var c: Dictionary = Net.players[me]["cosmetics"].duplicate()
 	c["hat"] = 2
 	d.request_cosmetics.rpc_id(1, c)

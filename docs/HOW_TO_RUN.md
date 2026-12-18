@@ -15,7 +15,7 @@ Or just press F5 with one instance and use the menu: **Host an office**, then ru
 ## Play with friends
 - Host: click **Host an office**. Friends need your IP address and UDP port **24680** open/forwarded (Steam lobbies replace this in Phase 6).
 - Friends: type the host's IP, click **Join an office**.
-- Voice: Discord until in-game proximity voice lands (P2-14).
+- Voice: in-game proximity voice (P2-14). Press M to cycle Open mic (voice activated) → Push-to-talk (hold V) → Muted. Teammates are at full volume within 4 m and silent past 18 m. Your mode is saved. Voice uses the TwoVoIP addon (Opus, MIT) in `addons/twovoip`; only the Windows and Linux x64 libraries are included.
 
 ## Controls
 WASD move · Shift run · Mouse look · E interact (sit, pick up, use) · LMB throw · Q drop · Tab ping · Esc menu (Resume, Leave, Quit)
@@ -28,5 +28,7 @@ Phase 2 lobby loop: change your outfit at the wardrobe mirror, claim a role at a
 
 ## Automated check
 `godot --headless -- --host --autotest --expect=4 --fast` and 3 × `godot --headless -- --join=127.0.0.1 --name=X --autotest --fast` → prints `AUTOTEST PASS`. The test covers movement, seats, props, pings, desk claims, cosmetics, a locked folder, a declined vote, two full cases (reveal, role swap, results, unanimous reveal skip) and checks that clients never receive case files or the solution before the results. `--fast` shortens the reveal, briefing, investigation and results timers.
+
+Opus codec check: `godot --headless -s res://src/dev/voice_codec_check.gd` → `VOICE CODEC PASS`.
 
 Screenshots of every Phase 2 screen: `godot -- --host --screenshot=/tmp/shot --loop_shots`.

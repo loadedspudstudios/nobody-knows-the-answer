@@ -31,11 +31,15 @@ func _ready() -> void:
 	_state.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_hint = _make_label(root, 16, Control.PRESET_BOTTOM_LEFT)
 	UiKit.place(_hint, Vector2(0, 1), Vector2(16, -36), Vector2(1200, 24))
-	_hint.text = "WASD move · Shift run · E interact · LMB throw · Q drop · Tab ping · Esc menu   |   Y/N vote · F swap role · Space skip"
+	_hint.text = "WASD move · Shift run · E interact · LMB throw · Q drop · Tab ping · Esc menu   |   Y/N vote · F swap role · Space skip · M voice mode"
 	_hint.modulate = Color(1, 1, 1, 0.7)
 
 	_build_pause(root)
 	Net.roster_changed.connect(_refresh_roster)
+	var voice := get_parent().get_node_or_null("Voice") as VoiceChat
+	if voice:
+		voice.talking_changed.connect(func(_id: int, _t: bool) -> void: _refresh_roster())
+		voice.mode_changed.connect(func(_m: int) -> void: _refresh_roster())
 	Session.state_changed.connect(func(_n: Session.State, _o: Session.State) -> void: _refresh_state())
 	_refresh_roster()
 	_refresh_state()
@@ -71,7 +75,12 @@ func _refresh_roster() -> void:
 	ids.sort()
 	for id: int in ids:
 		var tag := " (host)" if id == 1 else ""
-		lines.append("• %s%s" % [Net.players[id]["name"], tag])
+		var voice := get_parent().get_node_or_null("Voice") as VoiceChat
+		var talk := "  ))) talking" if voice and voice.is_talking(id) else ""
+		lines.append("• %s%s%s" % [Net.players[id]["name"], tag, talk])
+	var v := get_parent().get_node_or_null("Voice") as VoiceChat
+	if v and v.available:
+		lines.append("Voice: %s  [M] change" % VoiceChat.MODE_NAMES[v.mode])
 	_roster.text = "\n".join(lines)
 
 
