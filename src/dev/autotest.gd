@@ -164,6 +164,7 @@ func _run_host_loop() -> void:
 	_host_checks["hidden_evidence_not_sent_early"] = none_early
 	await _wait(0.5)
 	_host_checks["freebies_on_island"] = get_tree().get_nodes_in_group("sheets").size() >= 5
+	await _host_board_checks(inv, d)
 	# Paper must never fall through the floor: slam one down, and drop one below the floor on purpose.
 	inv.spawn_sheet({"title": "TEST", "text": "", "kind": "theory", "stamp": "", "eid": "", "role": ""}, Vector3(0, 2.5, 5.0), Vector3(0, -25, 0))
 	var slam: Sheet = Sheet.find_last(get_tree())
@@ -172,7 +173,13 @@ func _run_host_loop() -> void:
 	await _wait(1.2)
 	_host_checks["fast_paper_stays_above_floor"] = slam.global_position.y > -0.02
 	_host_checks["lost_paper_is_rescued"] = lost.global_position.y > -0.02
-	await _wait(6.5)  # let the clients play their minigames
+	await _wait(6.5)  # let the clients play their minigames (and pile onto the board)
+	var bh := inv.board_node().state_hash()
+	var same := _board_hashes.size() == Net.players.size() - 1
+	for peer: int in _board_hashes:
+		same = same and int(_board_hashes[peer]) == bh
+	_host_checks["board_same_on_every_peer"] = same
+	_host_checks["board_survived_concurrent_edits"] = inv.board_node().items.size() >= 3 + (Net.players.size() - 1)
 	var unlocked_ok := not inv.unlocked_ids().is_empty()
 	for peer: int in inv.sent_ids:
 		for eid: String in inv.sent_ids[peer]:
@@ -187,6 +194,12 @@ func _run_host_loop() -> void:
 	d.request_continue()
 	_host_checks["results_to_lobby"] = await _await_state(Session.State.LOBBY, 5.0)
 	_host_checks["roles_cleared"] = d.roles.is_empty()
+	# P4-11: the board clears on return, then works as a doodle board in the lobby.
+	var board := inv.board_node()
+	await _wait(0.3)
+	_host_checks["board_clears_in_lobby"] = board.items.is_empty() and board.strings.is_empty() and board.doodle
+	await _wait(1.4)  # the falling-off animation blocks new pins until it's done
+	_host_checks["lobby_doodle_works"] = board.host_note(1, "", Vector2(0, 0), "doodle: is the printer haunted?") != ""
 	# Second case: everyone has seen the reveal, so a unanimous skip works.
 	await _wait(0.5)
 	d.request_propose("case_01")
@@ -195,6 +208,11 @@ func _run_host_loop() -> void:
 	d.request_skip()
 	_host_checks["unanimous_skip_to_briefing"] = await _await_state(Session.State.BRIEFING, 0.25 * Net.players.size() + 0.25)
 	await _await_state(Session.State.INVESTIGATION, 6.0)
+	_host_checks["case_start_wipes_doodles"] = board.items.is_empty() and not board.doodle
+	# P4-09: one key link on the board (case 001: E03 contradicts E04) is worth 5 points.
+	var k1 := _pin_test(inv, 1, "E03", "", Vector2(-3.0, 0.2))
+	var k2 := _pin_test(inv, 1, "E04", "23:10", Vector2(0.0, 0.2))
+	board.host_string(1, k1, k2, "contradicts")
 	# The host is the Lead this time (claims persist). Try a cancelled hold, then the right answer.
 	await _wait(0.3)
 	_host_checks["lead_got_shuffled_options"] = (inv.accusation_options.get("who", []) as Array).size() == 3
@@ -215,6 +233,7 @@ func _run_host_loop() -> void:
 	_host_checks["accusation_submits_after_hold"] = await _await_state(Session.State.RESULTS, 5.0)
 	res = (get_tree().current_scene.get_node("LobbyUI").get("last_result") as Dictionary)
 	_host_checks["correct_accusation_solves"] = res.get("solved", false) == true and int(res.get("score", 0)) >= 60
+	_host_checks["key_links_score_points"] = int(res.get("parts", {}).get("links", 0)) == 5 and int(res.get("parts", {}).get("key_found", 0)) == 1
 	_host_checks["reputation_earned"] = int(res.get("rep", 0)) == int(res.get("score", 0)) / 10 and d._agency.reputation >= 6
 	d.request_continue()
 	await _await_state(Session.State.LOBBY, 5.0)
@@ -420,6 +439,8 @@ func _tell_clients_loop() -> void:
 			_lr["never_received_case_files"] = d._cases.is_empty() and d._current.is_empty()
 			_lr["case_wall_updated"] = (d.agency_public["wall"] as Array).size() >= 2
 			_lr["back_in_lobby"] = Session.state == Session.State.LOBBY
+			var bd := get_tree().current_scene.get_node("InvestigationBoard") as InvestigationBoard
+			_lr["board_cleared_on_return"] = bd.items.is_empty() and bd.strings.is_empty()
 			_log("loop report: %s" % _lr)
 			_loop_report.rpc_id(1, _lr))
 
@@ -450,6 +471,7 @@ func _client_investigate() -> void:
 	var dj := JSON.stringify(inv.digs)
 	_lr["minigames_sanitized"] = not (dj.contains("reply") or dj.contains("unlocks") or dj.contains("retry_s") or dj.contains("delay_s") or dj.contains("\"next\"") or dj.contains("\"requires\""))
 	_client_digs(inv, mine)
+	_client_board()
 	await _wait(0.6)
 	_lr["sees_freebie_sheets"] = get_tree().get_nodes_in_group("sheets").size() >= 5
 	# Paper budget: try to print the same item 5 times from one role; only 4 may print.
@@ -481,6 +503,84 @@ func _client_investigate() -> void:
 				_lr["lab_result_returned"] = inv.labs.get(e["id"], {}).get("state", "") == "done" and not str(inv.evidence.filter(func(x: Dictionary) -> bool: return x["id"] == e["id"])[0]["body"]).begins_with("Sample bagged")
 				_lr["lab_result_auto_printed"] = get_tree().get_nodes_in_group("sheets").any(func(n: Node) -> bool: return (n as Sheet).data.get("eid", "") == e["id"])
 				break
+
+
+var _board_hashes: Dictionary = {}
+
+
+@rpc("any_peer", "reliable")
+func _board_hash(h: int) -> void:
+	_board_hashes[multiplayer.get_remote_sender_id()] = h
+
+
+func _pin_test(inv: Investigation, peer: int, eid: String, stamp: String, p: Vector2) -> String:
+	inv.spawn_sheet({"title": "TEST %s" % eid, "text": "", "kind": "statement", "stamp": stamp, "eid": eid, "role": ""}, Vector3(0, 1.0, 2.0), Vector3.ZERO)
+	var s := Sheet.find_last(get_tree())
+	s.holder_id = peer
+	return inv.board_node().host_pin(peer, str(s.name), p)
+
+
+func _host_board_checks(inv: Investigation, d: Director) -> void:
+	## Phase 4 rules from the host's seat (case 006 is a 1-star case, so "?!" is on).
+	var board := inv.board_node()
+	var peers: Array = Net.players.keys()
+	peers.sort()
+	var a: int = peers[0]
+	var b: int = peers[peers.size() - 1]
+	var i1 := _pin_test(inv, a, "E01", "", Vector2(-3.0, 0.0))
+	var i2 := _pin_test(inv, b, "E12", "09:15", Vector2(3.5, 0.6))
+	_host_checks["pin_takes_sheet_from_hands"] = i1 != "" and i2 != "" and get_tree().get_nodes_in_group("sheets").filter(func(n: Node) -> bool: return (n as Sheet).data.get("title", "") == "TEST E01" and not n.is_queued_for_deletion()).is_empty()
+	_host_checks["timeline_snaps_to_ruler"] = is_equal_approx((board.items[i2]["p"] as Vector2).x, float(board.time_to_x("09:15")))
+	var s1 := board.host_string(a, i1, i2, "contradicts")
+	_host_checks["contradiction_flagged"] = s1 != "" and board.strings[s1]["flag"] == true
+	var i3 := _pin_test(inv, a, "E09", "", Vector2(-1.0, 0.0))
+	var s2 := board.host_string(a, i3, i1, "supports")
+	_host_checks["plain_string_not_flagged"] = s2 != "" and board.strings[s2]["flag"] == false
+	_host_checks["key_link_counted"] = board.key_links_found() == 1
+	_host_checks["strangers_cannot_touch_board"] = board.host_note(999, "", Vector2.ZERO, "hi") == "" and board.host_string(999, i1, i3, "linked") == ""
+	var lead := -1
+	var other := -1
+	for p: int in d.roles:
+		if Roles.LEAD in d.roles[p]:
+			lead = p
+		else:
+			other = p
+	var t := board._add_item(lead, {"title": "THEORY", "text": "Kevin did it", "kind": "theory", "stamp": "", "eid": "", "role": ""}, Vector2(0, 0))
+	var refused := other == -1 or not board.host_stamp(other, t, "supported")
+	_host_checks["only_lead_stamps_theories"] = refused and board.host_stamp(lead, t, "supported") and board.items[t]["st"] == "supported"
+	var free_peer := -1
+	for p: int in peers:
+		var pl := Player.find(get_tree(), p)
+		if pl and not pl.is_holding():
+			free_peer = p
+			break
+	var unpinned := board.host_unpin(free_peer, i3)
+	_host_checks["unpin_returns_to_hands"] = unpinned and not board.items.has(i3) and not board.strings.has(s2) and Player.find(get_tree(), free_peer).is_holding()
+	var held := Sheet.find_last(get_tree())
+	if held and held.holder_id == free_peer:
+		held.queue_free()  # tidy up so the client tests start empty-handed
+
+
+func _client_board() -> void:
+	## P4-12: every client hammers the same items at once; all boards must end up identical.
+	var board := get_tree().current_scene.get_node("InvestigationBoard") as InvestigationBoard
+	var me := multiplayer.get_unique_id()
+	var lane := Net.color_index(me)
+	await _wait(2.0)
+	var ids: Array = board.items.keys()
+	ids.sort()
+	if ids.size() >= 2:
+		var rng := RandomNumberGenerator.new()
+		for i: int in 12:
+			board.request_move.rpc_id(1, str(ids[0]), Vector2(rng.randf_range(-4, 4), rng.randf_range(-0.8, 0.8)), false)
+			await _wait(0.05)
+		board.request_move.rpc_id(1, str(ids[0]), Vector2(-4.0 + lane, 0.3), true)
+		board.request_string.rpc_id(1, str(ids[0]), str(ids[1]), InvestigationBoard.STRING_TYPES[lane % 3])
+		board.request_note.rpc_id(1, str(ids[1]), Vector2.ZERO, "note from lane %d" % lane)
+	board.request_note.rpc_id(1, "", Vector2(-4.0 + lane * 1.1, -0.6), "free note %d" % lane)
+	await _wait(2.5)
+	_lr["board_has_items"] = board.items.size() >= 3
+	_board_hash.rpc_id(1, board.state_hash())
 
 
 func _client_digs(inv: Investigation, mine: Array) -> void:
@@ -662,6 +762,42 @@ func _loop_shots(prefix: String) -> void:
 	await _wait(0.3)
 	await _snap(prefix + "_dig_money.png")
 	station.call("close")
+	# Phase 4: a board with pins, strings, a flagged contradiction, notes, a stamped theory and the ruler.
+	var board := inv.board_node()
+	var ev: Dictionary = {}
+	for e: Dictionary in d._current["evidence"]:
+		ev[e["id"]] = e
+	var pin := func(eid: String, pos: Vector2) -> String:
+		var e: Dictionary = ev[eid]
+		return board._add_item(1, {"title": e["title"], "text": e["body"], "kind": e["kind"], "stamp": e.get("timestamp", ""), "eid": eid, "role": Roles.NAMES[e["role"]]}, pos)
+	var k: String = pin.call("E01", Vector2(-3.4, 0.15))
+	var w: String = pin.call("E12", Vector2(4.0, 0.0))
+	var can: String = pin.call("E09", Vector2(-1.4, 0.35))
+	var led: String = pin.call("E06", Vector2(0.6, 0.3))
+	var cam: String = pin.call("E04", Vector2(2.4, 0.0))
+	var mug := board._add_item(1, {"title": "SUSPECT: Kevin Pham", "text": "Age 9. Paperboy.", "kind": "mugshot", "stamp": "Paper route 3", "eid": "", "role": "Briefing"}, Vector2(-4.4, 0.4))
+	var th := board._add_item(1, {"title": "THEORY", "text": "Kevin hid Mittens to collect the reward", "kind": "theory", "stamp": "", "eid": "", "role": ""}, Vector2(-2.4, -0.55))
+	board.host_string(1, k, w, "contradicts")
+	board.host_string(1, can, k, "supports")
+	board.host_string(1, led, mug, "linked")
+	board.host_string(1, th, can, "supports")
+	board.host_string(1, cam, led, "supports")
+	board.host_note(1, k, Vector2.ZERO, "Says he delivered papers. Did he?")
+	board.host_note(1, "", Vector2(1.2, -0.6), "Who buys tuna by the case?")
+	board.host_stamp(1, th, "supported")
+	board.host_move(1, cam, Vector2(2.4, 0.0), true)
+	await _wait(0.6)
+	var bui := get_tree().current_scene.get_node("BoardUI")
+	bui.call("open", board)
+	board._c_cursor(99, Vector2(-0.4, -0.2), true)
+	await _wait(1.0)
+	await _snap(prefix + "_board_closeup.png")
+	bui.set("_dist", 4.4)
+	bui.call("_update_camera")
+	await _wait(0.4)
+	await _snap(prefix + "_board_full.png")
+	bui.call("close")
+	board._c_cursor(99, Vector2.ZERO, false)
 	await _wait(3.5)
 	p.global_position = (get_tree().current_scene.get_node("Printer") as Node3D).global_position * Vector3(1, 0, 1) + Vector3(-0.3, 0.05, 2.0)
 	p.set("_yaw", 0.0)

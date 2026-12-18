@@ -315,9 +315,22 @@ func _on_results(r: Dictionary) -> void:
 	box.add_child(HSeparator.new())
 	UiKit.label("Agents on the case: %s" % ", ".join(r["team"]), 18, UiKit.INK, box)
 	var parts: Dictionary = r.get("parts", {})
+	var row := UiKit.hbox(box, 16)
+	var col := UiKit.vbox(row, 6)
+	col.custom_minimum_size = Vector2(560, 0)  # autowrap labels in a VBox inside an HBox need a width
 	if not parts.is_empty():
-		UiKit.label("Solved %d + Board links %d + Time %d + Paper left %d = %d / 100" % [parts["solved"], parts["links"], parts["time"], parts["paper"], parts["total"]], 18, UiKit.INK, box)
-	UiKit.label("Score %d   ·   Reputation +%d (agency total %d)%s" % [int(r["score"]), int(r["rep"]), int(r["reputation"]), "   ·   GOLD BADGE!" if r.get("gold", false) else ""], 20, UiKit.INK, box)
+		UiKit.label("Solved %d + Board links %d + Time %d + Paper left %d = %d / 100" % [parts["solved"], parts["links"], parts["time"], parts["paper"], parts["total"]], 16, UiKit.INK, col)
+		UiKit.label("Key links on the board: %d of %d found" % [int(parts.get("key_found", 0)), int(parts.get("key_total", 3))], 16, UiKit.INK, col)
+	# P4-10: the finished board, as the case display.
+	var board := get_tree().current_scene.get_node_or_null("InvestigationBoard") as InvestigationBoard
+	if board:
+		var shot := TextureRect.new()
+		shot.custom_minimum_size = Vector2(440, 97)
+		shot.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		shot.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		row.add_child(shot)
+		_fill_snapshot(board, shot)
+	UiKit.label("Score %d   ·   Reputation +%d (agency total %d)%s" % [int(r["score"]), int(r["rep"]), int(r["reputation"]), "   ·   GOLD BADGE!" if r.get("gold", false) else ""], 18, UiKit.INK, col)
 	_results_hint = UiKit.label("[Space] Back to the office", 18, UiKit.INK, box)
 	_results.visible = true
 	_results.pivot_offset = _results.size / 2
@@ -326,6 +339,14 @@ func _on_results(r: Dictionary) -> void:
 	var tw := create_tween().set_parallel()
 	tw.tween_property(_results, "rotation", 0.0, 0.9).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	tw.tween_property(_results, "scale", Vector2.ONE, 0.9).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+func _fill_snapshot(board: InvestigationBoard, shot: TextureRect) -> void:
+	var tex := await board.take_snapshot()
+	if tex and is_instance_valid(shot):
+		shot.texture = tex
+	elif is_instance_valid(shot):
+		shot.queue_free()
 
 
 func _on_lobby() -> void:
@@ -375,12 +396,16 @@ var _paper_text: String = ""
 
 
 func toggle_reader(sheet: Sheet) -> void:
+	toggle_reader_data(sheet.data if sheet else {})
+
+
+func toggle_reader_data(d: Dictionary) -> void:
 	for c: Node in _reader.get_children():
 		c.queue_free()
-	if _reader.visible or sheet == null:
+	if _reader.visible or d.is_empty():
 		_reader.visible = false
 		return
-	var page := SheetRenderer.build_page(sheet.data)
+	var page := SheetRenderer.build_page(d)
 	_reader.add_child(page)
 	_reader.visible = true
 

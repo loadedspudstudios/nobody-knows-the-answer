@@ -185,7 +185,7 @@ The board is the signature mechanic and the place the whole team physically gath
 
 1. Carry a sheet to the board. Press E: the camera moves to a board close-up and your sheet hovers under your cursor.
 2. Click to place, and a thumbtack is pushed in automatically with a satisfying "thunk". (Fetching tacks separately was cut for the slice to keep the pace up; the tack jar stays as a prop.)
-3. Click and drag from one pinned item to another to run string. On release, a 3-option radial picks the string type.
+3. Click and drag from one pinned item's tack to another item to run string. On release, a 3-option pick chooses the string type. (Dragging the paper itself moves it.)
 4. Press N on a string or item to attach a sticky note (short typed text, max 60 chars).
 5. Drag pinned items to rearrange. Right-click to unpin (the item drops into your hands).
 

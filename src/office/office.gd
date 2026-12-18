@@ -17,6 +17,9 @@ var _folders: Array[CaseFolder] = []
 var _desks: Array[RoleDesk] = []
 var _wall_labels: Array[Label3D] = []
 var _rep_label: Label3D
+var _wall_thumbs: Array[Sprite3D] = []
+var _pending_thumb: Texture2D = null
+var _thumb_cache: Dictionary = {}  # wall index -> Texture2D
 
 
 func _ready() -> void:
@@ -60,17 +63,34 @@ func _refresh_desks() -> void:
 func _refresh_wall() -> void:
 	## P2-12: the Case Wall shows the most recent five cases as frames.
 	var wall: Array = director.agency_public.get("wall", [])
-	var recent: Array = wall.slice(maxi(0, wall.size() - _wall_labels.size()))
+	if _pending_thumb and Session.state == Session.State.LOBBY and not wall.is_empty():
+		_thumb_cache[wall.size() - 1] = _pending_thumb
+		DirAccess.make_dir_recursive_absolute("user://boards")
+		_pending_thumb.get_image().save_png("user://boards/%d.png" % (wall.size() - 1))
+		_pending_thumb = null
+	var first := maxi(0, wall.size() - _wall_labels.size())
+	var recent: Array = wall.slice(first)
 	for i: int in _wall_labels.size():
 		var l := _wall_labels[i]
 		if i < recent.size():
 			var h: Dictionary = recent[i]
 			l.text = "#%s\n%s\n%s%s" % [h["number"], h["title"], "SOLVED" if h["solved"] else "UNSOLVED", "\n★ GOLD ★" if h.get("gold", false) else ""]
 			l.modulate = Palette.COLORS["charcoal"]
+			_wall_thumbs[i].texture = _thumb(first + i)
+			if _wall_thumbs[i].texture:
+				_wall_thumbs[i].pixel_size = 0.8 / float(_wall_thumbs[i].texture.get_width())
 		else:
+			_wall_thumbs[i].texture = null
 			l.text = "(your\nnext case)"
 			l.modulate = Color(0.4, 0.4, 0.4)
 	_rep_label.text = "THE NOBODY AGENCY · REPUTATION: %d" % int(director.agency_public.get("reputation", 0))
+
+
+func _thumb(index: int) -> Texture2D:
+	if not _thumb_cache.has(index):
+		var path := "user://boards/%d.png" % index
+		_thumb_cache[index] = ImageTexture.create_from_image(Image.load_from_file(path)) if FileAccess.file_exists(path) else null
+	return _thumb_cache[index]
 
 
 # --- players -----------------------------------------------------------------
@@ -224,9 +244,15 @@ func _build_room() -> void:
 		l.width = 220
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		l.rotation.y = PI
-		l.position = Vector3(0, 0, -0.035)
+		l.position = Vector3(0, -0.07, -0.035)
 		frame.add_child(l)
 		_wall_labels.append(l)
+		var thumb := Sprite3D.new()  # P4-10: board snapshot thumbnail
+		thumb.rotation.y = PI
+		thumb.position = Vector3(0, 0.17, -0.034)
+		thumb.shaded = false
+		frame.add_child(thumb)
+		_wall_thumbs.append(thumb)
 	_rep_label = Label3D.new()
 	_rep_label.font_size = 48
 	_rep_label.pixel_size = 0.005
@@ -239,7 +265,19 @@ func _build_room() -> void:
 
 func _build_board_wall() -> void:
 	## The Investigation Board covers the north wall (P4 adds pins, string and notes).
-	var board := _box(self, "InvestigationBoard", Vector3(10.0, 2.2, 0.08), Vector3(-2.0, 1.6, -D / 2 + 0.14), "cork")
+	var board := InvestigationBoard.new()
+	board.name = "InvestigationBoard"
+	board.position = Vector3(-2.0, 1.6, -D / 2 + 0.14)
+	var col := CollisionShape3D.new()
+	var shape := BoxShape3D.new()
+	shape.size = Vector3(InvestigationBoard.W, InvestigationBoard.H, InvestigationBoard.DEPTH)
+	col.shape = shape
+	board.add_child(col)
+	_box(board, "Cork", shape.size, Vector3.ZERO, "cork", false)
+	add_child(board)
+	board.snapshot_ready.connect(func(tex: Texture2D) -> void:
+		if Session.state == Session.State.RESULTS:
+			_pending_thumb = tex)
 	var zones: Array[String] = ["PEOPLE", "EVIDENCE", "TIMELINE"]
 	for i: int in 3:
 		_label(board, zones[i], Vector3(-3.33 + i * 3.33, 0.95, 0.05), 56)
