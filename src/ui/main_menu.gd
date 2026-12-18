@@ -1,0 +1,100 @@
+extends Control
+## P1-02: minimal main menu. Name + address fields and three buttons (Host, Join, Quit).
+## Command line (for testing): -- --host | --join=127.0.0.1 [--name=Bob] [--port=24680] [--autotest]
+
+const PROFILE_PATH: String = "user://profile.json"
+
+var _name_edit: LineEdit
+var _ip_edit: LineEdit
+var _status: Label
+
+
+func _ready() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	_load_profile()
+	_build_ui()
+	var args := _args()
+	if args.has("name"):
+		_name_edit.text = args["name"]
+	if args.has("port"):
+		Net.port = int(args["port"])
+	if args.has("host"):
+		_go.call_deferred(Net.Mode.HOST)
+	elif args.has("join"):
+		_ip_edit.text = args["join"] if args["join"] != "" else "127.0.0.1"
+		_go.call_deferred(Net.Mode.JOIN)
+
+
+static func _args() -> Dictionary:
+	var out := {}
+	for a: String in OS.get_cmdline_user_args():
+		var kv := a.trim_prefix("--").split("=", true, 1)
+		out[kv[0]] = kv[1] if kv.size() > 1 else ""
+	return out
+
+
+func _build_ui() -> void:
+	var bg := ColorRect.new()
+	bg.color = Palette.COLORS["beige"]
+	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(bg)
+	var box := VBoxContainer.new()
+	box.set_anchors_preset(Control.PRESET_CENTER)
+	box.position = Vector2(-220, -220)
+	box.custom_minimum_size = Vector2(440, 0)
+	box.add_theme_constant_override("separation", 12)
+	add_child(box)
+	var title := Label.new()
+	title.text = "NOBODY KNOWS\nTHE ANSWER"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_font_size_override("font_size", 48)
+	title.add_theme_color_override("font_color", Palette.COLORS["charcoal"])
+	box.add_child(title)
+	_name_edit = _field(box, "Your name", str(Net.local_profile["name"]))
+	_name_edit.max_length = Net.MAX_NAME_LEN
+	_ip_edit = _field(box, "Host address (for Join)", "127.0.0.1")
+	for spec: Array in [["Host an office", func() -> void: _go(Net.Mode.HOST)],
+			["Join an office", func() -> void: _go(Net.Mode.JOIN)],
+			["Quit", func() -> void: get_tree().quit()]]:
+		var b := Button.new()
+		b.text = spec[0]
+		b.custom_minimum_size = Vector2(0, 48)
+		b.pressed.connect(spec[1])
+		box.add_child(b)
+	_status = Label.new()
+	_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_status.add_theme_color_override("font_color", Palette.COLORS["coral"])
+	box.add_child(_status)
+	Net.session_ended.connect(func(reason: String) -> void: _status.text = reason)
+
+
+func _field(parent: Control, placeholder: String, value: String) -> LineEdit:
+	var e := LineEdit.new()
+	e.placeholder_text = placeholder
+	e.text = value
+	e.custom_minimum_size = Vector2(0, 40)
+	parent.add_child(e)
+	return e
+
+
+func _go(mode: Net.Mode) -> void:
+	Net.mode = mode
+	Net.address = _ip_edit.text.strip_edges()
+	Net.local_profile["name"] = Net._clean_name(_name_edit.text)
+	_save_profile()
+	get_tree().change_scene_to_file("res://scenes/office/office.tscn")
+
+
+func _load_profile() -> void:
+	if not FileAccess.file_exists(PROFILE_PATH):
+		return
+	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(PROFILE_PATH))
+	if data is Dictionary:
+		Net.local_profile["name"] = Net._clean_name(str((data as Dictionary).get("name", "Intern")))
+		Net.local_profile["cosmetics"] = Net._clean_cosmetics((data as Dictionary).get("cosmetics", {}))
+
+
+func _save_profile() -> void:
+	var f := FileAccess.open(PROFILE_PATH, FileAccess.WRITE)
+	if f:
+		f.store_string(JSON.stringify(Net.local_profile))
