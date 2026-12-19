@@ -38,6 +38,7 @@ func _ready() -> void:
 	_build_dressing()
 	_build_doors()
 	_build_props()
+	PerfBudget.apply(self)  # P6-11
 	Prop.bounds = Vector2(W / 2 - 0.3, D / 2 - 0.3)
 	spawner.spawn_function = _spawn_player
 	($SheetSpawner as MultiplayerSpawner).spawn_function = func(d: Dictionary) -> Node: return Sheet.make_sheet(d)
@@ -218,6 +219,9 @@ func _build_environment() -> void:
 	sun.light_energy = 0.9
 	sun.light_color = Color(1.0, 0.88, 0.74)  # P6-06: warm evening light
 	sun.shadow_enabled = true
+	# P6-11: the room is 20 x 14 m, so 2 splits over 24 m keep shadows crisp at half the shadow passes.
+	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+	sun.directional_shadow_max_distance = 24.0
 	add_child(sun)
 	for i: int in 6:
 		var lamp := OmniLight3D.new()

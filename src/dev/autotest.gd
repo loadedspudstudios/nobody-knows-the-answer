@@ -747,6 +747,8 @@ func _screenshot(prefix: String, args: Dictionary) -> void:
 		await _p5_shots(prefix)
 	if args.has("p6_shots"):
 		await _p6_shots(prefix)
+	if args.has("perf_report"):
+		await _perf_report()
 	if args.has("autotest"):
 		return
 	get_tree().quit()
@@ -771,6 +773,37 @@ func _p6_shots(prefix: String) -> void:
 		p.set("_pitch", v[3])
 		await _wait(0.5)
 		await _snap("%s_p6_%s.png" % [prefix, v[0]])
+
+
+func _perf_report() -> void:
+	## P6-11: draw calls, objects, primitives and lights from the P6 camera spots. Run with a real renderer:
+	## godot -- --host --screenshot=/tmp/x --perf_report   (headless Linux here: add --rendering-driver opengl3 under xvfb)
+	var p := Player.find(get_tree(), multiplayer.get_unique_id())
+	var spots: Array[Array] = [
+		["overview", Vector3(-8.8, 0.05, 6.0), -0.95, -0.18],
+		["board", Vector3(-2.0, 0.05, -1.5), 0.0, 0.05],
+		["desk", Vector3(-5.2, 0.05, 4.0), 0.45, -0.35],
+		["corner", Vector3(2.0, 0.05, -3.5), -0.9, 0.0],
+	]
+	var lights := 0
+	var shadowed := 0
+	for n: Node in get_tree().current_scene.find_children("*", "Light3D", true, false):
+		lights += 1
+		shadowed += 1 if (n as Light3D).shadow_enabled else 0
+	var meshes := get_tree().current_scene.find_children("*", "MeshInstance3D", true, false).size()
+	var report := {"mesh_instances": meshes, "lights": lights, "shadowed_lights": shadowed, "budget": PerfBudget.stats}
+	for s: Array in spots:
+		p.global_position = s[1]
+		p.set("_yaw", s[2])
+		p.set("_pitch", s[3])
+		await _wait(0.6)
+		report[s[0]] = {
+			"draw_calls": int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)),
+			"objects": int(Performance.get_monitor(Performance.RENDER_TOTAL_OBJECTS_IN_FRAME)),
+			"primitives": int(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME)),
+			"fps": int(Performance.get_monitor(Performance.TIME_FPS)),
+		}
+	_log("perf report: %s" % JSON.stringify(report))
 
 
 func _p5_shots(prefix: String) -> void:
