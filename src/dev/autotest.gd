@@ -66,6 +66,9 @@ func _run_host() -> void:
 	while Net.players.size() < _expect and not _timed_out():
 		await _wait(0.25)
 	_host_checks["all_joined"] = Net.players.size() >= _expect
+	var me_p := Player.find(get_tree(), 1)
+	var ap := me_p.get("_anim") as AnimationPlayer if me_p else null
+	_host_checks["anim_clips_loaded"] = ap != null and CharacterLook.CLIPS.all(func(c: String) -> bool: return ap.has_animation(c))
 	_log("players joined: %d/%d" % [Net.players.size(), _expect])
 	await _wait(1.0)
 	_host_checks["state_lobby_to_vote"] = Session.request_state(Session.State.VOTE)

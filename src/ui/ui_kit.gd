@@ -85,6 +85,14 @@ static func stage(size: Vector2i, bg: Color) -> SubViewport:
 
 ## Poses a character for the comic reveal: 0 arms crossed, 1 pointing at you, 2 hands up.
 static func pose(visual: Node3D, which: int) -> void:
+	## P6-05: plays the looping reveal clip when the glb has it, otherwise sets a static pose.
+	var ap := CharacterLook.animator(visual)
+	var clip: String = CharacterLook.POSE_CLIPS[clampi(which, 0, 2)]
+	if ap and ap.has_animation(clip):
+		ap.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_IDLE
+		ap.play(clip)
+		ap.seek(randf() * 0.9, true)  # agents in the group shot don't bounce in sync
+		return
 	var b := CharacterLook.bones(visual)
 	var sk := b["skeleton"] as Skeleton3D
 	if sk == null:
