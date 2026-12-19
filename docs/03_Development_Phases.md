@@ -138,6 +138,8 @@ _Status 2026-12-18: P3B-01 to P3B-14 built in a first pass (greybox UI). One gen
 
 ## Phase 4: The Investigation Board
 
+_Status 2026-12-18: P4-01 to P4-12 built in a first pass. One host-owned board list with versioned move deltas and a full sync for late joiners; close-up camera with pan/zoom and colored hand cursors; pin with a squash-and-tack "thunk" (sound waits for P6 audio); drag from a tack to run string (3-option pick); sticky notes on items, strings or as free cards; ruler snapping in the Timeline zone; host-only "?!" contradiction check (off for 3-star cases); Lead-only theory stamps with ▲/▼ string counts; 5 points per key link; snapshot on the results paper and as a Case Wall thumbnail; everything falls off on return to the office, and the lobby board is a doodle board. 2, 3 and 4-player autotests pass, including all clients editing the same items at once and ending with identical boards. Simplified for now: the string pick is a 3-button popup rather than a radial; hand cursors are emoji placeholders. P4-13 is Josh's playtest._
+
 **Exit test:** a 4-player team builds a board with 15+ items and 10+ strings without desync; contradictions flag correctly for every pair in cases 001 to 005; the board snapshot appears on results and on the Case Wall.
 
 | ID | Task | Owner | Size |

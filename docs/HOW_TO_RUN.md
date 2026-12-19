@@ -22,6 +22,8 @@ WASD move · Shift run · Mouse look · E interact (sit, pick up, use) · LMB th
 Y / N vote on a proposed case · F offer a role swap (look at a teammate during the briefing) · Space skip the reveal (everyone must press it) and leave the results screen
 
 ## Things to try
+**The Investigation Board** (north wall): walk up and press E for the close-up. Click to pin the sheet you're holding, drag paper to move it, drag from a tack to another item to run string (Supports / Contradicts / Linked), right-click to unpin, cut a string or remove a note, N for a sticky note, R to read, wheel to zoom, WASD to pan, E or Esc to step back. The Lead stamps theory cards with 1 / 2 / 3. In the lobby the board is a doodle board.
+
 Sit at every desk, throw the rubber duck at someone, knock on the Supervisor's door, brew coffee, ping the board, pick up a mug and place it on the island with Q. Lost items (thrown out of the room or under the floor) pop back onto the floor by themselves.
 
 Phase 2 lobby loop: change your outfit at the wardrobe mirror, claim a role at a desk computer, open a case folder on the island and propose it, vote, watch the comic reveal, read the briefing (swap roles in the first 15 s), then investigate: press E at your own station (3 tools per role), print findings at the shared printer (4 sheets per role), pick up sheets and right-click to read them, and have the Lead file the accusation (Who + How + Why, hold the button for 3 s) before the case timer runs out. The newspaper shows what you got right and your score. Back in the office, the Case Wall shows the case. Cases 4 and 5 are locked until the agency has reputation; launch with `-- --unlock_all` to open every folder for playtests.
