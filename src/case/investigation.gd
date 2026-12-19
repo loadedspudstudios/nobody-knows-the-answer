@@ -476,7 +476,7 @@ func _enqueue(data: Dictionary) -> void:
 
 func _eject(data: Dictionary) -> void:
 	var printer := _office().get_node("Printer") as Node3D
-	var pos := printer.global_position + Vector3(-0.1, 0.62, 0.5)
+	var pos := printer.global_position + Vector3(0.0, 0.82, 0.5)
 	spawn_sheet(data, pos, Vector3(0, 0.5, 1.6))
 
 

@@ -8,7 +8,7 @@ Style rules: flat colors from one shared palette texture, chunky silhouettes,
 """
 import bpy, bmesh, math, os
 
-# 16-swatch shared palette (index order = column in palette.png)
+# 24-swatch shared palette (append only: existing swatches keep their column) (index order = column in palette.png)
 PALETTE = {
     "beige":    (0.93, 0.86, 0.72),
     "mint":     (0.60, 0.86, 0.74),
@@ -27,6 +27,15 @@ PALETTE = {
     "hair_ginger": (0.85, 0.45, 0.20),
     "khaki":      (0.78, 0.68, 0.48),
     "red":        (0.85, 0.15, 0.15),  # investigation string
+    # Phase 6 set dressing (concept art: dark wood, gold crest, plants, navy chairs, blue-grey metal)
+    "darkwood":   (0.36, 0.22, 0.14),
+    "gold":       (0.93, 0.72, 0.22),
+    "plant":      (0.30, 0.62, 0.36),
+    "navy":       (0.27, 0.34, 0.56),
+    "steel":      (0.52, 0.60, 0.68),
+    "cream":      (0.95, 0.91, 0.82),
+    "carpet":     (0.47, 0.44, 0.55),
+    "black":      (0.08, 0.08, 0.09),
 }
 SWATCHES = list(PALETTE.keys())
 MAT_NAME = "MAT_NKTA_Palette"
@@ -220,3 +229,43 @@ def render_thumbnail(obj, path, size=512, engine="BLENDER_WORKBENCH"):
     bpy.ops.render.render(write_still=True)
     for t in temp:
         bpy.data.objects.remove(t)
+
+
+def sphere(name, radius, loc=(0, 0, 0), swatch="beige", segments=8, rings=6, scale=(1, 1, 1)):
+    """Low-poly UV sphere centred at loc."""
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=segments, ring_count=rings, radius=radius, location=loc)
+    o = bpy.context.active_object
+    o.name = name
+    o.scale = scale
+    apply_transforms(o)
+    set_swatch(o, swatch)
+    return o
+
+
+def cone(name, r1, r2, depth, loc=(0, 0, 0), verts=8, swatch="beige", rot=(0, 0, 0)):
+    """Truncated cone with its bottom at loc z (r1 bottom radius, r2 top radius)."""
+    bpy.ops.mesh.primitive_cone_add(vertices=verts, radius1=r1, radius2=r2, depth=depth,
+                                    location=(loc[0], loc[1], loc[2] + depth / 2), rotation=rot)
+    o = bpy.context.active_object
+    o.name = name
+    apply_transforms(o)
+    set_swatch(o, swatch)
+    return o
+
+
+def finish(name, parts):
+    """Join, flat shade, origin at base centre: the last step of every prop script."""
+    o = join(name, parts)
+    flat_shade(o)
+    base_center_origin(o)
+    return o
+
+
+def place(obj, loc):
+    """Move an object (whose transforms are already applied) so its origin sits at loc, and bake it."""
+    obj.location = loc
+    bpy.ops.object.select_all(action="DESELECT")
+    obj.select_set(True)
+    bpy.context.view_layer.objects.active = obj
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    return obj

@@ -176,9 +176,9 @@ _Status 2026-12-18: P4-01 to P4-12 built in a first pass. One host-owned board l
 
 _Status 2026-12-19: P5-01 to P5-07 and P5-09 built in a first pass. The host-side director fires one individual distraction (Printer Jam or Ringing Phone) every 60 to 120 s at whoever has had the fewest, never the same player within 60 s and never more than 4 per player; it hurries to 60 s gaps when someone still owes their 2, and fires the team Fire Drill at 60% of the case timer. A simulated 15-minute case for 2, 3 and 4 players (20 seeds each) always gives every player 2 to 4 distractions and exactly one drill. Printer Jam blocks the print queue until someone mashes E (6 presses solo, 4 with a helper, 1 if caffeinated). The phone mutes voices by 14 dB within 3.5 m while it rings; only the answerer hears the call (a case tip-off 1 time in 3, otherwise a joke). The Fire Drill sounds an alarm, rains sprinkler particles, gives 20 s to reach the green assembly point by the EXIT sign, locks stations for 25 s, and takes one sheet of paper from each player who didn't make it. Coffee: 5 s brew with steam, then 3 min of instant jam fixes and +10% speed. The Supervisor's intercom (speaker on the north wall) barks about jams, the phone, the drill and the paper budget; knocking on the locked door gets a bark too. Lobby: thrown props thunk, R spins your office chair, the phone gets prank replies, the printer prints silly cover pages. Office ghosts: anyone who joins after roles are handed out is see-through, walks through people, is heard by nobody (hears everyone), never receives evidence, printed sheets or board contents, and can Possess a prop (E, 10 s), Rattle furniture (R, 15 s) or Flicker a lamp (F, 30 s); they become normal players back in the lobby. 2 and 3-player autotests with a mid-case ghost joiner and the 4-player autotest pass. Simplified for now: sounds are synthesized placeholders; the jam is mashed at the printer itself (no panel animation yet); the tip-off is text only (voice lines wait for P6). P5-08 is Josh's playtest._
 
-## Phase 6: Art, audio, Steam and voice
+## Phase 6: Art and audio
 
-**Exit test:** the slice looks like the target art style in every room and screen, runs at 60 fps at 1080p on a GTX 1060-class GPU, and friends can join through a Steam invite with in-game voice.
+**Exit test:** the slice looks like the target art style in every room and screen, sounds like an office comedy, and runs at 60 fps at 1080p on a GTX 1060-class GPU. (Steam moved to Phase 8, Josh 2026-12-19.)
 
 | ID | Task | Owner | Size |
 |---|---|---|---|
@@ -190,10 +190,9 @@ _Status 2026-12-19: P5-01 to P5-07 and P5-09 built in a first pass. The host-sid
 | P6-06 | Office lighting, set dressing, comedic details (motivational posters, sad plant, label maker chaos) | C+J | M |
 | P6-07 | Reveal sequence final: real anims, SFX stingers, typography | C | M |
 | P6-08 | Audio: SFX set (thunk, string twang, stamp, printer, phone, alarm), lobby music loop, investigation tension loop | C+J | M |
-| P6-09 | GodotSteam + SteamMultiplayerPeer: lobbies, invites, join-in-progress to LOBBY only | C | L |
-| P6-10 | Move proximity voice transport onto Steam voice when running through Steam | C | M |
 | P6-11 | Performance pass: profile, batch, occlusion, target met | C | M |
-| P6-12 | **[J]** Steamworks partner account + app ID (needed for P6-09 beyond test app 480) | J | S |
+
+_Status 2026-12-19 (first PR): P6-01 toon look (Godot toon diffuse, rim, inverted-hull outline overlay) on every prop, fixture and character; P6-02 25 slice props scripted with `nkta_helpers.py` and built headless with Blender 5.3 (contact sheet in the art list); P6-06 the office uses them, with carpet, cream walls, baseboards, ceiling panel lights, warmer lighting, desk lamps, the logo wall with the gold crest, filing cabinets, a waiting area, plants (one sad), motivational posters, the red wall countdown clock and label maker chaos. Audio, the reveal pass, animation clips and the performance pass follow in the next PRs._
 
 ## Phase 7: Vertical slice playtest and tuning
 
@@ -207,6 +206,19 @@ _Status 2026-12-19: P5-01 to P5-07 and P5-09 built in a first pass. The host-sid
 | P7-04 | Tune: timers, paper budget, distraction cadence, case clues | C+J | M |
 | P7-05 | Bug bash and crash fixes | C | M |
 | P7-06 | Slice retrospective and content roadmap update | C+J | S |
+
+## Phase 8: Steam (its own phase, after the slice playtest)
+
+Josh moved Steam out of Phase 6 on 2026-12-19. Until then, friends join by IP.
+
+**Exit test:** friends can join through a Steam invite (lobby only, never mid-case except as office ghosts) with in-game proximity voice.
+
+| ID | Task | Owner | Size |
+|---|---|---|---|
+| P8-01 | **[J]** Steamworks partner account + app ID (needed for P8-02 beyond test app 480) | J | S |
+| P8-02 | GodotSteam + SteamMultiplayerPeer: lobbies, invites, join-in-progress to LOBBY (mid-case joiners stay office ghosts) | C | L |
+| P8-03 | Move proximity voice transport onto Steam voice when running through Steam | C | M |
+| P8-04 | Steam page assets: capsule art with the agency badge (U04), screenshots, trailer capture | C+J | M |
 
 ---
 

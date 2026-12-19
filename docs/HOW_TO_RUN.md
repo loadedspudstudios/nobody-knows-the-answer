@@ -36,4 +36,4 @@ Phase 2 lobby loop: change your outfit at the wardrobe mirror, claim a role at a
 
 Opus codec check: `godot --headless -s res://src/dev/voice_codec_check.gd` → `VOICE CODEC PASS`.
 
-Screenshots of every Phase 2 screen: `godot -- --host --screenshot=/tmp/shot --loop_shots`. Phase 5 distractions: `--p5_shots`.
+Screenshots of every Phase 2 screen: `godot -- --host --screenshot=/tmp/shot --loop_shots`. Phase 5 distractions: `--p5_shots`. Phase 6 office look: `--p6_shots`.

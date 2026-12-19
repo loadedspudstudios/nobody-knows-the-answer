@@ -16,6 +16,16 @@ const COLORS: Dictionary = {
 	"glass": Color(0.70, 0.88, 0.95, 0.35),
 	"khaki": Color(0.78, 0.68, 0.48),
 	"red": Color(0.85, 0.15, 0.15),
+	# Phase 6 (same values as the Blender palette)
+	"darkwood": Color(0.36, 0.22, 0.14),
+	"gold": Color(0.93, 0.72, 0.22),
+	"plant": Color(0.30, 0.62, 0.36),
+	"navy": Color(0.27, 0.34, 0.56),
+	"steel": Color(0.52, 0.60, 0.68),
+	"cream": Color(0.95, 0.91, 0.82),
+	"carpet": Color(0.47, 0.44, 0.55),
+	"black": Color(0.08, 0.08, 0.09),
+	"ceiling": Color(0.78, 0.76, 0.72),  # ceiling tiles (darker than the walls so lamps don't blow it out)
 }
 ## Player colors (cursor, name tag, ping): one per seat in a 4-player party.
 const PLAYER_COLORS: Array[Color] = [
@@ -36,6 +46,7 @@ static func mat(name: String) -> StandardMaterial3D:
 	m.roughness = 0.85
 	if c.a < 1.0:
 		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	Toon.toonify(m)  # P6-01
 	_cache[name] = m
 	return m
 

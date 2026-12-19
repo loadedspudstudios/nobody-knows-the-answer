@@ -30,30 +30,34 @@ Status: **Needed** → **Scripted** (script written) → **Built** (glb in game)
 
 ## A. Vertical slice re-models (match the concept art)
 
+Phase 6 (2026-12-19): 25 prop scripts in `art/scripts/props/`, built headless with Blender 5.3 (`pip install bpy`, then `python3 tools/build_props.py art/scripts assets/models/props art/thumbs`). Contact sheet: `docs/img/props_contact_sheet.png`. In game every model is toon shaded with an outline (`src/render/toon.gd`). The palette grew to 24 swatches (dark wood, gold, plant green, navy, steel, cream, carpet, black); new swatches are appended so old UVs stay valid.
+
+![props](img/props_contact_sheet.png)
+
 | # | Asset | Today | Concept art target | Priority | Status |
 |---|---|---|---|---|---|
-| A01 | Office shell: carpet, walls, ceiling tiles, panel lights, baseboards, window bands with blinds | Flat greybox boxes | Purple-grey carpet tiles, cream walls, recessed ceiling panels, blinds on the windows | 1 | Needed |
-| A02 | Agency logo wall | None | Gold shield crest plus "NOBODY AGENCY" lettering on a dark accent wall behind the island | 1 | Needed |
-| A03 | Central island + "OPEN CASES" sign | Wood box | Dark wood counter with a lighter top, folder stacks, angled sign with arrow | 1 | Needed |
-| A04 | Case folder | PROP_CaseFolder.glb | Manila folder with a coloured tab, paper peeking out, stamp area | 1 | Built (refresh) |
-| A05 | Role desks ×4 | Coloured boxes | Wood desks with drawers, a monitor and keyboard, a desk lamp, a role colour accent strip | 1 | Needed |
-| A06 | Office chair | Box chair | Rolling chair with a star base and a rounded back | 1 | Needed |
-| A07 | Investigation Board | Cork box + labels | Dark wood frame, header cards ×5, push pins, red string spool, wall clock, pinned city map | 1 | Needed |
+| A01 | Office shell: carpet, walls, ceiling tiles, panel lights, baseboards, window bands with blinds | Flat greybox boxes | Purple-grey carpet tiles, cream walls, recessed ceiling panels, blinds on the windows | 1 | Partial (P6): carpet, cream walls, baseboards, ceiling panel lights; windows with blinds still needed |
+| A02 | Agency logo wall | None | Gold shield crest plus "NOBODY AGENCY" lettering on a dark accent wall behind the island | 1 | Built (P6) |
+| A03 | Central island + "OPEN CASES" sign | Wood box | Dark wood counter with a lighter top, folder stacks, angled sign with arrow | 1 | Built (P6) |
+| A04 | Case folder | PROP_CaseFolder.glb | Manila folder with a coloured tab, paper peeking out, stamp area | 1 | Built (palette refresh) (P6) |
+| A05 | Role desks ×4 | Coloured boxes | Wood desks with drawers, a monitor and keyboard, a desk lamp, a role colour accent strip | 1 | Built (P6) |
+| A06 | Office chair | Box chair | Rolling chair with a star base and a rounded back | 1 | Built (P6) |
+| A07 | Investigation Board | Cork box + labels | Dark wood frame, header cards ×5, push pins, red string spool, wall clock, pinned city map | 1 | Built (frame + header cards in Godot) (P6) |
 | A08 | Printed sheet + photo card + sticky note | Box + texture | Paper with a slight curl; photo with a white border; square yellow sticky note | 1 | Needed |
-| A09 | Printer | Off-white box | Chunky office laser printer with an output tray, a status light and a paper drawer | 1 | Needed |
-| A10 | Case Wall frames | Wood boxes | Dark frames, photo area, number/title plate, ✔/✘ ribbon, gold variant | 1 | Needed |
-| A11 | Red digital countdown clock (wall) | None (HUD only) | Red LED clock on the wall that mirrors the case timer | 2 | Needed |
+| A09 | Printer | Off-white box | Chunky office laser printer with an output tray, a status light and a paper drawer | 1 | Built (P6) |
+| A10 | Case Wall frames | Wood boxes | Dark frames, photo area, number/title plate, ✔/✘ ribbon, gold variant | 1 | Built (P6) |
+| A11 | Red digital countdown clock (wall) | None (HUD only) | Red LED clock on the wall that mirrors the case timer | 2 | Built (P6) |
 | A12 | Glass Supervisor office + blinds | Translucent boxes | Framed glass partition, closed blinds, door with a nameplate | 2 | Needed |
-| A13 | Side doors ×4 + room signs | Wood boxes | Office doors with a window strip, handle and engraved room plate | 2 | Needed |
-| A14 | Filing cabinets + lockers | None | Blue-grey metal, 3–4 drawers, label slots | 2 | Needed |
-| A15 | Armchairs + side table (waiting area) | None | Navy fabric club chairs, small round table with magazines | 2 | Needed |
-| A16 | Plants (3 variants) | None | Potted floor plant, desk succulent, sad droopy plant (comedy) | 2 | Needed |
-| A17 | Coffee machine | Box | Chunky espresso machine with a mug slot and a steam wand | 2 | Needed |
-| A18 | Water cooler | Box | Classic jug cooler | 3 | Needed |
-| A19 | Desk phone | PROP_DeskPhone.glb | Match palette, bigger buttons | 3 | Built (refresh) |
-| A20 | Mug, stapler, rubber duck, paper ball | Mixed | Chunkier, bevelled, palette colours | 3 | Mixed |
-| A21 | Wardrobe mirror | Box + glass | Standing mirror with a wood frame and a coat rack beside it | 2 | Needed |
-| A22 | Laptop + monitors + keyboards | Boxes | Rounded low-poly tech with simple screen glow | 2 | Needed |
+| A13 | Side doors ×4 + room signs | Wood boxes | Office doors with a window strip, handle and engraved room plate | 2 | Built (P6) |
+| A14 | Filing cabinets + lockers | None | Blue-grey metal, 3–4 drawers, label slots | 2 | Built (P6) |
+| A15 | Armchairs + side table (waiting area) | None | Navy fabric club chairs, small round table with magazines | 2 | Built (P6) |
+| A16 | Plants (3 variants) | None | Potted floor plant, desk succulent, sad droopy plant (comedy) | 2 | Built (P6) |
+| A17 | Coffee machine | Box | Chunky espresso machine with a mug slot and a steam wand | 2 | Built (P6) |
+| A18 | Water cooler | Box | Classic jug cooler | 3 | Built (P6) |
+| A19 | Desk phone | PROP_DeskPhone.glb | Match palette, bigger buttons | 3 | Built (palette refresh) (P6) |
+| A20 | Mug, stapler, rubber duck, paper ball | Mixed | Chunkier, bevelled, palette colours | 3 | Built (P6) |
+| A21 | Wardrobe mirror | Box + glass | Standing mirror with a wood frame and a coat rack beside it | 2 | Built (P6) |
+| A22 | Laptop + monitors + keyboards | Boxes | Rounded low-poly tech with simple screen glow | 2 | Built (P6) |
 
 ### Characters
 

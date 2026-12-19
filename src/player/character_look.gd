@@ -18,7 +18,9 @@ const CATEGORIES: Array[String] = ["hat", "outfit", "accessory", "skin", "hair"]
 
 
 static func instantiate() -> Node3D:
-	return (load(SCENE_PATH) as PackedScene).instantiate() as Node3D
+	var n := (load(SCENE_PATH) as PackedScene).instantiate() as Node3D
+	Toon.apply(n, 0.014)  # P6-01: toon bands, rim and outline on every character
+	return n
 
 
 static func apply(visual: Node3D, c: Dictionary) -> void:
@@ -40,6 +42,7 @@ static func apply(visual: Node3D, c: Dictionary) -> void:
 			var tint := StandardMaterial3D.new()
 			tint.albedo_color = Palette.SKIN[c.get("skin", 1)] if mname.begins_with("MAT_NKTA_Skin") else Palette.HAIR[c.get("hair", 1)]
 			tint.roughness = 0.85
+			Toon.toonify(tint)
 			body.set_surface_override_material(i, tint)
 
 
