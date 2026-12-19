@@ -12,7 +12,7 @@ var _mesh: MeshInstance3D
 
 static func make_sheet(d: Dictionary) -> Sheet:
 	var shape := BoxShape3D.new()
-	shape.size = Vector3(SIZE.x, 0.01, SIZE.y)
+	shape.size = Vector3(SIZE.x, 0.02, SIZE.y)  # thicker than it looks so it can't tunnel
 	var visual := Node3D.new()
 	var mesh := MeshInstance3D.new()
 	var bm := BoxMesh.new()
@@ -36,9 +36,15 @@ static func make_sheet(d: Dictionary) -> Sheet:
 	s.display_name = "sheet: %s" % str(d["title"]).left(32)
 	s._mesh = mesh
 	s.position = d["pos"]
+	s.rest_height = 0.012
 	s.linear_damp = 1.5
 	s.angular_damp = 3.0
 	return s
+
+
+static func find_last(tree: SceneTree) -> Sheet:
+	var nodes := tree.get_nodes_in_group("sheets")
+	return nodes[nodes.size() - 1] as Sheet if not nodes.is_empty() else null
 
 
 func _ready() -> void:

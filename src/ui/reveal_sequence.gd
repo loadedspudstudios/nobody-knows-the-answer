@@ -139,7 +139,7 @@ func _build_group(panels: Array) -> void:
 	tex.offset_right = -40
 	tex.offset_bottom = -40
 	panel.add_child(tex)
-	var title := UiKit.outlined("YOUR AGENCY HAS BEEN ASSIGNED A CASE.", 52, panel)
+	var title := UiKit.outlined("THE NOBODY AGENCY HAS BEEN ASSIGNED A CASE.", 52, panel)
 	title.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
 	title.offset_top = 40
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

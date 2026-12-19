@@ -91,6 +91,49 @@ _Status 2026-12-18: P3-01 to P3-13 built in a first pass (greybox UI). 2, 3 and 
 | P3-13 | Wardrobe lock + "No changing during work hours!" line | C | S |
 | P3-14 | Playtest cases 001 and 002 in greybox with 2 and 4 players | J | S |
 
+## Phase 3.5: Role depth and data-gathering minigames
+
+Added 2026-12-18 at Josh's request. Phase 3 gives each role three tools that mostly *display* evidence. This phase makes each tool something you *do* to dig the data out, so every role is actively collecting what the team needs for Who, How and Why. Every minigame keeps the Rule of Three: at most 3 choices per step.
+
+**Gap check: what the team must learn, and who digs it out**
+
+| The team needs | Today | Gap this phase closes |
+|---|---|---|
+| Who was where, when (alibis) | Statements (Lead), logs (Intel), witnesses (Field) | No way to *test* an alibi. Added: map travel-time check (Field), log cross-reference (Intel) |
+| Who touched what (physical links) | Print Compare, Evidence Exam (Forensic) | Exam is just text. Added: find the hidden detail in a photo; choose the right lab test |
+| How it was done (method) | Scene photos, lab results | Nothing forces a decision. Added: lab test choice, scene photo enhance |
+| Why (motive) | Money records (Intel), statements | Motive is often only implied. Added: follow-the-money trace, Lead's suspect interview |
+| When (timeline) | Timestamps scattered across roles | Nothing assembles them. Board timeline zone arrives in Phase 4; Intel cross-reference produces timestamped "match" cards for it |
+
+**Case data change (P3B-01).** Evidence items can be `hidden` and carry an `unlock` rule (which tool, which choice). Hidden items never leave the host until a player earns them; then they arrive like any other item. Each case gets 3 to 5 hidden items so minigames always pay off with real data.
+
+| ID | Task | Owner | Size |
+|---|---|---|---|
+| P3B-01 | Case schema: `hidden` + `unlock {tool, action, choice}` on evidence; validator rules (every hidden item reachable, every case has 3+, no hidden item needed for a key link unless unlockable by 2 roles) | C | M |
+| P3B-02 | **Lead: Suspect Interview.** Pick a suspect, then 1 of 3 questions per round, 3 rounds. Answers come from case data; a "pressure" question can reveal a lie (unlocks a hidden statement) | C | M |
+| P3B-03 | **Lead: Warrant Request.** Pick 1 of 3 sealed records to request (bank, phone, keycard); it unlocks for Intel after 30 s. Lead decides what Intel gets to see | C | S |
+| P3B-04 | **Forensic: Lift the Print.** Dust a surface (brush drag), choose the best of 3 partial lifts; only the clean lift can be compared | C | M |
+| P3B-05 | **Forensic: Evidence Exam hotspots.** Zoom and click to find 1 hidden detail per photo (3 candidate hotspots, 1 real); finding it unlocks a detail note | C | M |
+| P3B-06 | **Forensic: Lab test choice.** Each sample offers 3 tests (residue, fibers, blood/DNA); only the right one returns the useful result, a wrong one costs the 45 s | C | S |
+| P3B-07 | **Intel: Cross-reference.** Select one entry in two different logs; if badge, phone number or time match, the station prints a free "MATCH" card with the timestamp (feeds the Timeline zone) | C | M |
+| P3B-08 | **Intel: Follow the money.** Trace a payment up to 3 hops (pick 1 of 3 linked transactions each hop); the end of the trail unlocks the motive record | C | M |
+| P3B-09 | **Intel: Phone trace.** Dial a number from the call log; plays the case's `phone_tips` voicemail or a joke recording | C | S |
+| P3B-10 | **Field: Re-interview a witness.** Pick 1 of 3 follow-up questions; one unlocks a hidden detail, one wastes 20 s, one is a joke | C | M |
+| P3B-11 | **Field: Scene photo enhance.** "Enhance!" 3 times on a region (classic TV gag); the last step reveals a hidden detail or a pixelated pigeon | C | S |
+| P3B-12 | **Field: Alibi travel check.** Drop 2 pins on the location map and a time window; the map says "possible / impossible" for walking, driving, bike | C | M |
+| P3B-13 | Retrofit cases 001 to 006 with hidden items and unlock rules; re-run validator and paper playtest one case | C+J | M |
+| P3B-14 | Autotest: hidden items never reach clients early; each minigame unlocks exactly its item; Rule of Three check on all choices | C | S |
+| P3B-15 | Playtest: does every role feel busy for the whole timer? Note idle stretches per role | J | S |
+
+**Later, with the side rooms (content phase C8).** Each future room is a bigger version of a role's minigame. They plug into the same unlock rules, so no case format change is needed.
+
+| Room (side door) | Role | Minigame |
+|---|---|---|
+| Interrogation Room (west) | Lead (+ one helper behind the glass) | Live suspect interview with a "good cop / bad cop / silent" stance choice per question; stress meter reveals lies |
+| Forensics Lab (west) | Forensic | Microscope comparison, UV light sweep for hidden stains, chemical test sequencing |
+| CCTV Room (east) | Intel | Scrub 3 camera feeds on a shared timeline, spot the person who appears in two places |
+| Records Archive (east) | Records Clerk (role 5) | Find the right folder by date and code in sliding filing cabinets |
+
 ## Phase 4: The Investigation Board
 
 **Exit test:** a 4-player team builds a board with 15+ items and 10+ strings without desync; contradictions flag correctly for every pair in cases 001 to 005; the board snapshot appears on results and on the Case Wall.
@@ -172,9 +215,10 @@ _Status 2026-12-18: P3-01 to P3-13 built in a first pass (greybox UI). 2, 3 and 
 | C5 | Office growth: rooms and furniture unlocked by reputation, bigger board |
 | C6 | Procedural case variations (swap culprit, shuffle red herrings, rename suspects) on top of handcrafted templates |
 | C7 | Controller support, accessibility, localization, Steam achievements |
+| C8 | Side rooms behind the office doors: Interrogation Room, Forensics Lab, CCTV Room, Records Archive (see Phase 3.5 table); each adds its Blender set to `docs/04_Art_Remodel_List.md` |
 
 ## Critical path
 
-P0-03 → P0-04 → P1-01 → P1-03 → P2-04 → P3-01 → P3-02 → P3-08 → P4-01 → P4-04 → P5-01 → P7
+P0-03 → P0-04 → P1-01 → P1-03 → P2-04 → P3-01 → P3-02 → P3-08 → P3B-01 → P4-01 → P4-04 → P5-01 → P7
 
 The two biggest risks are **board feel** (P4-03, P4-04: if pinning and stringing isn't satisfying, the signature mechanic fails) and **case clarity** (paper playtests in P0-09 de-risk this cheaply). Prototype P4-03 and P4-04 as a single-player toy in Phase 1 spare time if possible.

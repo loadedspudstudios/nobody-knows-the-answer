@@ -2,11 +2,11 @@ extends Node3D
 ## P1-04: greybox office at final dimensions (14 m x 10 m), built in code so it is easy to iterate.
 ## The office is the lobby and the investigation HQ; it is never unloaded during a session.
 
-const W: float = 14.0  # x extent
-const D: float = 10.0  # z extent
+const W: float = 20.0  # x extent (widened 2026-12-18 so four people can move around freely)
+const D: float = 14.0  # z extent
 const H: float = 3.0
 const PLAYER_SCENE: PackedScene = preload("res://scenes/player/player.tscn")
-const SPAWN_POINTS: Array[Vector3] = [Vector3(-1.5, 0, 2.5), Vector3(1.5, 0, 2.5), Vector3(-1.5, 0, 3.5), Vector3(1.5, 0, 3.5)]
+const SPAWN_POINTS: Array[Vector3] = [Vector3(-1.5, 0, 3.5), Vector3(1.5, 0, 3.5), Vector3(-1.5, 0, 4.5), Vector3(1.5, 0, 4.5)]
 
 @onready var players_root: Node3D = $Players
 @onready var spawner: MultiplayerSpawner = $PlayerSpawner
@@ -26,7 +26,9 @@ func _ready() -> void:
 	_build_island()
 	_build_desks()
 	_build_fixtures()
+	_build_doors()
 	_build_props()
+	Prop.bounds = Vector2(W / 2 - 0.3, D / 2 - 0.3)
 	spawner.spawn_function = _spawn_player
 	($SheetSpawner as MultiplayerSpawner).spawn_function = func(d: Dictionary) -> Node: return Sheet.make_sheet(d)
 	Net.player_added.connect(_on_player_added)
@@ -68,7 +70,7 @@ func _refresh_wall() -> void:
 		else:
 			l.text = "(your\nnext case)"
 			l.modulate = Color(0.4, 0.4, 0.4)
-	_rep_label.text = "REPUTATION: %d" % int(director.agency_public.get("reputation", 0))
+	_rep_label.text = "THE NOBODY AGENCY · REPUTATION: %d" % int(director.agency_public.get("reputation", 0))
 
 
 # --- players -----------------------------------------------------------------
@@ -185,9 +187,9 @@ func _build_environment() -> void:
 	sun.light_energy = 1.1
 	sun.shadow_enabled = true
 	add_child(sun)
-	for x: float in [-4.0, 0.0, 4.0]:
+	for i: int in 6:
 		var lamp := OmniLight3D.new()
-		lamp.position = Vector3(x, 2.7, 0)
+		lamp.position = Vector3([-6.0, 0.0, 6.0][i % 3], 2.7, -3.0 if i < 3 else 3.0)
 		lamp.omni_range = 7.0
 		lamp.light_energy = 0.6
 		lamp.light_color = Color(1, 0.95, 0.85)
@@ -198,7 +200,8 @@ func _build_room() -> void:
 	var room := Node3D.new()
 	room.name = "Room"
 	add_child(room)
-	_box(room, "Floor", Vector3(W, 0.2, D), Vector3(0, -0.1, 0), "floor")
+	# A thick floor slab so thin, fast things (paper!) can't tunnel through it.
+	_box(room, "Floor", Vector3(W + 2, 1.0, D + 2), Vector3(0, -0.5, 0), "floor")
 	_box(room, "Ceiling", Vector3(W, 0.1, D), Vector3(0, H + 0.05, 0), "offwhite", false)
 	_box(room, "WallNorth", Vector3(W, H, 0.2), Vector3(0, H / 2, -D / 2), "wall")
 	_box(room, "WallSouth", Vector3(W, H, 0.2), Vector3(0, H / 2, D / 2), "wall")
@@ -212,7 +215,7 @@ func _build_room() -> void:
 	# Case Wall on the south wall.
 	_label(room, "AGENCY CASE WALL", Vector3(0, 2.6, D / 2 - 0.12), 72, PI)
 	for i: int in 5:
-		var frame := _box(room, "Frame%d" % i, Vector3(0.9, 0.6, 0.04), Vector3(2.4 - i * 1.2, 1.8, D / 2 - 0.12), "wood", false)
+		var frame := _box(room, "Frame%d" % i, Vector3(0.9, 0.6, 0.04), Vector3(2.8 - i * 1.4, 1.8, D / 2 - 0.12), "wood", false)
 		_box(frame, "Paper", Vector3(0.8, 0.5, 0.01), Vector3(0, 0, -0.025), "offwhite", false)
 		var l := Label3D.new()
 		l.font_size = 24
@@ -236,11 +239,11 @@ func _build_room() -> void:
 
 func _build_board_wall() -> void:
 	## The Investigation Board covers the north wall (P4 adds pins, string and notes).
-	var board := _box(self, "InvestigationBoard", Vector3(8.0, 2.2, 0.08), Vector3(-1.5, 1.6, -D / 2 + 0.14), "cork")
+	var board := _box(self, "InvestigationBoard", Vector3(10.0, 2.2, 0.08), Vector3(-2.0, 1.6, -D / 2 + 0.14), "cork")
 	var zones: Array[String] = ["PEOPLE", "EVIDENCE", "TIMELINE"]
 	for i: int in 3:
-		_label(board, zones[i], Vector3(-2.66 + i * 2.66, 0.95, 0.05), 56)
-	_box(board, "TimeRuler", Vector3(2.4, 0.06, 0.02), Vector3(2.66, -0.95, 0.05), "offwhite", false)
+		_label(board, zones[i], Vector3(-3.33 + i * 3.33, 0.95, 0.05), 56)
+	_box(board, "TimeRuler", Vector3(3.0, 0.06, 0.02), Vector3(3.33, -0.95, 0.05), "offwhite", false)
 
 
 func _build_island() -> void:
@@ -257,10 +260,10 @@ func _build_island() -> void:
 
 func _build_desks() -> void:
 	var desks: Array[Dictionary] = [
-		{"id": "LeadDesk", "label": "LEAD INVESTIGATOR", "pos": Vector3(-4.5, 0, 1.5), "color": "mustard", "role": Roles.LEAD},
-		{"id": "ForensicBench", "label": "FORENSICS LAB", "pos": Vector3(4.5, 0, 1.5), "color": "mint", "role": Roles.FORENSIC},
-		{"id": "IntelDesk", "label": "INTELLIGENCE", "pos": Vector3(-4.5, 0, -1.8), "color": "blue", "role": Roles.INTEL},
-		{"id": "FieldDesk", "label": "FIELD OFFICE", "pos": Vector3(4.5, 0, -1.8), "color": "coral", "role": Roles.FIELD},
+		{"id": "LeadDesk", "label": "LEAD INVESTIGATOR", "pos": Vector3(-6.0, 0, 2.5), "color": "mustard", "role": Roles.LEAD},
+		{"id": "ForensicBench", "label": "FORENSICS LAB", "pos": Vector3(6.0, 0, 2.5), "color": "mint", "role": Roles.FORENSIC},
+		{"id": "IntelDesk", "label": "INTELLIGENCE", "pos": Vector3(-6.0, 0, -2.2), "color": "blue", "role": Roles.INTEL},
+		{"id": "FieldDesk", "label": "FIELD OFFICE", "pos": Vector3(6.0, 0, -2.2), "color": "coral", "role": Roles.FIELD},
 	]
 	for d: Dictionary in desks:
 		var root := Node3D.new()
@@ -347,14 +350,14 @@ func _fixture(n: String, label: String, verb: String, lines: Array[String], pos:
 
 func _build_fixtures() -> void:
 	_fixture("Printer", "printer", "Use", ["The printer prints a cover page: 'WHY ARE YOU LIKE THIS'", "PC LOAD LETTER", "{name} prints a picture of a cat."],
-		Vector3(6.4, 0.5, -3.6), Vector3(0.8, 1.0, 0.7), "offwhite")
+		Vector3(5.0, 0.5, -6.3), Vector3(0.8, 1.0, 0.7), "offwhite")
 	_fixture("CoffeeMachine", "coffee machine", "Brew", ["{name} makes coffee. It is 40% coffee.", "The machine hisses menacingly.", "Decaf? In THIS economy?"],
-		Vector3(-6.5, 0.6, 3.5), Vector3(0.6, 1.2, 0.5), "charcoal")
+		Vector3(-9.4, 0.6, 6.2), Vector3(0.6, 1.2, 0.5), "charcoal")
 	_fixture("Telephone", "telephone", "Pick up", ["Dial tone. Then distant kazoo music.", "'Is your refrigerator running?' Click.", "{name} orders 14 pizzas. To the wrong office."],
-		Vector3(-4.1, 0.78, 1.35), Vector3(0.3, 0.15, 0.3), "charcoal", "res://assets/models/props/PROP_DeskPhone.glb")
+		Vector3(-5.6, 0.78, 2.35), Vector3(0.3, 0.15, 0.3), "charcoal", "res://assets/models/props/PROP_DeskPhone.glb")
 	var wardrobe := Wardrobe.new()
 	wardrobe.name = "WardrobeMirror"
-	wardrobe.position = Vector3(-6.6, 1.0, -3.8)
+	wardrobe.position = Vector3(-9.6, 1.0, -6.0)
 	_add_box_shape(wardrobe, Vector3(0.2, 2.0, 1.0), "mint")
 	var glass := _mesh_box(Vector3(0.02, 1.5, 0.7), "glass", Vector3(0.11, 0.1, 0))
 	wardrobe.add_child(glass)
@@ -363,7 +366,30 @@ func _build_fixtures() -> void:
 	_fixture("SupervisorDoor", "Supervisor's door", "Knock on", ["INTERCOM: 'Go away, I'm in a meeting.'", "INTERCOM: 'Is it lunch? No? Then go away.'", "INTERCOM: 'Paper doesn't grow on trees.'"],
 		Vector3(W / 2 - 2.2, 1.0, -D / 2 + 3.05), Vector3(0.9, 2.0, 0.1), "wood")
 	_fixture("WaterCooler", "water cooler", "Gossip at", ["{name} hears that Dave is 'a lot'.", "Glug. Glug. Gossip."],
-		Vector3(6.5, 0.7, 3.6), Vector3(0.4, 1.4, 0.4), "blue")
+		Vector3(9.4, 0.7, 6.2), Vector3(0.4, 1.4, 0.4), "blue")
+
+
+func _build_doors() -> void:
+	## Future rooms open off the side walls. For the slice they're locked doors with a sign.
+	var doors: Array[Array] = [
+		["DoorInterrogation", "INTERROGATION", -W / 2, -3.0, "Locked. The suspects are still practicing their alibis."],
+		["DoorForensicsLab", "FORENSICS LAB", -W / 2, 3.0, "Locked. Someone microwaved fish in there."],
+		["DoorCCTV", "CCTV ROOM", W / 2, -1.5, "Locked. All 40 screens are showing the same pigeon."],
+		["DoorArchive", "RECORDS ARCHIVE", W / 2, 3.5, "Locked. The filing cabinets have unionized."],
+	]
+	for d: Array in doors:
+		var f := Fixture.new()
+		f.name = d[0]
+		f.display_name = "%s door" % String(d[1]).to_lower()
+		f.verb = "Try the"
+		f.lines = PackedStringArray([d[4], "A sticky note: 'Opening in a future update.'"])
+		var inward: float = -signf(d[2])  # +x on the west wall, -x on the east wall
+		f.position = Vector3(d[2] + inward * 0.11, 1.05, d[3])
+		_add_box_shape(f, Vector3(0.06, 2.1, 1.0), "wood")
+		var knob := _mesh_sphere(0.04, "mustard", Vector3(inward * 0.05, -0.05, 0.38))
+		f.add_child(knob)
+		add_child(f)
+		_label(f, d[1], Vector3(inward * 0.05, 1.25, 0), 40, PI / 2 * inward)
 
 
 func _build_props() -> void:
@@ -372,12 +398,12 @@ func _build_props() -> void:
 	add_child(root)
 	var mug_scene := load("res://assets/models/props/PROP_Mug.glb") as PackedScene
 	var specs: Array[Array] = [
-		["Mug1", "coffee mug", Vector3(-4.9, 0.82, 1.4), "mug"],
-		["Mug2", "coffee mug", Vector3(4.8, 0.82, 1.3), "mug"],
-		["Mug3", "coffee mug", Vector3(-6.3, 1.25, 3.3), "mug"],
-		["Stapler", "stapler", Vector3(-4.9, 0.82, -1.7), "stapler"],
+		["Mug1", "coffee mug", Vector3(-6.4, 0.82, 2.4), "mug"],
+		["Mug2", "coffee mug", Vector3(6.3, 0.82, 2.3), "mug"],
+		["Mug3", "coffee mug", Vector3(-9.4, 1.27, 6.1), "mug"],
+		["Stapler", "stapler", Vector3(-6.4, 0.82, -2.1), "stapler"],
 		["Duck", "rubber duck", Vector3(0.6, 1.0, 0.2), "duck"],
-		["PaperBall1", "paper ball", Vector3(4.2, 0.82, -1.7), "paper"],
+		["PaperBall1", "paper ball", Vector3(5.7, 0.82, -2.1), "paper"],
 		["PaperBall2", "paper ball", Vector3(-0.8, 1.0, -0.2), "paper"],
 	]
 	for s: Array in specs:

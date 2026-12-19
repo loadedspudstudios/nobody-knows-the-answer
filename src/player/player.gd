@@ -137,7 +137,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("throw") and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		request_release.rpc_id(1, aim_direction(), true)
 	elif event.is_action_pressed("drop"):
-		request_release.rpc_id(1, aim_direction(), false)
+		# Q puts the item down where you're looking (desk, floor, island); in mid-air it just drops.
+		var hit := _raycast(INTERACT_RANGE + 0.4)
+		if not hit.is_empty() and (hit["normal"] as Vector3).y > 0.6:
+			request_place.rpc_id(1, hit["position"], hit["normal"])
+		else:
+			request_release.rpc_id(1, aim_direction(), false)
 	elif event.is_action_pressed("ping"):
 		var hit := _raycast(30.0)
 		if not hit.is_empty():
@@ -218,6 +223,17 @@ func request_release(direction: Vector3, throw: bool) -> void:
 		var p := n as Prop
 		if p.holder_id == peer_id:
 			p.host_release(direction + Vector3.UP * (0.15 if throw else 0.0), THROW_STRENGTH if throw else DROP_STRENGTH)
+			return
+
+
+@rpc("any_peer", "call_local", "reliable")
+func request_place(point: Vector3, normal: Vector3) -> void:
+	if not _sender_ok() or point.distance_to(global_position + Vector3.UP * EYE_HEIGHT) > INTERACT_RANGE + 1.2:
+		return
+	for n: Node in get_tree().get_nodes_in_group("props"):
+		var p := n as Prop
+		if p.holder_id == peer_id:
+			p.host_place(point, normal, rotation.y)
 			return
 
 
