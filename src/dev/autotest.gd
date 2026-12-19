@@ -766,6 +766,8 @@ func _p6_shots(prefix: String) -> void:
 		["corner", Vector3(2.0, 0.05, -3.5), -0.9, 0.0],
 		["waiting", Vector3(-4.6, 0.05, 3.4), 2.2, -0.2],
 		["casewall", Vector3(0.0, 0.05, 2.5), PI, 0.0],
+		["credenza", Vector3(-7.2, 0.05, -4.9), 0.55, -0.35],  # P6-13 board dressing
+		["boardcorner", Vector3(1.6, 0.05, -5.2), -0.15, 0.3],
 	]
 	for v: Array in views:
 		p.global_position = v[1]

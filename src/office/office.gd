@@ -357,6 +357,7 @@ func _build_board_wall() -> void:
 		var fr := _box(board, "Frame", f[0], f[1], "darkwood", false)
 		Toon.outline(fr as MeshInstance3D, 0.01)
 	_box(board, "TimeRuler", Vector3(3.0, 0.06, 0.02), Vector3(3.33, -0.95, 0.05), "offwhite", false)
+	BoardDressing.build(board, director, Vector3(-8.3, 0.0, -D / 2 + 0.35), 0.0)  # P6-13
 
 
 func _build_island() -> void:

@@ -27,7 +27,11 @@ const COLORS: Dictionary = {
 	"carpet": Color(0.42, 0.45, 0.54),
 	"black": Color(0.13, 0.14, 0.18),
 	"ceiling": Color(0.78, 0.76, 0.72),  # ceiling tiles (darker than the walls so lamps don't blow it out)
-	"wainscot": Color(0.55, 0.53, 0.60),  # P6-12 lower wall band (slate lavender, from the reference rooms)
+	"wainscot": Color(0.55, 0.53, 0.60),
+	# P6-13 / Phase 9 swatches (also in the Blender palette)
+	"sky": Color(0.70, 0.88, 0.95),
+	"slate": Color(0.55, 0.53, 0.60),
+	"white": Color(0.92, 0.93, 0.95),  # P6-12 lower wall band (slate lavender, from the reference rooms)
 }
 ## Player colors (cursor, name tag, ping): one per seat in a 4-player party.
 const PLAYER_COLORS: Array[Color] = [
