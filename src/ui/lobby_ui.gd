@@ -201,8 +201,13 @@ func open_wardrobe() -> void:
 
 # --- vote (P2-06) ------------------------------------------------------------------------
 
+var _last_votes: Dictionary = {}
+
+
 func _on_vote_started(info: Dictionary) -> void:
 	_vote_info = info
+	_last_votes = {}
+	Sfx.play_ui(get_tree(), "ding", -6.0)
 	close_folder()
 	_wardrobe.close()
 	_timer_end_ms = Time.get_ticks_msec() + int(float(info["seconds"]) * 1000)
@@ -213,6 +218,10 @@ func _on_vote_started(info: Dictionary) -> void:
 func _on_vote_updated(votes: Dictionary) -> void:
 	if _vote_info.is_empty():
 		return
+	for id: int in votes:  # P6-08: a blip for each fresh vote
+		if votes[id] != null and _last_votes.get(id) == null:
+			Sfx.play_ui(get_tree(), "vote_yes" if votes[id] == true else "vote_no", -6.0)
+	_last_votes = votes.duplicate()
 	var s: Dictionary = _vote_info["summary"]
 	var marks: PackedStringArray = []
 	for id: int in votes:
@@ -296,6 +305,7 @@ func _on_investigation(seconds: float) -> void:
 
 func _on_results(r: Dictionary) -> void:
 	last_result = r
+	Sfx.play_ui(get_tree(), "solved" if r["solved"] else "failed", -2.0)
 	_timer_end_ms = 0
 	_briefing.visible = false
 	for c: Node in _results.get_children():
@@ -376,6 +386,7 @@ func _on_final(state: String, who_name: String, seconds: float) -> void:
 			_final_banner.visible = true
 			_final_end_ms = Time.get_ticks_msec() + int(seconds * 1000)
 			_final_text.set_meta("who", who_name)
+			Sfx.play_ui(get_tree(), "stinger", -6.0, 0.8)
 		"cancel":
 			_final_banner.visible = false
 			_final_end_ms = 0

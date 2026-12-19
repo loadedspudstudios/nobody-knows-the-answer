@@ -117,13 +117,13 @@ func _run_host_loop() -> void:
 	_host_checks["lobby_cover_pages_capped"] = dist._cover_pages().size() == Distractions.MAX_LOBBY_SHEETS
 	_host_checks["lobby_prank_call_answered"] = barked[0]
 	var voice := get_tree().current_scene.get_node("Voice") as VoiceChat
-	voice.send_packet(PackedByteArray([1, 2, 3, 4, 5, 6, 7, 8]))
+	_voice_chatter(voice, PackedByteArray([1, 2, 3, 4, 5, 6, 7, 8]), 12)
 	d.host_claim(1, Roles.LEAD)
 	await _wait(1.0)
 	var claimed := d.claims.duplicate()
 	_host_checks["claims_received"] = claimed.size() == Net.players.size()
 	_host_checks["voice_available"] = voice.available
-	_host_checks["voice_host_heard_clients"] = voice.packets_received == Net.players.size() - 1
+	_host_checks["voice_host_heard_clients"] = Net.players.keys().all(func(id: int) -> bool: return id == 1 or voice.heard_from.has(id))
 	var hat_ok := true
 	for id: int in Net.players:
 		if id != 1:
@@ -138,18 +138,25 @@ func _run_host_loop() -> void:
 	d.vote_started.connect(func(_i: Dictionary) -> void: _host_checks["vote_started"] = true, CONNECT_ONE_SHOT)
 	d.request_propose("case_02")
 	_host_checks["vote_decline_returns_lobby"] = await _await_state(Session.State.LOBBY, 3.0)
+	_host_checks["audio_lobby_music"] = Audio.current_track() == Audio.LOBBY
 	# Unanimous vote starts the case.
 	await _wait(0.3)
 	var history_before: int = d._agency.history.size()
 	d.request_propose("case_06")
 	_host_checks["vote_unanimous_starts_reveal"] = await _await_state(Session.State.REVEAL, 3.0)
 	_host_checks["first_reveal_not_skippable"] = d._current.get("skippable", true) == false
+	# P6-08: sounds come from the generated files, and the reveal has no music under the stingers.
+	_host_checks["audio_sfx_from_files"] = ["thunk", "twang", "stamp", "printer", "stinger", "fanfare", "solved", "failed", "click"].all(
+		func(n: String) -> bool: return Sfx.get_sound(n).resource_path.begins_with("res://assets/audio/sfx/"))
+	_host_checks["audio_buses"] = AudioServer.get_bus_index(&"Music") >= 0 and AudioServer.get_bus_index(&"SFX") >= 0
+	_host_checks["audio_reveal_quiet"] = Audio.current_track() == ""
 	var honored := true
 	for id: int in claimed:
 		honored = honored and claimed[id] in d.roles.get(id, [])
 	_host_checks["claims_honored"] = honored
 	var roles_before := d.roles.duplicate(true)
 	_host_checks["reveal_to_briefing"] = await _await_state(Session.State.BRIEFING, 6.0)
+	_host_checks["audio_tension_in_briefing"] = Audio.current_track() == Audio.TENSION
 	if Net.players.size() == 2:
 		for id: int in Net.players:
 			if id != 1:
@@ -414,6 +421,23 @@ func _run_client() -> void:
 
 # --- Phase 2 lobby loop (client side) --------------------------------------------------
 
+func _voice_chatter(voice: VoiceChat, packet: PackedByteArray, count: int) -> void:
+	for k: int in count:
+		voice.send_packet(packet)
+		await get_tree().create_timer(0.25).timeout
+
+
+func _check_voice_heard(voice: VoiceChat, me: int) -> void:
+	var others: Array = Net.players.keys().filter(func(id: int) -> bool: return id != me)
+	var end := Time.get_ticks_msec() + 4000
+	while Time.get_ticks_msec() < end and not others.all(func(id: int) -> bool: return voice.heard_from.has(id)):
+		await get_tree().create_timer(0.1).timeout
+	_lr["voice_heard_everyone_else"] = others.all(func(id: int) -> bool: return voice.heard_from.has(id))
+	if not _lr["voice_heard_everyone_else"]:
+		_log("voice: heard %s of %s, received %d" % [voice.heard_from.keys(), others, voice.packets_received])
+	_lr["voice_not_echoed_to_self"] = not voice.heard_from.has(me)
+
+
 var _lr: Dictionary = {}
 var _lobby_returns: int = 0
 
@@ -429,10 +453,10 @@ func _tell_clients_loop() -> void:
 	_lr["catalog_is_public_only"] = not JSON.stringify(d.catalog).contains("solution")
 	d.request_claim.rpc_id(1, [Roles.LEAD, Roles.FORENSIC, Roles.INTEL, Roles.FIELD][lane])
 	var voice := get_tree().current_scene.get_node("Voice") as VoiceChat
-	voice.send_packet(PackedByteArray([9, 8, 7, 6, 5, 4, 3, 2]))
-	get_tree().create_timer(1.0).timeout.connect(func() -> void:
-		_lr["voice_heard_everyone_else"] = voice.packets_received == Net.players.size() - 1
-		_lr["voice_not_echoed_to_self"] = not voice.is_talking(me) or voice.packets_sent == 1)
+	# Voice packets are unreliable by design (and 4 instances share one CPU here), so everyone chatters
+	# for a few seconds and each client checks that every teammate got through at least once.
+	_voice_chatter(voice, PackedByteArray([9, 8, 7, 6, 5, 4, 3, 2]), 12)
+	_check_voice_heard(voice, me)
 	var c: Dictionary = Net.players[me]["cosmetics"].duplicate()
 	c["hat"] = 2
 	d.request_cosmetics.rpc_id(1, c)

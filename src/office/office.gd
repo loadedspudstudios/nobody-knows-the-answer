@@ -26,6 +26,8 @@ var _thumb_cache: Dictionary = {}  # wall index -> Texture2D
 
 
 func _ready() -> void:
+	add_to_group("office")
+	tree_exiting.connect(Audio.stop_music)
 	_build_environment()
 	_build_room()
 	_build_board_wall()
@@ -52,6 +54,7 @@ func _ready() -> void:
 		Net.leave("Network error: %s" % error_string(err))
 		return
 	director.setup()
+	Audio.start_office()
 	_refresh_wall()
 
 

@@ -2,10 +2,15 @@ class_name RevealSequence
 extends Control
 ## P2-09: comic-book mugshot reveal. One halftone panel per agent (rank, name, tagline, pose),
 ## then the group panel. Skippable by unanimous [Space] once everyone has seen it before.
+## P6-07 final pass: turning starburst behind each agent, the name in big yellow outlined type,
+## the tagline on a red banner, a stinger per agent and a fanfare on the group shot.
 
 signal finished
 
 const HALFTONE: Shader = preload("res://assets/ui/halftone.gdshader")
+const STARBURST: Shader = preload("res://assets/ui/starburst.gdshader")
+const NAME_YELLOW: Color = Color(1.0, 0.86, 0.18)
+const BANNER_RED: Color = Color(0.86, 0.2, 0.2)
 const BURSTS: Array[Color] = [Color(0.98, 0.82, 0.25), Color(0.95, 0.45, 0.38), Color(0.45, 0.75, 0.95), Color(0.55, 0.85, 0.6)]
 
 var _skip_label: Label
@@ -58,6 +63,53 @@ func _clear() -> void:
 	_skip_label = null
 
 
+func _burst(panel: Control, bg: Color, centre: Vector2) -> void:
+	var rays := ColorRect.new()
+	rays.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	rays.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var mat := ShaderMaterial.new()
+	mat.shader = STARBURST
+	mat.set_shader_parameter("ray_a", bg.lightened(0.18))
+	mat.set_shader_parameter("ray_b", bg)
+	mat.set_shader_parameter("core", bg.lightened(0.7))
+	mat.set_shader_parameter("centre", centre)
+	var size := get_viewport_rect().size
+	mat.set_shader_parameter("aspect", size.x / maxf(size.y, 1.0))
+	rays.material = mat
+	panel.add_child(rays)
+
+
+func _yellow(text: String, size: int, parent: Control) -> Label:
+	var l := UiKit.label(text, size, NAME_YELLOW, parent)
+	l.add_theme_color_override("font_outline_color", UiKit.INK)
+	l.add_theme_constant_override("outline_size", maxi(10, size / 4))
+	l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.6))
+	l.add_theme_constant_override("shadow_offset_x", 6)
+	l.add_theme_constant_override("shadow_offset_y", 6)
+	return l
+
+
+func _banner(text: String, parent: Control) -> Control:
+	## Tagline on a slanted red ribbon with an ink border.
+	var holder := Control.new()
+	holder.custom_minimum_size = Vector2(0, 92)
+	parent.add_child(holder)
+	var ribbon := UiKit.panel(BANNER_RED, UiKit.INK, 5)
+	ribbon.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	ribbon.offset_left = -20
+	ribbon.offset_right = 10
+	ribbon.offset_top = 6
+	ribbon.offset_bottom = -6
+	holder.add_child(ribbon)
+	ribbon.rotation = -0.035
+	var l := UiKit.outlined("“%s”" % text, 30, ribbon)
+	l.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	return holder
+
+
 func _frame(bg: Color) -> Control:
 	var back := ColorRect.new()
 	back.color = UiKit.INK
@@ -108,7 +160,8 @@ func _portrait(characters: Array, size: Vector2i, bg: Color) -> TextureRect:
 func _build_agent(p: Dictionary) -> void:
 	var bg: Color = BURSTS[(int(p["number"]) - 1) % BURSTS.size()]
 	var panel := _frame(bg)
-	var tex := _portrait([p], Vector2i(520, 640), bg.lightened(0.25))
+	_burst(panel, bg, Vector2(0.26, 0.55))
+	var tex := _portrait([p], Vector2i(520, 640), Color(0, 0, 0, 0))
 	tex.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	tex.offset_left = 40
 	tex.offset_top = 40
@@ -122,34 +175,41 @@ func _build_agent(p: Dictionary) -> void:
 	text.offset_right = -40
 	text.add_theme_constant_override("separation", 14)
 	panel.add_child(text)
-	UiKit.outlined("AGENT #%d" % int(p["number"]), 72, text)
-	UiKit.outlined("%s %s" % [p["rank"], p["name"]], 44, text)
-	UiKit.label("“%s”" % p["tagline"], 30, UiKit.INK, text)
-	UiKit.label("ASSIGNED: %s" % p["role"], 24, UiKit.INK, text)
+	UiKit.outlined("AGENT #%d" % int(p["number"]), 56, text)
+	UiKit.label(str(p["rank"]).to_upper(), 28, UiKit.INK, text)
+	var name_label := _yellow(str(p["name"]).to_upper(), 84, text)
+	name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_banner(str(p["tagline"]), text)
+	UiKit.label("ASSIGNED: %s" % p["role"], 26, UiKit.INK, text)
 	_punch(panel)
+	_punch(name_label, 0.12)
+	Sfx.play_ui(get_tree(), "stinger", -3.0, 1.0 + 0.06 * (int(p["number"]) - 1))
 
 
 func _build_group(panels: Array) -> void:
 	var panel := _frame(BURSTS[0])
+	_burst(panel, BURSTS[0], Vector2(0.5, 0.62))
 	var chars: Array = panels.filter(func(p: Dictionary) -> bool: return not p.get("group", false))
-	var tex := _portrait(chars, Vector2i(1100, 560), BURSTS[0].lightened(0.3))
+	var tex := _portrait(chars, Vector2i(1100, 560), Color(0, 0, 0, 0))
 	tex.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	tex.offset_left = 40
 	tex.offset_top = 140
 	tex.offset_right = -40
 	tex.offset_bottom = -40
 	panel.add_child(tex)
-	var title := UiKit.outlined("THE NOBODY AGENCY HAS BEEN ASSIGNED A CASE.", 52, panel)
+	var title := _yellow("THE NOBODY AGENCY HAS BEEN ASSIGNED A CASE!", 46, panel)
 	title.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
 	title.offset_top = 40
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_punch(panel)
+	_punch(title, 0.15)
+	Sfx.play_ui(get_tree(), "fanfare", -2.0)
 
 
-func _punch(c: Control) -> void:
-	c.pivot_offset = get_viewport_rect().size / 2
+func _punch(c: Control, delay: float = 0.0) -> void:
+	c.pivot_offset = get_viewport_rect().size / 2 if c.size == Vector2.ZERO else c.size / 2
 	c.scale = Vector2.ONE * 1.25
 	c.rotation = -0.04
 	var tw := create_tween().set_parallel()
-	tw.tween_property(c, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	tw.tween_property(c, "rotation", 0.0, 0.25)
+	tw.tween_property(c, "scale", Vector2.ONE, 0.25).set_delay(delay).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(c, "rotation", 0.0, 0.25).set_delay(delay)

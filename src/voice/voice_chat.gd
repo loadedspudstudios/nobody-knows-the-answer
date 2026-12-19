@@ -23,6 +23,7 @@ var available: bool = false
 ## Counters for the autotest.
 var packets_sent: int = 0
 var packets_received: int = 0
+var heard_from: Dictionary = {}  # peer id -> true, for tests
 
 var _mic: Node
 var _ptt: Button
@@ -191,6 +192,7 @@ func _down_reliable(from: int, packet: PackedByteArray) -> void:
 
 func _receive(from: int, packet: PackedByteArray) -> void:
 	packets_received += 1
+	heard_from[from] = true
 	if not TwoVoipPacket.is_control_packet(packet):
 		if not _last_heard.has(from):
 			talking_changed.emit(from, true)
