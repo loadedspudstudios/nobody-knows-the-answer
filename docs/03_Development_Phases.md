@@ -127,7 +127,7 @@ _Status 2026-12-18: P3B-01 to P3B-14 built in a first pass (greybox UI). One gen
 | P3B-14 | Autotest: hidden items never reach clients early; each minigame unlocks exactly its item; Rule of Three check on all choices | C | S |
 | P3B-15 | Playtest: does every role feel busy for the whole timer? Note idle stretches per role | J | S |
 
-**Later, with the side rooms (content phase C8).** Each future room is a bigger version of a role's minigame. They plug into the same unlock rules, so no case format change is needed.
+**Later, with the side rooms (Phases 9 to 13).** Each future room is a bigger version of a role's minigame. They plug into the same unlock rules, so no case format change is needed.
 
 | Room (side door) | Role | Minigame |
 |---|---|---|
@@ -191,12 +191,16 @@ _Status 2026-12-19: P5-01 to P5-07 and P5-09 built in a first pass. The host-sid
 | P6-07 | Reveal sequence final: real anims, SFX stingers, typography | C | M |
 | P6-08 | Audio: SFX set (thunk, string twang, stamp, printer, phone, alarm), lobby music loop, investigation tension loop | C+J | M |
 | P6-11 | Performance pass: profile, batch, occlusion, target met | C | M |
+| P6-12 | Flat cartoon style pass from `art/reference_art/`: tight outline that never floats off hard edges, shared runtime palette, warm key + cool fill lighting, SSAO, glow, two-tone walls | C | M |
+| P6-13 | Board dressing pass from the corkboard concept (art list B14) | C+J | M |
 
 _Status 2026-12-19 (first PR): P6-01 toon look (Godot toon diffuse, rim, inverted-hull outline overlay) on every prop, fixture and character; P6-02 25 slice props scripted with `nkta_helpers.py` and built headless with Blender 5.3 (contact sheet in the art list); P6-06 the office uses them, with carpet, cream walls, baseboards, ceiling panel lights, warmer lighting, desk lamps, the logo wall with the gold crest, filing cabinets, a waiting area, plants (one sad), motivational posters, the red wall countdown clock and label maker chaos. Audio, the reveal pass, animation clips and the performance pass follow in the next PRs._
 
 _Status 2026-12-19 (second PR): P6-08 audio. `tools/make_audio.py` synthesizes every sound deterministically (numpy + ffmpeg) into `assets/audio/sfx/*.wav` and two seamless loops into `assets/audio/music/*.ogg`: office muzak for the lobby and vote (92 bpm, electric piano, walking bass, vibes) and a ticking D-minor tension loop for briefing and investigation. An `Audio` autoload builds Music and SFX buses, crossfades the loops by session state and keeps the reveal and results quiet so the stingers land. New hooks: board pin thunk, string twang, theory stamp, sticky note, paper off the board, a printer whirr for every page, vote blips, a stinger when the accusation hold starts, the solved fanfare and the sad trombone on the results, and a click on every button. Any file can be swapped for a recorded one with the same name. P6-07 reveal final: a turning starburst behind each agent, the name in big yellow outlined type, the tagline on a slanted red banner, a rising stinger per agent and a fanfare on the group shot. Still to come: real pose animations in the reveal (with P6-05), the jam panel animation, Supervisor voice lines._
 
 _Status 2026-12-19 (P6-11 PR): performance pass. `--perf_report` prints draw calls, objects and primitives from 4 camera spots plus light counts. `PerfBudget` (src/render/perf_budget.gd) runs once after the office is built: small static clutter (under 0.45 m: keyboards, desk toys, tape labels, name plates) casts no shadow and is hidden past 11 m, and small Label3D text is hidden past 11 m. Players, pick-up props, printed sheets and the board are never touched. The sun uses 2 shadow splits over 24 m instead of 4. Only the sun casts shadows; the 6 ceiling lamps and 4 desk lamps don't. Measured headless (OpenGL, llvmpipe, so the fps there means nothing): desk view 715 → 237 draw calls and 106k → 37k primitives, overview 507 → 384 draw calls. Josh's GPU check (fps on his PC with `--perf_report`, 4 players) is the remaining part of P6-11._
+
+_Status 2026-12-19 (P6-12 PR): style pass against Josh's reference art (`art/reference_art/`, rules in `docs/04_Art_Remodel_List.md`). The outline looked detached because low-poly meshes have split normals at every hard edge, so the inverted hull broke into separate shells pushed 12 mm off each face. `Toon.outline()` now gives each mesh a cached copy with a welded, corner-corrected hull direction (CUSTOM0) and its rest normal (CUSTOM1); the shader turns that direction with the skinned normal (so animated characters stay outlined) and sizes the line in screen pixels (about 2 px at 1080p, thinner far away). Every glb's embedded 24×1 palette strip is swapped at runtime for one uncompressed strip built from `Palette`; the imported strips were VRAM-compressed in 4×4 blocks, which smeared neighbouring swatches together and turned the desks, chairs and coffee machine near-black on Forward+. Lighting: warm key + cool lavender fill, softer shadows, SSAO, glow on the ceiling panels, and only floor-standing things cast shadows. Walls are two-tone with a slate wainscot. Palette: softer charcoal and black, blue-grey carpet, greige walls, lighter dark wood (Blender palette synced; the glbs don't need a rebuild because the runtime strip wins)._
 
 ## Phase 7: Vertical slice playtest and tuning
 
@@ -224,6 +228,84 @@ Josh moved Steam out of Phase 6 on 2026-12-19. Until then, friends join by IP.
 | P8-03 | Move proximity voice transport onto Steam voice when running through Steam | C | M |
 | P8-04 | Steam page assets: capsule art with the agency badge (U04), screenshots, trailer capture | C+J | M |
 
+## Phases 9 to 13: Side rooms (one phase per room)
+
+Added 2026-12-19 at Josh's request, built from the room references in `art/reference_art/`. Each room sits behind one of the office's locked side doors and turns one role's minigame into a place you walk into. Phase 9 builds what every room shares; Phases 10 to 13 can then go in any order (suggested: Interrogation first, it has the most comedy). Every room keeps the Rule of Three and the host-authority rules: evidence on a room's screens is only sent to the player holding that room's role, and everyone else in the room sees a "busy" screen.
+
+### Phase 9: Side room groundwork
+
+**Exit test:** 4 players can walk from the office through each side door into an empty, lit room shell and back, no fps drop in the office, and rooms open or stay locked per case.
+
+| ID | Task | Owner | Size |
+|---|---|---|---|
+| P9-01 | Doors become doorways: a 6 × 5 m room shell behind each side door in the same scene (no loading screen); door opens with E; host decides which rooms a case unlocks (case JSON `rooms`) | C | M |
+| P9-02 | Shared room kit in Blender (art list B13): shelving, archive boxes, wainscot panel, checker vinyl floor, ceiling panel, dome camera, Nobody Knows mug, crest poster, EVIDENCE folder, evidence tent, desk lamp, plant | C+J | L |
+| P9-03 | Room lighting rig from the references: dim cool ambient, one warm hero lamp, screens as the brightest thing; office light spills through the open door | C | S |
+| P9-04 | Room privacy: a room screen shows data only on the role holder's client; host-side checks + autotest that nobody else (and no ghost) receives it | C | M |
+| P9-05 | Room audio: muffled office music through the wall, door open/close, room tone per room | C | S |
+| P9-06 | Perf: rooms hidden while their door is shut and nobody is inside; each room under 150 draw calls | C | S |
+| P9-07 | Case schema: `room_digs` reuse the Phase 3.5 dig engine (2-3 options, unlock rules); validator checks every room dig unlocks something reachable | C | M |
+
+### Phase 10: Interrogation Room (west door, Lead)
+
+Reference: `Interrogation Room Evidence Setup.png`. Metal table under a hanging lamp, camcorder on a tripod, a one-way mirror with an ON AIR light, height chart on the wall.
+
+**Exit test:** the Lead can interview one suspect per case in the room, a teammate behind the glass helps spot the lie, and it unlocks a hidden statement in at least 4 of the 6 cases.
+
+| ID | Task | Owner | Size |
+|---|---|---|---|
+| P10-01 | Room set (art list B01) built, dressed and lit to match the reference | C+J | L |
+| P10-02 | Suspect stand-in: a character from the case's suspects sits across the table (mugshot cosmetics, talk and fidget clips) | C | M |
+| P10-03 | Live interview: 3 rounds, each a stance choice (good cop / bad cop / silent) then 1 of 3 questions; a stress meter rises on lies | C | M |
+| P10-04 | Behind the glass: a second player in the observation side sees the suspect's tells (only on their client) and can tap the glass to warn the Lead | C | M |
+| P10-05 | Camcorder records the interview; the Lead can print one transcript page (counts against the paper budget) | C | S |
+| P10-06 | Interview scripts for cases 01 to 06 + validator rules | C+J | M |
+| P10-07 | Autotest: stance/question flow, privacy of tells, unlocks; Josh playtest | C+J | S |
+
+### Phase 11: Forensics Lab (west door, Forensic)
+
+Reference: `Forensics Lab_ Fingerprint Analysis.png`. Lab bench with microscopes and test tubes, a fingerprint-match wall monitor, a DNA analyser with a blue glow, biohazard bin, lab coat on a hook.
+
+**Exit test:** the Forensic can run a full lab sequence on one sample per case and the result is visible only to them until printed.
+
+| ID | Task | Owner | Size |
+|---|---|---|---|
+| P11-01 | Room set (art list B02) built, dressed and lit to match the reference | C+J | L |
+| P11-02 | Microscope compare: pick the matching sample out of 3 under the lens | C | M |
+| P11-03 | UV sweep: drag a UV lamp over an evidence item to find the hidden stain (1 real, 2 decoys) | C | M |
+| P11-04 | Chemical sequencing: put 3 reagents in the right order; a wrong order foams over (comic SFX, 20 s cleanup) | C | M |
+| P11-05 | Fingerprint wall monitor: animated "Match 87.4%" readout on the Forensic's client, "ANALYZING..." for everyone else | C | S |
+| P11-06 | Lab content for cases 01 to 06; autotest; Josh playtest | C+J | M |
+
+### Phase 12: CCTV Room (east door, Intel)
+
+Reference: `CCTV Evidence Review Room.png`. A 2 × 2 monitor wall, console desk, evidence locker with a keypad, evidence table with a bagged item and an evidence bag.
+
+**Exit test:** the Intel player can scrub the feeds and catch the person who appears in two places in at least 4 of the 6 cases.
+
+| ID | Task | Owner | Size |
+|---|---|---|---|
+| P12-01 | Room set (art list B03) built, dressed and lit to match the reference | C+J | L |
+| P12-02 | Feed footage: 3 looping low-poly camera views per case rendered from the office kit (the 4th screen is a gag channel: the same pigeon, a screensaver, static) | C+J | L |
+| P12-03 | Scrub minigame: one shared timeline slider for 3 feeds; mark the frame where a person is in two places at once (3 candidate marks per case) | C | M |
+| P12-04 | Evidence locker: keypad code is found by another role (cross-role handoff, printed on a sheet); opening it unlocks a hidden item | C | M |
+| P12-05 | CCTV content for cases 01 to 06; autotest; Josh playtest | C+J | M |
+
+### Phase 13: Records Archive (east door, Records Clerk)
+
+Reference: `Records Archive Room.png`. Tall steel shelves of labelled archive boxes, a rolling ladder, filing cabinets and a reading desk with an arm lamp.
+
+**Exit test:** a player can find the right file by date and code inside the 15-minute timer, and misfiling is funny, not frustrating.
+
+| ID | Task | Owner | Size |
+|---|---|---|---|
+| P13-01 | **[J]** Decide who uses the Archive before role 5 exists (C2): any role, or only whoever has the fewest tools | J | S |
+| P13-02 | Room set (art list B04) built, dressed and lit to match the reference | C+J | L |
+| P13-03 | Find-the-file: 3 aisles (Financial, Personnel, Witness); pick the aisle, then the shelf, then the box (3 options each step), guided by a date and a code from case data | C | M |
+| P13-04 | Rolling ladder: climb to the top shelf; sliding cabinets you can get stuck behind for 3 s (comedy, not a fail) | C | S |
+| P13-05 | Misfiled gag: 1 in 3 boxes holds something silly (a sandwich, the Supervisor's fan mail) | C | S |
+| P13-06 | Archive content for cases 01 to 06; autotest; Josh playtest | C+J | M |
+
 ---
 
 ## After the slice: content phases (systems already exist)
@@ -237,7 +319,7 @@ Josh moved Steam out of Phase 6 on 2026-12-19. Until then, friends join by IP.
 | C5 | Office growth: rooms and furniture unlocked by reputation, bigger board |
 | C6 | Procedural case variations (swap culprit, shuffle red herrings, rename suspects) on top of handcrafted templates |
 | C7 | Controller support, accessibility, localization, Steam achievements |
-| C8 | Side rooms behind the office doors: Interrogation Room, Forensics Lab, CCTV Room, Records Archive (see Phase 3.5 table); each adds its Blender set to `docs/04_Art_Remodel_List.md` |
+| C8 | Side rooms: moved into their own Phases 9 to 13 above (2026-12-19) |
 
 ## Critical path
 

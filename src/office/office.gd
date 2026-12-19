@@ -5,6 +5,7 @@ extends Node3D
 const W: float = 20.0  # x extent (widened 2026-12-18 so four people can move around freely)
 const D: float = 14.0  # z extent
 const H: float = 3.0
+const WAINSCOT: float = 1.0  # P6-12 lower wall band height
 const PLAYER_SCENE: PackedScene = preload("res://scenes/player/player.tscn")
 const SPAWN_POINTS: Array[Vector3] = [Vector3(-1.5, 0, 3.5), Vector3(1.5, 0, 3.5), Vector3(-1.5, 0, 4.5), Vector3(1.5, 0, 4.5)]
 
@@ -38,6 +39,7 @@ func _ready() -> void:
 	_build_dressing()
 	_build_doors()
 	_build_props()
+	_wall_shadows_off(self)  # P6-12
 	PerfBudget.apply(self)  # P6-11
 	Prop.bounds = Vector2(W / 2 - 0.3, D / 2 - 0.3)
 	spawner.spawn_function = _spawn_player
@@ -204,21 +206,39 @@ func _label(parent: Node3D, text: String, pos: Vector3, size: int = 64, rot_y: f
 
 
 func _build_environment() -> void:
+	## P6-12 flat cartoon look (art/reference_art): a warm key light, cool lavender fill in the shadows,
+	## soft contact shadows under furniture and a little bloom on lamps and screens.
 	var env := Environment.new()
 	env.background_mode = Environment.BG_COLOR
-	env.background_color = Color(0.72, 0.84, 0.92)
+	env.background_color = Color(0.36, 0.38, 0.46)
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color(1, 0.94, 0.86)
-	env.ambient_light_energy = 0.42
+	env.ambient_light_color = Color(0.80, 0.82, 0.96)  # cool fill: shadow sides go lavender, not grey
+	env.ambient_light_energy = 0.55
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	env.tonemap_exposure = 1.0
+	env.tonemap_white = 5.0
+	env.ssao_enabled = true  # Forward+ only; soft grounding under desks and in corners
+	env.ssao_radius = 0.8
+	env.ssao_intensity = 1.6
+	env.ssao_light_affect = 0.15
+	env.glow_enabled = true
+	env.glow_intensity = 0.5
+	env.glow_bloom = 0.0
+	env.glow_hdr_threshold = 1.1
+	env.glow_blend_mode = Environment.GLOW_BLEND_MODE_SOFTLIGHT
+	env.adjustment_enabled = true
+	env.adjustment_saturation = 1.12
+	env.adjustment_contrast = 1.08
 	var we := WorldEnvironment.new()
 	we.environment = env
 	add_child(we)
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-55, 35, 0)
-	sun.light_energy = 0.9
+	sun.light_energy = 1.05
 	sun.light_color = Color(1.0, 0.88, 0.74)  # P6-06: warm evening light
 	sun.shadow_enabled = true
+	sun.shadow_blur = 1.5  # soft-edged cartoon shadows
+	sun.shadow_opacity = 0.75
 	# P6-11: the room is 20 x 14 m, so 2 splits over 24 m keep shadows crisp at half the shadow passes.
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
 	sun.directional_shadow_max_distance = 24.0
@@ -228,8 +248,8 @@ func _build_environment() -> void:
 		lamp.name = "Lamp%d" % i
 		lamp.add_to_group("lamps")  # P5-09: ghosts can flicker these
 		lamp.position = Vector3([-6.0, 0.0, 6.0][i % 3], 2.3, -3.0 if i < 3 else 3.0)
-		lamp.omni_range = 7.0
-		lamp.light_energy = 0.42
+		lamp.omni_range = 6.0
+		lamp.light_energy = 0.3
 		lamp.light_color = Color(1, 0.92, 0.8)
 		add_child(lamp)
 		var panel := MeshInstance3D.new()  # recessed ceiling panel light (A01)
@@ -239,7 +259,11 @@ func _build_environment() -> void:
 		var pm := StandardMaterial3D.new()
 		pm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		pm.albedo_color = Color(1.0, 0.97, 0.88)
+		pm.emission_enabled = true  # P6-12: blooms a little like the reference ceiling panels
+		pm.emission = Color(1.0, 0.95, 0.82)
+		pm.emission_energy_multiplier = 1.6
 		panel.material_override = pm
+		panel.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		panel.position = Vector3(lamp.position.x, H - 0.012, lamp.position.z)
 		add_child(panel)
 
@@ -251,10 +275,16 @@ func _build_room() -> void:
 	# A thick floor slab so thin, fast things (paper!) can't tunnel through it.
 	_box(room, "Floor", Vector3(W + 2, 1.0, D + 2), Vector3(0, -0.5, 0), "carpet")
 	_box(room, "Ceiling", Vector3(W, 0.1, D), Vector3(0, H + 0.05, 0), "ceiling", false)
-	_box(room, "WallNorth", Vector3(W, H, 0.2), Vector3(0, H / 2, -D / 2), "cream")
-	_box(room, "WallSouth", Vector3(W, H, 0.2), Vector3(0, H / 2, D / 2), "cream")
-	_box(room, "WallWest", Vector3(0.2, H, D), Vector3(-W / 2, H / 2, 0), "cream")
-	_box(room, "WallEast", Vector3(0.2, H, D), Vector3(W / 2, H / 2, 0), "cream")
+	# P6-12: two-tone walls like the reference rooms: darker wainscot below 1 m, cream above.
+	for w: Array in [["WallNorth", Vector3(W, 0, 0.2), Vector3(0, 0, -D / 2)], ["WallSouth", Vector3(W, 0, 0.2), Vector3(0, 0, D / 2)],
+			["WallWest", Vector3(0.2, 0, D), Vector3(-W / 2, 0, 0)], ["WallEast", Vector3(0.2, 0, D), Vector3(W / 2, 0, 0)]]:
+		var sz: Vector3 = w[1]
+		var at: Vector3 = w[2]
+		_box(room, w[0], Vector3(sz.x, H - WAINSCOT, sz.z), at + Vector3(0, WAINSCOT + (H - WAINSCOT) / 2, 0), "cream")
+		_box(room, String(w[0]) + "Low", Vector3(sz.x, WAINSCOT, sz.z), at + Vector3(0, WAINSCOT / 2, 0), "wainscot")
+	# The room shell never blocks the key light: only furniture, props and people cast shadows.
+	for n: Node in room.find_children("*", "MeshInstance3D", true, false):
+		(n as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	# Supervisor's glass office in the north-east corner (blinds always closed).
 	_box(room, "SupGlassW", Vector3(0.08, H, 3.0), Vector3(W / 2 - 3.0, H / 2, -D / 2 + 1.5), "glass")
 	_box(room, "SupGlassS", Vector3(3.0, H, 0.08), Vector3(W / 2 - 1.5, H / 2, -D / 2 + 3.0), "glass")
@@ -325,7 +355,7 @@ func _build_board_wall() -> void:
 	for f: Array in [[Vector3(fw + 0.24, 0.12, 0.1), Vector3(0, fh / 2 + 0.06, 0.02)], [Vector3(fw + 0.24, 0.12, 0.1), Vector3(0, -fh / 2 - 0.06, 0.02)],
 			[Vector3(0.12, fh, 0.1), Vector3(-fw / 2 - 0.06, 0, 0.02)], [Vector3(0.12, fh, 0.1), Vector3(fw / 2 + 0.06, 0, 0.02)]]:
 		var fr := _box(board, "Frame", f[0], f[1], "darkwood", false)
-		(fr as MeshInstance3D).material_overlay = Toon.outline_material(0.01)
+		Toon.outline(fr as MeshInstance3D, 0.01)
 	_box(board, "TimeRuler", Vector3(3.0, 0.06, 0.02), Vector3(3.33, -0.95, 0.05), "offwhite", false)
 
 
@@ -783,6 +813,22 @@ func _swap_visual(body: Node3D, prop: String, offset: Vector3, rot_y: float = 0.
 	vis.position = offset
 	vis.rotation.y = rot_y
 	body.add_child(vis)
+
+
+## P6-12: the key light shines through the room shell, so wall-mounted things (posters, frames, clock, signs)
+## and the supervisor's glass and blinds would throw stray shadow slabs across the carpet. Only things standing
+## on the floor cast shadows.
+func _wall_shadows_off(n: Node) -> void:
+	if n is Player:
+		return
+	var mi := n as MeshInstance3D
+	if mi and mi.mesh:
+		var box := mi.global_transform * mi.get_aabb()
+		var mat := mi.material_override as BaseMaterial3D
+		if box.position.y > 1.1 or String(mi.name).begins_with("Sup") or (mat and mat.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED):
+			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	for c: Node in n.get_children():
+		_wall_shadows_off(c)
 
 
 func _mesh_box(size: Vector3, color: String, pos: Vector3 = Vector3.ZERO) -> MeshInstance3D:
