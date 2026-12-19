@@ -92,6 +92,11 @@ func my_roles() -> Array:
 
 ## P5-09: a late joiner (arrived after the roles were handed out) is an office ghost until the lobby.
 ## Works the same on every peer, because the roles dictionary and the session state are public.
+## P9-01: side rooms the running case opens (case JSON `rooms`). Host only; empty outside a case.
+func host_case_rooms() -> Array:
+	return _current.get("rooms", []) as Array if not _current.is_empty() else []
+
+
 func is_ghost(peer: int) -> bool:
 	return Session.state != Session.State.LOBBY and Session.state != Session.State.VOTE and not roles.is_empty() and not roles.has(peer)
 

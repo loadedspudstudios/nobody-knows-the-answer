@@ -36,6 +36,10 @@ PALETTE = {
     "cream":      (0.90, 0.85, 0.75),
     "carpet":     (0.42, 0.45, 0.54),
     "black":      (0.13, 0.14, 0.18),
+    # P6-13 / Phase 9 (append only: glbs built before this keep a 24-wide strip, Godot matches the width)
+    "sky":        (0.70, 0.88, 0.95),  # lens glass, screens
+    "slate":      (0.55, 0.53, 0.60),  # side-room wainscot and metal furniture
+    "white":      (0.92, 0.93, 0.95),  # lab equipment, lab coat
 }
 SWATCHES = list(PALETTE.keys())
 MAT_NAME = "MAT_NKTA_Palette"

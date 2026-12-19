@@ -22,21 +22,25 @@ const SWATCHES: Array[String] = [
 	"beige", "mint", "coral", "mustard", "blue", "wood", "offwhite", "charcoal",
 	"skin_light", "skin_mid", "skin_dark", "hair_dark", "hair_brown", "hair_ginger", "khaki", "red",
 	"darkwood", "gold", "plant", "navy", "steel", "cream", "carpet", "black",
+	"sky", "slate", "white",
 ]
 
 static var _outlines: Dictionary = {}  # width -> ShaderMaterial
 static var _done: Dictionary = {}  # material instance id -> true
 static var _outlined_meshes: Dictionary = {}  # source mesh instance id -> [source, ArrayMesh]
-static var _palette_tex: ImageTexture
+static var _palette_tex: Dictionary = {}  # strip width -> ImageTexture
 
 
-static func palette_texture() -> ImageTexture:
-	if _palette_tex == null:
-		var img := Image.create(SWATCHES.size(), 1, false, Image.FORMAT_RGB8)
-		for i: int in SWATCHES.size():
+## The shared palette strip, `width` swatches wide. A glb keeps the strip width it was built with (UVs sit on
+## swatch centres), so older 24-wide glbs and newer wider ones each get a strip of their own width.
+static func palette_texture(width: int = SWATCHES.size()) -> ImageTexture:
+	width = clampi(width, 1, SWATCHES.size())
+	if not _palette_tex.has(width):
+		var img := Image.create(width, 1, false, Image.FORMAT_RGB8)
+		for i: int in width:
 			img.set_pixel(i, 0, Palette.swatch(SWATCHES[i]))
-		_palette_tex = ImageTexture.create_from_image(img)
-	return _palette_tex
+		_palette_tex[width] = ImageTexture.create_from_image(img)
+	return _palette_tex[width]
 
 
 static func toonify(m: Material) -> void:
@@ -47,7 +51,7 @@ static func toonify(m: Material) -> void:
 	if sm.shading_mode == BaseMaterial3D.SHADING_MODE_UNSHADED:
 		return
 	if sm.resource_name.begins_with(PALETTE_MAT) and sm.albedo_texture:
-		sm.albedo_texture = palette_texture()
+		sm.albedo_texture = palette_texture(sm.albedo_texture.get_width())
 		sm.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 	sm.diffuse_mode = BaseMaterial3D.DIFFUSE_TOON
 	sm.specular_mode = BaseMaterial3D.SPECULAR_DISABLED  # flat colour bands, no glossy hotspots

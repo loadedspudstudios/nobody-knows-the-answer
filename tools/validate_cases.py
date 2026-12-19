@@ -9,6 +9,7 @@ TN = {"suspect_files":"Suspect Files","print_compare":"Print Compare","evidence_
 ACTIONS = {"suspect_files":["interview","warrant"],"print_compare":["lift"],"evidence_exam":["hotspot"],"lab_request":["labtest"],
            "comms_logs":["phone","crossref"],"money_records":["money","crossref"],"access_logs":["crossref"],
            "witness_statements":["reinterview"],"scene_photos":["enhance"],"location_map":["travel"]}
+ROOMS = {"interrogation", "forensics", "cctv", "archive"}  # P9-07, must match Office.SIDE_ROOMS
 src, out = sys.argv[1], sys.argv[2]
 errs = []
 for f in sorted(glob.glob(os.path.join(src,"case_*.json"))):
@@ -30,6 +31,10 @@ for f in sorted(glob.glob(os.path.join(src,"case_*.json"))):
         for k in ("a","b"):
             if p[k] not in ids: errs.append(f"{cid}: link refs missing {p[k]}")
     if len(c["key_links"])!=3: errs.append(f"{cid}: need 3 key links")
+    # P9-07: side rooms a case opens (doors stay locked otherwise during the case)
+    rooms = c.get("rooms", [])
+    if not isinstance(rooms, list) or any(r not in ROOMS for r in rooms) or len(set(rooms)) != len(rooms):
+        errs.append(f"{cid}: rooms must be a list of distinct ids from {sorted(ROOMS)}")
     # P3B-01: hidden evidence + minigames ("digs")
     digs = c.get("digs", []); dg = {g["id"]: g for g in digs}
     if len(dg) != len(digs): errs.append(f"{cid}: duplicate dig ids")

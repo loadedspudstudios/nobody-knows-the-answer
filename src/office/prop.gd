@@ -7,6 +7,7 @@ extends RigidBody3D
 var display_name: String = "Thing"
 ## Half-extents of the walkable office (set by the office). Anything outside, or below the floor, is put back.
 static var bounds: Vector2 = Vector2(9.7, 6.7)
+static var extra_areas: Array[AABB] = []  # P9-01: side rooms count as "inside" too
 ## How far the prop's center sits above a surface it rests on (used by place()).
 var rest_height: float = 0.06
 ## P5-07: a thunk when a thrown thing hits something (tracked from motion, so it works on every peer).
@@ -93,6 +94,9 @@ func _rescue_if_lost() -> void:
 	var p := global_position
 	if p.y > -0.3 and absf(p.x) <= bounds.x + 0.25 and absf(p.z) <= bounds.y + 0.25:
 		return
+	for a: AABB in extra_areas:
+		if p.y > -0.3 and a.has_point(p):
+			return
 	global_position = Vector3(clampf(p.x, -bounds.x, bounds.x), 0.4, clampf(p.z, -bounds.y, bounds.y))
 	linear_velocity = Vector3.ZERO
 	angular_velocity = Vector3.ZERO

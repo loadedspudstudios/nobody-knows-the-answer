@@ -38,6 +38,19 @@ func _ensure_bus(bus_name: StringName, db: float) -> void:
 	AudioServer.set_bus_volume_db(idx, db)
 
 
+## P9-05: music sounds like it's coming through the wall while the local player is in a side room.
+func set_muffled(on: bool) -> void:
+	var idx := AudioServer.get_bus_index(&"Music")
+	if idx < 0:
+		return
+	if AudioServer.get_bus_effect_count(idx) == 0:
+		var lp := AudioEffectLowPassFilter.new()
+		lp.cutoff_hz = 700.0
+		AudioServer.add_bus_effect(idx, lp)
+	AudioServer.set_bus_effect_enabled(idx, 0, on)
+	AudioServer.set_bus_volume_db(idx, -8.0 if on else -2.0)
+
+
 ## Called by the office when it loads (the main menu stays quiet).
 func start_office() -> void:
 	_on_state(Session.state, Session.state)

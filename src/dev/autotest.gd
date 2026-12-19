@@ -119,6 +119,19 @@ func _run_host_loop() -> void:
 	await _wait(0.2)
 	_host_checks["lobby_cover_pages_capped"] = dist._cover_pages().size() == Distractions.MAX_LOBBY_SHEETS
 	_host_checks["lobby_prank_call_answered"] = barked[0]
+	# Phase 9: four side rooms; doors open for anyone in the lobby; a prop thrown into a room stays there.
+	var side_rooms := get_tree().get_nodes_in_group("side_rooms")
+	_host_checks["side_rooms_built"] = side_rooms.size() == 4
+	var interro: SideRoom = side_rooms.filter(func(r: Node) -> bool: return (r as SideRoom).id == "interrogation").front()
+	interro.door.host_interact(host_p)
+	await _wait(0.6)
+	_host_checks["side_door_opens_in_lobby"] = interro.door.open and interro.dressing.visible
+	var duck := get_tree().current_scene.get_node("Props/Duck") as Prop
+	var duck_home := duck.global_position
+	duck.global_position = interro.to_global(Vector3(3.0, 0.3, 0.0))
+	duck.call("_rescue_if_lost")
+	_host_checks["prop_in_side_room_not_rescued"] = interro.contains_point(duck.global_position)
+	duck.global_position = duck_home
 	var voice := get_tree().current_scene.get_node("Voice") as VoiceChat
 	_voice_chatter(voice, PackedByteArray([1, 2, 3, 4, 5, 6, 7, 8]), 12)
 	d.host_claim(1, Roles.LEAD)
@@ -182,6 +195,16 @@ func _run_host_loop() -> void:
 				expected += 1  # fast clients may already have earned a hidden item
 		private_ok = private_ok and (inv.sent_ids[peer] as Array).size() == expected
 	_host_checks["evidence_sent_only_to_role_holders"] = private_ok
+	# P9-01/P9-04: a case without rooms shuts and locks them; room screens may only ever serve the role holder.
+	var rooms_ok := true
+	var viewers_ok := true
+	for r: Node in get_tree().get_nodes_in_group("side_rooms"):
+		var sr := r as SideRoom
+		rooms_ok = rooms_ok and not sr.door.open and not sr.host_may_open(Player.find(get_tree(), 1))
+		for peer: int in sr.host_viewers():
+			viewers_ok = viewers_ok and sr.role in d.roles.get(peer, []) and not d.is_ghost(peer)
+	_host_checks["side_rooms_locked_for_roomless_case"] = rooms_ok
+	_host_checks["room_viewers_are_role_holders"] = viewers_ok and (get_tree().get_nodes_in_group("side_rooms")[0] as SideRoom).host_viewers().size() >= 1
 	# P3B-14: hidden evidence never leaves the host until someone earns it.
 	var hidden_ids: Array = (d._current["evidence"] as Array).filter(func(e: Dictionary) -> bool: return e.get("hidden", false)).map(func(e: Dictionary) -> String: return e["id"])
 	var none_early := hidden_ids.size() >= 3
@@ -766,13 +789,33 @@ func _p6_shots(prefix: String) -> void:
 		["corner", Vector3(2.0, 0.05, -3.5), -0.9, 0.0],
 		["waiting", Vector3(-4.6, 0.05, 3.4), 2.2, -0.2],
 		["casewall", Vector3(0.0, 0.05, 2.5), PI, 0.0],
+		["credenza", Vector3(-7.2, 0.05, -4.9), 0.55, -0.35],  # P6-13 board dressing
+		["boardcorner", Vector3(1.6, 0.05, -5.2), -0.15, 0.3],
+		["doors_west", Vector3(-6.0, 0.05, 0.0), PI / 2, -0.05],  # P9-01: closed side doors
 	]
+	# Phase 9: the same spots with every side door open, then a look inside each room.
+	var rooms := get_tree().get_nodes_in_group("side_rooms")
+	var room_views: Array[Array] = [["doors_west_open", Vector3(-6.0, 0.05, 0.0), PI / 2, -0.05]]
+	for r: Node in rooms:
+		var sr := r as SideRoom
+		var inside := sr.to_global(Vector3(0.7, 0.05, -1.7))
+		var look := sr.to_global(Vector3(5.5, 0.05, 1.2)) - inside
+		room_views.append(["room_" + sr.id, inside, atan2(-look.x, -look.z), -0.12])
 	for v: Array in views:
 		p.global_position = v[1]
 		p.set("_yaw", v[2])
 		p.set("_pitch", v[3])
 		await _wait(0.5)
 		await _snap("%s_p6_%s.png" % [prefix, v[0]])
+	for r: Node in rooms:
+		(r as SideRoom).door.host_set_open(true)
+	await _wait(0.8)
+	for v: Array in room_views:
+		p.global_position = v[1]
+		p.set("_yaw", v[2])
+		p.set("_pitch", v[3])
+		await _wait(0.6)
+		await _snap("%s_p9_%s.png" % [prefix, v[0]])
 
 
 func _perf_report() -> void:

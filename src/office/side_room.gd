@@ -1,0 +1,378 @@
+class_name SideRoom
+extends Node3D
+## Phase 9 groundwork: a 6 x 5 m room behind one of the office's side doors (docs/03_Development_Phases.md).
+## Same scene as the office, so walking in needs no loading screen.
+##
+## Local frame: origin on the office wall's centre line at the doorway, +X points away from the office,
+## Z runs along the wall. The office builds the wall itself (with the doorway gap); this node builds the
+## floor, ceiling and the other three walls, the swinging door, lights and the shared room kit (art list B13).
+##
+## P9-03 look: moodier than the office, like the reference rooms: lavender-grey walls over a slate wainscot,
+## checker vinyl floor, one warm hero lamp, a ceiling panel, a dome camera watching the door.
+## P9-04 privacy hook: host_viewers() names the only peers a room screen may ever send data to (the holders
+## of the room's role, never ghosts). Phases 10 to 13 route every room screen through it.
+## P9-06 perf: the dressing is hidden while the door is shut and the local player isn't inside.
+
+const DEPTH: float = 6.0  # away from the office
+const WIDTH: float = 5.0  # along the office wall
+const WALL_T: float = 0.2
+const H: float = 3.0
+const WAINSCOT: float = 1.0
+const DOOR_W: float = 1.0
+const DOOR_H: float = 2.1
+const HALF_WALL: float = WALL_T / 2
+
+var id: String = ""
+var title: String = ""
+var role: String = ""
+var door: SideDoor
+var dressing: Node3D  # everything P9-06 may hide
+var _inside_local: bool = false
+
+static var _floor_mat: StandardMaterial3D
+
+
+static func create(room_id: String, room_title: String, room_role: String, locked_lines: PackedStringArray) -> SideRoom:
+	var r := SideRoom.new()
+	r.id = room_id
+	r.title = room_title
+	r.role = room_role
+	r.name = "Room_" + room_id
+	r._locked_lines = locked_lines
+	return r
+
+
+var _locked_lines: PackedStringArray = []
+
+
+func _ready() -> void:
+	add_to_group("side_rooms")
+	_build_shell()
+	_build_door()
+	dressing = Node3D.new()
+	dressing.name = "Dressing"
+	add_child(dressing)
+	_build_lights()
+	_build_kit()
+	_build_feature()
+	_update_visibility()
+	if multiplayer.has_multiplayer_peer() and multiplayer.is_server():
+		Net.player_added.connect(func(peer: int) -> void: door.host_sync(peer))
+		Session.state_changed.connect(_on_state)
+
+
+# --- rules (host) -------------------------------------------------------------
+
+func host_may_open(player: Player) -> bool:
+	if contains_point(player.global_position):
+		return true  # never locked in
+	match Session.state:
+		Session.State.LOBBY, Session.State.VOTE:
+			return true
+		Session.State.BRIEFING, Session.State.INVESTIGATION:
+			return id in _case_rooms()
+	return false
+
+
+## P9-04: the only peers a room screen may send case data to. Never ghosts, never other roles.
+func host_viewers() -> Array:
+	var out: Array = []
+	var d := _director()
+	if d == null or role.is_empty():
+		return out
+	for peer: int in d.roles:
+		if role in (d.roles[peer] as Array) and not d.is_ghost(peer):
+			out.append(peer)
+	return out
+
+
+func _case_rooms() -> Array:
+	var d := _director()
+	return d.host_case_rooms() if d else []
+
+
+func _on_state(s: Session.State, _old: Session.State) -> void:
+	# A case that doesn't use this room shuts its door when the briefing starts (anyone inside can still leave).
+	if s == Session.State.BRIEFING and not (id in _case_rooms()):
+		door.host_set_open(false)
+
+
+func _director() -> Director:
+	var office := get_tree().get_first_node_in_group("office")
+	return office.get("director") as Director if office else null
+
+
+# --- queries --------------------------------------------------------------------
+
+func contains_point(world: Vector3) -> bool:
+	var p := to_local(world)
+	return p.x > HALF_WALL and p.x < HALF_WALL + DEPTH and absf(p.z) < WIDTH / 2 and p.y > -0.5 and p.y < H
+
+
+func global_bounds() -> AABB:
+	var a := global_transform * AABB(Vector3(HALF_WALL, -0.5, -WIDTH / 2), Vector3(DEPTH, H + 0.5, WIDTH))
+	return a
+
+
+func door_changed() -> void:
+	_update_visibility()
+
+
+func _process(_delta: float) -> void:
+	var me := Player.find(get_tree(), multiplayer.get_unique_id()) if multiplayer.has_multiplayer_peer() else null
+	var inside := me != null and contains_point(me.global_position)
+	if inside != _inside_local:
+		_inside_local = inside
+		_update_visibility()
+		Audio.set_muffled(get_tree().get_nodes_in_group("side_rooms").any(func(r: Node) -> bool: return (r as SideRoom)._inside_local))
+
+
+func _update_visibility() -> void:
+	if dressing:
+		dressing.visible = door.open or _inside_local or door._tween != null and door._tween.is_running()
+
+
+# --- construction --------------------------------------------------------------
+
+func _build_shell() -> void:
+	var cx := HALF_WALL + DEPTH / 2
+	_solid("Floor", Vector3(DEPTH, 1.0, WIDTH + WALL_T * 2), Vector3(cx, -0.5, 0), floor_material())
+	_solid("Ceiling", Vector3(DEPTH, 0.1, WIDTH), Vector3(cx, H + 0.05, 0), Palette.mat("ceiling"), false)
+	# Far wall and the two side walls, two-tone like the references.
+	var far_x := HALF_WALL + DEPTH + HALF_WALL
+	_two_tone("FarWall", Vector3(WALL_T, 0, WIDTH + WALL_T * 2), Vector3(far_x, 0, 0))
+	for s: float in [-1.0, 1.0]:
+		_two_tone("SideWall%d" % int(s), Vector3(DEPTH + WALL_T, 0, WALL_T), Vector3(HALF_WALL + (DEPTH + WALL_T) / 2, 0, s * (WIDTH / 2 + HALF_WALL)))
+	# Baseboards inside the room.
+	var bb := Node3D.new()
+	bb.name = "Baseboards"
+	add_child(bb)
+	for b: Array in [[Vector3(0.03, 0.1, WIDTH), Vector3(HALF_WALL + DEPTH - 0.015, 0.05, 0)],
+			[Vector3(DEPTH, 0.1, 0.03), Vector3(cx, 0.05, -WIDTH / 2 + 0.015)], [Vector3(DEPTH, 0.1, 0.03), Vector3(cx, 0.05, WIDTH / 2 - 0.015)]]:
+		bb.add_child(_mesh(b[0], b[1], Palette.mat("darkwood")))
+	for n: Node in find_children("*", "MeshInstance3D", true, false):
+		(n as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+
+func _two_tone(n: String, size: Vector3, at: Vector3) -> void:
+	_solid(n, Vector3(size.x, H - WAINSCOT, size.z), at + Vector3(0, WAINSCOT + (H - WAINSCOT) / 2, 0), Palette.mat("roomwall"))
+	_solid(n + "Low", Vector3(size.x, WAINSCOT, size.z), at + Vector3(0, WAINSCOT / 2, 0), Palette.mat("wainscot"))
+
+
+static func floor_material() -> StandardMaterial3D:
+	## Checker vinyl tiles (0.5 m), slate and grey, from the reference rooms.
+	if _floor_mat == null:
+		var img := Image.create(2, 2, false, Image.FORMAT_RGB8)
+		var a := Color(0.47, 0.47, 0.51)
+		var b := Color(0.37, 0.37, 0.42)
+		img.set_pixel(0, 0, a)
+		img.set_pixel(1, 1, a)
+		img.set_pixel(1, 0, b)
+		img.set_pixel(0, 1, b)
+		_floor_mat = StandardMaterial3D.new()
+		_floor_mat.albedo_texture = ImageTexture.create_from_image(img)
+		_floor_mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+		_floor_mat.uv1_triplanar = true
+		_floor_mat.uv1_world_triplanar = true
+		_floor_mat.uv1_scale = Vector3.ONE  # one 2 x 2 repeat per metre = 0.5 m tiles
+		_floor_mat.roughness = 0.85
+		Toon.toonify(_floor_mat)
+	return _floor_mat
+
+
+func _build_door() -> void:
+	door = SideDoor.new()
+	door.name = "Door"
+	door.display_name = "%s door" % title.to_lower()
+	door.verb = "Try the"
+	door.lines = _locked_lines
+	add_child(door)
+	var frame := Toon.model("PROP_DoorFrame", 0.008)
+	frame.rotation.y = -PI / 2  # the glb faces +Z after import; turn it to face the office (-X)
+	door.add_child(frame)
+	# The hinge sits on the jamb at -Z, the leaf spans the opening toward +Z and swings into the room (+X).
+	var hinge := Node3D.new()
+	hinge.name = "Hinge"
+	hinge.position = Vector3(0, 0, -(DOOR_W / 2 - 0.02))
+	door.add_child(hinge)
+	var leaf := Toon.model("PROP_DoorLeaf", 0.008)
+	leaf.rotation.y = -PI / 2
+	hinge.add_child(leaf)
+	var col := CollisionShape3D.new()
+	var sh := BoxShape3D.new()
+	sh.size = Vector3(0.06, DOOR_H, DOOR_W - 0.04)
+	col.shape = sh
+	col.position = Vector3(0, DOOR_H / 2, (DOOR_W - 0.04) / 2)
+	hinge.add_child(col)
+	door.setup(self, hinge)
+	# Room sign on the office side, above the door.
+	var sign := Label3D.new()
+	sign.text = title
+	sign.font_size = 40
+	sign.pixel_size = 0.005
+	sign.modulate = Palette.COLORS["charcoal"]
+	sign.outline_size = 0
+	sign.position = Vector3(-HALF_WALL - 0.012, DOOR_H + 0.22, 0)
+	sign.rotation.y = -PI / 2
+	door.add_child(sign)
+
+
+func _build_lights() -> void:
+	var cx := HALF_WALL + DEPTH / 2
+	var panel := _mesh(Vector3(1.2, 0.03, 0.6), Vector3(cx, H - 0.012, 0), null)
+	var pm := StandardMaterial3D.new()
+	pm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	pm.albedo_color = Color(1.0, 0.97, 0.9)
+	pm.emission_enabled = true
+	pm.emission = Color(1.0, 0.95, 0.85)
+	pm.emission_energy_multiplier = 1.4
+	panel.material_override = pm
+	panel.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	dressing.add_child(panel)
+	var key := OmniLight3D.new()  # warm hero lamp
+	key.name = "HeroLamp"
+	key.light_color = Color(1.0, 0.82, 0.58)
+	key.light_energy = 0.9
+	key.omni_range = 4.5
+	key.position = Vector3(cx + 0.6, 2.1, 0.4)
+	dressing.add_child(key)
+	var fill := OmniLight3D.new()  # cool bounce so corners go lavender, not black
+	fill.light_color = Color(0.72, 0.76, 1.0)
+	fill.light_energy = 0.35
+	fill.omni_range = 6.0
+	fill.position = Vector3(cx, 2.6, 0)
+	dressing.add_child(fill)
+
+
+func _build_kit() -> void:
+	## B13 shared kit, in the same spots in every room so each room phase only adds its feature set.
+	var far := HALF_WALL + DEPTH
+	# Two steel shelves on the far wall with archive boxes.
+	for s: float in [-1.0, 1.0]:
+		var shelf := _static_prop("PROP_SteelShelf", Vector3(far - 0.25, 0, s * 1.55), -PI / 2, Vector3(0.45, 1.9, 1.0))
+		for level: int in 3:
+			for k: int in 2:
+				if (level + k + int(s)) % 3 == 0:
+					continue  # gaps, so the shelves look used
+				var box := Toon.model("PROP_ArchiveBox", 0.008)
+				box.position = Vector3(-0.24 + k * 0.48, 0.1 + level * 0.44, 0)
+				box.rotation.y = randf_range(-0.08, 0.08)
+				shelf.add_child(box)
+	# Dome camera in the corner above the door, watching the room.
+	var cam := Toon.model("PROP_DomeCamera", 0.008)
+	cam.position = Vector3(HALF_WALL + 0.35, H - 0.14, WIDTH / 2 - 0.35)
+	cam.rotation.y = -PI * 0.75
+	dressing.add_child(cam)
+	# Crest poster on the -Z side wall.
+	var poster := Toon.model("PROP_CrestPoster", 0.006)
+	poster.position = Vector3(HALF_WALL + 2.0, 1.15, -WIDTH / 2 + 0.03)
+	dressing.add_child(poster)
+	var slogan := Label3D.new()
+	slogan.text = "NOBODY KNOWS\n%s" % title
+	slogan.font_size = 28
+	slogan.pixel_size = 0.0025
+	slogan.modulate = Palette.COLORS["charcoal"]
+	slogan.outline_size = 0
+	slogan.position = Vector3(0, 0.22, 0.04)
+	poster.add_child(slogan)
+	# Plant in the far corner, mug and evidence tent for the reference look.
+	var plant := Toon.model("PROP_PlantFloor")
+	plant.position = Vector3(far - 0.35, 0, -WIDTH / 2 + 0.35)
+	dressing.add_child(plant)
+	# Big room name on the far wall.
+	var name_l := Label3D.new()
+	name_l.text = title
+	name_l.font_size = 120
+	name_l.pixel_size = 0.004
+	name_l.modulate = Palette.COLORS["charcoal"]
+	name_l.outline_size = 0
+	name_l.position = Vector3(far - 0.012, 2.5, 0)
+	name_l.rotation.y = -PI / 2
+	dressing.add_child(name_l)
+
+
+func _build_feature() -> void:
+	## Each room's own centrepiece is its Phase 10 to 13 job. Until then: the one table the reference rooms
+	## all have, plus a "pardon our dust" sawhorse so nobody thinks the room is finished.
+	var cx := HALF_WALL + DEPTH / 2
+	var table := _static_prop("PROP_MetalTable", Vector3(cx + 0.4, 0, -0.2), PI / 2, Vector3(0.8, 0.76, 1.4))
+	var folder := Toon.model("PROP_CaseFolder", 0.006)
+	folder.position = Vector3(0.2, 0.76, 0.1)
+	folder.rotation.y = 0.3
+	table.add_child(folder)
+	var mug := Toon.model("PROP_Mug", 0.006)
+	mug.position = Vector3(-0.35, 0.76, -0.15)
+	table.add_child(mug)
+	var tent := Toon.model("PROP_EvidenceTent", 0.006)
+	tent.position = Vector3(0.45, 0.76, -0.25)
+	table.add_child(tent)
+	var num := Label3D.new()
+	num.text = "1"
+	num.font_size = 48
+	num.pixel_size = 0.002
+	num.modulate = Palette.COLORS["black"]
+	num.outline_size = 0
+	num.position = Vector3(0, 0.05, 0.03)
+	num.rotation.x = -0.38
+	tent.add_child(num)
+	if id == "interrogation":
+		var lamp := Toon.model("PROP_PendantLamp", 0.006)
+		lamp.position = Vector3(cx + 0.4, H - 0.9, -0.2)
+		dressing.add_child(lamp)
+	var saw := _static_prop("PROP_Sawhorse", Vector3(cx + 1.3, 0, 1.5), -PI / 2 + 0.35, Vector3(0.5, 0.9, 1.2))  # faces the door
+	var dust := Label3D.new()
+	dust.text = "PARDON OUR DUST\nRoom opens in a future update"
+	dust.font_size = 28
+	dust.pixel_size = 0.0025
+	dust.modulate = Palette.COLORS["charcoal"]
+	dust.outline_size = 0
+	dust.position = Vector3(0, 1.08, 0.0)
+	saw.add_child(dust)
+
+
+# --- helpers --------------------------------------------------------------------
+
+func _static_prop(prop: String, at: Vector3, yaw: float, size: Vector3) -> Node3D:
+	## Floor-standing prop with a box collider (glb faces +Z after import; yaw turns it).
+	var body := StaticBody3D.new()
+	body.position = at
+	body.rotation.y = yaw
+	var col := CollisionShape3D.new()
+	var sh := BoxShape3D.new()
+	sh.size = Vector3(size.z, size.y, size.x)
+	col.shape = sh
+	col.position.y = size.y / 2
+	body.add_child(col)
+	body.add_child(Toon.model(prop))
+	dressing.add_child(body)
+	return body
+
+
+func _solid(n: String, size: Vector3, at: Vector3, mat: Material, collide: bool = true) -> void:
+	var m := _mesh(size, Vector3.ZERO, mat)
+	if not collide:
+		m.name = n
+		m.position = at
+		add_child(m)
+		return
+	var body := StaticBody3D.new()
+	body.name = n
+	body.position = at
+	var col := CollisionShape3D.new()
+	var sh := BoxShape3D.new()
+	sh.size = size
+	col.shape = sh
+	body.add_child(col)
+	body.add_child(m)
+	add_child(body)
+
+
+func _mesh(size: Vector3, at: Vector3, mat: Material) -> MeshInstance3D:
+	var m := MeshInstance3D.new()
+	var bm := BoxMesh.new()
+	bm.size = size
+	m.mesh = bm
+	m.position = at
+	if mat:
+		m.material_override = mat
+	return m
