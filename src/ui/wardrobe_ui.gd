@@ -53,6 +53,10 @@ func open() -> void:
 	_preview.rotation.y = 0.4
 	_stage.add_child(_preview)
 	CharacterLook.apply(_preview, _current)
+	var ap := CharacterLook.animator(_preview)
+	if ap and ap.has_animation("Idle"):  # P6-05: the mirror shows you breathing
+		ap.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_IDLE
+		ap.play("Idle")
 	var cam := Camera3D.new()
 	cam.position = Vector3(0, 1.0, 3.0)
 	cam.fov = 40
