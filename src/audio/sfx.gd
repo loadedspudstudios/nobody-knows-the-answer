@@ -1,24 +1,48 @@
 class_name Sfx
-## Placeholder sound effects, synthesized at runtime until the P6 audio pass replaces them.
-## Each sound is a short 16-bit mono AudioStreamWAV, cached after the first build.
+## P6-08 sound effects. Each name loads res://assets/audio/sfx/<name>.wav (made by tools/make_audio.py,
+## or a recorded replacement with the same name). If the file is missing, a tiny runtime synth stands in.
 
 const RATE: int = 22050
+const DIR: String = "res://assets/audio/sfx/%s.wav"
+const BUS: StringName = &"SFX"
 static var _cache: Dictionary = {}
 
 
-static func get_sound(sound_name: String) -> AudioStreamWAV:
+static func get_sound(sound_name: String) -> AudioStream:
 	if not _cache.has(sound_name):
-		_cache[sound_name] = _build(sound_name)
+		var path := DIR % sound_name
+		_cache[sound_name] = load(path) as AudioStream if ResourceLoader.exists(path) else _build(sound_name)
 	return _cache[sound_name]
 
 
-static func play_at(parent: Node3D, sound_name: String, volume_db: float = 0.0, max_distance: float = 18.0) -> AudioStreamPlayer3D:
+## Non-positional sound (UI, stingers, results). Parented to the scene root so it survives UI rebuilds.
+static func play_ui(tree: SceneTree, sound_name: String, volume_db: float = 0.0, pitch: float = 1.0) -> AudioStreamPlayer:
+	if tree == null or tree.root == null:
+		return null
+	var p := AudioStreamPlayer.new()
+	p.stream = get_sound(sound_name)
+	p.volume_db = volume_db
+	p.pitch_scale = pitch
+	p.bus = _bus()
+	tree.root.add_child(p)
+	p.play()
+	p.finished.connect(p.queue_free)
+	return p
+
+
+static func _bus() -> StringName:
+	return BUS if AudioServer.get_bus_index(BUS) >= 0 else &"Master"
+
+
+static func play_at(parent: Node3D, sound_name: String, volume_db: float = 0.0, max_distance: float = 18.0, pitch: float = 1.0) -> AudioStreamPlayer3D:
 	if parent == null or not parent.is_inside_tree():
 		return null
 	var p := AudioStreamPlayer3D.new()
 	p.stream = get_sound(sound_name)
 	p.volume_db = volume_db
 	p.max_distance = max_distance
+	p.pitch_scale = pitch
+	p.bus = _bus()
 	parent.add_child(p)
 	p.play()
 	p.finished.connect(p.queue_free)

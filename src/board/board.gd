@@ -553,8 +553,12 @@ func _c_full(state: Dictionary) -> void:
 
 @rpc("authority", "call_local", "reliable")
 func _c_item(iid: String, it: Dictionary, fresh: bool) -> void:
+	var old_st := str(items[iid].get("st", "")) if items.has(iid) else ""
 	items[iid] = it
 	_draw_item(iid, fresh)
+	var new_st := str(it.get("st", ""))
+	if not fresh and new_st != old_st and new_st != "" and _visuals.has(iid):
+		Sfx.play_at(_visuals[iid] as Node3D, "stamp", -2.0, 10.0)
 	_redraw_strings_for(iid)
 	_redraw_notes()
 	changed.emit()
@@ -581,8 +585,11 @@ func _c_move(iid: String, p: Vector2, v: int) -> void:
 @rpc("authority", "call_local", "reliable")
 func _c_string(sid: String, s: Dictionary) -> void:
 	var was_flagged: bool = _visuals.has(sid) and (_visuals[sid] as Node).has_node("Flag")
+	var is_new := not strings.has(sid)
 	strings[sid] = s
 	_draw_string(sid)
+	if is_new and _visuals.has(s["a"]):
+		Sfx.play_at(_visuals[s["a"]] as Node3D, "twang", -6.0, 10.0, randf_range(0.9, 1.15))
 	if s["flag"] and not was_flagged:
 		_pop_tacks(s)
 	_redraw_notes()
@@ -591,6 +598,8 @@ func _c_string(sid: String, s: Dictionary) -> void:
 
 @rpc("authority", "call_local", "reliable")
 func _c_note(nid: String, n: Dictionary) -> void:
+	if not notes.has(nid) and is_inside_tree():
+		Sfx.play_at(self, "note", -8.0, 10.0)
 	notes[nid] = n
 	_redraw_notes()
 	changed.emit()
@@ -598,6 +607,8 @@ func _c_note(nid: String, n: Dictionary) -> void:
 
 @rpc("authority", "call_local", "reliable")
 func _c_remove(kind: String, id: String) -> void:
+	if kind == "item" and _visuals.has(id):
+		Sfx.play_at(_visuals[id] as Node3D, "paper", -6.0, 10.0)
 	match kind:
 		"item":
 			items.erase(id)
@@ -798,7 +809,8 @@ func _place_item(iid: String) -> void:
 
 
 func _thunk(node: Node3D) -> void:
-	## "Thunk": a squash on the paper and a tack push. (Sound arrives with P6 audio.)
+	## "Thunk": a squash on the paper, a tack push and the P6-08 thunk.
+	Sfx.play_at(node, "thunk", -3.0, 10.0, randf_range(0.92, 1.08))
 	var paper := node.get_node("Paper") as Node3D
 	var tack := node.get_node("Tack") as Node3D
 	paper.scale = Vector3(1.12, 0.86, 1)

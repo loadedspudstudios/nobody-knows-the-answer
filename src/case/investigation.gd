@@ -196,6 +196,8 @@ func _process(_delta: float) -> void:
 			_print_busy_until = 0 if _queue.is_empty() else now + int(PRINT_SECONDS * _director().lab_scale() * 1000)
 		else:
 			_print_busy_until = now + int(PRINT_SECONDS * _director().lab_scale() * 1000)
+		if _print_busy_until != 0:
+			_c_printing.rpc()
 		_c_printer.rpc(_queue.size())
 	# Labs.
 	for eid: String in _lab_due.keys():
@@ -567,6 +569,14 @@ func _c_paper(p: Dictionary) -> void:
 @rpc("authority", "call_local", "reliable")
 func _c_printer(queue: int) -> void:
 	printer_changed.emit(queue)
+
+
+@rpc("authority", "call_local", "unreliable")
+func _c_printing() -> void:
+	## P6-08: the printer whirrs for every page. Sound only; no case data.
+	var printer := _office().get_node_or_null("Printer") as Node3D
+	if printer:
+		Sfx.play_at(printer, "printer", -4.0, 16.0)
 
 
 @rpc("authority", "call_local", "reliable")

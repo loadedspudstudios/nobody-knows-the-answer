@@ -66,6 +66,7 @@ static func stage(size: Vector2i, bg: Color) -> SubViewport:
 	vp.size = size
 	vp.own_world_3d = true
 	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	vp.transparent_bg = bg.a < 0.01
 	var env := Environment.new()
 	env.background_mode = Environment.BG_COLOR
 	env.background_color = bg
