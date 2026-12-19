@@ -18,6 +18,9 @@ var _desks: Array[RoleDesk] = []
 var _wall_labels: Array[Label3D] = []
 var _rep_label: Label3D
 var _wall_thumbs: Array[Sprite3D] = []
+var _wall_ribbons: Array[MeshInstance3D] = []
+var _clock_label: Label3D
+var _clock_end_ms: int = 0
 var _pending_thumb: Texture2D = null
 var _thumb_cache: Dictionary = {}  # wall index -> Texture2D
 
@@ -30,6 +33,7 @@ func _ready() -> void:
 	_build_desks()
 	_build_fixtures()
 	_build_phase5()
+	_build_dressing()
 	_build_doors()
 	_build_props()
 	Prop.bounds = Vector2(W / 2 - 0.3, D / 2 - 0.3)
@@ -77,10 +81,13 @@ func _refresh_wall() -> void:
 			var h: Dictionary = recent[i]
 			l.text = "#%s\n%s\n%s%s" % [h["number"], h["title"], "SOLVED" if h["solved"] else "UNSOLVED", "\n★ GOLD ★" if h.get("gold", false) else ""]
 			l.modulate = Palette.COLORS["charcoal"]
+			_wall_ribbons[i].visible = true
+			_wall_ribbons[i].material_override = Palette.mat("plant" if h["solved"] else "red")
 			_wall_thumbs[i].texture = _thumb(first + i)
 			if _wall_thumbs[i].texture:
 				_wall_thumbs[i].pixel_size = 0.8 / float(_wall_thumbs[i].texture.get_width())
 		else:
+			_wall_ribbons[i].visible = false
 			_wall_thumbs[i].texture = null
 			l.text = "(your\nnext case)"
 			l.modulate = Color(0.4, 0.4, 0.4)
@@ -197,26 +204,37 @@ func _build_environment() -> void:
 	env.background_mode = Environment.BG_COLOR
 	env.background_color = Color(0.72, 0.84, 0.92)
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color(1, 0.97, 0.92)
-	env.ambient_light_energy = 0.55
+	env.ambient_light_color = Color(1, 0.94, 0.86)
+	env.ambient_light_energy = 0.42
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	var we := WorldEnvironment.new()
 	we.environment = env
 	add_child(we)
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-55, 35, 0)
-	sun.light_energy = 1.1
+	sun.light_energy = 0.9
+	sun.light_color = Color(1.0, 0.88, 0.74)  # P6-06: warm evening light
 	sun.shadow_enabled = true
 	add_child(sun)
 	for i: int in 6:
 		var lamp := OmniLight3D.new()
 		lamp.name = "Lamp%d" % i
 		lamp.add_to_group("lamps")  # P5-09: ghosts can flicker these
-		lamp.position = Vector3([-6.0, 0.0, 6.0][i % 3], 2.7, -3.0 if i < 3 else 3.0)
+		lamp.position = Vector3([-6.0, 0.0, 6.0][i % 3], 2.3, -3.0 if i < 3 else 3.0)
 		lamp.omni_range = 7.0
-		lamp.light_energy = 0.6
-		lamp.light_color = Color(1, 0.95, 0.85)
+		lamp.light_energy = 0.42
+		lamp.light_color = Color(1, 0.92, 0.8)
 		add_child(lamp)
+		var panel := MeshInstance3D.new()  # recessed ceiling panel light (A01)
+		var pb := BoxMesh.new()
+		pb.size = Vector3(1.4, 0.03, 0.7)
+		panel.mesh = pb
+		var pm := StandardMaterial3D.new()
+		pm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		pm.albedo_color = Color(1.0, 0.97, 0.88)
+		panel.material_override = pm
+		panel.position = Vector3(lamp.position.x, H - 0.012, lamp.position.z)
+		add_child(panel)
 
 
 func _build_room() -> void:
@@ -224,12 +242,12 @@ func _build_room() -> void:
 	room.name = "Room"
 	add_child(room)
 	# A thick floor slab so thin, fast things (paper!) can't tunnel through it.
-	_box(room, "Floor", Vector3(W + 2, 1.0, D + 2), Vector3(0, -0.5, 0), "floor")
-	_box(room, "Ceiling", Vector3(W, 0.1, D), Vector3(0, H + 0.05, 0), "offwhite", false)
-	_box(room, "WallNorth", Vector3(W, H, 0.2), Vector3(0, H / 2, -D / 2), "wall")
-	_box(room, "WallSouth", Vector3(W, H, 0.2), Vector3(0, H / 2, D / 2), "wall")
-	_box(room, "WallWest", Vector3(0.2, H, D), Vector3(-W / 2, H / 2, 0), "wall")
-	_box(room, "WallEast", Vector3(0.2, H, D), Vector3(W / 2, H / 2, 0), "wall")
+	_box(room, "Floor", Vector3(W + 2, 1.0, D + 2), Vector3(0, -0.5, 0), "carpet")
+	_box(room, "Ceiling", Vector3(W, 0.1, D), Vector3(0, H + 0.05, 0), "ceiling", false)
+	_box(room, "WallNorth", Vector3(W, H, 0.2), Vector3(0, H / 2, -D / 2), "cream")
+	_box(room, "WallSouth", Vector3(W, H, 0.2), Vector3(0, H / 2, D / 2), "cream")
+	_box(room, "WallWest", Vector3(0.2, H, D), Vector3(-W / 2, H / 2, 0), "cream")
+	_box(room, "WallEast", Vector3(0.2, H, D), Vector3(W / 2, H / 2, 0), "cream")
 	# Supervisor's glass office in the north-east corner (blinds always closed).
 	_box(room, "SupGlassW", Vector3(0.08, H, 3.0), Vector3(W / 2 - 3.0, H / 2, -D / 2 + 1.5), "glass")
 	_box(room, "SupGlassS", Vector3(3.0, H, 0.08), Vector3(W / 2 - 1.5, H / 2, -D / 2 + 3.0), "glass")
@@ -239,7 +257,15 @@ func _build_room() -> void:
 	_label(room, "AGENCY CASE WALL", Vector3(0, 2.6, D / 2 - 0.12), 72, PI)
 	for i: int in 5:
 		var frame := _box(room, "Frame%d" % i, Vector3(0.9, 0.6, 0.04), Vector3(2.8 - i * 1.4, 1.8, D / 2 - 0.12), "wood", false)
-		_box(frame, "Paper", Vector3(0.8, 0.5, 0.01), Vector3(0, 0, -0.025), "offwhite", false)
+		(frame as MeshInstance3D).mesh = null  # A10: the framed model replaces the greybox
+		var fm := Toon.model("PROP_CaseFrame", 0.008)
+		fm.position = Vector3(0, -0.31, 0.02)
+		fm.rotation.y = PI
+		frame.add_child(fm)
+		var ribbon := _mesh_box(Vector3(0.3, 0.07, 0.01), "plant", Vector3(0.3, -0.27, -0.04))
+		ribbon.rotation.z = 0.35
+		frame.add_child(ribbon)
+		_wall_ribbons.append(ribbon)
 		var l := Label3D.new()
 		l.font_size = 24
 		l.pixel_size = 0.003
@@ -283,12 +309,22 @@ func _build_board_wall() -> void:
 			_pending_thumb = tex)
 	var zones: Array[String] = ["PEOPLE", "EVIDENCE", "TIMELINE"]
 	for i: int in 3:
-		_label(board, zones[i], Vector3(-3.33 + i * 3.33, 0.95, 0.05), 56)
+		# A07: paper header cards pinned to the cork.
+		_box(board, "Header%d" % i, Vector3(1.5, 0.24, 0.01), Vector3(-3.33 + i * 3.33, 0.95, 0.045), "offwhite", false)
+		_label(board, zones[i], Vector3(-3.33 + i * 3.33, 0.95, 0.052), 56)
+	# A07: dark wood frame around the cork.
+	var fw := InvestigationBoard.W
+	var fh := InvestigationBoard.H
+	for f: Array in [[Vector3(fw + 0.24, 0.12, 0.1), Vector3(0, fh / 2 + 0.06, 0.02)], [Vector3(fw + 0.24, 0.12, 0.1), Vector3(0, -fh / 2 - 0.06, 0.02)],
+			[Vector3(0.12, fh, 0.1), Vector3(-fw / 2 - 0.06, 0, 0.02)], [Vector3(0.12, fh, 0.1), Vector3(fw / 2 + 0.06, 0, 0.02)]]:
+		var fr := _box(board, "Frame", f[0], f[1], "darkwood", false)
+		(fr as MeshInstance3D).material_overlay = Toon.outline_material(0.01)
 	_box(board, "TimeRuler", Vector3(3.0, 0.06, 0.02), Vector3(3.33, -0.95, 0.05), "offwhite", false)
 
 
 func _build_island() -> void:
 	var island := _box(self, "CentralIsland", Vector3(3.0, 0.95, 1.4), Vector3(0, 0.475, 0), "wood")
+	_swap_visual(island, "PROP_Island", Vector3(0, -0.475, 0))
 	var folder_scene := load("res://assets/models/props/PROP_CaseFolder.glb") as PackedScene
 	for i: int in 6:
 		var f := CaseFolder.make(i, folder_scene.instantiate() as Node3D)
@@ -296,7 +332,27 @@ func _build_island() -> void:
 		f.rotation.y = [0.12, -0.2, 0.05, -0.08, 0.18, -0.15][i]
 		island.add_child(f)
 		_folders.append(f)
-	_label(island, "CASE FILES", Vector3(0, 0.3, 0.71), 48)
+	_label(island, "CASE FILES", Vector3(0, 0.3, 0.721), 48)
+	# A03: the angled "OPEN CASES" sign and the label maker that caused all this.
+	var sign := Node3D.new()
+	sign.name = "OpenCasesSign"
+	sign.position = Vector3(1.25, 0.6, 0.45)
+	sign.rotation = Vector3(-0.35, -0.3, 0)
+	sign.add_child(_mesh_box(Vector3(0.5, 0.22, 0.03), "darkwood", Vector3(0, 0, 0)))
+	sign.add_child(_mesh_box(Vector3(0.04, 0.24, 0.04), "darkwood", Vector3(0, -0.12, -0.05)))
+	var st := Label3D.new()
+	st.text = "OPEN CASES ➜"
+	st.font_size = 40
+	st.pixel_size = 0.0022
+	st.modulate = Palette.COLORS["gold"]
+	st.outline_size = 0
+	st.position = Vector3(0, 0, 0.017)
+	sign.add_child(st)
+	island.add_child(sign)
+	var lm := Toon.model("PROP_LabelMaker")
+	lm.position = Vector3(-1.3, 0.475, 0.5)
+	lm.rotation.y = 0.5
+	island.add_child(lm)
 
 
 func _build_desks() -> void:
@@ -311,16 +367,65 @@ func _build_desks() -> void:
 		root.name = d["id"]
 		root.position = d["pos"]
 		add_child(root)
-		_box(root, "Top", Vector3(1.6, 0.06, 0.8), Vector3(0, 0.75, 0), "wood")
-		_box(root, "Base", Vector3(1.5, 0.7, 0.7), Vector3(0, 0.37, -0.05), d["color"])
+		var top := _box(root, "Top", Vector3(1.6, 0.06, 0.8), Vector3(0, 0.75, 0), "wood")
+		var base := _box(root, "Base", Vector3(1.5, 0.7, 0.7), Vector3(0, 0.37, -0.05), d["color"])
+		_swap_visual(top, "PROP_Desk", Vector3(0, -0.75, 0))
+		_swap_visual(base, "", Vector3.ZERO)
+		# Role colour accent strip along the front edge (concept art), plus desk clutter.
+		root.add_child(_mesh_box(Vector3(1.6, 0.04, 0.012), d["color"], Vector3(0, 0.755, 0.405)))
+		var kb := Toon.model("PROP_Keyboard", 0.006)
+		kb.position = Vector3(0, 0.78, 0.12)
+		root.add_child(kb)
+		var lamp := Toon.model("PROP_DeskLamp")
+		lamp.position = Vector3(-0.6, 0.78, -0.15)
+		lamp.rotation.y = PI - 0.5
+		root.add_child(lamp)
+		var glow := OmniLight3D.new()
+		glow.name = "DeskLampLight"
+		glow.light_color = Color(1.0, 0.85, 0.6)
+		glow.light_energy = 0.7
+		glow.omni_range = 1.6
+		glow.position = Vector3(-0.45, 1.05, 0.0)
+		root.add_child(glow)
+		var plant := Toon.model("PROP_PlantSad" if d["role"] == Roles.FIELD else "PROP_PlantSucculent")
+		plant.position = Vector3(0.66, 0.78, 0.26)
+		root.add_child(plant)
 		var monitor := RoleDesk.new()
 		monitor.name = "Computer"
 		monitor.role = d["role"]
 		_desks.append(monitor)
 		monitor.position = Vector3(0, 1.0, -0.15)
-		_add_box_shape(monitor, Vector3(0.6, 0.4, 0.08), "charcoal")
+		var mcol := CollisionShape3D.new()
+		var msh := BoxShape3D.new()
+		msh.size = Vector3(0.6, 0.4, 0.08)
+		mcol.shape = msh
+		monitor.add_child(mcol)
+		var mvis := Toon.model("PROP_Monitor")
+		mvis.position = Vector3(0, -0.22, 0)
+		monitor.add_child(mvis)
+		var screen := MeshInstance3D.new()  # screen glow in the role colour
+		var quad := QuadMesh.new()
+		quad.size = Vector2(0.52, 0.3)
+		screen.mesh = quad
+		var sm := StandardMaterial3D.new()
+		sm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		sm.albedo_color = (Palette.COLORS[d["color"]] as Color).lerp(Color(0.1, 0.12, 0.2), 0.45)
+		screen.material_override = sm
+		screen.position = Vector3(0, -0.22 + 0.11 + 0.16, 0.046)
+		monitor.add_child(screen)
 		root.add_child(monitor)
-		_label(root, d["label"], Vector3(0, 0.45, 0.42), 36)
+		# Name plate on the desk (the desk model is open at the front, so the role name sits on the top).
+		var plate := _mesh_box(Vector3(0.42, 0.07, 0.03), "darkwood", Vector3(-0.3, 0.815, 0.3))
+		plate.rotation.x = -0.4
+		root.add_child(plate)
+		var pl := Label3D.new()
+		pl.text = d["label"]
+		pl.font_size = 24
+		pl.pixel_size = 0.0014
+		pl.modulate = Palette.COLORS["gold"]
+		pl.outline_size = 0
+		pl.position = Vector3(0, 0, 0.017)
+		plate.add_child(pl)
 		_add_chair(root, "Chair", Vector3(0, 0, 0.75), PI)
 
 
@@ -350,14 +455,7 @@ func _add_chair(parent: Node3D, n: String, pos: Vector3, rot_y: float) -> void:
 	seat_shape.shape = sh
 	seat_shape.position.y = 0.25
 	chair.add_child(seat_shape)
-	for part: Array in [[Vector3(0.5, 0.08, 0.5), Vector3(0, 0.46, 0), "charcoal"], [Vector3(0.5, 0.55, 0.08), Vector3(0, 0.78, 0.22), "charcoal"], [Vector3(0.06, 0.42, 0.06), Vector3(0, 0.21, 0), "offwhite"]]:
-		var m := MeshInstance3D.new()
-		var bm := BoxMesh.new()
-		bm.size = part[0]
-		m.mesh = bm
-		m.position = part[1]
-		m.material_override = Palette.mat(part[2])
-		chair.add_child(m)
+	chair.add_child(Toon.model("PROP_OfficeChair"))
 	var sp := Marker3D.new()
 	sp.name = "SeatPoint"
 	sp.position = Vector3(0, 0.05, 0.05)
@@ -366,7 +464,7 @@ func _add_chair(parent: Node3D, n: String, pos: Vector3, rot_y: float) -> void:
 	parent.add_child(chair)
 
 
-func _fixture(n: String, label: String, verb: String, lines: Array[String], pos: Vector3, size: Vector3, color: String, model: String = "") -> Fixture:
+func _fixture(n: String, label: String, verb: String, lines: Array[String], pos: Vector3, size: Vector3, color: String, model: String = "", model_scale: float = 1.6, rot_y: float = 0.0) -> Fixture:
 	var f := Fixture.new()
 	f.name = n
 	f.display_name = label
@@ -383,31 +481,35 @@ func _fixture(n: String, label: String, verb: String, lines: Array[String], pos:
 		col.position.y = size.y / 2
 		f.add_child(col)
 		var vis := (load(model) as PackedScene).instantiate() as Node3D
-		vis.scale = Vector3.ONE * 1.6
+		vis.scale = Vector3.ONE * model_scale
+		Toon.apply(vis, 0.012)
 		f.add_child(vis)
+	f.rotation.y = rot_y
 	add_child(f)
 	return f
 
 
 func _build_fixtures() -> void:
 	_fixture("Printer", "printer", "Use", ["The printer prints a cover page: 'WHY ARE YOU LIKE THIS'", "PC LOAD LETTER", "{name} prints a picture of a cat."],
-		Vector3(5.0, 0.5, -6.3), Vector3(0.8, 1.0, 0.7), "offwhite")
+		Vector3(5.0, 0.0, -6.3), Vector3(0.8, 1.0, 0.7), "offwhite", "res://assets/models/props/PROP_Printer.glb", 1.0)
 	_fixture("CoffeeMachine", "coffee machine", "Brew", ["{name} makes coffee. It is 40% coffee.", "The machine hisses menacingly.", "Decaf? In THIS economy?"],
-		Vector3(-9.4, 0.6, 6.2), Vector3(0.6, 1.2, 0.5), "charcoal")
+		Vector3(-9.4, 0.0, 6.2), Vector3(0.6, 1.3, 0.5), "charcoal", "res://assets/models/props/PROP_CoffeeMachine.glb", 1.0, PI / 2)
 	_fixture("Telephone", "telephone", "Pick up", ["Dial tone. Then distant kazoo music.", "'Is your refrigerator running?' Click.", "{name} orders 14 pizzas. To the wrong office."],
-		Vector3(-5.6, 0.78, 2.35), Vector3(0.3, 0.15, 0.3), "charcoal", "res://assets/models/props/PROP_DeskPhone.glb")
+		Vector3(-5.5, 0.78, 2.3), Vector3(0.3, 0.15, 0.3), "charcoal", "res://assets/models/props/PROP_DeskPhone.glb")
 	var wardrobe := Wardrobe.new()
 	wardrobe.name = "WardrobeMirror"
 	wardrobe.position = Vector3(-9.6, 1.0, -6.0)
 	_add_box_shape(wardrobe, Vector3(0.2, 2.0, 1.0), "mint")
-	var glass := _mesh_box(Vector3(0.02, 1.5, 0.7), "glass", Vector3(0.11, 0.1, 0))
-	wardrobe.add_child(glass)
+	_swap_visual(wardrobe, "PROP_StandingMirror", Vector3(0, -1.0, 0), PI / 2)
 	add_child(wardrobe)
-	_label(wardrobe, "WARDROBE", Vector3(0.12, 1.05, 0), 40, PI / 2)
+	var rack := Toon.model("PROP_CoatRack")
+	rack.position = Vector3(-9.45, 0, -4.9)
+	add_child(rack)
+	_label(wardrobe, "WARDROBE", Vector3(0.12, 1.12, 0), 40, PI / 2)
 	_fixture("SupervisorDoor", "Supervisor's door", "Knock on", ["INTERCOM: 'Go away, I'm in a meeting.'", "INTERCOM: 'Is it lunch? No? Then go away.'", "INTERCOM: 'Paper doesn't grow on trees.'"],
-		Vector3(W / 2 - 2.2, 1.0, -D / 2 + 3.05), Vector3(0.9, 2.0, 0.1), "wood")
+		Vector3(W / 2 - 2.2, 0.0, -D / 2 + 3.05), Vector3(1.0, 2.1, 0.1), "wood", "res://assets/models/props/PROP_Door.glb", 1.0)
 	_fixture("WaterCooler", "water cooler", "Gossip at", ["{name} hears that Dave is 'a lot'.", "Glug. Glug. Gossip."],
-		Vector3(9.4, 0.7, 6.2), Vector3(0.4, 1.4, 0.4), "blue")
+		Vector3(9.4, 0.0, 6.2), Vector3(0.4, 1.45, 0.4), "blue", "res://assets/models/props/PROP_WaterCooler.glb", 1.0, -PI / 2)
 
 
 func _build_phase5() -> void:
@@ -458,6 +560,135 @@ func _build_phase5() -> void:
 	_label(speaker_root, "SUPERVISOR", Vector3(0, -0.25, 0.07), 28)
 
 
+func _build_dressing() -> void:
+	## P6-06: set dressing from the concept art: logo wall, filing cabinets, plants, a waiting area,
+	## motivational posters, the wall countdown clock, baseboards, and the label maker's handiwork.
+	var dress := Node3D.new()
+	dress.name = "Dressing"
+	add_child(dress)
+	# Baseboards.
+	for b: Array in [[Vector3(W, 0.1, 0.03), Vector3(0, 0.05, -D / 2 + 0.115)], [Vector3(W, 0.1, 0.03), Vector3(0, 0.05, D / 2 - 0.115)],
+			[Vector3(0.03, 0.1, D), Vector3(-W / 2 + 0.115, 0.05, 0)], [Vector3(0.03, 0.1, D), Vector3(W / 2 - 0.115, 0.05, 0)]]:
+		dress.add_child(_mesh_box(b[0], "darkwood", b[1]))
+	# A02 logo wall on the east wall, between the CCTV and Archive doors.
+	var logo := Node3D.new()
+	logo.name = "LogoWall"
+	logo.position = Vector3(W / 2 - 0.11, 0, 1.0)
+	logo.rotation.y = -PI / 2
+	dress.add_child(logo)
+	logo.add_child(_mesh_box(Vector3(3.2, 2.3, 0.02), "navy", Vector3(0, 1.45, 0)))
+	var crest := Toon.model("PROP_BadgeCrest")
+	crest.position = Vector3(0, 1.3, 0.02)
+	logo.add_child(crest)
+	var title := Label3D.new()
+	title.text = "THE NOBODY AGENCY"
+	title.font_size = 96
+	title.pixel_size = 0.0045
+	title.modulate = Palette.COLORS["gold"]
+	title.outline_size = 0
+	title.position = Vector3(0, 1.0, 0.03)
+	logo.add_child(title)
+	var motto := Label3D.new()
+	motto.text = "Nobody knows the answer. Yet."
+	motto.font_size = 48
+	motto.pixel_size = 0.004
+	motto.modulate = Palette.COLORS["cream"]
+	motto.outline_size = 0
+	motto.position = Vector3(0, 0.72, 0.03)
+	logo.add_child(motto)
+	# A14 filing cabinets between the board and the printer, A11 countdown clock above them.
+	for x: float in [3.5, 4.05]:
+		var fc := _box(dress, "FilingCabinet", Vector3(0.5, 1.3, 0.6), Vector3(x, 0.65, -D / 2 + 0.42), "steel")
+		_swap_visual(fc, "PROP_FilingCabinet", Vector3(0, -0.65, 0))
+	var clock := Toon.model("PROP_WallClockLED")
+	clock.position = Vector3(3.8, 2.2, -D / 2 + 0.14)
+	dress.add_child(clock)
+	_clock_label = Label3D.new()
+	_clock_label.text = "--:--"
+	_clock_label.font_size = 120
+	_clock_label.pixel_size = 0.0035
+	_clock_label.modulate = Color(1.0, 0.15, 0.1)
+	_clock_label.outline_size = 0
+	_clock_label.shaded = false
+	_clock_label.position = Vector3(3.8, 2.33, -D / 2 + 0.192)
+	dress.add_child(_clock_label)
+	director.investigation_started.connect(func(seconds: float) -> void: _clock_end_ms = Time.get_ticks_msec() + int(seconds * 1000))
+	director.results_shown.connect(func(_r: Dictionary) -> void: _clock_end_ms = 0)
+	# A16 plants.
+	for spot: Vector3 in [Vector3(-9.35, 0, -3.95), Vector3(9.3, 0, 4.7), Vector3(9.3, 0, -3.3)]:
+		var plant := _box(dress, "FloorPlant", Vector3(0.45, 1.2, 0.45), spot + Vector3(0, 0.6, 0), "plant")
+		_swap_visual(plant, "PROP_PlantFloor", Vector3(0, -0.6, 0), randf() * TAU)
+	# A15 waiting area by the coffee machine.
+	for i: int in 2:
+		var ac := _box(dress, "Armchair%d" % i, Vector3(0.85, 0.8, 0.8), Vector3(-7.6 + i * 1.8, 0.4, 6.45), "navy")
+		_swap_visual(ac, "PROP_Armchair", Vector3(0, -0.4, 0), PI)
+	var table := _box(dress, "SideTable", Vector3(0.5, 0.55, 0.5), Vector3(-6.7, 0.275, 6.45), "darkwood")
+	_swap_visual(table, "PROP_SideTable", Vector3(0, -0.275, 0))
+	# Motivational posters (comedic details).
+	var posters: Array[Array] = [
+		["TEAMWORK", "Because Nobody\ncan do it alone.", "blue", Vector3(-W / 2 + 0.11, 1.7, -1.2), PI / 2],
+		["HANG IN THERE", "(the plant\ndid not)", "mint", Vector3(-W / 2 + 0.11, 1.7, 1.2), PI / 2],
+		["EVIDENCE", "There is no 'I' in\nevidence. There are two.", "coral", Vector3(-5.0, 1.75, D / 2 - 0.11), PI],
+		["SYNERGY", "We don't know\nwhat it means either.", "mustard", Vector3(5.0, 1.75, D / 2 - 0.11), PI],
+	]
+	for po: Array in posters:
+		var root := Node3D.new()
+		root.position = po[3]
+		root.rotation.y = po[4]
+		dress.add_child(root)
+		root.add_child(_mesh_box(Vector3(0.8, 1.05, 0.02), "darkwood", Vector3.ZERO))
+		root.add_child(_mesh_box(Vector3(0.7, 0.95, 0.01), po[2], Vector3(0, 0, 0.012)))
+		for t: Array in [[po[0], 36, Vector3(0, -0.15, 0.02)], [po[1], 20, Vector3(0, -0.32, 0.02)]]:
+			var l := Label3D.new()
+			l.text = t[0]
+			l.font_size = t[1]
+			l.pixel_size = 0.0025
+			l.modulate = Palette.COLORS["cream"] if t[1] == 36 else Palette.COLORS["charcoal"]
+			l.outline_size = 0
+			l.position = t[2]
+			root.add_child(l)
+		root.add_child(_mesh_box(Vector3(0.4, 0.34, 0.012), "cream", Vector3(0, 0.22, 0.014)))  # the "photo"
+	# Label maker chaos: someone labelled everything.
+	for tape: Array in [
+		["PRINTER (HAUNTED?)", Vector3(5.0, 0.98, -5.94), 0.0],
+		["WATER", Vector3(9.19, 1.0, 6.2), -PI / 2],
+		["ISLAND (NOT A REAL ISLAND)", Vector3(-0.9, 0.85, 0.722), 0.0],
+		["COAT", Vector3(-9.45, 1.3, -4.77), 0.0],
+		["DOOR", Vector3(-W / 2 + 0.2, 1.1, 3.0), PI / 2],
+		["WALL", Vector3(W / 2 - 0.11, 0.4, 2.2), -PI / 2],
+		["FLOOR", Vector3(0.0, 0.006, 1.2), 0.0],
+		["CLOCK", Vector3(3.8, 2.05, -D / 2 + 0.2), 0.0],
+	]:
+		_tape(dress, tape[0], tape[1], tape[2], tape[0] == "FLOOR")
+
+
+func _tape(parent: Node3D, text: String, pos: Vector3, rot_y: float, on_floor: bool = false) -> void:
+	var root := Node3D.new()
+	root.position = pos
+	root.rotation = Vector3(-PI / 2 if on_floor else 0.0, rot_y, 0)
+	parent.add_child(root)
+	var l := Label3D.new()
+	l.text = text
+	l.font_size = 22
+	l.pixel_size = 0.0018
+	l.modulate = Palette.COLORS["black"]
+	l.outline_size = 0
+	l.position.z = 0.004
+	root.add_child(l)
+	var w := 0.018 * text.length() + 0.04
+	root.add_child(_mesh_box(Vector3(w, 0.05, 0.004), "offwhite", Vector3.ZERO))
+
+
+func _process(_delta: float) -> void:
+	if _clock_label == null:
+		return
+	if _clock_end_ms > 0 and Session.state == Session.State.INVESTIGATION:
+		var left := maxi(0, (_clock_end_ms - Time.get_ticks_msec()) / 1000)
+		_clock_label.text = "%02d:%02d" % [left / 60, left % 60]
+	else:
+		_clock_label.text = "--:--" if (Time.get_ticks_msec() / 600) % 2 == 0 else "  :  "
+
+
 func _build_doors() -> void:
 	## Future rooms open off the side walls. For the slice they're locked doors with a sign.
 	var doors: Array[Array] = [
@@ -475,8 +706,7 @@ func _build_doors() -> void:
 		var inward: float = -signf(d[2])  # +x on the west wall, -x on the east wall
 		f.position = Vector3(d[2] + inward * 0.11, 1.05, d[3])
 		_add_box_shape(f, Vector3(0.06, 2.1, 1.0), "wood")
-		var knob := _mesh_sphere(0.04, "mustard", Vector3(inward * 0.05, -0.05, 0.38))
-		f.add_child(knob)
+		_swap_visual(f, "PROP_Door", Vector3(0, -1.05, 0), PI / 2 * inward)
 		add_child(f)
 		_label(f, d[1], Vector3(inward * 0.05, 1.25, 0), 40, PI / 2 * inward)
 
@@ -489,7 +719,7 @@ func _build_props() -> void:
 	var specs: Array[Array] = [
 		["Mug1", "coffee mug", Vector3(-6.4, 0.82, 2.4), "mug"],
 		["Mug2", "coffee mug", Vector3(6.3, 0.82, 2.3), "mug"],
-		["Mug3", "coffee mug", Vector3(-9.4, 1.27, 6.1), "mug"],
+		["Mug3", "coffee mug", Vector3(-6.7, 0.7, 6.45), "mug"],
 		["Stapler", "stapler", Vector3(-6.4, 0.82, -2.1), "stapler"],
 		["Duck", "rubber duck", Vector3(0.6, 1.0, 0.2), "duck"],
 		["PaperBall1", "paper ball", Vector3(5.7, 0.82, -2.1), "paper"],
@@ -502,28 +732,30 @@ func _build_props() -> void:
 		match s[3]:
 			"mug":
 				visual = mug_scene.instantiate() as Node3D
+				Toon.apply(visual, 0.006)
 				var cs := CylinderShape3D.new()
 				cs.radius = 0.05
 				cs.height = 0.1
 				shape = cs
 				visual.position.y = -0.05
 			"stapler":
-				visual = _mesh_box(Vector3(0.06, 0.05, 0.18), "coral")
+				visual = Toon.model("PROP_Stapler", 0.006)
+				visual.position.y = -0.025
 				var bs := BoxShape3D.new()
 				bs.size = Vector3(0.06, 0.05, 0.18)
 				shape = bs
 				mass = 0.5
 			"duck":
-				visual = Node3D.new()
-				visual.add_child(_mesh_sphere(0.09, "mustard", Vector3.ZERO))
-				visual.add_child(_mesh_sphere(0.055, "mustard", Vector3(0, 0.09, -0.05)))
-				visual.add_child(_mesh_box(Vector3(0.05, 0.02, 0.05), "coral", Vector3(0, 0.085, -0.11)))
+				visual = Toon.model("PROP_RubberDuck", 0.008)
+				visual.position.y = -0.1
+				visual.rotation.y = PI
 				var ss := SphereShape3D.new()
 				ss.radius = 0.1
 				shape = ss
 				mass = 0.15
 			_:
-				visual = _mesh_sphere(0.06, "offwhite", Vector3.ZERO)
+				visual = Toon.model("PROP_PaperBall", 0.006)
+				visual.position.y = -0.055
 				var ps := SphereShape3D.new()
 				ps.radius = 0.06
 				shape = ps
@@ -531,6 +763,19 @@ func _build_props() -> void:
 		var p := Prop.make(s[0], s[1], shape, visual, mass)
 		p.position = s[2]
 		root.add_child(p)
+
+
+## P6-02: keep a greybox body's collision, but replace its box mesh with a toon-shaded model ("" = hide it).
+func _swap_visual(body: Node3D, prop: String, offset: Vector3, rot_y: float = 0.0) -> void:
+	for c: Node in body.get_children():
+		if c is MeshInstance3D:
+			c.queue_free()
+	if prop.is_empty():
+		return
+	var vis := Toon.model(prop)
+	vis.position = offset
+	vis.rotation.y = rot_y
+	body.add_child(vis)
 
 
 func _mesh_box(size: Vector3, color: String, pos: Vector3 = Vector3.ZERO) -> MeshInstance3D:

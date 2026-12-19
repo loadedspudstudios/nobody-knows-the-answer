@@ -658,7 +658,7 @@ func _lobby_cover_page(peer: int) -> void:
 	var text: String = COVER_PAGES[_rng.randi_range(0, COVER_PAGES.size() - 1)]
 	var printer := _office().get_node("Printer") as Node3D
 	_inv().spawn_sheet({"title": "COVER PAGE", "text": text.trim_prefix("COVER PAGE\n"), "kind": "cover", "stamp": "", "eid": "", "role": "Printed by %s" % Net.display_name(peer)},
-		printer.global_position + Vector3(-0.1, 0.62, 0.5), Vector3(0, 0.5, 1.6))
+		printer.global_position + Vector3(0.0, 0.82, 0.5), Vector3(0, 0.5, 1.6))
 
 
 # --- P5-09: office ghosts ---------------------------------------------------------------------

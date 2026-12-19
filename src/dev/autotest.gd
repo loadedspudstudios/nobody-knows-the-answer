@@ -718,9 +718,32 @@ func _screenshot(prefix: String, args: Dictionary) -> void:
 		await _loop_shots(prefix)
 	if args.has("p5_shots"):
 		await _p5_shots(prefix)
+	if args.has("p6_shots"):
+		await _p6_shots(prefix)
 	if args.has("autotest"):
 		return
 	get_tree().quit()
+
+
+func _p6_shots(prefix: String) -> void:
+	## Phase 6 look: views from around the office (position, yaw, pitch).
+	var p := Player.find(get_tree(), multiplayer.get_unique_id())
+	p.request_release.rpc_id(1, Vector3.FORWARD, false)
+	var views: Array[Array] = [
+		["overview", Vector3(-8.8, 0.05, 6.0), -0.95, -0.18],
+		["east", Vector3(-1.0, 0.05, 3.5), -1.35, -0.05],
+		["board", Vector3(-2.0, 0.05, -1.5), 0.0, 0.05],
+		["desk", Vector3(-5.2, 0.05, 4.0), 0.45, -0.35],
+		["corner", Vector3(2.0, 0.05, -3.5), -0.9, 0.0],
+		["waiting", Vector3(-4.6, 0.05, 3.4), 2.2, -0.2],
+		["casewall", Vector3(0.0, 0.05, 2.5), PI, 0.0],
+	]
+	for v: Array in views:
+		p.global_position = v[1]
+		p.set("_yaw", v[2])
+		p.set("_pitch", v[3])
+		await _wait(0.5)
+		await _snap("%s_p6_%s.png" % [prefix, v[0]])
 
 
 func _p5_shots(prefix: String) -> void:
