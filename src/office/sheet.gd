@@ -50,6 +50,13 @@ static func find_last(tree: SceneTree) -> Sheet:
 func _ready() -> void:
 	super._ready()
 	add_to_group("sheets")
+	# P5-09: printed evidence is never replicated to office ghosts (late joiners). The filter runs when a
+	# peer connects, so a mid-case joiner never even receives the spawn.
+	var sync := get_node_or_null("Sync") as MultiplayerSynchronizer
+	if sync and multiplayer.is_server():
+		sync.add_visibility_filter(func(peer: int) -> bool:
+			var d := _director()
+			return d == null or not _ghost_now(d, peer))
 	if multiplayer.is_server() and data.has("vel"):
 		linear_velocity = data["vel"]
 	if DisplayServer.get_name() != "headless":
@@ -67,4 +74,20 @@ func _render() -> void:
 func get_prompt(player: Player) -> String:
 	if holder_id != 0 or player.is_holding():
 		return ""
+	var d := _director()
+	if d and d.is_ghost(player.peer_id):
+		return ""  # ghosts can't touch evidence
 	return "[E] Pick up %s" % display_name
+
+
+static func _ghost_now(d: Director, peer: int) -> bool:
+	## A peer still connecting mid-case is not in Net.players yet; treat it as a ghost too.
+	return d.is_ghost(peer) or (not Net.players.has(peer) and Session.state != Session.State.LOBBY and Session.state != Session.State.VOTE)
+
+
+## Called when ghosts return to the lobby (or for tests) so visibility is re-checked.
+static func refresh_visibility(tree: SceneTree) -> void:
+	for n: Node in tree.get_nodes_in_group("sheets"):
+		var sync := n.get_node_or_null("Sync") as MultiplayerSynchronizer
+		if sync:
+			sync.update_visibility()

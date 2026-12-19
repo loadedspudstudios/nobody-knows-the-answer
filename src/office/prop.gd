@@ -9,6 +9,10 @@ var display_name: String = "Thing"
 static var bounds: Vector2 = Vector2(9.7, 6.7)
 ## How far the prop's center sits above a surface it rests on (used by place()).
 var rest_height: float = 0.06
+## P5-07: a thunk when a thrown thing hits something (tracked from motion, so it works on every peer).
+var _last_pos: Vector3 = Vector3.ZERO
+var _last_speed: float = 0.0
+var _thunk_ready_ms: int = 0
 
 
 static func make(prop_name: String, label: String, shape: Shape3D, visual: Node3D, mass_kg: float) -> Prop:
@@ -40,14 +44,28 @@ func _ready() -> void:
 		freeze_mode = RigidBody3D.FREEZE_MODE_KINEMATIC
 
 
+func _director() -> Director:
+	var scene := get_tree().current_scene
+	return scene.get_node_or_null("Director") as Director if scene else null
+
+
 func get_prompt(player: Player) -> String:
 	if holder_id != 0 or player.is_holding():
 		return ""
+	var d := _director()
+	if d and d.is_ghost(player.peer_id):
+		return "[E] Possess %s" % display_name
 	return "[E] Pick up %s" % display_name
 
 
 func host_interact(player: Player) -> void:
 	if holder_id != 0 or _held_by(player.peer_id) != null:
+		return
+	var d := _director()
+	if d and d.is_ghost(player.peer_id):
+		var dist := d.distractions()
+		if dist:
+			dist.host_ghost_action(player.peer_id, "possess", get_path())
 		return
 	holder_id = player.peer_id
 	freeze_mode = RigidBody3D.FREEZE_MODE_KINEMATIC
@@ -80,7 +98,8 @@ func _rescue_if_lost() -> void:
 	angular_velocity = Vector3.ZERO
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
+	_listen_for_impact(delta)
 	# Held props don't collide (so the holder doesn't bump into them), on every peer.
 	collision_layer = 0 if holder_id != 0 else 1
 	if multiplayer.is_server() and holder_id == 0:
@@ -92,6 +111,16 @@ func _physics_process(_delta: float) -> void:
 		host_release(Vector3.DOWN, 0.5)
 		return
 	global_transform = holder.hold_point.global_transform
+
+
+func _listen_for_impact(delta: float) -> void:
+	var speed := (global_position - _last_pos).length() / maxf(delta, 0.001)
+	_last_pos = global_position
+	if holder_id == 0 and _last_speed > 3.0 and speed < _last_speed * 0.4 and Time.get_ticks_msec() >= _thunk_ready_ms \
+			and not (self is Sheet) and DisplayServer.get_name() != "headless":
+		_thunk_ready_ms = Time.get_ticks_msec() + 250
+		Sfx.play_at(self, "thunk", linear_to_db(clampf(_last_speed / 8.0, 0.2, 1.0)))
+	_last_speed = speed if speed < 50.0 else 0.0  # ignore teleports (rescues, spawns)
 
 
 func _held_by(peer_id: int) -> Prop:

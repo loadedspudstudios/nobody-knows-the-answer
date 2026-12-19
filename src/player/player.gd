@@ -29,6 +29,9 @@ var peer_id: int = 1
 var hold_point: Marker3D
 var seat: Seat = null
 var input_enabled: bool = true
+## P5-05: coffee makes you 10% faster for a while (set on every peer by Distractions).
+var speed_mult: float = 1.0
+var ghost: bool = false
 ## Dev/test hook: when non-zero, replaces keyboard movement (used by the headless autotest).
 var forced_input: Vector2 = Vector2.ZERO
 
@@ -78,9 +81,45 @@ func _ready() -> void:
 	add_child(_name_tag)
 	refresh_profile()
 	Net.roster_changed.connect(refresh_profile)
+	Session.state_changed.connect(func(_n: Session.State, _o: Session.State) -> void: refresh_ghost())
+	var d := _director()
+	if d:
+		d.roles_changed.connect(refresh_ghost)
+	refresh_ghost.call_deferred()
 	if is_local():
 		_build_camera()
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+func _director() -> Director:
+	var scene := get_tree().current_scene
+	return scene.get_node_or_null("Director") as Director if scene else null
+
+
+func _distractions() -> Distractions:
+	var scene := get_tree().current_scene
+	return scene.get_node_or_null("Distractions") as Distractions if scene else null
+
+
+## P5-09: late joiners are see-through office ghosts that walk through people, until the lobby.
+func refresh_ghost() -> void:
+	var d := _director()
+	var now_ghost := d != null and d.is_ghost(peer_id)
+	if now_ghost == ghost and is_inside_tree():
+		return
+	ghost = now_ghost
+	collision_layer = 0 if ghost else 1
+	if _visual:
+		_set_transparency(_visual, 0.65 if ghost else 0.0)
+	if _name_tag:
+		refresh_profile()
+
+
+func _set_transparency(n: Node, t: float) -> void:
+	if n is GeometryInstance3D:
+		(n as GeometryInstance3D).transparency = t
+	for c: Node in n.get_children():
+		_set_transparency(c, t)
 
 
 func is_local() -> bool:
@@ -98,7 +137,7 @@ func refresh_profile() -> void:
 	if not Net.players.has(peer_id):
 		return
 	var info: Dictionary = Net.players[peer_id]
-	_name_tag.text = info["name"]
+	_name_tag.text = str(info["name"]) + (" (ghost)" if ghost else "")
 	_name_tag.modulate = Palette.player_color(info["color"])
 	_name_tag.visible = not is_local()
 	apply_cosmetics(info["cosmetics"])
@@ -143,6 +182,15 @@ func _unhandled_input(event: InputEvent) -> void:
 			request_place.rpc_id(1, hit["position"], hit["normal"])
 		else:
 			request_release.rpc_id(1, aim_direction(), false)
+	elif event.is_action_pressed("special"):
+		if seat != null:
+			seat.request_spin.rpc_id(1)
+		elif ghost:
+			var target := _ghost_target()
+			if target:
+				_distractions().request_ghost_action.rpc_id(1, "rattle", target.get_path())
+	elif event.is_action_pressed("swap_role") and ghost:
+		_distractions().request_ghost_action.rpc_id(1, "flicker", NodePath())
 	elif event.is_action_pressed("ping"):
 		var hit := _raycast(30.0)
 		if not hit.is_empty():
@@ -160,6 +208,16 @@ func _try_interact() -> void:
 		request_interact.rpc_id(1, seat.get_path())
 	elif _focus != null:
 		request_interact.rpc_id(1, _focus.get_path())
+
+
+func _ghost_target() -> Node:
+	var hit := _raycast(6.0)
+	if hit.is_empty():
+		return null
+	var n: Node = hit["collider"]
+	while n != null and not n.has_method("host_interact"):
+		n = n.get_parent()
+	return n
 
 
 func looked_at_player() -> Player:
@@ -284,7 +342,7 @@ func _local_move(delta: float) -> void:
 	if forced_input != Vector2.ZERO:
 		input = forced_input
 	var dir := (Basis(Vector3.UP, _yaw) * Vector3(input.x, 0, input.y)).normalized()
-	var speed := RUN_SPEED if Input.is_action_pressed("run") else WALK_SPEED
+	var speed := (RUN_SPEED if Input.is_action_pressed("run") else WALK_SPEED) * speed_mult
 	var target := dir * speed
 	velocity.x = move_toward(velocity.x, target.x, ACCEL * delta)
 	velocity.z = move_toward(velocity.z, target.z, ACCEL * delta)

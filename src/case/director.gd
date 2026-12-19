@@ -90,6 +90,20 @@ func my_roles() -> Array:
 	return roles.get(multiplayer.get_unique_id(), [])
 
 
+## P5-09: a late joiner (arrived after the roles were handed out) is an office ghost until the lobby.
+## Works the same on every peer, because the roles dictionary and the session state are public.
+func is_ghost(peer: int) -> bool:
+	return Session.state != Session.State.LOBBY and Session.state != Session.State.VOTE and not roles.is_empty() and not roles.has(peer)
+
+
+func ghost_peers() -> Array:
+	return Net.players.keys().filter(func(p: int) -> bool: return is_ghost(p))
+
+
+func distractions() -> Distractions:
+	return get_parent().get_node_or_null("Distractions") as Distractions
+
+
 func summary_for(case_id: String) -> Dictionary:
 	for s: Dictionary in catalog:
 		if s["id"] == case_id:
@@ -107,6 +121,11 @@ func _on_player_added(id: int) -> void:
 	_c_claims.rpc_id(id, claims)
 	if not roles.is_empty():
 		_c_roles.rpc_id(id, roles)
+	if is_ghost(id):
+		_c_toast.rpc_id(id, "You arrived mid-case, so you're an office ghost until the team gets back to the lobby. You can hear everyone (they can't hear you). [E] possess a prop, [R] rattle furniture, [F] flicker a lamp.")
+		var dist := distractions()
+		if dist:
+			dist.host_sync_to(id)
 
 
 func _on_player_removed(id: int) -> void:
@@ -327,6 +346,9 @@ func _to_investigation() -> void:
 	_case_seconds = float(_t["investigation"]) if float(_t["investigation"]) > 0.0 else float(_current["timer_seconds"])
 	_deadline_ms = Time.get_ticks_msec() + int(_case_seconds * 1000)
 	_investigation().host_begin(_current, roles, _on_accusation)
+	var dist := distractions()
+	if dist:
+		dist.host_begin(float(_current["timer_seconds"]) if float(_t["investigation"]) <= 0.0 else _case_seconds)
 	_c_investigation.rpc(_case_seconds)
 
 

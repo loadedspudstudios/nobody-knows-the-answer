@@ -87,4 +87,7 @@ Status: **Needed** → **Scripted** (script written) → **Built** (glb in game)
 | B06 | Cosmetics expansion: pants ×3, shoes ×3, cowboy hat, beanie variants | C4 | Concept shows pants/shoes categories | Needed |
 | B07 | Phase 3.5 minigame props: print brush + lift cards, lab test kit, enhance-frame UI, map pins, warrant form + rubber stamp, Intel desk phone handset | P3B | Small props, mostly UI | Needed |
 | B09 | Case "photos" for the Exam and Enhance minigames: one staged Blender render per photo (wagon, dolly, shred strips, boat shoes, bar sink, autopsy sketch, backyard, office, lighthouse), spots placed to match each case's hotspot positions | P3B | Render from the same low-poly kit; 2 per case | Needed |
-| B08 | Distraction props: sprinkler heads, fire alarm, jammed-printer panel, coffee spill decal | Phase 5 | Needed for P5-02/P5-04 | Needed |
+| B08 | Distraction props: sprinkler heads, fire alarm bell, jammed-printer side panel (opens), coffee spill decal | Phase 5 | Needed for P5-02/P5-04; greybox stand-ins in the build now | Needed |
+| B10 | Supervisor intercom speaker (wall box with grille), EXIT sign, painted fire assembly point floor marking | Phase 5 | Greybox box + label and a green disc in the build now; speaker should bounce when it talks | Needed |
+| B11 | Office ghost look: translucent shader variant of the character, ghostly sheet-over-head cosmetic, possessed-prop glow | Phase 5 (P5-09) | Build uses plain transparency on the normal character | Needed |
+| B12 | Coffee steam and cup props: mug with lid for the "Caffeinated" hand pose, steam sprite | Phase 5 (P5-05) | Steam is sphere particles now | Needed |

@@ -20,6 +20,7 @@ Or just press F5 with one instance and use the menu: **Host an office**, then ru
 ## Controls
 WASD move · Shift run · Mouse look · E interact (sit, pick up, use) · LMB throw · Q place on the desk/floor you aim at (or drop) · Tab ping · Esc menu (Resume, Leave, Quit)
 Y / N vote on a proposed case · F offer a role swap (look at a teammate during the briefing) · Space skip the reveal (everyone must press it) and leave the results screen
+R spin your chair while seated · Office ghosts (joined mid-case): E possess a prop, R rattle the furniture you look at, F flicker the nearest lamp
 
 ## Things to try
 **The Investigation Board** (north wall): walk up and press E for the close-up. Click to pin the sheet you're holding, drag paper to move it, drag from a tack to another item to run string (Supports / Contradicts / Linked), right-click to unpin, cut a string or remove a note, N for a sticky note, R to read, wheel to zoom, WASD to pan, E or Esc to step back. The Lead stamps theory cards with 1 / 2 / 3. In the lobby the board is a doodle board.
@@ -28,9 +29,11 @@ Sit at every desk, throw the rubber duck at someone, knock on the Supervisor's d
 
 Phase 2 lobby loop: change your outfit at the wardrobe mirror, claim a role at a desk computer, open a case folder on the island and propose it, vote, watch the comic reveal, read the briefing (swap roles in the first 15 s), then investigate: press E at your own station (3 tools per role), print findings at the shared printer (4 sheets per role), pick up sheets and right-click to read them, and have the Lead file the accusation (Who + How + Why, hold the button for 3 s) before the case timer runs out. The newspaper shows what you got right and your score. Back in the office, the Case Wall shows the case. Cases 4 and 5 are locked until the agency has reputation; launch with `-- --unlock_all` to open every folder for playtests.
 
+**Distractions (Phase 5)**: during a case the Supervisor's intercom will name people. A jammed printer (red light) blocks every print until someone mashes E at it; a second person mashing with you halves the work, and a coffee makes it instant. When the phone rings, whoever answers hears a private call (sometimes a real tip-off); voices are muffled while you stand next to it. At 60% of the timer comes the Fire Drill: get to the green assembly point by the EXIT sign within 20 s or lose a sheet of paper. Coffee takes 5 s and keeps you caffeinated for 3 min. Join a game mid-case to try being an office ghost.
+
 ## Automated check
-`godot --headless -- --host --autotest --expect=4 --fast` and 3 × `godot --headless -- --join=127.0.0.1 --name=X --autotest --fast` → prints `AUTOTEST PASS`. The test covers movement, seats, props, pings, desk claims, cosmetics, a locked folder, a declined vote, two full cases (reveal, role swap, results, unanimous reveal skip) and checks that clients never receive case files or the solution before the results. `--fast` shortens the reveal, briefing, investigation and results timers.
+`godot --headless -- --host --autotest --expect=4 --fast` and 3 × `godot --headless -- --join=127.0.0.1 --name=X --autotest --fast` → prints `AUTOTEST PASS`. The test covers movement, seats, props, pings, desk claims, cosmetics, a locked folder, a declined vote, two full cases (reveal, role swap, results, unanimous reveal skip) and checks that clients never receive case files or the solution before the results. `--fast` shortens the reveal, briefing, investigation and results timers. Add `--ghost` to the host and start one more client with `--ghost` after the host log prints `ghost window` to test a mid-case office ghost (2 or 3 players; the office holds 4).
 
 Opus codec check: `godot --headless -s res://src/dev/voice_codec_check.gd` → `VOICE CODEC PASS`.
 
-Screenshots of every Phase 2 screen: `godot -- --host --screenshot=/tmp/shot --loop_shots`.
+Screenshots of every Phase 2 screen: `godot -- --host --screenshot=/tmp/shot --loop_shots`. Phase 5 distractions: `--p5_shots`.
