@@ -36,8 +36,12 @@ Eccentric shipping millionaire Reginald Vanderhoff vanished from his own 70th bi
   I was in the ballroom the entire night. I did not leave. Not even for a second. Why is everyone looking at me?
 - **[E03] Statement: Mr. Higgins**  
   I served drinks in the ballroom. I visited the wine cellar once, at 21:00, for champagne. My bag is heavy because I am carrying my dignity.
-- **[E16] Interview: Percy Vanderhoff (cracked)** · *hidden until unlocked by D1#2*  
+- **[E16] Interview: Percy Vanderhoff (cracked)** · *hidden until unlocked by D1#2, interview S1*  
   Okay, I went for a teeny boat ride. To clear my head. With Uncle Reginald. Who wanted to see an island. And stay on it. For a while. Of his own free will. Mostly.
+- **[E25] Interview: Cassandra Vanderhoff (rattled)** · *hidden until unlocked by interview S2*  
+  I stepped out to the terrace at 21:10 to take these shoes off. From there I saw a pastel sweater heading down the dock path with Reginald and his '70' party hat. I thought it was a surprise. It was.
+- **[E26] Interview: Mr. Higgins (rattled)** · *hidden until unlocked by interview S3*  
+  My bag held three bottles of the 1961 champagne. A retirement gift, to myself. While I was in the cellar at 21:00 I heard the yacht's engine start. The Golden Goose. Nobody had asked me to ready her.
 
 **Theory Cards** and **Accusation Form** are tools, not evidence.
 
@@ -206,6 +210,34 @@ Eccentric shipping millionaire Reginald Vanderhoff vanished from his own 70th bi
   - Boathouse → Gull Island: "Yacht 40 min each way. Leaving 21:25 and back by 23:30 fits."  
   - Ballroom → boathouse: "Walk 5 min."  
   - Front gate (catering van) → Gull Island: "The catering van can't drive on water. Impossible."  
+
+## Interrogation Room (Lead interviews 1 of 3 suspects; observer behind the glass sees the tells)
+
+Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on another question only bad cop adds 1. Stress 7+ = lawyer, interview over. Stress 4-6 after round 3 = crack.
+
+**Percy Vanderhoff** · cracks → E16 (Interview: Percy Vanderhoff (cracked)): "Fine! FINE. It was a boat. A small boat. A boat-ette."  
+- Round 1: sore = "Did you leave the ballroom tonight?" · tell: _He re-ties the sweater on his shoulders every time someone says 'leave'._  
+  lie: "Leave? The ballroom? Never. I was the ballroom. I was its heart." · calm: "I gave a toast. It was moving. People wept. Mostly from the punch."  
+- Round 2: sore = "Why are your clothes wet?" · tell: _He wiggles his damp boat shoes whenever anyone says 'wet'._  
+  lie: "Punch. It was punch. Salty punch. A coastal recipe." · calm: "Emails? I don't know how emails work. I have people for that."  
+- Round 3: sore = "Any debts we should know about?" · tell: _He goes pale at the word 'debt'. Paler than the sweater._  
+  lie: "Debts? I'm an entrepreneur. We don't have debts. We have 'runway'." · calm: "Uncle Reggie is a dear. Was. Is! Is a dear."  
+
+**Cassandra Vanderhoff** · cracks → E25 (Interview: Cassandra Vanderhoff (rattled)): "All right. I stepped out. I saw them go."  
+- Round 1: sore = "Did you leave the ballroom tonight?" · tell: _She lowers her sunglasses whenever someone asks if she left. Then puts them back._  
+  lie: "I didn't move. Not one sequin. Ask the sequins." · calm: "I was in the ballroom. Everyone saw me. I'm very hard to miss."  
+- Round 2: sore = "Who had the boathouse key?" · tell: _Her hand goes to her clutch whenever keys come up. Something jingles._  
+  lie: "Keys? I don't carry keys. I carry a small, empty purse." · calm: "This gown cost more than your car. It does not get wet."  
+- Round 3: sore = "Who inherits the fortune?" · tell: _She stiffens at the word 'inherit'. Everyone looks at her when they say it._  
+  lie: "I don't even know what's in the will. I've never read it. Twice." · calm: "Reginald and I were very happy. He liked boats. I liked shoes."  
+
+**Mr. Higgins** · cracks → E26 (Interview: Mr. Higgins (rattled)): "Very well. My bag. And the boat. In that order."  
+- Round 1: sore = "Where were you at 21:15?" · tell: _His eyebrows rise a millimetre whenever 21:00 comes up. For him, that's screaming._  
+  lie: "Serving drinks. In the ballroom. With great dignity and no detours." · calm: "Thirty-one years. I have never left a ballroom without permission."  
+- Round 2: sore = "Who had the boathouse key?" · tell: _He straightens his gloves whenever the boathouse comes up._  
+  lie: "The boathouse key is where it always is. I assume. I haven't looked. Tonight." · calm: "Butlers do not get wet, sir. It is in the contract."  
+- Round 3: sore = "How did Reginald treat you?" · tell: _His jaw sets whenever anyone asks how Reginald treated him._  
+  lie: "Mr. Vanderhoff is a fine employer. Thirty-one years. No raise. Fine employer." · calm: "I inherit nothing. I have made peace with that. Mostly."  
 
 ## Phone tip-offs (whoever answers hears one)
 

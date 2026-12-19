@@ -38,6 +38,13 @@ var _thumb_cache: Dictionary = {}  # wall index -> Texture2D
 func _ready() -> void:
 	add_to_group("office")
 	tree_exiting.connect(Audio.stop_music)
+	# Phase 10: the interview director and its screens (made in code, same name and order on every peer).
+	var iv := Interrogation.new()
+	iv.name = "Interrogation"
+	add_child(iv)
+	var iv_ui := InterviewUI.new()
+	iv_ui.name = "InterviewUI"
+	add_child(iv_ui)
 	_build_environment()
 	_build_room()
 	_build_board_wall()
@@ -301,10 +308,21 @@ func _build_room() -> void:
 			if i < gaps.size():
 				_box(room, "%sLintel%d" % [wn, i], Vector3(0.2, H - DOOR_H, DOOR_W), Vector3(side * W / 2, DOOR_H + (H - DOOR_H) / 2, gaps[i]), "cream")
 				from = gaps[i] + DOOR_W / 2
+	# P10-01: the Interrogation Room's one-way window cuts the upper west wall (it starts right on the wainscot line).
+	var gz0 := Interrogation.GLASS_Z - Interrogation.GLASS_W / 2
+	var gz1 := Interrogation.GLASS_Z + Interrogation.GLASS_W / 2
 	for w: Array in walls:
 		var sz: Vector3 = w[1]
 		var at: Vector3 = w[2]
-		_box(room, w[0], Vector3(sz.x, H - WAINSCOT, sz.z), at + Vector3(0, WAINSCOT + (H - WAINSCOT) / 2, 0), "cream")
+		var z0 := at.z - sz.z / 2
+		var z1 := at.z + sz.z / 2
+		if is_equal_approx(at.x, Interrogation.GLASS_X) and z0 < gz0 and z1 > gz1:
+			var gy1 := Interrogation.GLASS_Y1
+			_box(room, String(w[0]) + "A", Vector3(sz.x, H - WAINSCOT, gz0 - z0), Vector3(at.x, WAINSCOT + (H - WAINSCOT) / 2, (z0 + gz0) / 2), "cream")
+			_box(room, String(w[0]) + "B", Vector3(sz.x, H - WAINSCOT, z1 - gz1), Vector3(at.x, WAINSCOT + (H - WAINSCOT) / 2, (gz1 + z1) / 2), "cream")
+			_box(room, String(w[0]) + "Head", Vector3(sz.x, H - gy1, gz1 - gz0), Vector3(at.x, gy1 + (H - gy1) / 2, Interrogation.GLASS_Z), "cream")
+		else:
+			_box(room, w[0], Vector3(sz.x, H - WAINSCOT, sz.z), at + Vector3(0, WAINSCOT + (H - WAINSCOT) / 2, 0), "cream")
 		_box(room, String(w[0]) + "Low", Vector3(sz.x, WAINSCOT, sz.z), at + Vector3(0, WAINSCOT / 2, 0), "wainscot")
 	# The room shell never blocks the key light: only furniture, props and people cast shadows.
 	for n: Node in room.find_children("*", "MeshInstance3D", true, false):
@@ -565,7 +583,7 @@ func _build_fixtures() -> void:
 	_swap_visual(wardrobe, "PROP_StandingMirror", Vector3(0, -1.0, 0), PI / 2)
 	add_child(wardrobe)
 	var rack := Toon.model("PROP_CoatRack")
-	rack.position = Vector3(-9.45, 0, -4.9)
+	rack.position = Vector3(-9.45, 0, -3.8)  # P10: moved off the observation window
 	add_child(rack)
 	_label(wardrobe, "WARDROBE", Vector3(0.12, 1.12, 0), 40, PI / 2)
 	_fixture("SupervisorDoor", "Supervisor's door", "Knock on", ["INTERCOM: 'Go away, I'm in a meeting.'", "INTERCOM: 'Is it lunch? No? Then go away.'", "INTERCOM: 'Paper doesn't grow on trees.'"],
@@ -688,7 +706,7 @@ func _build_dressing() -> void:
 	director.investigation_started.connect(func(seconds: float) -> void: _clock_end_ms = Time.get_ticks_msec() + int(seconds * 1000))
 	director.results_shown.connect(func(_r: Dictionary) -> void: _clock_end_ms = 0)
 	# A16 plants.
-	for spot: Vector3 in [Vector3(-9.35, 0, -3.95), Vector3(9.3, 0, 4.7), Vector3(9.3, 0, -3.3)]:
+	for spot: Vector3 in [Vector3(-9.35, 0, 1.9), Vector3(9.3, 0, 4.7), Vector3(9.3, 0, -3.3)]:  # P10: the NW plant moved under "HANG IN THERE"
 		var plant := _box(dress, "FloorPlant", Vector3(0.45, 1.2, 0.45), spot + Vector3(0, 0.6, 0), "plant")
 		_swap_visual(plant, "PROP_PlantFloor", Vector3(0, -0.6, 0), randf() * TAU)
 	# A15 waiting area by the coffee machine.
@@ -726,7 +744,7 @@ func _build_dressing() -> void:
 		["PRINTER (HAUNTED?)", Vector3(5.0, 0.98, -5.94), 0.0],
 		["WATER", Vector3(9.19, 1.0, 6.2), -PI / 2],
 		["ISLAND (NOT A REAL ISLAND)", Vector3(-0.9, 0.85, 0.722), 0.0],
-		["COAT", Vector3(-9.45, 1.3, -4.77), 0.0],
+		["COAT", Vector3(-9.45, 1.3, -3.67), 0.0],
 		["DOOR", Vector3(-W / 2 + 0.2, 1.1, 3.0), PI / 2],
 		["WALL", Vector3(W / 2 - 0.11, 0.4, 2.2), -PI / 2],
 		["FLOOR", Vector3(0.0, 0.006, 1.2), 0.0],
@@ -773,6 +791,16 @@ func _build_doors() -> void:
 		room.rotation.y = 0.0 if side > 0 else PI
 		add_child(room)
 		Prop.extra_areas.append(room.global_bounds())
+	_build_observation_window()
+
+
+func _build_observation_window() -> void:
+	## P10-01/P10-04: one-way window between the office and Interrogation Room B. From the room it's a mirror;
+	## from the office it's dark tinted glass you can watch through, and tap (GlassWindow) to warn the Lead.
+	var gw := GlassWindow.new()
+	gw.name = "ObservationWindow"
+	gw.position = Vector3(Interrogation.GLASS_X, Interrogation.GLASS_Y0, Interrogation.GLASS_Z)
+	add_child(gw)
 
 
 func _build_props() -> void:

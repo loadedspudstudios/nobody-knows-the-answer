@@ -36,8 +36,12 @@ Mittens, an orange tabby of considerable size and zero loyalty, has vanished fro
   I was home all morning. I did NOT wash my car. Washing cars before 10 a.m. is a violation of HOA rule 14b, which I wrote, and which I love.
 - **[E03] Statement: Barb Kowalski**  
   I haven't seen Mittens in weeks. I certainly don't feed her. She's on a diet. I respect that. I respect the Hendersons. I respect diets.
-- **[E16] Interview: Kevin Pham (cracked)** · *hidden until unlocked by D1#2*  
+- **[E16] Interview: Kevin Pham (cracked)** · *hidden until unlocked by D1#2, interview S1*  
   Okay, FINE. I have a tree house. There's a cushion in it. And tuna. The tuna is for ME. I am a growing boy. The cushion is also for me. I like orange cushions. That meow you heard was also me.
+- **[E25] Interview: Dennis Trout (rattled)** · *hidden until unlocked by interview S2*  
+  Fine. I washed my car at 07:30. A violation. While I was rinsing, a red wagon rolled past toward the Pham backyard. It meowed. That's a noise violation. I wrote it down.
+- **[E26] Interview: Barb Kowalski (rattled)** · *hidden until unlocked by interview S3*  
+  I DO feed Mittens. Every morning at 7:30. This morning she never came. At 7:40 that boy went past with his wagon and a can opener round his neck. Mittens followed the tuna. They always follow the tuna.
 
 **Theory Cards** and **Accusation Form** are tools, not evidence.
 
@@ -208,6 +212,34 @@ Mittens, an orange tabby of considerable size and zero loyalty, has vanished fro
   - Hendersons' hedge → Pham tree house: "Walk 1 min. Wagon 2 min (with a cat in it, 3)."  
   - Pham house → end of paper route 3: "Bike 15 min. Starting 07:00, the route should be done by 07:15, not 09:15."  
   - Trout house → Sudsy's Car Wash: "Drive 6 min. Left 07:38, there by 07:44. The 07:45 loyalty swipe checks out."  
+
+## Interrogation Room (Lead interviews 1 of 3 suspects; observer behind the glass sees the tells)
+
+Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on another question only bad cop adds 1. Stress 7+ = lawyer, interview over. Stress 4-6 after round 3 = crack.
+
+**Kevin Pham** · cracks → E16 (Interview: Kevin Pham (cracked)): "OKAY. Fine. But for the record, she LIKES the tree house."  
+- Round 1: sore = "What route did you take this morning?" · tell: _He tightens his helmet strap whenever someone asks about his route._  
+  lie: "Normal route. Very normal. Professional. I definitely went past houses." · calm: "I was delivering papers. I'm a professional. Here's my card."  
+- Round 2: sore = "Why was a wagon meowing?" · tell: _He looks at his wagon every time someone says 'meow'._  
+  lie: "That was me. I meow. When I deliver. It's my brand." · calm: "Tuna is a normal food. For growing boys. Lots of tuna."  
+- Round 3: sore = "Who wants the reward?" · tell: _His eyes light up whenever someone says 'reward'._  
+  lie: "Reward? There's a reward? How much? I mean, how sad." · calm: "Mittens is a nice cat. I'm a nice finder. We're very nice."  
+
+**Dennis Trout** · cracks → E25 (Interview: Dennis Trout (rattled)): "Fine. I washed the car. And I saw a violation."  
+- Round 1: sore = "Where were you at 07:40?" · tell: _He blows his whistle a little whenever 07:40 comes up. Nervous habit._  
+  lie: "Indoors. Reading the rulebook. Out loud. To myself." · calm: "I was home. As the HOA requires."  
+- Round 2: sore = "Why was a wagon meowing?" · tell: _He clicks his pen whenever the wagon comes up. He wants to write it a ticket._  
+  lie: "Didn't see a wagon. Didn't hear a wagon. Wagons are rule 31." · calm: "I don't buy tuna. Tuna is a smell violation."  
+- Round 3: sore = "Does Mittens bother you?" · tell: _His knuckles go white on the clipboard whenever anyone asks if Mittens bothers him._  
+  lie: "Bother me? She sleeps on my car. Every day. It's fine. It's FINE." · calm: "Rewards are an HOA matter. Forms are required."  
+
+**Barb Kowalski** · cracks → E26 (Interview: Barb Kowalski (rattled)): "All right. I feed her. Every morning. Except today."  
+- Round 1: sore = "When did you last see Mittens?" · tell: _Her cat earrings jingle whenever someone asks when she last saw Mittens._  
+  lie: "Weeks. Months. Who's Mittens? Never heard of her. Lovely cat." · calm: "I was in my garden. Gardening. Not cat-related."  
+- Round 2: sore = "Who buys that tuna?" · tell: _She clutches her cat tote whenever tuna is mentioned. It clinks._  
+  lie: "Tuna? I'm a vegetarian. Since this morning." · calm: "My backyard has tomatoes. And no cats. Usually."  
+- Round 3: sore = "Have you ever wanted a cat?" · tell: _She smiles sadly at the word 'cat'. Very sadly._  
+  lie: "I'm not a cat lady. I'm a lady who has cat things. Big difference." · calm: "Rewards are vulgar. Although $50 is $50."  
 
 ## Phone tip-offs (whoever answers hears one)
 

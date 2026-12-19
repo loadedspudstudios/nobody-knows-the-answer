@@ -56,7 +56,9 @@
     { "id": "E19", "role": "intel", "tool": "access_logs", "kind": "match", "title": "MATCH: pass V-07 inside 23:10 to 23:55", "hidden": true, "body": "Pass scanner: V-07 IN at 23:10, OUT at 23:55.\nThe gates were locked at 22:00. Marty's pass spent 45 minutes inside a closed fair.", "timestamp": "23:10" },
     { "id": "E20", "role": "intel", "tool": "money_records", "kind": "record", "title": "Pie-Oneer pre-sale ledger", "hidden": true, "body": "212 slices of 'Champion Pumpkin Pie' pre-sold at $9 each: $1,908. Delivery: Saturday, right after judging. Customer note: 'Is it really made from the winner?' Reply: 'Trust me.'" },
     { "id": "E21", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness follow-up: Lou, night janitor", "hidden": true, "body": "Now you mention it, he had an apron on. Pie-colored. And he was humming that jingle. 'Pie-Oneer, the pie is here.'", "timestamp": "23:30" },
-    { "id": "E22", "role": "field", "tool": "scene_photos", "kind": "photo", "title": "Enhanced: food court stall 7", "hidden": true, "body": "ENHANCED. Stall 7's back flap is open. Inside, a huge round orange shape under a blue tarp, and a sign: 'COMING SOON: CHAMPION PIE'." }
+    { "id": "E22", "role": "field", "tool": "scene_photos", "kind": "photo", "title": "Enhanced: food court stall 7", "hidden": true, "body": "ENHANCED. Stall 7's back flap is open. Inside, a huge round orange shape under a blue tarp, and a sign: 'COMING SOON: CHAMPION PIE'." },
+    { "id": "E23", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Gordon Pike (rattled)", "hidden": true, "body": "Fine! I drove past the fair at 23:15 to glare at Bertha through the fence. I didn't get out. But I saw a little light bobbing around the food court, and somebody humming a pie jingle." },
+    { "id": "E24", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Wendy Hale (rattled)", "hidden": true, "body": "I was asleep in the guard booth from about 22:50 to 00:40. When I woke up, the food court gate was propped open with a pie tin. I closed it and said nothing. I'm saying something now." }
   ],
   "contradictions": [
     { "a": "E03", "b": "E04", "kind": "lie", "note": "Marty says he never came back; his pass scanned in at 23:10." },
@@ -162,5 +164,33 @@
         { "label": "Pike farm → fairgrounds", "reply": "Drive 25 min. A 14-minute call from home at 22:30 leaves no way to be here by 23:10." },
         { "label": "Security booth → podium", "reply": "Walk 4 min. Asleep: never." }
       ] }
-  ]
+  ],
+  "rooms": ["interrogation"],
+  "interrogation": {
+    "questions": [
+      ["Where were you after the gates locked at 22:00?", "Who can vouch for you tonight?", "When did you last see Big Bertha?"],
+      ["Explain the dolly tracks to the food court.", "Why was a blue tarp involved?", "Tell me about pass V-07."],
+      ["Who wins if Bertha disappears?", "How's business lately?", "Any grudge against the Fair Board?"]
+    ],
+    "suspects": {
+      "S1": { "crack": "E23", "crack_line": "Alright! I drove past. I'll tell you what I saw.",
+      "rounds": [
+        {"sore": 0, "tell": "He tugs his mustache every time anyone says '22:00'.", "lie": "Home. Kitchen. Phone. Wife. All very boring and very far from the fair.", "calm": "I called the hotline, I complained, I went to bed angry. Standard Friday."},
+        {"sore": 1, "tell": "He goes red at the word 'tarp'. He owns a lot of tarps.", "lie": "Tarps? Never heard of them. What's a tarp.", "calm": "I grow pumpkins. I don't push them around food courts."},
+        {"sore": 0, "tell": "His squint gets tighter whenever anyone mentions winning.", "lie": "Win? Me? I've made peace with second place. Four times. Peacefully.", "calm": "The Fair Board is fine. The judges are the problem. Write that down."}
+      ] },
+      "S2": { "crack": "E24", "crack_line": "Okay. I wasn't exactly... awake. Let me explain.",
+      "rounds": [
+        {"sore": 1, "tell": "She yawns mid-sentence whenever anyone asks who saw her.", "lie": "Lots of people saw me. The moon. Several moths. I was extremely visible.", "calm": "I patrolled every hour on the hour. It's on my clipboard. In my handwriting."},
+        {"sore": 2, "tell": "She glances at her empty scanner log whenever passes come up.", "lie": "The scanner beeps all night. I check every beep. Personally. With my eyes open.", "calm": "Security doesn't do dollies. Or tarps. We do flashlights."},
+        {"sore": 2, "tell": "She flinches when the Fair Board is mentioned. She's on her last warning.", "lie": "Love the Fair Board. Big fan. Please don't call them.", "calm": "I don't care who wins. I care about my pension."}
+      ] },
+      "S3": { "crack": "E14", "crack_line": "Okay! OKAY. Turn the camera off. ...It's not off, is it.",
+      "rounds": [
+        {"sore": 0, "tell": "He brushes flour off his apron whenever after 22:00 comes up. There's a lot of flour.", "lie": "Home! Baking. I mean sleeping. Sleep-baking. It's a condition.", "calm": "I closed at 20:00. My stall has a sign. The sign says CLOSED."},
+        {"sore": 0, "tell": "His eyes dart to his hands whenever the dolly comes up. Pumpkin-orange fingernails.", "lie": "Every vendor has a dolly. Dollies are like ducks. Everywhere, and nobody asks questions.", "calm": "V-07 was in my apron. My apron was on me. I was at home. Very simple."},
+        {"sore": 0, "tell": "He smiles too wide whenever anyone says 'winner', like he's selling something.", "lie": "Bertha's gone? Tragic. Truly. Anyway, pre-orders are open.", "calm": "Business is fine. Pies are fine. Everything is fine."}
+      ] }
+    }
+  }
 }

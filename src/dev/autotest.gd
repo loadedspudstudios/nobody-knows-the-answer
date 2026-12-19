@@ -200,7 +200,8 @@ func _run_host_loop() -> void:
 	var viewers_ok := true
 	for r: Node in get_tree().get_nodes_in_group("side_rooms"):
 		var sr := r as SideRoom
-		rooms_ok = rooms_ok and not sr.door.open and not sr.host_may_open(Player.find(get_tree(), 1))
+		var listed: bool = sr.id in d.host_case_rooms()  # P10: every case opens the Interrogation Room
+		rooms_ok = rooms_ok and (listed or not sr.door.open) and sr.host_may_open(Player.find(get_tree(), 1)) == listed
 		for peer: int in sr.host_viewers():
 			viewers_ok = viewers_ok and sr.role in d.roles.get(peer, []) and not d.is_ghost(peer)
 	_host_checks["side_rooms_locked_for_roomless_case"] = rooms_ok
@@ -265,6 +266,7 @@ func _run_host_loop() -> void:
 	_host_checks["unanimous_skip_to_briefing"] = await _await_state(Session.State.BRIEFING, 0.25 * Net.players.size() + 0.25)
 	await _await_state(Session.State.INVESTIGATION, 6.0)
 	_host_checks["case_start_wipes_doodles"] = board.items.is_empty() and not board.doodle
+	await _host_interrogation_checks(inv, d)
 	# P4-09: one key link on the board (case 001: E03 contradicts E04) is worth 5 points.
 	var k1 := _pin_test(inv, 1, "E03", "", Vector2(-3.0, 0.2))
 	var k2 := _pin_test(inv, 1, "E04", "23:10", Vector2(0.0, 0.2))
@@ -502,6 +504,8 @@ func _tell_clients_loop() -> void:
 		_investigations += 1
 		if _investigations == 1:
 			_client_investigate()
+		elif _investigations == 2:
+			_client_interrogation(lane)
 		var hat2: Dictionary = Net.players[me]["cosmetics"].duplicate()
 		hat2["hat"] = 0
 		d.request_cosmetics.rpc_id(1, hat2)
@@ -540,6 +544,27 @@ func _tell_clients_loop() -> void:
 			_lr["board_cleared_on_return"] = bd.items.is_empty() and bd.strings.is_empty()
 			_log("loop report: %s" % _lr)
 			_loop_report.rpc_id(1, _lr))
+
+
+func _client_interrogation(lane: int) -> void:
+	## P10-04 from a client: lane 1 watches through the one-way window, everyone else stays away from it.
+	var iv := get_tree().current_scene.get_node("Interrogation") as Interrogation
+	var me := Player.find(get_tree(), multiplayer.get_unique_id())
+	_lr["never_got_lead_interview_view"] = true
+	_lr["observer_view_only_at_glass"] = true
+	iv.lead_view_changed.connect(func(v: Dictionary) -> void:
+		if not v.is_empty():
+			_lr["never_got_lead_interview_view"] = false)
+	iv.observer_view_changed.connect(func(v: Dictionary) -> void:
+		if not v.is_empty() and not Interrogation.at_glass(me.global_position):
+			_lr["observer_view_only_at_glass"] = false
+		if str(v.get("tell", "")) != "":
+			_lr["observer_saw_tell_and_stress"] = v.has("stress"))
+	if lane == 1:
+		_lr["observer_saw_tell_and_stress"] = false
+		me.global_position = Vector3(Interrogation.GLASS_X + 0.8, 0.05, Interrogation.GLASS_Z)
+	elif me.global_position.x < -7.5:
+		me.global_position = Vector3(0, 0.05, 4.0)
 
 
 var _investigations: int = 0
@@ -816,6 +841,53 @@ func _p6_shots(prefix: String) -> void:
 		p.set("_pitch", v[3])
 		await _wait(0.6)
 		await _snap("%s_p9_%s.png" % [prefix, v[0]])
+	await _p10_shots(prefix, p)
+
+
+func _p10_shots(prefix: String, p: Player) -> void:
+	## Phase 10 look: a staged interview (local only, nothing goes over the network).
+	var iv := get_tree().current_scene.get_node("Interrogation") as Interrogation
+	var inv := get_tree().current_scene.get_node("Investigation") as Investigation
+	var room: SideRoom = get_tree().get_nodes_in_group("side_rooms").filter(func(r: Node) -> bool: return (r as SideRoom).id == "interrogation").front()
+	inv.suspects = ["Gordon Pike", "Wendy Hale", "Marty Bloom"]
+	iv._c_public(2, true, 1)
+	room.door.host_set_open(false)
+	await _wait(0.8)
+	var t := SideRoom.IV_TABLE
+	var shots: Array[Array] = [
+		["onair", Vector3(-6.4, 0.05, -2.9), PI / 2, 0.02],
+		["glass", Vector3(-8.6, 0.05, -4.3), PI / 2 - 0.12, -0.1],
+	]
+	for v: Array in shots:
+		p.global_position = v[1]
+		p.set("_yaw", v[2])
+		p.set("_pitch", v[3])
+		await _wait(0.6)
+		if v[0] == "glass":
+			iv._c_observer({"name": "Marty Bloom", "phase": "question", "round": 1, "rounds": 3, "stress": 4, "lawyer_at": 7, "crack_at": 4,
+				"result": "", "tell": "His eyes dart to his hands whenever the dolly comes up. Pumpkin-orange fingernails.", "stance": "Say nothing", "last": [], "lead": "Josh"})
+			await _wait(0.3)
+		await _snap("%s_p10_%s.png" % [prefix, v[0]])
+	iv._c_observer({})
+	room.door.host_set_open(true)
+	await _wait(0.8)
+	var inside: Array[Array] = [["room", Vector3(0.9, 0.05, 2.0), Vector3(t.x + 0.5, 0.8, t.z - 0.2)], ["mirror", Vector3(5.4, 0.05, -0.6), Vector3(0.0, 1.4, 1.6)]]
+	for v: Array in inside:
+		var at := room.to_global(v[1])
+		var look := room.to_global(v[2]) - (at + Vector3(0, 1.6, 0))
+		p.global_position = at
+		p.set("_yaw", atan2(-look.x, -look.z))
+		p.set("_pitch", atan2(look.y, Vector2(look.x, look.z).length()))
+		await _wait(0.6)
+		await _snap("%s_p10_%s.png" % [prefix, v[0]])
+	iv._c_lead({"phase": "question", "round": 1, "rounds": 3, "name": "Marty Bloom", "stance": "Say nothing", "result": "", "open": true, "can_print": false,
+		"choices": ["Explain the dolly tracks to the food court.", "Why was a blue tarp involved?", "Tell me about pass V-07."],
+		"log": [{"who": "LEAD", "stance": "Say nothing", "text": "Where were you after the gates locked at 22:00?"},
+			{"who": "SUSPECT", "text": "Home! Baking. I mean sleeping. Sleep-baking. It's a condition."}]})
+	await _wait(0.5)
+	await _snap("%s_p10_lead_ui.png" % prefix)
+	(get_tree().current_scene.get_node("InterviewUI") as InterviewUI).close()
+	iv._c_public(-1, false, 0)
 
 
 func _perf_report() -> void:
@@ -1171,6 +1243,60 @@ func _host_distraction_checks(inv: Investigation, d: Director) -> void:
 	_host_checks["stations_unlock_after_drill"] = not dist.stations_locked()
 	me.global_position = home  # back within reach of the board for the later checks
 	await _wait(0.5)
+
+
+func _host_interrogation_checks(inv: Investigation, d: Director) -> void:
+	## Phase 10 (case 001, host is the Lead): one interview, observer behind the glass, crack unlocks a hidden
+	## Lead statement, transcript costs 1 paper, and the script's tells only ever reach teammates at the glass.
+	var iv := get_tree().current_scene.get_node("Interrogation") as Interrogation
+	var room: SideRoom = get_tree().get_nodes_in_group("side_rooms").filter(func(r: Node) -> bool: return (r as SideRoom).id == "interrogation").front()
+	_host_checks["interrogation_room_open_for_case"] = room.host_may_open(Player.find(get_tree(), 1))
+	d._deadline_ms += 20000  # the --fast case timer is short; keep it running through the interview
+	var t := 0.0
+	while iv.host_observers().is_empty() and t < 6.0 and Net.players.size() > 1:
+		await _wait(0.2)
+		t += 0.2
+	var me := Player.find(get_tree(), 1)
+	me.global_position = room.to_global(SideRoom.IV_TABLE + Vector3(-1.3, 0.05, -0.6))
+	await _wait(0.3)
+	var lead_ok: bool = Roles.LEAD in d.roles.get(1, [])
+	for peer: int in Net.players:
+		if peer != 1:
+			iv.host_open(peer)  # not the Lead (and not in the room): refused
+	iv.host_open(1)
+	_host_checks["interview_opens_for_lead_only"] = lead_ok and iv.lead_view.get("phase", "") == "pick" and iv.lead_views_sent.keys() == [1]
+	var tapped := [false]
+	iv.glass_tapped.connect(func(_n: String) -> void: tapped[0] = true, CONNECT_ONE_SHOT)
+	var culprit := -1
+	for i: int in (d._current["suspects"] as Array).size():
+		if d._current["suspects"][i]["id"] == d._current["solution"]["who"]:
+			culprit = i
+	iv.request_pick(culprit)
+	await _wait(0.4)
+	_host_checks["suspect_stand_in_seated"] = room.stand_in.visible and iv.on_air
+	for r: int in Interrogation.ROUNDS:
+		iv.request_stance(2)  # say nothing: +2 on the sore question each round = 6, cracks without a lawyer
+		iv.request_question(iv.host_round_sore())
+		await _wait(0.35)
+	var crack := iv.host_debug_crack_id(culprit)
+	_host_checks["interview_crack_unlocks_hidden_statement"] = iv.host_result() == "cracked" and crack in inv.unlocked_ids() and (inv.sent_ids.get(1, []) as Array).has(crack)
+	iv.request_pick(0)
+	_host_checks["one_interview_per_case"] = iv.lead_view.get("phase", "") == "done"
+	var obs: Array = iv.tells_sent.keys()
+	var tells_ok := not obs.is_empty() or Net.players.size() == 1
+	for peer: int in obs:
+		tells_ok = tells_ok and peer != 1 and not d.is_ghost(peer) and not (d.roles.get(peer, []) as Array).is_empty()
+	_host_checks["tells_only_to_teammates_at_glass"] = tells_ok and iv.lead_views_sent.keys() == [1]
+	if not obs.is_empty():
+		iv.host_tap(obs[0])
+		await _wait(0.2)
+		_host_checks["glass_tap_reaches_lead"] = tapped[0]
+	var before := int(inv.paper[Roles.LEAD])
+	iv.request_print_transcript()
+	iv.request_print_transcript()
+	await _wait(0.2)
+	_host_checks["transcript_costs_one_paper_once"] = int(inv.paper[Roles.LEAD]) == before - 1 and before > 0
+	me.global_position = Vector3(0, 0.05, 3.5)
 
 
 func _host_ghost_checks(inv: Investigation, d: Director) -> void:

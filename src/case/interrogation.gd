@@ -1,0 +1,353 @@
+class_name Interrogation
+extends Node
+## Phase 10: the Interrogation Room interview (docs/03_Development_Phases.md, P10-02 to P10-05).
+##
+## One interview per case. The Lead sits down in Interrogation Room B, picks 1 of 3 suspects, then plays 3 rounds:
+## a stance (good cop / bad cop / say nothing), then 1 of 3 questions. Each suspect has one sore question per round.
+## Hitting it raises stress (how much depends on the stance); too much stress and they lawyer up, just enough after
+## round 3 and they crack, which unlocks a hidden Lead statement through the normal Investigation unlock path.
+##
+## Host-authoritative and private (CLAUDE.md): the script (sore questions, tells, cracks) never leaves the host.
+## - The Lead gets only question labels and the suspect's replies.
+## - A teammate behind the one-way glass (office side) gets the tell for the round and the stress meter, on their
+##   client only, and can tap the glass to warn the Lead.
+## - Ghosts get nothing. Everyone sees only which suspect is in the chair (suspect names are public anyway).
+
+signal lead_view_changed(view: Dictionary)
+signal observer_view_changed(view: Dictionary)
+signal public_changed
+signal glass_tapped(from_name: String)
+
+const STANCES: Array[String] = ["Good cop", "Bad cop", "Say nothing"]
+const SORE_STRESS: Array[int] = [1, 3, 2]  # by stance, when the question hits the sore spot
+const OTHER_STRESS: Array[int] = [0, 1, 0]  # by stance, any other question
+const LAWYER_AT: int = 7
+const CRACK_AT: int = 4
+const ROUNDS: int = 3
+const TAP_COOLDOWN_MS: int = 2500
+## The one-way window in the office's west wall, next to the Interrogation door (world space).
+const GLASS_X: float = -10.0
+const GLASS_Z: float = -4.6
+const GLASS_W: float = 1.3
+const GLASS_Y0: float = 1.0
+const GLASS_Y1: float = 2.1
+const LAWYER_LINE: String = "I'd like to speak to my lawyer now. Interview over."
+const CLAM_LINE: String = "I've said all I'm going to say. Can I go?"
+
+# --- public (every peer) ---
+var suspect_index: int = -1  # who is in the chair, or -1
+var on_air: bool = false
+var talk_seq: int = 0  # bumps each time the suspect answers (for the talk animation)
+# --- this peer's private views ---
+var lead_view: Dictionary = {}
+var observer_view: Dictionary = {}
+
+# --- host only ---
+var tells_sent: Dictionary = {}  # peer -> count (autotest privacy check)
+var lead_views_sent: Dictionary = {}  # peer -> count (autotest privacy check)
+var _case: Dictionary = {}
+var _script: Dictionary = {}
+var _roles: Dictionary = {}
+var _iv: Dictionary = {}  # {peer, sid, index, name, round, stance, stress, log, phase, result}
+var _observers: Dictionary = {}  # peer -> true while fed
+var _tap_ms: int = 0
+var _printed: bool = false
+var _scan_t: float = 0.0
+
+
+static func at_glass(world: Vector3) -> bool:
+	## Standing in the office, close enough to the one-way window to watch.
+	return world.x > GLASS_X + 0.1 and world.x < GLASS_X + 2.0 and absf(world.z - GLASS_Z) < GLASS_W / 2 + 0.8
+
+
+func _director() -> Director:
+	return get_parent().get_node("Director") as Director
+
+
+func _inv() -> Investigation:
+	return get_parent().get_node("Investigation") as Investigation
+
+
+func _room() -> SideRoom:
+	for r: Node in get_tree().get_nodes_in_group("side_rooms"):
+		if (r as SideRoom).id == "interrogation":
+			return r as SideRoom
+	return null
+
+
+func _sender() -> int:
+	var id := multiplayer.get_remote_sender_id()
+	return 1 if id == 0 else id
+
+
+func _active() -> bool:
+	return multiplayer.is_server() and Session.state == Session.State.INVESTIGATION and not _script.is_empty()
+
+
+# --- host: lifecycle ----------------------------------------------------------------
+
+func host_begin(case_data: Dictionary, roles: Dictionary) -> void:
+	_case = case_data
+	_roles = roles
+	_script = case_data.get("interrogation", {}) if "interrogation" in case_data.get("rooms", []) else {}
+	_iv = {}
+	_observers = {}
+	_printed = false
+	tells_sent = {}
+	lead_views_sent = {}
+	_c_public.rpc(-1, false, 0)
+
+
+func host_end() -> void:
+	_script = {}
+	_iv = {}
+	for p: int in _observers:
+		if Net.players.has(p):
+			_c_observer.rpc_id(p, {})
+	_observers = {}
+	_c_public.rpc(-1, false, 0)
+	_c_lead.rpc({})  # nobody keeps an interview window open in the lobby
+
+
+func host_available() -> bool:
+	return _active()
+
+
+func host_lead_ok(peer: int) -> bool:
+	var d := _director()
+	return Roles.LEAD in _roles.get(peer, []) and not d.is_ghost(peer)
+
+
+## The Lead used the interview table (Player.request_interact already checked the distance).
+func host_open(peer: int) -> void:
+	if not _active() or not host_lead_ok(peer):
+		return
+	var room := _room()
+	var p := Player.find(get_tree(), peer)
+	if room == null or p == null or not room.contains_point(p.global_position):
+		return
+	if not _iv.is_empty() and int(_iv["peer"]) != peer:
+		_inv()._c_toast.rpc_id(peer, "Someone else is already running this interview.")
+		return
+	if _iv.is_empty():
+		_iv = {"peer": peer, "phase": "pick", "round": 0, "stance": -1, "stress": 0, "log": [], "result": "", "sid": "", "index": -1, "name": ""}
+	_push_lead(true)
+
+
+@rpc("any_peer", "call_local", "reliable")
+func request_pick(index: int) -> void:
+	var peer := _sender()
+	if not _mine(peer, "pick"):
+		return
+	var list: Array = _case["suspects"]
+	if index < 0 or index >= list.size():
+		return
+	var s: Dictionary = list[index]
+	if not (_script["suspects"] as Dictionary).has(s["id"]):
+		return
+	_iv["sid"] = s["id"]
+	_iv["index"] = index
+	_iv["name"] = s["name"]
+	_iv["phase"] = "stance"
+	_c_public.rpc(index, true, talk_seq)
+	_push()
+
+
+@rpc("any_peer", "call_local", "reliable")
+func request_stance(index: int) -> void:
+	var peer := _sender()
+	if not _mine(peer, "stance") or index < 0 or index >= STANCES.size():
+		return
+	_iv["stance"] = index
+	_iv["phase"] = "question"
+	_push()
+
+
+@rpc("any_peer", "call_local", "reliable")
+func request_question(index: int) -> void:
+	var peer := _sender()
+	if not _mine(peer, "question") or index < 0 or index > 2:
+		return
+	var rnd: int = _iv["round"]
+	var r: Dictionary = _round_script()
+	var stance: int = _iv["stance"]
+	var sore: bool = int(r["sore"]) == index
+	_iv["stress"] = int(_iv["stress"]) + (SORE_STRESS[stance] if sore else OTHER_STRESS[stance])
+	var q: String = (_script["questions"] as Array)[rnd][index]
+	(_iv["log"] as Array).append({"who": "LEAD", "stance": STANCES[stance], "text": q})
+	(_iv["log"] as Array).append({"who": "SUSPECT", "text": r["lie"] if sore else r["calm"]})
+	if int(_iv["stress"]) >= LAWYER_AT:
+		_finish("lawyer", LAWYER_LINE)
+	elif rnd >= ROUNDS - 1:
+		if int(_iv["stress"]) >= CRACK_AT:
+			var sc: Dictionary = _script["suspects"][_iv["sid"]]
+			_finish("cracked", sc["crack_line"])
+			_inv()._unlock(str(sc["crack"]), false)
+		else:
+			_finish("clammed", CLAM_LINE)
+	else:
+		_iv["round"] = rnd + 1
+		_iv["stance"] = -1
+		_iv["phase"] = "stance"
+	talk_seq += 1
+	_c_public.rpc(int(_iv["index"]), true, talk_seq)
+	_push()
+
+
+## P10-05: the camcorder recorded everything. One printed transcript per case, for 1 Lead paper.
+@rpc("any_peer", "call_local", "reliable")
+func request_print_transcript() -> void:
+	var peer := _sender()
+	if not _mine(peer, "done") or _printed:
+		return
+	var inv := _inv()
+	if int(inv.paper.get(Roles.LEAD, 0)) <= 0:
+		inv._c_toast.rpc_id(peer, Investigation.PAPER_LINES[0])
+		return
+	inv.paper[Roles.LEAD] = int(inv.paper[Roles.LEAD]) - 1
+	inv._c_paper.rpc(inv.paper)
+	_printed = true
+	var lines: PackedStringArray = []
+	for e: Dictionary in _iv["log"]:
+		if e["who"] == "LEAD":
+			lines.append("LEAD (%s): %s" % [str(e["stance"]).to_lower(), e["text"]])
+		else:
+			lines.append("%s: %s" % [str(_iv["name"]).get_slice(" ", 0).to_upper(), e["text"]])
+	inv._enqueue({"title": "TRANSCRIPT: %s" % _iv["name"], "text": "\n".join(lines), "kind": "statement",
+		"stamp": "CAM 1", "eid": "", "role": Roles.NAMES[Roles.LEAD]})
+	_push()
+
+
+## P10-04: a teammate at the glass knocks to warn the Lead. Only the Lead hears it; short cooldown.
+func host_tap(peer: int) -> void:
+	if not _active() or _iv.is_empty() or not _observers.has(peer):
+		return
+	var now := Time.get_ticks_msec()
+	if now < _tap_ms:
+		return
+	_tap_ms = now + TAP_COOLDOWN_MS
+	_c_tap.rpc_id(int(_iv["peer"]), Net.display_name(peer))
+
+
+func host_observers() -> Array:
+	return _observers.keys()
+
+
+func host_result() -> String:
+	return str(_iv.get("result", ""))
+
+
+func host_round_sore() -> int:
+	## Autotest only: what the observer's tell points at this round.
+	return int(_round_script().get("sore", -1)) if not _iv.is_empty() and str(_iv["sid"]) != "" else -1
+
+
+func host_debug_crack_id(index: int) -> String:
+	var s: Dictionary = (_case["suspects"] as Array)[index]
+	return str(_script["suspects"][s["id"]]["crack"])
+
+
+func _mine(peer: int, phase: String) -> bool:
+	return _active() and not _iv.is_empty() and int(_iv["peer"]) == peer and _iv["phase"] == phase
+
+
+func _round_script() -> Dictionary:
+	return (_script["suspects"][_iv["sid"]]["rounds"] as Array)[int(_iv["round"])]
+
+
+func _finish(result: String, line: String) -> void:
+	_iv["result"] = result
+	_iv["phase"] = "done"
+	(_iv["log"] as Array).append({"who": "SUSPECT", "text": line})
+
+
+func _process(delta: float) -> void:
+	if not _active() or _iv.is_empty():
+		return
+	_scan_t -= delta
+	if _scan_t > 0.0:
+		return
+	_scan_t = 0.3
+	# Who is at the glass right now: any teammate holding a role, not the interviewer, never a ghost.
+	var d := _director()
+	var now: Dictionary = {}
+	for peer: int in Net.players:
+		if peer == int(_iv["peer"]) or d.is_ghost(peer) or (_roles.get(peer, []) as Array).is_empty():
+			continue
+		var p := Player.find(get_tree(), peer)
+		if p and at_glass(p.global_position):
+			now[peer] = true
+	for peer: int in _observers:
+		if not now.has(peer) and Net.players.has(peer):
+			_c_observer.rpc_id(peer, {})
+	var fresh: Array = now.keys().filter(func(peer: int) -> bool: return not _observers.has(peer))
+	_observers = now
+	for peer: int in fresh:
+		_send_observer(peer)
+
+
+func _push(open_ui: bool = false) -> void:
+	_push_lead(open_ui)
+	for peer: int in _observers:
+		_send_observer(peer)
+
+
+func _push_lead(open_ui: bool) -> void:
+	var peer: int = _iv["peer"]
+	var view := {
+		"phase": _iv["phase"], "round": int(_iv["round"]), "rounds": ROUNDS, "name": _iv["name"],
+		"stance": STANCES[_iv["stance"]] if int(_iv["stance"]) >= 0 else "", "log": _iv["log"],
+		"result": _iv["result"], "can_print": _iv["phase"] == "done" and not _printed, "open": open_ui,
+	}
+	match str(_iv["phase"]):
+		"pick":
+			view["choices"] = (_case["suspects"] as Array).map(func(s: Dictionary) -> String: return s["name"])
+		"stance":
+			view["choices"] = STANCES.duplicate()
+		"question":
+			view["choices"] = ((_script["questions"] as Array)[int(_iv["round"])] as Array).duplicate()
+	lead_views_sent[peer] = int(lead_views_sent.get(peer, 0)) + 1
+	_c_lead.rpc_id(peer, view)
+
+
+func _send_observer(peer: int) -> void:
+	if str(_iv["sid"]) == "":
+		_c_observer.rpc_id(peer, {"name": "", "phase": "pick", "lead": Net.display_name(int(_iv["peer"]))})
+		return
+	var said: Array = _iv["log"]
+	var view := {
+		"name": _iv["name"], "phase": _iv["phase"], "round": int(_iv["round"]), "rounds": ROUNDS,
+		"stress": int(_iv["stress"]), "lawyer_at": LAWYER_AT, "crack_at": CRACK_AT, "result": _iv["result"],
+		"tell": _round_script()["tell"] if _iv["phase"] != "done" else "",
+		"stance": STANCES[_iv["stance"]] if int(_iv["stance"]) >= 0 else "",
+		"last": said.slice(maxi(0, said.size() - 2)), "lead": Net.display_name(int(_iv["peer"])),
+	}
+	tells_sent[peer] = int(tells_sent.get(peer, 0)) + 1
+	_c_observer.rpc_id(peer, view)
+
+
+# --- host -> clients ------------------------------------------------------------------
+
+@rpc("authority", "call_local", "reliable")
+func _c_public(index: int, air: bool, seq: int) -> void:
+	suspect_index = index
+	on_air = air
+	talk_seq = seq
+	public_changed.emit()
+
+
+@rpc("authority", "call_local", "reliable")
+func _c_lead(view: Dictionary) -> void:
+	lead_view = view
+	lead_view_changed.emit(view)
+
+
+@rpc("authority", "call_local", "reliable")
+func _c_observer(view: Dictionary) -> void:
+	observer_view = view
+	observer_view_changed.emit(view)
+
+
+@rpc("authority", "call_local", "reliable")
+func _c_tap(from_name: String) -> void:
+	glass_tapped.emit(from_name)

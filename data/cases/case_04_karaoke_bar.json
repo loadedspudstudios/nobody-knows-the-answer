@@ -57,7 +57,9 @@
     { "id": "E20", "role": "intel", "tool": "access_logs", "kind": "match", "title": "MATCH: tea-maker = mug-washer", "hidden": true, "body": "Bar camera 21:58: red cardigan at the tea station for 40 seconds.\nBar camera 22:16: the same red cardigan collects the mugs.\nWhoever made the tea also cleaned up after it.", "timestamp": "21:58" },
     { "id": "E21", "role": "intel", "tool": "money_records", "kind": "record", "title": "Rhonda's notebook (from the office safe)", "hidden": true, "body": "'Payout $500k. Pay suppliers $90k. Retire to Florida $410k.' A palm tree is doodled next to it. Then a second palm tree." },
     { "id": "E22", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness follow-up: Gary, regular", "hidden": true, "body": "Didn't see a face. But someone in red came out of the office door, fiddled at the tea station, and went back. When Dean got his tea he said 'thanks, boss'.", "timestamp": "21:58" },
-    { "id": "E23", "role": "field", "tool": "scene_photos", "kind": "photo", "title": "Enhanced: office monitor", "hidden": true, "body": "ENHANCED. A printout taped to the office monitor: 'Common houseplants: OLEANDER - very toxic - one spoonful'. The last line is highlighted twice." }
+    { "id": "E23", "role": "field", "tool": "scene_photos", "kind": "photo", "title": "Enhanced: office monitor", "hidden": true, "body": "ENHANCED. A printout taped to the office monitor: 'Common houseplants: OLEANDER - very toxic - one spoonful'. The last line is highlighted twice." },
+    { "id": "E24", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Kyle Brennan (rattled)", "hidden": true, "body": "I wasn't in the bathroom. I was in the hallway practising my high notes. Around 21:58 someone in a red cardigan came out of the office, fiddled at the tea station, and went straight back in. I didn't say anything. I was on vocal rest." },
+    { "id": "E25", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Mei Lin (rattled)", "hidden": true, "body": "I lied. We talked last week. He wanted to get back together and I said no. But I didn't make his tea tonight. The boss did. She made a point of it. She never makes anything." }
   ],
   "contradictions": [
     { "a": "E01", "b": "E04", "kind": "lie", "note": "Rhonda says she never went behind the bar; the camera shows a red cardigan at the tea station (needs DJ Lance's statement to tie the cardigan to Rhonda)." },
@@ -163,5 +165,33 @@
         { "label": "Bathrooms → DJ booth", "reply": "Walk 5 seconds. Kyle could pop out, edit the queue and pop back." },
         { "label": "Bar → stage", "reply": "Walk 15 seconds. Plenty of time to grab the mugs at 22:16." }
       ] }
-  ]
+  ],
+  "rooms": ["interrogation"],
+  "interrogation": {
+    "questions": [
+      ["Where were you at 21:58?", "Did you go behind the bar tonight?", "What were you doing during Dean's song?"],
+      ["Who made Dean's tea?", "Why was his mug washed so fast?", "Know anything about oleander?"],
+      ["Who gains if Dean's gone?", "How's money?", "How did you really feel about Dean?"]
+    ],
+    "suspects": {
+      "S1": { "crack": "E15", "crack_line": "Alright. I'll tell you about the tea. Just the tea.",
+      "rounds": [
+        {"sore": 1, "tell": "She pulls her red cardigan tighter every time someone says 'behind the bar'.", "lie": "Behind the bar? I own the bar. I'm always behind it. Spiritually. Not physically.", "calm": "I was in my office doing the books. The books are very long."},
+        {"sore": 0, "tell": "She smooths her cardigan every time tea is mentioned.", "lie": "Mei makes all the drinks. All of them. Every single one. Probably.", "calm": "Plants? I have one. It's lovely. Don't eat it. I mean, why would anyone."},
+        {"sore": 1, "tell": "Her tired smile cracks at any mention of money.", "lie": "Business is booming. Listen. Hear that? That's the sound of booming.", "calm": "Dean was family. Very valuable family."}
+      ] },
+      "S2": { "crack": "E24", "crack_line": "Fine. I wasn't in the bathroom. I saw someone.",
+      "rounds": [
+        {"sore": 2, "tell": "He touches his microphone necklace whenever Dean's song comes up.", "lie": "Bathroom. Washing hands. Thoroughly. For three and a half minutes. It was a long chorus.", "calm": "I was nowhere near the bar. The bar is for losers. I mean drinkers."},
+        {"sore": 0, "tell": "He scoffs loudly whenever someone mentions Dean's tea. Jealous of the tea.", "lie": "I don't know anything about his tea. Honey, lemon, hot water, ego.", "calm": "Plants? I'm a singer. I don't do plants."},
+        {"sore": 0, "tell": "His frosted tips practically quiver whenever anyone mentions the title.", "lie": "The championship? Hadn't thought about it. I have a speech written, but that's normal.", "calm": "Dean and I were friendly rivals. He was friendly. I was rivals."}
+      ] },
+      "S3": { "crack": "E25", "crack_line": "Okay. I lied about one thing. Not the thing you think.",
+      "rounds": [
+        {"sore": 0, "tell": "She wipes the same glass harder whenever 21:58 comes up.", "lie": "Pouring drinks. That's all. Didn't look up once.", "calm": "I'm always behind the bar. It's my job. The bar is my office."},
+        {"sore": 0, "tell": "She rolls her eyes at 'who made the tea', then checks the office door.", "lie": "I made all the drinks. Probably. Everyone's. Look, it was busy.", "calm": "I wash mugs all night. Washing mugs is the whole job."},
+        {"sore": 2, "tell": "Her tattooed arms cross whenever Dean comes up.", "lie": "Haven't talked in months. Months and months. Basically years.", "calm": "I get paid either way. Not much, but either way."}
+      ] }
+    }
+  }
 }

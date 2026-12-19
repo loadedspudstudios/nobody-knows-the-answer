@@ -36,8 +36,12 @@ Papyrus & Sons Paper Co. is $48,000 short ahead of Friday's audit. Last night so
   I worked late making sales calls until 9 p.m. Very dedicated. Ask anyone. Don't ask anyone at a casino.
 - **[E03] Statement: Doug Pruitt**  
   I left at 17:00 sharp, like always. I don't even know how the payroll software works. Home address: 14 Elm Street.
-- **[E15] Interview: Doug Pruitt (cracked)** · *hidden until unlocked by D1#2*  
+- **[E15] Interview: Doug Pruitt (cracked)** · *hidden until unlocked by D1#2, interview S3*  
   Fine. I came back at 19:12. To shred. Recreationally. It's relaxing. Who is Gus? Gus is my dog. I mean Gus is an employee. A very good employee. Who is a dog.
+- **[E24] Interview: Linda Crane (rattled)** · *hidden until unlocked by interview S1*  
+  I kept a photocopy of the payroll page before it went missing. Gus Tavish's home address is 14 Elm Street. I didn't push it because I wasn't sure whose house that was. Now I think I am.
+- **[E25] Interview: Theo Marsh (rattled)** · *hidden until unlocked by interview S2*  
+  I wasn't making sales calls, I was at the Lucky Dice. I drove back for my phone around 19:20 and the shredder was running in accounting. Doug's car was in the lot. Doug never stays late. Doug barely stays on time.
 
 **Theory Cards** and **Accusation Form** are tools, not evidence.
 
@@ -204,6 +208,34 @@ Papyrus & Sons Paper Co. is $48,000 short ahead of Friday's audit. Last night so
   - Office → 14 Elm Street: "Drive 8 min. Out at 17:00, home by 17:08, back for 19:12 with time to spare."  
   - Office → Lucky Clover Casino: "Drive 20 min. Theo left at 17:45 and the bartender has him by 18:00. It checks out."  
   - Parking space 3 → accounting office: "Walk 1 min."  
+
+## Interrogation Room (Lead interviews 1 of 3 suspects; observer behind the glass sees the tells)
+
+Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on another question only bad cop adds 1. Stress 7+ = lawyer, interview over. Stress 4-6 after round 3 = crack.
+
+**Linda Crane** · cracks → E24 (Interview: Linda Crane (rattled)): "Fine. I kept a copy. I'll tell you what's on it."  
+- Round 1: sore = "Who has a key to accounting?" · tell: _She touches the key ring on her calculator holster whenever keys come up._  
+  lie: "Keys? I don't hand out keys. I barely hand out staples." · calm: "I left at 17:30. My bus is at 17:42. I have never missed it."  
+- Round 2: sore = "Who is Gus Tavish?" · tell: _Her lips go tight every time someone says 'Gus'._  
+  lie: "I only asked about him once. Once is not a lot. It's the minimum." · calm: "I use a black pen. Always. Green ink is for monsters."  
+- Round 3: sore = "Passed over for anything lately?" · tell: _She adjusts her glasses chain whenever promotions come up. Hard._  
+  lie: "Passed over? I'm perfectly content as Senior. Senior. Not Head. Fine." · calm: "My money is fine. It's in a spreadsheet. Colour-coded."  
+
+**Theo Marsh** · cracks → E25 (Interview: Theo Marsh (rattled)): "Okay, okay. I wasn't making sales calls. But I saw something."  
+- Round 1: sore = "Where were you at 19:12?" · tell: _He rattles his lucky dice keychain whenever anyone says a time._  
+  lie: "19:12? On the phone. Selling. Hard. Very hard selling." · calm: "I left late. Dedicated. Check my call log. Please don't check my call log."  
+- Round 2: sore = "Who touched the payroll binder?" · tell: _He checks his hair in the window whenever the binder comes up._  
+  lie: "Never touched it. Never even seen it. Is it nice? I bet it's nice." · calm: "Gus? Never met him. Is he in sales? He's not beating my numbers."  
+- Round 3: sore = "Any money trouble?" · tell: _He spins his dice whenever money comes up. Snake eyes, twice._  
+  lie: "Money trouble? I'm Top Seller. It says so on my mug. I bought the mug." · calm: "Side business? I barely have a front business."  
+
+**Doug Pruitt** · cracks → E15 (Interview: Doug Pruitt (cracked)): "Can we take a break? I need to walk my dog. My employee. My dog."  
+- Round 1: sore = "Where were you at 19:12?" · tell: _He clicks his green pen whenever 19:12 comes up. Click click click._  
+  lie: "I was home by 17:15. Watching a documentary. About shredders. No. About dogs." · calm: "I leave at 17:00 sharp. Everybody knows that. It's my brand."  
+- Round 2: sore = "Who is Gus Tavish?" · tell: _His mustache twitches every time someone says 'Gus'._  
+  lie: "Gus is a real person. Good worker. Never late. Never seen. Very private." · calm: "Green is a common colour. Lots of people love green. It's nature's colour."  
+- Round 3: sore = "Got a side business?" · tell: _He licks his lips whenever food or a side business comes up._  
+  lie: "Side business? I have one job. And one hot dog. For lunch. A normal amount of hot dogs." · calm: "I'm the office manager. I don't need money. I have the supply closet."  
 
 ## Phone tip-offs (whoever answers hears one)
 
