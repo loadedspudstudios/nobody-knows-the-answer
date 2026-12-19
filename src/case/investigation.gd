@@ -103,6 +103,13 @@ func host_begin(case_data: Dictionary, roles: Dictionary, on_submit: Callable) -
 				my_digs.append(_sanitize_dig(g))
 		_c_begin.rpc_id(peer, mine, paper, names, opts, my_digs)
 	_spawn_freebies()
+	var board := board_node()
+	if board:
+		board.host_begin(case_data)
+
+
+func board_node() -> InvestigationBoard:
+	return _office().get_node_or_null("InvestigationBoard") as InvestigationBoard
 
 
 func host_end() -> void:
@@ -408,14 +415,16 @@ func _submit(peer: int, picks: Dictionary) -> void:
 	_on_submit.call(correct, chosen)
 
 
-## P3-11: score per design section 11. Board key links arrive with Phase 4 (0 for now).
+## P3-11 + P4-09: score per design section 11. Each of the case's 3 key links on the board = 5.
 func score(solved: bool, seconds_left: float, seconds_total: float) -> Dictionary:
 	var left := 0
 	for r: String in paper:
 		left += int(paper[r])
+	var board := board_node()
+	var found := board.key_links_found() if board else 0
 	var parts := {
 		"solved": 60 if solved else 0,
-		"links": 0,
+		"links": 5 * found,
 		"time": int(round(15.0 * clampf(seconds_left / maxf(1.0, seconds_total), 0.0, 1.0))),
 		"paper": mini(10, left * 2),
 	}
@@ -423,6 +432,8 @@ func score(solved: bool, seconds_left: float, seconds_total: float) -> Dictionar
 	for k: String in parts:
 		total += int(parts[k])
 	parts["total"] = total
+	parts["key_found"] = found
+	parts["key_total"] = (_case.get("key_links", []) as Array).size()
 	return parts
 
 

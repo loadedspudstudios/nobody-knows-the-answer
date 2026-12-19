@@ -366,6 +366,9 @@ func _to_lobby() -> void:
 		return
 	_deadline_ms = 0
 	_investigation().host_end()
+	var board := _investigation().board_node()
+	if board:
+		board.host_lobby()
 	_current = {}
 	_proposal = {}
 	roles = {}
