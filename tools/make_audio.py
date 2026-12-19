@@ -209,6 +209,12 @@ def sfx():
             tone = np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.5 + np.sin(4 * np.pi * np.cumsum(f) / SR) * 0.3 + np.sin(6 * np.pi * np.cumsum(f) / SR) * 0.2
         sad += at(lowpass(tone, 1400) * adsr(len(tone), 0.03, 0.05, 0.85, 0.15), st, 3.0)
     s["failed"] = sad
+    # P9-05 side-room doors: a short hinge creak and latch, and a solid close.
+    creak = (sweep(420, 300, 0.45) * 0.3 + bandpass(noise(0.45), 900, 2600) * 0.25) * (0.6 + 0.4 * np.abs(np.sin(2 * np.pi * 31 * t_axis(0.45))))
+    s["door_open"] = mix(at(lowpass(noise(0.03), 5000) * decay(int(0.03 * SR), 90) * 0.7, 0.0, 0.6),
+                         at(creak * adsr(len(creak), 0.05, 0.1, 0.7, 0.15), 0.06, 0.6))
+    s["door_close"] = mix(sine(90, 0.3) * decay(int(0.3 * SR), 16), lowpass(noise(0.12), 1500) * decay(int(0.12 * SR), 35) * 0.8,
+                          at(lowpass(noise(0.025), 6000) * decay(int(0.025 * SR), 100) * 0.5, 0.05, 0.3))
     # Footstep on carpet (soft) for later use, and a tack pin for the board.
     s["step"] = lowpass(noise(0.08), 700) * decay(int(0.08 * SR), 45)
     return s

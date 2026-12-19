@@ -6,6 +6,15 @@ const W: float = 20.0  # x extent (widened 2026-12-18 so four people can move ar
 const D: float = 14.0  # z extent
 const H: float = 3.0
 const WAINSCOT: float = 1.0  # P6-12 lower wall band height
+const DOOR_W: float = 1.0
+const DOOR_H: float = 2.1
+## P9-01 side rooms: [id, sign, role, wall side x (-1 west, +1 east), door z, locked-door jokes].
+const SIDE_ROOMS: Array[Array] = [
+	["interrogation", "INTERROGATION", Roles.LEAD, -1.0, -3.0, "Locked. The suspects are still practicing their alibis."],
+	["forensics", "FORENSICS LAB", Roles.FORENSIC, -1.0, 3.0, "Locked. Someone microwaved fish in there."],
+	["cctv", "CCTV ROOM", Roles.INTEL, 1.0, -1.5, "Locked. All 40 screens are showing the same pigeon."],
+	["archive", "RECORDS ARCHIVE", "", 1.0, 3.5, "Locked. The filing cabinets have unionized."],
+]
 const PLAYER_SCENE: PackedScene = preload("res://scenes/player/player.tscn")
 const SPAWN_POINTS: Array[Vector3] = [Vector3(-1.5, 0, 3.5), Vector3(1.5, 0, 3.5), Vector3(-1.5, 0, 4.5), Vector3(1.5, 0, 4.5)]
 
@@ -273,11 +282,26 @@ func _build_room() -> void:
 	room.name = "Room"
 	add_child(room)
 	# A thick floor slab so thin, fast things (paper!) can't tunnel through it.
-	_box(room, "Floor", Vector3(W + 2, 1.0, D + 2), Vector3(0, -0.5, 0), "carpet")
+	_box(room, "Floor", Vector3(W + 0.2, 1.0, D + 0.2), Vector3(0, -0.5, 0), "carpet")  # P9-01: ends at the walls' outer face so side-room floors can meet it
 	_box(room, "Ceiling", Vector3(W, 0.1, D), Vector3(0, H + 0.05, 0), "ceiling", false)
 	# P6-12: two-tone walls like the reference rooms: darker wainscot below 1 m, cream above.
-	for w: Array in [["WallNorth", Vector3(W, 0, 0.2), Vector3(0, 0, -D / 2)], ["WallSouth", Vector3(W, 0, 0.2), Vector3(0, 0, D / 2)],
-			["WallWest", Vector3(0.2, 0, D), Vector3(-W / 2, 0, 0)], ["WallEast", Vector3(0.2, 0, D), Vector3(W / 2, 0, 0)]]:
+	var walls: Array[Array] = [["WallNorth", Vector3(W, 0, 0.2), Vector3(0, 0, -D / 2)], ["WallSouth", Vector3(W, 0, 0.2), Vector3(0, 0, D / 2)]]
+	# P9-01: the west and east walls are built in pieces around the side-room doorways.
+	for side: float in [-1.0, 1.0]:
+		var gaps: Array[float] = []
+		for r: Array in SIDE_ROOMS:
+			if signf(r[3]) == side:
+				gaps.append(r[4])
+		gaps.sort()
+		var from := -D / 2
+		var wn := "WallWest" if side < 0 else "WallEast"
+		for i: int in gaps.size() + 1:
+			var to: float = (gaps[i] - DOOR_W / 2) if i < gaps.size() else D / 2
+			walls.append(["%s%d" % [wn, i], Vector3(0.2, 0, to - from), Vector3(side * W / 2, 0, (from + to) / 2)])
+			if i < gaps.size():
+				_box(room, "%sLintel%d" % [wn, i], Vector3(0.2, H - DOOR_H, DOOR_W), Vector3(side * W / 2, DOOR_H + (H - DOOR_H) / 2, gaps[i]), "cream")
+				from = gaps[i] + DOOR_W / 2
+	for w: Array in walls:
 		var sz: Vector3 = w[1]
 		var at: Vector3 = w[2]
 		_box(room, w[0], Vector3(sz.x, H - WAINSCOT, sz.z), at + Vector3(0, WAINSCOT + (H - WAINSCOT) / 2, 0), "cream")
@@ -605,9 +629,20 @@ func _build_dressing() -> void:
 	dress.name = "Dressing"
 	add_child(dress)
 	# Baseboards.
-	for b: Array in [[Vector3(W, 0.1, 0.03), Vector3(0, 0.05, -D / 2 + 0.115)], [Vector3(W, 0.1, 0.03), Vector3(0, 0.05, D / 2 - 0.115)],
-			[Vector3(0.03, 0.1, D), Vector3(-W / 2 + 0.115, 0.05, 0)], [Vector3(0.03, 0.1, D), Vector3(W / 2 - 0.115, 0.05, 0)]]:
+	for b: Array in [[Vector3(W, 0.1, 0.03), Vector3(0, 0.05, -D / 2 + 0.115)], [Vector3(W, 0.1, 0.03), Vector3(0, 0.05, D / 2 - 0.115)]]:
 		dress.add_child(_mesh_box(b[0], "darkwood", b[1]))
+	for side: float in [-1.0, 1.0]:  # west and east, broken at the side-room doorways (P9-01)
+		var cuts: Array[float] = []
+		for r: Array in SIDE_ROOMS:
+			if signf(r[3]) == side:
+				cuts.append(r[4])
+		cuts.sort()
+		var from := -D / 2
+		for i: int in cuts.size() + 1:
+			var to: float = (cuts[i] - DOOR_W / 2 - 0.08) if i < cuts.size() else D / 2
+			dress.add_child(_mesh_box(Vector3(0.03, 0.1, to - from), "darkwood", Vector3(side * (W / 2 - 0.115), 0.05, (from + to) / 2)))
+			if i < cuts.size():
+				from = cuts[i] + DOOR_W / 2 + 0.08
 	# A02 logo wall on the east wall, between the CCTV and Archive doors.
 	var logo := Node3D.new()
 	logo.name = "LogoWall"
@@ -728,25 +763,16 @@ func _process(_delta: float) -> void:
 
 
 func _build_doors() -> void:
-	## Future rooms open off the side walls. For the slice they're locked doors with a sign.
-	var doors: Array[Array] = [
-		["DoorInterrogation", "INTERROGATION", -W / 2, -3.0, "Locked. The suspects are still practicing their alibis."],
-		["DoorForensicsLab", "FORENSICS LAB", -W / 2, 3.0, "Locked. Someone microwaved fish in there."],
-		["DoorCCTV", "CCTV ROOM", W / 2, -1.5, "Locked. All 40 screens are showing the same pigeon."],
-		["DoorArchive", "RECORDS ARCHIVE", W / 2, 3.5, "Locked. The filing cabinets have unionized."],
-	]
-	for d: Array in doors:
-		var f := Fixture.new()
-		f.name = d[0]
-		f.display_name = "%s door" % String(d[1]).to_lower()
-		f.verb = "Try the"
-		f.lines = PackedStringArray([d[4], "A sticky note: 'Opening in a future update.'"])
-		var inward: float = -signf(d[2])  # +x on the west wall, -x on the east wall
-		f.position = Vector3(d[2] + inward * 0.11, 1.05, d[3])
-		_add_box_shape(f, Vector3(0.06, 2.1, 1.0), "wood")
-		_swap_visual(f, "PROP_Door", Vector3(0, -1.05, 0), PI / 2 * inward)
-		add_child(f)
-		_label(f, d[1], Vector3(inward * 0.05, 1.25, 0), 40, PI / 2 * inward)
+	## P9-01: the side doors open into real rooms (SideRoom). Lobby: anyone can look around; during a case
+	## only the rooms the case lists open, and the rest keep their locked-door jokes.
+	Prop.extra_areas.clear()
+	for r: Array in SIDE_ROOMS:
+		var side: float = r[3]
+		var room := SideRoom.create(r[0], r[1], r[2], PackedStringArray([r[5], "A sticky note: 'This room opens during cases that need it.'"]))
+		room.position = Vector3(side * W / 2, 0, r[4])
+		room.rotation.y = 0.0 if side > 0 else PI
+		add_child(room)
+		Prop.extra_areas.append(room.global_bounds())
 
 
 func _build_props() -> void:

@@ -28,6 +28,7 @@ const COLORS: Dictionary = {
 	"black": Color(0.13, 0.14, 0.18),
 	"ceiling": Color(0.78, 0.76, 0.72),  # ceiling tiles (darker than the walls so lamps don't blow it out)
 	"wainscot": Color(0.55, 0.53, 0.60),
+	"roomwall": Color(0.76, 0.75, 0.80),  # P9-03 side-room upper walls (cool lavender grey, from the references)
 	# P6-13 / Phase 9 swatches (also in the Blender palette)
 	"sky": Color(0.70, 0.88, 0.95),
 	"slate": Color(0.55, 0.53, 0.60),
