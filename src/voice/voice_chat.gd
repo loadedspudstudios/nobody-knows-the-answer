@@ -29,7 +29,10 @@ var _ptt: Button
 var _vox: Button
 var _mic_on: Button
 var _last_heard: Dictionary = {}  # peer_id -> ticks_msec
-var _ghosts: Dictionary = {}  # peer_id -> true (Phase 3 fills this)
+var _ghosts: Dictionary = {}  # peer_id -> true: extra mutes on top of Director.is_ghost()
+## P5-03: how much quieter voices get while you stand next to a ringing phone.
+const PHONE_MUFFLE_DB: float = -14.0
+var muffled: bool = false
 
 
 func _ready() -> void:
@@ -98,10 +101,24 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _process(_delta: float) -> void:
+	_update_muffle()
 	for id: int in _last_heard.keys():
 		if Time.get_ticks_msec() - int(_last_heard[id]) > TALK_HOLD_MS:
 			_last_heard.erase(id)
 			talking_changed.emit(id, false)
+
+
+func _update_muffle() -> void:
+	var dist := get_parent().get_node_or_null("Distractions") as Distractions
+	var me := Player.find(get_tree(), multiplayer.get_unique_id()) if multiplayer.has_multiplayer_peer() else null
+	var now_muffled := dist != null and me != null and dist.voice_muffled_near_phone(me.global_position)
+	if now_muffled == muffled:
+		return
+	muffled = now_muffled
+	for n: Node in get_tree().get_nodes_in_group("players"):
+		var v := n.get_node_or_null("Head/Voice") as AudioStreamPlayer3D
+		if v:
+			v.volume_db = PHONE_MUFFLE_DB if muffled else 0.0
 
 
 # --- sending ---------------------------------------------------------------------
@@ -146,6 +163,9 @@ func _relay(packet: PackedByteArray, reliable: bool) -> void:
 		from = 1
 	if _ghosts.has(from) or not Net.players.has(from):
 		return
+	var director := get_parent().get_node_or_null("Director") as Director
+	if director and director.is_ghost(from):
+		return  # P5-09: ghosts hear everyone, nobody hears ghosts
 	for id: int in Net.players:
 		if id == from:
 			continue
@@ -195,6 +215,7 @@ func _speaker_for(peer_id: int) -> Node:
 		voice.unit_size = FULL_VOLUME_RANGE
 		voice.max_distance = MAX_RANGE
 		voice.panning_strength = 0.8
+		voice.volume_db = PHONE_MUFFLE_DB if muffled else 0.0
 		head.add_child(voice)
 		var speaker := (load(SPEAKER_SCENE) as PackedScene).instantiate()
 		speaker.name = "Speaker"

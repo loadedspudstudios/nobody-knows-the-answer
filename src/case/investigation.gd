@@ -187,7 +187,10 @@ func _process(_delta: float) -> void:
 		return
 	var now := Time.get_ticks_msec()
 	# Printer: one page at a time.
-	if not _queue.is_empty() and now >= _print_busy_until:
+	var dist := _distractions()
+	if dist and dist.printer_jammed():
+		pass  # P5-02: nothing prints until someone clears the jam
+	elif not _queue.is_empty() and now >= _print_busy_until:
 		if _print_busy_until != 0:
 			_eject(_queue.pop_front())
 			_print_busy_until = 0 if _queue.is_empty() else now + int(PRINT_SECONDS * _director().lab_scale() * 1000)
@@ -227,9 +230,24 @@ func _active() -> bool:
 	return multiplayer.is_server() and Session.state == Session.State.INVESTIGATION and not _case.is_empty()
 
 
+func _distractions() -> Distractions:
+	return _office().get_node_or_null("Distractions") as Distractions
+
+
+func _open() -> bool:
+	## Station requests: refused while a Fire Drill has the stations locked (P5-04). Tell whoever asked.
+	if not _active():
+		return false
+	var d := _distractions()
+	if d and d.stations_locked():
+		_c_toast.rpc_id(_sender(), "Stations are locked for the fire drill. Everybody out!")
+		return false
+	return true
+
+
 @rpc("any_peer", "call_local", "reliable")
 func request_print(evidence_id: String) -> void:
-	if not _active():
+	if not _open():
 		return
 	var peer := _sender()
 	var e: Dictionary = _by_id.get(evidence_id, {})
@@ -245,11 +263,16 @@ func request_print(evidence_id: String) -> void:
 	paper[role] = int(paper[role]) - 1
 	_c_paper.rpc(paper)
 	_enqueue(_sheet_data(e, false))
+	var dist := _distractions()
+	if dist and int(paper[role]) == 1:
+		dist.host_intercom("One sheet left for the %s. Paper doesn't grow on trees. Well, it does. But not in here." % Roles.NAMES[role])
+	elif dist and int(paper[role]) == 0:
+		dist.host_intercom("The %s is out of paper. Out. Zero. I am not ordering more." % Roles.NAMES[role])
 
 
 @rpc("any_peer", "call_local", "reliable")
 func request_theory(text: String) -> void:
-	if not _active():
+	if not _open():
 		return
 	var peer := _sender()
 	if not (Roles.LEAD in _roles.get(peer, [])):
@@ -262,7 +285,7 @@ func request_theory(text: String) -> void:
 
 @rpc("any_peer", "call_local", "reliable")
 func request_compare(evidence_id: String, suspect_index: int) -> void:
-	if not _active():
+	if not _open():
 		return
 	var peer := _sender()
 	var e: Dictionary = _by_id.get(evidence_id, {})
@@ -277,7 +300,7 @@ func request_compare(evidence_id: String, suspect_index: int) -> void:
 
 @rpc("any_peer", "call_local", "reliable")
 func request_lab(evidence_id: String) -> void:
-	if not _active():
+	if not _open():
 		return
 	var peer := _sender()
 	var e: Dictionary = _by_id.get(evidence_id, {})
@@ -302,7 +325,7 @@ func labs_done_host(evidence_id: String) -> bool:
 ## few seconds (retry_s), the right one unlocks a hidden item (maybe after delay_s) and opens any follow-up dig.
 @rpc("any_peer", "call_local", "reliable")
 func request_dig(dig_id: String, index: int) -> void:
-	if not _active():
+	if not _open():
 		return
 	var peer := _sender()
 	var g: Dictionary = _digs_by_id.get(dig_id, {})
@@ -376,7 +399,7 @@ func unlocked_ids() -> Array:
 @rpc("any_peer", "call_local", "reliable")
 func request_final(picks: Dictionary) -> void:
 	## Lead starts holding "submit": everyone sees FINAL ANSWER? for 3 s; letting go cancels.
-	if not _active() or submitted:
+	if not _open() or submitted:
 		return
 	var peer := _sender()
 	if not (Roles.LEAD in _roles.get(peer, [])):

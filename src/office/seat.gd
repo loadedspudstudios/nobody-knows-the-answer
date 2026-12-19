@@ -39,3 +39,25 @@ func host_vacate(peer_id: int) -> void:
 @rpc("authority", "reliable")
 func _sync_occupant(id: int) -> void:
 	occupant_id = id
+
+
+## P5-07: spin the office chair (R while seated). Purely for fun; everyone sees it.
+@rpc("any_peer", "call_local", "reliable")
+func request_spin() -> void:
+	if not multiplayer.is_server():
+		return
+	var id := multiplayer.get_remote_sender_id()
+	if (1 if id == 0 else id) == occupant_id and occupant_id != 0:
+		_c_spin.rpc(occupant_id)
+
+
+@rpc("authority", "call_local", "reliable")
+func _c_spin(who: int) -> void:
+	var tw := create_tween()
+	tw.tween_property(self, "rotation:y", rotation.y + TAU, 0.9).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	Sfx.play_at(self, "whoosh", -6.0)
+	if who == multiplayer.get_unique_id():
+		var me := Player.find(get_tree(), who)
+		if me:
+			var spin := me.create_tween()
+			spin.tween_property(me, "_yaw", me._yaw + TAU, 0.9).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)

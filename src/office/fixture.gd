@@ -9,11 +9,23 @@ var lines: PackedStringArray = []
 var _line_index: int = 0
 
 
-func get_prompt(_player: Player) -> String:
+func _distractions() -> Distractions:
+	return get_tree().current_scene.get_node_or_null("Distractions") as Distractions
+
+
+func get_prompt(player: Player) -> String:
+	var d := _distractions()
+	if d:
+		var p := d.fixture_prompt(self, player)
+		if not p.is_empty():
+			return p
 	return "[E] %s %s" % [verb, display_name]
 
 
 func host_interact(player: Player) -> void:
+	var d := _distractions()
+	if d and d.host_fixture(self, player):
+		return  # Phase 5 handled it (jam, phone, coffee, intercom, cover page)
 	if lines.is_empty():
 		return
 	var line := lines[_line_index % lines.size()]

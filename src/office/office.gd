@@ -29,6 +29,7 @@ func _ready() -> void:
 	_build_island()
 	_build_desks()
 	_build_fixtures()
+	_build_phase5()
 	_build_doors()
 	_build_props()
 	Prop.bounds = Vector2(W / 2 - 0.3, D / 2 - 0.3)
@@ -209,6 +210,8 @@ func _build_environment() -> void:
 	add_child(sun)
 	for i: int in 6:
 		var lamp := OmniLight3D.new()
+		lamp.name = "Lamp%d" % i
+		lamp.add_to_group("lamps")  # P5-09: ghosts can flicker these
 		lamp.position = Vector3([-6.0, 0.0, 6.0][i % 3], 2.7, -3.0 if i < 3 else 3.0)
 		lamp.omni_range = 7.0
 		lamp.light_energy = 0.6
@@ -405,6 +408,54 @@ func _build_fixtures() -> void:
 		Vector3(W / 2 - 2.2, 1.0, -D / 2 + 3.05), Vector3(0.9, 2.0, 0.1), "wood")
 	_fixture("WaterCooler", "water cooler", "Gossip at", ["{name} hears that Dave is 'a lot'.", "Glug. Glug. Gossip."],
 		Vector3(9.4, 0.7, 6.2), Vector3(0.4, 1.4, 0.4), "blue")
+
+
+func _build_phase5() -> void:
+	## P5-04/P5-06: the fire-drill assembly point by the exit, and the Supervisor's intercom speaker.
+	var ap := Distractions.ASSEMBLY_POINT
+	var marker := MeshInstance3D.new()
+	marker.name = "AssemblyPoint"
+	var disc := CylinderMesh.new()
+	disc.top_radius = Distractions.ASSEMBLY_RADIUS
+	disc.bottom_radius = Distractions.ASSEMBLY_RADIUS
+	disc.height = 0.01
+	marker.mesh = disc
+	var m := StandardMaterial3D.new()
+	m.albedo_color = Color(0.2, 0.75, 0.3, 0.45)
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	marker.material_override = m
+	marker.position = ap + Vector3(0, 0.012, 0)
+	add_child(marker)
+	var tag := Label3D.new()
+	tag.text = "FIRE ASSEMBLY POINT"
+	tag.font_size = 72
+	tag.pixel_size = 0.004
+	tag.modulate = Color(1, 1, 1)
+	tag.outline_size = 12
+	tag.rotation_degrees = Vector3(-90, 0, 0)
+	tag.position = ap + Vector3(0, 0.03, 0)
+	add_child(tag)
+	var exit_sign := _mesh_box(Vector3(0.6, 0.22, 0.04), "charcoal", Vector3(ap.x, 2.45, D / 2 - 0.05))
+	exit_sign.name = "ExitSign"
+	add_child(exit_sign)
+	var exit_text := Label3D.new()
+	exit_text.text = "EXIT"
+	exit_text.font_size = 96
+	exit_text.pixel_size = 0.0025
+	exit_text.modulate = Color(0.3, 1.0, 0.4)
+	exit_text.position = Vector3(ap.x, 2.45, D / 2 - 0.08)
+	exit_text.rotation_degrees = Vector3(0, 180, 0)
+	add_child(exit_text)
+	var speaker := _mesh_box(Vector3(0.45, 0.3, 0.12), "charcoal")
+	var speaker_root := Node3D.new()
+	speaker_root.name = "IntercomSpeaker"
+	speaker_root.position = Vector3(0, H - 0.35, -D / 2 + 0.08)
+	speaker_root.add_child(speaker)
+	var grille := _mesh_box(Vector3(0.36, 0.2, 0.01), "offwhite", Vector3(0, 0, 0.065))
+	speaker_root.add_child(grille)
+	add_child(speaker_root)
+	_label(speaker_root, "SUPERVISOR", Vector3(0, -0.25, 0.07), 28)
 
 
 func _build_doors() -> void:

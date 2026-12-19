@@ -5,6 +5,7 @@ var _prompt: Label
 var _roster: Label
 var _state: Label
 var _hint: Label
+var _status: Label  # P5: fire drill countdown, caffeine, ghost cooldowns
 var _pause: PanelContainer
 var _bound_player: Player = null
 
@@ -32,8 +33,12 @@ func _ready() -> void:
 	_state.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_hint = _make_label(root, 16, Control.PRESET_BOTTOM_LEFT)
 	UiKit.place(_hint, Vector2(0, 1), Vector2(16, -36), Vector2(1200, 24))
-	_hint.text = "WASD move · Shift run · E interact · LMB throw · Q place/drop · Tab ping · Esc menu   |   Y/N vote · F swap role · Space skip · M voice mode"
+	_hint.text = "WASD move · Shift run · E interact · LMB throw · Q place/drop · Tab ping · R spin chair · Esc menu   |   Y/N vote · F swap role · Space skip · M voice mode"
 	_hint.modulate = Color(1, 1, 1, 0.7)
+
+	_status = _make_label(root, 22, Control.PRESET_CENTER_TOP)
+	UiKit.place(_status, Vector2(0.5, 0), Vector2(-420, 138), Vector2(840, 90))
+	_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
 	_build_pause(root)
 	Net.roster_changed.connect(_refresh_roster)
@@ -64,6 +69,34 @@ func _process(_delta: float) -> void:
 				_bound_player = p
 				p.prompt_changed.connect(set_prompt)
 				break
+
+
+	_refresh_status()
+
+
+func _refresh_status() -> void:
+	var dist := get_parent().get_node_or_null("Distractions") as Distractions
+	if dist == null or not multiplayer.has_multiplayer_peer():
+		return
+	var me := multiplayer.get_unique_id()
+	var now := Time.get_ticks_msec()
+	var lines: PackedStringArray = []
+	if dist.drill_until_ms > now:
+		lines.append("🔥 FIRE DRILL! Get to the assembly point by the EXIT: %ds" % ceili((dist.drill_until_ms - now) / 1000.0))
+	elif dist.lock_until_ms > now:
+		lines.append("Stations locked for the drill: %ds" % ceili((dist.lock_until_ms - now) / 1000.0))
+	if dist.jammed:
+		lines.append("Printer JAMMED: mash [E] at the printer (%d%%)" % int(dist.jam_progress * 100))
+	if dist.is_caffeinated(me):
+		var left := (int(dist.caffeinated[me]) - now) / 1000
+		lines.append("☕ Caffeinated %d:%02d" % [left / 60, left % 60])
+	if _bound_player and is_instance_valid(_bound_player) and _bound_player.ghost:
+		var cds: PackedStringArray = []
+		for a: Array in [["possess", "E"], ["rattle", "R"], ["flicker", "F"]]:
+			var cd := dist.my_ghost_cooldown(a[0])
+			cds.append("%s [%s] %s" % [String(a[0]).capitalize(), a[1], "ready" if cd <= 0.0 else "%ds" % ceili(cd)])
+		lines.append("👻 OFFICE GHOST · " + " · ".join(cds))
+	_status.text = "\n".join(lines)
 
 
 func set_prompt(text: String) -> void:

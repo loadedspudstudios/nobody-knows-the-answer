@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://src/office/office.gd" id="1_office"]
 [ext_resource type="Script" path="res://src/ui/hud.gd" id="2_hud"]
@@ -8,6 +8,7 @@
 [ext_resource type="Script" path="res://src/case/investigation.gd" id="6_investigation"]
 [ext_resource type="Script" path="res://src/ui/station_ui.gd" id="7_station_ui"]
 [ext_resource type="Script" path="res://src/ui/board_ui.gd" id="8_board_ui"]
+[ext_resource type="Script" path="res://src/case/distractions.gd" id="9_distractions"]
 
 [node name="Office" type="Node3D"]
 script = ExtResource("1_office")
@@ -29,6 +30,9 @@ script = ExtResource("3_director")
 
 [node name="Investigation" type="Node" parent="."]
 script = ExtResource("6_investigation")
+
+[node name="Distractions" type="Node" parent="."]
+script = ExtResource("9_distractions")
 
 [node name="Voice" type="Node" parent="."]
 script = ExtResource("5_voice")

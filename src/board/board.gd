@@ -59,7 +59,7 @@ func _ready() -> void:
 	if multiplayer.has_multiplayer_peer() and multiplayer.is_server():
 		Net.player_added.connect(func(peer: int) -> void:
 			if peer != 1:
-				_c_full.rpc_id(peer, _state()))
+				_c_full.rpc_id(peer, _state_for(peer)))
 	Net.player_removed.connect(func(peer: int) -> void:
 		cursors.erase(peer)
 		_redraw_cursors())
@@ -194,7 +194,7 @@ func host_begin(case_data: Dictionary) -> void:
 	_reset_state()
 	doodle = false
 	timeline = case_data.get("timeline", {})
-	_c_full.rpc(_state())
+	_bcast(&"_c_full", [_state()])
 
 
 func host_lobby() -> void:
@@ -211,6 +211,24 @@ func _reset_state() -> void:
 	strings = {}
 	notes = {}
 	_next = 1
+
+
+func _state_for(peer: int) -> Dictionary:
+	## P5-09: office ghosts see an empty board (pinned sheets are evidence).
+	var d := _director()
+	if d and d.is_ghost(peer):
+		return {"items": {}, "strings": {}, "notes": {}, "timeline": {}, "doodle": false}
+	return _state()
+
+
+func _bcast(method: StringName, args: Array) -> void:
+	## Every board change goes to every peer except office ghosts (the host applies it locally too).
+	var d := _director()
+	var peers: Array = [1] + Array(multiplayer.get_peers())
+	for peer: int in peers:
+		if d and d.is_ghost(peer):
+			continue
+		callv("rpc_id", [peer, method] + args)
 
 
 func _state() -> Dictionary:
@@ -274,7 +292,7 @@ func host_pin(peer: int, sheet_name: String, p: Vector2) -> String:
 func _add_item(peer: int, d: Dictionary, p: Vector2) -> String:
 	var iid := _id("i")
 	items[iid] = {"d": d, "p": _snap(d, clamp_to_board(p)), "by": peer, "st": "open" if str(d.get("kind", "")) == "theory" else ""}
-	_c_item.rpc(iid, items[iid], true)
+	_bcast(&"_c_item", [iid, items[iid], true])
 	return iid
 
 
@@ -291,9 +309,9 @@ func host_move(peer: int, iid: String, p: Vector2, final: bool) -> bool:
 	it["p"] = _snap(it["d"], clamp_to_board(p)) if final else clamp_to_board(p)
 	it["v"] = int(it.get("v", 0)) + 1  # version: a late unreliable move never undoes a newer one
 	if final:
-		_c_move.rpc(iid, it["p"], it["v"])
+		_bcast(&"_c_move", [iid, it["p"], it["v"]])
 	else:
-		_c_move_fast.rpc(iid, it["p"], it["v"])
+		_bcast(&"_c_move_fast", [iid, it["p"], it["v"]])
 	return true
 
 
@@ -364,8 +382,8 @@ func _remove_item(iid: String) -> void:
 	for nid: String in notes.keys():
 		if notes[nid]["on"] == iid:
 			notes.erase(nid)
-			_c_remove.rpc("note", nid)
-	_c_remove.rpc("item", iid)
+			_bcast(&"_c_remove", ["note", nid])
+	_bcast(&"_c_remove", ["item", iid])
 
 
 func _remove_string(sid: String) -> void:
@@ -373,8 +391,8 @@ func _remove_string(sid: String) -> void:
 	for nid: String in notes.keys():
 		if notes[nid]["on"] == sid:
 			notes.erase(nid)
-			_c_remove.rpc("note", nid)
-	_c_remove.rpc("string", sid)
+			_bcast(&"_c_remove", ["note", nid])
+	_bcast(&"_c_remove", ["string", sid])
 
 
 @rpc("any_peer", "call_local", "reliable")
@@ -391,11 +409,11 @@ func host_string(peer: int, a: String, b: String, type: String) -> String:
 		var s: Dictionary = strings[sid]
 		if (s["a"] == a and s["b"] == b) or (s["a"] == b and s["b"] == a):
 			s["t"] = type  # re-stringing the same pair just changes its type
-			_c_string.rpc(sid, s)
+			_bcast(&"_c_string", [sid, s])
 			return sid
 	var sid := _id("s")
 	strings[sid] = {"a": a, "b": b, "t": type, "flag": _is_contradiction(a, b), "by": peer}
-	_c_string.rpc(sid, strings[sid])
+	_bcast(&"_c_string", [sid, strings[sid]])
 	return sid
 
 
@@ -436,11 +454,11 @@ func host_note(peer: int, on: String, p: Vector2, text: String) -> String:
 	for nid: String in notes:
 		if notes[nid]["on"] == on:  # one note per thing: writing again replaces it
 			notes[nid]["text"] = text
-			_c_note.rpc(nid, notes[nid])
+			_bcast(&"_c_note", [nid, notes[nid]])
 			return nid
 	var nid := _id("n")
 	notes[nid] = {"on": on, "p": p, "text": text, "by": peer}
-	_c_note.rpc(nid, notes[nid])
+	_bcast(&"_c_note", [nid, notes[nid]])
 	return nid
 
 
@@ -448,7 +466,7 @@ func host_note(peer: int, on: String, p: Vector2, text: String) -> String:
 func request_remove_note(nid: String) -> void:
 	if multiplayer.is_server() and _may_touch(_sender()) and notes.has(nid):
 		notes.erase(nid)
-		_c_remove.rpc("note", nid)
+		_bcast(&"_c_remove", ["note", nid])
 
 
 @rpc("any_peer", "call_local", "reliable")
@@ -467,7 +485,7 @@ func host_stamp(peer: int, iid: String, status: String) -> bool:
 	if d == null or not (Roles.LEAD in d.roles.get(peer, [])):
 		return false
 	items[iid]["st"] = status
-	_c_item.rpc(iid, items[iid], false)
+	_bcast(&"_c_item", [iid, items[iid], false])
 	return true
 
 
