@@ -16,6 +16,8 @@ var _reports: Dictionary = {}
 var _host_checks: Dictionary = {}
 var _started_ms: int = 0
 var _done: bool = false
+var _expect_ghost: bool = false
+var _ghost_r: Dictionary = {}
 
 
 func _ready() -> void:
@@ -29,6 +31,7 @@ func _ready() -> void:
 	if not active:
 		return
 	_expect = int(args.get("expect", "2"))
+	_expect_ghost = args.has("ghost")
 	_started_ms = Time.get_ticks_msec()
 	_run.call_deferred()
 
@@ -47,6 +50,8 @@ func _run() -> void:
 	await _wait(0.5)
 	if Net.mode == Net.Mode.HOST:
 		await _run_host()
+	elif _expect_ghost:
+		await _run_ghost()
 	else:
 		await _run_client()
 
@@ -99,6 +104,18 @@ func _run_host_loop() -> void:
 	_host_checks["roles_tie_resolved"] = (Roles.LEAD in tie[1]) != (Roles.LEAD in tie[2])
 	_host_checks["host_has_catalog"] = d.catalog.size() == 6
 	_tell_clients_loop.rpc()
+	# P5-07: lobby fun. The printer prints silly cover pages (at most 4 lying around), the phone takes prank calls.
+	var dist := get_tree().current_scene.get_node("Distractions") as Distractions
+	var host_p := Player.find(get_tree(), 1)
+	var printer := get_tree().current_scene.get_node("Printer") as Fixture
+	for i: int in 5:
+		dist.host_fixture(printer, host_p)
+	var barked := [false]
+	dist.intercom_said.connect(func(_t: String) -> void: barked[0] = true, CONNECT_ONE_SHOT)
+	dist.host_fixture(get_tree().current_scene.get_node("Telephone") as Fixture, host_p)
+	await _wait(0.2)
+	_host_checks["lobby_cover_pages_capped"] = dist._cover_pages().size() == Distractions.MAX_LOBBY_SHEETS
+	_host_checks["lobby_prank_call_answered"] = barked[0]
 	var voice := get_tree().current_scene.get_node("Voice") as VoiceChat
 	voice.send_packet(PackedByteArray([1, 2, 3, 4, 5, 6, 7, 8]))
 	d.host_claim(1, Roles.LEAD)
@@ -164,6 +181,7 @@ func _run_host_loop() -> void:
 	_host_checks["hidden_evidence_not_sent_early"] = none_early
 	await _wait(0.5)
 	_host_checks["freebies_on_island"] = get_tree().get_nodes_in_group("sheets").size() >= 5
+	_host_checks["cover_pages_cleared_for_case"] = (get_tree().current_scene.get_node("Distractions") as Distractions)._cover_pages().is_empty()
 	await _host_board_checks(inv, d)
 	# Paper must never fall through the floor: slam one down, and drop one below the floor on purpose.
 	inv.spawn_sheet({"title": "TEST", "text": "", "kind": "theory", "stamp": "", "eid": "", "role": ""}, Vector3(0, 2.5, 5.0), Vector3(0, -25, 0))
@@ -186,6 +204,11 @@ func _run_host_loop() -> void:
 			var e: Dictionary = inv._by_id[eid]
 			unlocked_ok = unlocked_ok and e["role"] in d.roles.get(peer, []) and (not e.get("hidden", false) or eid in inv.unlocked_ids())
 	_host_checks["unlocked_evidence_only_to_role_holders"] = unlocked_ok
+	d._deadline_ms += 40000  # room for the Phase 5 checks (and a mid-case ghost)
+	await _host_distraction_checks(inv, d)
+	if _expect_ghost:
+		await _host_ghost_checks(inv, d)
+	d._deadline_ms = Time.get_ticks_msec() + 1000
 	_host_checks["investigation_times_out_to_results"] = await _await_state(Session.State.RESULTS, 18.0)
 	var res: Dictionary = (get_tree().current_scene.get_node("LobbyUI").get("last_result") as Dictionary)
 	_host_checks["timeout_is_a_failed_case"] = res.get("solved", true) == false
@@ -267,6 +290,15 @@ func _finish() -> void:
 			_log("%s: %s" % [k, r[k]])
 			if r[k] is bool:
 				ok = ok and bool(r[k])
+	if _expect_ghost:
+		_log("---- ghost ----")
+		if _ghost_r.is_empty():
+			_log("missing ghost report")
+			ok = false
+		for k: String in _ghost_r:
+			_log("%s: %s" % [k, _ghost_r[k]])
+			if _ghost_r[k] is bool:
+				ok = ok and bool(_ghost_r[k])
 	if _reports.size() < _expect - 1:
 		_log("missing reports: got %d of %d" % [_reports.size(), _expect - 1])
 		ok = false
@@ -433,8 +465,23 @@ func _tell_clients_loop() -> void:
 		_lr["results_reveal_solution"] = str(r["solution"]["who"]) != "?" and str(r["solution"]["who"]) != ""
 		_lr["no_wardrobe_change_mid_case"] = int(Net.players[me]["cosmetics"]["hat"]) == 2
 		d.request_continue.rpc_id(1))
+	var dist := get_tree().current_scene.get_node("Distractions") as Distractions
+	dist.changed.connect(func() -> void:
+		if dist.jammed:
+			_lr["saw_printer_jam"] = true
+		if dist.drill_until_ms > 0:
+			_lr["saw_fire_drill"] = true)
+	dist.intercom_said.connect(func(_t: String) -> void: _lr["heard_intercom"] = true)
+	dist.call_received.connect(func(_t: String, tip: bool) -> void:
+		_calls += 1
+		_tips += 1 if tip else 0)
 	d.returned_to_lobby.connect(func() -> void:
 		_lobby_returns += 1
+		if _lobby_returns == 1:
+			var target := _phone_target()
+			_lr["phone_calls_only_to_answerer"] = _calls == (2 if target == me else 0) and _tips == (1 if target == me else 0)
+			for k: String in ["saw_printer_jam", "saw_fire_drill", "heard_intercom"]:
+				_lr[k] = _lr.get(k, false)
 		if _lobby_returns == 2:
 			_lr["never_received_case_files"] = d._cases.is_empty() and d._current.is_empty()
 			_lr["case_wall_updated"] = (d.agency_public["wall"] as Array).size() >= 2
@@ -446,6 +493,15 @@ func _tell_clients_loop() -> void:
 
 
 var _investigations: int = 0
+var _calls: int = 0
+var _tips: int = 0
+
+
+func _phone_target() -> int:
+	## The autotest's phone always rings for the lowest-numbered client (or the host, solo).
+	var ids: Array = _director().roles.keys() if not _director().roles.is_empty() else Net.players.keys()
+	ids.sort()
+	return ids[1] if ids.size() > 1 else 1
 
 
 func _client_investigate() -> void:
@@ -660,9 +716,54 @@ func _screenshot(prefix: String, args: Dictionary) -> void:
 	await _snap(prefix + "_3.png")
 	if args.has("loop_shots"):
 		await _loop_shots(prefix)
+	if args.has("p5_shots"):
+		await _p5_shots(prefix)
 	if args.has("autotest"):
 		return
 	get_tree().quit()
+
+
+func _p5_shots(prefix: String) -> void:
+	## Phase 5: jammed printer, ringing phone, fire drill with sprinklers, coffee steam, ghost look.
+	var d := _director()
+	var dist := get_tree().current_scene.get_node("Distractions") as Distractions
+	var p := Player.find(get_tree(), multiplayer.get_unique_id())
+	p.request_release.rpc_id(1, Vector3.FORWARD, false)
+	d._t = {"panel": 0.3, "group": 0.3, "briefing": 1.0, "swap": 0.5, "investigation": 120.0, "results": 6.0}
+	d.request_propose("case_01")
+	await _await_state(Session.State.INVESTIGATION, 8.0)
+	await _wait(0.5)
+	dist.host_jam(1)
+	dist.host_fix_press(1)
+	p.global_position = Vector3(3.4, 0.05, -4.0)
+	p.set("_yaw", -0.6)
+	p.set("_pitch", -0.2)
+	await _wait(0.6)
+	await _snap(prefix + "_p5_jam.png")
+	while dist.jammed:
+		dist.host_fix_press(1)
+	dist.host_ring(1)
+	p.global_position = Vector3(-4.6, 0.05, 3.6)
+	p.set("_yaw", 0.75)
+	p.set("_pitch", -0.35)
+	await _wait(0.6)
+	await _snap(prefix + "_p5_phone.png")
+	dist.host_answer(1, 0.0)
+	await _wait(0.4)
+	await _snap(prefix + "_p5_tip.png")
+	dist.host_brew(1)
+	p.global_position = Vector3(-8.2, 0.05, 4.8)
+	p.set("_yaw", 2.42)
+	p.set("_pitch", -0.15)
+	await _wait(1.5)
+	await _snap(prefix + "_p5_coffee.png")
+	dist.host_fire_drill()
+	p.global_position = Vector3(2.0, 0.05, 1.0)
+	p.set("_yaw", -2.3)
+	p.set("_pitch", -0.1)
+	await _wait(1.2)
+	await _snap(prefix + "_p5_drill.png")
+	await _wait(0.5)
 
 
 func _loop_shots(prefix: String) -> void:
@@ -843,3 +944,182 @@ func _snap(path: String) -> void:
 	var img := get_viewport().get_texture().get_image()
 	img.save_png(path)
 	_log("saved %s" % path)
+
+
+# --- Phase 5: distractions and office ghosts ----------------------------------------------
+
+func _host_distraction_checks(inv: Investigation, d: Director) -> void:
+	_log("distraction checks")
+	var dist := get_tree().current_scene.get_node("Distractions") as Distractions
+	var peers: Array = d.roles.keys()
+	peers.sort()
+	var a: int = _phone_target()
+	var b: int = peers[0] if peers[0] != a else peers[peers.size() - 1]
+	# P5-01: the director's rules, over 20 simulated 15-minute cases for 2, 3 and 4 players.
+	var plan_ok := true
+	for n: int in [2, 3, 4]:
+		var ps: Array = range(1, n + 1)
+		for seed: int in 20:
+			var events := Distractions.plan(900.0, ps, seed)
+			var drills := events.filter(func(e: Dictionary) -> bool: return e["kind"] == "fire_drill")
+			plan_ok = plan_ok and drills.size() == 1 and is_equal_approx(float(drills[0]["t"]), 540.0)
+			var solo := events.filter(func(e: Dictionary) -> bool: return e["kind"] != "fire_drill")
+			for i: int in range(1, solo.size()):
+				plan_ok = plan_ok and float(solo[i]["t"]) - float(solo[i - 1]["t"]) >= 59.99
+			for p: int in ps:
+				var mine := solo.filter(func(e: Dictionary) -> bool: return e["target"] == p)
+				plan_ok = plan_ok and mine.size() >= 2 and mine.size() <= 4
+				for i: int in range(1, mine.size()):
+					plan_ok = plan_ok and float(mine[i]["t"]) - float(mine[i - 1]["t"]) >= 59.99
+	_host_checks["director_schedule_rules"] = plan_ok
+	_host_checks["director_quiet_in_autotest"] = not dist.auto and dist.fired.is_empty()
+	# The live director fires on its own when it's due.
+	dist._team_done = true  # (the team Fire Drill is tested on its own below)
+	dist.auto = true
+	dist._next_ms = Time.get_ticks_msec()
+	await _wait(0.3)
+	dist.auto = false
+	_host_checks["director_fires_live"] = dist.fired.size() == 1 and int(dist.fired[0]["target"]) in peers
+	if dist.phone_ringing:
+		dist._stop_ring(0, "")
+	while dist.jammed:
+		dist.host_fix_press(1)
+	await _wait(0.3)
+	# P5-02: printer jam blocks the queue; 6 solo presses, fewer with a helper.
+	dist.host_jam(a)
+	var sheets_before := get_tree().get_nodes_in_group("sheets").size()
+	inv._enqueue({"title": "JAM TEST", "text": "", "kind": "theory", "stamp": "", "eid": "", "role": ""})
+	await _wait(0.5)
+	_host_checks["jam_blocks_printer"] = get_tree().get_nodes_in_group("sheets").size() == sheets_before
+	var solo_presses := 0
+	while dist.jammed and solo_presses < 20:
+		dist.host_fix_press(a)
+		solo_presses += 1
+	_host_checks["jam_takes_6_solo_presses"] = solo_presses == Distractions.JAM_PRESSES
+	await _wait(0.6)
+	_host_checks["printer_resumes_after_jam"] = get_tree().get_nodes_in_group("sheets").size() == sheets_before + 1
+	dist.host_jam(a)
+	var duo_presses := 0
+	while dist.jammed and duo_presses < 20:
+		dist.host_fix_press(a if duo_presses % 2 == 0 else b)
+		duo_presses += 1
+	_host_checks["jam_faster_with_helper"] = a == b or duo_presses <= 4
+	# P5-05: coffee: 5 s brew, then instant jam fixes and +10% speed.
+	dist.host_brew(a)
+	await _wait(Distractions.BREW_SECONDS * d.lab_scale() + 0.4)
+	_host_checks["coffee_caffeinates"] = dist.is_caffeinated(a) and is_equal_approx(Player.find(get_tree(), a).speed_mult, Distractions.CAFFEINE_SPEED)
+	dist.host_jam(b)
+	dist.host_fix_press(a)
+	_host_checks["coffee_fixes_jam_instantly"] = not dist.jammed
+	# P5-03: the phone rings for a named player; only whoever answers hears the call.
+	dist.host_ring(a)
+	var phone := get_tree().current_scene.get_node("Telephone") as Node3D
+	_host_checks["phone_muffles_nearby_voices"] = dist.phone_ringing and dist.voice_muffled_near_phone(phone.global_position + Vector3(1, 0, 0)) \
+		and not dist.voice_muffled_near_phone(phone.global_position + Vector3(8, 0, 0))
+	var tip := dist.host_answer(a, 0.0)
+	dist.host_ring(a)
+	var joke := dist.host_answer(a, 0.9)
+	_host_checks["phone_tip_or_joke"] = tip == "tip" and joke == "joke" and not dist.phone_ringing
+	# P5-04: fire drill: stations lock, and whoever misses the assembly point loses a sheet.
+	var me := Player.find(get_tree(), 1)
+	var my_paper := func() -> int:
+		var t := 0
+		for r: String in d.roles[1]:
+			t += int(inv.paper[r])
+		return t
+	var paper0: int = my_paper.call()
+	var home := me.global_position
+	me.global_position = Vector3(-8.0, 0.05, -5.0)
+	dist.host_fire_drill()
+	await _wait(0.1)
+	_host_checks["drill_locks_stations"] = dist.stations_locked() and not inv._open()
+	await _wait(Distractions.DRILL_SECONDS * d.lab_scale() + 0.3)
+	var paper1: int = my_paper.call()
+	_host_checks["drill_costs_late_paper"] = paper1 == maxi(0, paper0 - 1) and dist.drill_late(1)
+	await _wait(maxf(0.0, (Distractions.LOCK_SECONDS - Distractions.DRILL_SECONDS) * d.lab_scale()) + 0.2)
+	me.global_position = Distractions.ASSEMBLY_POINT + Vector3(0, 0.05, 0)
+	dist.host_fire_drill()
+	await _wait(Distractions.DRILL_SECONDS * d.lab_scale() + 0.3)
+	_host_checks["drill_spares_the_punctual"] = my_paper.call() == paper1 and not dist.drill_late(1)
+	await _wait(Distractions.LOCK_SECONDS * d.lab_scale())
+	_host_checks["stations_unlock_after_drill"] = not dist.stations_locked()
+	me.global_position = home  # back within reach of the board for the later checks
+	await _wait(0.5)
+
+
+func _host_ghost_checks(inv: Investigation, d: Director) -> void:
+	_log("ghost window")  # the test script starts a late joiner when it sees this line
+	var t := 0.0
+	while Net.players.size() < _expect + 1 and t < 20.0:
+		await _wait(0.2)
+		t += 0.2
+	var ghost := -1
+	for id: int in Net.players:
+		if not d.roles.has(id):
+			ghost = id
+	_host_checks["ghost_joined_mid_case"] = ghost != -1 and d.is_ghost(ghost)
+	if ghost == -1:
+		return
+	var voice := get_tree().current_scene.get_node("Voice") as VoiceChat
+	var heard := voice.packets_received
+	await _wait(1.5)
+	_host_checks["sheets_filtered_for_ghost"] = Sheet._ghost_now(d, ghost) and not get_tree().get_nodes_in_group("sheets").is_empty()
+	_host_checks["ghost_got_no_evidence"] = not inv.sent_ids.has(ghost)
+	var board := inv.board_node()
+	_host_checks["ghost_cannot_touch_board"] = board.host_note(ghost, "", Vector2.ZERO, "boo") == ""
+	t = 0.0
+	while _ghost_r.is_empty() and t < 15.0:
+		await _wait(0.2)
+		t += 0.2
+	_host_checks["ghost_voice_not_relayed"] = voice.packets_received == heard
+
+
+@rpc("any_peer", "reliable")
+func _ghost_report(result: Dictionary) -> void:
+	if multiplayer.is_server():
+		_ghost_r.merge(result, true)
+
+
+func _run_ghost() -> void:
+	## A late joiner: arrives mid-case and must be an office ghost with no evidence at all.
+	var me := multiplayer.get_unique_id()
+	var d := _director()
+	while (Player.find(get_tree(), me) == null or d.roles.is_empty()) and not _timed_out():
+		await _wait(0.2)
+	await _wait(1.0)
+	var r := {}
+	var scene := get_tree().current_scene
+	var inv := scene.get_node("Investigation") as Investigation
+	var board := scene.get_node("InvestigationBoard") as InvestigationBoard
+	var dist := scene.get_node("Distractions") as Distractions
+	var p := Player.find(get_tree(), me)
+	r["ghost_is_ghost"] = d.is_ghost(me) and p.ghost
+	r["ghost_no_evidence_or_minigames"] = inv.evidence.is_empty() and inv.digs.is_empty()
+	r["ghost_received_no_sheets"] = get_tree().get_nodes_in_group("sheets").is_empty()
+	r["ghost_board_empty"] = board.items.is_empty() and board.notes.is_empty() and board.strings.is_empty()
+	(scene.get_node("Voice") as VoiceChat).send_packet(PackedByteArray([6, 6, 6, 6, 6, 6, 6, 6]))
+	var prop := scene.get_node("Props/Mug1") as Prop
+	p.global_position = prop.global_position * Vector3(1, 0, 1) + Vector3(0, 0.05, 1.0)
+	await _wait(0.5)
+	p.request_interact.rpc_id(1, prop.get_path())
+	await _wait(0.6)
+	r["ghost_possesses_prop"] = prop.holder_id == me
+	p.request_release.rpc_id(1, Vector3(0, 0.3, 1).normalized(), true)
+	await _wait(0.6)
+	p.request_interact.rpc_id(1, prop.get_path())
+	await _wait(0.6)
+	r["ghost_possess_has_cooldown"] = prop.holder_id != me and dist.my_ghost_cooldown("possess") > 0.0
+	var chair := scene.get_node("LeadDesk/Chair") as Node3D
+	p.global_position = chair.global_position + Vector3(0, 0.05, 1.2)
+	await _wait(0.4)
+	dist.request_ghost_action.rpc_id(1, "rattle", chair.get_path())
+	dist.request_ghost_action.rpc_id(1, "flicker", NodePath())
+	await _wait(0.5)
+	r["ghost_rattle_and_flicker"] = dist.my_ghost_cooldown("rattle") > 0.0 and dist.my_ghost_cooldown("flicker") > 0.0
+	_ghost_report.rpc_id(1, r)
+	d.results_shown.connect(func(_res: Dictionary) -> void: d.request_continue.rpc_id(1))
+	d.returned_to_lobby.connect(func() -> void:
+		await _wait(0.2)
+		_ghost_report.rpc_id(1, {"ghost_becomes_player_in_lobby": not d.is_ghost(me) and not p.ghost})
+		await _wait(0.3)
+		get_tree().quit(), CONNECT_ONE_SHOT)

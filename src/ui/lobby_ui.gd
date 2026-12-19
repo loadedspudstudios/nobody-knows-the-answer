@@ -57,7 +57,7 @@ func _ready() -> void:
 	_banner_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
 	_toast = UiKit.outlined("", 22, _root)
-	UiKit.place(_toast, Vector2(0.5, 1), Vector2(-400, -120), Vector2(800, 60))
+	UiKit.place(_toast, Vector2(0.5, 1), Vector2(-420, -175), Vector2(840, 100))
 	_toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
 	_briefing = UiKit.panel()
@@ -141,12 +141,17 @@ func _set_modal(on: bool) -> void:
 		p.input_enabled = not on
 
 
+var _toast_tween: Tween
+
+
 func show_toast(text: String) -> void:
 	_toast.text = text
 	_toast.modulate.a = 1.0
-	var tw := create_tween()
-	tw.tween_interval(3.0)
-	tw.tween_property(_toast, "modulate:a", 0.0, 0.8)
+	if _toast_tween:
+		_toast_tween.kill()  # an older toast's fade must not cut this one short
+	_toast_tween = create_tween()
+	_toast_tween.tween_interval(clampf(text.length() / 18.0, 3.0, 9.0))  # long phone tips stay readable
+	_toast_tween.tween_property(_toast, "modulate:a", 0.0, 0.8)
 
 
 # --- folder (P2-05) ------------------------------------------------------------------
