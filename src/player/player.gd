@@ -40,6 +40,9 @@ var _skeleton: Skeleton3D
 var _bones: Dictionary = {}
 var _rest: Dictionary = {}
 var _walk_phase: float = 0.0
+var _anim: AnimationPlayer
+## Arms-only carry pose layered over any clip (same angles as the Carry clip in CHAR_Anims.py).
+const CARRY_POSE: Dictionary = {"upper_arm.L": -1.1, "upper_arm.R": -1.1, "forearm.L": -0.3, "forearm.R": -0.3}
 var _yaw: float = 0.0
 var _pitch: float = 0.0
 var _head: Node3D
@@ -353,28 +356,59 @@ func _local_move(delta: float) -> void:
 
 
 func _animate(delta: float) -> void:
-	## Procedural placeholder animation until P6-05: walk swing, sit, carry pose.
+	## P6-05: Blender clips (Idle/Walk/Run/Sit) from CHAR_Base.glb, advanced by hand so the carry arms and the
+	## head look can be layered on top. If the glb has no clips, the procedural fallback below runs instead.
 	if _skeleton == null:
 		return
-	var moving := clampf(anim_speed / RUN_SPEED, 0.0, 1.0)
-	_walk_phase += delta * (4.0 + anim_speed * 2.2)
-	var swing := sin(_walk_phase) * 0.75 * moving
 	var holding := is_holding()
-	_pose("thigh.L", -swing if not sitting else -1.5)
-	_pose("thigh.R", swing if not sitting else -1.5)
-	_pose("shin.L", maxf(0.0, swing) * 0.8 if not sitting else 1.5)
-	_pose("shin.R", maxf(0.0, -swing) * 0.8 if not sitting else 1.5)
-	_pose("upper_arm.L", (-1.1 if holding else swing * 0.8))
-	_pose("upper_arm.R", (-1.1 if holding else -swing * 0.8))
-	_pose("forearm.L", -0.3 if holding else 0.0)
-	_pose("forearm.R", -0.3 if holding else 0.0)
-	_visual.position.y = (absf(sin(_walk_phase)) * 0.04 * moving) - (0.45 if sitting else 0.0)
+	if _anim and _anim.has_animation("Walk"):
+		var clip := "Idle"
+		var rate := 1.0
+		if sitting:
+			clip = "Sit"
+		elif anim_speed > WALK_SPEED * 1.15:
+			clip = "Run"
+			rate = anim_speed / RUN_SPEED
+		elif anim_speed > 0.25:
+			clip = "Walk"
+			rate = anim_speed / WALK_SPEED
+		if _anim.current_animation != clip:
+			_anim.play(clip, 0.2)
+		_anim.speed_scale = clampf(rate, 0.5, 1.6)
+		_anim.advance(delta)
+		if holding:
+			for bone: String in CARRY_POSE:
+				_set_bone(bone, CARRY_POSE[bone])
+		_visual.position.y = -0.45 if sitting else 0.0
+	else:
+		_animate_fallback(delta, holding)
 	# Head follows the (replicated) look direction.
 	_head.rotation.x = look_pitch
 	_head.position.y = lerpf(_head.position.y, SIT_EYE_HEIGHT if sitting else EYE_HEIGHT, 0.2)
 	if _bones.has("head"):
 		var hi: int = _bones["head"]
 		_skeleton.set_bone_pose_rotation(hi, _rest["head"] * Quaternion(Vector3.RIGHT, clampf(-look_pitch, -0.6, 0.6)))
+
+
+func _animate_fallback(delta: float, holding: bool) -> void:
+	## Procedural placeholder (pre-P6-05): walk swing, sit, carry pose.
+	var moving := clampf(anim_speed / RUN_SPEED, 0.0, 1.0)
+	_walk_phase += delta * (4.0 + anim_speed * 2.2)
+	var swing := sin(_walk_phase) * 0.75 * moving
+	_pose("thigh.L", -swing if not sitting else -1.5)
+	_pose("thigh.R", swing if not sitting else -1.5)
+	_pose("shin.L", maxf(0.0, swing) * 0.8 if not sitting else 1.5)
+	_pose("shin.R", maxf(0.0, -swing) * 0.8 if not sitting else 1.5)
+	_pose("upper_arm.L", (CARRY_POSE["upper_arm.L"] if holding else swing * 0.8))
+	_pose("upper_arm.R", (CARRY_POSE["upper_arm.R"] if holding else -swing * 0.8))
+	_pose("forearm.L", CARRY_POSE["forearm.L"] if holding else 0.0)
+	_pose("forearm.R", CARRY_POSE["forearm.R"] if holding else 0.0)
+	_visual.position.y = (absf(sin(_walk_phase)) * 0.04 * moving) - (0.45 if sitting else 0.0)
+
+
+func _set_bone(bone: String, angle: float) -> void:
+	if _bones.has(bone):
+		_skeleton.set_bone_pose_rotation(_bones[bone], (_rest[bone] as Quaternion) * Quaternion(Vector3.RIGHT, angle))
 
 
 func _pose(bone: String, angle: float) -> void:
@@ -394,6 +428,7 @@ func _build_visual() -> void:
 	_visual.rotation.y = PI  # model faces +Z, gameplay forward is -Z
 	add_child(_visual)
 	_skeleton = _visual.find_child("Skeleton3D", true, false) as Skeleton3D
+	_anim = CharacterLook.animator(_visual)
 	if _skeleton:
 		for i: int in _skeleton.get_bone_count():
 			var bname := _skeleton.get_bone_name(i)

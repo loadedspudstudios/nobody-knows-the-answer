@@ -17,10 +17,27 @@ const LABELS: Dictionary = {
 const CATEGORIES: Array[String] = ["hat", "outfit", "accessory", "skin", "hair"]
 
 
+## P6-05 clips inside CHAR_Base.glb (keyed by art/scripts/characters/CHAR_Anims.py).
+const CLIPS: Array[String] = ["Idle", "Walk", "Run", "Sit", "Carry", "Pose_Thumbs", "Pose_Point", "Pose_Cheer"]
+const POSE_CLIPS: Array[String] = ["Pose_Thumbs", "Pose_Point", "Pose_Cheer"]
+
+
 static func instantiate() -> Node3D:
 	var n := (load(SCENE_PATH) as PackedScene).instantiate() as Node3D
 	Toon.apply(n, 0.014)  # P6-01: toon bands, rim and outline on every character
+	var ap := animator(n)
+	if ap:
+		for clip: StringName in ap.get_animation_list():
+			ap.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
 	return n
+
+
+## The glb's AnimationPlayer, switched to manual stepping (players layer carry/head on top), or null.
+static func animator(visual: Node3D) -> AnimationPlayer:
+	var ap := visual.find_child("AnimationPlayer", true, false) as AnimationPlayer
+	if ap:
+		ap.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+	return ap
 
 
 static func apply(visual: Node3D, c: Dictionary) -> void:
