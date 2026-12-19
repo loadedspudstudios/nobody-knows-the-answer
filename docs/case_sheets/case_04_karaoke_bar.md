@@ -36,8 +36,33 @@ Dean 'The Voice' Castellano, six-time karaoke champion of The Mic Drop, collapse
   During Dean's song I was in the bathroom. The whole time. Washing my hands. Thoroughly.
 - **[E03] Statement: Mei Lin**  
   I haven't talked to Dean in months. I made his drink because it's my job. That's it.
+- **[E15] Interview: Rhonda Fiske (cracked)** · *hidden until unlocked by D1#1*  
+  Fine. I went behind the bar. Once. For forty seconds. To make Dean's tea. Special. I always make it special. Not THAT kind of special. A normal kind. With honey.
 
 **Theory Cards** and **Accusation Form** are tools, not evidence.
+
+**Minigames** (one pick at a time; ✔ unlocks hidden evidence)
+
+- **[D1] Interview: Rhonda Fiske** (interview, Suspect Files)  
+  _Rhonda is wearing her red cardigan. She says it's her lucky cardigan._  
+  - Who makes Dean's honey tea? ✔ → E15: "The bartender. Or... someone. Tea makes itself, sometimes. OKAY."  
+  - How's business? (locks 20s): "Booming. (A supplier calls her phone. She declines it.)"  
+  - Can I get a song request in?: "Not tonight, hon. The machine's still playing 'Bohemian Rhapsody'. We can't turn it off."  
+- **[D2] Interview: Kyle Brennan** (interview, Suspect Files)  
+  _Kyle is humming. It's 'My Heart Will Go On'._  
+  - Did you change Dean's song?: "...Yes. To the extended version of 'My Heart Will Go On'. Seven minutes. I wanted him to tire out. That's sabotage, not murder!"  
+  - How long were you in the bathroom? (locks 20s): "Long enough. My hands are VERY clean."  
+  - Sing something for us?: "My voice is resting. For next year. When I win. Fairly."  
+- **[D3] Interview: Mei Lin** (interview, Suspect Files)  
+  _Mei is polishing a glass. Aggressively._  
+  - What was the argument about?: "The BLENDER. It's my blender. He kept it after we broke up. It's a really good blender."  
+  - Did you make Dean's tea? (locks 20s): "No. Rhonda makes it herself. She doesn't let anyone touch the honey."  
+  - Can I have a drink?: "The glasses are all washed. Somebody washed everything. Even the dirty dishes from Tuesday."  
+- **[D4] Warrant request (the judge signs one)** (warrant, Suspect Files)  
+  _The judge will sign exactly one warrant today. The records go to Intel._  
+  - Kyle's karaoke practice logs: "Granted. 1,412 hours of 'My Heart Will Go On'. The judge is concerned. Not this case."  
+  - Key Person policy application ✔ → E16 after 30s: "Warrant granted. The application reaches Intel in about 30 seconds."  
+  - Mei's blender receipt: "Denied. 'Give her the blender back, though.'"  
 
 
 ## Forensic Analyst (private)
@@ -47,16 +72,41 @@ Dean 'The Voice' Castellano, six-time karaoke champion of The Mic Drop, collapse
 - **[E08] Prints on the honey jar**  
   The only unwashed item at the tea station. Fresh prints on the lid. Compare against the 3 suspect print cards.
   *Print Compare answer (shown to Forensic only after they pick): matches Rhonda Fiske.*
+- **[E17] Clean lift: tea station spoon** · *hidden until unlocked by D5#2*  
+  A clean print on the honey spoon, the one spoon nobody washed. Compare against the 3 suspect print cards.
+  *Print Compare answer (shown to Forensic only after they pick): matches Rhonda Fiske.*
 
 **Evidence Exam**
 
 - **[E09] Cocktail glass and microphone**  
   Cocktail glass: washed. Microphone: swabbed at the scene, no residue, just a lot of saliva. Gross.
+- **[E18] Detail: red thread in the sink drain** · *hidden until unlocked by D6#3*  
+  Caught in the bar sink drain, where every glass was washed: a red wool thread. Cardigan weight.
 
 **Lab Request**
 
 - **[E10] Lab: honey jar contents** · lab result arrives after 45s  
   Honey contains oleander leaf extract, a lethal cardiac poison. Dose consistent with one spoonful.
+- **[E19] Lab result: office scissors** · *hidden until unlocked by D7#1*  
+  Plant sap on the blades is oleander. Fresh. The leaves were cut within two hours of the collapse.
+
+**Minigames** (one pick at a time; ✔ unlocks hidden evidence)
+
+- **[D5] Lift the print: tea station spoon** (lift, Print Compare)  
+  _Dust the spoon, then pick the best of three lifts._  
+  - Lift 1: honey-sticky smear (locks 15s): "Too sticky. The card is now stuck to the brush."  
+  - Lift 2: clean index finger ✔ → E17: "Clean lift! It's in Print Compare now."  
+  - Lift 3: lipstick print: "That's a lip print. On a spoon. Weird, but not useful."  
+- **[D6] Examine: bar sink and glassware** (hotspot, Evidence Exam)  
+  _Zoom in and click the spot that matters._  
+  - The washed glasses (locks 10s): "Spotless. Suspiciously spotless."  
+  - The microphone: "Saliva. So much saliva. Gross."  
+  - The sink drain ✔ → E18: "Something red is caught in the drain. Detail note added."  
+- **[D7] Lab test: office scissors** (labtest, Lab Request)  
+  _Pick one test. The wrong test wastes the lab's 45 seconds._  
+  - Plant sap analysis ✔ → E19 after 45s: "Sample sent. The lab will print the result when it's back."  
+  - Fibers (locks 45s): "Red wool. From a cardigan. The lab already guessed."  
+  - Blood / DNA (locks 45s): "No blood. Just paperwork cuts. So many overdue bills."  
 
 
 ## Intelligence Analyst (private)
@@ -70,6 +120,10 @@ Dean 'The Voice' Castellano, six-time karaoke champion of The Mic Drop, collapse
 
 - **[E07] Insurance policy and bar finances**  
   The Mic Drop LLC: $90,000 overdue to suppliers. Key Person Life policy purchased 3 weeks ago. Insured: Dean Castellano. Beneficiary: The Mic Drop LLC. Payout: $500,000.
+- **[E16] Warrant: Key Person policy application** · *hidden until unlocked by D4#2*  
+  Applicant: Rhonda Fiske for The Mic Drop LLC. Question 12: 'Does the insured have any health risks?' Answer: 'Not yet.'
+- **[E21] Rhonda's notebook (from the office safe)** · *hidden until unlocked by D10#1*  
+  'Payout $500k. Pay suppliers $90k. Retire to Florida $410k.' A palm tree is doodled next to it. Then a second palm tree.
 
 **Camera and Keycard Logs**
 
@@ -78,6 +132,33 @@ Dean 'The Voice' Castellano, six-time karaoke champion of The Mic Drop, collapse
   22:16 same figure collects mugs from the stage area.
 - **[E05] Karaoke system log** · 22:05  
   22:05 user KYLE_B logged into DJ booth terminal. Edited queue: Dean's song changed from 'Bohemian Rhapsody' to 'My Heart Will Go On (Extended)'.
+- **[E20] MATCH: tea-maker = mug-washer** · 21:58 · *hidden until unlocked by D8#1*  
+  Bar camera 21:58: red cardigan at the tea station for 40 seconds.  
+  Bar camera 22:16: the same red cardigan collects the mugs.  
+  Whoever made the tea also cleaned up after it.
+
+**Minigames** (one pick at a time; ✔ unlocks hidden evidence)
+
+- **[D8] Cross-reference two logs** (crossref, Camera and Keycard Logs)  
+  _Pick a pair of entries. If they line up, the station prints a MATCH card for the board._  
+  - Camera 21:58 tea station + camera 22:16 mugs ✔ → E20: "MATCH! Printing a timeline card."  
+  - Karaoke log 22:05 + camera 21:58 (locks 15s): "Kyle edited the queue at 22:05. Rude, but songs aren't poison. Mostly."  
+  - Mei's text 21:31 + bar finances: "No match. A blender isn't worth $500,000."  
+- **[D9] Follow the money: the insurance payout (hop 1)** (money, Bank and Purchase Records)  
+  _$500,000 is waiting for someone. Who?_  
+  - Who are the suppliers? (locks 15s): "Discount Mic Covers Inc. is owed $12,000. That's a lot of mic covers."  
+  - Who gets the payout? ✔ → next hop: "The Mic Drop LLC. Sole owner: Rhonda Fiske. Keep going."  
+  - What was Dean's bar tab?: "$0. Dean drank free. Dean was 'family'."  
+- **[D10] Follow the money: The Mic Drop LLC (hop 2)** (money, Bank and Purchase Records) · opens after D9 is solved  
+  _The LLC's records point to three places._  
+  - The office safe ✔ → E21: "There's a notebook in the safe. With plans."  
+  - The tip jar (locks 10s): "$14 and a guitar pick."  
+  - The jukebox: "It only accepts quarters from 1987."  
+- **[D11] Phone trace: numbers from the logs** (phone, Phone and Email Logs)  
+  _Dial a number. You can call each one._  
+  - Green Thumb Nursery: ""A lady in a red cardigan asked us last month which houseplants are 'the most dangerous, hypothetically'. Thought you should know.""  
+  - Mei's sister: ""I'm calling about the blender? She just wants it back. It's a really good blender.""  
+  - Kyle's voice coach: ""Kyle? He's been practicing 'My Heart Will Go On' for five years. He's not ready. He'll never be ready.""  
 
 
 ## Field Investigator (private)
@@ -88,16 +169,38 @@ Dean 'The Voice' Castellano, six-time karaoke champion of The Mic Drop, collapse
   Dean and the bartender were arguing around 9:30. Something about a blender. Very heated. About a blender.
 - **[E12] Witness: DJ Lance**  
   Dean always has his honey tea right before he sings. Everyone knows. Rhonda makes it herself, special, every time. She was wearing her red cardigan tonight, she always does.
+- **[E22] Witness follow-up: Gary, regular** · 21:58 · *hidden until unlocked by D12#1*  
+  Didn't see a face. But someone in red came out of the office door, fiddled at the tea station, and went back. When Dean got his tea he said 'thanks, boss'.
 
 **Scene Photos**
 
 - **[E13] Scene photo: owner's office**  
   Desk covered in overdue bills. Potted oleander plant with several leaves freshly snipped off. Scissors next to it.
+- **[E23] Enhanced: office monitor** · *hidden until unlocked by D13#3*  
+  ENHANCED. A printout taped to the office monitor: 'Common houseplants: OLEANDER - very toxic - one spoonful'. The last line is highlighted twice.
 
 **Location Map**
 
 - **[E14] Bar floor plan**  
   Owner's office connects to the back of the bar through the staff door. Tea station is right next to the staff door. DJ booth is beside the bathrooms.
+
+**Minigames** (one pick at a time; ✔ unlocks hidden evidence)
+
+- **[D12] Re-interview: Gary, regular** (reinterview, Witness Statements)  
+  _Gary is on his fourth basket of fries. He'll answer one more._  
+  - Who brought Dean his tea? ✔ → E22: "I didn't see the face, but..."  
+  - What's good on the menu? (locks 20s): "Fries. Only the fries. Never the fish tacos."  
+  - Are you OK?: "I watched a man die during 'Bohemian Rhapsody'. It's still playing. No, I am not OK."  
+- **[D13] Enhance: owner's office photo** (enhance, Scene Photos)  
+  _Pick a region, then shout ENHANCE until it's clear._  
+  - The oleander plant (locks 10s): "ENHANCE... ENHANCE... it's a plant. Missing some leaves. We knew that."  
+  - The window: "ENHANCE... a pixelated pigeon. It has seen things."  
+  - The desk monitor ✔ → E23: "ENHANCE... ENHANCE... ENHANCE! Something taped to the screen."  
+- **[D14] Alibi travel check** (travel, Location Map)  
+  _Pick a route on the floor plan._  
+  - Owner's office → tea station: "Walk 10 seconds through the staff door."  
+  - Bathrooms → DJ booth: "Walk 5 seconds. Kyle could pop out, edit the queue and pop back."  
+  - Bar → stage: "Walk 15 seconds. Plenty of time to grab the mugs at 22:16."  
 
 ## Phone tip-offs (whoever answers hears one)
 

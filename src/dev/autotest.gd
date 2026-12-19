@@ -151,10 +151,17 @@ func _run_host_loop() -> void:
 			private_ok = private_ok and e["role"] in d.roles.get(peer, [])
 		var expected := 0
 		for e: Dictionary in d._current["evidence"]:
-			if e["role"] in d.roles.get(peer, []):
-				expected += 1
+			if e["role"] in d.roles.get(peer, []) and (not e.get("hidden", false) or e["id"] in inv.unlocked_ids()):
+				expected += 1  # fast clients may already have earned a hidden item
 		private_ok = private_ok and (inv.sent_ids[peer] as Array).size() == expected
 	_host_checks["evidence_sent_only_to_role_holders"] = private_ok
+	# P3B-14: hidden evidence never leaves the host until someone earns it.
+	var hidden_ids: Array = (d._current["evidence"] as Array).filter(func(e: Dictionary) -> bool: return e.get("hidden", false)).map(func(e: Dictionary) -> String: return e["id"])
+	var none_early := hidden_ids.size() >= 3
+	for peer: int in inv.sent_ids:
+		for eid: String in inv.sent_ids[peer]:
+			none_early = none_early and (not (eid in hidden_ids) or eid in inv.unlocked_ids())
+	_host_checks["hidden_evidence_not_sent_early"] = none_early
 	await _wait(0.5)
 	_host_checks["freebies_on_island"] = get_tree().get_nodes_in_group("sheets").size() >= 5
 	# Paper must never fall through the floor: slam one down, and drop one below the floor on purpose.
@@ -165,6 +172,13 @@ func _run_host_loop() -> void:
 	await _wait(1.2)
 	_host_checks["fast_paper_stays_above_floor"] = slam.global_position.y > -0.02
 	_host_checks["lost_paper_is_rescued"] = lost.global_position.y > -0.02
+	await _wait(6.5)  # let the clients play their minigames
+	var unlocked_ok := not inv.unlocked_ids().is_empty()
+	for peer: int in inv.sent_ids:
+		for eid: String in inv.sent_ids[peer]:
+			var e: Dictionary = inv._by_id[eid]
+			unlocked_ok = unlocked_ok and e["role"] in d.roles.get(peer, []) and (not e.get("hidden", false) or eid in inv.unlocked_ids())
+	_host_checks["unlocked_evidence_only_to_role_holders"] = unlocked_ok
 	_host_checks["investigation_times_out_to_results"] = await _await_state(Session.State.RESULTS, 18.0)
 	var res: Dictionary = (get_tree().current_scene.get_node("LobbyUI").get("last_result") as Dictionary)
 	_host_checks["timeout_is_a_failed_case"] = res.get("solved", true) == false
@@ -428,6 +442,14 @@ func _client_investigate() -> void:
 	_lr["evidence_only_my_roles"] = only_mine
 	_lr["evidence_sanitized"] = clean
 	_lr["no_accusation_unless_lead"] = (Roles.LEAD in mine) or inv.accusation_options.is_empty()
+	# P3B-14: minigames arrive per role, with labels only.
+	var digs_ok := not inv.digs.is_empty()
+	for g: Dictionary in inv.digs:
+		digs_ok = digs_ok and g["role"] in mine
+	_lr["minigames_only_my_roles"] = digs_ok
+	var dj := JSON.stringify(inv.digs)
+	_lr["minigames_sanitized"] = not (dj.contains("reply") or dj.contains("unlocks") or dj.contains("retry_s") or dj.contains("delay_s") or dj.contains("\"next\"") or dj.contains("\"requires\""))
+	_client_digs(inv, mine)
 	await _wait(0.6)
 	_lr["sees_freebie_sheets"] = get_tree().get_nodes_in_group("sheets").size() >= 5
 	# Paper budget: try to print the same item 5 times from one role; only 4 may print.
@@ -459,6 +481,48 @@ func _client_investigate() -> void:
 				_lr["lab_result_returned"] = inv.labs.get(e["id"], {}).get("state", "") == "done" and not str(inv.evidence.filter(func(x: Dictionary) -> bool: return x["id"] == e["id"])[0]["body"]).begins_with("Sample bagged")
 				_lr["lab_result_auto_printed"] = get_tree().get_nodes_in_group("sheets").any(func(n: Node) -> bool: return (n as Sheet).data.get("eid", "") == e["id"])
 				break
+
+
+func _client_digs(inv: Investigation, mine: Array) -> void:
+	## Play one minigame by trial and error (clients never know the answer): exactly one new item must arrive.
+	var target: Dictionary = {}
+	for g: Dictionary in inv.digs:
+		if g["action"] in ["interview", "lift", "hotspot", "crossref", "reinterview", "enhance"]:
+			target = g
+			break
+	if not target.is_empty():
+		_lr["minigame_unlocks_one_item"] = await _try_dig(inv, target) == 1
+	if Roles.INTEL in mine:
+		var hop: Dictionary = {}
+		for g: Dictionary in inv.digs:
+			if g["action"] == "money":
+				hop = g
+				break
+		var before := inv.digs.size()
+		if not hop.is_empty():
+			await _try_dig(inv, hop)
+		_lr["money_trail_opens_next_hop"] = inv.digs.size() == before + 1
+
+
+func _try_dig(inv: Investigation, g: Dictionary) -> int:
+	var before := inv.evidence.size()
+	var digs_before := inv.digs.size()
+	for i: int in (g["options"] as Array).size():
+		var st: Dictionary = inv.dig_state.get(g["id"], {})
+		if st.get("done", false):
+			break
+		while Time.get_ticks_msec() < int(st.get("lock_until_ms", 0)):
+			await _wait(0.1)
+		inv.request_dig.rpc_id(1, str(g["id"]), i)
+		await _wait(0.4)
+		if inv.dig_state.get(g["id"], {}).get("done", false):
+			break
+	var t := 0.0
+	while inv.evidence.size() == before and inv.digs.size() == digs_before and t < 3.0:
+		await _wait(0.1)
+		t += 0.1
+	await _wait(0.3)
+	return inv.evidence.size() - before
 
 
 func _peer_with_lane(lane: int) -> int:
@@ -563,6 +627,40 @@ func _loop_shots(prefix: String) -> void:
 	station.call("_show_tool", "accusation")
 	await _wait(0.3)
 	await _snap(prefix + "_station_accusation.png")
+	station.call("close")
+	# P3B minigame screens (the solo host borrows every role for the photos).
+	inv._roles[1] = Roles.ALL.duplicate()
+	inv.digs = (d._current["digs"] as Array).filter(func(g: Dictionary) -> bool: return not g.has("requires")).map(func(g: Dictionary) -> Dictionary: return inv._sanitize_dig(g))
+	station.call("open", Roles.LEAD)
+	inv.request_dig("D3", 0)
+	inv.request_dig("D1", 0)
+	await _wait(0.3)
+	station.call("_show_tool", "suspect_files", "D1")
+	await _wait(0.3)
+	await _snap(prefix + "_dig_interview.png")
+	station.call("close")
+	station.call("open", Roles.FORENSIC)
+	station.call("debug_dust", "D5")
+	station.call("_show_tool", "print_compare", "D5")
+	await _wait(0.3)
+	await _snap(prefix + "_dig_lift.png")
+	station.call("_show_tool", "evidence_exam", "D6")
+	await _wait(0.3)
+	await _snap(prefix + "_dig_hotspot.png")
+	station.call("close")
+	station.call("open", Roles.FIELD)
+	station.call("_show_tool", "scene_photos", "D13")
+	(station.get("_enhance") as Dictionary)["D13"] = {"index": 0, "step": 1}
+	station.call("_refresh_viewer")
+	await _wait(0.3)
+	await _snap(prefix + "_dig_enhance.png")
+	station.call("close")
+	station.call("open", Roles.INTEL)
+	inv.request_dig("D9", 0)
+	await _wait(0.3)
+	station.call("_show_tool", "money_records", "D10")
+	await _wait(0.3)
+	await _snap(prefix + "_dig_money.png")
 	station.call("close")
 	await _wait(3.5)
 	p.global_position = (get_tree().current_scene.get_node("Printer") as Node3D).global_position * Vector3(1, 0, 1) + Vector3(-0.3, 0.05, 2.0)

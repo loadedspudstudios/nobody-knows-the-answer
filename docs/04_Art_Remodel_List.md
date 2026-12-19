@@ -85,5 +85,6 @@ Status: **Needed** → **Scripted** (script written) → **Built** (glb in game)
 | B04 | Records Archive set: sliding filing cabinets, ladder, box stacks | C8 side rooms / role 5 | East door | Needed |
 | B05 | Supervisor office interior (only seen in gags) | C5 office growth | Desk, intercom, "World's Okayest Boss" mug | Needed |
 | B06 | Cosmetics expansion: pants ×3, shoes ×3, cowboy hat, beanie variants | C4 | Concept shows pants/shoes categories | Needed |
-| B07 | Phase 3.5 minigame props: print brush + lift cards, lab test kit, enhance-frame UI, map pins | P3B | Small props, mostly UI | Needed |
+| B07 | Phase 3.5 minigame props: print brush + lift cards, lab test kit, enhance-frame UI, map pins, warrant form + rubber stamp, Intel desk phone handset | P3B | Small props, mostly UI | Needed |
+| B09 | Case "photos" for the Exam and Enhance minigames: one staged Blender render per photo (wagon, dolly, shred strips, boat shoes, bar sink, autopsy sketch, backyard, office, lighthouse), spots placed to match each case's hotspot positions | P3B | Render from the same low-poly kit; 2 per case | Needed |
 | B08 | Distraction props: sprinkler heads, fire alarm, jammed-printer panel, coffee spill decal | Phase 5 | Needed for P5-02/P5-04 | Needed |

@@ -16,6 +16,14 @@ var _zoom: int = 0
 var _picks: Dictionary = {}
 var _hold_btn: Button
 var _lab_label: Label
+var _dig: Dictionary = {}  # P3B: the minigame open in the viewer
+var _dig_lock_label: Label
+var _dust: Dictionary = {}  # dig_id -> 0..1 dusting progress (lift)
+var _enhance: Dictionary = {}  # dig_id -> {"index": int, "step": int}
+const ACTION_VERB: Dictionary = {
+	"interview": "Ask", "reinterview": "Ask", "warrant": "Request", "lift": "Use", "hotspot": "Inspect",
+	"labtest": "Run", "crossref": "Compare", "money": "Follow", "phone": "Dial", "enhance": "Enhance", "travel": "Check",
+}
 
 
 func _inv() -> Investigation:
@@ -35,6 +43,8 @@ func _ready() -> void:
 			_show_tool(_tool))
 	inv.compare_result.connect(func(_e: String, _i: int, _m: bool) -> void: _refresh_viewer())
 	inv.lab_changed.connect(func(_e: String) -> void: _refresh_viewer())
+	inv.dig_result.connect(func(_d: String, _i: int, _r: String) -> void: if not _dig.is_empty(): _refresh_viewer())
+	inv.digs_changed.connect(func() -> void: if _panel.visible: _show_tool(_tool, _dig.get("id", "")))
 	inv.accusation_options_changed.connect(func() -> void: if _tool == "accusation": _refresh_viewer())
 	Session.state_changed.connect(func(n: Session.State, _o: Session.State) -> void:
 		if n != Session.State.INVESTIGATION:
@@ -119,9 +129,10 @@ func _items(tool: String) -> Array:
 	return _inv().evidence.filter(func(e: Dictionary) -> bool: return e["tool"] == tool)
 
 
-func _show_tool(tool: String) -> void:
+func _show_tool(tool: String, keep_dig: String = "") -> void:
 	_tool = tool
 	_item = {}
+	_dig = {}
 	_search = ""
 	_zoom = 0
 	for b: Node in _tabs.get_children():
@@ -146,6 +157,25 @@ func _show_tool(tool: String) -> void:
 			_list.add_child(b)
 		if not items.is_empty():
 			_item = items[0]
+	# P3B: minigames for this tool sit under the evidence, marked with a diamond.
+	for g: Dictionary in _inv().digs:
+		if g["tool"] != tool:
+			continue
+		var b := Button.new()
+		var st: Dictionary = _inv().dig_state.get(g["id"], {})
+		b.text = "%s %s" % ["✔" if st.get("done", false) else "◆", g["title"]]
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.clip_text = true
+		b.custom_minimum_size = Vector2(300, 38)
+		b.add_theme_color_override("font_color", Color(0.15, 0.35, 0.6))
+		b.pressed.connect(func() -> void:
+			_item = {}
+			_dig = g
+			_refresh_viewer())
+		_list.add_child(b)
+		if g["id"] == keep_dig or (_item.is_empty() and _dig.is_empty()):
+			_item = {}
+			_dig = g
 	_refresh_viewer()
 
 
@@ -154,6 +184,7 @@ func _clear_viewer() -> void:
 		c.queue_free()
 	_hold_btn = null
 	_lab_label = null
+	_dig_lock_label = null
 
 
 func _refresh_viewer() -> void:
@@ -167,6 +198,9 @@ func _refresh_viewer() -> void:
 		"accusation":
 			_view_accusation()
 			return
+	if not _dig.is_empty():
+		_view_dig()
+		return
 	if _item.is_empty():
 		return
 	# Pick up the latest copy (lab results update the body).
@@ -285,6 +319,12 @@ func _lab_row() -> void:
 
 
 func _process(_delta: float) -> void:
+	if _dig_lock_label and is_instance_valid(_dig_lock_label) and not _dig.is_empty():
+		var left := _dig_lock_left()
+		if left > 0:
+			_dig_lock_label.text = "Busy… %ds" % ceili(left)
+		elif _dig_lock_label.text.begins_with("Busy"):
+			_refresh_viewer()
 	if _lab_label and is_instance_valid(_lab_label) and not _item.is_empty():
 		var st: Dictionary = _inv().labs.get(_item.get("id", ""), {})
 		if st.get("state", "") == "running":
@@ -351,3 +391,135 @@ func _update_hold() -> void:
 func _release_hold() -> void:
 	if _tool == "accusation" and not _inv().submitted:
 		_inv().request_final_cancel.rpc_id(1)
+
+
+# --- P3B: data-gathering minigames ---------------------------------------------------------
+
+func _dig_lock_left() -> float:
+	var st: Dictionary = _inv().dig_state.get(_dig.get("id", ""), {})
+	return maxf(0.0, (int(st.get("lock_until_ms", 0)) - Time.get_ticks_msec()) / 1000.0)
+
+
+func _pick(index: int) -> void:
+	_inv().request_dig.rpc_id(1, str(_dig["id"]), index)
+
+
+func _view_dig() -> void:
+	var g := _dig
+	var st: Dictionary = _inv().dig_state.get(g["id"], {})
+	var replies: Dictionary = st.get("replies", {})
+	var done: bool = st.get("done", false)
+	var locked := _dig_lock_left() > 0.0
+	UiKit.label(str(g["title"]), 26, UiKit.INK, _viewer)
+	if str(g.get("prompt", "")) != "":
+		UiKit.label(str(g["prompt"]), 17, Color(0.3, 0.3, 0.35), _viewer)
+	var usable := func(i: int) -> bool:
+		return not done and not locked and (g.get("repeat", false) or not replies.has(i))
+	match str(g["action"]):
+		"hotspot", "enhance":
+			_dig_photo(g, usable)
+		"lift":
+			_dig_lift(g, usable)
+		_:
+			_dig_buttons(g, usable)
+	_dig_lock_label = UiKit.label("", 18, Color(0.6, 0.35, 0.1), _viewer)
+	if locked:
+		_dig_lock_label.text = "Busy… %ds" % ceili(_dig_lock_left())
+	elif done:
+		_dig_lock_label.text = "Done. Anything you found is now in your tools." if replies.size() > 0 else "Done."
+	if not replies.is_empty():
+		UiKit.label("Notes", 20, UiKit.INK, _viewer)
+		var keys: Array = replies.keys()
+		keys.sort()
+		for i: int in keys:
+			var note := UiKit.label("• %s\n   %s" % [g["options"][i]["label"], replies[i]], 17, UiKit.INK, _viewer)
+			note.custom_minimum_size = Vector2(700, 0)
+
+
+func _dig_buttons(g: Dictionary, usable: Callable) -> void:
+	var verb: String = ACTION_VERB.get(g["action"], "Pick")
+	for i: int in (g["options"] as Array).size():
+		var b := Button.new()
+		b.text = "%s: %s" % [verb, g["options"][i]["label"]]
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.custom_minimum_size = Vector2(620, 44)
+		b.disabled = not usable.call(i)
+		b.pressed.connect(_pick.bind(i))
+		_viewer.add_child(b)
+
+
+func _dig_photo(g: Dictionary, usable: Callable) -> void:
+	## Hotspot: click one of three marked spots. Enhance: pick a region, then press ENHANCE three times.
+	var enh: Dictionary = _enhance.get(g["id"], {})
+	var photo := ColorRect.new()
+	photo.color = Color(0.72, 0.77, 0.82)
+	photo.custom_minimum_size = Vector2(700, 300)
+	photo.mouse_filter = Control.MOUSE_FILTER_PASS
+	_viewer.add_child(photo)
+	var cap := UiKit.label("[ PHOTO ]", 18, Color(0.3, 0.3, 0.35), photo)
+	cap.autowrap_mode = TextServer.AUTOWRAP_OFF
+	cap.position = Vector2(12, 10)
+	for i: int in (g["options"] as Array).size():
+		var o: Dictionary = g["options"][i]
+		var pos: Array = o.get("pos", [0.5, 0.5])
+		var b := Button.new()
+		var chosen: bool = enh.get("index", -1) == i
+		b.text = ("◎ " if g["action"] == "hotspot" else "▢ ") + str(o["label"])
+		if chosen:
+			b.text = "▣ %s  (x%d)" % [o["label"], int(pow(2, int(enh.get("step", 0))))]
+		b.disabled = not usable.call(i)
+		b.position = Vector2(float(pos[0]) * 700.0 - 80.0, float(pos[1]) * 300.0 - 18.0)
+		b.size = Vector2(160, 36)
+		b.clip_text = true
+		b.tooltip_text = str(o["label"])
+		b.pressed.connect(func() -> void:
+			if g["action"] == "hotspot":
+				_pick(i)
+			else:
+				_enhance[g["id"]] = {"index": i, "step": 0}
+				_refresh_viewer())
+		photo.add_child(b)
+	if g["action"] == "enhance" and enh.has("index"):
+		var step: int = enh.get("step", 0)
+		var eb := UiKit.button("ENHANCE! (%d/3)" % (step + 1), func() -> void:
+			var nstep := step + 1
+			if nstep >= 3:
+				_enhance.erase(g["id"])
+				_pick(int(enh["index"]))
+			else:
+				_enhance[g["id"]] = {"index": enh["index"], "step": nstep}
+				_refresh_viewer(), _viewer)
+		eb.custom_minimum_size = Vector2(260, 48)
+		eb.disabled = not usable.call(int(enh["index"]))
+	elif g["action"] == "enhance":
+		UiKit.label("Pick a region on the photo first.", 16, Color(0.3, 0.3, 0.35), _viewer)
+
+
+func _dig_lift(g: Dictionary, usable: Callable) -> void:
+	## Lift the print: brush the surface (move the mouse over it with the button held) until it's dusted.
+	var dust: float = _dust.get(g["id"], 0.0)
+	var pad := ColorRect.new()
+	pad.color = Color(0.25, 0.25, 0.28).lerp(Color(0.8, 0.8, 0.82), dust)
+	pad.custom_minimum_size = Vector2(700, 140)
+	pad.mouse_filter = Control.MOUSE_FILTER_STOP
+	_viewer.add_child(pad)
+	var cap := UiKit.label("Hold the mouse button and brush here to dust the surface: %d%%" % int(dust * 100), 18, Color(0.95, 0.95, 0.95) if dust < 0.5 else UiKit.INK, pad)
+	cap.autowrap_mode = TextServer.AUTOWRAP_OFF
+	cap.position = Vector2(16, 54)
+	var gid: String = g["id"]
+	pad.gui_input.connect(func(ev: InputEvent) -> void:
+		if ev is InputEventMouseMotion and ((ev as InputEventMouseMotion).button_mask & MOUSE_BUTTON_MASK_LEFT) != 0:
+			var before: float = _dust.get(gid, 0.0)
+			var now := minf(1.0, before + (ev as InputEventMouseMotion).relative.length() / 1600.0)
+			_dust[gid] = now
+			pad.color = Color(0.25, 0.25, 0.28).lerp(Color(0.8, 0.8, 0.82), now)
+			cap.text = "Hold the mouse button and brush here to dust the surface: %d%%" % int(now * 100)
+			if before < 1.0 and now >= 1.0:
+				_refresh_viewer.call_deferred())
+	if dust >= 1.0 or not (_inv().dig_state.get(gid, {}).get("replies", {}) as Dictionary).is_empty():
+		UiKit.label("Dusted. Pick the best lift:", 17, UiKit.INK, _viewer)
+		_dig_buttons(g, usable)
+
+
+func debug_dust(dig_id: String) -> void:
+	_dust[dig_id] = 1.0

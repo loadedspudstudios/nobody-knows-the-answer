@@ -48,7 +48,16 @@
     { "id": "E11", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness: Gary, regular", "timestamp": "21:30", "body": "Dean and the bartender were arguing around 9:30. Something about a blender. Very heated. About a blender." },
     { "id": "E12", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness: DJ Lance", "body": "Dean always has his honey tea right before he sings. Everyone knows. Rhonda makes it herself, special, every time. She was wearing her red cardigan tonight, she always does." },
     { "id": "E13", "role": "field", "tool": "scene_photos", "kind": "photo", "title": "Scene photo: owner's office", "body": "Desk covered in overdue bills. Potted oleander plant with several leaves freshly snipped off. Scissors next to it." },
-    { "id": "E14", "role": "field", "tool": "location_map", "kind": "map", "title": "Bar floor plan", "body": "Owner's office connects to the back of the bar through the staff door. Tea station is right next to the staff door. DJ booth is beside the bathrooms." }
+    { "id": "E14", "role": "field", "tool": "location_map", "kind": "map", "title": "Bar floor plan", "body": "Owner's office connects to the back of the bar through the staff door. Tea station is right next to the staff door. DJ booth is beside the bathrooms." },
+    { "id": "E15", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Rhonda Fiske (cracked)", "hidden": true, "body": "Fine. I went behind the bar. Once. For forty seconds. To make Dean's tea. Special. I always make it special. Not THAT kind of special. A normal kind. With honey." },
+    { "id": "E16", "role": "intel", "tool": "money_records", "kind": "record", "title": "Warrant: Key Person policy application", "hidden": true, "body": "Applicant: Rhonda Fiske for The Mic Drop LLC. Question 12: 'Does the insured have any health risks?' Answer: 'Not yet.'" },
+    { "id": "E17", "role": "forensic", "tool": "print_compare", "kind": "print", "title": "Clean lift: tea station spoon", "hidden": true, "body": "A clean print on the honey spoon, the one spoon nobody washed. Compare against the 3 suspect print cards.", "matches": "S1" },
+    { "id": "E18", "role": "forensic", "tool": "evidence_exam", "kind": "photo", "title": "Detail: red thread in the sink drain", "hidden": true, "body": "Caught in the bar sink drain, where every glass was washed: a red wool thread. Cardigan weight." },
+    { "id": "E19", "role": "forensic", "tool": "lab_request", "kind": "record", "title": "Lab result: office scissors", "hidden": true, "body": "Plant sap on the blades is oleander. Fresh. The leaves were cut within two hours of the collapse." },
+    { "id": "E20", "role": "intel", "tool": "access_logs", "kind": "match", "title": "MATCH: tea-maker = mug-washer", "hidden": true, "body": "Bar camera 21:58: red cardigan at the tea station for 40 seconds.\nBar camera 22:16: the same red cardigan collects the mugs.\nWhoever made the tea also cleaned up after it.", "timestamp": "21:58" },
+    { "id": "E21", "role": "intel", "tool": "money_records", "kind": "record", "title": "Rhonda's notebook (from the office safe)", "hidden": true, "body": "'Payout $500k. Pay suppliers $90k. Retire to Florida $410k.' A palm tree is doodled next to it. Then a second palm tree." },
+    { "id": "E22", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness follow-up: Gary, regular", "hidden": true, "body": "Didn't see a face. But someone in red came out of the office door, fiddled at the tea station, and went back. When Dean got his tea he said 'thanks, boss'.", "timestamp": "21:58" },
+    { "id": "E23", "role": "field", "tool": "scene_photos", "kind": "photo", "title": "Enhanced: office monitor", "hidden": true, "body": "ENHANCED. A printout taped to the office monitor: 'Common houseplants: OLEANDER - very toxic - one spoonful'. The last line is highlighted twice." }
   ],
   "contradictions": [
     { "a": "E01", "b": "E04", "kind": "lie", "note": "Rhonda says she never went behind the bar; the camera shows a red cardigan at the tea station (needs DJ Lance's statement to tie the cardigan to Rhonda)." },
@@ -68,5 +77,91 @@
   "phone_tips": [
     "Yeah, this is Green Thumb Nursery. A lady in a red cardigan asked us last month which houseplants are 'the most dangerous, hypothetically'. Thought you should know.",
     "Hi, I'm calling about the blender? I'm Mei's sister. She just wants the blender back. It's a really good blender."
+  ],
+  "digs": [
+    { "id": "D1", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Interview: Rhonda Fiske", "prompt": "Rhonda is wearing her red cardigan. She says it's her lucky cardigan.",
+      "options": [
+        { "label": "Who makes Dean's honey tea?", "reply": "The bartender. Or... someone. Tea makes itself, sometimes. OKAY.", "unlocks": "E15" },
+        { "label": "How's business?", "reply": "Booming. (A supplier calls her phone. She declines it.)", "retry_s": 20 },
+        { "label": "Can I get a song request in?", "reply": "Not tonight, hon. The machine's still playing 'Bohemian Rhapsody'. We can't turn it off." }
+      ] },
+    { "id": "D2", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Interview: Kyle Brennan", "prompt": "Kyle is humming. It's 'My Heart Will Go On'.",
+      "options": [
+        { "label": "Did you change Dean's song?", "reply": "...Yes. To the extended version of 'My Heart Will Go On'. Seven minutes. I wanted him to tire out. That's sabotage, not murder!" },
+        { "label": "How long were you in the bathroom?", "reply": "Long enough. My hands are VERY clean.", "retry_s": 20 },
+        { "label": "Sing something for us?", "reply": "My voice is resting. For next year. When I win. Fairly." }
+      ] },
+    { "id": "D3", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Interview: Mei Lin", "prompt": "Mei is polishing a glass. Aggressively.",
+      "options": [
+        { "label": "What was the argument about?", "reply": "The BLENDER. It's my blender. He kept it after we broke up. It's a really good blender." },
+        { "label": "Did you make Dean's tea?", "reply": "No. Rhonda makes it herself. She doesn't let anyone touch the honey.", "retry_s": 20 },
+        { "label": "Can I have a drink?", "reply": "The glasses are all washed. Somebody washed everything. Even the dirty dishes from Tuesday." }
+      ] },
+    { "id": "D4", "role": "lead", "tool": "suspect_files", "action": "warrant", "title": "Warrant request (the judge signs one)", "prompt": "The judge will sign exactly one warrant today. The records go to Intel.", "single": true,
+      "options": [
+        { "label": "Kyle's karaoke practice logs", "reply": "Granted. 1,412 hours of 'My Heart Will Go On'. The judge is concerned. Not this case." },
+        { "label": "Key Person policy application", "reply": "Warrant granted. The application reaches Intel in about 30 seconds.", "unlocks": "E16", "delay_s": 30 },
+        { "label": "Mei's blender receipt", "reply": "Denied. 'Give her the blender back, though.'" }
+      ] },
+    { "id": "D5", "role": "forensic", "tool": "print_compare", "action": "lift", "title": "Lift the print: tea station spoon", "prompt": "Dust the spoon, then pick the best of three lifts.",
+      "options": [
+        { "label": "Lift 1: honey-sticky smear", "reply": "Too sticky. The card is now stuck to the brush.", "retry_s": 15 },
+        { "label": "Lift 2: clean index finger", "reply": "Clean lift! It's in Print Compare now.", "unlocks": "E17" },
+        { "label": "Lift 3: lipstick print", "reply": "That's a lip print. On a spoon. Weird, but not useful." }
+      ] },
+    { "id": "D6", "role": "forensic", "tool": "evidence_exam", "action": "hotspot", "title": "Examine: bar sink and glassware", "prompt": "Zoom in and click the spot that matters.",
+      "options": [
+        { "label": "The washed glasses", "reply": "Spotless. Suspiciously spotless.", "retry_s": 10, "pos": [0.25, 0.4] },
+        { "label": "The microphone", "reply": "Saliva. So much saliva. Gross.", "pos": [0.8, 0.3] },
+        { "label": "The sink drain", "reply": "Something red is caught in the drain. Detail note added.", "unlocks": "E18", "pos": [0.5, 0.75] }
+      ] },
+    { "id": "D7", "role": "forensic", "tool": "lab_request", "action": "labtest", "title": "Lab test: office scissors", "prompt": "Pick one test. The wrong test wastes the lab's 45 seconds.",
+      "options": [
+        { "label": "Plant sap analysis", "reply": "Sample sent. The lab will print the result when it's back.", "unlocks": "E19", "delay_s": 45 },
+        { "label": "Fibers", "reply": "Red wool. From a cardigan. The lab already guessed.", "retry_s": 45 },
+        { "label": "Blood / DNA", "reply": "No blood. Just paperwork cuts. So many overdue bills.", "retry_s": 45 }
+      ] },
+    { "id": "D8", "role": "intel", "tool": "access_logs", "action": "crossref", "title": "Cross-reference two logs", "prompt": "Pick a pair of entries. If they line up, the station prints a MATCH card for the board.",
+      "options": [
+        { "label": "Camera 21:58 tea station + camera 22:16 mugs", "reply": "MATCH! Printing a timeline card.", "unlocks": "E20", "print": true },
+        { "label": "Karaoke log 22:05 + camera 21:58", "reply": "Kyle edited the queue at 22:05. Rude, but songs aren't poison. Mostly.", "retry_s": 15 },
+        { "label": "Mei's text 21:31 + bar finances", "reply": "No match. A blender isn't worth $500,000." }
+      ] },
+    { "id": "D9", "role": "intel", "tool": "money_records", "action": "money", "title": "Follow the money: the insurance payout (hop 1)", "prompt": "$500,000 is waiting for someone. Who?",
+      "options": [
+        { "label": "Who are the suppliers?", "reply": "Discount Mic Covers Inc. is owed $12,000. That's a lot of mic covers.", "retry_s": 15 },
+        { "label": "Who gets the payout?", "reply": "The Mic Drop LLC. Sole owner: Rhonda Fiske. Keep going.", "next": true },
+        { "label": "What was Dean's bar tab?", "reply": "$0. Dean drank free. Dean was 'family'." }
+      ] },
+    { "id": "D10", "role": "intel", "tool": "money_records", "action": "money", "title": "Follow the money: The Mic Drop LLC (hop 2)", "prompt": "The LLC's records point to three places.", "requires": "D9",
+      "options": [
+        { "label": "The office safe", "reply": "There's a notebook in the safe. With plans.", "unlocks": "E21" },
+        { "label": "The tip jar", "reply": "$14 and a guitar pick.", "retry_s": 10 },
+        { "label": "The jukebox", "reply": "It only accepts quarters from 1987." }
+      ] },
+    { "id": "D11", "role": "intel", "tool": "comms_logs", "action": "phone", "title": "Phone trace: numbers from the logs", "prompt": "Dial a number. You can call each one.", "repeat": true,
+      "options": [
+        { "label": "Green Thumb Nursery", "reply": "\"A lady in a red cardigan asked us last month which houseplants are 'the most dangerous, hypothetically'. Thought you should know.\"" },
+        { "label": "Mei's sister", "reply": "\"I'm calling about the blender? She just wants it back. It's a really good blender.\"" },
+        { "label": "Kyle's voice coach", "reply": "\"Kyle? He's been practicing 'My Heart Will Go On' for five years. He's not ready. He'll never be ready.\"" }
+      ] },
+    { "id": "D12", "role": "field", "tool": "witness_statements", "action": "reinterview", "title": "Re-interview: Gary, regular", "prompt": "Gary is on his fourth basket of fries. He'll answer one more.",
+      "options": [
+        { "label": "Who brought Dean his tea?", "reply": "I didn't see the face, but...", "unlocks": "E22" },
+        { "label": "What's good on the menu?", "reply": "Fries. Only the fries. Never the fish tacos.", "retry_s": 20 },
+        { "label": "Are you OK?", "reply": "I watched a man die during 'Bohemian Rhapsody'. It's still playing. No, I am not OK." }
+      ] },
+    { "id": "D13", "role": "field", "tool": "scene_photos", "action": "enhance", "title": "Enhance: owner's office photo", "prompt": "Pick a region, then shout ENHANCE until it's clear.",
+      "options": [
+        { "label": "The oleander plant", "reply": "ENHANCE... ENHANCE... it's a plant. Missing some leaves. We knew that.", "retry_s": 10, "pos": [0.2, 0.55] },
+        { "label": "The window", "reply": "ENHANCE... a pixelated pigeon. It has seen things.", "pos": [0.85, 0.25] },
+        { "label": "The desk monitor", "reply": "ENHANCE... ENHANCE... ENHANCE! Something taped to the screen.", "unlocks": "E23", "pos": [0.55, 0.4] }
+      ] },
+    { "id": "D14", "role": "field", "tool": "location_map", "action": "travel", "title": "Alibi travel check", "prompt": "Pick a route on the floor plan.", "repeat": true,
+      "options": [
+        { "label": "Owner's office → tea station", "reply": "Walk 10 seconds through the staff door." },
+        { "label": "Bathrooms → DJ booth", "reply": "Walk 5 seconds. Kyle could pop out, edit the queue and pop back." },
+        { "label": "Bar → stage", "reply": "Walk 15 seconds. Plenty of time to grab the mugs at 22:16." }
+      ] }
   ]
 }

@@ -36,8 +36,33 @@ Papyrus & Sons Paper Co. is $48,000 short ahead of Friday's audit. Last night so
   I worked late making sales calls until 9 p.m. Very dedicated. Ask anyone. Don't ask anyone at a casino.
 - **[E03] Statement: Doug Pruitt**  
   I left at 17:00 sharp, like always. I don't even know how the payroll software works. Home address: 14 Elm Street.
+- **[E15] Interview: Doug Pruitt (cracked)** · *hidden until unlocked by D1#2*  
+  Fine. I came back at 19:12. To shred. Recreationally. It's relaxing. Who is Gus? Gus is my dog. I mean Gus is an employee. A very good employee. Who is a dog.
 
 **Theory Cards** and **Accusation Form** are tools, not evidence.
+
+**Minigames** (one pick at a time; ✔ unlocks hidden evidence)
+
+- **[D1] Interview: Doug Pruitt** (interview, Suspect Files)  
+  _Doug is sweating. He says the room is warm. It is not._  
+  - Do you have a dog? (locks 20s): "Yes, a beagle named... Rex. Definitely Rex. Not Gus."  
+  - Why does the keycard log say 19:12? ✔ → E15: "Keycards make mistakes. Like people. Like me, right now. Okay."  
+  - Do you like hot dogs?: "I have no feelings about hot dogs. (He is wearing a hot dog tie.)"  
+- **[D2] Interview: Theo Marsh** (interview, Suspect Files)  
+  _Theo slides a business card across the table. It says 'Top Seller'. He printed it himself._  
+  - Where were you really at 21:00?: "...The Lucky Clover Casino. From 6 to close. I lost my car keys in a bet. Twice. But I didn't touch payroll."  
+  - Who got promoted instead of you? (locks 20s): "Nobody. They just didn't promote me. It's fine. It's FINE."  
+  - What's your best sales tip?: "Never let them see you lose your car keys."  
+- **[D3] Interview: Linda Crane** (interview, Suspect Files)  
+  _Linda has brought a binder labelled 'THINGS I WARNED PEOPLE ABOUT'._  
+  - What did Doug say about Gus?: "'I'll look into it.' Then he changed the subject to hot dogs. Twice."  
+  - When did you leave? (locks 20s): "17:30. Badge 201. Check the log."  
+  - Is that binder evidence?: "Everything is evidence if you laminate it."  
+- **[D4] Warrant request (the judge signs one)** (warrant, Suspect Files)  
+  _The judge will sign exactly one warrant today. The records go to Intel._  
+  - Rollin' Kitchens customer file ✔ → E16 after 30s: "Warrant granted. The file reaches Intel in about 30 seconds."  
+  - Theo's casino tab: "Granted. It's $3,400 and a pair of car keys. Not this case, though."  
+  - The office coffee fund: "Denied. 'Leave the coffee fund alone.'"  
 
 
 ## Forensic Analyst (private)
@@ -47,16 +72,41 @@ Papyrus & Sons Paper Co. is $48,000 short ahead of Friday's audit. Last night so
 - **[E08] Prints on the shredder bin lid**  
   Clear thumb print on the inside of the shredder bin lid. Compare against the 3 suspect print cards.
   *Print Compare answer (shown to Forensic only after they pick): matches Doug Pruitt.*
+- **[E17] Clean lift: payroll binder rings** · *hidden until unlocked by D5#3*  
+  A clean thumb print on the empty binder rings, inked green. Compare against the 3 suspect print cards.
+  *Print Compare answer (shown to Forensic only after they pick): matches Doug Pruitt.*
 
 **Evidence Exam**
 
 - **[E09] Reassembled shred strips**  
   Partial page: 'PAYROLL APPROVAL - EMP: G. TAVISH - APPROVED: D.P.' Signed in green ink.
+- **[E18] Detail: doodle on a shred strip** · *hidden until unlocked by D6#1*  
+  On one strip, in the margin: a doodle of a hot dog truck named 'GUS'S DOGS', drawn in green gel ink.
 
 **Lab Request**
 
 - **[E10] Lab: ink on Tavish timesheet** · lab result arrives after 45s  
   Green gel ink, brand 'Executive Envy'. The supply closet log shows only one person orders this pen.
+- **[E19] Lab result: 'Gus Tavish' W-4 signature** · *hidden until unlocked by D7#1*  
+  Pen pressure, slant and the loopy capital G match Doug Pruitt's signature on the office supply orders. Gus Tavish writes exactly like Doug.
+
+**Minigames** (one pick at a time; ✔ unlocks hidden evidence)
+
+- **[D5] Lift the print: binder rings** (lift, Print Compare)  
+  _Dust the rings, then pick the best of three lifts._  
+  - Lift 1: shredder dust smear (locks 15s): "Confetti. Beautiful, useless confetti."  
+  - Lift 2: a partial pinky: "Too small. Could be anyone's pinky. Could be a raccoon."  
+  - Lift 3: full green-inked thumb ✔ → E17: "Clean lift! It's in Print Compare now."  
+- **[D6] Examine: reassembled shred strips** (hotspot, Evidence Exam)  
+  _Zoom in and click the spot that matters._  
+  - The margin doodle ✔ → E18: "That's a doodle. A very specific doodle. Detail note added."  
+  - The approval line (locks 10s): "'APPROVED: D.P.' Already in the notes."  
+  - A coffee ring: "Coffee. Hazelnut. Someone has taste."  
+- **[D7] Lab test: 'Gus Tavish' W-4 form** (labtest, Lab Request)  
+  _Pick one test. The wrong test wastes the lab's 45 seconds._  
+  - Handwriting analysis ✔ → E19 after 45s: "Sample sent. The lab will print the result when it's back."  
+  - Fibers (locks 45s): "Office carpet fibers. Every form in the building has them."  
+  - Blood / DNA (locks 45s): "Mustard. It's mustard. The lab is hungry now."  
 
 
 ## Intelligence Analyst (private)
@@ -72,6 +122,14 @@ Papyrus & Sons Paper Co. is $48,000 short ahead of Friday's audit. Last night so
   $4,000 monthly for 12 months to account #8812, holder G. Tavish. Account mailing address: 14 Elm Street.
 - **[E06] Account #8812 outgoing payment**  
   $46,500 to 'Rollin' Kitchens Inc.', memo: 'food truck chassis + hot dog grill, deluxe'.
+- **[E16] Warrant: Rollin' Kitchens customer file** · *hidden until unlocked by D4#1*  
+  Customer: Douglas Pruitt, 14 Elm Street. Truck name: 'GUS'S DOGS'. Paid from account #8812. Opening day: next Monday. Note: 'Customer asked us to keep this quiet from his job.'
+- **[E20] MATCH: Gus's pay → food truck** · *hidden until unlocked by D8#3*  
+  Account #8812 received $48,000 as 'Gus Tavish' payroll.  
+  The same account paid $46,500 to Rollin' Kitchens Inc.  
+  Gus Tavish's wages bought a food truck.
+- **[E21] Vehicle registration: food truck** · *hidden until unlocked by D10#3*  
+  Food truck 'GUS'S DOGS'. Registered owner: Douglas Pruitt, 14 Elm Street. Insurance listed under 'side business'.
 
 **Camera and Keycard Logs**
 
@@ -82,6 +140,29 @@ Papyrus & Sons Paper Co. is $48,000 short ahead of Friday's audit. Last night so
   19:12 Badge 203 IN  
   20:05 Badge 203 OUT
 
+**Minigames** (one pick at a time; ✔ unlocks hidden evidence)
+
+- **[D8] Cross-reference two records** (crossref, Bank and Purchase Records)  
+  _Pick a pair of entries. If they line up, the station prints a MATCH card for the board._  
+  - Badge 201 OUT 17:31 + Linda's email (locks 15s): "They line up: Linda asked questions, then went home. Not a crime. Usually."  
+  - Badge 202 OUT 17:45 + Theo's 'sales calls': "No match. Theo's 'sales calls' appear in no log anywhere."  
+  - #8812 deposits + #8812 outgoing payment ✔ → E20: "MATCH! Printing a card for the board."  
+- **[D9] Follow the money: account #8812 (hop 1)** (money, Bank and Purchase Records)  
+  _Gus Tavish's account. Who is behind it?_  
+  - Who opened it? ✔ → next hop: "Opened online. Security question: 'Name of your dog?' Answer: 'Gus'. Keep going."  
+  - ATM withdrawals (locks 15s): "None. Whoever this is doesn't want cash. They want a truck."  
+  - Interest earned: "$0.12. Not a motive."  
+- **[D10] Follow the money: Rollin' Kitchens (hop 2)** (money, Bank and Purchase Records) · opens after D9 is solved  
+  _The $46,500 payment has three attachments._  
+  - Hot dog grill model (locks 10s): "The Deluxe. Of course it's the Deluxe."  
+  - Relish dispenser upgrade: "Pending. The relish dispenser is 'in'."  
+  - Vehicle registration ✔ → E21: "A registration certificate. With a name on it."  
+- **[D11] Phone trace: numbers from the logs** (phone, Phone and Email Logs)  
+  _Dial a number. You can call each one._  
+  - Elm Street post office: ""I keep delivering bank letters for a 'Gus Tavish' to the Pruitt house. Nobody named Gus lives there. There's a dog named Gus, though.""  
+  - Rollin' Kitchens: ""Calling for Mr. Pruitt about the hot dog grill upgrade. Oh, wrong number? Tell him the relish dispenser is in.""  
+  - Lucky Clover Casino: ""Lucky Clover. Theo? He's here right now. He just bet his tie.""  
+
 
 ## Field Investigator (private)
 
@@ -91,16 +172,38 @@ Papyrus & Sons Paper Co. is $48,000 short ahead of Friday's audit. Last night so
   The manager's car was in the lot around 7:30. Space 3. It has a bumper sticker that says 'I'd rather be grilling'.
 - **[E12] Witness: Lucky Clover Casino bartender** · 18:00  
   Theo? He was here from 6 p.m. to close. Lost his car keys in a bet. Then won them back. Then lost them again.
+- **[E22] Witness follow-up: Rosa, cleaning crew** · 19:30 · *hidden until unlocked by D12#1*  
+  Mr. Pruitt was in accounting at 7:30, feeding the shredder like it owed him money. He told me to skip his office tonight. He never tells me to skip anything.
 
 **Scene Photos**
 
 - **[E14] Scene photo: accounting office**  
   Overflowing shredder, payroll binder rings empty on the floor, a green pen under the desk.
+- **[E23] Enhanced: green pen under the desk** · *hidden until unlocked by D13#2*  
+  ENHANCED. The green pen under the desk has a label-maker sticker: 'D. PRUITT - DO NOT TOUCH - THIS MEANS YOU, THEO'.
 
 **Location Map**
 
 - **[E13] Town map and parking chart**  
   Parking: space 1 Linda Crane, space 2 Theo Marsh, space 3 Doug Pruitt. Residences: 14 Elm Street = Pruitt residence. No 'Tavish' at any town address.
+
+**Minigames** (one pick at a time; ✔ unlocks hidden evidence)
+
+- **[D12] Re-interview: Rosa, cleaning crew** (reinterview, Witness Statements)  
+  _Rosa is on her break. She'll give you one more question._  
+  - Did you see anyone inside? ✔ → E22: "Yes. Let me tell you..."  
+  - What's the worst office to clean? (locks 20s): "Sales. Theo leaves lottery tickets everywhere."  
+  - Can you clean my desk?: "No."  
+- **[D13] Enhance: accounting office photo** (enhance, Scene Photos)  
+  _Pick a region, then shout ENHANCE until it's clear._  
+  - The shredder (locks 10s): "ENHANCE... ENHANCE... it's full. Very full. Emotionally unavailable."  
+  - Under the desk ✔ → E23: "ENHANCE... ENHANCE... ENHANCE! There's a label on that pen."  
+  - The window: "ENHANCE... a pixelated pigeon. It's judging you."  
+- **[D14] Alibi travel check** (travel, Location Map)  
+  _Pick a route. The map shows walking, bike and car times._  
+  - Office → 14 Elm Street: "Drive 8 min. Out at 17:00, home by 17:08, back for 19:12 with time to spare."  
+  - Office → Lucky Clover Casino: "Drive 20 min. Theo left at 17:45 and the bartender has him by 18:00. It checks out."  
+  - Parking space 3 → accounting office: "Walk 1 min."  
 
 ## Phone tip-offs (whoever answers hears one)
 

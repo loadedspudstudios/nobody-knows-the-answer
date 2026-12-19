@@ -49,7 +49,16 @@
     { "id": "E12", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness: Mrs. Pemberton, guest", "timestamp": "21:30", "body": "Cassandra was in the garden at half past nine, sneaking around in the dark! Whispering into her phone! Scandalous!" },
     { "id": "E13", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness: DJ Spinz", "timestamp": "21:30", "body": "Cassandra never left the dance floor, man. Whole night. I'd remember. Probably." },
     { "id": "E14", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness: Tyler, valet", "timestamp": "23:35", "body": "Percy came in the side door around 11:35. Soaked to the knees. Said he spilled punch. On his knees? Okay, man." },
-    { "id": "E15", "role": "field", "tool": "location_map", "kind": "map", "title": "Harbor Point map", "body": "Mansion, garden and boathouse on the shore. Gull Island 3 miles offshore; the Gull Island Marina Cafe is its only building. Catering van parked at the front gate all night (gate cam)." }
+    { "id": "E15", "role": "field", "tool": "location_map", "kind": "map", "title": "Harbor Point map", "body": "Mansion, garden and boathouse on the shore. Gull Island 3 miles offshore; the Gull Island Marina Cafe is its only building. Catering van parked at the front gate all night (gate cam)." },
+    { "id": "E16", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Percy Vanderhoff (cracked)", "hidden": true, "body": "Okay, I went for a teeny boat ride. To clear my head. With Uncle Reginald. Who wanted to see an island. And stay on it. For a while. Of his own free will. Mostly." },
+    { "id": "E17", "role": "intel", "tool": "comms_logs", "kind": "log", "title": "Warrant: Gull Island Marina Cafe Wi-Fi", "hidden": true, "body": "23:47 device 'Percys-iPhone-Platinum' joined GullIsland_MarinaCafe_FREE. Data sent: one email. Purchases: none. Staff note: 'Didn't even buy a muffin.'", "timestamp": "23:47" },
+    { "id": "E18", "role": "forensic", "tool": "print_compare", "kind": "print", "title": "Clean lift: yacht wheel", "hidden": true, "body": "A clean set of prints on the Golden Goose's wheel, salty and recent. Compare against the 3 suspect print cards.", "matches": "S1" },
+    { "id": "E19", "role": "forensic", "tool": "evidence_exam", "kind": "photo", "title": "Detail: ticket stuck to a boat shoe", "hidden": true, "body": "Stuck to the sole of Percy's shoe: a Gull Island Marina docking ticket. 'GOLDEN GOOSE - 23:05 - SLIP 4'." },
+    { "id": "E20", "role": "forensic", "tool": "lab_request", "kind": "record", "title": "Lab result: Percy's wet trousers", "hidden": true, "body": "Seawater with black volcanic sand from Gull Island. Not punch. The lab tasted it to be sure. They regret this." },
+    { "id": "E21", "role": "intel", "tool": "access_logs", "kind": "match", "title": "MATCH: yacht at Gull Island → ransom from Gull Island", "hidden": true, "body": "Yacht GPS: stationary at Gull Island from 23:05.\nRansom email: sent 23:47 over GullIsland_MarinaCafe_FREE.\nThe kidnapper sent the ransom from where the family yacht was parked.", "timestamp": "23:47" },
+    { "id": "E22", "role": "intel", "tool": "money_records", "kind": "record", "title": "Lucky Seven Lending repayment plan", "hidden": true, "body": "Borrower: P. Vanderhoff. '$1.8M due Friday.' Payment method box: 'Other'. Handwritten beside it: 'ransom?? (birthday)'." },
+    { "id": "E23", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness follow-up: Tyler, valet", "hidden": true, "body": "He came up from the dock path, not the house. Sailor's knot in his tie, seaweed on his shoulder. Said it was 'punch seaweed'.", "timestamp": "23:35" },
+    { "id": "E24", "role": "field", "tool": "scene_photos", "kind": "photo", "title": "Enhanced: party photo booth strip", "hidden": true, "body": "ENHANCED. Through the window behind the guests: two figures on the boathouse path at 21:14. One wears a pastel sweater. The other wears a party hat that says '70'." }
   ],
   "contradictions": [
     { "a": "E01", "b": "E14", "kind": "lie", "note": "Percy says he never left; the valet saw him come in soaked at 23:35." },
@@ -69,5 +78,91 @@
   "phone_tips": [
     "Gull Island Marina Cafe. A young man in a pastel sweater used our Wi-Fi last night and didn't buy anything. Also there's an old man here who won't stop yelling about cake.",
     "This is Lucky Seven Lending calling for Percy Vanderhoff. Tell him we're very patient people. Until Friday."
+  ],
+  "digs": [
+    { "id": "D1", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Interview: Percy Vanderhoff", "prompt": "Percy's trousers are still damp. He insists it's fashion.",
+      "options": [
+        { "label": "What do you do for a living?", "reply": "I'm an entrepreneur. I have many ventures. Most of them are 'pending'.", "retry_s": 20 },
+        { "label": "Why is there sand in your punch?", "reply": "Sand? In punch? That's... a garnish. Ugh. FINE.", "unlocks": "E16" },
+        { "label": "Nice sweater. Pastel?", "reply": "Seafoam. Thank you for noticing." }
+      ] },
+    { "id": "D2", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Interview: Cassandra Vanderhoff", "prompt": "Cassandra keeps checking her phone. It says 'Sis'.",
+      "options": [
+        { "label": "Who did you call at 21:28?", "reply": "My sister! I was in the garden planning Reggie's surprise cruise. Which is ruined now. Thanks, kidnapper." },
+        { "label": "Do you inherit everything?", "reply": "Half goes to the yacht club. The other half to his cat. I get the cake.", "retry_s": 20 },
+        { "label": "What's your favorite cake?", "reply": "The one nobody has cut yet. Somebody cut the cake, please." }
+      ] },
+    { "id": "D3", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Interview: Mr. Higgins", "prompt": "Mr. Higgins stands perfectly straight. His bag clinks.",
+      "options": [
+        { "label": "What's in the bag?", "reply": "...Three bottles of the 1982. After thirty-one years, a retirement gift. To myself. From the cellar. I am deeply ashamed." },
+        { "label": "Did you see Reginald leave?", "reply": "Master Reginald took a note from his coat at 21:10 and smiled. Then he went toward the garden.", "retry_s": 20 },
+        { "label": "Can you make me a sandwich?", "reply": "I am off duty. But yes." }
+      ] },
+    { "id": "D4", "role": "lead", "tool": "suspect_files", "action": "warrant", "title": "Warrant request (the judge signs one)", "prompt": "The judge will sign exactly one warrant today. The records go to Intel.", "single": true,
+      "options": [
+        { "label": "The cellar inventory", "reply": "Granted. Three bottles missing. Intel already suspects the butler. Not this case." },
+        { "label": "The catering company's van log", "reply": "Granted. The van never moved. 'It was full of shrimp.'" },
+        { "label": "Gull Island Marina Cafe Wi-Fi log", "reply": "Warrant granted. The Wi-Fi log reaches Intel in about 30 seconds.", "unlocks": "E17", "delay_s": 30 }
+      ] },
+    { "id": "D5", "role": "forensic", "tool": "print_compare", "action": "lift", "title": "Lift the print: yacht wheel", "prompt": "Dust the wheel, then pick the best of three lifts.",
+      "options": [
+        { "label": "Lift 1: salty but clean ridges", "reply": "Clean lift! It's in Print Compare now.", "unlocks": "E18" },
+        { "label": "Lift 2: a seagull footprint", "reply": "A seagull. It also has no alibi, but it can't send email.", "retry_s": 15 },
+        { "label": "Lift 3: sunscreen smear", "reply": "SPF 50. Very responsible. Very useless." }
+      ] },
+    { "id": "D6", "role": "forensic", "tool": "evidence_exam", "action": "hotspot", "title": "Examine: Percy's boat shoes", "prompt": "Zoom in and click the spot that matters.",
+      "options": [
+        { "label": "The laces", "reply": "Tied in a sailor's knot. Interesting, but not proof.", "retry_s": 10, "pos": [0.3, 0.35] },
+        { "label": "The heel", "reply": "Worn. He walks dramatically.", "pos": [0.75, 0.6] },
+        { "label": "The sole", "reply": "Something papery is stuck to the sole. Detail note added.", "unlocks": "E19", "pos": [0.5, 0.82] }
+      ] },
+    { "id": "D7", "role": "forensic", "tool": "lab_request", "action": "labtest", "title": "Lab test: Percy's wet trousers", "prompt": "Pick one test. The wrong test wastes the lab's 45 seconds.",
+      "options": [
+        { "label": "Fibers", "reply": "Pastel cashmere. Very soft. Very guilty-looking, but not proof.", "retry_s": 45 },
+        { "label": "Water and sand analysis", "reply": "Sample sent. The lab will print the result when it's back.", "unlocks": "E20", "delay_s": 45 },
+        { "label": "Blood / DNA", "reply": "Punch. Real punch. A little. Most of it is not punch.", "retry_s": 45 }
+      ] },
+    { "id": "D8", "role": "intel", "tool": "access_logs", "action": "crossref", "title": "Cross-reference two logs", "prompt": "Pick a pair of entries. If they line up, the station prints a MATCH card for the board.",
+      "options": [
+        { "label": "Cassandra's call 21:28 + boathouse door 21:20", "reply": "Close in time, but her phone was in the garden, not the boathouse. Sis says hi.", "retry_s": 15 },
+        { "label": "Yacht departs 21:25 + overdue loan notice", "reply": "Interesting together, but not a time match." },
+        { "label": "Yacht at Gull Island 23:05 + ransom email 23:47", "reply": "MATCH! Printing a timeline card.", "unlocks": "E21", "print": true }
+      ] },
+    { "id": "D9", "role": "intel", "tool": "money_records", "action": "money", "title": "Follow the money: Lucky Seven Lending (hop 1)", "prompt": "Somebody owes $1.8 million to some very patient people.",
+      "options": [
+        { "label": "Who borrowed?", "reply": "Percy. Four loans. Collateral: 'my inheritance (soon)'. Keep going.", "next": true },
+        { "label": "Who guaranteed it?", "reply": "Nobody. Lucky Seven doesn't do guarantees. They do 'visits'.", "retry_s": 15 },
+        { "label": "Interest rate", "reply": "47% per week. Even the calculator whistled." }
+      ] },
+    { "id": "D10", "role": "intel", "tool": "money_records", "action": "money", "title": "Follow the money: Percy's loans (hop 2)", "prompt": "Percy's file has three pages.", "requires": "D9",
+      "options": [
+        { "label": "The repayment plan", "reply": "A repayment plan. With a very bad idea written on it.", "unlocks": "E22" },
+        { "label": "His credit score", "reply": "It's a frowny face. They drew a frowny face.", "retry_s": 10 },
+        { "label": "His business plan", "reply": "'Pastel Yacht Rentals'. It has not launched." }
+      ] },
+    { "id": "D11", "role": "intel", "tool": "comms_logs", "action": "phone", "title": "Phone trace: numbers from the logs", "prompt": "Dial a number. You can call each one.", "repeat": true,
+      "options": [
+        { "label": "Gull Island Marina Cafe", "reply": "\"A young man in a pastel sweater used our Wi-Fi last night and didn't buy anything. Also there's an old man here yelling about cake.\"" },
+        { "label": "Lucky Seven Lending", "reply": "\"Calling for Percy Vanderhoff. Tell him we're very patient people. Until Friday.\"" },
+        { "label": "'Sis' (from Cassandra's phone)", "reply": "\"Is the cruise still a surprise? Tell Reggie nothing! Oh no. Is he missing? Is the cruise off?\"" }
+      ] },
+    { "id": "D12", "role": "field", "tool": "witness_statements", "action": "reinterview", "title": "Re-interview: Tyler, valet", "prompt": "Tyler is parking a golf cart. He has time for one more question.",
+      "options": [
+        { "label": "Were you tipped well tonight?", "reply": "Two dollars and a breath mint. Worst party ever.", "retry_s": 20 },
+        { "label": "Which way did Percy come from?", "reply": "Huh. Now that you ask...", "unlocks": "E23" },
+        { "label": "Can I borrow a car?", "reply": "No." }
+      ] },
+    { "id": "D13", "role": "field", "tool": "scene_photos", "action": "enhance", "title": "Enhance: party photo booth strip", "prompt": "Pick a region, then shout ENHANCE until it's clear.",
+      "options": [
+        { "label": "The cake", "reply": "ENHANCE... ENHANCE... it is uncut. Everybody is still upset.", "pos": [0.3, 0.6] },
+        { "label": "The window behind the guests", "reply": "ENHANCE... ENHANCE... ENHANCE! Two figures outside.", "unlocks": "E24", "pos": [0.72, 0.3] },
+        { "label": "The DJ booth", "reply": "ENHANCE... it's DJ Spinz, mid-air. Majestic.", "retry_s": 10, "pos": [0.15, 0.4] }
+      ] },
+    { "id": "D14", "role": "field", "tool": "location_map", "action": "travel", "title": "Alibi travel check", "prompt": "Pick a route. The map shows walking, boat and car times.", "repeat": true,
+      "options": [
+        { "label": "Boathouse → Gull Island", "reply": "Yacht 40 min each way. Leaving 21:25 and back by 23:30 fits." },
+        { "label": "Ballroom → boathouse", "reply": "Walk 5 min." },
+        { "label": "Front gate (catering van) → Gull Island", "reply": "The catering van can't drive on water. Impossible." }
+      ] }
   ]
 }
