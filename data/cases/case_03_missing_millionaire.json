@@ -58,7 +58,9 @@
     { "id": "E21", "role": "intel", "tool": "access_logs", "kind": "match", "title": "MATCH: yacht at Gull Island → ransom from Gull Island", "hidden": true, "body": "Yacht GPS: stationary at Gull Island from 23:05.\nRansom email: sent 23:47 over GullIsland_MarinaCafe_FREE.\nThe kidnapper sent the ransom from where the family yacht was parked.", "timestamp": "23:47" },
     { "id": "E22", "role": "intel", "tool": "money_records", "kind": "record", "title": "Lucky Seven Lending repayment plan", "hidden": true, "body": "Borrower: P. Vanderhoff. '$1.8M due Friday.' Payment method box: 'Other'. Handwritten beside it: 'ransom?? (birthday)'." },
     { "id": "E23", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness follow-up: Tyler, valet", "hidden": true, "body": "He came up from the dock path, not the house. Sailor's knot in his tie, seaweed on his shoulder. Said it was 'punch seaweed'.", "timestamp": "23:35" },
-    { "id": "E24", "role": "field", "tool": "scene_photos", "kind": "photo", "title": "Enhanced: party photo booth strip", "hidden": true, "body": "ENHANCED. Through the window behind the guests: two figures on the boathouse path at 21:14. One wears a pastel sweater. The other wears a party hat that says '70'." }
+    { "id": "E24", "role": "field", "tool": "scene_photos", "kind": "photo", "title": "Enhanced: party photo booth strip", "hidden": true, "body": "ENHANCED. Through the window behind the guests: two figures on the boathouse path at 21:14. One wears a pastel sweater. The other wears a party hat that says '70'." },
+    { "id": "E25", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Cassandra Vanderhoff (rattled)", "hidden": true, "body": "I stepped out to the terrace at 21:10 to take these shoes off. From there I saw a pastel sweater heading down the dock path with Reginald and his '70' party hat. I thought it was a surprise. It was." },
+    { "id": "E26", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Mr. Higgins (rattled)", "hidden": true, "body": "My bag held three bottles of the 1961 champagne. A retirement gift, to myself. While I was in the cellar at 21:00 I heard the yacht's engine start. The Golden Goose. Nobody had asked me to ready her." }
   ],
   "contradictions": [
     { "a": "E01", "b": "E14", "kind": "lie", "note": "Percy says he never left; the valet saw him come in soaked at 23:35." },
@@ -164,5 +166,33 @@
         { "label": "Ballroom → boathouse", "reply": "Walk 5 min." },
         { "label": "Front gate (catering van) → Gull Island", "reply": "The catering van can't drive on water. Impossible." }
       ] }
-  ]
+  ],
+  "rooms": ["interrogation"],
+  "interrogation": {
+    "questions": [
+      ["Where were you at 21:15?", "Did you leave the ballroom tonight?", "When did you last see Reginald?"],
+      ["Why are your clothes wet?", "Who had the boathouse key?", "Where did the ransom email come from?"],
+      ["Who inherits the fortune?", "Any debts we should know about?", "How did Reginald treat you?"]
+    ],
+    "suspects": {
+      "S1": { "crack": "E16", "crack_line": "Fine! FINE. It was a boat. A small boat. A boat-ette.",
+      "rounds": [
+        {"sore": 1, "tell": "He re-ties the sweater on his shoulders every time someone says 'leave'.", "lie": "Leave? The ballroom? Never. I was the ballroom. I was its heart.", "calm": "I gave a toast. It was moving. People wept. Mostly from the punch."},
+        {"sore": 0, "tell": "He wiggles his damp boat shoes whenever anyone says 'wet'.", "lie": "Punch. It was punch. Salty punch. A coastal recipe.", "calm": "Emails? I don't know how emails work. I have people for that."},
+        {"sore": 1, "tell": "He goes pale at the word 'debt'. Paler than the sweater.", "lie": "Debts? I'm an entrepreneur. We don't have debts. We have 'runway'.", "calm": "Uncle Reggie is a dear. Was. Is! Is a dear."}
+      ] },
+      "S2": { "crack": "E25", "crack_line": "All right. I stepped out. I saw them go.",
+      "rounds": [
+        {"sore": 1, "tell": "She lowers her sunglasses whenever someone asks if she left. Then puts them back.", "lie": "I didn't move. Not one sequin. Ask the sequins.", "calm": "I was in the ballroom. Everyone saw me. I'm very hard to miss."},
+        {"sore": 1, "tell": "Her hand goes to her clutch whenever keys come up. Something jingles.", "lie": "Keys? I don't carry keys. I carry a small, empty purse.", "calm": "This gown cost more than your car. It does not get wet."},
+        {"sore": 0, "tell": "She stiffens at the word 'inherit'. Everyone looks at her when they say it.", "lie": "I don't even know what's in the will. I've never read it. Twice.", "calm": "Reginald and I were very happy. He liked boats. I liked shoes."}
+      ] },
+      "S3": { "crack": "E26", "crack_line": "Very well. My bag. And the boat. In that order.",
+      "rounds": [
+        {"sore": 0, "tell": "His eyebrows rise a millimetre whenever 21:00 comes up. For him, that's screaming.", "lie": "Serving drinks. In the ballroom. With great dignity and no detours.", "calm": "Thirty-one years. I have never left a ballroom without permission."},
+        {"sore": 1, "tell": "He straightens his gloves whenever the boathouse comes up.", "lie": "The boathouse key is where it always is. I assume. I haven't looked. Tonight.", "calm": "Butlers do not get wet, sir. It is in the contract."},
+        {"sore": 2, "tell": "His jaw sets whenever anyone asks how Reginald treated him.", "lie": "Mr. Vanderhoff is a fine employer. Thirty-one years. No raise. Fine employer.", "calm": "I inherit nothing. I have made peace with that. Mostly."}
+      ] }
+    }
+  }
 }

@@ -58,7 +58,9 @@
     { "id": "E21", "role": "intel", "tool": "access_logs", "kind": "match", "title": "MATCH: meowing wagon → $50 pending", "hidden": true, "body": "Doorbell cam, house 2: meowing red wagon passes at 07:42.\nKev's ledger: 'Mittens: $50 pending' written at 07:50.\nThe reward was not posted until 09:30.", "timestamp": "07:50" },
     { "id": "E22", "role": "intel", "tool": "money_records", "kind": "record", "title": "Kev's Pet Finders business plan", "hidden": true, "body": "Found in the piggy bank under the ledger. 'Step 1: Pet goes missing. Step 2: Reward. Step 3: Find pet. Step 4: PROFIT.' Step 1 is circled twice. Someone has written 'how??' next to it, then crossed it out." },
     { "id": "E23", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness follow-up: Mrs. Ono", "hidden": true, "body": "He didn't come from the paper depot. He came from the Pham backyard, pulling an empty wagon, with a can opener on a string around his neck like a medal.", "timestamp": "09:15" },
-    { "id": "E24", "role": "field", "tool": "scene_photos", "kind": "photo", "title": "Enhanced: tree house window", "hidden": true, "body": "ENHANCED. Two green eyes and an orange tail in the tree house window. Above it, a cardboard sign: 'KEV'S PET HOTEL (SECRET)'." }
+    { "id": "E24", "role": "field", "tool": "scene_photos", "kind": "photo", "title": "Enhanced: tree house window", "hidden": true, "body": "ENHANCED. Two green eyes and an orange tail in the tree house window. Above it, a cardboard sign: 'KEV'S PET HOTEL (SECRET)'." },
+    { "id": "E25", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Dennis Trout (rattled)", "hidden": true, "body": "Fine. I washed my car at 07:30. A violation. While I was rinsing, a red wagon rolled past toward the Pham backyard. It meowed. That's a noise violation. I wrote it down." },
+    { "id": "E26", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Barb Kowalski (rattled)", "hidden": true, "body": "I DO feed Mittens. Every morning at 7:30. This morning she never came. At 7:40 that boy went past with his wagon and a can opener round his neck. Mittens followed the tuna. They always follow the tuna." }
   ],
   "contradictions": [
     { "a": "E01", "b": "E12", "kind": "lie", "note": "Kevin says he was delivering papers all morning; his route was two hours late." },
@@ -165,5 +167,33 @@
         { "label": "Pham house → end of paper route 3", "reply": "Bike 15 min. Starting 07:00, the route should be done by 07:15, not 09:15." },
         { "label": "Trout house → Sudsy's Car Wash", "reply": "Drive 6 min. Left 07:38, there by 07:44. The 07:45 loyalty swipe checks out." }
       ] }
-  ]
+  ],
+  "rooms": ["interrogation"],
+  "interrogation": {
+    "questions": [
+      ["Where were you at 07:40?", "What route did you take this morning?", "When did you last see Mittens?"],
+      ["Why was a wagon meowing?", "Who buys that tuna?", "What's in your backyard?"],
+      ["Who wants the reward?", "Does Mittens bother you?", "Have you ever wanted a cat?"]
+    ],
+    "suspects": {
+      "S1": { "crack": "E16", "crack_line": "OKAY. Fine. But for the record, she LIKES the tree house.",
+      "rounds": [
+        {"sore": 1, "tell": "He tightens his helmet strap whenever someone asks about his route.", "lie": "Normal route. Very normal. Professional. I definitely went past houses.", "calm": "I was delivering papers. I'm a professional. Here's my card."},
+        {"sore": 0, "tell": "He looks at his wagon every time someone says 'meow'.", "lie": "That was me. I meow. When I deliver. It's my brand.", "calm": "Tuna is a normal food. For growing boys. Lots of tuna."},
+        {"sore": 0, "tell": "His eyes light up whenever someone says 'reward'.", "lie": "Reward? There's a reward? How much? I mean, how sad.", "calm": "Mittens is a nice cat. I'm a nice finder. We're very nice."}
+      ] },
+      "S2": { "crack": "E25", "crack_line": "Fine. I washed the car. And I saw a violation.",
+      "rounds": [
+        {"sore": 0, "tell": "He blows his whistle a little whenever 07:40 comes up. Nervous habit.", "lie": "Indoors. Reading the rulebook. Out loud. To myself.", "calm": "I was home. As the HOA requires."},
+        {"sore": 0, "tell": "He clicks his pen whenever the wagon comes up. He wants to write it a ticket.", "lie": "Didn't see a wagon. Didn't hear a wagon. Wagons are rule 31.", "calm": "I don't buy tuna. Tuna is a smell violation."},
+        {"sore": 1, "tell": "His knuckles go white on the clipboard whenever anyone asks if Mittens bothers him.", "lie": "Bother me? She sleeps on my car. Every day. It's fine. It's FINE.", "calm": "Rewards are an HOA matter. Forms are required."}
+      ] },
+      "S3": { "crack": "E26", "crack_line": "All right. I feed her. Every morning. Except today.",
+      "rounds": [
+        {"sore": 2, "tell": "Her cat earrings jingle whenever someone asks when she last saw Mittens.", "lie": "Weeks. Months. Who's Mittens? Never heard of her. Lovely cat.", "calm": "I was in my garden. Gardening. Not cat-related."},
+        {"sore": 1, "tell": "She clutches her cat tote whenever tuna is mentioned. It clinks.", "lie": "Tuna? I'm a vegetarian. Since this morning.", "calm": "My backyard has tomatoes. And no cats. Usually."},
+        {"sore": 2, "tell": "She smiles sadly at the word 'cat'. Very sadly.", "lie": "I'm not a cat lady. I'm a lady who has cat things. Big difference.", "calm": "Rewards are vulgar. Although $50 is $50."}
+      ] }
+    }
+  }
 }

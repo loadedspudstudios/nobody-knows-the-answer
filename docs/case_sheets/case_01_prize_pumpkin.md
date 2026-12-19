@@ -36,8 +36,12 @@ Big Bertha, a 1,100 lb Atlantic Giant pumpkin and favorite to win the Millbrook 
   I patrolled the grounds all night, every hour on the hour. Gates locked at 22:00. Nothing unusual. I was fully awake. Why would you ask that.
 - **[E03] Statement: Marty Bloom**  
   I closed my pie stall at 20:00 and went home. Never came back. Vendor pass V-07 is mine, yes, but it was in my apron all night. At home. With me.
-- **[E14] Interview: Marty Bloom (cracked)** · *hidden until unlocked by D1#1*  
+- **[E14] Interview: Marty Bloom (cracked)** · *hidden until unlocked by D1#1, interview S3*  
   Okay. I came back. For my apron. Which I was wearing. And my dolly. Which I needed for... apron reasons. The tarp was for the apron too. It's a big apron.
+- **[E23] Interview: Gordon Pike (rattled)** · *hidden until unlocked by interview S1*  
+  Fine! I drove past the fair at 23:15 to glare at Bertha through the fence. I didn't get out. But I saw a little light bobbing around the food court, and somebody humming a pie jingle.
+- **[E24] Interview: Wendy Hale (rattled)** · *hidden until unlocked by interview S2*  
+  I was asleep in the guard booth from about 22:50 to 00:40. When I woke up, the food court gate was propped open with a pie tin. I closed it and said nothing. I'm saying something now.
 
 **Theory Cards** and **Accusation Form** are tools, not evidence.
 
@@ -201,6 +205,34 @@ Big Bertha, a 1,100 lb Atlantic Giant pumpkin and favorite to win the Millbrook 
   - Podium → stall 7 (food court): "Walk 3 min. Pushing a 1,100 lb pumpkin on a dolly: about 12 min."  
   - Pike farm → fairgrounds: "Drive 25 min. A 14-minute call from home at 22:30 leaves no way to be here by 23:10."  
   - Security booth → podium: "Walk 4 min. Asleep: never."  
+
+## Interrogation Room (Lead interviews 1 of 3 suspects; observer behind the glass sees the tells)
+
+Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on another question only bad cop adds 1. Stress 7+ = lawyer, interview over. Stress 4-6 after round 3 = crack.
+
+**Gordon Pike** · cracks → E23 (Interview: Gordon Pike (rattled)): "Alright! I drove past. I'll tell you what I saw."  
+- Round 1: sore = "Where were you after the gates locked at 22:00?" · tell: _He tugs his mustache every time anyone says '22:00'._  
+  lie: "Home. Kitchen. Phone. Wife. All very boring and very far from the fair." · calm: "I called the hotline, I complained, I went to bed angry. Standard Friday."  
+- Round 2: sore = "Why was a blue tarp involved?" · tell: _He goes red at the word 'tarp'. He owns a lot of tarps._  
+  lie: "Tarps? Never heard of them. What's a tarp." · calm: "I grow pumpkins. I don't push them around food courts."  
+- Round 3: sore = "Who wins if Bertha disappears?" · tell: _His squint gets tighter whenever anyone mentions winning._  
+  lie: "Win? Me? I've made peace with second place. Four times. Peacefully." · calm: "The Fair Board is fine. The judges are the problem. Write that down."  
+
+**Wendy Hale** · cracks → E24 (Interview: Wendy Hale (rattled)): "Okay. I wasn't exactly... awake. Let me explain."  
+- Round 1: sore = "Who can vouch for you tonight?" · tell: _She yawns mid-sentence whenever anyone asks who saw her._  
+  lie: "Lots of people saw me. The moon. Several moths. I was extremely visible." · calm: "I patrolled every hour on the hour. It's on my clipboard. In my handwriting."  
+- Round 2: sore = "Tell me about pass V-07." · tell: _She glances at her empty scanner log whenever passes come up._  
+  lie: "The scanner beeps all night. I check every beep. Personally. With my eyes open." · calm: "Security doesn't do dollies. Or tarps. We do flashlights."  
+- Round 3: sore = "Any grudge against the Fair Board?" · tell: _She flinches when the Fair Board is mentioned. She's on her last warning._  
+  lie: "Love the Fair Board. Big fan. Please don't call them." · calm: "I don't care who wins. I care about my pension."  
+
+**Marty Bloom** · cracks → E14 (Interview: Marty Bloom (cracked)): "Okay! OKAY. Turn the camera off. ...It's not off, is it."  
+- Round 1: sore = "Where were you after the gates locked at 22:00?" · tell: _He brushes flour off his apron whenever after 22:00 comes up. There's a lot of flour._  
+  lie: "Home! Baking. I mean sleeping. Sleep-baking. It's a condition." · calm: "I closed at 20:00. My stall has a sign. The sign says CLOSED."  
+- Round 2: sore = "Explain the dolly tracks to the food court." · tell: _His eyes dart to his hands whenever the dolly comes up. Pumpkin-orange fingernails._  
+  lie: "Every vendor has a dolly. Dollies are like ducks. Everywhere, and nobody asks questions." · calm: "V-07 was in my apron. My apron was on me. I was at home. Very simple."  
+- Round 3: sore = "Who wins if Bertha disappears?" · tell: _He smiles too wide whenever anyone says 'winner', like he's selling something._  
+  lie: "Bertha's gone? Tragic. Truly. Anyway, pre-orders are open." · calm: "Business is fine. Pies are fine. Everything is fine."  
 
 ## Phone tip-offs (whoever answers hears one)
 

@@ -28,6 +28,7 @@ var role: String = ""
 var door: SideDoor
 var dressing: Node3D  # everything P9-06 may hide
 var _inside_local: bool = false
+var _at_glass_local: bool = false
 
 static var _floor_mat: StandardMaterial3D
 
@@ -121,6 +122,10 @@ func door_changed() -> void:
 func _process(_delta: float) -> void:
 	var me := Player.find(get_tree(), multiplayer.get_unique_id()) if multiplayer.has_multiplayer_peer() else null
 	var inside := me != null and contains_point(me.global_position)
+	var glass := me != null and id == "interrogation" and Interrogation.at_glass(me.global_position)
+	if glass != _at_glass_local:
+		_at_glass_local = glass  # P10-04: watching through the one-way window shows the room even with the door shut
+		_update_visibility()
 	if inside != _inside_local:
 		_inside_local = inside
 		_update_visibility()
@@ -129,7 +134,7 @@ func _process(_delta: float) -> void:
 
 func _update_visibility() -> void:
 	if dressing:
-		dressing.visible = door.open or _inside_local or door._tween != null and door._tween.is_running()
+		dressing.visible = door.open or _inside_local or _at_glass_local or door._tween != null and door._tween.is_running()
 
 
 # --- construction --------------------------------------------------------------
@@ -207,8 +212,8 @@ func _build_door() -> void:
 	door.setup(self, hinge)
 	# Room sign on the office side, above the door.
 	var sign := Label3D.new()
-	sign.text = title
-	sign.font_size = 40
+	sign.text = title + (" ROOM B" if id == "interrogation" else "")
+	sign.font_size = 40 if id != "interrogation" else 34
 	sign.pixel_size = 0.005
 	sign.modulate = Palette.COLORS["charcoal"]
 	sign.outline_size = 0
@@ -294,6 +299,9 @@ func _build_kit() -> void:
 func _build_feature() -> void:
 	## Each room's own centrepiece is its Phase 10 to 13 job. Until then: the one table the reference rooms
 	## all have, plus a "pardon our dust" sawhorse so nobody thinks the room is finished.
+	if id == "interrogation":
+		_build_interrogation()
+		return
 	var cx := HALF_WALL + DEPTH / 2
 	var table := _static_prop("PROP_MetalTable", Vector3(cx + 0.4, 0, -0.2), PI / 2, Vector3(0.8, 0.76, 1.4))
 	var folder := Toon.model("PROP_CaseFolder", 0.006)
@@ -315,10 +323,6 @@ func _build_feature() -> void:
 	num.position = Vector3(0, 0.05, 0.03)
 	num.rotation.x = -0.38
 	tent.add_child(num)
-	if id == "interrogation":
-		var lamp := Toon.model("PROP_PendantLamp", 0.006)
-		lamp.position = Vector3(cx + 0.4, H - 0.9, -0.2)
-		dressing.add_child(lamp)
 	var saw := _static_prop("PROP_Sawhorse", Vector3(cx + 1.3, 0, 1.5), -PI / 2 + 0.35, Vector3(0.5, 0.9, 1.2))  # faces the door
 	var dust := Label3D.new()
 	dust.text = "PARDON OUR DUST\nRoom opens in a future update"
@@ -328,6 +332,135 @@ func _build_feature() -> void:
 	dust.outline_size = 0
 	dust.position = Vector3(0, 1.08, 0.0)
 	saw.add_child(dust)
+
+
+# --- Phase 10: Interrogation Room B ---------------------------------------------------
+
+## Table centre, in the room's frame. The interview runs along X: the suspect faces the one-way window's wall,
+## the Lead sits with their back to it. Offset toward the window (local +Z) so the glass sees both faces.
+const IV_TABLE: Vector3 = Vector3(3.0, 0, 0.6)
+var on_air_label: Label3D
+var _on_air_light: OmniLight3D
+var stand_in: SuspectStandIn
+
+
+func _build_interrogation() -> void:
+	## P10-01 room set (art list B01): brushed-metal table, two padded chairs, dome pendant lamp, camcorder on a
+	## tripod, height chart, handcuffs, tape recorder, photo prints; the ON AIR box and one-way window outside.
+	var t := IV_TABLE
+	var table := InterviewTable.new()
+	table.name = "InterviewTable"
+	table.position = t
+	table.rotation.y = PI / 2
+	var col := CollisionShape3D.new()
+	var sh := BoxShape3D.new()
+	sh.size = Vector3(1.4, 0.76, 0.8)
+	col.shape = sh
+	col.position.y = 0.38
+	table.add_child(col)
+	table.add_child(Toon.model("PROP_MetalTable"))
+	dressing.add_child(table)
+	# On the table (table frame: long axis X, the Lead's side is +Z after the yaw... kept simple in room space).
+	_on_table("PROP_TapeRecorder", Vector3(-0.15, 0, -0.35), 0.4)
+	_on_table("PROP_Handcuffs", Vector3(0.1, 0, 0.35), -0.3)
+	_on_table("PROP_CaseFolder", Vector3(-0.2, 0, 0.1), PI / 2 + 0.15)
+	_on_table("PROP_Mug", Vector3(-0.25, 0, 0.5), 0.0)
+	for i: int in 3:  # photo prints fanned out in front of the suspect
+		var photo := _mesh(Vector3(0.13, 0.004, 0.09), Vector3(t.x + 0.15 + i * 0.03, 0.765 + i * 0.002, t.z - 0.2 + i * 0.13), Palette.mat("white"))
+		photo.rotation.y = -0.3 + i * 0.25
+		var pic := _mesh(Vector3(0.11, 0.002, 0.065), Vector3(0, 0.003, 0), Palette.mat(["sky", "slate", "khaki"][i]))
+		photo.add_child(pic)
+		photo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		dressing.add_child(photo)
+	# Chairs: the suspect's on the far side facing -X (toward the mirror wall), the Lead's facing +X.
+	var suspect_chair := _static_prop("PROP_PaddedChair", t + Vector3(0.75, 0, 0), -PI / 2, Vector3(0.5, 0.9, 0.5))
+	_static_prop("PROP_PaddedChair", t + Vector3(-0.78, 0, 0), PI / 2, Vector3(0.5, 0.9, 0.5))
+	stand_in = SuspectStandIn.new()
+	stand_in.name = "Suspect"
+	stand_in.position = Vector3(0, 0.05, 0.05)
+	suspect_chair.add_child(stand_in)
+	var lamp := Toon.model("PROP_PendantLamp", 0.006)
+	lamp.position = Vector3(t.x, H - 0.9, t.z)
+	dressing.add_child(lamp)
+	var pool := SpotLight3D.new()  # the hard pool of light from the lamp onto the table
+	pool.light_color = Color(1.0, 0.86, 0.62)
+	pool.light_energy = 2.2
+	pool.spot_range = 3.0
+	pool.spot_angle = 38.0
+	pool.shadow_enabled = true
+	pool.position = Vector3(t.x, H - 0.85, t.z)
+	pool.rotation.x = -PI / 2
+	dressing.add_child(pool)
+	# Camcorder in the corner by the door, aimed at the suspect.
+	var cam := _static_prop("PROP_CamcorderTripod", Vector3(1.5, 0, -1.4), 0.0, Vector3(0.5, 1.5, 0.5))
+	var aim := t + Vector3(0.75, 0, 0) - cam.position
+	cam.rotation.y = atan2(aim.x, aim.z)
+	var rec := Label3D.new()
+	rec.text = "● REC"
+	rec.font_size = 24
+	rec.pixel_size = 0.0018
+	rec.modulate = Color(1, 0.2, 0.15)
+	rec.outline_size = 0
+	rec.shaded = false
+	rec.position = Vector3(0, 1.5, -0.14)  # on the back of the camera, facing whoever stands behind it
+	rec.rotation.y = PI
+	cam.add_child(rec)
+	# Mugshot height chart on the far wall, behind the suspect.
+	var chart := Toon.model("PROP_HeightChart", 0.006)
+	chart.position = Vector3(HALF_WALL + DEPTH - 0.02, 0, 0.45)
+	chart.rotation.y = -PI / 2
+	dressing.add_child(chart)
+	for i: int in 7:
+		var mark := Label3D.new()
+		mark.text = "%d'" % (i + 1) if i < 6 else "7'"
+		mark.font_size = 28
+		mark.pixel_size = 0.002
+		mark.modulate = Palette.COLORS["black"]
+		mark.outline_size = 0
+		mark.position = Vector3(0.2, 0.3 * (i + 1) - 0.05, 0.02)
+		chart.add_child(mark)
+	# Office side: the room sign gets its full name, and an ON AIR box that lights during an interview.
+	var box := Toon.model("PROP_OnAirBox", 0.006)
+	box.position = Vector3(-HALF_WALL - 0.05, 2.35, -1.2)
+	box.rotation.y = -PI / 2
+	add_child(box)
+	on_air_label = Label3D.new()
+	on_air_label.text = "ON AIR"
+	on_air_label.font_size = 48
+	on_air_label.pixel_size = 0.0028
+	on_air_label.outline_size = 0
+	on_air_label.shaded = false
+	on_air_label.position = Vector3(0, 0.1, 0.075)  # just proud of the red face
+	box.add_child(on_air_label)
+	_on_air_light = OmniLight3D.new()
+	_on_air_light.light_color = Color(1, 0.2, 0.15)
+	_on_air_light.light_energy = 0.8
+	_on_air_light.omni_range = 1.6
+	_on_air_light.position = Vector3(0, 0.1, 0.3)
+	box.add_child(_on_air_light)
+	_set_on_air(false)
+	var iv := _iv()
+	if iv:
+		iv.public_changed.connect(func() -> void: _set_on_air(iv.on_air))
+
+
+func _on_table(prop: String, offset: Vector3, yaw: float) -> void:
+	var m := Toon.model(prop, 0.006)
+	m.position = IV_TABLE + offset + Vector3(0, 0.76, 0)
+	m.rotation.y = yaw
+	dressing.add_child(m)
+
+
+func _set_on_air(on: bool) -> void:
+	if on_air_label == null:
+		return
+	on_air_label.modulate = Color(1.0, 0.96, 0.88) if on else Color(0.3, 0.06, 0.06)
+	_on_air_light.visible = on
+
+
+func _iv() -> Interrogation:
+	var office := get_tree().get_first_node_in_group("office")
+	return office.get_node_or_null("Interrogation") as Interrogation if office else null
 
 
 # --- helpers --------------------------------------------------------------------

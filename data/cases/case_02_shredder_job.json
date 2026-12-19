@@ -57,7 +57,9 @@
     { "id": "E20", "role": "intel", "tool": "money_records", "kind": "match", "title": "MATCH: Gus's pay → food truck", "hidden": true, "body": "Account #8812 received $48,000 as 'Gus Tavish' payroll.\nThe same account paid $46,500 to Rollin' Kitchens Inc.\nGus Tavish's wages bought a food truck." },
     { "id": "E21", "role": "intel", "tool": "money_records", "kind": "record", "title": "Vehicle registration: food truck", "hidden": true, "body": "Food truck 'GUS'S DOGS'. Registered owner: Douglas Pruitt, 14 Elm Street. Insurance listed under 'side business'." },
     { "id": "E22", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness follow-up: Rosa, cleaning crew", "hidden": true, "body": "Mr. Pruitt was in accounting at 7:30, feeding the shredder like it owed him money. He told me to skip his office tonight. He never tells me to skip anything.", "timestamp": "19:30" },
-    { "id": "E23", "role": "field", "tool": "scene_photos", "kind": "photo", "title": "Enhanced: green pen under the desk", "hidden": true, "body": "ENHANCED. The green pen under the desk has a label-maker sticker: 'D. PRUITT - DO NOT TOUCH - THIS MEANS YOU, THEO'." }
+    { "id": "E23", "role": "field", "tool": "scene_photos", "kind": "photo", "title": "Enhanced: green pen under the desk", "hidden": true, "body": "ENHANCED. The green pen under the desk has a label-maker sticker: 'D. PRUITT - DO NOT TOUCH - THIS MEANS YOU, THEO'." },
+    { "id": "E24", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Linda Crane (rattled)", "hidden": true, "body": "I kept a photocopy of the payroll page before it went missing. Gus Tavish's home address is 14 Elm Street. I didn't push it because I wasn't sure whose house that was. Now I think I am." },
+    { "id": "E25", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Theo Marsh (rattled)", "hidden": true, "body": "I wasn't making sales calls, I was at the Lucky Dice. I drove back for my phone around 19:20 and the shredder was running in accounting. Doug's car was in the lot. Doug never stays late. Doug barely stays on time." }
   ],
   "contradictions": [
     { "a": "E03", "b": "E04", "kind": "lie", "note": "Doug says he left at 17:00 and never came back; badge 203 re-entered at 19:12." },
@@ -163,5 +165,33 @@
         { "label": "Office → Lucky Clover Casino", "reply": "Drive 20 min. Theo left at 17:45 and the bartender has him by 18:00. It checks out." },
         { "label": "Parking space 3 → accounting office", "reply": "Walk 1 min." }
       ] }
-  ]
+  ],
+  "rooms": ["interrogation"],
+  "interrogation": {
+    "questions": [
+      ["Where were you at 19:12?", "When did you leave the office?", "Who has a key to accounting?"],
+      ["Who is Gus Tavish?", "Why is there green ink on the shred strips?", "Who touched the payroll binder?"],
+      ["Any money trouble?", "Got a side business?", "Passed over for anything lately?"]
+    ],
+    "suspects": {
+      "S1": { "crack": "E24", "crack_line": "Fine. I kept a copy. I'll tell you what's on it.",
+      "rounds": [
+        {"sore": 2, "tell": "She touches the key ring on her calculator holster whenever keys come up.", "lie": "Keys? I don't hand out keys. I barely hand out staples.", "calm": "I left at 17:30. My bus is at 17:42. I have never missed it."},
+        {"sore": 0, "tell": "Her lips go tight every time someone says 'Gus'.", "lie": "I only asked about him once. Once is not a lot. It's the minimum.", "calm": "I use a black pen. Always. Green ink is for monsters."},
+        {"sore": 2, "tell": "She adjusts her glasses chain whenever promotions come up. Hard.", "lie": "Passed over? I'm perfectly content as Senior. Senior. Not Head. Fine.", "calm": "My money is fine. It's in a spreadsheet. Colour-coded."}
+      ] },
+      "S2": { "crack": "E25", "crack_line": "Okay, okay. I wasn't making sales calls. But I saw something.",
+      "rounds": [
+        {"sore": 0, "tell": "He rattles his lucky dice keychain whenever anyone says a time.", "lie": "19:12? On the phone. Selling. Hard. Very hard selling.", "calm": "I left late. Dedicated. Check my call log. Please don't check my call log."},
+        {"sore": 2, "tell": "He checks his hair in the window whenever the binder comes up.", "lie": "Never touched it. Never even seen it. Is it nice? I bet it's nice.", "calm": "Gus? Never met him. Is he in sales? He's not beating my numbers."},
+        {"sore": 0, "tell": "He spins his dice whenever money comes up. Snake eyes, twice.", "lie": "Money trouble? I'm Top Seller. It says so on my mug. I bought the mug.", "calm": "Side business? I barely have a front business."}
+      ] },
+      "S3": { "crack": "E15", "crack_line": "Can we take a break? I need to walk my dog. My employee. My dog.",
+      "rounds": [
+        {"sore": 0, "tell": "He clicks his green pen whenever 19:12 comes up. Click click click.", "lie": "I was home by 17:15. Watching a documentary. About shredders. No. About dogs.", "calm": "I leave at 17:00 sharp. Everybody knows that. It's my brand."},
+        {"sore": 0, "tell": "His mustache twitches every time someone says 'Gus'.", "lie": "Gus is a real person. Good worker. Never late. Never seen. Very private.", "calm": "Green is a common colour. Lots of people love green. It's nature's colour."},
+        {"sore": 1, "tell": "He licks his lips whenever food or a side business comes up.", "lie": "Side business? I have one job. And one hot dog. For lunch. A normal amount of hot dogs.", "calm": "I'm the office manager. I don't need money. I have the supply closet."}
+      ] }
+    }
+  }
 }

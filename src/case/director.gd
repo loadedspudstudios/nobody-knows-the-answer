@@ -351,6 +351,9 @@ func _to_investigation() -> void:
 	_case_seconds = float(_t["investigation"]) if float(_t["investigation"]) > 0.0 else float(_current["timer_seconds"])
 	_deadline_ms = Time.get_ticks_msec() + int(_case_seconds * 1000)
 	_investigation().host_begin(_current, roles, _on_accusation)
+	var iv := get_parent().get_node_or_null("Interrogation") as Interrogation
+	if iv:
+		iv.host_begin(_current, roles)  # P10: the interview script stays on the host
 	var dist := distractions()
 	if dist:
 		dist.host_begin(float(_current["timer_seconds"]) if float(_t["investigation"]) <= 0.0 else _case_seconds)
@@ -393,6 +396,9 @@ func _to_lobby() -> void:
 		return
 	_deadline_ms = 0
 	_investigation().host_end()
+	var iv := get_parent().get_node_or_null("Interrogation") as Interrogation
+	if iv:
+		iv.host_end()
 	var board := _investigation().board_node()
 	if board:
 		board.host_lobby()

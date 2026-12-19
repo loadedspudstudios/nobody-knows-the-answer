@@ -59,7 +59,9 @@
     { "id": "E22", "role": "intel", "tool": "access_logs", "kind": "match", "title": "MATCH: the note's printer → the lighthouse key", "hidden": true, "body": "Printer log: 'note_final.docx' printed by NOKAFOR at 20:55.\nLighthouse door: DIRECTOR MASTER KEY in at 21:41.\nThe note said 21:40.", "timestamp": "21:41" },
     { "id": "E23", "role": "intel", "tool": "money_records", "kind": "record", "title": "Invoice: Okafor Villa Renovations", "hidden": true, "body": "'Okafor Villa, Lake Como. Infinity pool, tiled with tiny compass mosaics. $210,000. Paid in full.'" },
     { "id": "E24", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness follow-up: Omar, gala bartender", "hidden": true, "body": "After the professor came down, around 9:40, the director went up the staff corridor. She had a key ring the size of a donut. She came back without her shrimp.", "timestamp": "21:40" },
-    { "id": "E25", "role": "field", "tool": "scene_photos", "kind": "photo", "title": "Enhanced: lighthouse top landing", "hidden": true, "body": "ENHANCED. A museum lanyard snagged on the railing at the top: 'N. OKAFOR - DIRECTOR - ALL ACCESS'." }
+    { "id": "E25", "role": "field", "tool": "scene_photos", "kind": "photo", "title": "Enhanced: lighthouse top landing", "hidden": true, "body": "ENHANCED. A museum lanyard snagged on the railing at the top: 'N. OKAFOR - DIRECTOR - ALL ACCESS'." },
+    { "id": "E26", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Felix Moreau (rattled)", "hidden": true, "body": "I did go up, at 21:20, to tell Edmund his shipwreck dating was wrong. We argued about footnotes. He was alive when I left at 21:35. On the way down I passed nobody, but I heard keys jingling below. A lot of keys." },
+    { "id": "E27", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Vivian Shaw (rattled)", "hidden": true, "body": "At dinner Edmund told me the Compass in the case was a fake. He was going to confront 'the person responsible' tonight. He said 'she'll have to explain the replica.' I thought he meant the gift shop." }
   ],
   "contradictions": [
     { "a": "E01", "b": "E05", "kind": "lie", "note": "Nadia says she was on a long call; her phone log shows no calls." },
@@ -166,5 +168,33 @@
         { "label": "Ballroom → lighthouse door", "reply": "Walk 4 min, past the gallery and the bar." },
         { "label": "Lighthouse top → foot of the stairs", "reply": "Walk 1 min. Falling is faster. Not recommended." }
       ] }
-  ]
+  ],
+  "rooms": ["interrogation"],
+  "interrogation": {
+    "questions": [
+      ["Where were you at 21:40?", "Who saw you between 21:30 and 22:15?", "Did you go near the lighthouse?"],
+      ["Who wrote the note signed 'F.M.'?", "Who has keys to the lighthouse?", "Explain the brass flakes."],
+      ["Who gains if Edmund's gone?", "What did Edmund discover?", "Tell me about the Captain's Compass."]
+    ],
+    "suspects": {
+      "S1": { "crack": "E26", "crack_line": "Very well. I went up. Briefly. Academically.",
+      "rounds": [
+        {"sore": 2, "tell": "He fiddles with his unlit pipe whenever anyone says 'lighthouse'.", "lie": "I never went near it. I don't even like tall things. Or light. Or houses.", "calm": "I was at the buffet, arguing with a shrimp about maritime history."},
+        {"sore": 0, "tell": "His monocle pops out whenever 'F.M.' is mentioned.", "lie": "Lots of people are F.M. Frank Miller. Fiona Mbeki. Fudge Muffin.", "calm": "I don't have keys. I have opinions."},
+        {"sore": 1, "tell": "He sniffs whenever the discovery comes up. Jealousy, possibly.", "lie": "His discovery? A fluke. A lucky fluke. I'd have found it next week.", "calm": "The Compass? Lovely piece. I've written four papers about it."}
+      ] },
+      "S2": { "crack": "E27", "crack_line": "Fine. He told me something at dinner.",
+      "rounds": [
+        {"sore": 1, "tell": "She taps a dance shoe whenever witnesses come up.", "lie": "Everyone saw me. I was dancing. Like a swan. A swan with a secret.", "calm": "Ballroom. All night. Dancing for two."},
+        {"sore": 0, "tell": "She grips her pearls whenever the note is mentioned.", "lie": "I've never seen the note. I haven't read Edmund's mail since... Tuesday.", "calm": "I don't have keys to anything. Edmund kept them all."},
+        {"sore": 0, "tell": "She stops blinking whenever someone mentions the insurance.", "lie": "Insurance? Barely thought about it. Just the once. A day.", "calm": "The Compass? Edmund visited it more than he visited me."}
+      ] },
+      "S3": { "crack": "E17", "crack_line": "I may need to revise my statement. Procedurally.",
+      "rounds": [
+        {"sore": 1, "tell": "She grips her clipboard tighter whenever anyone asks who saw her.", "lie": "My donor saw me. Over the phone. Phones can see. Basically.", "calm": "I was in my office from 21:30 to 22:15. It's on my calendar."},
+        {"sore": 1, "tell": "Her hand drifts to her lanyard whenever keys come up. The lanyard isn't there.", "lie": "Keys? One set. Procedure. I keep it... somewhere. Procedurally.", "calm": "Notes get printed all the time. It's a museum. We print."},
+        {"sore": 2, "tell": "Her eye twitches at the word 'Compass'.", "lie": "The Compass is real. Very real. One hundred percent original. Don't look at it.", "calm": "Edmund's discovery was a triumph for the museum. Write that down."}
+      ] }
+    }
+  }
 }

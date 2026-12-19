@@ -36,8 +36,12 @@ Dean 'The Voice' Castellano, six-time karaoke champion of The Mic Drop, collapse
   During Dean's song I was in the bathroom. The whole time. Washing my hands. Thoroughly.
 - **[E03] Statement: Mei Lin**  
   I haven't talked to Dean in months. I made his drink because it's my job. That's it.
-- **[E15] Interview: Rhonda Fiske (cracked)** · *hidden until unlocked by D1#1*  
+- **[E15] Interview: Rhonda Fiske (cracked)** · *hidden until unlocked by D1#1, interview S1*  
   Fine. I went behind the bar. Once. For forty seconds. To make Dean's tea. Special. I always make it special. Not THAT kind of special. A normal kind. With honey.
+- **[E24] Interview: Kyle Brennan (rattled)** · *hidden until unlocked by interview S2*  
+  I wasn't in the bathroom. I was in the hallway practising my high notes. Around 21:58 someone in a red cardigan came out of the office, fiddled at the tea station, and went straight back in. I didn't say anything. I was on vocal rest.
+- **[E25] Interview: Mei Lin (rattled)** · *hidden until unlocked by interview S3*  
+  I lied. We talked last week. He wanted to get back together and I said no. But I didn't make his tea tonight. The boss did. She made a point of it. She never makes anything.
 
 **Theory Cards** and **Accusation Form** are tools, not evidence.
 
@@ -201,6 +205,34 @@ Dean 'The Voice' Castellano, six-time karaoke champion of The Mic Drop, collapse
   - Owner's office → tea station: "Walk 10 seconds through the staff door."  
   - Bathrooms → DJ booth: "Walk 5 seconds. Kyle could pop out, edit the queue and pop back."  
   - Bar → stage: "Walk 15 seconds. Plenty of time to grab the mugs at 22:16."  
+
+## Interrogation Room (Lead interviews 1 of 3 suspects; observer behind the glass sees the tells)
+
+Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on another question only bad cop adds 1. Stress 7+ = lawyer, interview over. Stress 4-6 after round 3 = crack.
+
+**Rhonda Fiske** · cracks → E15 (Interview: Rhonda Fiske (cracked)): "Alright. I'll tell you about the tea. Just the tea."  
+- Round 1: sore = "Did you go behind the bar tonight?" · tell: _She pulls her red cardigan tighter every time someone says 'behind the bar'._  
+  lie: "Behind the bar? I own the bar. I'm always behind it. Spiritually. Not physically." · calm: "I was in my office doing the books. The books are very long."  
+- Round 2: sore = "Who made Dean's tea?" · tell: _She smooths her cardigan every time tea is mentioned._  
+  lie: "Mei makes all the drinks. All of them. Every single one. Probably." · calm: "Plants? I have one. It's lovely. Don't eat it. I mean, why would anyone."  
+- Round 3: sore = "How's money?" · tell: _Her tired smile cracks at any mention of money._  
+  lie: "Business is booming. Listen. Hear that? That's the sound of booming." · calm: "Dean was family. Very valuable family."  
+
+**Kyle Brennan** · cracks → E24 (Interview: Kyle Brennan (rattled)): "Fine. I wasn't in the bathroom. I saw someone."  
+- Round 1: sore = "What were you doing during Dean's song?" · tell: _He touches his microphone necklace whenever Dean's song comes up._  
+  lie: "Bathroom. Washing hands. Thoroughly. For three and a half minutes. It was a long chorus." · calm: "I was nowhere near the bar. The bar is for losers. I mean drinkers."  
+- Round 2: sore = "Who made Dean's tea?" · tell: _He scoffs loudly whenever someone mentions Dean's tea. Jealous of the tea._  
+  lie: "I don't know anything about his tea. Honey, lemon, hot water, ego." · calm: "Plants? I'm a singer. I don't do plants."  
+- Round 3: sore = "Who gains if Dean's gone?" · tell: _His frosted tips practically quiver whenever anyone mentions the title._  
+  lie: "The championship? Hadn't thought about it. I have a speech written, but that's normal." · calm: "Dean and I were friendly rivals. He was friendly. I was rivals."  
+
+**Mei Lin** · cracks → E25 (Interview: Mei Lin (rattled)): "Okay. I lied about one thing. Not the thing you think."  
+- Round 1: sore = "Where were you at 21:58?" · tell: _She wipes the same glass harder whenever 21:58 comes up._  
+  lie: "Pouring drinks. That's all. Didn't look up once." · calm: "I'm always behind the bar. It's my job. The bar is my office."  
+- Round 2: sore = "Who made Dean's tea?" · tell: _She rolls her eyes at 'who made the tea', then checks the office door._  
+  lie: "I made all the drinks. Probably. Everyone's. Look, it was busy." · calm: "I wash mugs all night. Washing mugs is the whole job."  
+- Round 3: sore = "How did you really feel about Dean?" · tell: _Her tattooed arms cross whenever Dean comes up._  
+  lie: "Haven't talked in months. Months and months. Basically years." · calm: "I get paid either way. Not much, but either way."  
 
 ## Phone tip-offs (whoever answers hears one)
 

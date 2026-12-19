@@ -11,6 +11,7 @@ ACTIONS = {"suspect_files":["interview","warrant"],"print_compare":["lift"],"evi
            "witness_statements":["reinterview"],"scene_photos":["enhance"],"location_map":["travel"]}
 ROOMS = {"interrogation", "forensics", "cctv", "archive"}  # P9-07, must match Office.SIDE_ROOMS
 src, out = sys.argv[1], sys.argv[2]
+def ev_role(c, eid): return next((e["role"] for e in c["evidence"] if e["id"] == eid), None)
 errs = []
 for f in sorted(glob.glob(os.path.join(src,"case_*.json"))):
     c = json.load(open(f)); cid = c["id"]
@@ -59,6 +60,28 @@ for f in sorted(glob.glob(os.path.join(src,"case_*.json"))):
             if u:
                 if u not in hidden: errs.append(f"{cid}: {gid} unlocks {u}, which is not a hidden item")
                 unlocked_by.setdefault(u, []).append(f"{gid}#{i+1}")
+    # P10-06: the Interrogation Room script. One interview per case: the Lead picks 1 of 3 suspects, then 3 rounds
+    # of stance + 1 of 3 questions. Each suspect has one sore question per round (the observer's tell points at it)
+    # and cracks into a hidden Lead statement.
+    iv = c.get("interrogation")
+    if iv is not None:
+        if "interrogation" not in rooms: errs.append(f"{cid}: has an interrogation script but rooms doesn't list interrogation")
+        qs = iv.get("questions", [])
+        if len(qs) != 3 or any(len(q) != 3 or any(not isinstance(x, str) or not x or len(x) > 60 for x in q) for q in qs):
+            errs.append(f"{cid}: interrogation questions must be 3 rounds x 3 labels (1-60 chars)")
+        if set(iv.get("suspects", {})) != set(sus_ids := [x["id"] for x in c["suspects"]]):
+            errs.append(f"{cid}: interrogation needs a script for every suspect ({sus_ids})")
+        for sid, sc in iv.get("suspects", {}).items():
+            rs = sc.get("rounds", [])
+            if len(rs) != 3: errs.append(f"{cid}: interrogation {sid} needs 3 rounds")
+            for i, r in enumerate(rs):
+                if r.get("sore") not in (0, 1, 2): errs.append(f"{cid}: interrogation {sid} round {i+1} sore must be 0-2")
+                for k in ("tell", "lie", "calm"):
+                    if not isinstance(r.get(k), str) or not r[k]: errs.append(f"{cid}: interrogation {sid} round {i+1} needs {k}")
+            if not sc.get("crack_line"): errs.append(f"{cid}: interrogation {sid} needs a crack_line")
+            ck = sc.get("crack")
+            if ck not in hidden or ev_role(c, ck) != "lead": errs.append(f"{cid}: interrogation {sid} cracks into {ck}, which must be a hidden Lead item")
+            else: unlocked_by.setdefault(ck, []).append(f"interview {sid}")
     for h in hidden:
         if h not in unlocked_by: errs.append(f"{cid}: hidden item {h} can never be unlocked")
     for g in digs:  # every dig reachable (no cycles, chain ends at an open dig)
@@ -111,6 +134,17 @@ for f in sorted(glob.glob(os.path.join(src,"case_*.json"))):
                     elif o.get("unlocks"): mark = f" ✔ → {o['unlocks']}" + (f" after {o['delay_s']}s" if o.get("delay_s") else "")
                     else: mark = f" (locks {o['retry_s']}s)" if o.get("retry_s") else ""
                     L.append(f"  - {o['label']}{mark}: \"{o['reply']}\"  ")
+            L.append("")
+    iv = c.get("interrogation")
+    if iv:
+        L += ["## Interrogation Room (Lead interviews 1 of 3 suspects; observer behind the glass sees the tells)", "",
+              "Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on another question only bad cop adds 1. "
+              "Stress 7+ = lawyer, interview over. Stress 4-6 after round 3 = crack.", ""]
+        for sid, sc in iv["suspects"].items():
+            L.append(f"**{sus[sid]['name']}** · cracks → {sc['crack']} ({ev[sc['crack']]['title']}): \"{sc['crack_line']}\"  ")
+            for i, r in enumerate(sc["rounds"]):
+                L.append(f"- Round {i+1}: sore = \"{iv['questions'][i][r['sore']]}\" · tell: _{r['tell']}_  ")
+                L.append(f"  lie: \"{r['lie']}\" · calm: \"{r['calm']}\"  ")
             L.append("")
     L += ["## Phone tip-offs (whoever answers hears one)", ""] + [f"- \"{t}\"" for t in c["phone_tips"]]
     L += ["", "---", "", "## GM answer key (do not show players)", "",
