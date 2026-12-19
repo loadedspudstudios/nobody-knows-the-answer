@@ -14,6 +14,24 @@
 - **Case Wall ("OUR CASES"):** dark frames with a photo, the case number, the title, and a green ✔ Solved or red ✘ Failed ribbon.
 - **UI:** dark slate panels with bold condensed headings. The comic reveal uses a starburst background, yellow title text with a black outline, and a yellow tagline banner. The results screen is a "CASE SOLVED!" sheet pinned to the board, with a mugshot, ✔ checklist, time and score, and a red rubber stamp.
 
+## Flat cartoon style rules (from `art/reference_art/`, Josh 2026-12-19)
+
+Josh added six reference images: the concept board, the corkboard, and the four side rooms (Interrogation, Forensics Lab, CCTV Review, Records Archive). What they agree on, and how the game does it (P6-12):
+
+| Reference trait | In game |
+|---|---|
+| Flat, matte colour fills; no glossy highlights | Godot toon diffuse, specular off, roughness 0.75+, one shared palette strip (`Palette` in `src/office/palette.gd` drives every glb's colours at runtime) |
+| Soft two-tone shading: warm key light, cool lavender shadows | Warm sun (energy 1.05) + cool ambient fill (0.80, 0.82, 0.96); soft shadow blur; faint rim (0.2) |
+| Things sit on the floor: soft contact darkening under desks and in corners | SSAO (Forward+), and only floor-standing things cast shadows (the room shell and wall-mounted items don't) |
+| Glowing ceiling panels, lamps and screens | Emissive panels + gentle soft-light glow |
+| Two-tone walls: darker slate wainscot below about 1 m | Office walls split at 1 m: `wainscot` swatch below, cream above, dark wood baseboard |
+| Clean shapes with no heavy black outline | A thin (about 2 px at 1080p) dark plum outline that hugs the mesh (welded hull, so it never floats off hard edges) and thins with distance |
+| Bevelled, chunky, slightly oversized props | Keep using `nk.box(..., bevel=)`; avoid razor-thin parts |
+| Muted slate and gunmetal furniture with saturated accents (yellow evidence folders, red LED clocks, green plants, amber lamps) | New room kits stay in `steel`, `charcoal`, `navy`; accents from `mustard`, `red`, `plant`, `gold` |
+| Recurring brand props: "Nobody Knows" mug, crest poster, EVIDENCE folders, numbered evidence tents, dome security camera | Shared room kit B13 below |
+
+The side rooms are moodier than the office: dimmer cool ambient, one warm hero lamp, and screens as the brightest thing in the room.
+
 **Differences from the current slice:**
 - The concept wardrobe shows 4 options per category, plus pants and shoes. The slice keeps the Rule of Three (3 options); pants and shoes go to cosmetics expansion C4.
 - Agency name (Josh, 2026-12-18): **Nobody Agency**, not the concept art's "Riverview Detective Agency". It's silly on purpose and plays on the game title. Use it on the logo wall, letterheads, mugs and the newspaper.
@@ -83,10 +101,10 @@ Phase 6 (2026-12-19): 25 prop scripts in `art/scripts/props/`, built headless wi
 
 | # | Asset | Feature / phase | Notes | Status |
 |---|---|---|---|---|
-| B01 | Interrogation Room set: table, 3 chairs, one-way mirror, lamp, recorder | C8 side rooms | West door | Needed |
-| B02 | Forensics Lab set: microscope, UV lamp, fume hood, sample fridge, lab stools | C8 side rooms | West door | Needed |
-| B03 | CCTV Room set: monitor wall (3×3), console, swivel chair, snack pile | C8 side rooms | East door | Needed |
-| B04 | Records Archive set: sliding filing cabinets, ladder, box stacks | C8 side rooms / role 5 | East door | Needed |
+| B01 | Interrogation Room set (ref: `Interrogation Room Evidence Setup.png`): brushed-metal table, 2 padded metal chairs, hanging dome pendant lamp, camcorder on tripod with red light, one-way mirror window, red "ON AIR" light box, height-chart wall strip, door with "INTERROGATION ROOM B" sign and wired-glass window, handcuffs, tape recorder, photo prints | Phase 10 | West door | Needed |
+| B02 | Forensics Lab set (ref: `Forensics Lab_ Fingerprint Analysis.png`): lab bench with drawers, 2 microscopes, test-tube racks, sample bottles, "fingerprint match" wall monitor, laptop, DNA analyser (white box, blue glow), lab stool, lab coat on a hook, yellow biohazard bin, tool tray, joke skull on the shelf, "FORENSICS" crest sign | Phase 11 | West door | Needed |
+| B03 | CCTV Room set (ref: `CCTV Evidence Review Room.png`): 2×2 monitor wall (3 live feeds + 1 gag screen, Rule of Three), console desk with keyboard and jog panel, speakers, swivel chair, "REVIEW. ANALYZE. FIND THE TRUTH." poster, evidence locker with keypad, evidence table with paper evidence bag, bagged prop gun, camera, evidence tape roll | Phase 12 | East door | Needed |
+| B04 | Records Archive set (ref: `Records Archive Room.png`): tall steel shelving with labelled archive boxes (Financial Records, Personnel Records, Case Files, Evidence Archive, Witness Statements), rolling library ladder, filing cabinets, box cart, reading desk with arm lamp, wire file basket, pen cup, "RECORD ARCHIVES" crest poster | Phase 13 / role 5 | East door | Needed |
 | B05 | Supervisor office interior (only seen in gags) | C5 office growth | Desk, intercom, "World's Okayest Boss" mug | Needed |
 | B06 | Cosmetics expansion: pants ×3, shoes ×3, cowboy hat, beanie variants | C4 | Concept shows pants/shoes categories | Needed |
 | B07 | Phase 3.5 minigame props: print brush + lift cards, lab test kit, enhance-frame UI, map pins, warrant form + rubber stamp, Intel desk phone handset | P3B | Small props, mostly UI | Needed |
@@ -95,3 +113,5 @@ Phase 6 (2026-12-19): 25 prop scripts in `art/scripts/props/`, built headless wi
 | B10 | Supervisor intercom speaker (wall box with grille), EXIT sign, painted fire assembly point floor marking | Phase 5 | Greybox box + label and a green disc in the build now; speaker should bounce when it talks | Needed |
 | B11 | Office ghost look: translucent shader variant of the character, ghostly sheet-over-head cosmetic, possessed-prop glow | Phase 5 (P5-09) | Build uses plain transparency on the normal character | Needed |
 | B12 | Coffee steam and cup props: mug with lid for the "Caffeinated" hand pose, steam sprite | Phase 5 (P5-05) | Steam is sphere particles now | Needed |
+| B13 | Shared side-room kit (in every reference room): steel shelving unit, archive box (3 label variants), slate wainscot wall panel and checker vinyl floor, ceiling light panel, dome security camera, "Nobody Knows" mug, crest poster frame, EVIDENCE folder and envelope, numbered evidence tent, dark metal desk lamp, potted plant | Phase 9 | Built once, reused by B01 to B04 | Needed |
+| B14 | Board dressing from `Nobody Knows_ CorkboardConcept.png`: suspect portrait cards, polaroid photos, typed timeline note, "THEORY" and "MOTIVE?" sticky notes, pinned city map with red X, case-number note, red LED desk clock, magnifying glass | P6-13 | Board already works; this is the dressing pass | Needed |

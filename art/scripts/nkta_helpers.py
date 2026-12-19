@@ -17,7 +17,7 @@ PALETTE = {
     "blue":     (0.42, 0.58, 0.93),
     "wood":     (0.58, 0.40, 0.26),
     "offwhite": (0.97, 0.96, 0.92),
-    "charcoal": (0.18, 0.18, 0.21),
+    "charcoal": (0.22, 0.23, 0.28),
     # characters
     "skin_light": (0.98, 0.84, 0.72),
     "skin_mid":   (0.84, 0.62, 0.45),
@@ -28,14 +28,14 @@ PALETTE = {
     "khaki":      (0.78, 0.68, 0.48),
     "red":        (0.85, 0.15, 0.15),  # investigation string
     # Phase 6 set dressing (concept art: dark wood, gold crest, plants, navy chairs, blue-grey metal)
-    "darkwood":   (0.36, 0.22, 0.14),
+    "darkwood":   (0.42, 0.27, 0.18),
     "gold":       (0.93, 0.72, 0.22),
     "plant":      (0.30, 0.62, 0.36),
     "navy":       (0.27, 0.34, 0.56),
     "steel":      (0.52, 0.60, 0.68),
-    "cream":      (0.95, 0.91, 0.82),
-    "carpet":     (0.47, 0.44, 0.55),
-    "black":      (0.08, 0.08, 0.09),
+    "cream":      (0.90, 0.85, 0.75),
+    "carpet":     (0.42, 0.45, 0.54),
+    "black":      (0.13, 0.14, 0.18),
 }
 SWATCHES = list(PALETTE.keys())
 MAT_NAME = "MAT_NKTA_Palette"
