@@ -1,12 +1,24 @@
 # Development Phases and Tasks
 
-Version 0.2 · 2026-12-18 · Josh's answers applied
+Version 0.3 · 2026-12-20 · Steam review research phases (14 to 21) added; polish and Steam moved to the end
 
 Each phase ends with something **playable** and a clear exit test. Task ids (P2-04) are meant to become GitHub issues. Owner: **C** = Claude Code, **J** = Josh, **C+J** = Claude builds, Josh reviews or tests. Size: S (under half a day of agent work), M (about a day), L (several days).
 
 **Status marks:** ✅ done · 🟡 built by Claude, waiting on Josh's test, review or a remaining part · no mark: not started (updated 2026-12-20).
 
 Order rationale: networking and the session state machine come first because everything else replicates through them. The board comes after the basic investigation loop so it is built against real case data. Art comes late, on top of working greybox.
+
+**Order of work (2026-12-20).** Phase numbers are ids, not the order. Build in this order:
+
+| Step | Phases | Status |
+|---|---|---|
+| 1 | 0 to 6: setup, sandbox, lobby loop, investigation, minigames, board, distractions, art and audio | Built; Josh's playtests open |
+| 2 | 9 to 13: side rooms | 9 to 12 built; 13 (Archive) next, waiting on P13-01 |
+| 3 | **14 to 21: player research phases** (`docs/05_Player_Research_Steam_Reviews.md`) | Not started |
+| 4 | 7: external playtest of the full game | Not started |
+| 5 | 22: final polish | Not started |
+| 6 | 23: Steam (was Phase 8) | Not started |
+| After launch | C1 to C10 content roadmap (some items pulled forward into 14 to 21; C9 art detail can run alongside any step before 22) | |
 
 ---
 
@@ -180,7 +192,7 @@ _Status 2026-12-19: P5-01 to P5-07 and P5-09 built in a first pass. The host-sid
 
 ## Phase 6: Art and audio
 
-**Exit test:** the slice looks like the target art style in every room and screen, sounds like an office comedy, and runs at 60 fps at 1080p on a GTX 1060-class GPU. (Steam moved to Phase 8, Josh 2026-12-19.)
+**Exit test:** the slice looks like the target art style in every room and screen, sounds like an office comedy, and runs at 60 fps at 1080p on a GTX 1060-class GPU. (Steam moved out to its own phase, Josh 2026-12-19; now Phase 23 at the very end.)
 
 | ID | Task | Owner | Size |
 |---|---|---|---|
@@ -205,32 +217,6 @@ _Status 2026-12-19 (P6-11 PR): performance pass. `--perf_report` prints draw cal
 _Status 2026-12-19 (P6-12 PR): style pass against Josh's reference art (`art/reference_art/`, rules in `docs/04_Art_Remodel_List.md`). The outline looked detached because low-poly meshes have split normals at every hard edge, so the inverted hull broke into separate shells pushed 12 mm off each face. `Toon.outline()` now gives each mesh a cached copy with a welded, corner-corrected hull direction (CUSTOM0) and its rest normal (CUSTOM1); the shader turns that direction with the skinned normal (so animated characters stay outlined) and sizes the line in screen pixels (about 2 px at 1080p, thinner far away). Every glb's embedded 24×1 palette strip is swapped at runtime for one uncompressed strip built from `Palette`; the imported strips were VRAM-compressed in 4×4 blocks, which smeared neighbouring swatches together and turned the desks, chairs and coffee machine near-black on Forward+. Lighting: warm key + cool lavender fill, softer shadows, SSAO, glow on the ceiling panels, and only floor-standing things cast shadows. Walls are two-tone with a slate wainscot. Palette: softer charcoal and black, blue-grey carpet, greige walls, lighter dark wood (Blender palette synced; the glbs don't need a rebuild because the runtime strip wins)._
 
 _Status 2026-12-19 (P6-13): board dressing from the corkboard concept (`src/office/board_dressing.gd`). On the cork, behind the pin layer so pinned sheets always draw on top: red tacks on the header cards, a "CASE #___" sticky that follows the public briefing, a pinned city map with a red X, a "MOTIVE?" sticky, a "THEORY: WHO? HOW? WHY?" card and stray tacks. Under the board a marker tray. At the board's west end a credenza with a folder stack (CASE FILES / ARCHIVE / CLOSED CASES), a red LED desk clock that runs the case timer, the Nobody Knows mug, a magnifying glass and a pen cup. Six new Blender props (art list B14). Suspect portrait cards from the concept are left out on purpose: pinning suspects for free would change what the team has to dig up._
-
-## Phase 7: Vertical slice playtest and tuning
-
-**Exit test (= slice complete):** 3 external groups play all 5 cases in one session, 70%+ of cases end in a solve, and the "would you play again" answer is yes from most players.
-
-| ID | Task | Owner | Size |
-|---|---|---|---|
-| P7-01 | Playtest build export (Windows) + short tester guide | C | S |
-| P7-02 | Run 3 external group sessions; collect playtest logs and survey | J | M |
-| P7-03 | Analyze logs: solve rate, time, prints used, stuck points per case | C | S |
-| P7-04 | Tune: timers, paper budget, distraction cadence, case clues | C+J | M |
-| P7-05 | Bug bash and crash fixes | C | M |
-| P7-06 | Slice retrospective and content roadmap update | C+J | S |
-
-## Phase 8: Steam (its own phase, after the slice playtest)
-
-Josh moved Steam out of Phase 6 on 2026-12-19. Until then, friends join by IP.
-
-**Exit test:** friends can join through a Steam invite (lobby only, never mid-case except as office ghosts) with in-game proximity voice.
-
-| ID | Task | Owner | Size |
-|---|---|---|---|
-| P8-01 | **[J]** Steamworks partner account + app ID (needed for P8-02 beyond test app 480) | J | S |
-| P8-02 | GodotSteam + SteamMultiplayerPeer: lobbies, invites, join-in-progress to LOBBY (mid-case joiners stay office ghosts) | C | L |
-| P8-03 | Move proximity voice transport onto Steam voice when running through Steam | C | M |
-| P8-04 | Steam page assets: capsule art with the agency badge (U04), screenshots, trailer capture | C+J | M |
 
 ## Phases 9 to 13: Side rooms (one phase per room)
 
@@ -320,7 +306,213 @@ Reference: `Records Archive Room.png`. Tall steel shelves of labelled archive bo
 
 ---
 
+## Phases 14 to 21: Player research phases (before playtest, polish and Steam)
+
+Added 2026-12-20 from Josh's Steam review research on Scam Line and Dale & Dawson Stationery Supplies. The full write-up, with what players liked, what they hated and how each point maps to a task, is in `docs/05_Player_Research_Steam_Reviews.md`. These phases come **before** the external playtest (Phase 7), the final polish (Phase 22) and Steam (Phase 23), so the playtest judges the improved game.
+
+Rules these phases lock in (section 3 of the research doc): nobody sits idle; no busywork, every task can change what the team believes; voice-first, never voice-only; the board records and never solves; the office is not a waiting room; friend groups first; variety by mechanics, not names. The old rules still win: Rule of Three for every player choice, host authority (solution and contradiction pairs never leave the host, ghosts get no evidence), Who + How + Why in one accusation, the Supervisor is heard and never seen.
+
+The order follows the research's priority list: investigation gameplay, networking, asymmetric information and the board, then the office, distractions, case variety and progression.
+
+### Phase 14: Nobody sits idle (active investigation tasks)
+
+From research R1 and Scam Line's "odd player out" complaint. Asymmetric information has a built-in idle risk: one role finishes and waits while the Lead works the board. This phase measures idle time and fills it only with work that changes the case.
+
+**Exit test:** in a 4-player and a 3-player run of cases 001 to 003, the host log shows every player busy (a meaningful action in the last 45 s, or inside a dig, room task or the board) for 80%+ of the timer, and no player has a gap over 90 s.
+
+| ID | Task | Owner | Size |
+|---|---|---|---|
+| P14-01 | Activity telemetry on host: log each player's meaningful actions (dig, print, pin, string, mark, room action, request answered) and idle stretches over 45 s; busy % per role and party size written to the playtest log (feeds P7-03) | C | M |
+| P14-02 | Follow-up leads: a player with nothing open for 60 s gets a lead card at their station, drawn from case data (an untried dig of theirs, a verification job from a Doubtful board mark, a waiting request). Every lead points at something that can change the board; none is filler. Max 3 open leads per player | C | M |
+| P14-03 | Request slips: from any station, pick a role (the other roles), 1 of 3 kinds (Where was someone? / Who touched something? / Why would someone?) and a subject (suspect or board item). The target station's request lamp lights and the slip shows on screen; answering it (print or tick "nothing here") credits both players. Works with no microphone | C | M |
+| P14-04 | Assist actions: a second player can help another's dig or room task (hold the UV lamp, read out numbers, steady the ladder) to make it faster; no task ever *needs* two players. Built on the printer-jam helper pattern | C | M |
+| P14-05 | Role balance check in the validator: every role (and every combined role at 2 and 3 players) holds at least one item on a key link for each of Who, How and Why, and no single role holds more than 40% of key-link items. Fix cases 001 to 006 where it fails | C | M |
+| P14-06 | Party-size pass: use P14-01 data to rebalance combined roles at 2 and 3 players (which roles pair up, timer, paper budget); ghosts get a ghost-only goal ("haunt bingo": 3 pranks per case) so a late joiner isn't bored, still with no evidence data | C | S |
+| P14-07 | Autotest: leads and request slips reach only their target, never carry hidden or solution data; telemetry runs at 2, 3 and 4 players | C | S |
+| P14-08 | Playtest: re-ask P3B-15 ("does every role feel busy?") with the telemetry on | J | S |
+
+### Phase 15: The board as the deduction system
+
+From research R2 and Scam Line's "you can't trust what you hear". The board already pins, strings, notes, flags "?!" and scores key links (Phase 4). This phase makes it the place where the team's *beliefs* live: who found what, what is trusted, and what they are about to accuse. The game still never draws a connection for the players.
+
+**Exit test:** a 4-player team can tell from the board alone who found each item, which items are trusted or thrown out, and what their WHO / HOW / WHY theory is; every case has 2 Same Event, Two Views pairs and at least 1 unreliable witness, and playtesters argue about at least one of them.
+
+| ID | Task | Owner | Size |
+|---|---|---|---|
+| P15-01 | Attribution: every pinned sheet, sticky and string shows `SUBMITTED BY: NAME` in the player's cursor colour; printed sheets carry "printed by" in the footer; replicated with board deltas and the late-join full sync | C | S |
+| P15-02 | Evidence marks (Rule of Three): Verified / Doubtful / Disproven rubber stamps, unmarked = not checked. Each mark shows who stamped it; Disproven adds a red cross and greys its strings; a Doubtful mark creates a verification lead (P14-02) for a role that can check it (case data `verifies`) | C | M |
+| P15-03 | Theory slots WHO / HOW / WHY under the Theories header: pin theory cards or evidence into each slot. The accusation form shows the slots' contents as a reminder only: no auto-fill, no correctness hint, options still shuffled | C | M |
+| P15-04 | Same Event, Two Views: case schema `two_views` pairs, where two roles get different accounts of one event (Field's witness: "red coat"; Intel's CCTV: "blue coat"). One is right, one is a lie or a mistake that a third item explains. Pairs are host-only like contradiction pairs. Validator: each side reaches a different role, the explaining item exists and is reachable. 2 pairs per case | C | M |
+| P15-05 | Unreliable witnesses: witness reliability tells (wasn't wearing glasses, was asleep, owes the suspect money) that a dig can uncover; at least 1 per case; content for cases 001 to 006 | C | M |
+| P15-06 | Pocket notebook (N): private notes in a small HUD notebook; "Post to board" turns a line into a sticky with attribution. Covers the research's "shared notes" without a 4th station tab | C | S |
+| P15-07 | Board history and undo: a short "who did what" strip at the board edge, undo for your own last action, host-validated | C | S |
+| P15-08 | Readability: colour-blind-safe string colours with a pattern per type, "find on board" highlight from a station, mark icons readable at 3 m | C | S |
+| P15-09 | Content pass: add `two_views`, witness tells and `verifies` to cases 001 to 006; case sheets updated; validator | C | M |
+| P15-10 | Autotest: attribution and marks stay in sync at 4 players editing at once; no client receives `two_views` pairing or the solution | C | S |
+| P15-11 | Playtest: does the team trust the board? Is Two Views fun or confusing? | J | S |
+
+### Phase 16: Sessions that survive bad connections
+
+From research R6 and Scam Line's Steam Deck disconnect reviews. Everything here works on today's IP transport, so it is in place before Steam (Phase 23) swaps the transport underneath.
+
+**Exit test:** a client killed mid-case rejoins within 2 minutes and gets their role, unlocked evidence and board view back; a host crash mid-case can be resumed with the same team and the same time left; the host can kick, ban and lock the lobby; 3 cases back to back at 150 ms latency and 5% packet loss end without desync.
+
+| ID | Task | Owner | Size |
+|---|---|---|---|
+| P16-01 | Player identity: a persistent random player id in `user://profile.json`, sent on join, so a returning player is recognised over IP (and later mapped to the Steam id) | C | S |
+| P16-02 | Reconnect to role: a dropped player's role slot is held for 3 minutes; on rejoin they get their role, every item they had unlocked, open leads and requests, and a board full sync, not ghost status. Their carried sheet drops at their desk. If they don't return, the host can hand the role to a teammate (combined-role rules; that teammate then receives that role's evidence) | C | L |
+| P16-03 | Drop handling: "X lost connection" toast and intercom bark, seat and carried item freed, the host can pause the case timer while someone reconnects (once per case, up to 2 minutes) | C | S |
+| P16-04 | Host crash resume: the host writes an in-progress case snapshot every 30 s (`user://resume.json`: case, time left, unlocks, board, prints, scores). On relaunch the host is offered "Resume case 004 (11:20 left)" and the team rejoins into their roles. No mid-case host migration: moving the case to a player's machine would hand them the solution | C | M |
+| P16-05 | Host controls: player list in the host's Esc menu with kick, ban (for the session), lock lobby, max players, optional lobby password for IP joins; a kicked or banned player can't rejoin that session | C | M |
+| P16-06 | Smoother joins: joining during vote, reveal or results waits in the office instead of popping in mid-animation; mid-case joiners stay office ghosts | C | S |
+| P16-07 | Network soak autotest: forced disconnect + rejoin mid-case, host crash + resume, 3 cases back to back, 150 ms + 5% loss; checks privacy (a rejoiner gets only their role's data) | C | M |
+| P16-08 | Playtest: pull a network cable mid-case on purpose | J | S |
+
+### Phase 17: Voice, comms and settings you can rely on
+
+From Scam Line's audio and performance complaints and the research's top takeaway: never depend on perfect communication. Voice is the preferred way to play, never the only one. Already built: proximity Opus voice (TwoVoIP) with 3 modes on M (open mic, push-to-talk on V, muted) and the WebRTC denoise conditioner.
+
+**Exit test:** a new player can pick their mic, test it, set push-to-talk and turn one loud friend down in under a minute; a player with no mic can follow and help a whole case; the game idles under 30 fps and light GPU use when the window is in the background.
+
+| ID | Task | Owner | Size |
+|---|---|---|---|
+| P17-01 | Settings menu shell (Esc and main menu): Audio, Voice, Video, Controls tabs, saved to `user://settings.json`, applied live | C | M |
+| P17-02 | Voice settings: input and output device pick, mic test with level meter and "hear yourself" loopback, voice mode (open mic / push-to-talk / toggle), sensitivity threshold, noise suppression level (TwoVoIP's WebRTC conditioner) | C | M |
+| P17-03 | Per-player volume and mute in the player list; settings remembered per player id (P16-01) | C | S |
+| P17-04 | Speaking indicators: a small icon over talking heads and in the player list; "can't hear you" flag a teammate can raise on someone | C | S |
+| P17-05 | Quick comms: a 3-option comms wheel (Need help here / Found something! / Check the board) next to the existing ping; shows as a speech bubble and a chat-log line | C | S |
+| P17-06 | Typed chat (Enter) as a fallback: global, short lines, shown in a fading chat log and as speech bubbles; off for ghosts during a case (they must not leak to the living) | C | S |
+| P17-07 | Video and performance settings: frame cap (30 / 60 / uncapped), vsync, background throttle when unfocused (low frame cap + low processor mode), quality presets (Low / Medium / High), render scale; meets the research's GPU complaint | C | M |
+| P17-08 | Audio mix: master, music, SFX, voice sliders; music ducks under voice | C | S |
+| P17-09 | Playtest: one player plays a full case with no microphone | J | S |
+
+### Phase 18: An office worth hanging out in
+
+From research R3 and Dale & Dawson's "downtime" complaint: the office is not a waiting room. Activities are lobby-only: they lock during INVESTIGATION like the wardrobe ("No darts during work hours!"), while throwing things stays allowed. Every activity works solo, so the first player in has something to do while friends join. Each step keeps the Rule of Three.
+
+**Exit test:** in a 20-minute lobby with 4 players and no case picked, every player tries at least 3 activities and the high-score board has an entry from each; nothing from an activity reaches or changes a case.
+
+| ID | Task | Owner | Size |
+|---|---|---|---|
+| P18-01 | Activity framework: lobby-only activity base (start, score, end, lock in INVESTIGATION), high-score board on the wall saved in the host's `agency.json` | C | M |
+| P18-02 | Paper basketball: crumple a misprint from the recycling box, 3 bins at 3 distances, streak counter, "nothing but net" bark | C | S |
+| P18-03 | Photocopier selfie: sit on the copier, pick 1 of 3 poses, it prints a halftone copy of your character (SubViewport) you can carry and pin on the doodle board | C | M |
+| P18-04 | Office chair racing: taped course on the carpet, 3 laps, 2 to 4 players, lap times on the high-score board | C | M |
+| P18-05 | Paper airplanes: fold 1 of 3 designs (dart, glider, "the brick"), throw, longest flight record, bonk bark on a head hit | C | S |
+| P18-06 | Darts: dartboard in the break area, 3 darts per turn, simple 301 for 1 to 4 players | C | S |
+| P18-07 | Coffee orders: the Supervisor orders ever sillier drinks over the intercom; make it at the machine in 3 steps (cup, brew, extra); streak count | C | S |
+| P18-08 | Filing challenge: 2 players sort falling sheets into 3 cabinets in 45 s, co-op or versus | C | S |
+| P18-09 | Break area: a couch, vending machine (random snack drop) and water cooler chat spot as a hangout; new props in art list B23 | C+J | M |
+| P18-10 | Playtest: a lobby session with no case for 15 minutes | J | S |
+
+### Phase 19: The Director and the office's personalities
+
+From research R5, section 7B and Dale & Dawson's environmental comedy. Already built: the host distraction director (Phase 5) with fair spacing, one Fire Drill, the coffee buff, the Supervisor intercom and office ghosts. This phase makes it adaptive, gives it moods and fills the office with recurring characters. The Supervisor stays an unseen voice.
+
+**Exit test:** a struggling team (few unlocks at half time) sees clearly fewer interruptions than a cruising team in the simulated 15-minute case; each Supervisor mood feels different in playtest; players can name at least two NPCs after one session.
+
+| ID | Task | Owner | Size |
+|---|---|---|---|
+| P19-01 | Adaptive pacing: the Director scores progress (unlocks, key links pinned, theory slots filled) against time left, idle players and open distractions. Quiet first 3 minutes; ramps after; backs off when the team is struggling; never more than 1 open distraction per player and 1 team event at a time; idle players are preferred targets. Simulation test for 2, 3, 4 players | C | M |
+| P19-02 | Supervisor moods (one per case, on the briefing; a case can pin one): Micromanager (status demands), Bureaucrat (forms), Chaos Coordinator (more team events), Slacker (fewer, pointless distractions) | C | M |
+| P19-03 | Status update demand: the intercom asks for an update; the Lead answers at the intercom with 1 of 3 replies; a convincing one buys quiet, a bad one brings a 3-box Bureaucrat form. The Supervisor's blinds may snap open and shut; he is never seen | C | S |
+| P19-04 | Recurring NPCs (simple wander + interaction, art list B24): Janitor (mop cart; may return a dropped sheet or remark that a dig is untried, never new data), Receptionist (front desk voice, routes calls, "visitor" drop-offs of a sealed statement = a hidden item via case data), IT Technician (fixes the computer crash, faster with coffee), The Intern Who Knows Nothing (useless advice, never about the solution) | C+J | L |
+| P19-05 | New interruptions pulled forward from C3: computer crash (hold E to reboot or fetch IT), power cut (team event: screens off, torches on, 20 s), surprise delivery (parcel blocks a desk), coffee spill (slip zone, mop it up), evidence spill (bumping the sheet tray scatters sheets) | C | M |
+| P19-06 | NPC and Supervisor voice line sets (placeholder text-to-bark, recorded lines in Phase 22) | C+J | S |
+| P19-07 | Autotest: NPC hand-offs send nothing to ghosts or wrong roles; Director caps hold | C | S |
+| P19-08 | Playtest: one case per Supervisor mood | J | S |
+
+### Phase 20: Case variety and replay
+
+From research R4 and both games' repetition complaints. Variety comes from **how a case plays**, not new names. Our cases stay comedic. The accusation stays Who + How + Why for every category.
+
+**Exit test:** 4 categories each have a working signature mechanic and a case; replaying the same case twice changes red herrings, codes and decoys; a new case goes from template to validated in one working day with the authoring kit.
+
+| ID | Task | Owner | Size |
+|---|---|---|---|
+| P20-01 | Case `category` in schema and folder UI (category stamp): Murder (comedic), Missing person/pet, Theft, Corporate espionage, Blackmail, Heist, Cold case, Serial; tag cases 001 to 006; validator knows each category's required evidence mix | C | S |
+| P20-02 | Signature mechanic per category, first four: Missing (last-seen trail: order 3 sightings, pick where they went), Espionage (leak trace: 3 copies of a memo, find the tell-tale typo), Theft (getaway route: 1 of 3 exits checked against keycards and CCTV), Murder (time-of-death window: 1 of 3). Each plugs into the dig engine and unlock rules | C | L |
+| P20-03 | Per-run variation ("C6 lite"): each run re-rolls red herrings from a pool, the locker code, CCTV decoy order, suspect order and small suspect details; culprit fixed. The validator sweeps 50 seeds per case | C | M |
+| P20-04 | Cases 007 to 010, one per new mechanic (themes from C1) | C+J | L |
+| P20-05 | Case authoring kit: `tools/new_case.py` scaffold, template JSON + case sheet, authoring checklist in `docs/CASES_README.md`; target one new case per month after launch | C | M |
+| P20-06 | Special conditions, first 3 from the C1 library (one role muted, paper budget of 2, "the printer only prints in landscape"), shown on the folder | C | S |
+| P20-07 | Later categories (Blackmail, Heist, Cold case, Serial) designed on paper with their mechanics, for C1 | C | S |
+| P20-08 | Playtest: one case per new category, one replayed case | J | S |
+
+### Phase 21: Archive, titles and cosmetics
+
+From research section 7A and 7C and Dale & Dawson's customization praise. Gives players a reason to come back to *this* agency.
+
+**Exit test:** after 5 cases the Case Wall tells their story (including the worst mistake), every player has earned at least one title, and at least one cosmetic has been unlocked and worn.
+
+| ID | Task | Owner | Size |
+|---|---|---|---|
+| P21-01 | Case Archive records: every case (solved or failed) stores number, title, category, players and roles, time taken, score, the accusation made, a "worst mistake" line ("FAILED. Incorrectly accused the mayor's wife."), board snapshot, and a team photo taken on the results screen | C | M |
+| P21-02 | Read the wall: walk up to any Case Wall frame and open its record; an archive binder holds older cases when the wall is full; ties into the Records Archive room when it exists | C | S |
+| P21-03 | Player titles: the host computes per-case stats (prints, pins, strings, marks, digs, coffees, wrong accusations); titles like The Human Filing Cabinet, Timeline Terrorist, Chief of Misidentification are earned, shown as the reveal tagline and on the Case Wall, saved in each player's profile | C | M |
+| P21-04 | Cosmetic unlocks from agency reputation and titles; locked items show their unlock rule | C | S |
+| P21-05 | Wardrobe expansion (pulls from C4): pants, shoes, glasses, ties and lanyards; more items per category if Josh agrees (open question Q20); models in art list B06 | C+J | L |
+| P21-06 | Office growth, first 3 unlocks from C5 (kitchenette, bigger board panel, trophy shelf), visible next lobby | C+J | M |
+| P21-07 | Playtest: 5 cases in one session, then look at the wall together | J | S |
+
+---
+
+## Phase 7: External playtest and tuning (runs after Phases 14 to 21)
+
+Moved 2026-12-20: the external playtest now judges the game with the research phases in, so their fixes are tested by real groups before polish and Steam. The research targets are part of the exit test.
+
+**Exit test:** 3 external groups play 5 cases in one session, 70%+ of cases end in a solve, the "would you play again" answer is yes from most players, every role is busy 80%+ of the timer (P14-01 log), each session produces at least one "chaos story", and players stay in the office between cases by choice.
+
+| ID | Task | Owner | Size |
+|---|---|---|---|
+| P7-01 | Playtest build export (Windows) + short tester guide | C | S |
+| P7-02 | Run 3 external group sessions; collect playtest logs and survey | J | M |
+| P7-03 | Analyze logs: solve rate, time, prints used, stuck points per case, busy % per role and party size, disconnects and rejoins, time spent on office activities | C | S |
+| P7-04 | Tune: timers, paper budget, Director pacing and moods, lead and request frequency, case clues | C+J | M |
+| P7-05 | Bug bash and crash fixes | C | M |
+| P7-06 | Slice retrospective and content roadmap update | C+J | S |
+
+## Phase 22: Final polish (after the external playtest)
+
+Added 2026-12-20. Kept near the end on purpose (Josh): content first, then one polish pass on everything, then Steam. Takes what Phase 7's playtests found plus the platform items from C7 that a release needs.
+
+**Exit test:** a first-time group finishes the tutorial case without help; a release-candidate playtest of all cases has no blocker bugs; min-spec and Steam Deck-class (1280×800) hardware hold 60 / 30 fps.
+
+| ID | Task | Owner | Size |
+|---|---|---|---|
+| P22-01 | Tutorial case ("Case 000: The Missing Stapler") with first-time hints at each station, the board and the accusation | C | M |
+| P22-02 | Accessibility (from C7): subtitles for every bark, call and NPC line; colour-blind check of strings, marks and cursors; text size; hold-to-toggle options | C | M |
+| P22-03 | Controller support (from C7; needed for Steam Deck): every station, minigame, board action and activity | C | L |
+| P22-04 | UI consistency pass: one font scale, one panel style, button prompts for mouse and pad | C | M |
+| P22-05 | Performance on min spec and 1280×800: profile with `--perf_report`, fix the worst offenders | C | M |
+| P22-06 | Audio final: recorded Supervisor and NPC lines, replace the synthesized placeholders that playtests flagged | C+J | M |
+| P22-07 | Save data versioning: `profile.json`, `agency.json`, `settings.json` carry a version and migrate | C | S |
+| P22-08 | Bug bash and crash logging (log file the player can attach) | C | M |
+| P22-09 | Release-candidate playtest: all cases, 2, 3 and 4 players | J | M |
+
+## Phase 23: Steam (at the very end; was Phase 8)
+
+Josh moved Steam out of Phase 6 on 2026-12-19 and, on 2026-12-20, to the very end after the research phases and the final polish. The old ids P8-01 to P8-04 are now P23-01 to P23-04. Until then, friends join by IP. Friend groups are the main path; public play is optional and private stays the default.
+
+**Exit test:** friends can join through a Steam invite (lobby only, never mid-case except as office ghosts) with in-game proximity voice; a dropped player rejoins their role through Steam; public lobbies are opt-in.
+
+| ID | Task | Owner | Size |
+|---|---|---|---|
+| P23-01 | **[J]** Steamworks partner account + app ID (needed for P23-02 beyond test app 480) | J | S |
+| P23-02 | GodotSteam + SteamMultiplayerPeer: lobbies, invites, join-in-progress to LOBBY (mid-case joiners stay office ghosts); reconnect (P16-02) mapped to Steam ids | C | L |
+| P23-03 | Move proximity voice transport onto Steam voice when running through Steam (settings from Phase 17 still apply) | C | M |
+| P23-04 | Steam page assets: capsule art with the agency badge (U04), screenshots, trailer capture | C+J | M |
+| P23-05 | Lobby privacy: friends only (default), invite only, public; host controls (P16-05) work with Steam ids; Steam block list respected | C | S |
+| P23-06 | Optional public matchmaking: "Looking for agents" lobby list filtered by players and case stars; no server browser | C | M |
+| P23-07 | Rich presence ("Investigating case 004, 8:20 left") and join-from-friends-list | C | S |
+| P23-08 | Achievements and stats (from C7), tied to titles (P21-03) | C | S |
+| P23-09 | Steam Deck check: controller layout, 1280×800 UI, suspend/resume reconnect | C+J | M |
+
+---
+
 ## After the slice: content phases (systems already exist)
+
+_Pulled forward on 2026-12-20 into Phases 14 to 22: C1 cases 007 to 010 and 3 special conditions (Phase 20), C3 computer crash, power cut, delivery and coffee spill (P19-05), C4 wardrobe items (P21-05), C5 first 3 office unlocks (P21-06), C6 light per-run variation (P20-03), C7 accessibility and controller (Phase 22), achievements (P23-08). The rest stays after launch._
 
 | Phase | Content |
 |---|---|
@@ -332,6 +524,8 @@ Reference: `Records Archive Room.png`. Tall steel shelves of labelled archive bo
 | C6 | **Procedural variations** on top of handcrafted templates: swap the culprit, shuffle red herrings, rename suspects, move the timeline, re-roll the locker code and the CCTV doubles. The validator runs on every generated variant. |
 | C7 | **Platform:** controller support, accessibility (subtitles for every bark and call, colour-blind string colours, hold-to-toggle options, text size), localization, Steam achievements and stats. |
 | C8 | Side rooms: moved into their own Phases 9 to 13 above (2026-12-19). |
+| C10 | **Community cases (future):** Steam Workshop for player-made cases, built on the P20-05 authoring kit and the validator; only after the case format is stable. |
+| Cadence | **Content roadmap after launch:** one new handcrafted case a month (P20-05 kit), a new category or room mechanic each quarter, seasonal cosmetics. Dale & Dawson reviews show a stalled roadmap loses the player base. |
 | C9 | **Lived-in office pass:** the detail that makes the office and rooms feel like a real, slightly worn workplace. Full list below. |
 
 ### C9: Lived-in office pass (environment detail)
@@ -434,6 +628,6 @@ Added 2026-12-20 at Josh's request. The slice office reads well but is clean and
 
 ## Critical path
 
-P0-03 → P0-04 → P1-01 → P1-03 → P2-04 → P3-01 → P3-02 → P3-08 → P3B-01 → P4-01 → P4-04 → P5-01 → P7
+P0-03 → P0-04 → P1-01 → P1-03 → P2-04 → P3-01 → P3-02 → P3-08 → P3B-01 → P4-01 → P4-04 → P5-01 → (side rooms) → P14-01 → P14-02 → P15-02 → P16-02 → P17-02 → P19-01 → P20-03 → P7 → P22 → P23-02
 
-The two biggest risks are **board feel** (P4-03, P4-04: if pinning and stringing isn't satisfying, the signature mechanic fails) and **case clarity** (paper playtests in P0-09 de-risk this cheaply). Prototype P4-03 and P4-04 as a single-player toy in Phase 1 spare time if possible.
+The biggest risks are **idle players** (P14-01 measures it before anything else is built on top), **reconnect** (P16-02 is the largest networking task and touches every private data path), **board feel** (P4-03, P4-04: if pinning and stringing isn't satisfying, the signature mechanic fails) and **case clarity** (paper playtests in P0-09 de-risk this cheaply). Prototype P4-03 and P4-04 as a single-player toy in Phase 1 spare time if possible.

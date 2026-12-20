@@ -284,11 +284,11 @@ Someone who joins while a case is running spawns as a translucent **ghost** in t
 ## 14. Networking (slice scope)
 
 - **Topology:** one host, up to 3 clients. Host is authoritative for everything except local camera.
-- **Transport:** Godot `ENetMultiplayerPeer` for the slice (direct IP or LAN). Steam lobbies through GodotSteam's `SteamMultiplayerPeer` are Phase 8 (after the slice playtest) so the slice is not blocked on Steamworks.
+- **Transport:** Godot `ENetMultiplayerPeer` for the slice (direct IP or LAN). Steam lobbies through GodotSteam's `SteamMultiplayerPeer` are Phase 23 (at the very end, after the research phases, playtest and polish) so the slice is not blocked on Steamworks.
 - **Session state machine** on the host: `LOBBY → VOTE → REVEAL → BRIEFING → INVESTIGATION → RESULTS → LOBBY`, replicated as a single synced enum.
 - **Private evidence:** the host loads the full case and sends each client **only** the documents for their role(s), using RPCs targeted at that peer ID. Clients never receive the solution, other roles' documents, or fact tags. Contradiction checks run on the host.
 - **Replicated:** player transforms and animation state (MultiplayerSynchronizer, 20 Hz), held items, board items and strings (host-owned list, delta RPCs), printer queue, distraction states, timer (host time, clients interpolate).
-- **Voice:** in-game **proximity voice** (confirmed). Voice is captured with `AudioEffectCapture`, Opus-encoded, sent unreliably to the host which relays it, and played on an `AudioStreamPlayer3D` on the speaker's head. Full volume within 4 m, fading to silent at 18 m, so the whole office can still hear a shout. The ringing phone and fire alarm duck nearby voices. A Steam voice backend replaces the transport in Phase 8. Until in-game voice works (Phase 2), playtests use Discord.
+- **Voice:** in-game **proximity voice** (confirmed). Voice is captured with `AudioEffectCapture`, Opus-encoded, sent unreliably to the host which relays it, and played on an `AudioStreamPlayer3D` on the speaker's head. Full volume within 4 m, fading to silent at 18 m, so the whole office can still hear a shout. The ringing phone and fire alarm duck nearby voices. A Steam voice backend replaces the transport in Phase 23. Until in-game voice works (Phase 2), playtests use Discord.
 - **Ghosts:** see section 13a.
 
 ## 15. Art direction summary
@@ -298,3 +298,9 @@ Stylized, low-poly, bright office comedy. Chunky characters with simple geometri
 ## 16. Out of scope for the slice
 
 More than one office room, office upgrades, 5–6 player roles, body type and hairstyle variety, filing cabinets as a mechanic, whiteboard, coffee spills, power outage and the other 6 distractions, procedural case variations, Steam integration, controller support, localization, save/progression beyond the local Case Wall.
+
+## 17. Beyond the slice: player research (2026-12-20)
+
+Josh's Steam review research on Scam Line and Dale & Dawson Stationery Supplies set the rules for everything built after the side rooms. Full write-up: `05_Player_Research_Steam_Reviews.md`; tasks: Phases 14 to 21 in `03_Development_Phases.md`, before the external playtest, final polish and Steam.
+
+The short version: solving the case together is the gameplay, and the office is fun enough that nobody minds being there. The corkboard, asymmetric evidence and physical office interaction are the three defining mechanics. Nobody sits idle, no task is busywork, voice is preferred but never required, the board records and never solves, the office is never a waiting room, and friend groups come first.
