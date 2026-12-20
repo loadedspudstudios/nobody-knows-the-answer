@@ -18,7 +18,7 @@ Items marked **[Josh]** need you to do them on your machine. Everything else Cla
 | Git + Git LFS | Latest | Version control. LFS for `.blend`, `.glb`, `.png`, `.wav`, `.ogg` |
 | GitHub (private repo) | | Hosting, PRs, issues as the task board |
 | Claude Code | Latest | Primary dev agent, reads `CLAUDE.md` and `docs/` |
-| GodotSteam + SteamMultiplayerPeer | Phase 8 only | Steam lobbies, invites, Steam voice transport |
+| GodotSteam + SteamMultiplayerPeer | Phase 23 only (was Phase 8) | Steam lobbies, invites, Steam voice transport |
 | Opus voice GDExtension (pick in P2-14) | | In-game proximity voice. Discord only until it works |
 
 **Why GDScript, not C#:** faster iteration, no build step, best Godot MCP and documentation coverage, and Claude Code writes it well. Revisit only if profiling demands it.

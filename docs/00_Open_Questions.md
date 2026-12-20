@@ -122,3 +122,27 @@ Answer in the thread with the question number and letter, for example `Q1 A, Q4 
 - A ★ Windows on Steam first
 - B Windows plus Linux and Steam Deck verified at launch
 - C Also plan for consoles later (affects UI and controller work early)
+
+## From the Steam review research (2026-12-20)
+
+Phases 14 to 21 in `03_Development_Phases.md` are planned with the ★ answers below. Change any of them and the matching tasks change.
+
+**Q18. Host migration (research asks for it).**
+- A ★ No migration during a case: the solution would have to move onto a player's machine. The host saves a resume snapshot every 30 s and the team picks the case up when the host is back (P16-04)
+- B Migrate in the lobby only (no case running), revisit with Steam
+- C Full migration mid-case, accepting that the new host could read the answer
+
+**Q19. Visible office NPCs.**
+- A ★ The Supervisor stays an unseen intercom voice; Janitor, Receptionist, IT Technician and the Intern are visible NPCs (P19-04)
+- B Also show the Supervisor walking in for status updates (changes the Q16 answer)
+- C No visible NPCs; everything stays voice-only
+
+**Q20. Rule of Three for cosmetics after the slice.**
+- A ★ Gameplay choices keep the rule forever; the wardrobe may show more than 3 items per category (self-expression, not a decision under pressure)
+- B Keep 3 per category; unlocks swap which 3 you see
+- C Keep 3 per category, no more items
+
+**Q21. Typed chat.**
+- A ★ Yes, as a fallback: global, short lines, off for ghosts during a case (P17-06)
+- B Quick-comms wheel only, no typing
+- C Neither; voice and request slips only
