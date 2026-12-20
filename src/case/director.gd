@@ -360,6 +360,9 @@ func _to_investigation() -> void:
 	var cctv := get_parent().get_node_or_null("Cctv") as Cctv
 	if cctv:
 		cctv.host_begin(_current)  # P12: and the CCTV answer and locker code
+	var archive := get_parent().get_node_or_null("Archive") as Archive
+	if archive:
+		archive.host_begin(_current)  # P13: and which box holds the Archive file
 	var dist := distractions()
 	if dist:
 		dist.host_begin(float(_current["timer_seconds"]) if float(_t["investigation"]) <= 0.0 else _case_seconds)
@@ -411,6 +414,9 @@ func _to_lobby() -> void:
 	var cctv := get_parent().get_node_or_null("Cctv") as Cctv
 	if cctv:
 		cctv.host_end()
+	var archive := get_parent().get_node_or_null("Archive") as Archive
+	if archive:
+		archive.host_end()
 	var board := _investigation().board_node()
 	if board:
 		board.host_lobby()

@@ -47,7 +47,7 @@
     { "id": "E10", "role": "forensic", "tool": "lab_request", "kind": "lab", "title": "Lab: residue from pie stall floor", "delay_s": 45, "body": "Residue is Atlantic Giant pumpkin pulp, the prize-growing variety. Not a pie pumpkin. Nobody makes pie from these. They taste like wet cardboard." },
     { "id": "E11", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness: Lou, night janitor", "timestamp": "23:30", "body": "Around 11:30 I saw a guy pushing something big and round under a blue tarp toward the food stalls. Figured it was a delivery. Is that not normal?" },
     { "id": "E12", "role": "field", "tool": "scene_photos", "kind": "photo", "title": "Scene photo: tracks in the mud", "body": "Two narrow wheel tracks lead from the empty podium toward the food court. No tire tracks toward the livestock gate." },
-    { "id": "E13", "role": "field", "tool": "location_map", "kind": "map", "title": "Fairgrounds map", "body": "Produce Pavilion in the center. Food court and stalls (incl. stall 7: Pie-Oneer Pies) to the east. Livestock gate to the far west. Security booth at the main gate." },
+    { "id": "E13", "role": "field", "tool": "location_map", "kind": "map", "title": "Fairgrounds map", "body": "Produce Pavilion in the center. Food court and stalls (incl. stall 7: Pie-Oneer Pies) to the east. Livestock gate to the far west. Security booth at the main gate. Scrawled in the margin: 'Vendor complaints go to the Records Archive. PERSONNEL, filed 14 Oct, box PR-27.'" },
     { "id": "E14", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Marty Bloom (cracked)", "hidden": true, "body": "Okay. I came back. For my apron. Which I was wearing. And my dolly. Which I needed for... apron reasons. The tarp was for the apron too. It's a big apron." },
     { "id": "E15", "role": "intel", "tool": "money_records", "kind": "record", "title": "Warrant: Millbrook Equipment Rental", "hidden": true, "body": "Pie-Oneer Pies rented 1 industrial pie oven for Saturday. Order note: 'big batch, very big, like 1,100 lbs big'." },
     { "id": "E16", "role": "forensic", "tool": "print_compare", "kind": "print", "title": "Clean lift: dolly handle", "hidden": true, "body": "A clean palm print on the dolly handle, sticky with pumpkin pulp. Compare against the 3 suspect print cards.", "matches": "S3" },
@@ -61,7 +61,8 @@
     { "id": "E24", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Wendy Hale (rattled)", "hidden": true, "body": "I was asleep in the guard booth from about 22:50 to 00:40. When I woke up, the food court gate was propped open with a pie tin. I closed it and said nothing. I'm saying something now." },
     { "id": "E25", "role": "forensic", "tool": "lab_request", "kind": "record", "title": "Lab sequence: dolly tarp", "hidden": true, "body": "Fibres match the blue tarp stencilled 'PIE TENT'. Under UV, the pulp handprint is a right hand with flour packed into the creases. Somebody bakes for a living." },
     { "id": "E26", "role": "intel", "tool": "access_logs", "kind": "record", "title": "CCTV: two Martys at 23:20", "hidden": true, "body": "At 23:20 Marty is standing at stall 7 on CAM 02 and wheeling a tarp-covered dolly out of the Produce Pavilion on CAM 03. The one at the stall hasn't moved in an hour: it's his life-size cardboard 'Pie-Oneer' standee. The real Marty is the one with the pumpkin.", "timestamp": "23:20" },
-    { "id": "E27", "role": "intel", "tool": "money_records", "kind": "record", "title": "Locker: party supply order slip", "hidden": true, "body": "Bagged in the CCTV evidence locker: a carbon-copy order slip from Millbrook Party Supply. '1 banner: CHAMPION PUMPKIN PIE. Rush job. Paid cash. Name: M. Bloom.' Dated two days before the theft." }
+    { "id": "E27", "role": "intel", "tool": "money_records", "kind": "record", "title": "Locker: party supply order slip", "hidden": true, "body": "Bagged in the CCTV evidence locker: a carbon-copy order slip from Millbrook Party Supply. '1 banner: CHAMPION PUMPKIN PIE. Rush job. Paid cash. Name: M. Bloom.' Dated two days before the theft." },
+    { "id": "E28", "role": "lead", "tool": "suspect_files", "kind": "record", "title": "Archive: vendor file V-07", "hidden": true, "body": "Fair Board personnel file for vendor V-07, Marty Bloom. Last year's warning letter: 'Your Blue Ribbon Blueberry Pie may not be made from the blueberries that WON the blue ribbon.' Handwritten at the bottom: 'Keep him away from the produce. And the ribbons.'" }
   ],
   "contradictions": [
     { "a": "E03", "b": "E04", "kind": "lie", "note": "Marty says he never came back; his pass scanned in at 23:10." },
@@ -74,6 +75,7 @@
     { "a": "E09", "b": "E10", "type": "supports" }
   ],
   "handoffs": [
+    { "from": "field", "to": "lead", "clue": "The fairgrounds map margin names an Archive box (anyone can fetch it); the vendor file lands with the Lead." },
     { "from": "intel", "to": "lead", "clue": "Pass V-07 in the log only means something once Lead says V-07 is Marty's." },
     { "from": "field", "to": "forensic", "clue": "The tarp sighting and wheel tracks point Forensic at the dolly." },
     { "from": "intel", "to": "field", "clue": "The banner purchase plus the food court map puts the pumpkin at stall 7." },
@@ -169,7 +171,7 @@
         { "label": "Security booth → podium", "reply": "Walk 4 min. Asleep: never." }
       ] }
   ],
-  "rooms": ["interrogation", "forensics", "cctv"],
+  "rooms": ["interrogation", "forensics", "cctv", "archive"],
   "interrogation": {
     "questions": [
       ["Where were you after the gates locked at 22:00?", "Who can vouch for you tonight?", "When did you last see Big Bertha?"],
@@ -231,5 +233,6 @@
     "answer": {"mark": 1, "who": "S3"},
     "unlocks": "E26",
     "locker": {"code": "317", "clue": "E09", "unlocks": "E27"}
-  }
+  },
+  "archive": {"aisle": "personnel", "date": "14 Oct", "box": "PR-27", "boxes": ["PR-24", "PR-27", "PR-29"], "clue": "E13", "unlocks": "E28"}
 }

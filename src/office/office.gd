@@ -59,6 +59,13 @@ func _ready() -> void:
 	var cctv_ui := CctvUI.new()
 	cctv_ui.name = "CctvUI"
 	add_child(cctv_ui)
+	# Phase 13: the Records Archive (any role) and its search screen.
+	var archive := Archive.new()
+	archive.name = "Archive"
+	add_child(archive)
+	var archive_ui := ArchiveUI.new()
+	archive_ui.name = "ArchiveUI"
+	add_child(archive_ui)
 	_build_environment()
 	_build_room()
 	_build_board_wall()

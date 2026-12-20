@@ -38,7 +38,7 @@
     { "id": "E01", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Statement: Percy Vanderhoff", "about": ["S1"], "body": "I was in the ballroom all night. I gave a moving toast. I never left the house. My pants are wet because I spilled punch. A lot of punch." },
     { "id": "E02", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Statement: Cassandra Vanderhoff", "about": ["S2"], "body": "I was in the ballroom the entire night. I did not leave. Not even for a second. Why is everyone looking at me?" },
     { "id": "E03", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Statement: Mr. Higgins", "about": ["S3"], "body": "I served drinks in the ballroom. I visited the wine cellar once, at 21:00, for champagne. My bag is heavy because I am carrying my dignity." },
-    { "id": "E04", "role": "intel", "tool": "access_logs", "kind": "log", "title": "Boathouse sensors and yacht GPS", "timestamp": "21:25", "body": "21:15 boathouse side door OPEN\n21:20 boathouse side door OPEN\n21:25 yacht 'Golden Goose' transponder departs dock\n23:05 transponder stationary at Gull Island\n23:30 transponder returns to dock" },
+    { "id": "E04", "role": "intel", "tool": "access_logs", "kind": "log", "title": "Boathouse sensors and yacht GPS", "timestamp": "21:25", "body": "21:15 boathouse side door OPEN\n21:20 boathouse side door OPEN\n21:25 yacht 'Golden Goose' transponder departs dock\n23:05 transponder stationary at Gull Island\n23:30 transponder returns to dock\nNOTE: yacht flagged after a harbor incident. Statement on file in the Records Archive: WITNESS STATEMENTS, filed 22 Jul, box W-08." },
     { "id": "E05", "role": "intel", "tool": "comms_logs", "kind": "email", "title": "Ransom email", "timestamp": "23:50", "body": "WE HAVE THE OLD MAN. $2,000,000. NO POLICE. NO DETECTIVES. NO INTERNS. Sent 23:47 via network 'GullIsland_MarinaCafe_FREE'." },
     { "id": "E06", "role": "intel", "tool": "comms_logs", "kind": "log", "title": "Cassandra's phone log", "timestamp": "21:28", "body": "21:28 to 21:41 outgoing call to 'Sis', 13 minutes." },
     { "id": "E07", "role": "intel", "tool": "money_records", "kind": "record", "title": "Overdue notice: Lucky Seven Lending", "body": "To: P. Vanderhoff. Balance $1,800,000. FINAL NOTICE. 'We know where your yacht is.'" },
@@ -63,7 +63,8 @@
     { "id": "E26", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Mr. Higgins (rattled)", "hidden": true, "body": "My bag held three bottles of the 1961 champagne. A retirement gift, to myself. While I was in the cellar at 21:00 I heard the yacht's engine start. The Golden Goose. Nobody had asked me to ready her." },
     { "id": "E27", "role": "forensic", "tool": "lab_request", "kind": "record", "title": "Lab sequence: boathouse floor", "hidden": true, "body": "Boat-shoe prints in Gull Island sand run from the dock to the boathouse and back, worn without socks. Of the three suspects, only one came to the party in boat shoes." },
     { "id": "E28", "role": "intel", "tool": "access_logs", "kind": "record", "title": "CCTV: two Percys at 21:25", "hidden": true, "body": "At 21:25 Percy is standing by the cake on CAM 01 and helping Reginald onto the 'Golden Goose' on CAM 03. Zoom on the ballroom: it's his pastel sweater tied around a hat stand, wearing his sunglasses. Nobody noticed for an hour.", "timestamp": "21:25" },
-    { "id": "E29", "role": "intel", "tool": "comms_logs", "kind": "record", "title": "Locker: Percy's phone", "hidden": true, "body": "Bagged in the CCTV evidence locker (coat check overflow): Percy's phone, still unlocked. Search history, 21:02: 'how long to sail to Gull Island'. 20:58: 'is it kidnapping if he likes boats'." }
+    { "id": "E29", "role": "intel", "tool": "comms_logs", "kind": "record", "title": "Locker: Percy's phone", "hidden": true, "body": "Bagged in the CCTV evidence locker (coat check overflow): Percy's phone, still unlocked. Search history, 21:02: 'how long to sail to Gull Island'. 20:58: 'is it kidnapping if he likes boats'." },
+    { "id": "E30", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Archive: harbormaster's statement", "hidden": true, "body": "Gull Island harbormaster, filed 22 Jul: 'Young Mr. Percy brought the Golden Goose over at half past nine, timed the crossing with a stopwatch, ate one clam, and asked if the island has phone signal. It doesn't. He wrote that down and underlined it.'" }
   ],
   "contradictions": [
     { "a": "E01", "b": "E14", "kind": "lie", "note": "Percy says he never left; the valet saw him come in soaked at 23:35." },
@@ -76,6 +77,7 @@
     { "a": "E04", "b": "E11", "type": "supports" }
   ],
   "handoffs": [
+    { "from": "intel", "to": "field", "clue": "The yacht log points at an old harbor statement in the Archive; it lands with the Field." },
     { "from": "intel", "to": "field", "clue": "The ransom email's Wi-Fi name only places the sender once Field says the cafe is on Gull Island." },
     { "from": "forensic", "to": "intel", "clue": "Gull Island sand on the deck matches the yacht stopping at Gull Island." },
     { "from": "intel", "to": "field", "clue": "Cassandra's call log resolves the conflicting witnesses." },
@@ -171,7 +173,7 @@
         { "label": "Front gate (catering van) → Gull Island", "reply": "The catering van can't drive on water. Impossible." }
       ] }
   ],
-  "rooms": ["interrogation", "forensics", "cctv"],
+  "rooms": ["interrogation", "forensics", "cctv", "archive"],
   "interrogation": {
     "questions": [
       ["Where were you at 21:15?", "Did you leave the ballroom tonight?", "When did you last see Reginald?"],
@@ -237,5 +239,6 @@
     "answer": {"mark": 1, "who": "S1"},
     "unlocks": "E28",
     "locker": {"code": "746", "clue": "E10", "unlocks": "E29"}
-  }
+  },
+  "archive": {"aisle": "witness", "date": "22 Jul", "box": "W-08", "boxes": ["W-05", "W-08", "W-09"], "clue": "E04", "unlocks": "E30"}
 }

@@ -36,7 +36,7 @@
   },
   "evidence": [
     { "id": "E01", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Statement: Nadia Okafor", "about": ["S3"], "body": "From 21:30 to 22:15 I was in my office on a long phone call with a donor. I never went near the lighthouse. I have the only key to the display cases, but that's just procedure." },
-    { "id": "E02", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Statement: Felix Moreau", "about": ["S1"], "body": "I never went near the lighthouse. Edmund and I were rivals, yes, but academic rivals. We fought with footnotes." },
+    { "id": "E02", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Statement: Felix Moreau", "about": ["S1"], "body": "I never went near the lighthouse. Edmund and I were rivals, yes, but academic rivals. We fought with footnotes. If you want a real scandal, ask the Records Archive for the Compass ledger: FINANCIAL, filed 5 Jan, box F-33." },
     { "id": "E03", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Statement: Vivian Shaw", "about": ["S2"], "body": "I was in the ballroom all night. Edmund hated dancing, so I danced for both of us. Yes, I know about the life insurance. Everyone has life insurance." },
     { "id": "E04", "role": "intel", "tool": "access_logs", "kind": "log", "title": "Lighthouse door log", "timestamp": "21:41", "body": "21:28 guest pass F-12 IN\n21:33 guest pass F-12 OUT\n21:41 DIRECTOR MASTER KEY IN\n21:52 DIRECTOR MASTER KEY OUT" },
     { "id": "E05", "role": "intel", "tool": "comms_logs", "kind": "log", "title": "Director's office phone log", "body": "No incoming or outgoing calls between 20:45 and 22:30." },
@@ -64,7 +64,8 @@
     { "id": "E27", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Vivian Shaw (rattled)", "hidden": true, "body": "At dinner Edmund told me the Compass in the case was a fake. He was going to confront 'the person responsible' tonight. He said 'she'll have to explain the replica.' I thought he meant the gift shop." },
     { "id": "E28", "role": "forensic", "tool": "lab_request", "kind": "record", "title": "Lab sequence: telescope grip", "hidden": true, "body": "Under the end cap, the wiped grip still holds hand lotion, 'Sea Breeze', which the museum only stocks in the staff room. Staff who can open the display case: one." },
     { "id": "E29", "role": "intel", "tool": "access_logs", "kind": "record", "title": "CCTV: two Nadias at 21:42", "hidden": true, "body": "At 21:42 Nadia is posing by the compass display on CAM 02 and unlocking the lighthouse door on CAM 03. The one in the gallery is the museum's brand-new wax figure of its director, unveiled at 21:38. The wax one doesn't have a master key.", "timestamp": "21:42" },
-    { "id": "E30", "role": "intel", "tool": "money_records", "kind": "record", "title": "Locker: courier receipt", "hidden": true, "body": "Bagged in the CCTV evidence locker (gala coat check): a courier receipt. 'From: N. Okafor. To: Meridian Antiquities. Contents: 1 compass, antique (VERY real). Insured for $220,000.'" }
+    { "id": "E30", "role": "intel", "tool": "money_records", "kind": "record", "title": "Locker: courier receipt", "hidden": true, "body": "Bagged in the CCTV evidence locker (gala coat check): a courier receipt. 'From: N. Okafor. To: Meridian Antiquities. Contents: 1 compass, antique (VERY real). Insured for $220,000.'" },
+    { "id": "E31", "role": "intel", "tool": "money_records", "kind": "record", "title": "Archive: Captain's Compass ledger", "hidden": true, "body": "Acquisitions ledger, Captain's Compass. Filed 5 Jan last year: 'Sent out for cleaning. Authorised: N. Okafor.' Returned six weeks later. No cleaning invoice, no conservator named. The maker's mark photo in this file doesn't match the compass in the case today." }
   ],
   "contradictions": [
     { "a": "E01", "b": "E05", "kind": "lie", "note": "Nadia says she was on a long call; her phone log shows no calls." },
@@ -78,6 +79,7 @@
     { "a": "E11", "b": "E08", "type": "linked" }
   ],
   "handoffs": [
+    { "from": "lead", "to": "intel", "clue": "Felix points at the Compass ledger in the Archive; it lands with the Intel." },
     { "from": "forensic", "to": "intel", "clue": "The lab says the note was laser-printed; Intel has the printer log; Field knows the only laser printer is in the director's office." },
     { "from": "forensic", "to": "intel", "clue": "Time of death (21:40 to 21:55) clears Felix (out at 21:33) and fits the director's key (21:41 to 21:52)." },
     { "from": "intel", "to": "field", "clue": "Shaw's email about the replica compass only lands once Field points out the Captain's Compass display on the floor plan." },
@@ -173,7 +175,7 @@
         { "label": "Lighthouse top → foot of the stairs", "reply": "Walk 1 min. Falling is faster. Not recommended." }
       ] }
   ],
-  "rooms": ["interrogation", "forensics", "cctv"],
+  "rooms": ["interrogation", "forensics", "cctv", "archive"],
   "interrogation": {
     "questions": [
       ["Where were you at 21:40?", "Who saw you between 21:30 and 22:15?", "Did you go near the lighthouse?"],
@@ -237,5 +239,6 @@
     "answer": {"mark": 1, "who": "S3"},
     "unlocks": "E29",
     "locker": {"code": "914", "clue": "E16", "unlocks": "E30"}
-  }
+  },
+  "archive": {"aisle": "financial", "date": "5 Jan", "box": "F-33", "boxes": ["F-30", "F-33", "F-36"], "clue": "E02", "unlocks": "E31"}
 }
