@@ -7,24 +7,26 @@ def build():
     rng = random.Random(13)
     p = [nk.box("ms_base", (L, D - 0.04, 0.08), swatch="charcoal", bevel=0.01),
          nk.box("ms_cap", (L + 0.02, D + 0.02, 0.04), loc=(0, 0, H - 0.04), swatch="slate", bevel=0.005),
-         nk.box("ms_spine", (L - 0.1, 0.02, H - 0.12), loc=(0, 0, 0.08), swatch="steel")]
+         nk.box("ms_spine", (L - 0.14, 0.02, H - 0.2), loc=(0, 0, 0.1), swatch="steel")]
     for x in (-L / 2 + 0.02, L / 2 - 0.02):
-        p.append(nk.box(f"ms_end{x}", (0.04, D, H - 0.04), loc=(x, 0, 0), swatch="steel", bevel=0.008))
+        p.append(nk.box(f"ms_end{x}", (0.04, D - 0.01, H - 0.05), loc=(x, 0, 0.005), swatch="steel", bevel=0.008))
     for i, z in enumerate(LEVELS):
-        p.append(nk.box(f"ms_shelf{i}", (L - 0.08, D - 0.02, 0.025), loc=(0, 0, z), swatch="steel", bevel=0.003))
+        p.append(nk.box(f"ms_shelf{i}", (L - 0.1, D - 0.03, 0.025), loc=(0, 0, z), swatch="steel", bevel=0.003))
         for side in (-1, 1):
-            p.append(nk.box(f"ms_lip{i}{side}", (L - 0.08, 0.012, 0.045), loc=(0, side * (D / 2 - 0.006), z - 0.01), swatch="slate"))
-            x = -L / 2 + 0.3
+            p.append(nk.box(f"ms_lip{i}{side}", (L - 0.11, 0.012, 0.045), loc=(0, side * (D / 2 - 0.012), z - 0.01), swatch="slate"))
+            x = -L / 2 + 0.12  # boxes stay well clear of the end panels (no coplanar or poking faces)
             k = 0
-            while x < L / 2 - 0.3:
+            while True:
                 w = 0.36 if rng.random() < 0.7 else 0.3
+                if x + w > L / 2 - 0.12:
+                    break
                 if rng.random() < 0.12:
                     x += w + 0.04  # a gap, so the shelves look used
                     continue
                 h = 0.27 if w > 0.33 else 0.3
                 yy = side * (D / 4 + rng.uniform(-0.01, 0.01))
-                p += [nk.box(f"ms_b{i}{side}{k}", (w, D / 2 - 0.04, h), loc=(x + w / 2, yy, z + 0.025), swatch="khaki", bevel=0.004),
-                      nk.box(f"ms_l{i}{side}{k}", (w * 0.45, 0.01, h * 0.3), loc=(x + w / 2, side * (D / 2 - 0.035), z + 0.025 + h * 0.3), swatch="offwhite")]
+                p += [nk.box(f"ms_b{i}{side}{k}", (w, D / 2 - 0.05, h), loc=(x + w / 2, yy, z + 0.03), swatch="khaki", bevel=0.004),
+                      nk.box(f"ms_l{i}{side}{k}", (w * 0.45, 0.01, h * 0.3), loc=(x + w / 2, yy + side * ((D / 2 - 0.05) / 2 + 0.006), z + 0.03 + h * 0.3), swatch="offwhite")]
                 x += w + 0.04
                 k += 1
     # Crank wheel with 3 spokes and a handle on the +X end panel.

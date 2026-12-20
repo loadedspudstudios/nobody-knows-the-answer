@@ -12,6 +12,6 @@ def build():
         p.append(nk.box(f"bc_h{x}", (0.03, 0.03, 0.35), loc=(x, 0.23, 0.65), swatch="slate"))
     p.append(nk.box("bc_handle", (0.92, 0.035, 0.035), loc=(0, 0.23, 0.98), swatch="charcoal"))
     for i, (x, z, w) in enumerate(((-0.2, 0.65, 0.4), (0.22, 0.65, 0.36), (-0.05, 0.92, 0.38), (0.1, 0.15, 0.4))):
-        p += [nk.box(f"bc_box{i}", (w, 0.3, 0.26), loc=(x, -0.02, z), swatch="khaki", bevel=0.005),
-              nk.box(f"bc_lbl{i}", (w * 0.45, 0.01, 0.08), loc=(x, -0.175, z + 0.09), swatch="offwhite")]
+        p += [nk.box(f"bc_box{i}", (w, 0.3, 0.26), loc=(x, -0.02, z + 0.004), swatch="khaki", bevel=0.005),
+              nk.box(f"bc_lbl{i}", (w * 0.45, 0.01, 0.08), loc=(x, -0.178, z + 0.09), swatch="offwhite")]
     return nk.finish("PROP_BoxCart", p)
