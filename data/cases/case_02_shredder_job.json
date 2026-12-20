@@ -59,7 +59,8 @@
     { "id": "E22", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness follow-up: Rosa, cleaning crew", "hidden": true, "body": "Mr. Pruitt was in accounting at 7:30, feeding the shredder like it owed him money. He told me to skip his office tonight. He never tells me to skip anything.", "timestamp": "19:30" },
     { "id": "E23", "role": "field", "tool": "scene_photos", "kind": "photo", "title": "Enhanced: green pen under the desk", "hidden": true, "body": "ENHANCED. The green pen under the desk has a label-maker sticker: 'D. PRUITT - DO NOT TOUCH - THIS MEANS YOU, THEO'." },
     { "id": "E24", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Linda Crane (rattled)", "hidden": true, "body": "I kept a photocopy of the payroll page before it went missing. Gus Tavish's home address is 14 Elm Street. I didn't push it because I wasn't sure whose house that was. Now I think I am." },
-    { "id": "E25", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Theo Marsh (rattled)", "hidden": true, "body": "I wasn't making sales calls, I was at the Lucky Dice. I drove back for my phone around 19:20 and the shredder was running in accounting. Doug's car was in the lot. Doug never stays late. Doug barely stays on time." }
+    { "id": "E25", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Theo Marsh (rattled)", "hidden": true, "body": "I wasn't making sales calls, I was at the Lucky Dice. I drove back for my phone around 19:20 and the shredder was running in accounting. Doug's car was in the lot. Doug never stays late. Doug barely stays on time." },
+    { "id": "E26", "role": "forensic", "tool": "lab_request", "kind": "record", "title": "Lab sequence: 'Gus Tavish' W-4", "hidden": true, "body": "The green thumb smudge is gel ink pressed in while wet, the pen the supply closet orders for one person. The back of the form carries a desk-blotter imprint: 'OFFICE MANAGER - IN TRAY'." }
   ],
   "contradictions": [
     { "a": "E03", "b": "E04", "kind": "lie", "note": "Doug says he left at 17:00 and never came back; badge 203 re-entered at 19:12." },
@@ -166,7 +167,7 @@
         { "label": "Parking space 3 → accounting office", "reply": "Walk 1 min." }
       ] }
   ],
-  "rooms": ["interrogation"],
+  "rooms": ["interrogation", "forensics"],
   "interrogation": {
     "questions": [
       ["Where were you at 19:12?", "When did you leave the office?", "Who has a key to accounting?"],
@@ -193,5 +194,13 @@
         {"sore": 1, "tell": "He licks his lips whenever food or a side business comes up.", "lie": "Side business? I have one job. And one hot dog. For lunch. A normal amount of hot dogs.", "calm": "I'm the office manager. I don't need money. I have the supply closet."}
       ] }
     }
+  },
+  "forensics_lab": {
+    "sample": "Ink from the 'Gus Tavish' W-4",
+    "microscope": {"prompt": "Under the lens: glossy green gel ink, pooled in the loops. Which reference matches?", "options": ["Ballpoint, blue, office stock", "Felt tip, black, from Theo's desk", "Gel, green, 'Executive Envy'"], "answer": 2},
+    "uv": {"prompt": "Sweep the UV lamp over the W-4. Swab what the signer left behind.", "spots": [{"label": "Thumb smudge in green ink (glows)", "pos": [0.22, 0.35]}, {"label": "Coffee ring (dull brown)", "pos": [0.55, 0.68]}, {"label": "Correction fluid (bright white, everywhere)", "pos": [0.8, 0.3]}], "answer": 0},
+    "reagents": {"prompt": "Sticky note: 'Fixative goes on last or the ink runs. Separator is never first.'", "options": ["Solvent", "Separator", "Fixative"], "order": [0, 1, 2]},
+    "readout": "EXECUTIVE ENVY GREEN",
+    "unlocks": "E26"
   }
 }

@@ -58,7 +58,8 @@
     { "id": "E21", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness follow-up: Lou, night janitor", "hidden": true, "body": "Now you mention it, he had an apron on. Pie-colored. And he was humming that jingle. 'Pie-Oneer, the pie is here.'", "timestamp": "23:30" },
     { "id": "E22", "role": "field", "tool": "scene_photos", "kind": "photo", "title": "Enhanced: food court stall 7", "hidden": true, "body": "ENHANCED. Stall 7's back flap is open. Inside, a huge round orange shape under a blue tarp, and a sign: 'COMING SOON: CHAMPION PIE'." },
     { "id": "E23", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Gordon Pike (rattled)", "hidden": true, "body": "Fine! I drove past the fair at 23:15 to glare at Bertha through the fence. I didn't get out. But I saw a little light bobbing around the food court, and somebody humming a pie jingle." },
-    { "id": "E24", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Wendy Hale (rattled)", "hidden": true, "body": "I was asleep in the guard booth from about 22:50 to 00:40. When I woke up, the food court gate was propped open with a pie tin. I closed it and said nothing. I'm saying something now." }
+    { "id": "E24", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Wendy Hale (rattled)", "hidden": true, "body": "I was asleep in the guard booth from about 22:50 to 00:40. When I woke up, the food court gate was propped open with a pie tin. I closed it and said nothing. I'm saying something now." },
+    { "id": "E25", "role": "forensic", "tool": "lab_request", "kind": "record", "title": "Lab sequence: dolly tarp", "hidden": true, "body": "Fibres match the blue tarp stencilled 'PIE TENT'. Under UV, the pulp handprint is a right hand with flour packed into the creases. Somebody bakes for a living." }
   ],
   "contradictions": [
     { "a": "E03", "b": "E04", "kind": "lie", "note": "Marty says he never came back; his pass scanned in at 23:10." },
@@ -165,7 +166,7 @@
         { "label": "Security booth → podium", "reply": "Walk 4 min. Asleep: never." }
       ] }
   ],
-  "rooms": ["interrogation"],
+  "rooms": ["interrogation", "forensics"],
   "interrogation": {
     "questions": [
       ["Where were you after the gates locked at 22:00?", "Who can vouch for you tonight?", "When did you last see Big Bertha?"],
@@ -192,5 +193,13 @@
         {"sore": 0, "tell": "He smiles too wide whenever anyone says 'winner', like he's selling something.", "lie": "Bertha's gone? Tragic. Truly. Anyway, pre-orders are open.", "calm": "Business is fine. Pies are fine. Everything is fine."}
       ] }
     }
+  },
+  "forensics_lab": {
+    "sample": "Blue fibres and goo from the dolly axle",
+    "microscope": {"prompt": "Under the lens: woven blue plastic strands with a smear of orange pulp. Which reference matches?", "options": ["Fair Board banner (red felt)", "Pie tent tarp (blue poly weave)", "Security jacket (black nylon)"], "answer": 1},
+    "uv": {"prompt": "Sweep the UV lamp over the tarp. Swab the stain a person left.", "spots": [{"label": "Bird dropping (glows a sad green)", "pos": [0.22, 0.35]}, {"label": "Handprint in pumpkin pulp (glows bright orange)", "pos": [0.55, 0.68]}, {"label": "Rain spots (barely glow)", "pos": [0.8, 0.3]}], "answer": 1},
+    "reagents": {"prompt": "Manual, page 1: 'Buffer first. Dye is never last.'", "options": ["Developer", "Buffer", "Dye"], "order": [1, 2, 0]},
+    "readout": "PIE TENT TARP",
+    "unlocks": "E25"
   }
 }

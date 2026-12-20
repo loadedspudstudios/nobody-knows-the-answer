@@ -82,6 +82,21 @@ for f in sorted(glob.glob(os.path.join(src,"case_*.json"))):
             ck = sc.get("crack")
             if ck not in hidden or ev_role(c, ck) != "lead": errs.append(f"{cid}: interrogation {sid} cracks into {ck}, which must be a hidden Lead item")
             else: unlocked_by.setdefault(ck, []).append(f"interview {sid}")
+    # P11-06: the Forensics Lab sequence (microscope 1 of 3 -> UV sweep 1 of 3 -> 3 reagents in order).
+    lab = c.get("forensics_lab")
+    if lab is not None:
+        if "forensics" not in rooms: errs.append(f"{cid}: has a forensics_lab but rooms doesn't list forensics")
+        m, u, r = lab.get("microscope", {}), lab.get("uv", {}), lab.get("reagents", {})
+        if not lab.get("sample") or not lab.get("readout"): errs.append(f"{cid}: forensics_lab needs sample + readout")
+        if len(m.get("options", [])) != 3 or m.get("answer") not in (0, 1, 2) or not m.get("prompt"): errs.append(f"{cid}: forensics_lab microscope needs prompt, 3 options, answer 0-2")
+        spots = u.get("spots", [])
+        if len(spots) != 3 or u.get("answer") not in (0, 1, 2) or not u.get("prompt") or any(not sp.get("label") or not (isinstance(sp.get("pos"), list) and len(sp["pos"]) == 2 and all(0 <= v <= 1 for v in sp["pos"])) for sp in spots):
+            errs.append(f"{cid}: forensics_lab uv needs prompt, 3 spots (label + pos in 0-1), answer 0-2")
+        if len(r.get("options", [])) != 3 or sorted(r.get("order", [])) != [0, 1, 2] or not r.get("prompt"): errs.append(f"{cid}: forensics_lab reagents need prompt, 3 options and an order that uses each once")
+        if any(len(x) > 60 for x in m.get("options", []) + r.get("options", []) + [sp.get("label", "") for sp in spots]): errs.append(f"{cid}: forensics_lab labels must be 60 chars or less")
+        lu = lab.get("unlocks")
+        if lu not in hidden or ev_role(c, lu) != "forensic": errs.append(f"{cid}: forensics_lab unlocks {lu}, which must be a hidden Forensic item")
+        else: unlocked_by.setdefault(lu, []).append("forensics lab")
     for h in hidden:
         if h not in unlocked_by: errs.append(f"{cid}: hidden item {h} can never be unlocked")
     for g in digs:  # every dig reachable (no cycles, chain ends at an open dig)
@@ -146,6 +161,14 @@ for f in sorted(glob.glob(os.path.join(src,"case_*.json"))):
                 L.append(f"- Round {i+1}: sore = \"{iv['questions'][i][r['sore']]}\" · tell: _{r['tell']}_  ")
                 L.append(f"  lie: \"{r['lie']}\" · calm: \"{r['calm']}\"  ")
             L.append("")
+    lab = c.get("forensics_lab")
+    if lab:
+        m, u, r = lab["microscope"], lab["uv"], lab["reagents"]
+        L += ["## Forensics Lab (Forensic runs one sample per case; wrong pick locks 10 s, wrong reagent order foams over for 20 s)", "",
+              f"**Sample:** {lab['sample']} · unlocks → {lab['unlocks']} ({ev[lab['unlocks']]['title']}) · monitor: Match 87.4% · {lab['readout']}  ",
+              f"1. Microscope: _{m['prompt']}_ " + " / ".join(("**%s** ✔" % o) if i == m["answer"] else o for i, o in enumerate(m["options"])) + "  ",
+              f"2. UV sweep: _{u['prompt']}_ " + " / ".join(("**%s** ✔" % sp["label"]) if i == u["answer"] else sp["label"] for i, sp in enumerate(u["spots"])) + "  ",
+              f"3. Reagents: _{r['prompt']}_ Order: " + " → ".join(r["options"][i] for i in r["order"]), ""]
     L += ["## Phone tip-offs (whoever answers hears one)", ""] + [f"- \"{t}\"" for t in c["phone_tips"]]
     L += ["", "---", "", "## GM answer key (do not show players)", "",
           f"**Solution:** {sus[s['who']]['name']} · {next(m['label'] for m in c['methods'] if m['id']==s['how'])} · {next(m['label'] for m in c['motives'] if m['id']==s['why'])}", "", s["explanation"], "",

@@ -93,6 +93,8 @@ Big Bertha, a 1,100 lb Atlantic Giant pumpkin and favorite to win the Millbrook 
   Residue is Atlantic Giant pumpkin pulp, the prize-growing variety. Not a pie pumpkin. Nobody makes pie from these. They taste like wet cardboard.
 - **[E18] Lab result: pie stall oven** · *hidden until unlocked by D7#3*  
   The oven holds 40 lbs of Atlantic Giant pulp, pre-heated to 425°F. Somebody was about to bake a champion.
+- **[E25] Lab sequence: dolly tarp** · *hidden until unlocked by forensics lab*  
+  Fibres match the blue tarp stencilled 'PIE TENT'. Under UV, the pulp handprint is a right hand with flour packed into the creases. Somebody bakes for a living.
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
@@ -233,6 +235,13 @@ Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on
   lie: "Every vendor has a dolly. Dollies are like ducks. Everywhere, and nobody asks questions." · calm: "V-07 was in my apron. My apron was on me. I was at home. Very simple."  
 - Round 3: sore = "Who wins if Bertha disappears?" · tell: _He smiles too wide whenever anyone says 'winner', like he's selling something._  
   lie: "Bertha's gone? Tragic. Truly. Anyway, pre-orders are open." · calm: "Business is fine. Pies are fine. Everything is fine."  
+
+## Forensics Lab (Forensic runs one sample per case; wrong pick locks 10 s, wrong reagent order foams over for 20 s)
+
+**Sample:** Blue fibres and goo from the dolly axle · unlocks → E25 (Lab sequence: dolly tarp) · monitor: Match 87.4% · PIE TENT TARP  
+1. Microscope: _Under the lens: woven blue plastic strands with a smear of orange pulp. Which reference matches?_ Fair Board banner (red felt) / **Pie tent tarp (blue poly weave)** ✔ / Security jacket (black nylon)  
+2. UV sweep: _Sweep the UV lamp over the tarp. Swab the stain a person left._ Bird dropping (glows a sad green) / **Handprint in pumpkin pulp (glows bright orange)** ✔ / Rain spots (barely glow)  
+3. Reagents: _Manual, page 1: 'Buffer first. Dye is never last.'_ Order: Buffer → Dye → Developer
 
 ## Phone tip-offs (whoever answers hears one)
 

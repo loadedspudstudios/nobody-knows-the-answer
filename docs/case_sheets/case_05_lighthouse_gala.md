@@ -95,6 +95,8 @@ Professor Edmund Shaw, maritime historian, was found dead at the bottom of the l
   Time of death between 21:40 and 21:55. Champagne in victim's stomach: no toxins.
 - **[E21] Lab result: brass flakes vs. telescope** · *hidden until unlocked by D7#2*  
   The brass flakes match the telescope's dented end cap: same alloy, same tarnish, same 1880s maker's polish.
+- **[E28] Lab sequence: telescope grip** · *hidden until unlocked by forensics lab*  
+  Under the end cap, the wiped grip still holds hand lotion, 'Sea Breeze', which the museum only stocks in the staff room. Staff who can open the display case: one.
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
@@ -239,6 +241,13 @@ Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on
   lie: "Keys? One set. Procedure. I keep it... somewhere. Procedurally." · calm: "Notes get printed all the time. It's a museum. We print."  
 - Round 3: sore = "Tell me about the Captain's Compass." · tell: _Her eye twitches at the word 'Compass'._  
   lie: "The Compass is real. Very real. One hundred percent original. Don't look at it." · calm: "Edmund's discovery was a triumph for the museum. Write that down."  
+
+## Forensics Lab (Forensic runs one sample per case; wrong pick locks 10 s, wrong reagent order foams over for 20 s)
+
+**Sample:** Brass dust from the top landing · unlocks → E28 (Lab sequence: telescope grip) · monitor: Match 87.4% · CAPTAIN'S TELESCOPE  
+1. Microscope: _Under the lens: tarnished yellow metal flakes with old polishing paste. Which reference matches?_ Stair handrail iron / Champagne bucket nickel / **Display telescope brass, 1880s** ✔  
+2. UV sweep: _Sweep the UV lamp over the telescope. Swab where it was held._ Display tag glue (dull) / Museum polish on the lens (bright, everywhere) / **Grip under the end cap (wiped, but it glows)** ✔  
+3. Reagents: _Kit lid: 'Powder first. Spray only after tape.'_ Order: Lift powder → Tape → Contrast spray
 
 ## Phone tip-offs (whoever answers hears one)
 

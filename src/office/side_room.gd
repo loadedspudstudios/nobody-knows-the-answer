@@ -302,6 +302,9 @@ func _build_feature() -> void:
 	if id == "interrogation":
 		_build_interrogation()
 		return
+	if id == "forensics":
+		_build_forensics()
+		return
 	var cx := HALF_WALL + DEPTH / 2
 	var table := _static_prop("PROP_MetalTable", Vector3(cx + 0.4, 0, -0.2), PI / 2, Vector3(0.8, 0.76, 1.4))
 	var folder := Toon.model("PROP_CaseFolder", 0.006)
@@ -461,6 +464,126 @@ func _set_on_air(on: bool) -> void:
 func _iv() -> Interrogation:
 	var office := get_tree().get_first_node_in_group("office")
 	return office.get_node_or_null("Interrogation") as Interrogation if office else null
+
+
+# --- Phase 11: Forensics Lab -------------------------------------------------------------
+
+const LAB_BENCH: Vector3 = Vector3(3.0, 0, 0.2)
+var monitor_label: Label3D
+
+
+func _build_forensics() -> void:
+	## P11-01 room set (art list B02): lab bench island with microscope, test tubes, bottles, laptop and tool tray;
+	## a counter under the fingerprint wall monitor with the DNA analyser; stool, lab coat, biohazard bin, skull.
+	var b := LAB_BENCH
+	var bench := LabBenchFixture.new()
+	bench.name = "LabBench"
+	bench.position = b
+	bench.rotation.y = PI / 2  # long axis along the room's Z
+	var col := CollisionShape3D.new()
+	var sh := BoxShape3D.new()
+	sh.size = Vector3(2.0, 0.92, 0.9)
+	col.shape = sh
+	col.position.y = 0.46
+	bench.add_child(col)
+	bench.add_child(Toon.model("PROP_LabBench"))
+	dressing.add_child(bench)
+	var top := 0.92
+	for it: Array in [["PROP_Microscope", Vector3(-0.1, 0, -0.6), PI / 2], ["PROP_TestTubeRack", Vector3(0.2, 0, -0.15), PI / 2],
+			["PROP_SampleBottle", Vector3(0.25, 0, 0.15), 0.0], ["PROP_SampleBottle", Vector3(0.18, 0, 0.25), 0.0],
+			["PROP_Laptop", Vector3(-0.1, 0, 0.45), -PI / 2 + 0.25], ["PROP_ToolTray", Vector3(-0.2, 0, -0.1), PI / 2 + 0.1],
+			["PROP_Mug", Vector3(0.28, 0, 0.7), 0.0], ["PROP_CaseFolder", Vector3(-0.25, 0, 0.85), PI / 2 - 0.2]]:
+		var m := Toon.model(it[0], 0.006)
+		m.position = b + it[1] + Vector3(0, top, 0)
+		m.rotation.y = it[2]
+		dressing.add_child(m)
+	_static_prop("PROP_LabStool", b + Vector3(-0.85, 0, -0.3), 0.0, Vector3(0.45, 0.62, 0.45))
+	# Counter along the +Z wall, under the monitor.
+	var counter_z := WIDTH / 2 - 0.46
+	var counter := _static_prop("PROP_LabBench", Vector3(3.7, 0, counter_z), PI, Vector3(0.9, 0.92, 2.0))
+	counter.rotation.y = 0.0  # glb long axis already runs along X (the wall)
+	for it: Array in [["PROP_DNAAnalyser", Vector3(0.55, 0, 0.05), PI], ["PROP_Microscope", Vector3(-0.15, 0, 0.0), PI],
+			["PROP_TestTubeRack", Vector3(-0.6, 0, 0.1), PI], ["PROP_SampleBottle", Vector3(0.1, 0, 0.2), 0.0]]:
+		var m := Toon.model(it[0], 0.006)
+		m.position = Vector3(3.7, 0.92, counter_z) + it[1]
+		m.rotation.y = it[2]
+		dressing.add_child(m)
+	var glow := OmniLight3D.new()  # the analyser's blue slot
+	glow.light_color = Color(0.35, 0.6, 1.0)
+	glow.light_energy = 0.6
+	glow.omni_range = 1.4
+	glow.position = Vector3(4.25, 1.15, counter_z - 0.35)
+	dressing.add_child(glow)
+	# Fingerprint wall monitor (P11-05): the readout is per client.
+	var mon := Toon.model("PROP_WallMonitor", 0.006)
+	mon.position = Vector3(3.4, 1.45, WIDTH / 2 - 0.04)
+	mon.rotation.y = PI
+	dressing.add_child(mon)
+	monitor_label = Label3D.new()
+	monitor_label.font_size = 44
+	monitor_label.pixel_size = 0.0022
+	monitor_label.outline_size = 0
+	monitor_label.shaded = false
+	monitor_label.font_size = 36
+	monitor_label.position = mon.position + Vector3(0.0, 0.38, -0.07)  # on the screen, facing the room
+	monitor_label.rotation.y = PI
+	dressing.add_child(monitor_label)
+	# Lab coat by the door, biohazard bin in the corner, a joke skull on the shelf, the motto under the name.
+	var coat := Toon.model("PROP_LabCoatHook", 0.008)
+	coat.position = Vector3(1.0, 0.55, -WIDTH / 2 + 0.06)
+	dressing.add_child(coat)
+	var bin := _static_prop("PROP_BiohazardBin", Vector3(4.9, 0, -WIDTH / 2 + 0.3), -PI / 2, Vector3(0.36, 0.62, 0.36))
+	var bh := Label3D.new()
+	bh.text = "☣\nBIOHAZARD"
+	bh.font_size = 30
+	bh.pixel_size = 0.0022
+	bh.modulate = Palette.COLORS["black"]
+	bh.outline_size = 0
+	bh.position = Vector3(0, 0.32, 0.16)
+	bin.add_child(bh)
+	var skull := Toon.model("PROP_Skull", 0.006)
+	skull.position = Vector3(HALF_WALL + DEPTH - 0.28, 1.9, -1.4)
+	skull.rotation.y = -PI / 2 + 0.4
+	dressing.add_child(skull)
+	var motto := Label3D.new()
+	motto.text = "ANALYZE. IDENTIFY. CONNECT."
+	motto.font_size = 48
+	motto.pixel_size = 0.004
+	motto.modulate = Palette.COLORS["charcoal"]
+	motto.outline_size = 0
+	motto.position = Vector3(HALF_WALL + DEPTH - 0.012, 2.12, 0)
+	motto.rotation.y = -PI / 2
+	dressing.add_child(motto)
+	var lab := _lab()
+	if lab:
+		lab.view_changed.connect(func(_v: Dictionary) -> void: _refresh_monitor())
+		lab.progress_changed.connect(_refresh_monitor)
+	_refresh_monitor()
+
+
+func _lab() -> ForensicsLab:
+	var office := get_tree().get_first_node_in_group("office")
+	return office.get_node_or_null("ForensicsLab") as ForensicsLab if office else null
+
+
+func _refresh_monitor() -> void:
+	## P11-05: the Forensic's own screen shows the match; everyone else sees ANALYZING... (or STANDBY).
+	if monitor_label == null:
+		return
+	var lab := _lab()
+	var v: Dictionary = lab.view if lab else {}
+	if v.get("step", "") == "done":
+		monitor_label.text = "FINGERPRINT ANALYSIS\nMatch: %.1f%%\n%s\nStatus: Pending print" % [float(v["match"]), v["readout"]]
+		monitor_label.modulate = Color(0.55, 1.0, 0.65)
+	elif not v.is_empty():
+		monitor_label.text = "FINGERPRINT ANALYSIS\nStep %d of 3\nWorking..." % (int(v["index"]) + 1)
+		monitor_label.modulate = Color(0.75, 0.88, 1.0)
+	elif lab and lab.progress > 0:
+		monitor_label.text = "FINGERPRINT ANALYSIS\n\nANALYZING..."
+		monitor_label.modulate = Color(0.75, 0.88, 1.0)
+	else:
+		monitor_label.text = "FINGERPRINT ANALYSIS\n\nSTANDBY"
+		monitor_label.modulate = Color(0.55, 0.65, 0.85)
 
 
 # --- helpers --------------------------------------------------------------------

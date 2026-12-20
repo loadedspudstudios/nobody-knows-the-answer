@@ -61,7 +61,8 @@
     { "id": "E24", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness follow-up: Omar, gala bartender", "hidden": true, "body": "After the professor came down, around 9:40, the director went up the staff corridor. She had a key ring the size of a donut. She came back without her shrimp.", "timestamp": "21:40" },
     { "id": "E25", "role": "field", "tool": "scene_photos", "kind": "photo", "title": "Enhanced: lighthouse top landing", "hidden": true, "body": "ENHANCED. A museum lanyard snagged on the railing at the top: 'N. OKAFOR - DIRECTOR - ALL ACCESS'." },
     { "id": "E26", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Felix Moreau (rattled)", "hidden": true, "body": "I did go up, at 21:20, to tell Edmund his shipwreck dating was wrong. We argued about footnotes. He was alive when I left at 21:35. On the way down I passed nobody, but I heard keys jingling below. A lot of keys." },
-    { "id": "E27", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Vivian Shaw (rattled)", "hidden": true, "body": "At dinner Edmund told me the Compass in the case was a fake. He was going to confront 'the person responsible' tonight. He said 'she'll have to explain the replica.' I thought he meant the gift shop." }
+    { "id": "E27", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Vivian Shaw (rattled)", "hidden": true, "body": "At dinner Edmund told me the Compass in the case was a fake. He was going to confront 'the person responsible' tonight. He said 'she'll have to explain the replica.' I thought he meant the gift shop." },
+    { "id": "E28", "role": "forensic", "tool": "lab_request", "kind": "record", "title": "Lab sequence: telescope grip", "hidden": true, "body": "Under the end cap, the wiped grip still holds hand lotion, 'Sea Breeze', which the museum only stocks in the staff room. Staff who can open the display case: one." }
   ],
   "contradictions": [
     { "a": "E01", "b": "E05", "kind": "lie", "note": "Nadia says she was on a long call; her phone log shows no calls." },
@@ -169,7 +170,7 @@
         { "label": "Lighthouse top → foot of the stairs", "reply": "Walk 1 min. Falling is faster. Not recommended." }
       ] }
   ],
-  "rooms": ["interrogation"],
+  "rooms": ["interrogation", "forensics"],
   "interrogation": {
     "questions": [
       ["Where were you at 21:40?", "Who saw you between 21:30 and 22:15?", "Did you go near the lighthouse?"],
@@ -196,5 +197,13 @@
         {"sore": 2, "tell": "Her eye twitches at the word 'Compass'.", "lie": "The Compass is real. Very real. One hundred percent original. Don't look at it.", "calm": "Edmund's discovery was a triumph for the museum. Write that down."}
       ] }
     }
+  },
+  "forensics_lab": {
+    "sample": "Brass dust from the top landing",
+    "microscope": {"prompt": "Under the lens: tarnished yellow metal flakes with old polishing paste. Which reference matches?", "options": ["Stair handrail iron", "Champagne bucket nickel", "Display telescope brass, 1880s"], "answer": 2},
+    "uv": {"prompt": "Sweep the UV lamp over the telescope. Swab where it was held.", "spots": [{"label": "Display tag glue (dull)", "pos": [0.22, 0.35]}, {"label": "Museum polish on the lens (bright, everywhere)", "pos": [0.55, 0.68]}, {"label": "Grip under the end cap (wiped, but it glows)", "pos": [0.8, 0.3]}], "answer": 2},
+    "reagents": {"prompt": "Kit lid: 'Powder first. Spray only after tape.'", "options": ["Lift powder", "Tape", "Contrast spray"], "order": [0, 1, 2]},
+    "readout": "CAPTAIN'S TELESCOPE",
+    "unlocks": "E28"
   }
 }
