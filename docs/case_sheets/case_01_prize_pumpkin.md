@@ -42,6 +42,8 @@ Big Bertha, a 1,100 lb Atlantic Giant pumpkin and favorite to win the Millbrook 
   Fine! I drove past the fair at 23:15 to glare at Bertha through the fence. I didn't get out. But I saw a little light bobbing around the food court, and somebody humming a pie jingle.
 - **[E24] Interview: Wendy Hale (rattled)** · *hidden until unlocked by interview S2*  
   I was asleep in the guard booth from about 22:50 to 00:40. When I woke up, the food court gate was propped open with a pie tin. I closed it and said nothing. I'm saying something now.
+- **[E28] Archive: vendor file V-07** · *hidden until unlocked by archive*  
+  Fair Board personnel file for vendor V-07, Marty Bloom. Last year's warning letter: 'Your Blue Ribbon Blueberry Pie may not be made from the blueberries that WON the blue ribbon.' Handwritten at the bottom: 'Keep him away from the produce. And the ribbons.'
 
 **Theory Cards** and **Accusation Form** are tools, not evidence.
 
@@ -192,7 +194,7 @@ Big Bertha, a 1,100 lb Atlantic Giant pumpkin and favorite to win the Millbrook 
 **Location Map**
 
 - **[E13] Fairgrounds map**  
-  Produce Pavilion in the center. Food court and stalls (incl. stall 7: Pie-Oneer Pies) to the east. Livestock gate to the far west. Security booth at the main gate.
+  Produce Pavilion in the center. Food court and stalls (incl. stall 7: Pie-Oneer Pies) to the east. Livestock gate to the far west. Security booth at the main gate. Scrawled in the margin: 'Vendor complaints go to the Records Archive. PERSONNEL, filed 14 Oct, box PR-27.'
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
@@ -255,6 +257,10 @@ Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on
 - CAM 03 Produce Pavilion (hall): apron, paper hat 23:12-23:31; janitor, mop 22:50-23:08  
 - Evidence locker: code **317**, printed on E09 (Dolly found behind the food court, Forensic Analyst) · unlocks → E27 (Locker: party supply order slip)
 
+## Records Archive (any role cranks open an aisle, picks a shelf, then a box; wrong box locks 3 s, 1 in 3 wrong boxes is a misfiled gag)
+
+**Clue:** E13 (Fairgrounds map, Field Investigator) · aisle **Personnel** · filed 14 Oct → shelf **top (Sep to Dec, needs the ladder)** · boxes: PR-24 / **PR-27** ✔ / PR-29 · unlocks → E28 (Archive: vendor file V-07)
+
 ## Phone tip-offs (whoever answers hears one)
 
 - "Hi, this is Darlene Pike. Gordon was home all night snoring through game show reruns. I have never been so bored in my life."
@@ -284,6 +290,7 @@ Marty Bloom returned on his vendor pass at 23:10, wheeled Big Bertha on his pie 
 
 **Designed handoffs (information that only makes sense when two roles talk)**
 
+- Field Investigator → Lead Investigator: The fairgrounds map margin names an Archive box (anyone can fetch it); the vendor file lands with the Lead.
 - Intelligence Analyst → Lead Investigator: Pass V-07 in the log only means something once Lead says V-07 is Marty's.
 - Field Investigator → Forensic Analyst: The tarp sighting and wheel tracks point Forensic at the dolly.
 - Intelligence Analyst → Field Investigator: The banner purchase plus the food court map puts the pumpkin at stall 7.

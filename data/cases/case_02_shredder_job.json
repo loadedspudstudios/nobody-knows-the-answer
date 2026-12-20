@@ -35,7 +35,7 @@
     "explanation": "Doug Pruitt invented employee 'Gus Tavish', paid him $4,000 a month for a year into an account mailed to Doug's own house, and used it to buy a food truck. When Linda asked who Gus was, Doug came back at 19:12 and shredded the payroll binder."
   },
   "evidence": [
-    { "id": "E01", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Statement: Linda Crane", "about": ["S1"], "body": "I left at 17:30. Last week I found a payroll name I didn't recognize, Gus Tavish, and I told Doug. He said he'd 'look into it'." },
+    { "id": "E01", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Statement: Linda Crane", "about": ["S1"], "body": "I left at 17:30. Last week I found a payroll name I didn't recognize, Gus Tavish, and I told Doug. He said he'd 'look into it'. HR told me his new-hire forms went to the Records Archive: FINANCIAL, filed 3 Feb, box F-12." },
     { "id": "E02", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Statement: Theo Marsh", "about": ["S2"], "body": "I worked late making sales calls until 9 p.m. Very dedicated. Ask anyone. Don't ask anyone at a casino." },
     { "id": "E03", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Statement: Doug Pruitt", "about": ["S3"], "body": "I left at 17:00 sharp, like always. I don't even know how the payroll software works. Home address: 14 Elm Street." },
     { "id": "E04", "role": "intel", "tool": "access_logs", "kind": "log", "title": "Building keycard log", "timestamp": "19:12", "body": "17:00 Badge 203 OUT\n17:31 Badge 201 OUT\n17:45 Badge 202 OUT\n19:12 Badge 203 IN\n20:05 Badge 203 OUT" },
@@ -62,7 +62,8 @@
     { "id": "E25", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Theo Marsh (rattled)", "hidden": true, "body": "I wasn't making sales calls, I was at the Lucky Dice. I drove back for my phone around 19:20 and the shredder was running in accounting. Doug's car was in the lot. Doug never stays late. Doug barely stays on time." },
     { "id": "E26", "role": "forensic", "tool": "lab_request", "kind": "record", "title": "Lab sequence: 'Gus Tavish' W-4", "hidden": true, "body": "The green thumb smudge is gel ink pressed in while wet, the pen the supply closet orders for one person. The back of the form carries a desk-blotter imprint: 'OFFICE MANAGER - IN TRAY'." },
     { "id": "E27", "role": "intel", "tool": "access_logs", "kind": "record", "title": "CCTV: two Dougs at 19:15", "hidden": true, "body": "At 19:15 Doug is signing out at the lobby desk on CAM 02 and feeding the payroll binder into the shredder on CAM 03. The lobby clip is a loop: the wall clock in it says 17:15 and the same moth hits the lamp twice. Somebody patched the lobby feed with footage from when he really left.", "timestamp": "19:15" },
-    { "id": "E28", "role": "intel", "tool": "money_records", "kind": "record", "title": "Locker: G. Tavish bank card", "hidden": true, "body": "Bagged in the CCTV evidence locker (lost and found): a debit card in the name G. TAVISH. The PIN is written on the back. In green gel ink." }
+    { "id": "E28", "role": "intel", "tool": "money_records", "kind": "record", "title": "Locker: G. Tavish bank card", "hidden": true, "body": "Bagged in the CCTV evidence locker (lost and found): a debit card in the name G. TAVISH. The PIN is written on the back. In green gel ink." },
+    { "id": "E29", "role": "intel", "tool": "money_records", "kind": "record", "title": "Archive: payroll setup, G. Tavish", "hidden": true, "body": "Payroll setup form for 'Gus Tavish', filed 3 Feb. Direct deposit to account #8812. Emergency contact: Doug Pruitt. Relationship: 'cousin? friend. Colleague. Just put friend.' Approved: D.P., in green gel ink." }
   ],
   "contradictions": [
     { "a": "E03", "b": "E04", "kind": "lie", "note": "Doug says he left at 17:00 and never came back; badge 203 re-entered at 19:12." },
@@ -75,6 +76,7 @@
     { "a": "E05", "b": "E13", "type": "linked" }
   ],
   "handoffs": [
+    { "from": "lead", "to": "intel", "clue": "Linda's statement names the Archive box for Gus Tavish's forms; the payroll setup form lands with the Intel." },
     { "from": "intel", "to": "lead", "clue": "Badge 203 means nothing until Lead says it's Doug's." },
     { "from": "intel", "to": "field", "clue": "The Tavish account's address only matters once Field reads 14 Elm St = Pruitt residence." },
     { "from": "forensic", "to": "field", "clue": "Green ink on the approval plus the green pen in the scene photo." },
@@ -170,7 +172,7 @@
         { "label": "Parking space 3 → accounting office", "reply": "Walk 1 min." }
       ] }
   ],
-  "rooms": ["interrogation", "forensics", "cctv"],
+  "rooms": ["interrogation", "forensics", "cctv", "archive"],
   "interrogation": {
     "questions": [
       ["Where were you at 19:12?", "When did you leave the office?", "Who has a key to accounting?"],
@@ -233,5 +235,6 @@
     "answer": {"mark": 1, "who": "S3"},
     "unlocks": "E27",
     "locker": {"code": "582", "clue": "E14", "unlocks": "E28"}
-  }
+  },
+  "archive": {"aisle": "financial", "date": "3 Feb", "box": "F-12", "boxes": ["F-11", "F-12", "F-15"], "clue": "E01", "unlocks": "E29"}
 }

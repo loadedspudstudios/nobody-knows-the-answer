@@ -33,7 +33,7 @@ Professor Edmund Shaw, maritime historian, was found dead at the bottom of the l
 - **[E01] Statement: Nadia Okafor**  
   From 21:30 to 22:15 I was in my office on a long phone call with a donor. I never went near the lighthouse. I have the only key to the display cases, but that's just procedure.
 - **[E02] Statement: Felix Moreau**  
-  I never went near the lighthouse. Edmund and I were rivals, yes, but academic rivals. We fought with footnotes.
+  I never went near the lighthouse. Edmund and I were rivals, yes, but academic rivals. We fought with footnotes. If you want a real scandal, ask the Records Archive for the Compass ledger: FINANCIAL, filed 5 Jan, box F-33.
 - **[E03] Statement: Vivian Shaw**  
   I was in the ballroom all night. Edmund hated dancing, so I danced for both of us. Yes, I know about the life insurance. Everyone has life insurance.
 - **[E17] Interview: Nadia Okafor (cracked)** · *hidden until unlocked by D1#1, interview S3*  
@@ -136,6 +136,8 @@ Professor Edmund Shaw, maritime historian, was found dead at the bottom of the l
   'Okafor Villa, Lake Como. Infinity pool, tiled with tiny compass mosaics. $210,000. Paid in full.'
 - **[E30] Locker: courier receipt** · *hidden until unlocked by cctv locker*  
   Bagged in the CCTV evidence locker (gala coat check): a courier receipt. 'From: N. Okafor. To: Meridian Antiquities. Contents: 1 compass, antique (VERY real). Insured for $220,000.'
+- **[E31] Archive: Captain's Compass ledger** · *hidden until unlocked by archive*  
+  Acquisitions ledger, Captain's Compass. Filed 5 Jan last year: 'Sent out for cleaning. Authorised: N. Okafor.' Returned six weeks later. No cleaning invoice, no conservator named. The maker's mark photo in this file doesn't match the compass in the case today.
 
 **Camera and Keycard Logs**
 
@@ -261,6 +263,10 @@ Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on
 - CAM 03 Lighthouse door (gate): tweed jacket, monocle 21:28-21:36; the historian, bow tie 21:37-21:41; blazer, lanyard, clipboard 21:40-21:44; blazer, lanyard, clipboard 21:52-21:56  
 - Evidence locker: code **914**, printed on E16 (Museum floor plan, Field Investigator) · unlocks → E30 (Locker: courier receipt)
 
+## Records Archive (any role cranks open an aisle, picks a shelf, then a box; wrong box locks 3 s, 1 in 3 wrong boxes is a misfiled gag)
+
+**Clue:** E02 (Statement: Felix Moreau, Lead Investigator) · aisle **Financial** · filed 5 Jan → shelf **bottom (Jan to Apr)** · boxes: F-30 / **F-33** ✔ / F-36 · unlocks → E31 (Archive: Captain's Compass ledger)
+
 ## Phone tip-offs (whoever answers hears one)
 
 - "Meridian Antiquities, Geneva, returning Ms. Okafor's call about acquiring a second item from the collection. Is she available? No? We'll call back."
@@ -291,6 +297,7 @@ Shaw discovered the museum's famous Captain's Compass was a replica. Nadia had s
 
 **Designed handoffs (information that only makes sense when two roles talk)**
 
+- Lead Investigator → Intelligence Analyst: Felix points at the Compass ledger in the Archive; it lands with the Intel.
 - Forensic Analyst → Intelligence Analyst: The lab says the note was laser-printed; Intel has the printer log; Field knows the only laser printer is in the director's office.
 - Forensic Analyst → Intelligence Analyst: Time of death (21:40 to 21:55) clears Felix (out at 21:33) and fits the director's key (21:41 to 21:52).
 - Intelligence Analyst → Field Investigator: Shaw's email about the replica compass only lands once Field points out the Captain's Compass display on the floor plan.

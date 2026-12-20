@@ -144,7 +144,8 @@ Eccentric shipping millionaire Reginald Vanderhoff vanished from his own 70th bi
   21:20 boathouse side door OPEN  
   21:25 yacht 'Golden Goose' transponder departs dock  
   23:05 transponder stationary at Gull Island  
-  23:30 transponder returns to dock
+  23:30 transponder returns to dock  
+  NOTE: yacht flagged after a harbor incident. Statement on file in the Records Archive: WITNESS STATEMENTS, filed 22 Jul, box W-08.
 - **[E21] MATCH: yacht at Gull Island → ransom from Gull Island** · 23:47 · *hidden until unlocked by D8#3*  
   Yacht GPS: stationary at Gull Island from 23:05.  
   Ransom email: sent 23:47 over GullIsland_MarinaCafe_FREE.  
@@ -188,6 +189,8 @@ Eccentric shipping millionaire Reginald Vanderhoff vanished from his own 70th bi
   Percy came in the side door around 11:35. Soaked to the knees. Said he spilled punch. On his knees? Okay, man.
 - **[E23] Witness follow-up: Tyler, valet** · 23:35 · *hidden until unlocked by D12#2*  
   He came up from the dock path, not the house. Sailor's knot in his tie, seaweed on his shoulder. Said it was 'punch seaweed'.
+- **[E30] Archive: harbormaster's statement** · *hidden until unlocked by archive*  
+  Gull Island harbormaster, filed 22 Jul: 'Young Mr. Percy brought the Golden Goose over at half past nine, timed the crossing with a stopwatch, ate one clam, and asked if the island has phone signal. It doesn't. He wrote that down and underlined it.'
 
 **Scene Photos**
 
@@ -260,6 +263,10 @@ Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on
 - CAM 03 Boathouse dock (dock): pastel sweater, boat shoes 21:21-21:30; birthday boy, top hat 21:21-21:30  
 - Evidence locker: code **746**, printed on E10 (Coat check: Percy's boat shoes, Forensic Analyst) · unlocks → E29 (Locker: Percy's phone)
 
+## Records Archive (any role cranks open an aisle, picks a shelf, then a box; wrong box locks 3 s, 1 in 3 wrong boxes is a misfiled gag)
+
+**Clue:** E04 (Boathouse sensors and yacht GPS, Intelligence Analyst) · aisle **Witness** · filed 22 Jul → shelf **middle (May to Aug)** · boxes: W-05 / **W-08** ✔ / W-09 · unlocks → E30 (Archive: harbormaster's statement)
+
 ## Phone tip-offs (whoever answers hears one)
 
 - "Gull Island Marina Cafe. A young man in a pastel sweater used our Wi-Fi last night and didn't buy anything. Also there's an old man here who won't stop yelling about cake."
@@ -289,6 +296,7 @@ Percy owed $1.8M to Lucky Seven Lending. He left a note luring Reginald to the b
 
 **Designed handoffs (information that only makes sense when two roles talk)**
 
+- Intelligence Analyst → Field Investigator: The yacht log points at an old harbor statement in the Archive; it lands with the Field.
 - Intelligence Analyst → Field Investigator: The ransom email's Wi-Fi name only places the sender once Field says the cafe is on Gull Island.
 - Forensic Analyst → Intelligence Analyst: Gull Island sand on the deck matches the yacht stopping at Gull Island.
 - Intelligence Analyst → Field Investigator: Cassandra's call log resolves the conflicting witnesses.

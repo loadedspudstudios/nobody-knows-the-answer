@@ -42,6 +42,8 @@ Dean 'The Voice' Castellano, six-time karaoke champion of The Mic Drop, collapse
   I wasn't in the bathroom. I was in the hallway practising my high notes. Around 21:58 someone in a red cardigan came out of the office, fiddled at the tea station, and went straight back in. I didn't say anything. I was on vocal rest.
 - **[E25] Interview: Mei Lin (rattled)** · *hidden until unlocked by interview S3*  
   I lied. We talked last week. He wanted to get back together and I said no. But I didn't make his tea tonight. The boss did. She made a point of it. She never makes anything.
+- **[E29] Archive: staff file, Rhonda Fiske** · *hidden until unlocked by archive*  
+  The Mic Drop staff file: Rhonda Fiske, owner. Training: 'Know Your Houseplants' evening course, certificate attached. Her notes in the margin: 'Oleander: pretty, hardy, VERY toxic. Do not put in tea.' Duties she wrote for herself: 'Make Dean's honey tea. Nobody else touches the honey.'
 
 **Theory Cards** and **Accusation Form** are tools, not evidence.
 
@@ -185,7 +187,7 @@ Dean 'The Voice' Castellano, six-time karaoke champion of The Mic Drop, collapse
 **Scene Photos**
 
 - **[E13] Scene photo: owner's office**  
-  Desk covered in overdue bills. Potted oleander plant with several leaves freshly snipped off. Scissors next to it. Taped inside the desk drawer: 'Lost and found = CCTV locker. Code 205.'
+  Desk covered in overdue bills. Potted oleander plant with several leaves freshly snipped off. Scissors next to it. Taped inside the desk drawer: 'Lost and found = CCTV locker. Code 205.' A sticky note on the monitor: 'Insurance wants staff records. Records Archive, PERSONNEL, filed 9 Nov, box P-41.'
 - **[E23] Enhanced: office monitor** · *hidden until unlocked by D13#3*  
   ENHANCED. A printout taped to the office monitor: 'Common houseplants: OLEANDER - very toxic - one spoonful'. The last line is highlighted twice.
 
@@ -255,6 +257,10 @@ Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on
 - CAM 03 Staff corridor (hall): red cardigan, reading glasses 21:53-22:02  
 - Evidence locker: code **205**, printed on E13 (Scene photo: owner's office, Field Investigator) · unlocks → E28 (Locker: Steadfast Mutual envelope)
 
+## Records Archive (any role cranks open an aisle, picks a shelf, then a box; wrong box locks 3 s, 1 in 3 wrong boxes is a misfiled gag)
+
+**Clue:** E13 (Scene photo: owner's office, Field Investigator) · aisle **Personnel** · filed 9 Nov → shelf **top (Sep to Dec, needs the ladder)** · boxes: P-38 / **P-41** ✔ / P-44 · unlocks → E29 (Archive: staff file, Rhonda Fiske)
+
 ## Phone tip-offs (whoever answers hears one)
 
 - "Yeah, this is Green Thumb Nursery. A lady in a red cardigan asked us last month which houseplants are 'the most dangerous, hypothetically'. Thought you should know."
@@ -284,6 +290,7 @@ The bar was $90,000 in debt. Three weeks ago Rhonda bought a $500,000 'key perso
 
 **Designed handoffs (information that only makes sense when two roles talk)**
 
+- Field Investigator → Lead Investigator: The sticky note in the office photo names an Archive box; Rhonda's staff file lands with the Lead.
 - Field Investigator → Intelligence Analyst: The camera only shows a red cardigan; Field knows whose it is.
 - Forensic Analyst → Field Investigator: Oleander in the honey ties to the snipped plant in Rhonda's office.
 - Intelligence Analyst → Lead Investigator: The insurance policy gives the owner a motive nobody would guess.

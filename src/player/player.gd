@@ -32,6 +32,10 @@ var input_enabled: bool = true
 ## P5-05: coffee makes you 10% faster for a while (set on every peer by Distractions).
 var speed_mult: float = 1.0
 var ghost: bool = false
+## P13-04: riding the Archive's rolling ladder (the feet follow this node) and being squeezed by its cabinets.
+var perch: Node3D = null
+var _stuck_until_ms: int = 0
+var _stuck_exit: Vector3 = Vector3.ZERO
 ## Dev/test hook: when non-zero, replaces keyboard movement (used by the headless autotest).
 var forced_input: Vector2 = Vector2.ZERO
 
@@ -209,6 +213,8 @@ func aim_direction() -> Vector3:
 func _try_interact() -> void:
 	if seat != null:
 		request_interact.rpc_id(1, seat.get_path())
+	elif perch != null and is_instance_valid(perch) and (_focus == null or _focus == perch.get_parent()):
+		request_interact.rpc_id(1, perch.get_parent().get_path())  # P13-04: climb down the ladder
 	elif _focus != null:
 		request_interact.rpc_id(1, _focus.get_path())
 
@@ -252,6 +258,8 @@ func _update_focus() -> void:
 			text = n.call("get_prompt", self)
 	if seat != null:
 		text = "[E] Stand up"
+	elif perch != null and is_instance_valid(perch) and (found == null or found == perch.get_parent()):
+		text = "[E] Climb down"
 	_focus = found
 	if text != _prompt:
 		_prompt = text
@@ -321,6 +329,17 @@ func client_set_seat(seat_path: NodePath) -> void:
 		sitting = seat != null
 
 
+## P13-04: the Archive's cabinets closed on us. Frozen for a moment, then popped out at the aisle mouth.
+func get_stuck(seconds: float, exit_at: Vector3) -> void:
+	perch = null
+	_stuck_until_ms = Time.get_ticks_msec() + int(seconds * 1000)
+	_stuck_exit = exit_at
+
+
+func is_stuck() -> bool:
+	return _stuck_until_ms != 0
+
+
 # --- movement and animation --------------------------------------------------
 
 func _physics_process(delta: float) -> void:
@@ -337,6 +356,25 @@ func _local_move(delta: float) -> void:
 		global_position = seat.seat_point.global_position
 		rotation.y = _yaw
 		anim_speed = 0.0
+		return
+	if perch != null and is_instance_valid(perch):
+		velocity = Vector3.ZERO
+		global_position = perch.global_position
+		rotation.y = _yaw
+		anim_speed = 0.0
+		return
+	if _stuck_until_ms != 0:
+		velocity = Vector3.ZERO
+		rotation.y = _yaw
+		anim_speed = 0.0
+		if Time.get_ticks_msec() < _stuck_until_ms:
+			if _camera:
+				_camera.h_offset = sin(Time.get_ticks_msec() * 0.05) * 0.015  # squished wobble
+			return
+		_stuck_until_ms = 0
+		if _camera:
+			_camera.h_offset = 0.0
+		global_position = _stuck_exit
 		return
 	rotation.y = _yaw
 	var input := Vector2.ZERO

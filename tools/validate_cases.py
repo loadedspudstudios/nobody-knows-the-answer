@@ -17,6 +17,13 @@ CCTV_HATS = {"none", "cap", "paper", "hair", "glasses", "sunglasses", "tophat", 
 PALETTE_NAMES = {"beige", "mint", "coral", "mustard", "blue", "wood", "offwhite", "charcoal", "khaki", "red", "darkwood", "gold", "plant", "navy", "steel", "cream", "black", "sky", "slate", "white"}
 def cctv_time_ok(t): return isinstance(t, str) and len(t) == 5 and t[2] == ":" and t[:2].isdigit() and t[3:].isdigit() and int(t[:2]) < 24 and int(t[3:]) < 60
 def cctv_min(t): return int(t[:2]) * 60 + int(t[3:])
+# P13: Records Archive vocabulary (must match src/case/archive.gd)
+ARCHIVE_AISLES = {"financial": ("intel", "money_records"), "personnel": ("lead", "suspect_files"), "witness": ("field", "witness_statements")}
+MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+def archive_shelf(date):  # "14 Oct" -> 0 (Jan-Apr, bottom), 1 (May-Aug, middle), 2 (Sep-Dec, top: needs the ladder)
+    parts = date.split(" ") if isinstance(date, str) else []
+    if len(parts) != 2 or not parts[0].isdigit() or not 1 <= int(parts[0]) <= 31 or parts[1] not in MONTHS: return -1
+    return MONTHS.index(parts[1]) // 4
 def ev_role(c, eid): return next((e["role"] for e in c["evidence"] if e["id"] == eid), None)
 errs = []
 for f in sorted(glob.glob(os.path.join(src,"case_*.json"))):
@@ -150,6 +157,23 @@ for f in sorted(glob.glob(os.path.join(src,"case_*.json"))):
             errs.append(f"{cid}: cctv locker clue {clue} must be a visible non-Intel item whose body shows the code (the cross-role handoff)")
         if lu not in hidden or ev_role(c, lu) != "intel": errs.append(f"{cid}: cctv locker unlocks {lu}, which must be a hidden Intel item")
         else: unlocked_by.setdefault(lu, []).append("cctv locker")
+    # P13: Records Archive (any role): pick the aisle, the shelf (by month) and the box (by code), all 3 printed on
+    # a visible clue item of another role. The file unlocks for the holders of the aisle's role only.
+    ar = c.get("archive")
+    if ar:
+        if "archive" not in rooms: errs.append(f"{cid}: has an archive block but rooms doesn't list archive")
+        aisle, box, boxes, clue, au = ar.get("aisle"), str(ar.get("box", "")), ar.get("boxes", []), ar.get("clue"), ar.get("unlocks")
+        if aisle not in ARCHIVE_AISLES: errs.append(f"{cid}: archive aisle must be one of {sorted(ARCHIVE_AISLES)}")
+        if archive_shelf(ar.get("date")) < 0: errs.append(f"{cid}: archive date must look like '14 Oct'")
+        if len(boxes) != 3 or len(set(boxes)) != 3 or box not in boxes or any(not isinstance(b, str) or not 2 <= len(b) <= 6 for b in boxes):
+            errs.append(f"{cid}: archive needs 3 distinct short box codes including the answer")
+        ae = next((e for e in c["evidence"] if e["id"] == au), None)
+        if aisle in ARCHIVE_AISLES and (au not in hidden or ae is None or (ae["role"], ae["tool"]) != ARCHIVE_AISLES[aisle]):
+            errs.append(f"{cid}: archive unlocks {au}, which must be a hidden {ARCHIVE_AISLES[aisle][0]} {ARCHIVE_AISLES[aisle][1]} item (the aisle's role)")
+        else: unlocked_by.setdefault(au, []).append("archive")
+        ce = next((e for e in c["evidence"] if e["id"] == clue), None)
+        if ce is None or ce.get("hidden") or (ae is not None and ce["role"] == ae["role"]) or box not in ce["body"] or str(ar.get("date")) not in ce["body"] or str(aisle).upper() not in ce["body"]:
+            errs.append(f"{cid}: archive clue {clue} must be a visible item of another role whose body shows the aisle (in capitals), date and box")
     for h in hidden:
         if h not in unlocked_by: errs.append(f"{cid}: hidden item {h} can never be unlocked")
     for g in digs:  # every dig reachable (no cycles, chain ends at an open dig)
@@ -232,6 +256,12 @@ for f in sorted(glob.glob(os.path.join(src,"case_*.json"))):
             L.append(f"- {fd['cam']} {fd['place']} ({fd['scene']}): " + "; ".join(f"{cc['cast'][t['who']]['look']} {t['from']}-{t['to']}" for t in fd["tracks"]) + "  ")
         lk = cc["locker"]
         L += [f"- Evidence locker: code **{lk['code']}**, printed on {lk['clue']} ({ev[lk['clue']]['title']}, {ROLES[ev[lk['clue']]['role']]}) · unlocks → {lk['unlocks']} ({ev[lk['unlocks']]['title']})", ""]
+    ar = c.get("archive")
+    if ar:
+        shelf = ["bottom (Jan to Apr)", "middle (May to Aug)", "top (Sep to Dec, needs the ladder)"][archive_shelf(ar["date"])]
+        L += ["## Records Archive (any role cranks open an aisle, picks a shelf, then a box; wrong box locks 3 s, 1 in 3 wrong boxes is a misfiled gag)", "",
+              f"**Clue:** {ar['clue']} ({ev[ar['clue']]['title']}, {ROLES[ev[ar['clue']]['role']]}) · aisle **{ar['aisle'].title()}** · filed {ar['date']} → shelf **{shelf}** · boxes: "
+              + " / ".join(("**%s** ✔" % b) if b == ar["box"] else b for b in ar["boxes"]) + f" · unlocks → {ar['unlocks']} ({ev[ar['unlocks']]['title']})", ""]
     L += ["## Phone tip-offs (whoever answers hears one)", ""] + [f"- \"{t}\"" for t in c["phone_tips"]]
     L += ["", "---", "", "## GM answer key (do not show players)", "",
           f"**Solution:** {sus[s['who']]['name']} · {next(m['label'] for m in c['methods'] if m['id']==s['how'])} · {next(m['label'] for m in c['motives'] if m['id']==s['why'])}", "", s["explanation"], "",

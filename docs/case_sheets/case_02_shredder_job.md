@@ -31,7 +31,7 @@ Papyrus & Sons Paper Co. is $48,000 short ahead of Friday's audit. Last night so
 **Suspect Files**
 
 - **[E01] Statement: Linda Crane**  
-  I left at 17:30. Last week I found a payroll name I didn't recognize, Gus Tavish, and I told Doug. He said he'd 'look into it'.
+  I left at 17:30. Last week I found a payroll name I didn't recognize, Gus Tavish, and I told Doug. He said he'd 'look into it'. HR told me his new-hire forms went to the Records Archive: FINANCIAL, filed 3 Feb, box F-12.
 - **[E02] Statement: Theo Marsh**  
   I worked late making sales calls until 9 p.m. Very dedicated. Ask anyone. Don't ask anyone at a casino.
 - **[E03] Statement: Doug Pruitt**  
@@ -138,6 +138,8 @@ Papyrus & Sons Paper Co. is $48,000 short ahead of Friday's audit. Last night so
   Food truck 'GUS'S DOGS'. Registered owner: Douglas Pruitt, 14 Elm Street. Insurance listed under 'side business'.
 - **[E28] Locker: G. Tavish bank card** · *hidden until unlocked by cctv locker*  
   Bagged in the CCTV evidence locker (lost and found): a debit card in the name G. TAVISH. The PIN is written on the back. In green gel ink.
+- **[E29] Archive: payroll setup, G. Tavish** · *hidden until unlocked by archive*  
+  Payroll setup form for 'Gus Tavish', filed 3 Feb. Direct deposit to account #8812. Emergency contact: Doug Pruitt. Relationship: 'cousin? friend. Colleague. Just put friend.' Approved: D.P., in green gel ink.
 
 **Camera and Keycard Logs**
 
@@ -258,6 +260,10 @@ Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on
 - CAM 03 Accounting (room): short sleeves, green pen, mustache 19:12-19:30; cleaning crew, cart 19:36-19:50  
 - Evidence locker: code **582**, printed on E14 (Scene photo: accounting office, Field Investigator) · unlocks → E28 (Locker: G. Tavish bank card)
 
+## Records Archive (any role cranks open an aisle, picks a shelf, then a box; wrong box locks 3 s, 1 in 3 wrong boxes is a misfiled gag)
+
+**Clue:** E01 (Statement: Linda Crane, Lead Investigator) · aisle **Financial** · filed 3 Feb → shelf **bottom (Jan to Apr)** · boxes: F-11 / **F-12** ✔ / F-15 · unlocks → E29 (Archive: payroll setup, G. Tavish)
+
 ## Phone tip-offs (whoever answers hears one)
 
 - "Hi, this is the Elm Street mail carrier. I keep delivering bank letters for a 'Gus Tavish' to the Pruitt house. Nobody named Gus lives there. There's a dog named Gus, though."
@@ -287,6 +293,7 @@ Doug Pruitt invented employee 'Gus Tavish', paid him $4,000 a month for a year i
 
 **Designed handoffs (information that only makes sense when two roles talk)**
 
+- Lead Investigator → Intelligence Analyst: Linda's statement names the Archive box for Gus Tavish's forms; the payroll setup form lands with the Intel.
 - Intelligence Analyst → Lead Investigator: Badge 203 means nothing until Lead says it's Doug's.
 - Intelligence Analyst → Field Investigator: The Tavish account's address only matters once Field reads 14 Elm St = Pruitt residence.
 - Forensic Analyst → Field Investigator: Green ink on the approval plus the green pen in the scene photo.

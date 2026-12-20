@@ -79,7 +79,14 @@ func host_may_open(player: Player) -> bool:
 func host_viewers() -> Array:
 	var out: Array = []
 	var d := _director()
-	if d == null or role.is_empty():
+	if d == null:
+		return out
+	if id == "archive":  # P13-01 (Josh): until role 5 exists, any role can use the Archive. Still never ghosts.
+		for peer: int in d.roles:
+			if not (d.roles[peer] as Array).is_empty() and not d.is_ghost(peer):
+				out.append(peer)
+		return out
+	if role.is_empty():
 		return out
 	for peer: int in d.roles:
 		if role in (d.roles[peer] as Array) and not d.is_ghost(peer):
@@ -104,6 +111,11 @@ func _director() -> Director:
 
 
 # --- queries --------------------------------------------------------------------
+
+## Inner face of the -Z side wall (the Archive shares the CCTV room's wall, 0.2 m further in).
+func _minus_z_face() -> float:
+	return -WIDTH / 2 + (WALL_T if id == "archive" else 0.0)
+
 
 func contains_point(world: Vector3) -> bool:
 	var p := to_local(world)
@@ -149,13 +161,15 @@ func _build_shell() -> void:
 	var far_x := HALF_WALL + DEPTH + HALF_WALL
 	_two_tone("FarWall", Vector3(WALL_T, 0, WIDTH + WALL_T * 2), Vector3(far_x, 0, 0))
 	for s: float in [-1.0, 1.0]:
+		if s < 0.0 and id == "archive":
+			continue  # P13: the CCTV room's +Z wall is this room's -Z wall (the doors are only 5 m apart)
 		_two_tone("SideWall%d" % int(s), Vector3(DEPTH + WALL_T, 0, WALL_T), Vector3(HALF_WALL + (DEPTH + WALL_T) / 2, 0, s * (WIDTH / 2 + HALF_WALL)))
 	# Baseboards inside the room.
 	var bb := Node3D.new()
 	bb.name = "Baseboards"
 	add_child(bb)
 	for b: Array in [[Vector3(0.03, 0.1, WIDTH), Vector3(HALF_WALL + DEPTH - 0.015, 0.05, 0)],
-			[Vector3(DEPTH, 0.1, 0.03), Vector3(cx, 0.05, -WIDTH / 2 + 0.015)], [Vector3(DEPTH, 0.1, 0.03), Vector3(cx, 0.05, WIDTH / 2 - 0.015)]]:
+			[Vector3(DEPTH, 0.1, 0.03), Vector3(cx, 0.05, _minus_z_face() + 0.015)], [Vector3(DEPTH, 0.1, 0.03), Vector3(cx, 0.05, WIDTH / 2 - 0.015)]]:
 		bb.add_child(_mesh(b[0], b[1], Palette.mat("darkwood")))
 	for n: Node in find_children("*", "MeshInstance3D", true, false):
 		(n as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -272,7 +286,7 @@ func _build_kit() -> void:
 	dressing.add_child(cam)
 	# Crest poster on the -Z side wall.
 	var poster := Toon.model("PROP_CrestPoster", 0.006)
-	poster.position = Vector3(HALF_WALL + 2.0, 1.15, -WIDTH / 2 + 0.03)
+	poster.position = Vector3(HALF_WALL + 2.0, 1.15, _minus_z_face() + 0.03)
 	dressing.add_child(poster)
 	var slogan := Label3D.new()
 	slogan.text = "NOBODY KNOWS\n%s" % title
@@ -284,7 +298,7 @@ func _build_kit() -> void:
 	poster.add_child(slogan)
 	# Plant in the far corner, mug and evidence tent for the reference look.
 	var plant := Toon.model("PROP_PlantFloor")
-	plant.position = Vector3(far - 0.35, 0, -WIDTH / 2 + 0.35)
+	plant.position = Vector3(far - 0.35, 0, _minus_z_face() + 0.35)
 	dressing.add_child(plant)
 	# Big room name on the far wall.
 	var name_l := Label3D.new()
@@ -309,6 +323,9 @@ func _build_feature() -> void:
 		return
 	if id == "cctv":
 		_build_cctv()
+		return
+	if id == "archive":
+		_build_archive()
 		return
 	var cx := HALF_WALL + DEPTH / 2
 	var table := _static_prop("PROP_MetalTable", Vector3(cx + 0.4, 0, -0.2), PI / 2, Vector3(0.8, 0.76, 1.4))
@@ -593,9 +610,9 @@ func _refresh_monitor() -> void:
 
 # --- Phase 12: CCTV Room ----------------------------------------------------------------
 
-## The +Z wall's inner face. The Archive next door is only 5 m from the CCTV door, so its side wall pokes 0.2 m
-## into this room: everything on this wall sits in front of that.
-const CCTV_WALL_Z: float = WIDTH / 2 - HALF_WALL * 2
+## The +Z wall's inner face. The Archive next door is only 5 m from the CCTV door, so the two rooms share this wall
+## (P13: the Archive builds no -Z wall of its own).
+const CCTV_WALL_Z: float = WIDTH / 2
 const CCTV_DESK: Vector3 = Vector3(3.2, 0, CCTV_WALL_Z - 0.42)
 const CCTV_LOCKER: Vector3 = Vector3(4.3, 0, -WIDTH / 2 + 0.3)
 const WALL_PLAY_SPEED: float = 1.0  # tape minutes per second on the wall while nobody scrubs
@@ -793,6 +810,239 @@ func _tick_wall(delta: float) -> void:
 		cc.local_time = w0 if t > w1 or t < w0 else t
 	for i: int in 3:
 		wall_feeds[i].set_time(cc.local_time)
+
+
+# --- Phase 13: Records Archive ------------------------------------------------------------
+
+## P13-02 layout (local frame): 4 carriages of mobile shelving run away from the door (along +X) against the shared
+## -Z wall. Carriage 0 is fixed; the other 3 roll on rails, so exactly one of the 3 aisles between them is open
+## (Archive.open_aisle). A jammed aisle stays half open for 3 s with someone squeezed inside.
+const STACK_X0: float = 2.6  # the aisle mouths (crank wheels) face the door
+const STACK_LEN: float = 2.6
+const CAR_D: float = 0.5
+const AISLE_W: float = 0.9
+const JAM_W: float = 0.5
+const STACK_Z0: float = -WIDTH / 2 + WALL_T + 0.05
+const LADDER_X: float = 3.8
+const SHELF_BOARDS: Array[float] = [0.1, 0.58, 1.06, 1.54, 2.02]  # PROP_MobileShelf board heights
+const ARCHIVE_DESK: Vector3 = Vector3(1.75, 0, 1.75)
+const MOBILE_SHELF_OFFSET: float = 0.105  # the glb's origin is its bounding-box centre, crank wheel included
+var carriages: Array[ArchiveStackFixture] = []
+var ladder: RollingLadderFixture
+var ladder_top: Marker3D
+var _found_label: Label3D
+var _shown_aisle: int = -2
+var _shown_jam: int = -2
+
+
+static func carriage_centers(aisle: int, jam: int) -> Array[float]:
+	var out: Array[float] = []
+	var z := STACK_Z0
+	for i: int in 4:
+		if i > 0:
+			z += AISLE_W if i - 1 == aisle else (JAM_W if i - 1 == jam else 0.0)
+		out.append(z + CAR_D / 2)
+		z += CAR_D
+	return out
+
+
+static func aisle_center(aisle: int, jam: int) -> float:
+	var cs := carriage_centers(aisle, jam)
+	return (cs[aisle] + cs[aisle + 1]) / 2
+
+
+func _archive() -> Archive:
+	var office := get_tree().get_first_node_in_group("office")
+	return office.get_node_or_null("Archive") as Archive if office else null
+
+
+## Is this world point inside aisle `aisle` as the stacks stand right now?
+func in_aisle(world: Vector3, aisle: int) -> bool:
+	var a := _archive()
+	if a == null:
+		return false
+	var cs := carriage_centers(a.open_aisle, a.jam_aisle)
+	var lo := cs[aisle] + CAR_D / 2
+	var hi := cs[aisle + 1] - CAR_D / 2
+	var p := to_local(world)
+	return hi - lo > 0.3 and p.x > STACK_X0 - 0.05 and p.x < STACK_X0 + STACK_LEN and p.z > lo - 0.05 and p.z < hi + 0.05
+
+
+## Where a squeezed player (or someone climbing down) lands: just outside the aisle's mouth.
+func aisle_mouth(aisle: int) -> Vector3:
+	return to_global(Vector3(STACK_X0 - 0.6, 0.05, aisle_center(aisle, -1)))
+
+
+func _build_archive() -> void:
+	## P13-02 room set (art list B04): mobile shelving loaded with archive boxes and labelled aisles (Financial
+	## Records, Personnel Records, Witness Statements, plus a fixed Case Files bay), a rolling library ladder, filing
+	## cabinets, a box cart, a reading desk with an arm lamp, wire file basket, pen cup, mug and case folder, and the
+	## "RECORD ARCHIVES / Preserve. Protect. Solve." crest poster.
+	var heads: Array[String] = ["FINANCIAL", "PERSONNEL", "WITNESS", "CASE FILES"]
+	for i: int in 4:
+		var c := ArchiveStackFixture.new()
+		c.name = "Stack%d" % i
+		c.index = i
+		c.position = Vector3(STACK_X0 + STACK_LEN / 2, 0, carriage_centers(1, -1)[i])
+		var col := CollisionShape3D.new()
+		var sh := BoxShape3D.new()
+		sh.size = Vector3(STACK_LEN, 2.45, CAR_D)
+		col.shape = sh
+		col.position.y = 1.225
+		c.add_child(col)
+		var m := Toon.model("PROP_MobileShelf", 0.006)
+		m.rotation.y = PI  # crank wheel toward the door
+		m.position.x = -MOBILE_SHELF_OFFSET  # the glb's origin sits 0.105 m off the shelf body (crank wheel)
+		c.add_child(m)
+		var tag := Label3D.new()  # end-panel tag, facing the door: which aisle is on its right
+		tag.text = heads[i] + ("" if i == 3 else "\n→")
+		tag.font_size = 40
+		tag.pixel_size = 0.0028
+		tag.modulate = Palette.COLORS["charcoal"]
+		tag.outline_size = 0
+		tag.position = Vector3(-STACK_LEN / 2 - 0.045, 1.82, 0)
+		tag.rotation.y = -PI / 2
+		c.add_child(tag)
+		# Inside the aisles: a header along the top and the filing dates on the shelf lips.
+		for side: float in [-1.0, 1.0]:
+			var aisle := i if side > 0.0 else i - 1
+			if aisle < 0 or aisle > 2:
+				continue
+			var head := Label3D.new()
+			head.text = Archive.AISLE_NAMES[aisle]
+			head.font_size = 64
+			head.pixel_size = 0.0035
+			head.modulate = Palette.COLORS["charcoal"]
+			head.outline_size = 0
+			head.position = Vector3(-0.2, 2.56, side * (CAR_D / 2 - 0.008))
+			head.rotation.y = 0.0 if side > 0.0 else PI
+			c.add_child(head)
+			var plate := _mesh(Vector3(1.6, 0.17, 0.01), Vector3(-0.2, 2.56, side * (CAR_D / 2 - 0.014)), Palette.mat("offwhite"))
+			plate.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			c.add_child(plate)
+			for k: int in 3:
+				var lip := Label3D.new()
+				lip.text = Archive.SHELVES[k]
+				lip.font_size = 36
+				lip.pixel_size = 0.0022
+				lip.modulate = Palette.COLORS["black"]
+				lip.outline_size = 0
+				lip.position = Vector3(-0.9, SHELF_BOARDS[[0, 2, 4][k]] + 0.0, side * (CAR_D / 2 + 0.014))
+				lip.rotation.y = 0.0 if side > 0.0 else PI
+				c.add_child(lip)
+		dressing.add_child(c)
+		carriages.append(c)
+	# Floor rails the carriages roll on.
+	for x: float in [STACK_X0 + 0.3, STACK_X0 + STACK_LEN - 0.3]:
+		var rail := _mesh(Vector3(0.06, 0.012, 3.5), Vector3(x, 0.006, STACK_Z0 + 1.75), Palette.mat("steel"))
+		rail.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		dressing.add_child(rail)
+	# P13-04: the rolling ladder, climbed from the aisle mouth side; its rider stands on the platform.
+	ladder = RollingLadderFixture.new()
+	ladder.name = "RollingLadder"
+	ladder.position = Vector3(LADDER_X, 0, aisle_center(1, -1))
+	ladder.rotation.y = -PI / 2  # the glb's climbing side (+Z) faces the door (-X)
+	var lcol := CollisionShape3D.new()
+	var lsh := BoxShape3D.new()
+	lsh.size = Vector3(0.6, 1.96, 0.82)
+	lcol.shape = lsh
+	lcol.position.y = 0.98
+	ladder.add_child(lcol)
+	ladder.add_child(Toon.model("PROP_RollingLadder", 0.006))
+	ladder_top = Marker3D.new()
+	ladder_top.name = "Top"
+	ladder_top.position = Vector3(0, 0.93, 0.0)  # the 4th tread: eyes level with the top shelf
+	ladder.add_child(ladder_top)
+	dressing.add_child(ladder)
+	# Reading desk with the arm lamp, near the door like the reference.
+	var d := ARCHIVE_DESK
+	_static_prop("PROP_MetalTable", d, 0.0, Vector3(1.4, 0.76, 0.8))
+	for it: Array in [["PROP_DeskLamp", Vector3(0.5, 0, -0.18), 0.6], ["PROP_WireBasket", Vector3(0.1, 0, -0.12), 0.05],
+			["PROP_PenCup", Vector3(0.45, 0, 0.2), 0.0], ["PROP_Mug", Vector3(-0.3, 0, -0.2), 0.4],
+			["PROP_CaseFolder", Vector3(-0.15, 0, 0.12), -0.25], ["PROP_FolderStack", Vector3(-0.55, 0, 0.15), 0.1]]:
+		var m2 := Toon.model(it[0], 0.006)
+		m2.position = d + it[1] + Vector3(0, 0.76, 0)
+		m2.rotation.y = it[2]
+		dressing.add_child(m2)
+	var chair := Toon.model("PROP_OfficeChair", 0.006)
+	chair.position = d + Vector3(0.1, 0, -0.75)
+	chair.rotation.y = PI + 0.3
+	dressing.add_child(chair)
+	var lamp := OmniLight3D.new()  # the warm arm lamp is the hero light here
+	lamp.light_color = Color(1.0, 0.78, 0.5)
+	lamp.light_energy = 0.9
+	lamp.omni_range = 2.6
+	lamp.position = d + Vector3(0.35, 1.25, -0.2)
+	dressing.add_child(lamp)
+	_found_label = Label3D.new()
+	_found_label.text = "FILE FOUND"
+	_found_label.font_size = 48
+	_found_label.pixel_size = 0.0025
+	_found_label.modulate = Palette.COLORS["red"]
+	_found_label.outline_size = 0
+	_found_label.position = d + Vector3(-0.15, 0.775, 0.12)
+	_found_label.rotation = Vector3(-PI / 2, 0.3, 0)
+	_found_label.visible = false
+	dressing.add_child(_found_label)
+	# Filing cabinets along the +Z wall, a box cart by the shared wall.
+	for k: int in 3:
+		_static_prop("PROP_FilingCabinet", Vector3(3.4 + k * 0.56, 0, WIDTH / 2 - 0.32), PI, Vector3(0.5, 1.3, 0.6))
+	var plant := Toon.model("PROP_PlantSucculent", 0.006)
+	plant.position = Vector3(4.52, 1.3, WIDTH / 2 - 0.32)
+	dressing.add_child(plant)
+	_static_prop("PROP_BoxCart", Vector3(1.05, 0, STACK_Z0 + 0.45), 0.25, Vector3(0.9, 1.0, 0.5))
+	# "RECORD ARCHIVES" crest poster on the +Z wall by the door.
+	var crest := Toon.model("PROP_CrestPoster", 0.006)
+	crest.position = Vector3(1.0, 1.25, WIDTH / 2 - 0.03)
+	crest.rotation.y = PI
+	dressing.add_child(crest)
+	var motto := Label3D.new()
+	motto.text = "RECORD ARCHIVES\nPreserve. Protect. Solve."
+	motto.font_size = 28
+	motto.pixel_size = 0.0025
+	motto.modulate = Palette.COLORS["charcoal"]
+	motto.outline_size = 0
+	motto.position = Vector3(0, -0.02, 0.04)
+	crest.add_child(motto)
+	# A strip light over the stacks.
+	var strip := OmniLight3D.new()
+	strip.light_color = Color(0.95, 0.92, 1.0)
+	strip.light_energy = 0.45
+	strip.omni_range = 3.4
+	strip.position = Vector3(STACK_X0 + STACK_LEN / 2, 2.85, STACK_Z0 + 1.6)
+	dressing.add_child(strip)
+	var a := _archive()
+	if a:
+		a.public_changed.connect(_refresh_archive)
+		a.box_opened.connect(func(gag: bool) -> void:
+			if dressing.visible:
+				Sfx.play_at(ladder, "twang" if gag else "paper", -4.0))
+	_refresh_archive()
+
+
+func _refresh_archive() -> void:
+	var a := _archive()
+	if a == null or carriages.is_empty():
+		return
+	_found_label.visible = a.file_found and Session.state == Session.State.INVESTIGATION
+	if a.open_aisle == _shown_aisle and a.jam_aisle == _shown_jam:
+		return
+	var first := _shown_aisle == -2
+	_shown_aisle = a.open_aisle
+	_shown_jam = a.jam_aisle
+	var cs := carriage_centers(a.open_aisle, a.jam_aisle)
+	var lz := aisle_center(a.open_aisle, a.jam_aisle)
+	if first:
+		for i: int in 4:
+			carriages[i].position.z = cs[i]
+		ladder.position.z = lz
+		return
+	var tw := create_tween().set_parallel(true)
+	for i: int in 4:
+		tw.tween_property(carriages[i], "position:z", cs[i], Archive.CRANK_S).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+	tw.tween_property(ladder, "position:z", lz, Archive.CRANK_S).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+	if dressing.visible:
+		Sfx.play_at(carriages[1], "jam", -6.0, 18.0, 0.7)
 
 
 # --- helpers --------------------------------------------------------------------

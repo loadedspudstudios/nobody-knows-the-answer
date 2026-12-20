@@ -203,7 +203,8 @@ func _run_host_loop() -> void:
 		var listed: bool = sr.id in d.host_case_rooms()  # P10: every case opens the Interrogation Room
 		rooms_ok = rooms_ok and (listed or not sr.door.open) and sr.host_may_open(Player.find(get_tree(), 1)) == listed
 		for peer: int in sr.host_viewers():
-			viewers_ok = viewers_ok and sr.role in d.roles.get(peer, []) and not d.is_ghost(peer)
+			var any_role := sr.id == "archive" and not (d.roles.get(peer, []) as Array).is_empty()  # P13-01: any role
+			viewers_ok = viewers_ok and (sr.role in d.roles.get(peer, []) or any_role) and not d.is_ghost(peer)
 	_host_checks["side_rooms_locked_for_roomless_case"] = rooms_ok
 	_host_checks["room_viewers_are_role_holders"] = viewers_ok and (get_tree().get_nodes_in_group("side_rooms")[0] as SideRoom).host_viewers().size() >= 1
 	# P3B-14: hidden evidence never leaves the host until someone earns it.
@@ -269,6 +270,7 @@ func _run_host_loop() -> void:
 	await _host_interrogation_checks(inv, d)
 	await _host_forensics_checks(inv, d)
 	await _host_cctv_checks(inv, d)
+	await _host_archive_checks(inv, d)
 	# P4-09: one key link on the board (case 001: E03 contradicts E04) is worth 5 points.
 	var k1 := _pin_test(inv, 1, "E03", "", Vector2(-3.0, 0.2))
 	var k2 := _pin_test(inv, 1, "E04", "23:10", Vector2(0.0, 0.2))
@@ -594,6 +596,16 @@ func _client_interrogation(lane: int) -> void:
 	cctv.public_changed.connect(func() -> void:
 		if cctv.locker_open:
 			_lr["locker_opened_for_everyone"] = true)
+	# P13: the Archive's search screen never carries the answer, and everyone sees the file found.
+	var ar := get_tree().current_scene.get_node("Archive") as Archive
+	_lr["archive_found_for_everyone"] = false
+	_lr["archive_screen_has_no_answer"] = true
+	ar.view_changed.connect(func(v: Dictionary) -> void:
+		if v.has("answer") or v.has("box") or v.has("unlocks") or v.has("date"):
+			_lr["archive_screen_has_no_answer"] = false)
+	ar.public_changed.connect(func() -> void:
+		if ar.file_found:
+			_lr["archive_found_for_everyone"] = true)
 	if lane == 1:
 		_lr["observer_saw_tell_and_stress"] = false
 		me.global_position = Vector3(Interrogation.GLASS_X + 0.8, 0.05, Interrogation.GLASS_Z)
@@ -831,6 +843,8 @@ func _screenshot(prefix: String, args: Dictionary) -> void:
 		await _p6_shots(prefix)
 	if args.has("p12_shots"):
 		await _p12_shots(prefix, p)
+	if args.has("p13_shots"):
+		await _p13_shots(prefix, p)
 	if args.has("perf_report"):
 		await _perf_report()
 	if args.has("autotest"):
@@ -880,6 +894,66 @@ func _p6_shots(prefix: String) -> void:
 	await _p10_shots(prefix, p)
 	await _p11_shots(prefix, p)
 	await _p12_shots(prefix, p)
+	await _p13_shots(prefix, p)
+
+
+func _p13_shots(prefix: String, p: Player) -> void:
+	## Phase 13 look: the Archive from the door, down the open aisle, from the top of the ladder, a squeeze, and the
+	## search screen with a misfiled box (local only, nothing goes over the network).
+	var ar := get_tree().current_scene.get_node("Archive") as Archive
+	var room := ar.room()
+	p.request_release.rpc_id(1, Vector3.FORWARD, false)
+	room.door.host_set_open(true)
+	ar._c_public(1, -1, 0, false)
+	await _wait(1.4)
+	var mouth := room.to_local(room.aisle_mouth(1))
+	var shots: Array[Array] = [
+		["room", Vector3(0.6, 0.05, 1.9), Vector3(4.0, 1.1, -1.0)],
+		["aisle", Vector3(mouth.x + 0.1, 0.05, mouth.z), Vector3(SideRoom.STACK_X0 + 2.4, 1.3, mouth.z)],
+		["desk", Vector3(3.1, 0.05, 1.0), SideRoom.ARCHIVE_DESK + Vector3(0.0, 0.7, 0.1)],
+		["far", Vector3(5.6, 0.05, 1.5), Vector3(1.0, 1.3, -1.0)],
+	]
+	for s: Array in shots:
+		var at := room.to_global(s[1])
+		var look := room.to_global(s[2]) - (at + Vector3(0, 1.45, 0))
+		p.global_position = at
+		p.set("_yaw", atan2(-look.x, -look.z))
+		p.set("_pitch", atan2(look.y, Vector2(look.x, look.z).length()))
+		await _wait(0.7)
+		await _snap("%s_p13_%s.png" % [prefix, s[0]])
+	# From the ladder: the top shelf (SEP - DEC) at eye level.
+	ar._c_public(1, -1, multiplayer.get_unique_id(), false)
+	p.perch = room.ladder_top
+	var top := room.to_global(Vector3(SideRoom.LADDER_X + 0.5, 2.15, mouth.z + 0.45)) - (room.ladder_top.global_position + Vector3(0, 1.45, 0))
+	p.set("_yaw", atan2(-top.x, -top.z))
+	p.set("_pitch", atan2(top.y, Vector2(top.x, top.z).length()))
+	await _wait(0.7)
+	await _snap("%s_p13_ladder.png" % prefix)
+	p.perch = null
+	# A squeeze: Financial cranked open while someone stands in Personnel (aisle 1 jams half shut).
+	ar._c_public(0, 1, 0, false)
+	await _wait(1.6)
+	var at2 := room.to_global(Vector3(0.9, 0.05, 1.2))
+	var look2 := room.to_global(Vector3(SideRoom.STACK_X0 + 1.0, 1.2, -1.0)) - (at2 + Vector3(0, 1.45, 0))
+	p.global_position = at2
+	p.set("_yaw", atan2(-look2.x, -look2.z))
+	p.set("_pitch", atan2(look2.y, Vector2(look2.x, look2.z).length()))
+	await _wait(0.5)
+	await _snap("%s_p13_squeeze.png" % prefix)
+	# The search screen, with a misfiled box.
+	var c: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/cases/case_01_prize_pumpkin.json"))
+	ar._c_public(1, -1, 0, false)
+	ar._c_view({"open": true, "aisles": Archive.AISLE_NAMES.duplicate(), "shelves": Archive.SHELVES.duplicate(), "boxes": c["archive"]["boxes"],
+		"open_aisle": 1, "jammed": -1, "on_ladder": true, "found": false, "lock_s": 0.0,
+		"last": "MISFILED! Box PR-24 holds %s. Not your file." % Archive.GAGS[Archive.FAN_MAIL]})
+	var ui := get_tree().current_scene.get_node("ArchiveUI") as ArchiveUI
+	ui._shelf = 2
+	ui._build()
+	await _wait(0.3)
+	await _snap("%s_p13_search_ui.png" % prefix)
+	ui.close()
+	ar._c_view({})
+	ar._c_public(1, -1, 0, false)
 
 
 func _p12_shots(prefix: String, p: Player) -> void:
@@ -1524,6 +1598,98 @@ func _host_cctv_checks(inv: Investigation, d: Director) -> void:
 		return false).call()
 
 
+func _host_archive_checks(inv: Investigation, d: Director) -> void:
+	## Phase 13 (case 001): any role can search the Archive; cranking an aisle shut on someone squeezes them for 3 s;
+	## the top shelf needs the rolling ladder; a wrong box locks; the right box unlocks the file for the aisle's role
+	## only; the search screen never goes to anyone but role holders, and the answer never leaves the host.
+	## Remote players are moved on the host only for the length of one call (their own peer owns their position).
+	var ar := get_tree().current_scene.get_node("Archive") as Archive
+	var room := ar.room()
+	var me := Player.find(get_tree(), 1)
+	var home := me.global_position
+	d._deadline_ms += 15000
+	_host_checks["archive_room_open_for_case"] = room.host_may_open(me) and ar.host_available()
+	var viewers := room.host_viewers()
+	_host_checks["archive_any_role_can_search"] = viewers.size() == d.roles.size() and viewers.all(func(p: int) -> bool: return not d.is_ghost(p))
+	var spec: Dictionary = d._current["archive"]
+	var file_role: String = Archive.AISLE_ROLES[str(spec["aisle"])]
+	var other := -1  # someone who does NOT get the file, to prove any role can fetch it
+	for peer: int in d.roles:
+		if peer != 1 and not (file_role in d.roles[peer]):
+			other = peer
+	var inside := room.to_global(Vector3(1.4, 0.05, 0.6))
+	if other != -1:
+		var op := Player.find(get_tree(), other)
+		var was := op.global_position
+		ar.host_use_stacks(other)  # still in the office: ignored
+		var ignored := not ar.views_sent.has(other)
+		op.global_position = inside
+		ar.host_use_stacks(other)
+		op.global_position = was
+		_host_checks["archive_any_role_can_search"] = _host_checks["archive_any_role_can_search"] and ignored and ar.views_sent.has(other)
+	# P13-04: squeeze. The host stands in the open aisle and cranks another one open (a remote victim would get
+	# popped into the Archive on its own screen, which would upset that client's own checks).
+	me.global_position = inside
+	await _wait(0.1)
+	ar.host_crank(1, 1)
+	me.global_position = room.to_global(Vector3(SideRoom.STACK_X0 + 0.8, 0.05, SideRoom.aisle_center(1, -1)))
+	await _wait(0.1)
+	ar.host_crank(1, 0)
+	var victim := 1
+	_host_checks["archive_crank_squeezes"] = ar.open_aisle == 0 and ar.jam_aisle == 1 and victim in ar.last_squeezed
+	await _wait(Archive.STUCK_S + 0.4)
+	_host_checks["archive_squeeze_lets_go"] = ar.jam_aisle == -1
+	me.global_position = inside
+	await _wait(0.1)
+	var aisle := Archive.AISLES.find(str(spec["aisle"]))
+	var shelf := Archive.shelf_of(str(spec["date"]))
+	var right := (spec["boxes"] as Array).find(spec["box"])
+	ar.host_crank(1, aisle)
+	if shelf == Archive.TOP_SHELF:
+		ar.host_pick(1, aisle, shelf, right)
+		_host_checks["archive_top_shelf_needs_ladder"] = not ar.file_found and str(ar._last.get(1, "")).contains("ladder")
+		ar.host_ladder(1)
+		await _wait(0.3)
+		_host_checks["archive_ladder_ride"] = ar.ladder_peer == 1 and me.perch == room.ladder_top
+	ar.host_pick(1, (aisle + 1) % 3, shelf, right)  # a shut aisle: refused, no lock
+	ar.host_pick(1, aisle, shelf, (right + 1) % 3)  # wrong box: locks
+	ar.host_pick(1, aisle, shelf, right)  # still locked: ignored
+	_host_checks["archive_wrong_box_locks"] = not ar.file_found and ar.picks_seen == 1
+	await _wait(Archive.WRONG_LOCK_S * d.lab_scale() + 0.3)
+	ar.host_pick(1, aisle, shelf, right)
+	await _wait(0.3)
+	var eid := str(spec["unlocks"])
+	var only_role := ar.file_found and eid in inv.unlocked_ids()
+	for peer: int in inv.sent_ids:
+		if eid in (inv.sent_ids[peer] as Array):
+			only_role = only_role and file_role in d.roles.get(peer, [])
+	for peer: int in d.roles:
+		if file_role in d.roles[peer]:
+			only_role = only_role and (inv.sent_ids.get(peer, []) as Array).has(eid)
+	_host_checks["archive_unlocks_for_aisle_role_only"] = only_role
+	var gags := 0
+	for a: int in 3:
+		for sh: int in 3:
+			for b: int in 3:
+				gags += 1 if absi(hash([ar._gag_seed, a, sh, b])) % 3 == 0 else 0
+	_host_checks["archive_has_misfiled_gags"] = gags > 0
+	if ar.ladder_peer == 1:
+		ar.host_ladder(1)
+		await _wait(0.3)
+	_host_checks["archive_ladder_climb_down"] = ar.ladder_peer == 0 and me.perch == null
+	var views_ok := not ar.views_sent.is_empty()
+	for peer: int in ar.views_sent:
+		views_ok = views_ok and peer in viewers
+	_host_checks["archive_screen_only_to_role_holders"] = views_ok
+	_host_checks["archive_clue_is_other_roles_item"] = (func() -> bool:
+		for e: Dictionary in d._current["evidence"]:
+			if e["id"] == spec["clue"]:
+				return e["role"] != file_role and str(e["body"]).contains(str(spec["box"])) and str(e["body"]).contains(str(spec["date"]))
+		return false).call()
+	me.global_position = home
+	await _wait(0.2)
+
+
 func _host_ghost_checks(inv: Investigation, d: Director) -> void:
 	_log("ghost window")  # the test script starts a late joiner when it sees this line
 	var t := 0.0
@@ -1542,6 +1708,14 @@ func _host_ghost_checks(inv: Investigation, d: Director) -> void:
 	await _wait(1.5)
 	_host_checks["sheets_filtered_for_ghost"] = Sheet._ghost_now(d, ghost) and not get_tree().get_nodes_in_group("sheets").is_empty()
 	_host_checks["ghost_got_no_evidence"] = not inv.sent_ids.has(ghost)
+	var ar := get_tree().current_scene.get_node("Archive") as Archive
+	var gp := Player.find(get_tree(), ghost)
+	if gp:
+		var was := gp.global_position
+		gp.global_position = ar.room().to_global(Vector3(1.4, 0.05, 0.6))
+		ar.host_use_stacks(ghost)  # P13: ghosts can't search the Archive
+		gp.global_position = was
+	_host_checks["ghost_got_no_archive_screen"] = not ar.views_sent.has(ghost)
 	var board := inv.board_node()
 	_host_checks["ghost_cannot_touch_board"] = board.host_note(ghost, "", Vector2.ZERO, "boo") == ""
 	t = 0.0

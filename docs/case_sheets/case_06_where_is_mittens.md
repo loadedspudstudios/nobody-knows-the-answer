@@ -128,7 +128,7 @@ Mittens, an orange tabby of considerable size and zero loyalty, has vanished fro
 - **[E06] Kev's Pet Finders ledger (from piggy bank)**  
   Garcia dog: FOUND! +$40  
   Pemberton parrot: FOUND! +$25  
-  Mittens: $50 pending (written in crayon, dated Saturday 07:50)
+  Mittens: $50 pending (written in crayon, dated Saturday 07:50) Stapled to the back: a Neighborhood Watch slip. 'All lost-pet reports are kept in the Records Archive: WITNESS STATEMENTS, filed 30 Sep, box W-19.'
 - **[E07] Pet store receipts: B. Kowalski**  
   Every week: 40 cans of Gourmet Salmon Supreme cat food. Barb does not own a cat.
 - **[E17] Warrant: Copy Cat Print Shop order** · 08:10 · *hidden until unlocked by D4#1*  
@@ -188,6 +188,8 @@ Mittens, an orange tabby of considerable size and zero loyalty, has vanished fro
   Mittens sleeps on Mr. Trout's car every morning. Mr. Trout yells 'SHOO' but she does not shoo. Also Miss Barb gives her fish when Mom isn't looking.
 - **[E23] Witness follow-up: Mrs. Ono** · 09:15 · *hidden until unlocked by D12#1*  
   He didn't come from the paper depot. He came from the Pham backyard, pulling an empty wagon, with a can opener on a string around his neck like a medal.
+- **[E30] Archive: lost-pet reports** · *hidden until unlocked by archive*  
+  Neighborhood Watch lost-pet reports, filed 30 Sep. Garcia dog: lost Tuesday on paper route 3, found Wednesday by Kev's Pet Finders. Pemberton parrot: lost Monday on paper route 3, found Tuesday by Kev's Pet Finders. Watch captain's note: 'Suspicious? He's nine.'
 
 **Scene Photos**
 
@@ -262,6 +264,10 @@ Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on
 - CAM 03 Pham driveway (lot): giant bike helmet, lanyard 07:48-07:55  
 - Evidence locker: code **628**, printed on E10 (Red wagon (Pham driveway), Forensic Analyst) · unlocks → E29 (Locker: corner store receipt)
 
+## Records Archive (any role cranks open an aisle, picks a shelf, then a box; wrong box locks 3 s, 1 in 3 wrong boxes is a misfiled gag)
+
+**Clue:** E06 (Kev's Pet Finders ledger (from piggy bank), Intelligence Analyst) · aisle **Witness** · filed 30 Sep → shelf **top (Sep to Dec, needs the ladder)** · boxes: W-16 / **W-19** ✔ / W-22 · unlocks → E30 (Archive: lost-pet reports)
+
 ## Phone tip-offs (whoever answers hears one)
 
 - "Hello? This is Barb. I may have been feeding Mittens. Daily. Twice. But I haven't seen her since Friday, and I'm worried sick, and I have 40 cans of salmon and nobody to give them to."
@@ -292,6 +298,7 @@ Kev's Pet Finders has a 100% success rate because Kevin hides the pets first. At
 
 **Designed handoffs (information that only makes sense when two roles talk)**
 
+- Intelligence Analyst → Field Investigator: Kev's ledger has a Watch slip naming an Archive box; the lost-pet reports land with the Field.
 - Intelligence Analyst → Forensic Analyst: The meowing red wagon on camera matches the furry wagon Forensic is examining.
 - Intelligence Analyst → Lead Investigator: The ledger's '$50 pending' at 07:50 only lands once Lead reads Kevin's 'Who's Mittens?'.
 - Field Investigator → Intelligence Analyst: Mrs. Ono's late paper plus the 07:38 car leaving explains the window: Dennis was at the car wash, not the cat.
