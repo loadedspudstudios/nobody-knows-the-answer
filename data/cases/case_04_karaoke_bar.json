@@ -59,7 +59,8 @@
     { "id": "E22", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness follow-up: Gary, regular", "hidden": true, "body": "Didn't see a face. But someone in red came out of the office door, fiddled at the tea station, and went back. When Dean got his tea he said 'thanks, boss'.", "timestamp": "21:58" },
     { "id": "E23", "role": "field", "tool": "scene_photos", "kind": "photo", "title": "Enhanced: office monitor", "hidden": true, "body": "ENHANCED. A printout taped to the office monitor: 'Common houseplants: OLEANDER - very toxic - one spoonful'. The last line is highlighted twice." },
     { "id": "E24", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Kyle Brennan (rattled)", "hidden": true, "body": "I wasn't in the bathroom. I was in the hallway practising my high notes. Around 21:58 someone in a red cardigan came out of the office, fiddled at the tea station, and went straight back in. I didn't say anything. I was on vocal rest." },
-    { "id": "E25", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Mei Lin (rattled)", "hidden": true, "body": "I lied. We talked last week. He wanted to get back together and I said no. But I didn't make his tea tonight. The boss did. She made a point of it. She never makes anything." }
+    { "id": "E25", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Mei Lin (rattled)", "hidden": true, "body": "I lied. We talked last week. He wanted to get back together and I said no. But I didn't make his tea tonight. The boss did. She made a point of it. She never makes anything." },
+    { "id": "E26", "role": "forensic", "tool": "lab_request", "kind": "record", "title": "Lab sequence: honey spoon", "hidden": true, "body": "The spoon carries freshly cut oleander and one red wool fibre stuck in the honey. The leaf edges match cut stems on a potted plant, not anything stocked behind the bar." }
   ],
   "contradictions": [
     { "a": "E01", "b": "E04", "kind": "lie", "note": "Rhonda says she never went behind the bar; the camera shows a red cardigan at the tea station (needs DJ Lance's statement to tie the cardigan to Rhonda)." },
@@ -166,7 +167,7 @@
         { "label": "Bar → stage", "reply": "Walk 15 seconds. Plenty of time to grab the mugs at 22:16." }
       ] }
   ],
-  "rooms": ["interrogation"],
+  "rooms": ["interrogation", "forensics"],
   "interrogation": {
     "questions": [
       ["Where were you at 21:58?", "Did you go behind the bar tonight?", "What were you doing during Dean's song?"],
@@ -193,5 +194,13 @@
         {"sore": 2, "tell": "Her tattooed arms cross whenever Dean comes up.", "lie": "Haven't talked in months. Months and months. Basically years.", "calm": "I get paid either way. Not much, but either way."}
       ] }
     }
+  },
+  "forensics_lab": {
+    "sample": "Residue on the honey spoon",
+    "microscope": {"prompt": "Under the lens: long, narrow green leaf fragments, crushed into honey. Which reference matches?", "options": ["Mint leaf", "Oleander leaf", "Black tea leaf"], "answer": 1},
+    "uv": {"prompt": "Sweep the UV lamp over the tea station. Swab what the tea-maker touched.", "spots": [{"label": "Lemon juice drips (faint)", "pos": [0.22, 0.35]}, {"label": "Honey jar lid, smudged (glows yellow)", "pos": [0.55, 0.68]}, {"label": "Karaoke song list (glows from old drinks)", "pos": [0.8, 0.3]}], "answer": 1},
+    "reagents": {"prompt": "Wall chart: 'Filter before you extract. The test strip always goes at the end.'", "options": ["Extract", "Filter", "Test strip"], "order": [1, 0, 2]},
+    "readout": "NERIUM OLEANDER",
+    "unlocks": "E26"
   }
 }

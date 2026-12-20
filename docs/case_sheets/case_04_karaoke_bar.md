@@ -93,6 +93,8 @@ Dean 'The Voice' Castellano, six-time karaoke champion of The Mic Drop, collapse
   Honey contains oleander leaf extract, a lethal cardiac poison. Dose consistent with one spoonful.
 - **[E19] Lab result: office scissors** · *hidden until unlocked by D7#1*  
   Plant sap on the blades is oleander. Fresh. The leaves were cut within two hours of the collapse.
+- **[E26] Lab sequence: honey spoon** · *hidden until unlocked by forensics lab*  
+  The spoon carries freshly cut oleander and one red wool fibre stuck in the honey. The leaf edges match cut stems on a potted plant, not anything stocked behind the bar.
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
@@ -233,6 +235,13 @@ Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on
   lie: "I made all the drinks. Probably. Everyone's. Look, it was busy." · calm: "I wash mugs all night. Washing mugs is the whole job."  
 - Round 3: sore = "How did you really feel about Dean?" · tell: _Her tattooed arms cross whenever Dean comes up._  
   lie: "Haven't talked in months. Months and months. Basically years." · calm: "I get paid either way. Not much, but either way."  
+
+## Forensics Lab (Forensic runs one sample per case; wrong pick locks 10 s, wrong reagent order foams over for 20 s)
+
+**Sample:** Residue on the honey spoon · unlocks → E26 (Lab sequence: honey spoon) · monitor: Match 87.4% · NERIUM OLEANDER  
+1. Microscope: _Under the lens: long, narrow green leaf fragments, crushed into honey. Which reference matches?_ Mint leaf / **Oleander leaf** ✔ / Black tea leaf  
+2. UV sweep: _Sweep the UV lamp over the tea station. Swab what the tea-maker touched._ Lemon juice drips (faint) / **Honey jar lid, smudged (glows yellow)** ✔ / Karaoke song list (glows from old drinks)  
+3. Reagents: _Wall chart: 'Filter before you extract. The test strip always goes at the end.'_ Order: Filter → Extract → Test strip
 
 ## Phone tip-offs (whoever answers hears one)
 

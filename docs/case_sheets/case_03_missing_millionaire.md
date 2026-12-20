@@ -95,6 +95,8 @@ Eccentric shipping millionaire Reginald Vanderhoff vanished from his own 70th bi
   Black volcanic sand. Only one beach within 20 miles has it: Gull Island.
 - **[E20] Lab result: Percy's wet trousers** · *hidden until unlocked by D7#2*  
   Seawater with black volcanic sand from Gull Island. Not punch. The lab tasted it to be sure. They regret this.
+- **[E27] Lab sequence: boathouse floor** · *hidden until unlocked by forensics lab*  
+  Boat-shoe prints in Gull Island sand run from the dock to the boathouse and back, worn without socks. Of the three suspects, only one came to the party in boat shoes.
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
@@ -238,6 +240,13 @@ Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on
   lie: "The boathouse key is where it always is. I assume. I haven't looked. Tonight." · calm: "Butlers do not get wet, sir. It is in the contract."  
 - Round 3: sore = "How did Reginald treat you?" · tell: _His jaw sets whenever anyone asks how Reginald treated him._  
   lie: "Mr. Vanderhoff is a fine employer. Thirty-one years. No raise. Fine employer." · calm: "I inherit nothing. I have made peace with that. Mostly."  
+
+## Forensics Lab (Forensic runs one sample per case; wrong pick locks 10 s, wrong reagent order foams over for 20 s)
+
+**Sample:** Sand from the boathouse floor · unlocks → E27 (Lab sequence: boathouse floor) · monitor: Match 87.4% · GULL ISLAND SAND  
+1. Microscope: _Under the lens: glassy black grains, sharp-edged, crusted with salt. Which reference matches?_ **Black volcanic sand, Gull Island** ✔ / White beach sand, Vanderhoff estate / Potting soil, rose garden  
+2. UV sweep: _Sweep the UV lamp over the boathouse floor. Swab the fresh trail._ Old oil stain (dull) / Spilled punch (pink glow, leading back to the bar) / **Wet boat-shoe prints (glow faint blue)** ✔  
+3. Reagents: _Lab manual: 'Wash first. Sieve last.'_ Order: Salt wash → Dry → Sieve
 
 ## Phone tip-offs (whoever answers hears one)
 

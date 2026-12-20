@@ -60,7 +60,8 @@
     { "id": "E23", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness follow-up: Tyler, valet", "hidden": true, "body": "He came up from the dock path, not the house. Sailor's knot in his tie, seaweed on his shoulder. Said it was 'punch seaweed'.", "timestamp": "23:35" },
     { "id": "E24", "role": "field", "tool": "scene_photos", "kind": "photo", "title": "Enhanced: party photo booth strip", "hidden": true, "body": "ENHANCED. Through the window behind the guests: two figures on the boathouse path at 21:14. One wears a pastel sweater. The other wears a party hat that says '70'." },
     { "id": "E25", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Cassandra Vanderhoff (rattled)", "hidden": true, "body": "I stepped out to the terrace at 21:10 to take these shoes off. From there I saw a pastel sweater heading down the dock path with Reginald and his '70' party hat. I thought it was a surprise. It was." },
-    { "id": "E26", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Mr. Higgins (rattled)", "hidden": true, "body": "My bag held three bottles of the 1961 champagne. A retirement gift, to myself. While I was in the cellar at 21:00 I heard the yacht's engine start. The Golden Goose. Nobody had asked me to ready her." }
+    { "id": "E26", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Mr. Higgins (rattled)", "hidden": true, "body": "My bag held three bottles of the 1961 champagne. A retirement gift, to myself. While I was in the cellar at 21:00 I heard the yacht's engine start. The Golden Goose. Nobody had asked me to ready her." },
+    { "id": "E27", "role": "forensic", "tool": "lab_request", "kind": "record", "title": "Lab sequence: boathouse floor", "hidden": true, "body": "Boat-shoe prints in Gull Island sand run from the dock to the boathouse and back, worn without socks. Of the three suspects, only one came to the party in boat shoes." }
   ],
   "contradictions": [
     { "a": "E01", "b": "E14", "kind": "lie", "note": "Percy says he never left; the valet saw him come in soaked at 23:35." },
@@ -167,7 +168,7 @@
         { "label": "Front gate (catering van) → Gull Island", "reply": "The catering van can't drive on water. Impossible." }
       ] }
   ],
-  "rooms": ["interrogation"],
+  "rooms": ["interrogation", "forensics"],
   "interrogation": {
     "questions": [
       ["Where were you at 21:15?", "Did you leave the ballroom tonight?", "When did you last see Reginald?"],
@@ -194,5 +195,13 @@
         {"sore": 2, "tell": "His jaw sets whenever anyone asks how Reginald treated him.", "lie": "Mr. Vanderhoff is a fine employer. Thirty-one years. No raise. Fine employer.", "calm": "I inherit nothing. I have made peace with that. Mostly."}
       ] }
     }
+  },
+  "forensics_lab": {
+    "sample": "Sand from the boathouse floor",
+    "microscope": {"prompt": "Under the lens: glassy black grains, sharp-edged, crusted with salt. Which reference matches?", "options": ["Black volcanic sand, Gull Island", "White beach sand, Vanderhoff estate", "Potting soil, rose garden"], "answer": 0},
+    "uv": {"prompt": "Sweep the UV lamp over the boathouse floor. Swab the fresh trail.", "spots": [{"label": "Old oil stain (dull)", "pos": [0.22, 0.35]}, {"label": "Spilled punch (pink glow, leading back to the bar)", "pos": [0.55, 0.68]}, {"label": "Wet boat-shoe prints (glow faint blue)", "pos": [0.8, 0.3]}], "answer": 2},
+    "reagents": {"prompt": "Lab manual: 'Wash first. Sieve last.'", "options": ["Dry", "Salt wash", "Sieve"], "order": [1, 0, 2]},
+    "readout": "GULL ISLAND SAND",
+    "unlocks": "E27"
   }
 }

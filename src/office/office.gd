@@ -45,6 +45,13 @@ func _ready() -> void:
 	var iv_ui := InterviewUI.new()
 	iv_ui.name = "InterviewUI"
 	add_child(iv_ui)
+	# Phase 11: the lab sequence and its screen.
+	var lab := ForensicsLab.new()
+	lab.name = "ForensicsLab"
+	add_child(lab)
+	var lab_ui := ForensicsUI.new()
+	lab_ui.name = "ForensicsUI"
+	add_child(lab_ui)
 	_build_environment()
 	_build_room()
 	_build_board_wall()

@@ -267,6 +267,7 @@ func _run_host_loop() -> void:
 	await _await_state(Session.State.INVESTIGATION, 6.0)
 	_host_checks["case_start_wipes_doodles"] = board.items.is_empty() and not board.doodle
 	await _host_interrogation_checks(inv, d)
+	await _host_forensics_checks(inv, d)
 	# P4-09: one key link on the board (case 001: E03 contradicts E04) is worth 5 points.
 	var k1 := _pin_test(inv, 1, "E03", "", Vector2(-3.0, 0.2))
 	var k2 := _pin_test(inv, 1, "E04", "23:10", Vector2(0.0, 0.2))
@@ -560,6 +561,19 @@ func _client_interrogation(lane: int) -> void:
 			_lr["observer_view_only_at_glass"] = false
 		if str(v.get("tell", "")) != "":
 			_lr["observer_saw_tell_and_stress"] = v.has("stress"))
+	# P11-05: only the Forensic ever gets the lab screen, and they see the readout once it's done.
+	var lab := get_tree().current_scene.get_node("ForensicsLab") as ForensicsLab
+	var d := _director()
+	var forensic: bool = Roles.FORENSIC in d.my_roles()
+	if forensic:
+		_lr["forensic_saw_lab_readout"] = false
+	else:
+		_lr["never_got_lab_screen"] = true
+	lab.view_changed.connect(func(v: Dictionary) -> void:
+		if forensic and v.get("step", "") == "done" and v.has("readout"):
+			_lr["forensic_saw_lab_readout"] = true
+		elif not forensic and not v.is_empty():
+			_lr["never_got_lab_screen"] = false)
 	if lane == 1:
 		_lr["observer_saw_tell_and_stress"] = false
 		me.global_position = Vector3(Interrogation.GLASS_X + 0.8, 0.05, Interrogation.GLASS_Z)
@@ -842,6 +856,43 @@ func _p6_shots(prefix: String) -> void:
 		await _wait(0.6)
 		await _snap("%s_p9_%s.png" % [prefix, v[0]])
 	await _p10_shots(prefix, p)
+	await _p11_shots(prefix, p)
+
+
+func _p11_shots(prefix: String, p: Player) -> void:
+	## Phase 11 look: the lab, the monitor as the Forensic sees it, the UV sweep screen and a foam-over (local only).
+	var lab := get_tree().current_scene.get_node("ForensicsLab") as ForensicsLab
+	var room: SideRoom = get_tree().get_nodes_in_group("side_rooms").filter(func(r: Node) -> bool: return (r as SideRoom).id == "forensics").front()
+	room.door.host_set_open(true)
+	lab._c_view({"open": false, "step": "done", "index": 3, "sample": "Blue fibres and goo from the dolly axle", "last": "",
+		"lock_s": 0.0, "readout": "PIE TENT TARP", "match": 87.4, "eid": "E25"})
+	await _wait(0.6)
+	var b := SideRoom.LAB_BENCH
+	var shots: Array[Array] = [["lab", Vector3(0.7, 0.05, -1.9), Vector3(4.0, 1.0, 1.0)], ["monitor", Vector3(2.2, 0.05, -0.9), Vector3(3.4, 1.75, 2.5)]]
+	for v: Array in shots:
+		var at := room.to_global(v[1])
+		var look := room.to_global(v[2]) - (at + Vector3(0, 1.6, 0))
+		p.global_position = at
+		p.set("_yaw", atan2(-look.x, -look.z))
+		p.set("_pitch", atan2(look.y, Vector2(look.x, look.z).length()))
+		await _wait(0.6)
+		if v[0] == "lab":
+			lab._c_foam()
+			await _wait(0.9)
+		await _snap("%s_p11_%s.png" % [prefix, v[0]])
+	var spec := {"open": true, "step": "uv", "index": 1, "sample": "Blue fibres and goo from the dolly axle", "lock_s": 0.0,
+		"last": "Match on the slide. Next: sweep the item under the UV lamp.", "prompt": "Sweep the UV lamp over the tarp. Swab the stain a person left.",
+		"spots": [{"label": "Bird dropping (glows a sad green)", "pos": [0.22, 0.35]}, {"label": "Handprint in pumpkin pulp (glows bright orange)", "pos": [0.55, 0.68]}, {"label": "Rain spots (barely glow)", "pos": [0.8, 0.3]}]}
+	lab._c_view(spec)
+	await _wait(0.3)
+	var ui := get_tree().current_scene.get_node("ForensicsUI") as ForensicsUI
+	var sweep: Control = ui.find_children("*", "Control", true, false).filter(func(c: Node) -> bool: return c.has_signal("swabbed")).front()
+	sweep.set("_lamp", Vector2(0.5 * sweep.size.x, 0.6 * sweep.size.y))
+	sweep.queue_redraw()
+	await _wait(0.3)
+	await _snap("%s_p11_lab_ui.png" % prefix)
+	ui.close()
+	lab._c_view({})
 
 
 func _p10_shots(prefix: String, p: Player) -> void:
@@ -1297,6 +1348,54 @@ func _host_interrogation_checks(inv: Investigation, d: Director) -> void:
 	await _wait(0.2)
 	_host_checks["transcript_costs_one_paper_once"] = int(inv.paper[Roles.LEAD]) == before - 1 and before > 0
 	me.global_position = Vector3(0, 0.05, 3.5)
+
+
+func _host_forensics_checks(inv: Investigation, d: Director) -> void:
+	## Phase 11 (case 001): the Forensic runs the 3-step lab; wrong picks lock, a wrong reagent order foams over,
+	## the finish unlocks the hidden lab item for Forensic holders only, and no one else ever gets the lab screen.
+	var lab := get_tree().current_scene.get_node("ForensicsLab") as ForensicsLab
+	var room: SideRoom = get_tree().get_nodes_in_group("side_rooms").filter(func(r: Node) -> bool: return (r as SideRoom).id == "forensics").front()
+	d._deadline_ms += 15000
+	_host_checks["forensics_lab_open_for_case"] = room.host_may_open(Player.find(get_tree(), 1)) and lab.host_available()
+	var fpeer := -1
+	var other := -1
+	for peer: int in d.roles:
+		if Roles.FORENSIC in d.roles[peer]:
+			fpeer = peer
+		elif other == -1:
+			other = peer
+	var spec: Dictionary = d._current["forensics_lab"]
+	var mans := int(spec["microscope"]["answer"])
+	if other != -1:
+		lab.host_microscope(other, mans)  # not the Forensic: ignored
+	lab.host_microscope(fpeer, (mans + 1) % 3)  # wrong: locks
+	lab.host_microscope(fpeer, mans)  # still locked: ignored
+	_host_checks["lab_wrong_pick_locks"] = lab.host_step() == 0
+	await _wait(WAIT_LAB)
+	lab.host_microscope(fpeer, mans)
+	lab.host_uv(fpeer, int(spec["uv"]["answer"]))
+	var want: Array = spec["reagents"]["order"]
+	lab.host_reagents(fpeer, [want[1], want[0], want[2]])  # foams over
+	_host_checks["lab_wrong_order_foams"] = lab.host_step() == 2
+	await _wait(WAIT_LAB * 2.0)
+	lab.host_reagents(fpeer, want)
+	await _wait(0.3)
+	var eid: String = spec["unlocks"]
+	var only_forensic := lab.host_step() == 3 and eid in inv.unlocked_ids()
+	for peer: int in inv.sent_ids:
+		if eid in (inv.sent_ids[peer] as Array):
+			only_forensic = only_forensic and Roles.FORENSIC in d.roles.get(peer, [])
+	_host_checks["lab_sequence_unlocks_for_forensic_only"] = only_forensic and (inv.sent_ids.get(fpeer, []) as Array).has(eid)
+	var views_ok := not lab.views_sent.is_empty()
+	for peer: int in lab.views_sent:
+		views_ok = views_ok and Roles.FORENSIC in d.roles.get(peer, []) and not d.is_ghost(peer)
+	_host_checks["lab_screen_only_to_forensic"] = views_ok
+	_host_checks["lab_one_sample_per_case"] = (func() -> bool:
+		lab.host_microscope(fpeer, mans)
+		return lab.host_step() == 3).call()
+
+
+const WAIT_LAB: float = 0.8  # 10 s lock x the --fast lab scale (0.05), plus slack
 
 
 func _host_ghost_checks(inv: Investigation, d: Director) -> void:

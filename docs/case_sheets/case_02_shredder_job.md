@@ -93,6 +93,8 @@ Papyrus & Sons Paper Co. is $48,000 short ahead of Friday's audit. Last night so
   Green gel ink, brand 'Executive Envy'. The supply closet log shows only one person orders this pen.
 - **[E19] Lab result: 'Gus Tavish' W-4 signature** · *hidden until unlocked by D7#1*  
   Pen pressure, slant and the loopy capital G match Doug Pruitt's signature on the office supply orders. Gus Tavish writes exactly like Doug.
+- **[E26] Lab sequence: 'Gus Tavish' W-4** · *hidden until unlocked by forensics lab*  
+  The green thumb smudge is gel ink pressed in while wet, the pen the supply closet orders for one person. The back of the form carries a desk-blotter imprint: 'OFFICE MANAGER - IN TRAY'.
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
@@ -236,6 +238,13 @@ Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on
   lie: "Gus is a real person. Good worker. Never late. Never seen. Very private." · calm: "Green is a common colour. Lots of people love green. It's nature's colour."  
 - Round 3: sore = "Got a side business?" · tell: _He licks his lips whenever food or a side business comes up._  
   lie: "Side business? I have one job. And one hot dog. For lunch. A normal amount of hot dogs." · calm: "I'm the office manager. I don't need money. I have the supply closet."  
+
+## Forensics Lab (Forensic runs one sample per case; wrong pick locks 10 s, wrong reagent order foams over for 20 s)
+
+**Sample:** Ink from the 'Gus Tavish' W-4 · unlocks → E26 (Lab sequence: 'Gus Tavish' W-4) · monitor: Match 87.4% · EXECUTIVE ENVY GREEN  
+1. Microscope: _Under the lens: glossy green gel ink, pooled in the loops. Which reference matches?_ Ballpoint, blue, office stock / Felt tip, black, from Theo's desk / **Gel, green, 'Executive Envy'** ✔  
+2. UV sweep: _Sweep the UV lamp over the W-4. Swab what the signer left behind._ **Thumb smudge in green ink (glows)** ✔ / Coffee ring (dull brown) / Correction fluid (bright white, everywhere)  
+3. Reagents: _Sticky note: 'Fixative goes on last or the ink runs. Separator is never first.'_ Order: Solvent → Separator → Fixative
 
 ## Phone tip-offs (whoever answers hears one)
 

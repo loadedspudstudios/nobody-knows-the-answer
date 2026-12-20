@@ -93,6 +93,8 @@ Mittens, an orange tabby of considerable size and zero loyalty, has vanished fro
   Orange tabby fur. Matches the fur sample the Hendersons provided from Mittens's favorite (and only permitted) cushion.
 - **[E20] Lab result: tuna can residue** · *hidden until unlocked by D7#1*  
   Tuna brand 'Captain Chunk Kids' Pack', sold only in 4-can lunchbox packs. The Pham recycling bin holds three empty ones. Nobody else on Maple Court buys them.
+- **[E27] Lab sequence: wagon handle** · *hidden until unlocked by forensics lab*  
+  The tuna smear is Captain Chunk Kids' Pack mixed with orange crayon wax. The grip marks on the handle are small: a child's hand, about nine years old.
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
@@ -240,6 +242,13 @@ Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on
   lie: "Tuna? I'm a vegetarian. Since this morning." · calm: "My backyard has tomatoes. And no cats. Usually."  
 - Round 3: sore = "Have you ever wanted a cat?" · tell: _She smiles sadly at the word 'cat'. Very sadly._  
   lie: "I'm not a cat lady. I'm a lady who has cat things. Big difference." · calm: "Rewards are vulgar. Although $50 is $50."  
+
+## Forensics Lab (Forensic runs one sample per case; wrong pick locks 10 s, wrong reagent order foams over for 20 s)
+
+**Sample:** Fur from the wagon blanket · unlocks → E27 (Lab sequence: wagon handle) · monitor: Match 87.4% · CAPTAIN CHUNK TUNA  
+1. Microscope: _Under the lens: orange tabby hairs and white crumbs. Which reference matches?_ **Mittens, orange tabby** ✔ / Golden retriever, house 3 / Barb's cardigan wool  
+2. UV sweep: _Sweep the UV lamp over the wagon. Swab the freshest stain._ **Tuna smear on the handle (glows)** ✔ / Old juice box spill (dull) / Sticker glue (faint)  
+3. Reagents: _Lab cat poster: 'Swab first. Sniff before the panel.' (Nobody knows why the lab has a cat poster.)_ Order: Swab → Sniff test → Tuna panel
 
 ## Phone tip-offs (whoever answers hears one)
 
