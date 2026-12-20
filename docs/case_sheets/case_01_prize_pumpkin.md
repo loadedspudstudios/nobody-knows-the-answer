@@ -83,7 +83,7 @@ Big Bertha, a 1,100 lb Atlantic Giant pumpkin and favorite to win the Millbrook 
 **Evidence Exam**
 
 - **[E09] Dolly found behind the food court**  
-  Hand dolly with orange pulp and seeds on the base plate. Stenciled on the handle: 'PIE TENT - DO NOT BORROW'.
+  Hand dolly with orange pulp and seeds on the base plate. Stenciled on the handle: 'PIE TENT - DO NOT BORROW'. Property tag on the handle: 'Original paperwork in the CCTV room evidence locker. Code 317.'
 - **[E17] Detail: tarp threads on the dolly** · *hidden until unlocked by D6#3*  
   Blue tarp threads caught in the dolly's axle. Same blue as the tarp the janitor saw.
 
@@ -130,6 +130,8 @@ Big Bertha, a 1,100 lb Atlantic Giant pumpkin and favorite to win the Millbrook 
   Pie-Oneer Pies rented 1 industrial pie oven for Saturday. Order note: 'big batch, very big, like 1,100 lbs big'.
 - **[E20] Pie-Oneer pre-sale ledger** · *hidden until unlocked by D10#2*  
   212 slices of 'Champion Pumpkin Pie' pre-sold at $9 each: $1,908. Delivery: Saturday, right after judging. Customer note: 'Is it really made from the winner?' Reply: 'Trust me.'
+- **[E27] Locker: party supply order slip** · *hidden until unlocked by cctv locker*  
+  Bagged in the CCTV evidence locker: a carbon-copy order slip from Millbrook Party Supply. '1 banner: CHAMPION PUMPKIN PIE. Rush job. Paid cash. Name: M. Bloom.' Dated two days before the theft.
 
 **Camera and Keycard Logs**
 
@@ -144,6 +146,8 @@ Big Bertha, a 1,100 lb Atlantic Giant pumpkin and favorite to win the Millbrook 
 - **[E19] MATCH: pass V-07 inside 23:10 to 23:55** · 23:10 · *hidden until unlocked by D8#2*  
   Pass scanner: V-07 IN at 23:10, OUT at 23:55.  
   The gates were locked at 22:00. Marty's pass spent 45 minutes inside a closed fair.
+- **[E26] CCTV: two Martys at 23:20** · 23:20 · *hidden until unlocked by cctv scrub*  
+  At 23:20 Marty is standing at stall 7 on CAM 02 and wheeling a tarp-covered dolly out of the Produce Pavilion on CAM 03. The one at the stall hasn't moved in an hour: it's his life-size cardboard 'Pie-Oneer' standee. The real Marty is the one with the pumpkin.
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
@@ -243,6 +247,14 @@ Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on
 2. UV sweep: _Sweep the UV lamp over the tarp. Swab the stain a person left._ Bird dropping (glows a sad green) / **Handprint in pumpkin pulp (glows bright orange)** ✔ / Rain spots (barely glow)  
 3. Reagents: _Manual, page 1: 'Buffer first. Dye is never last.'_ Order: Buffer → Dye → Developer
 
+## CCTV Room (Intel scrubs 3 feeds, marks the frame, names who is in two places; wrong guess locks 10 s)
+
+**Window:** 22:50 to 23:50 · marks: 23:00 / **23:20** ✔ / 23:45 · in two places: **Marty Bloom** · unlocks → E26 (CCTV: two Martys at 23:20)  
+- CAM 01 Main gate (gate): security jacket, flashlight 22:50-23:50; overalls, huge mustache 23:13-23:18  
+- CAM 02 Food court (stalls): apron, paper hat 22:50-23:50; janitor, mop 23:38-23:50  
+- CAM 03 Produce Pavilion (hall): apron, paper hat 23:12-23:31; janitor, mop 22:50-23:08  
+- Evidence locker: code **317**, printed on E09 (Dolly found behind the food court, Forensic Analyst) · unlocks → E27 (Locker: party supply order slip)
+
 ## Phone tip-offs (whoever answers hears one)
 
 - "Hi, this is Darlene Pike. Gordon was home all night snoring through game show reruns. I have never been so bored in my life."
@@ -275,3 +287,4 @@ Marty Bloom returned on his vendor pass at 23:10, wheeled Big Bertha on his pie 
 - Intelligence Analyst → Lead Investigator: Pass V-07 in the log only means something once Lead says V-07 is Marty's.
 - Field Investigator → Forensic Analyst: The tarp sighting and wheel tracks point Forensic at the dolly.
 - Intelligence Analyst → Field Investigator: The banner purchase plus the food court map puts the pumpkin at stall 7.
+- Forensic Analyst → Intelligence Analyst: The CCTV evidence locker code is on Forensic's 'Dolly found behind the food court'; Intel can't open the locker without it.

@@ -130,6 +130,8 @@ Dean 'The Voice' Castellano, six-time karaoke champion of The Mic Drop, collapse
   Applicant: Rhonda Fiske for The Mic Drop LLC. Question 12: 'Does the insured have any health risks?' Answer: 'Not yet.'
 - **[E21] Rhonda's notebook (from the office safe)** · *hidden until unlocked by D10#1*  
   'Payout $500k. Pay suppliers $90k. Retire to Florida $410k.' A palm tree is doodled next to it. Then a second palm tree.
+- **[E28] Locker: Steadfast Mutual envelope** · *hidden until unlocked by cctv locker*  
+  Bagged in the CCTV evidence locker (lost and found): an envelope from Steadfast Mutual to Rhonda Fiske. 'Your Key Person policy on Dean is now active. Payout: $500,000. Premium: $410/month.' Opened, then taped shut again.
 
 **Camera and Keycard Logs**
 
@@ -142,6 +144,8 @@ Dean 'The Voice' Castellano, six-time karaoke champion of The Mic Drop, collapse
   Bar camera 21:58: red cardigan at the tea station for 40 seconds.  
   Bar camera 22:16: the same red cardigan collects the mugs.  
   Whoever made the tea also cleaned up after it.
+- **[E27] CCTV: two red cardigans at 21:58** · 21:58 · *hidden until unlocked by cctv scrub*  
+  At 21:58 a red cardigan is standing by the DJ booth on CAM 01 and stirring something at the tea station on CAM 03. The one by the booth hasn't blinked all night: it's Mandy, the bar's mannequin backup singer, wearing a spare red cardigan. The one at the tea station is very much alive.
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
@@ -181,7 +185,7 @@ Dean 'The Voice' Castellano, six-time karaoke champion of The Mic Drop, collapse
 **Scene Photos**
 
 - **[E13] Scene photo: owner's office**  
-  Desk covered in overdue bills. Potted oleander plant with several leaves freshly snipped off. Scissors next to it.
+  Desk covered in overdue bills. Potted oleander plant with several leaves freshly snipped off. Scissors next to it. Taped inside the desk drawer: 'Lost and found = CCTV locker. Code 205.'
 - **[E23] Enhanced: office monitor** · *hidden until unlocked by D13#3*  
   ENHANCED. A printout taped to the office monitor: 'Common houseplants: OLEANDER - very toxic - one spoonful'. The last line is highlighted twice.
 
@@ -243,6 +247,14 @@ Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on
 2. UV sweep: _Sweep the UV lamp over the tea station. Swab what the tea-maker touched._ Lemon juice drips (faint) / **Honey jar lid, smudged (glows yellow)** ✔ / Karaoke song list (glows from old drinks)  
 3. Reagents: _Wall chart: 'Filter before you extract. The test strip always goes at the end.'_ Order: Filter → Extract → Test strip
 
+## CCTV Room (Intel scrubs 3 feeds, marks the frame, names who is in two places; wrong guess locks 10 s)
+
+**Window:** 21:30 to 22:30 · marks: 21:40 / **21:58** ✔ / 22:15 · in two places: **Rhonda Fiske** · unlocks → E27 (CCTV: two red cardigans at 21:58)  
+- CAM 01 Stage (stage): red cardigan, reading glasses 21:30-22:30; the star singer, scarf 21:30-21:48; bedazzled jacket, frosted tips 22:10-22:30  
+- CAM 02 Bar (room): black apron, sleeve tattoos 21:30-22:30; bedazzled jacket, frosted tips 21:32-22:05; the star singer, scarf 21:52-22:04  
+- CAM 03 Staff corridor (hall): red cardigan, reading glasses 21:53-22:02  
+- Evidence locker: code **205**, printed on E13 (Scene photo: owner's office, Field Investigator) · unlocks → E28 (Locker: Steadfast Mutual envelope)
+
 ## Phone tip-offs (whoever answers hears one)
 
 - "Yeah, this is Green Thumb Nursery. A lady in a red cardigan asked us last month which houseplants are 'the most dangerous, hypothetically'. Thought you should know."
@@ -275,3 +287,4 @@ The bar was $90,000 in debt. Three weeks ago Rhonda bought a $500,000 'key perso
 - Field Investigator → Intelligence Analyst: The camera only shows a red cardigan; Field knows whose it is.
 - Forensic Analyst → Field Investigator: Oleander in the honey ties to the snipped plant in Rhonda's office.
 - Intelligence Analyst → Lead Investigator: The insurance policy gives the owner a motive nobody would guess.
+- Field Investigator → Intelligence Analyst: The CCTV evidence locker code is on Field's 'Scene photo: owner's office'; Intel can't open the locker without it.

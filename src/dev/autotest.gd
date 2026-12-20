@@ -268,6 +268,7 @@ func _run_host_loop() -> void:
 	_host_checks["case_start_wipes_doodles"] = board.items.is_empty() and not board.doodle
 	await _host_interrogation_checks(inv, d)
 	await _host_forensics_checks(inv, d)
+	await _host_cctv_checks(inv, d)
 	# P4-09: one key link on the board (case 001: E03 contradicts E04) is worth 5 points.
 	var k1 := _pin_test(inv, 1, "E03", "", Vector2(-3.0, 0.2))
 	var k2 := _pin_test(inv, 1, "E04", "23:10", Vector2(0.0, 0.2))
@@ -574,6 +575,25 @@ func _client_interrogation(lane: int) -> void:
 			_lr["forensic_saw_lab_readout"] = true
 		elif not forensic and not v.is_empty():
 			_lr["never_got_lab_screen"] = false)
+	# P12: only the Intel ever gets the CCTV footage or the keypad; they see the match; the locker opens for everyone.
+	var cctv := get_tree().current_scene.get_node("Cctv") as Cctv
+	var intel: bool = Roles.INTEL in d.my_roles()
+	if intel:
+		_lr["intel_saw_cctv_match"] = false
+	else:
+		_lr["never_got_cctv_footage"] = true
+	_lr["locker_opened_for_everyone"] = false
+	cctv.view_changed.connect(func(v: Dictionary) -> void:
+		if intel and v.get("done", false) and v.has("eid") and (v["feeds"] as Array).size() == 3 and not v.has("answer"):
+			_lr["intel_saw_cctv_match"] = true
+		elif not intel and not v.is_empty():
+			_lr["never_got_cctv_footage"] = false)
+	cctv.keypad_changed.connect(func(v: Dictionary) -> void:
+		if not intel and not v.is_empty():
+			_lr["never_got_cctv_footage"] = false)
+	cctv.public_changed.connect(func() -> void:
+		if cctv.locker_open:
+			_lr["locker_opened_for_everyone"] = true)
 	if lane == 1:
 		_lr["observer_saw_tell_and_stress"] = false
 		me.global_position = Vector3(Interrogation.GLASS_X + 0.8, 0.05, Interrogation.GLASS_Z)
@@ -809,6 +829,8 @@ func _screenshot(prefix: String, args: Dictionary) -> void:
 		await _p5_shots(prefix)
 	if args.has("p6_shots"):
 		await _p6_shots(prefix)
+	if args.has("p12_shots"):
+		await _p12_shots(prefix, p)
 	if args.has("perf_report"):
 		await _perf_report()
 	if args.has("autotest"):
@@ -857,6 +879,53 @@ func _p6_shots(prefix: String) -> void:
 		await _snap("%s_p9_%s.png" % [prefix, v[0]])
 	await _p10_shots(prefix, p)
 	await _p11_shots(prefix, p)
+	await _p12_shots(prefix, p)
+
+
+func _p12_shots(prefix: String, p: Player) -> void:
+	## Phase 12 look: the room, the monitor wall as the Intel sees it (case 001 footage at the double), the review
+	## screen and the keypad with the locker open (local only, nothing goes over the network).
+	var cctv := get_tree().current_scene.get_node("Cctv") as Cctv
+	var room: SideRoom = get_tree().get_nodes_in_group("side_rooms").filter(func(r: Node) -> bool: return (r as SideRoom).id == "cctv").front()
+	room.door.host_set_open(true)
+	var c: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/cases/case_01_prize_pumpkin.json"))
+	var cc: Dictionary = c["cctv"]
+	var sus: Array = (c["suspects"] as Array).map(func(x: Dictionary) -> Dictionary: return {"id": x["id"], "name": x["name"], "look": cc["cast"][x["id"]]["look"]})
+	var v := {"open": false, "window": cc["window"], "cast": cc["cast"], "feeds": cc["feeds"], "marks": cc["marks"], "suspects": sus,
+		"last": "", "done": false, "lock_s": 0.0}
+	cctv.local_time = float(Cctv.minutes(cc["marks"][1]))
+	cctv._c_view(v)
+	cctv._c_public(false, true)
+	await _wait(0.6)
+	var d := SideRoom.CCTV_DESK
+	var shots: Array[Array] = [["room", Vector3(0.6, 0.05, -1.9), Vector3(4.2, 1.2, 0.6)], ["wall", Vector3(d.x - 0.3, 0.05, 0.1), Vector3(d.x, 1.75, SideRoom.CCTV_WALL_Z)],
+		["locker", Vector3(2.6, 0.05, 0.6), Vector3(4.3, 1.1, -SideRoom.WIDTH / 2)]]
+	var ui := get_tree().current_scene.get_node("CctvUI") as CctvUI
+	for s: Array in shots:
+		var at := room.to_global(s[1])
+		var look := room.to_global(s[2]) - (at + Vector3(0, 1.6, 0))
+		p.global_position = at
+		p.set("_yaw", atan2(-look.x, -look.z))
+		p.set("_pitch", atan2(look.y, Vector2(look.x, look.z).length()))
+		cctv.local_time = float(Cctv.minutes(cc["marks"][1]))
+		await _wait(0.7)
+		await _snap("%s_p12_%s.png" % [prefix, s[0]])
+	v["open"] = true
+	cctv._c_view(v)
+	await _wait(0.3)
+	ui._on_mark()
+	await _wait(0.3)
+	await _snap("%s_p12_review_ui.png" % prefix)
+	ui.close()
+	cctv._c_keypad({"open": true, "last": "BZZT. Wrong code. The keypad sulks for a few seconds.", "unlocked": false, "lock_s": 0.0})
+	ui._pad_press("3")
+	ui._pad_press("1")
+	await _wait(0.3)
+	await _snap("%s_p12_keypad_ui.png" % prefix)
+	ui.close()
+	cctv._c_keypad({})
+	cctv._c_view({})
+	cctv._c_public(false, false)
 
 
 func _p11_shots(prefix: String, p: Player) -> void:
@@ -1396,6 +1465,63 @@ func _host_forensics_checks(inv: Investigation, d: Director) -> void:
 
 
 const WAIT_LAB: float = 0.8  # 10 s lock x the --fast lab scale (0.05), plus slack
+
+
+func _host_cctv_checks(inv: Investigation, d: Director) -> void:
+	## Phase 12 (case 001): the Intel marks the double (wrong mark or wrong person locks the tape), the right one
+	## unlocks the hidden CCTV item for Intel holders only; a wrong locker code buzzes and locks, the right one opens
+	## the locker and unlocks the second item; footage and keypad only ever go to the Intel; answers never leave.
+	var cctv := get_tree().current_scene.get_node("Cctv") as Cctv
+	var room: SideRoom = get_tree().get_nodes_in_group("side_rooms").filter(func(r: Node) -> bool: return (r as SideRoom).id == "cctv").front()
+	d._deadline_ms += 15000
+	_host_checks["cctv_room_open_for_case"] = room.host_may_open(Player.find(get_tree(), 1)) and cctv.host_available()
+	var ipeer := -1
+	var other := -1
+	for peer: int in d.roles:
+		if Roles.INTEL in d.roles[peer]:
+			ipeer = peer
+		elif other == -1:
+			other = peer
+	var spec: Dictionary = d._current["cctv"]
+	var mark := int(spec["answer"]["mark"])
+	var who := str(spec["answer"]["who"])
+	var wrong_who: String = (d._current["suspects"] as Array).map(func(x: Dictionary) -> String: return x["id"]).filter(func(x: String) -> bool: return x != who).front()
+	if other != -1:
+		cctv.host_mark(other, mark, who)  # not the Intel: ignored
+		cctv.host_open_keypad(other)
+	_host_checks["cctv_ignores_non_intel"] = not cctv.scrub_done and not cctv.views_sent.has(other)
+	cctv.host_mark(ipeer, (mark + 1) % 3, who)  # wrong frame: locks
+	cctv.host_mark(ipeer, mark, who)  # still locked: ignored
+	_host_checks["cctv_wrong_mark_locks"] = not cctv.scrub_done
+	await _wait(WAIT_LAB)
+	cctv.host_mark(ipeer, mark, wrong_who)  # right frame, wrong person: locks too
+	cctv.host_mark(ipeer, mark, who)
+	_host_checks["cctv_wrong_person_locks"] = not cctv.scrub_done
+	await _wait(WAIT_LAB)
+	cctv.host_mark(ipeer, mark, who)
+	var code := str(spec["locker"]["code"])
+	cctv.host_code(ipeer, "000" if code != "000" else "111")
+	cctv.host_code(ipeer, code)  # still buzzing: ignored
+	_host_checks["cctv_wrong_code_locks"] = cctv.scrub_done and not cctv.locker_open
+	await _wait(WAIT_LAB)
+	cctv.host_code(ipeer, code)
+	await _wait(0.3)
+	var only_intel := cctv.scrub_done and cctv.locker_open
+	for eid: String in [str(spec["unlocks"]), str(spec["locker"]["unlocks"])]:
+		only_intel = only_intel and eid in inv.unlocked_ids() and (inv.sent_ids.get(ipeer, []) as Array).has(eid)
+		for peer: int in inv.sent_ids:
+			if eid in (inv.sent_ids[peer] as Array):
+				only_intel = only_intel and Roles.INTEL in d.roles.get(peer, [])
+	_host_checks["cctv_unlocks_for_intel_only"] = only_intel
+	var views_ok := not cctv.views_sent.is_empty()
+	for peer: int in cctv.views_sent:
+		views_ok = views_ok and Roles.INTEL in d.roles.get(peer, []) and not d.is_ghost(peer)
+	_host_checks["cctv_footage_only_to_intel"] = views_ok
+	_host_checks["cctv_clue_is_other_roles_item"] = (func() -> bool:
+		for e: Dictionary in d._current["evidence"]:
+			if e["id"] == spec["locker"]["clue"]:
+				return e["role"] != Roles.INTEL and str(e["body"]).contains(code)
+		return false).call()
 
 
 func _host_ghost_checks(inv: Investigation, d: Director) -> void:

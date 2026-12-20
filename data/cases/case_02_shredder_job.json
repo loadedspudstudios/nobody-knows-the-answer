@@ -48,7 +48,7 @@
     { "id": "E11", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness: Rosa, cleaning crew", "timestamp": "19:30", "body": "The manager's car was in the lot around 7:30. Space 3. It has a bumper sticker that says 'I'd rather be grilling'." },
     { "id": "E12", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness: Lucky Clover Casino bartender", "timestamp": "18:00", "body": "Theo? He was here from 6 p.m. to close. Lost his car keys in a bet. Then won them back. Then lost them again." },
     { "id": "E13", "role": "field", "tool": "location_map", "kind": "map", "title": "Town map and parking chart", "body": "Parking: space 1 Linda Crane, space 2 Theo Marsh, space 3 Doug Pruitt. Residences: 14 Elm Street = Pruitt residence. No 'Tavish' at any town address." },
-    { "id": "E14", "role": "field", "tool": "scene_photos", "kind": "photo", "title": "Scene photo: accounting office", "body": "Overflowing shredder, payroll binder rings empty on the floor, a green pen under the desk." },
+    { "id": "E14", "role": "field", "tool": "scene_photos", "kind": "photo", "title": "Scene photo: accounting office", "body": "Overflowing shredder, payroll binder rings empty on the floor, a green pen under the desk. A sticky note on the monitor: 'Lost and found is in the CCTV locker, code 582. STOP ASKING. - D.'" },
     { "id": "E15", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Doug Pruitt (cracked)", "hidden": true, "body": "Fine. I came back at 19:12. To shred. Recreationally. It's relaxing. Who is Gus? Gus is my dog. I mean Gus is an employee. A very good employee. Who is a dog." },
     { "id": "E16", "role": "intel", "tool": "money_records", "kind": "record", "title": "Warrant: Rollin' Kitchens customer file", "hidden": true, "body": "Customer: Douglas Pruitt, 14 Elm Street. Truck name: 'GUS'S DOGS'. Paid from account #8812. Opening day: next Monday. Note: 'Customer asked us to keep this quiet from his job.'" },
     { "id": "E17", "role": "forensic", "tool": "print_compare", "kind": "print", "title": "Clean lift: payroll binder rings", "hidden": true, "body": "A clean thumb print on the empty binder rings, inked green. Compare against the 3 suspect print cards.", "matches": "S3" },
@@ -60,7 +60,9 @@
     { "id": "E23", "role": "field", "tool": "scene_photos", "kind": "photo", "title": "Enhanced: green pen under the desk", "hidden": true, "body": "ENHANCED. The green pen under the desk has a label-maker sticker: 'D. PRUITT - DO NOT TOUCH - THIS MEANS YOU, THEO'." },
     { "id": "E24", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Linda Crane (rattled)", "hidden": true, "body": "I kept a photocopy of the payroll page before it went missing. Gus Tavish's home address is 14 Elm Street. I didn't push it because I wasn't sure whose house that was. Now I think I am." },
     { "id": "E25", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Theo Marsh (rattled)", "hidden": true, "body": "I wasn't making sales calls, I was at the Lucky Dice. I drove back for my phone around 19:20 and the shredder was running in accounting. Doug's car was in the lot. Doug never stays late. Doug barely stays on time." },
-    { "id": "E26", "role": "forensic", "tool": "lab_request", "kind": "record", "title": "Lab sequence: 'Gus Tavish' W-4", "hidden": true, "body": "The green thumb smudge is gel ink pressed in while wet, the pen the supply closet orders for one person. The back of the form carries a desk-blotter imprint: 'OFFICE MANAGER - IN TRAY'." }
+    { "id": "E26", "role": "forensic", "tool": "lab_request", "kind": "record", "title": "Lab sequence: 'Gus Tavish' W-4", "hidden": true, "body": "The green thumb smudge is gel ink pressed in while wet, the pen the supply closet orders for one person. The back of the form carries a desk-blotter imprint: 'OFFICE MANAGER - IN TRAY'." },
+    { "id": "E27", "role": "intel", "tool": "access_logs", "kind": "record", "title": "CCTV: two Dougs at 19:15", "hidden": true, "body": "At 19:15 Doug is signing out at the lobby desk on CAM 02 and feeding the payroll binder into the shredder on CAM 03. The lobby clip is a loop: the wall clock in it says 17:15 and the same moth hits the lamp twice. Somebody patched the lobby feed with footage from when he really left.", "timestamp": "19:15" },
+    { "id": "E28", "role": "intel", "tool": "money_records", "kind": "record", "title": "Locker: G. Tavish bank card", "hidden": true, "body": "Bagged in the CCTV evidence locker (lost and found): a debit card in the name G. TAVISH. The PIN is written on the back. In green gel ink." }
   ],
   "contradictions": [
     { "a": "E03", "b": "E04", "kind": "lie", "note": "Doug says he left at 17:00 and never came back; badge 203 re-entered at 19:12." },
@@ -75,7 +77,8 @@
   "handoffs": [
     { "from": "intel", "to": "lead", "clue": "Badge 203 means nothing until Lead says it's Doug's." },
     { "from": "intel", "to": "field", "clue": "The Tavish account's address only matters once Field reads 14 Elm St = Pruitt residence." },
-    { "from": "forensic", "to": "field", "clue": "Green ink on the approval plus the green pen in the scene photo." }
+    { "from": "forensic", "to": "field", "clue": "Green ink on the approval plus the green pen in the scene photo." },
+    { "from": "field", "to": "intel", "clue": "The CCTV evidence locker code is on Field's 'Scene photo: accounting office'; Intel can't open the locker without it." }
   ],
   "phone_tips": [
     "Hi, this is the Elm Street mail carrier. I keep delivering bank letters for a 'Gus Tavish' to the Pruitt house. Nobody named Gus lives there. There's a dog named Gus, though.",
@@ -167,7 +170,7 @@
         { "label": "Parking space 3 → accounting office", "reply": "Walk 1 min." }
       ] }
   ],
-  "rooms": ["interrogation", "forensics"],
+  "rooms": ["interrogation", "forensics", "cctv"],
   "interrogation": {
     "questions": [
       ["Where were you at 19:12?", "When did you leave the office?", "Who has a key to accounting?"],
@@ -202,5 +205,33 @@
     "reagents": {"prompt": "Sticky note: 'Fixative goes on last or the ink runs. Separator is never first.'", "options": ["Solvent", "Separator", "Fixative"], "order": [0, 1, 2]},
     "readout": "EXECUTIVE ENVY GREEN",
     "unlocks": "E26"
+  },
+  "cctv": {
+    "window": ["18:50", "19:50"],
+    "cast": {
+      "S1": {"look": "cardigan, glasses on a chain", "color": "beige", "hat": "glasses"},
+      "S2": {"look": "shiny suit, hair gel", "color": "steel", "hat": "hair"},
+      "S3": {"look": "short sleeves, green pen, mustache", "color": "offwhite", "hat": "none"},
+      "X1": {"look": "cleaning crew, cart", "color": "mint", "hat": "cap"}
+    },
+    "feeds": [
+      {"cam": "CAM 01", "place": "Parking lot", "scene": "lot", "tracks": [
+        {"who": "S1", "from": "18:54", "to": "19:03", "path": [[0.45, 0.85], [0.2, 0.55]]},
+        {"who": "S3", "from": "19:07", "to": "19:11", "path": [[0.75, 0.5], [0.55, 0.9]]},
+        {"who": "S3", "from": "19:34", "to": "19:42", "path": [[0.55, 0.9], [0.75, 0.5]]}
+      ]},
+      {"cam": "CAM 02", "place": "Lobby", "scene": "hall", "tracks": [
+        {"who": "X1", "from": "18:55", "to": "19:06", "path": [[0.2, 0.6], [0.7, 0.8]]},
+        {"who": "S3", "from": "19:12", "to": "19:18", "path": [[0.6, 0.55], [0.4, 0.85]]}
+      ]},
+      {"cam": "CAM 03", "place": "Accounting", "scene": "room", "tracks": [
+        {"who": "S3", "from": "19:12", "to": "19:30", "path": [[0.2, 0.85], [0.65, 0.55], [0.6, 0.6]]},
+        {"who": "X1", "from": "19:36", "to": "19:50", "path": [[0.15, 0.8], [0.5, 0.7]]}
+      ]}
+    ],
+    "marks": ["19:00", "19:15", "19:40"],
+    "answer": {"mark": 1, "who": "S3"},
+    "unlocks": "E27",
+    "locker": {"code": "582", "clue": "E14", "unlocks": "E28"}
   }
 }

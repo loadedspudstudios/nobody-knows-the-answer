@@ -136,6 +136,8 @@ Papyrus & Sons Paper Co. is $48,000 short ahead of Friday's audit. Last night so
   Gus Tavish's wages bought a food truck.
 - **[E21] Vehicle registration: food truck** · *hidden until unlocked by D10#3*  
   Food truck 'GUS'S DOGS'. Registered owner: Douglas Pruitt, 14 Elm Street. Insurance listed under 'side business'.
+- **[E28] Locker: G. Tavish bank card** · *hidden until unlocked by cctv locker*  
+  Bagged in the CCTV evidence locker (lost and found): a debit card in the name G. TAVISH. The PIN is written on the back. In green gel ink.
 
 **Camera and Keycard Logs**
 
@@ -145,6 +147,8 @@ Papyrus & Sons Paper Co. is $48,000 short ahead of Friday's audit. Last night so
   17:45 Badge 202 OUT  
   19:12 Badge 203 IN  
   20:05 Badge 203 OUT
+- **[E27] CCTV: two Dougs at 19:15** · 19:15 · *hidden until unlocked by cctv scrub*  
+  At 19:15 Doug is signing out at the lobby desk on CAM 02 and feeding the payroll binder into the shredder on CAM 03. The lobby clip is a loop: the wall clock in it says 17:15 and the same moth hits the lamp twice. Somebody patched the lobby feed with footage from when he really left.
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
@@ -184,7 +188,7 @@ Papyrus & Sons Paper Co. is $48,000 short ahead of Friday's audit. Last night so
 **Scene Photos**
 
 - **[E14] Scene photo: accounting office**  
-  Overflowing shredder, payroll binder rings empty on the floor, a green pen under the desk.
+  Overflowing shredder, payroll binder rings empty on the floor, a green pen under the desk. A sticky note on the monitor: 'Lost and found is in the CCTV locker, code 582. STOP ASKING. - D.'
 - **[E23] Enhanced: green pen under the desk** · *hidden until unlocked by D13#2*  
   ENHANCED. The green pen under the desk has a label-maker sticker: 'D. PRUITT - DO NOT TOUCH - THIS MEANS YOU, THEO'.
 
@@ -246,6 +250,14 @@ Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on
 2. UV sweep: _Sweep the UV lamp over the W-4. Swab what the signer left behind._ **Thumb smudge in green ink (glows)** ✔ / Coffee ring (dull brown) / Correction fluid (bright white, everywhere)  
 3. Reagents: _Sticky note: 'Fixative goes on last or the ink runs. Separator is never first.'_ Order: Solvent → Separator → Fixative
 
+## CCTV Room (Intel scrubs 3 feeds, marks the frame, names who is in two places; wrong guess locks 10 s)
+
+**Window:** 18:50 to 19:50 · marks: 19:00 / **19:15** ✔ / 19:40 · in two places: **Doug Pruitt** · unlocks → E27 (CCTV: two Dougs at 19:15)  
+- CAM 01 Parking lot (lot): cardigan, glasses on a chain 18:54-19:03; short sleeves, green pen, mustache 19:07-19:11; short sleeves, green pen, mustache 19:34-19:42  
+- CAM 02 Lobby (hall): cleaning crew, cart 18:55-19:06; short sleeves, green pen, mustache 19:12-19:18  
+- CAM 03 Accounting (room): short sleeves, green pen, mustache 19:12-19:30; cleaning crew, cart 19:36-19:50  
+- Evidence locker: code **582**, printed on E14 (Scene photo: accounting office, Field Investigator) · unlocks → E28 (Locker: G. Tavish bank card)
+
 ## Phone tip-offs (whoever answers hears one)
 
 - "Hi, this is the Elm Street mail carrier. I keep delivering bank letters for a 'Gus Tavish' to the Pruitt house. Nobody named Gus lives there. There's a dog named Gus, though."
@@ -278,3 +290,4 @@ Doug Pruitt invented employee 'Gus Tavish', paid him $4,000 a month for a year i
 - Intelligence Analyst → Lead Investigator: Badge 203 means nothing until Lead says it's Doug's.
 - Intelligence Analyst → Field Investigator: The Tavish account's address only matters once Field reads 14 Elm St = Pruitt residence.
 - Forensic Analyst → Field Investigator: Green ink on the approval plus the green pen in the scene photo.
+- Field Investigator → Intelligence Analyst: The CCTV evidence locker code is on Field's 'Scene photo: accounting office'; Intel can't open the locker without it.

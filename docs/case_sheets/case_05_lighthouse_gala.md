@@ -134,6 +134,8 @@ Professor Edmund Shaw, maritime historian, was found dead at the bottom of the l
   N. Okafor: $220,000 received from 'Meridian Antiquities, Geneva' last year, memo 'consulting'. V. Shaw: beneficiary of $1M life policy on E. Shaw, purchased 2011.
 - **[E23] Invoice: Okafor Villa Renovations** · *hidden until unlocked by D10#2*  
   'Okafor Villa, Lake Como. Infinity pool, tiled with tiny compass mosaics. $210,000. Paid in full.'
+- **[E30] Locker: courier receipt** · *hidden until unlocked by cctv locker*  
+  Bagged in the CCTV evidence locker (gala coat check): a courier receipt. 'From: N. Okafor. To: Meridian Antiquities. Contents: 1 compass, antique (VERY real). Insured for $220,000.'
 
 **Camera and Keycard Logs**
 
@@ -148,6 +150,8 @@ Professor Edmund Shaw, maritime historian, was found dead at the bottom of the l
   Printer log: 'note_final.docx' printed by NOKAFOR at 20:55.  
   Lighthouse door: DIRECTOR MASTER KEY in at 21:41.  
   The note said 21:40.
+- **[E29] CCTV: two Nadias at 21:42** · 21:42 · *hidden until unlocked by cctv scrub*  
+  At 21:42 Nadia is posing by the compass display on CAM 02 and unlocking the lighthouse door on CAM 03. The one in the gallery is the museum's brand-new wax figure of its director, unveiled at 21:38. The wax one doesn't have a master key.
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
@@ -194,7 +198,7 @@ Professor Edmund Shaw, maritime historian, was found dead at the bottom of the l
 **Location Map**
 
 - **[E16] Museum floor plan**  
-  Ballroom, gallery (Captain's Compass display), Director's Office with the museum's only laser printer, and the lighthouse door at the end of the staff corridor.
+  Ballroom, gallery (Captain's Compass display), Director's Office with the museum's only laser printer, and the lighthouse door at the end of the staff corridor. Margin note: 'Gala coat check overflow goes in the CCTV evidence locker, 914.'
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
@@ -249,6 +253,14 @@ Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on
 2. UV sweep: _Sweep the UV lamp over the telescope. Swab where it was held._ Display tag glue (dull) / Museum polish on the lens (bright, everywhere) / **Grip under the end cap (wiped, but it glows)** ✔  
 3. Reagents: _Kit lid: 'Powder first. Spray only after tape.'_ Order: Lift powder → Tape → Contrast spray
 
+## CCTV Room (Intel scrubs 3 feeds, marks the frame, names who is in two places; wrong guess locks 10 s)
+
+**Window:** 21:20 to 22:10 · marks: 21:30 / **21:42** ✔ / 21:58 · in two places: **Nadia Okafor** · unlocks → E29 (CCTV: two Nadias at 21:42)  
+- CAM 01 Ballroom (stage): pearls, dance shoes 21:20-22:10; tweed jacket, monocle 21:50-22:10  
+- CAM 02 Gallery (hall): blazer, lanyard, clipboard 21:20-21:36; blazer, lanyard, clipboard 21:38-22:10  
+- CAM 03 Lighthouse door (gate): tweed jacket, monocle 21:28-21:36; the historian, bow tie 21:37-21:41; blazer, lanyard, clipboard 21:40-21:44; blazer, lanyard, clipboard 21:52-21:56  
+- Evidence locker: code **914**, printed on E16 (Museum floor plan, Field Investigator) · unlocks → E30 (Locker: courier receipt)
+
 ## Phone tip-offs (whoever answers hears one)
 
 - "Meridian Antiquities, Geneva, returning Ms. Okafor's call about acquiring a second item from the collection. Is she available? No? We'll call back."
@@ -282,3 +294,4 @@ Shaw discovered the museum's famous Captain's Compass was a replica. Nadia had s
 - Forensic Analyst → Intelligence Analyst: The lab says the note was laser-printed; Intel has the printer log; Field knows the only laser printer is in the director's office.
 - Forensic Analyst → Intelligence Analyst: Time of death (21:40 to 21:55) clears Felix (out at 21:33) and fits the director's key (21:41 to 21:52).
 - Intelligence Analyst → Field Investigator: Shaw's email about the replica compass only lands once Field points out the Captain's Compass display on the floor plan.
+- Field Investigator → Intelligence Analyst: The CCTV evidence locker code is on Field's 'Museum floor plan'; Intel can't open the locker without it.

@@ -85,7 +85,7 @@ Eccentric shipping millionaire Reginald Vanderhoff vanished from his own 70th bi
 - **[E09] Higgins's bag**  
   Three bottles of 1982 Chateau Vanderhoff, the family's rarest vintage, wrapped in a tea towel.
 - **[E10] Coat check: Percy's boat shoes**  
-  Salt water stains and wet sand on the soles. Punch does not usually contain sand.
+  Salt water stains and wet sand on the soles. Punch does not usually contain sand. Coat check ticket stapled to the bag: 'Pockets emptied into the CCTV evidence locker. Code 746.'
 - **[E19] Detail: ticket stuck to a boat shoe** · *hidden until unlocked by D6#3*  
   Stuck to the sole of Percy's shoe: a Gull Island Marina docking ticket. 'GOLDEN GOOSE - 23:05 - SLIP 4'.
 
@@ -127,6 +127,8 @@ Eccentric shipping millionaire Reginald Vanderhoff vanished from his own 70th bi
   21:28 to 21:41 outgoing call to 'Sis', 13 minutes.
 - **[E17] Warrant: Gull Island Marina Cafe Wi-Fi** · 23:47 · *hidden until unlocked by D4#3*  
   23:47 device 'Percys-iPhone-Platinum' joined GullIsland_MarinaCafe_FREE. Data sent: one email. Purchases: none. Staff note: 'Didn't even buy a muffin.'
+- **[E29] Locker: Percy's phone** · *hidden until unlocked by cctv locker*  
+  Bagged in the CCTV evidence locker (coat check overflow): Percy's phone, still unlocked. Search history, 21:02: 'how long to sail to Gull Island'. 20:58: 'is it kidnapping if he likes boats'.
 
 **Bank and Purchase Records**
 
@@ -147,6 +149,8 @@ Eccentric shipping millionaire Reginald Vanderhoff vanished from his own 70th bi
   Yacht GPS: stationary at Gull Island from 23:05.  
   Ransom email: sent 23:47 over GullIsland_MarinaCafe_FREE.  
   The kidnapper sent the ransom from where the family yacht was parked.
+- **[E28] CCTV: two Percys at 21:25** · 21:25 · *hidden until unlocked by cctv scrub*  
+  At 21:25 Percy is standing by the cake on CAM 01 and helping Reginald onto the 'Golden Goose' on CAM 03. Zoom on the ballroom: it's his pastel sweater tied around a hat stand, wearing his sunglasses. Nobody noticed for an hour.
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
@@ -248,6 +252,14 @@ Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on
 2. UV sweep: _Sweep the UV lamp over the boathouse floor. Swab the fresh trail._ Old oil stain (dull) / Spilled punch (pink glow, leading back to the bar) / **Wet boat-shoe prints (glow faint blue)** ✔  
 3. Reagents: _Lab manual: 'Wash first. Sieve last.'_ Order: Salt wash → Dry → Sieve
 
+## CCTV Room (Intel scrubs 3 feeds, marks the frame, names who is in two places; wrong guess locks 10 s)
+
+**Window:** 21:00 to 22:00 · marks: 21:05 / **21:25** ✔ / 21:40 · in two places: **Percy Vanderhoff** · unlocks → E28 (CCTV: two Percys at 21:25)  
+- CAM 01 Ballroom (stage): pastel sweater, boat shoes 21:00-21:11; pastel sweater, boat shoes 21:12-22:00; birthday boy, top hat 21:00-21:12; tailcoat, white gloves 21:00-21:08  
+- CAM 02 Garden (garden): pastel sweater, boat shoes 21:14-21:20; birthday boy, top hat 21:15-21:20; sequined gown, sunglasses 21:30-21:45; tailcoat, white gloves 21:36-21:43  
+- CAM 03 Boathouse dock (dock): pastel sweater, boat shoes 21:21-21:30; birthday boy, top hat 21:21-21:30  
+- Evidence locker: code **746**, printed on E10 (Coat check: Percy's boat shoes, Forensic Analyst) · unlocks → E29 (Locker: Percy's phone)
+
 ## Phone tip-offs (whoever answers hears one)
 
 - "Gull Island Marina Cafe. A young man in a pastel sweater used our Wi-Fi last night and didn't buy anything. Also there's an old man here who won't stop yelling about cake."
@@ -280,3 +292,4 @@ Percy owed $1.8M to Lucky Seven Lending. He left a note luring Reginald to the b
 - Intelligence Analyst → Field Investigator: The ransom email's Wi-Fi name only places the sender once Field says the cafe is on Gull Island.
 - Forensic Analyst → Intelligence Analyst: Gull Island sand on the deck matches the yacht stopping at Gull Island.
 - Intelligence Analyst → Field Investigator: Cassandra's call log resolves the conflicting witnesses.
+- Forensic Analyst → Intelligence Analyst: The CCTV evidence locker code is on Forensic's 'Coat check: Percy's boat shoes'; Intel can't open the locker without it.

@@ -52,6 +52,13 @@ func _ready() -> void:
 	var lab_ui := ForensicsUI.new()
 	lab_ui.name = "ForensicsUI"
 	add_child(lab_ui)
+	# Phase 12: the CCTV review, the evidence locker and their screens.
+	var cctv := Cctv.new()
+	cctv.name = "Cctv"
+	add_child(cctv)
+	var cctv_ui := CctvUI.new()
+	cctv_ui.name = "CctvUI"
+	add_child(cctv_ui)
 	_build_environment()
 	_build_room()
 	_build_board_wall()
