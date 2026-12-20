@@ -43,7 +43,7 @@
     { "id": "E06", "role": "intel", "tool": "money_records", "kind": "record", "title": "Purchase records: Marty's Pie-Oneer Pies", "body": "2 days ago: 40 x jumbo pie tins. 1 x vinyl banner, text: 'CHAMPION PUMPKIN PIE - MADE FROM A WINNER!'" },
     { "id": "E07", "role": "intel", "tool": "comms_logs", "kind": "log", "title": "Fair hotline call log", "timestamp": "22:30", "body": "22:30 incoming call from Pike residence landline, 14 minutes. Caller 'very upset about the 2025 judging'." },
     { "id": "E08", "role": "forensic", "tool": "print_compare", "kind": "print", "title": "Print lifted from display podium rim", "matches": "S3", "body": "Partial palm print in pumpkin pulp on the podium rim. Compare against the 3 suspect print cards." },
-    { "id": "E09", "role": "forensic", "tool": "evidence_exam", "kind": "photo", "title": "Dolly found behind the food court", "body": "Hand dolly with orange pulp and seeds on the base plate. Stenciled on the handle: 'PIE TENT - DO NOT BORROW'." },
+    { "id": "E09", "role": "forensic", "tool": "evidence_exam", "kind": "photo", "title": "Dolly found behind the food court", "body": "Hand dolly with orange pulp and seeds on the base plate. Stenciled on the handle: 'PIE TENT - DO NOT BORROW'. Property tag on the handle: 'Original paperwork in the CCTV room evidence locker. Code 317.'" },
     { "id": "E10", "role": "forensic", "tool": "lab_request", "kind": "lab", "title": "Lab: residue from pie stall floor", "delay_s": 45, "body": "Residue is Atlantic Giant pumpkin pulp, the prize-growing variety. Not a pie pumpkin. Nobody makes pie from these. They taste like wet cardboard." },
     { "id": "E11", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness: Lou, night janitor", "timestamp": "23:30", "body": "Around 11:30 I saw a guy pushing something big and round under a blue tarp toward the food stalls. Figured it was a delivery. Is that not normal?" },
     { "id": "E12", "role": "field", "tool": "scene_photos", "kind": "photo", "title": "Scene photo: tracks in the mud", "body": "Two narrow wheel tracks lead from the empty podium toward the food court. No tire tracks toward the livestock gate." },
@@ -59,7 +59,9 @@
     { "id": "E22", "role": "field", "tool": "scene_photos", "kind": "photo", "title": "Enhanced: food court stall 7", "hidden": true, "body": "ENHANCED. Stall 7's back flap is open. Inside, a huge round orange shape under a blue tarp, and a sign: 'COMING SOON: CHAMPION PIE'." },
     { "id": "E23", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Gordon Pike (rattled)", "hidden": true, "body": "Fine! I drove past the fair at 23:15 to glare at Bertha through the fence. I didn't get out. But I saw a little light bobbing around the food court, and somebody humming a pie jingle." },
     { "id": "E24", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Wendy Hale (rattled)", "hidden": true, "body": "I was asleep in the guard booth from about 22:50 to 00:40. When I woke up, the food court gate was propped open with a pie tin. I closed it and said nothing. I'm saying something now." },
-    { "id": "E25", "role": "forensic", "tool": "lab_request", "kind": "record", "title": "Lab sequence: dolly tarp", "hidden": true, "body": "Fibres match the blue tarp stencilled 'PIE TENT'. Under UV, the pulp handprint is a right hand with flour packed into the creases. Somebody bakes for a living." }
+    { "id": "E25", "role": "forensic", "tool": "lab_request", "kind": "record", "title": "Lab sequence: dolly tarp", "hidden": true, "body": "Fibres match the blue tarp stencilled 'PIE TENT'. Under UV, the pulp handprint is a right hand with flour packed into the creases. Somebody bakes for a living." },
+    { "id": "E26", "role": "intel", "tool": "access_logs", "kind": "record", "title": "CCTV: two Martys at 23:20", "hidden": true, "body": "At 23:20 Marty is standing at stall 7 on CAM 02 and wheeling a tarp-covered dolly out of the Produce Pavilion on CAM 03. The one at the stall hasn't moved in an hour: it's his life-size cardboard 'Pie-Oneer' standee. The real Marty is the one with the pumpkin.", "timestamp": "23:20" },
+    { "id": "E27", "role": "intel", "tool": "money_records", "kind": "record", "title": "Locker: party supply order slip", "hidden": true, "body": "Bagged in the CCTV evidence locker: a carbon-copy order slip from Millbrook Party Supply. '1 banner: CHAMPION PUMPKIN PIE. Rush job. Paid cash. Name: M. Bloom.' Dated two days before the theft." }
   ],
   "contradictions": [
     { "a": "E03", "b": "E04", "kind": "lie", "note": "Marty says he never came back; his pass scanned in at 23:10." },
@@ -74,7 +76,8 @@
   "handoffs": [
     { "from": "intel", "to": "lead", "clue": "Pass V-07 in the log only means something once Lead says V-07 is Marty's." },
     { "from": "field", "to": "forensic", "clue": "The tarp sighting and wheel tracks point Forensic at the dolly." },
-    { "from": "intel", "to": "field", "clue": "The banner purchase plus the food court map puts the pumpkin at stall 7." }
+    { "from": "intel", "to": "field", "clue": "The banner purchase plus the food court map puts the pumpkin at stall 7." },
+    { "from": "forensic", "to": "intel", "clue": "The CCTV evidence locker code is on Forensic's 'Dolly found behind the food court'; Intel can't open the locker without it." }
   ],
   "phone_tips": [
     "Hi, this is Darlene Pike. Gordon was home all night snoring through game show reruns. I have never been so bored in my life.",
@@ -166,7 +169,7 @@
         { "label": "Security booth → podium", "reply": "Walk 4 min. Asleep: never." }
       ] }
   ],
-  "rooms": ["interrogation", "forensics"],
+  "rooms": ["interrogation", "forensics", "cctv"],
   "interrogation": {
     "questions": [
       ["Where were you after the gates locked at 22:00?", "Who can vouch for you tonight?", "When did you last see Big Bertha?"],
@@ -201,5 +204,32 @@
     "reagents": {"prompt": "Manual, page 1: 'Buffer first. Dye is never last.'", "options": ["Developer", "Buffer", "Dye"], "order": [1, 2, 0]},
     "readout": "PIE TENT TARP",
     "unlocks": "E25"
+  },
+  "cctv": {
+    "window": ["22:50", "23:50"],
+    "cast": {
+      "S1": {"look": "overalls, huge mustache", "color": "blue", "hat": "cap"},
+      "S2": {"look": "security jacket, flashlight", "color": "navy", "hat": "none"},
+      "S3": {"look": "apron, paper hat", "color": "offwhite", "hat": "paper"},
+      "X1": {"look": "janitor, mop", "color": "mint", "hat": "none"}
+    },
+    "feeds": [
+      {"cam": "CAM 01", "place": "Main gate", "scene": "gate", "tracks": [
+        {"who": "S2", "from": "22:50", "to": "23:50", "path": [[0.78, 0.55], [0.78, 0.56]]},
+        {"who": "S1", "from": "23:13", "to": "23:18", "path": [[0.1, 0.42], [0.3, 0.42], [0.12, 0.42]]}
+      ]},
+      {"cam": "CAM 02", "place": "Food court", "scene": "stalls", "tracks": [
+        {"who": "S3", "from": "22:50", "to": "23:50", "path": [[0.62, 0.6], [0.62, 0.6]]},
+        {"who": "X1", "from": "23:38", "to": "23:50", "path": [[0.15, 0.85], [0.45, 0.75]]}
+      ]},
+      {"cam": "CAM 03", "place": "Produce Pavilion", "scene": "hall", "tracks": [
+        {"who": "S3", "from": "23:12", "to": "23:31", "path": [[0.5, 0.45], [0.45, 0.7], [0.9, 0.85]]},
+        {"who": "X1", "from": "22:50", "to": "23:08", "path": [[0.2, 0.8], [0.7, 0.6]]}
+      ]}
+    ],
+    "marks": ["23:00", "23:20", "23:45"],
+    "answer": {"mark": 1, "who": "S3"},
+    "unlocks": "E26",
+    "locker": {"code": "317", "clue": "E09", "unlocks": "E27"}
   }
 }

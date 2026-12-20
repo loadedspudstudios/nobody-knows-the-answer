@@ -126,6 +126,8 @@ func _process(_delta: float) -> void:
 	if glass != _at_glass_local:
 		_at_glass_local = glass  # P10-04: watching through the one-way window shows the room even with the door shut
 		_update_visibility()
+	if id == "cctv":
+		_tick_wall(_delta)
 	if inside != _inside_local:
 		_inside_local = inside
 		_update_visibility()
@@ -304,6 +306,9 @@ func _build_feature() -> void:
 		return
 	if id == "forensics":
 		_build_forensics()
+		return
+	if id == "cctv":
+		_build_cctv()
 		return
 	var cx := HALF_WALL + DEPTH / 2
 	var table := _static_prop("PROP_MetalTable", Vector3(cx + 0.4, 0, -0.2), PI / 2, Vector3(0.8, 0.76, 1.4))
@@ -584,6 +589,210 @@ func _refresh_monitor() -> void:
 	else:
 		monitor_label.text = "FINGERPRINT ANALYSIS\n\nSTANDBY"
 		monitor_label.modulate = Color(0.55, 0.65, 0.85)
+
+
+# --- Phase 12: CCTV Room ----------------------------------------------------------------
+
+## The +Z wall's inner face. The Archive next door is only 5 m from the CCTV door, so its side wall pokes 0.2 m
+## into this room: everything on this wall sits in front of that.
+const CCTV_WALL_Z: float = WIDTH / 2 - HALF_WALL * 2
+const CCTV_DESK: Vector3 = Vector3(3.2, 0, CCTV_WALL_Z - 0.42)
+const CCTV_LOCKER: Vector3 = Vector3(4.3, 0, -WIDTH / 2 + 0.3)
+const WALL_PLAY_SPEED: float = 1.0  # tape minutes per second on the wall while nobody scrubs
+var wall_feeds: Array[CctvFeed] = []
+var _wall_vps: Array[SubViewport] = []
+var _wall_auto: float = 0.0
+
+
+func _build_cctv() -> void:
+	## P12-01 room set (art list B03): 2x2 monitor wall over a console desk (keyboard, jog panel, speakers, lamp,
+	## mug, swivel chair), "REVIEW. ANALYZE. FIND THE TRUTH." poster, an evidence locker with a keypad door, and an
+	## evidence table with a paper bag, a bagged prop gun, a camera, tape and a numbered tent.
+	var d := CCTV_DESK
+	var desk := CctvConsoleFixture.new()
+	desk.name = "CctvConsole"
+	desk.position = d
+	desk.rotation.y = PI  # the chair side faces into the room
+	var col := CollisionShape3D.new()
+	var sh := BoxShape3D.new()
+	sh.size = Vector3(2.2, 0.76, 0.8)
+	col.shape = sh
+	col.position.y = 0.38
+	desk.add_child(col)
+	desk.add_child(Toon.model("PROP_ConsoleDesk"))
+	dressing.add_child(desk)
+	for it: Array in [["PROP_Keyboard", Vector3(0.05, 0, -0.12), PI], ["PROP_JogPanel", Vector3(-0.55, 0, -0.02), PI + 0.15],
+			["PROP_Speaker", Vector3(0.62, 0, 0.18), PI - 0.2], ["PROP_Speaker", Vector3(-0.95, 0, 0.18), PI + 0.2],
+			["PROP_Mug", Vector3(0.85, 0, -0.2), 0.0], ["PROP_DeskLamp", Vector3(0.92, 0, 0.12), PI + 0.5],
+			["PROP_CaseFolder", Vector3(-0.2, 0, 0.18), 0.2]]:
+		var m := Toon.model(it[0], 0.006)
+		m.position = d + it[1] + Vector3(0, 0.76, 0)
+		m.rotation.y = it[2]
+		dressing.add_child(m)
+	var chair := Toon.model("PROP_OfficeChair", 0.006)
+	chair.position = d + Vector3(-0.1, 0, -0.85)
+	chair.rotation.y = PI - 0.25
+	dressing.add_child(chair)
+	var bin := Toon.model("PROP_WasteBin", 0.006)
+	bin.position = d + Vector3(-1.4, 0, 0.0)
+	dressing.add_child(bin)
+	# The 2x2 monitor wall (P12-02): 3 feeds + the gag channel, each a little 2D SubViewport.
+	var wall := Toon.model("PROP_MonitorWall", 0.008)
+	wall.position = Vector3(d.x, 1.18, CCTV_WALL_Z - 0.06)
+	wall.rotation.y = PI
+	dressing.add_child(wall)
+	var spots: Array[Vector2] = [Vector2(-0.465, 0.85), Vector2(0.465, 0.85), Vector2(-0.465, 0.3), Vector2(0.465, 0.3)]
+	for i: int in 4:
+		var vp := SubViewport.new()
+		vp.size = Vector2i(448, 252)
+		vp.disable_3d = true
+		vp.transparent_bg = false
+		vp.render_target_update_mode = SubViewport.UPDATE_DISABLED
+		var feed := CctvFeed.new()
+		feed.size = Vector2(448, 252)  # fixed, like its viewport (no anchors: SubViewports aren't Controls)
+		feed.mode = "gag" if i == 3 else "standby"
+		vp.add_child(feed)
+		dressing.add_child(vp)
+		var quad := MeshInstance3D.new()
+		var qm := QuadMesh.new()
+		qm.size = Vector2(0.86, 0.48)
+		quad.mesh = qm
+		var mat := StandardMaterial3D.new()
+		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		mat.albedo_texture = vp.get_texture()
+		quad.material_override = mat
+		quad.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		quad.position = Vector3(spots[i].x, spots[i].y, 0.075)  # glb fronts sit ~0.05 m proud of the origin
+		wall.add_child(quad)
+		_wall_vps.append(vp)
+		wall_feeds.append(feed)
+	var glow := OmniLight3D.new()  # the screens are the brightest thing in the room
+	glow.light_color = Color(0.55, 0.68, 1.0)
+	glow.light_energy = 0.7
+	glow.omni_range = 3.2
+	glow.position = Vector3(d.x, 1.7, CCTV_WALL_Z - 0.9)
+	dressing.add_child(glow)
+	var head := Label3D.new()
+	head.text = "CCTV REVIEW"
+	head.font_size = 64
+	head.pixel_size = 0.004
+	head.modulate = Palette.COLORS["charcoal"]
+	head.outline_size = 0
+	head.position = Vector3(d.x, 2.62, CCTV_WALL_Z - 0.012)
+	head.rotation.y = PI
+	dressing.add_child(head)
+	# Poster on the far wall, between the shelves.
+	var far := HALF_WALL + DEPTH
+	var poster := _mesh(Vector3(0.02, 1.15, 0.8), Vector3(far - 0.015, 1.3, 0.0), Palette.mat("black"))
+	poster.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	dressing.add_child(poster)
+	var words := Label3D.new()
+	words.text = "REVIEW\nANALYZE\nFIND THE\nTRUTH"
+	words.font_size = 48
+	words.pixel_size = 0.0026
+	words.modulate = Palette.COLORS["gold"]
+	words.outline_size = 0
+	words.position = Vector3(far - 0.03, 1.52, 0.0)
+	words.rotation.y = -PI / 2
+	dressing.add_child(words)
+	var lens := Toon.model("PROP_Magnifier", 0.006)
+	lens.position = Vector3(far - 0.06, 0.92, 0.0)
+	lens.rotation = Vector3(0, -PI / 2, PI / 2)
+	dressing.add_child(lens)
+	# Evidence locker (P12-04) against the -Z wall; the right door swings and carries the keypad.
+	var locker := EvidenceLockerFixture.new()
+	locker.name = "EvidenceLocker"
+	locker.position = CCTV_LOCKER
+	var lcol := CollisionShape3D.new()
+	var lsh := BoxShape3D.new()
+	lsh.size = Vector3(1.5, 2.05, 0.55)
+	lcol.shape = lsh
+	lcol.position.y = 1.025
+	locker.add_child(lcol)
+	locker.add_child(Toon.model("PROP_EvidenceLocker"))
+	var hinge := Node3D.new()
+	hinge.name = "DoorHinge"
+	hinge.position = Vector3(0.26, 0.1, 0.26)
+	hinge.add_child(Toon.model("PROP_LockerDoor"))
+	locker.add_child(hinge)
+	locker.hinge = hinge
+	var led := MeshInstance3D.new()
+	var lm := BoxMesh.new()
+	lm.size = Vector3(0.042, 0.014, 0.006)
+	led.mesh = lm
+	led.position = Vector3(0.28, 0.98, 0.05)
+	hinge.add_child(led)
+	locker.led = led
+	var inside := Toon.model("PROP_EvidenceBag", 0.006)
+	inside.position = Vector3(0.5, 0.97, 0.0)
+	locker.add_child(inside)
+	var sign := Label3D.new()
+	sign.text = "EVIDENCE LOCKER"
+	sign.font_size = 56
+	sign.pixel_size = 0.0028
+	sign.modulate = Palette.COLORS["charcoal"]
+	sign.outline_size = 0
+	sign.position = Vector3(0, 1.84, 0.31)
+	locker.add_child(sign)
+	dressing.add_child(locker)
+	# Evidence table in the middle of the room.
+	var t := Vector3(3.3, 0, -0.45)
+	_static_prop("PROP_MetalTable", t, 0.0, Vector3(1.4, 0.76, 0.8))
+	for it: Array in [["PROP_EvidenceBag", Vector3(-0.4, 0, 0.1), 0.2], ["PROP_BaggedGun", Vector3(-0.05, 0, 0.15), -0.3],
+			["PROP_EvidenceTent", Vector3(0.18, 0, 0.0), 0.3], ["PROP_PhotoCamera", Vector3(0.35, 0, -0.2), 2.4],
+			["PROP_CaseFolder", Vector3(0.4, 0, 0.18), -0.15], ["PROP_TapeRoll", Vector3(0.05, 0, -0.22), 0.0]]:
+		var m := Toon.model(it[0], 0.006)
+		m.position = t + it[1] + Vector3(0, 0.76, 0)
+		m.rotation.y = it[2]
+		dressing.add_child(m)
+	var cc := _cctv()
+	if cc:
+		cc.view_changed.connect(func(_v: Dictionary) -> void: _refresh_wall())
+		cc.public_changed.connect(_refresh_wall)
+	Session.state_changed.connect(func(_n: Session.State, _o: Session.State) -> void: _refresh_wall())
+	_refresh_wall()
+
+
+func _cctv() -> Cctv:
+	var office := get_tree().get_first_node_in_group("office")
+	return office.get_node_or_null("Cctv") as Cctv if office else null
+
+
+func _refresh_wall() -> void:
+	## P12-02 + P9-04: only the Intel's client ever has footage to show. Everyone else sees INTEL EYES ONLY.
+	var cc := _cctv()
+	var v: Dictionary = cc.view if cc else {}
+	var d := _director()
+	var intel := d != null and Roles.INTEL in d.my_roles() and not d.is_ghost(multiplayer.get_unique_id())
+	for i: int in 3:
+		var f := wall_feeds[i]
+		if not v.is_empty():
+			var w0 := float(Cctv.minutes(v["window"][0]))
+			f.show_feed(v["feeds"][i], v["cast"], cc.local_time if cc.local_time >= w0 else w0)
+		elif Session.state == Session.State.INVESTIGATION:
+			f.mode = "denied"
+			f.denied_text = "REVIEW AT THE CONSOLE" if intel else ("REVIEW COMPLETE" if cc and cc.scrub_done else "INTEL EYES ONLY")
+		else:
+			f.mode = "standby"
+		f.queue_redraw()
+
+
+func _tick_wall(delta: float) -> void:
+	var on := dressing.visible
+	for vp: SubViewport in _wall_vps:
+		vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS if on else SubViewport.UPDATE_DISABLED
+	var cc := _cctv()
+	if not on or cc == null or cc.view.is_empty():
+		return
+	var ui := get_tree().get_first_node_in_group("office").get_node_or_null("CctvUI") as CctvUI
+	var w0 := float(Cctv.minutes(cc.view["window"][0]))
+	var w1 := float(Cctv.minutes(cc.view["window"][1]))
+	if ui == null or not ui.is_open():
+		# Nobody is scrubbing: the wall loops the tape so the room feels live.
+		var t := cc.local_time + delta * WALL_PLAY_SPEED
+		cc.local_time = w0 if t > w1 or t < w0 else t
+	for i: int in 3:
+		wall_feeds[i].set_time(cc.local_time)
 
 
 # --- helpers --------------------------------------------------------------------

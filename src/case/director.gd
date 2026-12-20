@@ -357,6 +357,9 @@ func _to_investigation() -> void:
 	var lab := get_parent().get_node_or_null("ForensicsLab") as ForensicsLab
 	if lab:
 		lab.host_begin(_current)  # P11: so do the lab answers
+	var cctv := get_parent().get_node_or_null("Cctv") as Cctv
+	if cctv:
+		cctv.host_begin(_current)  # P12: and the CCTV answer and locker code
 	var dist := distractions()
 	if dist:
 		dist.host_begin(float(_current["timer_seconds"]) if float(_t["investigation"]) <= 0.0 else _case_seconds)
@@ -405,6 +408,9 @@ func _to_lobby() -> void:
 	var lab := get_parent().get_node_or_null("ForensicsLab") as ForensicsLab
 	if lab:
 		lab.host_end()
+	var cctv := get_parent().get_node_or_null("Cctv") as Cctv
+	if cctv:
+		cctv.host_end()
 	var board := _investigation().board_node()
 	if board:
 		board.host_lobby()

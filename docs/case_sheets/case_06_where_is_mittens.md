@@ -83,7 +83,7 @@ Mittens, an orange tabby of considerable size and zero loyalty, has vanished fro
 **Evidence Exam**
 
 - **[E10] Red wagon (Pham driveway)**  
-  A blanket covered in orange fur. A faint smell of tuna. A sticker: 'Kev's Pet Finders Official Vehicle'.
+  A blanket covered in orange fur. A faint smell of tuna. A sticker: 'Kev's Pet Finders Official Vehicle'. Property tag: 'Bagged contents in the CCTV evidence locker. Code 628.'
 - **[E19] Detail: note under the wagon blanket** · *hidden until unlocked by D6#2*  
   Tucked under the blanket: a note in orange crayon. 'MITTENS - TREE HOUSE - FEED AT 12 AND 5 - DO NOT TELL MOM.'
 
@@ -135,6 +135,8 @@ Mittens, an orange tabby of considerable size and zero loyalty, has vanished fro
   Saturday 08:10. Customer: Kev's Pet Finders. 50 color flyers: 'MITTENS FOUND! Reward collected by Kev's Pet Finders.' Pickup: Monday. Paid in quarters.
 - **[E22] Kev's Pet Finders business plan** · *hidden until unlocked by D10#1*  
   Found in the piggy bank under the ledger. 'Step 1: Pet goes missing. Step 2: Reward. Step 3: Find pet. Step 4: PROFIT.' Step 1 is circled twice. Someone has written 'how??' next to it, then crossed it out.
+- **[E29] Locker: corner store receipt** · *hidden until unlocked by cctv locker*  
+  Bagged in the CCTV evidence locker (from the wagon): a corner store receipt, 07:12 today. '3x TUNA, CAT GRADE. 1x CUSHION, PLUSH. Paid with: Kev's Pet Finders petty cash (all coins).'
 
 **Camera and Keycard Logs**
 
@@ -149,6 +151,8 @@ Mittens, an orange tabby of considerable size and zero loyalty, has vanished fro
   Doorbell cam, house 2: meowing red wagon passes at 07:42.  
   Kev's ledger: 'Mittens: $50 pending' written at 07:50.  
   The reward was not posted until 09:30.
+- **[E28] CCTV: two Kevins at 07:41** · 07:41 · *hidden until unlocked by cctv scrub*  
+  At 07:41 Kevin is riding his paper route down Maple Court on CAM 01 and parking a red wagon by the Henderson hedge on CAM 02. Zoom on the bike: it's his little sister in his giant helmet, with an empty paper bag. She says she was paid in cookies.
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
@@ -250,6 +254,14 @@ Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on
 2. UV sweep: _Sweep the UV lamp over the wagon. Swab the freshest stain._ **Tuna smear on the handle (glows)** ✔ / Old juice box spill (dull) / Sticker glue (faint)  
 3. Reagents: _Lab cat poster: 'Swab first. Sniff before the panel.' (Nobody knows why the lab has a cat poster.)_ Order: Swab → Sniff test → Tuna panel
 
+## CCTV Room (Intel scrubs 3 feeds, marks the frame, names who is in two places; wrong guess locks 10 s)
+
+**Window:** 07:20 to 08:20 · marks: 07:28 / **07:41** ✔ / 08:06 · in two places: **Kevin Pham** · unlocks → E28 (CCTV: two Kevins at 07:41)  
+- CAM 01 Maple Court (doorbell cam) (street): orange cat (Mittens) 07:20-07:34; polo in khakis, whistle 07:25-07:31; giant bike helmet, lanyard 07:36-07:44; polo in khakis, whistle 08:02-08:12  
+- CAM 02 Henderson hedge (garden): orange cat (Mittens) 07:37-07:44; giant bike helmet, lanyard 07:38-07:46; cat cardigan, cat earrings 08:00-08:10  
+- CAM 03 Pham driveway (lot): giant bike helmet, lanyard 07:48-07:55  
+- Evidence locker: code **628**, printed on E10 (Red wagon (Pham driveway), Forensic Analyst) · unlocks → E29 (Locker: corner store receipt)
+
 ## Phone tip-offs (whoever answers hears one)
 
 - "Hello? This is Barb. I may have been feeding Mittens. Daily. Twice. But I haven't seen her since Friday, and I'm worried sick, and I have 40 cans of salmon and nobody to give them to."
@@ -283,3 +295,4 @@ Kev's Pet Finders has a 100% success rate because Kevin hides the pets first. At
 - Intelligence Analyst → Forensic Analyst: The meowing red wagon on camera matches the furry wagon Forensic is examining.
 - Intelligence Analyst → Lead Investigator: The ledger's '$50 pending' at 07:50 only lands once Lead reads Kevin's 'Who's Mittens?'.
 - Field Investigator → Intelligence Analyst: Mrs. Ono's late paper plus the 07:38 car leaving explains the window: Dennis was at the car wash, not the cat.
+- Forensic Analyst → Intelligence Analyst: The CCTV evidence locker code is on Forensic's 'Red wagon (Pham driveway)'; Intel can't open the locker without it.

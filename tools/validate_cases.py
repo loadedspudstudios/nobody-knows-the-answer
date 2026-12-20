@@ -11,6 +11,12 @@ ACTIONS = {"suspect_files":["interview","warrant"],"print_compare":["lift"],"evi
            "witness_statements":["reinterview"],"scene_photos":["enhance"],"location_map":["travel"]}
 ROOMS = {"interrogation", "forensics", "cctv", "archive"}  # P9-07, must match Office.SIDE_ROOMS
 src, out = sys.argv[1], sys.argv[2]
+# P12: CCTV feed vocabulary (must match src/ui/cctv_feed.gd)
+CCTV_SCENES = {"gate", "hall", "room", "lot", "stage", "garden", "dock", "street", "stalls"}
+CCTV_HATS = {"none", "cap", "paper", "hair", "glasses", "sunglasses", "tophat", "helmet"}
+PALETTE_NAMES = {"beige", "mint", "coral", "mustard", "blue", "wood", "offwhite", "charcoal", "khaki", "red", "darkwood", "gold", "plant", "navy", "steel", "cream", "black", "sky", "slate", "white"}
+def cctv_time_ok(t): return isinstance(t, str) and len(t) == 5 and t[2] == ":" and t[:2].isdigit() and t[3:].isdigit() and int(t[:2]) < 24 and int(t[3:]) < 60
+def cctv_min(t): return int(t[:2]) * 60 + int(t[3:])
 def ev_role(c, eid): return next((e["role"] for e in c["evidence"] if e["id"] == eid), None)
 errs = []
 for f in sorted(glob.glob(os.path.join(src,"case_*.json"))):
@@ -97,6 +103,53 @@ for f in sorted(glob.glob(os.path.join(src,"case_*.json"))):
         lu = lab.get("unlocks")
         if lu not in hidden or ev_role(c, lu) != "forensic": errs.append(f"{cid}: forensics_lab unlocks {lu}, which must be a hidden Forensic item")
         else: unlocked_by.setdefault(lu, []).append("forensics lab")
+    # P12-05: the CCTV Room. Scrub 3 feeds on one timeline, mark the frame where one person is in two places at once
+    # (3 candidate marks, then 1 of 3 suspects), and open the evidence locker with a code another role finds.
+    cc = c.get("cctv")
+    if cc is not None:
+        if "cctv" not in rooms: errs.append(f"{cid}: has a cctv block but rooms doesn't list cctv")
+        win = cc.get("window", [])
+        if len(win) != 2 or any(not cctv_time_ok(x) for x in win) or cctv_min(win[0]) >= cctv_min(win[1]): errs.append(f"{cid}: cctv window must be [HH:MM, HH:MM], start before end")
+        cast = cc.get("cast", {})
+        for k, v in cast.items():
+            if not v.get("look") or len(v["look"]) > 40 or v.get("color") not in PALETTE_NAMES or v.get("hat", "none") not in CCTV_HATS or v.get("shape", "person") not in ("person", "cat"):
+                errs.append(f"{cid}: cctv cast {k} needs look (<=40 chars), a palette color, a known hat and shape")
+        feeds = cc.get("feeds", [])
+        if len(feeds) != 3: errs.append(f"{cid}: cctv needs exactly 3 feeds (the 4th screen is the gag channel)")
+        for fi, fd in enumerate(feeds):
+            if not fd.get("cam") or not fd.get("place") or fd.get("scene") not in CCTV_SCENES: errs.append(f"{cid}: cctv feed {fi} needs cam, place and a scene from {sorted(CCTV_SCENES)}")
+            for tr in fd.get("tracks", []):
+                pts = tr.get("path", [])
+                if tr.get("who") not in cast or not cctv_time_ok(tr.get("from", "")) or not cctv_time_ok(tr.get("to", "")) or len(pts) < 2 or any(len(q) != 2 or not all(0 <= v <= 1 for v in q) for q in pts):
+                    errs.append(f"{cid}: cctv feed {fi} has a bad track {tr}")
+        marks = cc.get("marks", [])
+        ans = cc.get("answer", {})
+        if len(marks) != 3 or any(not cctv_time_ok(m) or not (len(win) == 2 and cctv_min(win[0]) <= cctv_min(m) <= cctv_min(win[1])) for m in marks):
+            errs.append(f"{cid}: cctv needs 3 marks inside the window")
+        elif ans.get("mark") not in (0, 1, 2) or ans.get("who") not in {x["id"] for x in c["suspects"]}:
+            errs.append(f"{cid}: cctv answer needs mark 0-2 and a suspect id")
+        else:
+            for mi, m in enumerate(marks):
+                seen = {}
+                for fi, fd in enumerate(feeds):
+                    for tr in fd.get("tracks", []):
+                        if cctv_min(tr["from"]) <= cctv_min(m) <= cctv_min(tr["to"]):
+                            seen.setdefault(tr["who"], set()).add(fi)
+                doubles = sorted(k for k, v in seen.items() if len(v) > 1)
+                if sum(len(v) for v in seen.values()) < 2: errs.append(f"{cid}: cctv mark {m} shows fewer than 2 people (decoys need something to look at)")
+                if mi == ans["mark"] and doubles != [ans["who"]]: errs.append(f"{cid}: cctv answer mark {m} must show only {ans['who']} on two feeds (doubles: {doubles})")
+                if mi != ans["mark"] and doubles: errs.append(f"{cid}: cctv decoy mark {m} shows {doubles} on two feeds")
+        cu = cc.get("unlocks")
+        if cu not in hidden or ev_role(c, cu) != "intel": errs.append(f"{cid}: cctv unlocks {cu}, which must be a hidden Intel item")
+        else: unlocked_by.setdefault(cu, []).append("cctv scrub")
+        lk = cc.get("locker", {})
+        code, clue, lu = str(lk.get("code", "")), lk.get("clue"), lk.get("unlocks")
+        if not (len(code) == 3 and code.isdigit()): errs.append(f"{cid}: cctv locker code must be 3 digits")
+        ce = next((e for e in c["evidence"] if e["id"] == clue), None)
+        if ce is None or ce["role"] == "intel" or ce.get("hidden") or code not in ce["body"]:
+            errs.append(f"{cid}: cctv locker clue {clue} must be a visible non-Intel item whose body shows the code (the cross-role handoff)")
+        if lu not in hidden or ev_role(c, lu) != "intel": errs.append(f"{cid}: cctv locker unlocks {lu}, which must be a hidden Intel item")
+        else: unlocked_by.setdefault(lu, []).append("cctv locker")
     for h in hidden:
         if h not in unlocked_by: errs.append(f"{cid}: hidden item {h} can never be unlocked")
     for g in digs:  # every dig reachable (no cycles, chain ends at an open dig)
@@ -169,6 +222,16 @@ for f in sorted(glob.glob(os.path.join(src,"case_*.json"))):
               f"1. Microscope: _{m['prompt']}_ " + " / ".join(("**%s** ✔" % o) if i == m["answer"] else o for i, o in enumerate(m["options"])) + "  ",
               f"2. UV sweep: _{u['prompt']}_ " + " / ".join(("**%s** ✔" % sp["label"]) if i == u["answer"] else sp["label"] for i, sp in enumerate(u["spots"])) + "  ",
               f"3. Reagents: _{r['prompt']}_ Order: " + " → ".join(r["options"][i] for i in r["order"]), ""]
+    cc = c.get("cctv")
+    if cc:
+        a = cc["answer"]
+        L += ["## CCTV Room (Intel scrubs 3 feeds, marks the frame, names who is in two places; wrong guess locks 10 s)", "",
+              f"**Window:** {cc['window'][0]} to {cc['window'][1]} · marks: " + " / ".join(("**%s** ✔" % m) if i == a["mark"] else m for i, m in enumerate(cc["marks"]))
+              + f" · in two places: **{sus[a['who']]['name']}** · unlocks → {cc['unlocks']} ({ev[cc['unlocks']]['title']})  "]
+        for fd in cc["feeds"]:
+            L.append(f"- {fd['cam']} {fd['place']} ({fd['scene']}): " + "; ".join(f"{cc['cast'][t['who']]['look']} {t['from']}-{t['to']}" for t in fd["tracks"]) + "  ")
+        lk = cc["locker"]
+        L += [f"- Evidence locker: code **{lk['code']}**, printed on {lk['clue']} ({ev[lk['clue']]['title']}, {ROLES[ev[lk['clue']]['role']]}) · unlocks → {lk['unlocks']} ({ev[lk['unlocks']]['title']})", ""]
     L += ["## Phone tip-offs (whoever answers hears one)", ""] + [f"- \"{t}\"" for t in c["phone_tips"]]
     L += ["", "---", "", "## GM answer key (do not show players)", "",
           f"**Solution:** {sus[s['who']]['name']} · {next(m['label'] for m in c['methods'] if m['id']==s['how'])} · {next(m['label'] for m in c['motives'] if m['id']==s['why'])}", "", s["explanation"], "",
