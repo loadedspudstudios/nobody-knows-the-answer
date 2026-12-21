@@ -18,6 +18,7 @@ var _started_ms: int = 0
 var _done: bool = false
 var _expect_ghost: bool = false
 var _ghost_r: Dictionary = {}
+var _p17: P17Test
 
 
 func _ready() -> void:
@@ -36,6 +37,9 @@ func _ready() -> void:
 	active = args.has("autotest")
 	if not active:
 		return
+	_p17 = P17Test.new()
+	_p17.name = "P17"
+	add_child(_p17)
 	_expect = int(args.get("expect", "2"))
 	_expect_ghost = args.has("ghost")
 	_started_ms = Time.get_ticks_msec()
@@ -81,6 +85,7 @@ func _run_host() -> void:
 	_host_checks["state_illegal_rejected"] = not Session.request_state(Session.State.INVESTIGATION)
 	await _wait(0.3)
 	_host_checks["state_vote_to_lobby"] = Session.request_state(Session.State.LOBBY)
+	_host_checks.merge(await _p17.host_run())
 	_tell_clients_go.rpc()
 	while _reports.size() < _expect - 1 and not _timed_out():
 		await _wait(0.25)
@@ -895,6 +900,8 @@ func _screenshot(prefix: String, args: Dictionary) -> void:
 		await _p15_shots(prefix, p)
 	if args.has("p16_shots"):
 		await _p16_shots(prefix, p)
+	if args.has("p17_shots"):
+		await _p17_shots(prefix, p)
 	if args.has("perf_report"):
 		await _perf_report()
 	if args.has("autotest"):
@@ -1757,6 +1764,12 @@ func _host_ghost_checks(inv: Investigation, d: Director) -> void:
 	var heard := voice.packets_received
 	await _wait(1.5)
 	_host_checks["sheets_filtered_for_ghost"] = Sheet._ghost_now(d, ghost) and not get_tree().get_nodes_in_group("sheets").is_empty()
+	var comms := get_tree().current_scene.get_node("Comms") as Comms
+	comms.line_added.connect(func(who: int, _n: String, _c: int, _t: String) -> void:
+		if who == ghost:
+			_host_checks["ghost_chat_not_relayed"] = false)
+	_host_checks["ghost_chat_not_relayed"] = not comms.can_talk(ghost)
+	comms.host_say(1, "Can the ghost read this?")
 	_host_checks["ghost_got_no_evidence"] = not inv.sent_ids.has(ghost)
 	var ar := get_tree().current_scene.get_node("Archive") as Archive
 	var gp := Player.find(get_tree(), ghost)
@@ -1813,6 +1826,7 @@ func _run_ghost() -> void:
 	r["ghost_received_no_sheets"] = get_tree().get_nodes_in_group("sheets").is_empty()
 	r["ghost_board_empty"] = board.items.is_empty() and board.notes.is_empty() and board.strings.is_empty()
 	(scene.get_node("Voice") as VoiceChat).send_packet(PackedByteArray([6, 6, 6, 6, 6, 6, 6, 6]))
+	r.merge(await _p17.ghost_run())
 	var prop := scene.get_node("Props/Mug1") as Prop
 	p.global_position = prop.global_position * Vector3(1, 0, 1) + Vector3(0, 0.05, 1.0)
 	await _wait(0.5)
@@ -2239,4 +2253,71 @@ func _p16_shots(prefix: String, p: Player) -> void:
 	Net.mode = Net.Mode.JOIN
 	Net.leave("Lost the connection to the host. If they're still there, rejoin to get your desk back.")
 	await _wait(1.0)
+	await _snap(prefix + "_menu.png")
+
+
+func _p17_shots(prefix: String, p: Player) -> void:
+	## Phase 17 look (solo host): the settings tabs, the Esc menu's player list, and the no-microphone kit (speech
+	## bubble, talking and "can't hear you" signs, chat log, quick-call wheel). Teammates are faked in the roster.
+	var scene := get_tree().current_scene
+	var hud := scene.get_node("HUD")
+	var comms := scene.get_node("Comms") as Comms
+	var ui := scene.get_node("CommsUI") as CommsUI
+	p.request_release.rpc_id(1, Vector3.FORWARD, false)
+	for f: Array in [[900003, "Dan", 3], [900004, "Cat", 2]]:
+		Net.players[f[0]] = {"name": f[1], "color": f[2], "cosmetics": Net._clean_cosmetics({"hat": f[2] % 3}), "tag": str(f[1])}
+		(scene.get_node("PlayerSpawner") as MultiplayerSpawner).spawn(f[0])
+	Net.roster_changed.emit()
+	await _wait(0.5)
+	p.set("_yaw", 0.0)
+	p.set("_pitch", 0.0)
+	p.global_position = Vector3(0, 0.05, 5.2)
+	for f: Array in [[900003, -0.9], [900004, 0.9]]:
+		var q := Player.find(get_tree(), f[0])
+		q.set_physics_process(false)
+		q.global_position = Vector3(f[1], 0.05, 2.6)
+		q.rotation.y = PI
+	(scene.get_node("Voice") as VoiceChat)._last_heard[900004] = Time.get_ticks_msec() + 60000
+	comms._flag_until = {[900004, 900003]: Time.get_ticks_msec() + 60000}
+	hud.call("_refresh_roster")
+	comms.host_say(1, "Did anyone check the pie tent?")
+	comms.host_say(900003, "Found something!")
+	comms.host_say(900004, "Marty's pass was used at 23:10")
+	await _wait(0.6)
+	await _snap(prefix + "_talk.png")
+	# Through the real keys: hold C, flick up, let go. Then type a line with Enter.
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	P17Test.key(KEY_C)
+	await _wait(0.1)
+	var flick := InputEventMouseMotion.new()
+	flick.relative = Vector2(5, -90)
+	Input.parse_input_event(flick)
+	await _wait(0.2)
+	await _snap(prefix + "_wheel.png")
+	P17Test.key(KEY_C, false)
+	await _wait(0.2)
+	_log("wheel sent: %s, look unlocked: %s" % [str(ui._log.back()["text"]) == Comms.QUICK[1], not p.look_locked])
+	P17Test.key(KEY_ENTER)
+	await _wait(0.2)
+	(ui._edit).text = "typed line"
+	P17Test.key(KEY_ENTER)
+	await _wait(0.2)
+	_log("chat sent: %s, controls back: %s" % [str(ui._log.back()["text"]) == "typed line", p.input_enabled and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED])
+	hud.call("_set_paused", true)
+	await _wait(0.4)
+	await _snap(prefix + "_people.png")
+	hud.call("_open_settings")
+	for i: int in 4:
+		(hud.get("_settings") as SettingsPanel).show_tab(i)
+		await _wait(0.4)
+		await _snap(prefix + "_tab%d.png" % i)
+	hud.call("_set_paused", false)
+	for q: int in 3:
+		Settings.put("quality", q)
+		await _wait(0.6)
+		await _snap(prefix + "_quality%d.png" % q)
+	Net.players.erase(900003)
+	Net.players.erase(900004)
+	Net.leave()
+	await _wait(0.8)
 	await _snap(prefix + "_menu.png")

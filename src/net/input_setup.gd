@@ -18,7 +18,9 @@ const KEYS: Dictionary = {
 	"special": [KEY_R],  # spin your chair while seated; office ghosts rattle furniture
 	"skip": [KEY_SPACE],
 	"push_to_talk": [KEY_V],
-	"voice_mode": [KEY_M],
+	"voice_mute": [KEY_M],
+	"quick_call": [KEY_C],  # P17-05: hold for the wheel
+	"chat": [KEY_ENTER, KEY_KP_ENTER],  # P17-06
 	"pause_clock": [KEY_P],  # P16-03: host only, while someone is reconnecting
 }
 const MOUSE: Dictionary = {

@@ -17,7 +17,7 @@ const MAX_PLAYERS: int = 4  # the slice supports 2-4
 const SPARE_CONNECTIONS: int = 4  # room to tell people "the office is full" instead of just not answering
 const MAX_NAME_LEN: int = 16
 const MAX_PASSWORD_LEN: int = 24
-const PROTOCOL: int = 16  # bump when old and new builds can't play together
+const PROTOCOL: int = 17  # bump when old and new builds can't play together
 const HOLD_SECONDS: float = 180.0  # P16-02: how long a dropped player's role is held for them
 const AUTH_TIMEOUT_S: float = 10.0
 const DROP_TIMEOUT_MS: int = 10000  # silence before a pulled cable counts as a drop (up to about 15 s on a slow line)
@@ -31,7 +31,7 @@ var port: int = DEFAULT_PORT
 var password: String = ""  # joining: what we say at the door; hosting: what others must say
 var last_reason: String = ""  # shown on the main menu after a session ends
 var lost_connection: bool = false  # the last session ended by itself, so the menu offers "Rejoin"
-## peer_id -> {"name": String, "color": int, "cosmetics": Dictionary}
+## peer_id -> {"name": String, "color": int, "cosmetics": Dictionary, "tag": String (PlayerIdentity.tag)}
 var players: Dictionary = {}
 ## Players who dropped mid-case: their old peer id -> {"name", "color", "cosmetics", "until_ms", "gone"}.
 ## "gone" = kicked or banned, so not coming back. The host's copy also has "pid", which never leaves the host.
@@ -322,6 +322,7 @@ func _add_player(id: int, hello: Dictionary) -> void:
 		"name": _clean_name(str(hello.get("name", "Intern"))),
 		"color": _free_color(want),
 		"cosmetics": _clean_cosmetics(hello.get("cosmetics", {})),
+		"tag": PlayerIdentity.tag(pid),
 	}
 	if old != 0:
 		player_returning.emit(id, old)

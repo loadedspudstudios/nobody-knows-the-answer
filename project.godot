@@ -19,8 +19,13 @@ config/features=PackedStringArray("4.7", "Forward Plus")
 InputSetup="*res://src/net/input_setup.gd"
 Net="*res://src/net/network_session.gd"
 Session="*res://src/net/session_state.gd"
+Settings="*res://src/settings/settings.gd"
 Audio="*res://src/audio/audio_director.gd"
 DevAutotest="*res://src/dev/autotest.gd"
+
+[audio]
+
+driver/enable_input=true
 
 [display]
 

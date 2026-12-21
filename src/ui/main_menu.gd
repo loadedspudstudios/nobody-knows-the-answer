@@ -76,6 +76,16 @@ func _build_ui() -> void:
 	_status.add_theme_color_override("font_color", Palette.COLORS["coral"])
 	box.add_child(_status)
 	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var settings := SettingsPanel.new()  # P17-01
+	settings.visible = false
+	add_child(settings)
+	UiKit.place(settings, Vector2(0.5, 0.5), Vector2(-340, -330), Vector2(680, 0))
+	var gear := UiKit.button("Settings", func() -> void:
+		settings.visible = true
+		box.visible = false, self)
+	gear.custom_minimum_size = Vector2(160, 44)
+	UiKit.place(gear, Vector2(1, 1), Vector2(-184, -68), Vector2(160, 44))
+	settings.closed.connect(func() -> void: box.visible = true)
 	_status.text = Net.last_reason  # the reason arrives before this scene does, so it's read, not listened for
 
 
@@ -110,7 +120,6 @@ func _load_profile() -> void:
 		Net.local_profile["cosmetics"] = Net._clean_cosmetics((data as Dictionary).get("cosmetics", {}))
 		Net.local_profile["last_address"] = str((data as Dictionary).get("last_address", "127.0.0.1"))
 		Net.local_profile["player_ids"] = (data as Dictionary).get("player_ids", [])
-		Net.local_profile["voice_mode"] = clampi(int((data as Dictionary).get("voice_mode", 0)), 0, 2)
 	if PlayerIdentity.ensure_ids(Net.local_profile):
 		_save_profile()  # P16-01: the first run with player ids
 

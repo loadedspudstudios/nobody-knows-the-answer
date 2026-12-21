@@ -82,6 +82,13 @@ func _ready() -> void:
 	var notebook := NotebookUI.new()  # P15-06
 	notebook.name = "NotebookUI"
 	add_child(notebook)
+	var comms := Comms.new()  # P17-04/05/06
+	comms.name = "Comms"
+	add_child(comms)
+	comms.flags_changed.connect(hud._refresh_roster)
+	var comms_ui := CommsUI.new()
+	comms_ui.name = "CommsUI"
+	add_child(comms_ui)
 	_build_environment()
 	_build_room()
 	_build_board_wall()
@@ -94,6 +101,7 @@ func _ready() -> void:
 	_build_props()
 	_wall_shadows_off(self)  # P6-12
 	PerfBudget.apply(self)  # P6-11
+	Settings._apply_video()
 	Prop.bounds = Vector2(W / 2 - 0.3, D / 2 - 0.3)
 	spawner.spawn_function = _spawn_player
 	($SheetSpawner as MultiplayerSpawner).spawn_function = func(d: Dictionary) -> Node: return Sheet.make_sheet(d)
@@ -302,6 +310,7 @@ func _build_environment() -> void:
 	env.adjustment_contrast = 1.08
 	var we := WorldEnvironment.new()
 	we.environment = env
+	we.add_to_group("quality_env")  # P17-07
 	add_child(we)
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-55, 35, 0)
@@ -313,6 +322,7 @@ func _build_environment() -> void:
 	# P6-11: the room is 20 x 14 m, so 2 splits over 24 m keep shadows crisp at half the shadow passes.
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
 	sun.directional_shadow_max_distance = 24.0
+	sun.add_to_group("quality_sun")
 	add_child(sun)
 	for i: int in 6:
 		var lamp := OmniLight3D.new()

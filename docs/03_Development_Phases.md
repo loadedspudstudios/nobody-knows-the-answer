@@ -393,15 +393,25 @@ From Scam Line's audio and performance complaints and the research's top takeawa
 
 | ID | Task | Owner | Size |
 |---|---|---|---|
-| P17-01 | Settings menu shell (Esc and main menu): Audio, Voice, Video, Controls tabs, saved to `user://settings.json`, applied live | C | M |
-| P17-02 | Voice settings: input and output device pick, mic test with level meter and "hear yourself" loopback, voice mode (open mic / push-to-talk / toggle), sensitivity threshold, noise suppression level (TwoVoIP's WebRTC conditioner) | C | M |
-| P17-03 | Per-player volume and mute in the player list; settings remembered per player id (P16-01) | C | S |
-| P17-04 | Speaking indicators: a small icon over talking heads and in the player list; "can't hear you" flag a teammate can raise on someone | C | S |
-| P17-05 | Quick comms: a 3-option comms wheel (Need help here / Found something! / Check the board) next to the existing ping; shows as a speech bubble and a chat-log line | C | S |
-| P17-06 | Typed chat (Enter) as a fallback: global, short lines, shown in a fading chat log and as speech bubbles; off for ghosts during a case (they must not leak to the living) | C | S |
-| P17-07 | Video and performance settings: frame cap (30 / 60 / uncapped), vsync, background throttle when unfocused (low frame cap + low processor mode), quality presets (Low / Medium / High), render scale; meets the research's GPU complaint | C | M |
-| P17-08 | Audio mix: master, music, SFX, voice sliders; music ducks under voice | C | S |
+| P17-01 ✅ | Settings menu shell (Esc and main menu): Audio, Voice, Video, Controls tabs, saved to `user://settings.json`, applied live | C | M |
+| P17-02 ✅ | Voice settings: input and output device pick, mic test with level meter and "hear yourself" loopback, voice mode (open mic / push-to-talk / toggle), sensitivity threshold, noise suppression level (TwoVoIP's WebRTC conditioner) | C | M |
+| P17-03 ✅ | Per-player volume and mute in the player list; settings remembered per player id (P16-01) | C | S |
+| P17-04 ✅ | Speaking indicators: a small icon over talking heads and in the player list; "can't hear you" flag a teammate can raise on someone | C | S |
+| P17-05 ✅ | Quick comms: a 3-option comms wheel (Need help here / Found something! / Check the board) next to the existing ping; shows as a speech bubble and a chat-log line | C | S |
+| P17-06 ✅ | Typed chat (Enter) as a fallback: global, short lines, shown in a fading chat log and as speech bubbles; off for ghosts during a case (they must not leak to the living) | C | S |
+| P17-07 ✅ | Video and performance settings: frame cap (30 / 60 / uncapped), vsync, background throttle when unfocused (low frame cap + low processor mode), quality presets (Low / Medium / High), render scale; meets the research's GPU complaint | C | M |
+| P17-08 ✅ | Audio mix: master, music, SFX, voice sliders; music ducks under voice | C | S |
 | P17-09 | Playtest: one player plays a full case with no microphone | J | S |
+
+**Built (P17-01 to P17-08).** Choices worth knowing:
+- The microphone was never switched on before this phase (Godot's `audio/driver/enable_input` was off), and push-to-talk could not open the mic. Both are fixed and were checked with a virtual microphone.
+- Talk modes are open mic, hold V, or V switches it on and off. M is now a plain mute.
+- Volume and mute per player are remembered under a one-way hash of the player id, because the id itself must stay secret.
+- Quick calls are on C (hold, flick, let go, or 1 to 3). "Need help here" also pings where you're looking.
+- Chat works from the station screens too. Ghosts can read it during a case but not write, the same rule as voice.
+- "I can't hear them" tells that player to check their mic and clears itself after a minute.
+- The Esc menu is now Resume, Settings, Leave. Leaving and quitting are one step further in.
+- Key rebinding is not part of this phase; the Controls tab lists the keys, mouse speed and an up/down flip.
 
 ### Phase 18: An office worth hanging out in
 

@@ -8,6 +8,15 @@ const TENSION: String = "res://assets/audio/music/investigation_loop.ogg"
 const FADE_S: float = 1.5
 const MUSIC_DB: float = -12.0
 const SILENT_DB: float = -60.0
+const MUSIC_BUS_DB: float = -2.0
+const MUFFLED_DB: float = -6.0
+const DUCK_DB: float = -10.0  # P17-08: how far the music steps back while someone talks
+const DUCK_IN_S: float = 0.15
+const DUCK_OUT_S: float = 0.8
+
+var ducked: bool = false  # set by VoiceChat
+var _duck: float = 0.0  # 0 = full music, 1 = ducked
+var _muffled: bool = false
 
 var _players: Array[AudioStreamPlayer] = []
 var _active: int = 0
@@ -16,8 +25,13 @@ var _tween: Tween
 
 
 func _ready() -> void:
-	_ensure_bus(&"Music", -2.0)
+	_ensure_bus(&"Music", MUSIC_BUS_DB)
 	_ensure_bus(&"SFX", 0.0)
+	_ensure_bus(&"Voice", 0.0)
+	Settings.changed.connect(func(key: String) -> void:
+		if key in ["master", "music", "sfx", "voice", "output_device"]:
+			apply_mix())
+	apply_mix()
 	for i: int in 2:
 		var p := AudioStreamPlayer.new()
 		p.bus = &"Music"
@@ -48,7 +62,36 @@ func set_muffled(on: bool) -> void:
 		lp.cutoff_hz = 700.0
 		AudioServer.add_bus_effect(idx, lp)
 	AudioServer.set_bus_effect_enabled(idx, 0, on)
-	AudioServer.set_bus_volume_db(idx, -8.0 if on else -2.0)
+	_muffled = on
+	_apply_music()
+
+
+# --- P17-08: the mix -------------------------------------------------------------------------------
+
+func apply_mix() -> void:
+	for spec: Array in [[&"Master", "master"], [&"SFX", "sfx"], [&"Voice", "voice"]]:
+		_set_bus(AudioServer.get_bus_index(spec[0]), Settings.num(spec[1]), 0.0)
+	_apply_music()
+	var out := str(Settings.value("output_device"))
+	var want := out if out in AudioServer.get_output_device_list() else "Default"
+	if AudioServer.output_device != want:
+		AudioServer.output_device = want
+
+
+func _apply_music() -> void:
+	_set_bus(AudioServer.get_bus_index(&"Music"), Settings.num("music"), MUSIC_BUS_DB + (MUFFLED_DB if _muffled else 0.0) + DUCK_DB * _duck)
+
+
+func _set_bus(idx: int, slider: float, base_db: float) -> void:
+	AudioServer.set_bus_mute(idx, slider <= 0.001)
+	AudioServer.set_bus_volume_db(idx, base_db + linear_to_db(maxf(slider * slider, 0.0001)))  # squared: even steps to the ear
+
+
+func _process(delta: float) -> void:
+	var goal := 1.0 if ducked else 0.0
+	if _duck != goal:
+		_duck = move_toward(_duck, goal, delta / (DUCK_IN_S if ducked else DUCK_OUT_S))
+		_apply_music()
 
 
 ## Called by the office when it loads (the main menu stays quiet).

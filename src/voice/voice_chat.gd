@@ -4,31 +4,25 @@ extends Node
 ## Mic -> Opus packets -> host -> every other player. Each remote player has an AudioStreamPlayer3D
 ## on their head, so distance falloff (full volume within 4 m, silent past 18 m) does the proximity.
 ## Ghosts (late joiners, Phase 3) will hear everyone but are never relayed (design Q15).
-## Three modes (Rule of Three), cycled with M: open mic (voice activated), push-to-talk (hold V), muted.
+## P17: the microphone lives in VoiceMic and follows Settings. Three talk modes (Rule of Three): open mic, hold V, or V
+## switches it on and off. M mutes. Every teammate has their own volume and mute, remembered between sessions.
 
-signal mode_changed(mode: int)
+signal status_changed  # mute, talk mode, or the toggle key: what the HUD's voice line says
 signal talking_changed(peer_id: int, talking: bool)
 
-enum Mode { OPEN_MIC, PUSH_TO_TALK, MUTED }
-const MODE_NAMES: Array[String] = ["Open mic", "Push-to-talk (hold V)", "Muted"]
-const MIC_SCENE: String = "res://addons/twovoip/voiphelper/two_voip_mic.tscn"
-const SPEAKER_SCENE: String = "res://addons/twovoip/voiphelper/two_voip_speaker.tscn"
 const FULL_VOLUME_RANGE: float = 4.0
 const MAX_RANGE: float = 18.0
 const TALK_HOLD_MS: int = 300
 const MAX_PACKET_BYTES: int = 1500
+const SILENT_DB: float = -80.0
 
-var mode: Mode = Mode.OPEN_MIC
 var available: bool = false
+var mic: VoiceMic  # null on test runners (no audio input) and where the addon is missing
 ## Counters for the autotest.
 var packets_sent: int = 0
 var packets_received: int = 0
 var heard_from: Dictionary = {}  # peer id -> true, for tests
 
-var _mic: Node
-var _ptt: Button
-var _vox: Button
-var _mic_on: Button
 var _last_heard: Dictionary = {}  # peer_id -> ticks_msec
 var _ghosts: Dictionary = {}  # peer_id -> true: extra mutes on top of Director.is_ghost()
 ## P5-03: how much quieter voices get while you stand next to a ringing phone.
@@ -37,53 +31,36 @@ var muffled: bool = false
 
 
 func _ready() -> void:
-	available = ClassDB.class_exists("TwoVoipOpusEncoder") and TwoVoip.native_version_is_compatible()
+	available = VoiceMic.supported()
+	Settings.changed.connect(_on_setting)
+	Net.roster_changed.connect(_refresh_volumes)
+	tree_exiting.connect(func() -> void: Audio.ducked = false)
 	if not available:
 		push_warning("Voice disabled: TwoVoIP native library missing for this platform.")
 		return
-	var saved: Variant = Net.local_profile.get("voice_mode", Mode.OPEN_MIC)
-	mode = clampi(int(saved), 0, 2) as Mode
 	if DisplayServer.get_name() == "headless":
 		return  # no audio input on the test runners; packet relay is still testable
-	_start_mic()
+	mic = VoiceMic.new()
+	mic.packet.connect(send_packet)
+	add_child(mic)
 
 
-func _start_mic() -> void:
-	_mic = (load(MIC_SCENE) as PackedScene).instantiate()
-	add_child(_mic)
-	_mic_on = _toggle(mode != Mode.MUTED)
-	_ptt = _toggle(false)
-	_vox = _toggle(mode == Mode.OPEN_MIC)
-	_mic.call("init_voip_mic", false, _mic_on, null, _ptt, _vox, null, _toggle(true), _toggle(true), null)
-	# 48 kHz mono, 20 ms frames, 16 kbps, voice-optimized, WebRTC conditioner (denoise + AGC).
-	_mic.call("set_opus_values", 48000, 20, 1, 16000, 5, true, -1, 1)
-	_mic.call("set_vox_threshhold", 0.02)
-	_mic.connect("transmit_audio_packet", _on_transmit)
-	_mic.set_process(true)
+func _on_setting(key: String) -> void:
+	if key == "people":
+		_refresh_volumes()
+	elif key in ["voice_mode", "mic_muted"]:
+		status_changed.emit()
 
 
-func _toggle(on: bool) -> Button:
-	var b := Button.new()
-	b.toggle_mode = true
-	b.button_pressed = on
-	add_child(b)
-	b.visible = false
-	return b
-
-
-func cycle_mode() -> void:
-	set_mode(((mode + 1) % 3) as Mode)
-
-
-func set_mode(m: Mode) -> void:
-	mode = m
-	Net.local_profile["voice_mode"] = m
-	if _mic:
-		_mic_on.button_pressed = m != Mode.MUTED
-		_vox.button_pressed = m == Mode.OPEN_MIC
-		_ptt.button_pressed = false
-	PlayerIdentity.save_profile(Net.local_profile)
-	mode_changed.emit(m)
+func status_text() -> String:
+	if Settings.on("mic_muted"):
+		return "Mic muted  [M] unmute"
+	match Settings.pick("voice_mode"):
+		VoiceMic.Mode.PUSH_TO_TALK:
+			return "Hold [V] to talk"
+		VoiceMic.Mode.TOGGLE:
+			return "Mic ON  [V] stop" if mic and mic.talk_key else "[V] Start talking"
+	return "Open mic  [M] mute"
 
 
 func is_talking(peer_id: int) -> bool:
@@ -91,20 +68,57 @@ func is_talking(peer_id: int) -> bool:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not available:
+	if not available or event.is_echo():
 		return
-	if event.is_action_pressed("voice_mode"):
-		cycle_mode()
-	elif mode == Mode.PUSH_TO_TALK and _ptt and event.is_action("push_to_talk") and not event.is_echo():
-		_ptt.button_pressed = event.is_pressed()
+	if event.is_action_pressed("voice_mute"):
+		Settings.put("mic_muted", not Settings.on("mic_muted"))
+	elif mic and event.is_action_pressed("push_to_talk"):
+		if Settings.pick("voice_mode") == VoiceMic.Mode.TOGGLE:
+			mic.set_talk_key(not mic.talk_key)
+			status_changed.emit()
+		else:
+			mic.set_talk_key(true)
 
 
 func _process(_delta: float) -> void:
+	# Polled, so letting go of V while a text box or the settings screen has the keyboard still counts.
+	if mic and mic.talk_key and Settings.pick("voice_mode") != VoiceMic.Mode.TOGGLE and not Input.is_action_pressed("push_to_talk"):
+		mic.set_talk_key(false)
 	_update_muffle()
 	for id: int in _last_heard.keys():
 		if Time.get_ticks_msec() - int(_last_heard[id]) > TALK_HOLD_MS:
 			_last_heard.erase(id)
 			talking_changed.emit(id, false)
+	Audio.ducked = _someone_audible()
+
+
+func _someone_audible() -> bool:
+	## P17-08: the music steps back only for voices this player can actually hear.
+	if _last_heard.is_empty() or not multiplayer.has_multiplayer_peer():
+		return false
+	var me := Player.find(get_tree(), multiplayer.get_unique_id())
+	for id: int in _last_heard:
+		var p := Player.find(get_tree(), id)
+		if p and me and p != me and volume_db_for(id) > SILENT_DB and p.global_position.distance_to(me.global_position) < MAX_RANGE:
+			return true
+	return false
+
+
+# --- P17-03: one volume per teammate -------------------------------------------------------------------
+
+func volume_db_for(peer_id: int) -> float:
+	var tag := str(Net.players.get(peer_id, {}).get("tag", ""))
+	var v := Settings.person_volume(tag)
+	if Settings.person_muted(tag) or v <= 0.001:
+		return SILENT_DB
+	return linear_to_db(v) + (PHONE_MUFFLE_DB if muffled else 0.0)
+
+
+func _refresh_volumes() -> void:
+	for n: Node in get_tree().get_nodes_in_group("players"):
+		var v := n.get_node_or_null("Head/Voice") as AudioStreamPlayer3D
+		if v:
+			v.volume_db = volume_db_for((n as Player).peer_id)
 
 
 func _update_muffle() -> void:
@@ -114,17 +128,10 @@ func _update_muffle() -> void:
 	if now_muffled == muffled:
 		return
 	muffled = now_muffled
-	for n: Node in get_tree().get_nodes_in_group("players"):
-		var v := n.get_node_or_null("Head/Voice") as AudioStreamPlayer3D
-		if v:
-			v.volume_db = PHONE_MUFFLE_DB if muffled else 0.0
+	_refresh_volumes()
 
 
 # --- sending ---------------------------------------------------------------------
-
-func _on_transmit(packet: PackedByteArray) -> void:
-	send_packet(packet)
-
 
 ## Public so the autotest can push packets without a microphone.
 func send_packet(packet: PackedByteArray) -> void:
@@ -214,10 +221,12 @@ func _speaker_for(peer_id: int) -> Node:
 		voice.attenuation_model = AudioStreamPlayer3D.ATTENUATION_INVERSE_DISTANCE
 		voice.unit_size = FULL_VOLUME_RANGE
 		voice.max_distance = MAX_RANGE
+		voice.max_db = 6.0  # the default ceiling; a 200% teammate may use all of it
 		voice.panning_strength = 0.8
-		voice.volume_db = PHONE_MUFFLE_DB if muffled else 0.0
+		voice.volume_db = volume_db_for(peer_id)
+		voice.bus = &"Voice"
 		head.add_child(voice)
-		var speaker := (load(SPEAKER_SCENE) as PackedScene).instantiate()
+		var speaker := (load(VoiceMic.SPEAKER_SCENE) as PackedScene).instantiate()
 		speaker.name = "Speaker"
 		voice.add_child(speaker)
 	return voice.get_node("Speaker")

@@ -2,13 +2,15 @@ extends CanvasLayer
 ## Office HUD: crosshair, interaction prompt, roster, session state, pause menu.
 
 var _prompt: Label
-var _roster: Label
+var _roster: VBoxContainer
 var _state: Label
 var _hint: Label
 var _status: Label  # P5: fire drill countdown, caffeine, ghost cooldowns
 var _pause: PanelContainer
-var _host_panel: HostPanel  # P16-05
+var _people: PeoplePanel  # P16-05, P17-03
 var _shade: ColorRect
+var _menu_box: VBoxContainer
+var _settings: SettingsPanel  # P17-01
 var _bound_player: Player = null
 
 
@@ -28,14 +30,15 @@ func _ready() -> void:
 	UiKit.place(_prompt, Vector2(0.5, 0.5), Vector2(-300, 40), Vector2(600, 40))
 	_prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
-	_roster = _make_label(root, 20, Control.PRESET_TOP_LEFT)
+	_roster = UiKit.vbox(root, 0)
+	_roster.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	UiKit.place(_roster, Vector2(0, 0), Vector2(16, 12), Vector2(300, 140))
 	_state = _make_label(root, 20, Control.PRESET_TOP_RIGHT)
 	UiKit.place(_state, Vector2(1, 0), Vector2(-280, 12), Vector2(264, 30))
 	_state.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_hint = _make_label(root, 16, Control.PRESET_BOTTOM_LEFT)
 	UiKit.place(_hint, Vector2(0, 1), Vector2(16, -36), Vector2(1200, 24))
-	_hint.text = "WASD move · Shift run · E interact · LMB throw · Q place/drop · Tab ping · R spin chair · Esc menu   |   Y/N vote · F swap role · Space skip · M voice mode"
+	_hint.text = "E interact · LMB throw · Q place/drop · Tab ping · C quick call · Enter chat · M mute · Esc menu and all keys"
 	_hint.modulate = Color(1, 1, 1, 0.7)
 
 	_status = _make_label(root, 22, Control.PRESET_CENTER_TOP)
@@ -47,7 +50,10 @@ func _ready() -> void:
 	var voice := get_parent().get_node_or_null("Voice") as VoiceChat
 	if voice:
 		voice.talking_changed.connect(func(_id: int, _t: bool) -> void: _refresh_roster())
-		voice.mode_changed.connect(func(_m: int) -> void: _refresh_roster())
+		voice.status_changed.connect(_refresh_roster)
+	Settings.changed.connect(func(key: String) -> void:
+		if key == "people":
+			_refresh_roster())
 	Session.state_changed.connect(func(_n: Session.State, _o: Session.State) -> void: _refresh_state())
 	_refresh_roster()
 	_refresh_state()
@@ -107,6 +113,10 @@ func _connection_lines() -> PackedStringArray:
 	var d := get_parent().get_node_or_null("Director") as Director
 	if d == null:
 		return lines
+	var comms := get_parent().get_node_or_null("Comms") as Comms
+	var deaf: Array = comms.flags.get(multiplayer.get_unique_id(), []) if comms else []
+	if not deaf.is_empty():
+		lines.append("🔇 %s can't hear you. Test your mic: Esc > Settings > Voice, or use Enter to type." % " and ".join(deaf.map(func(p: int) -> String: return Net.display_name(p))))
 	if d.wait_note != "":
 		lines.append("⏳ " + d.wait_note)
 	for id: int in d.waiting_for():
@@ -128,20 +138,36 @@ func set_prompt(text: String) -> void:
 
 
 func _refresh_roster() -> void:
-	var lines: PackedStringArray = ["THE NOBODY AGENCY (%d/%d)" % [Net.players.size(), Net.max_players if Net.is_host() else Net.MAX_PLAYERS]]
+	for c: Node in _roster.get_children():
+		_roster.remove_child(c)
+		c.queue_free()
+	_roster_line("THE NOBODY AGENCY (%d/%d)" % [Net.players.size(), Net.max_players if Net.is_host() else Net.MAX_PLAYERS])
+	var voice := get_parent().get_node_or_null("Voice") as VoiceChat
+	var comms := get_parent().get_node_or_null("Comms") as Comms
 	var ids: Array = Net.players.keys()
 	ids.sort()
 	for id: int in ids:
-		var tag := " (host)" if id == 1 else ""
-		var voice := get_parent().get_node_or_null("Voice") as VoiceChat
-		var talk := "  ))) talking" if voice and voice.is_talking(id) else ""
-		lines.append("• %s%s%s" % [Net.players[id]["name"], tag, talk])
+		var muted := Settings.person_muted(str(Net.players[id].get("tag", "")))
+		var icon := "unheard" if comms and comms.flags.has(id) else ("talk" if voice and voice.is_talking(id) else "")
+		_roster_line("• %s%s%s" % [Net.players[id]["name"], " (host)" if id == 1 else "", "  (muted)" if muted else ""], icon)
 	for id: int in Net.away:
-		lines.append("• %s  (offline)" % Net.display_name(id))
-	var v := get_parent().get_node_or_null("Voice") as VoiceChat
-	if v and v.available:
-		lines.append("Voice: %s  [M] change" % VoiceChat.MODE_NAMES[v.mode])
-	_roster.text = "\n".join(lines)
+		_roster_line("• %s  (offline)" % Net.display_name(id))
+	if voice and voice.available:
+		_roster_line(voice.status_text())
+
+
+func _roster_line(text: String, icon: String = "") -> void:
+	var row := UiKit.hbox(_roster, 6)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var l := _make_label(row, 20, Control.PRESET_TOP_LEFT)
+	l.text = text
+	if icon != "":
+		var t := TextureRect.new()
+		t.texture = Icons.texture(icon)
+		t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		t.custom_minimum_size = Vector2(26, 26)
+		t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.add_child(t)
 
 
 func _refresh_state() -> void:
@@ -150,19 +176,46 @@ func _refresh_state() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause_menu"):
-		_set_paused(not _pause.visible)
+		if _settings.visible:
+			_settings.close()
+		else:
+			_set_paused(not _pause.visible)
 	elif event.is_action_pressed("pause_clock") and Net.is_host():
 		(get_parent().get_node("Director") as Director).host_toggle_pause()
 
 
+func is_paused() -> bool:
+	return _shade.visible
+
+
 func _set_paused(on: bool) -> void:
-	_pause.visible = on
 	_shade.visible = on
-	_host_panel.visible = on and Net.is_host()
-	UiKit.place(_pause, Vector2(0.5, 0.5), Vector2(-440 if Net.is_host() else -140, -90), Vector2(280, 180))
+	_settings.visible = false
+	_show_menu(on)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if on else Input.MOUSE_MODE_CAPTURED
 	if _bound_player:
 		_bound_player.input_enabled = not on
+
+
+func _show_menu(on: bool, leaving: bool = false) -> void:
+	_pause.visible = on
+	_people.visible = on
+	for c: Node in _menu_box.get_children():
+		_menu_box.remove_child(c)
+		c.queue_free()
+	# Rule of Three, twice: the ways out sit one step down, so nobody leaves by a slip of the mouse.
+	var specs: Array = [["Resume", _set_paused.bind(false)], ["Settings", _open_settings], ["Leave...", _show_menu.bind(true, true)]]
+	if leaving:
+		specs = [["Back to the main menu", Net.leave], ["Quit game", _quit], ["Never mind", _show_menu.bind(true)]]
+	for spec: Array in specs:
+		var b := UiKit.button(spec[0], spec[1], _menu_box)
+		b.custom_minimum_size = Vector2(240, 44)
+
+
+func _open_settings() -> void:
+	_pause.visible = false
+	_people.visible = false
+	_settings.visible = true
 
 
 func _quit() -> void:
@@ -181,25 +234,17 @@ func _build_pause(root: Control) -> void:
 	_shade.visible = false
 	over.add_child(_shade)
 	root = _shade
-	_host_panel = HostPanel.new()
-	_host_panel.visible = false
-	root.add_child(_host_panel)
-	UiKit.place(_host_panel, Vector2(0.5, 0.5), Vector2(-140, -260), Vector2(600, 0))
+	_people = PeoplePanel.new()
+	_people.visible = false
+	root.add_child(_people)
+	UiKit.place(_people, Vector2(0.5, 0.5), Vector2(-140, -330), Vector2(600, 0))
 	_pause = PanelContainer.new()
-	_pause.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	_pause.position = Vector2(-140, -90)
-	_pause.custom_minimum_size = Vector2(280, 180)
 	_pause.visible = false
 	root.add_child(_pause)
-	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 10)
-	_pause.add_child(box)
-	# Rule of Three: Resume, Leave, Quit.
-	for spec: Array in [["Resume", func() -> void: _set_paused(false)],
-			["Leave office", func() -> void: Net.leave()],
-			["Quit game", _quit]]:
-		var b := Button.new()
-		b.text = spec[0]
-		b.custom_minimum_size = Vector2(240, 44)
-		b.pressed.connect(spec[1])
-		box.add_child(b)
+	UiKit.place(_pause, Vector2(0.5, 0.5), Vector2(-440, -90), Vector2(280, 180))
+	_menu_box = UiKit.vbox(_pause, 10)
+	_settings = SettingsPanel.new()
+	_settings.visible = false
+	_settings.closed.connect(func() -> void: _show_menu(true))
+	root.add_child(_settings)
+	UiKit.place(_settings, Vector2(0.5, 0.5), Vector2(-340, -330), Vector2(680, 0))
