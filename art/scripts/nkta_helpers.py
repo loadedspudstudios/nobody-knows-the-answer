@@ -221,7 +221,7 @@ def render_thumbnail(obj, path, size=512, engine="BLENDER_WORKBENCH"):
         scn.display.shading.light = "STUDIO"
         scn.display.shading.color_type = "TEXTURE"
         scn.display.shading.show_object_outline = True
-    r = max(obj.dimensions) * 1.9 + 0.05
+    r = obj.dimensions.length * 1.35 + 0.02  # frame the bounding box diagonal so small props fill the shot
     cam = bpy.data.objects.new("ThumbCam", bpy.data.cameras.new("ThumbCam"))
     scn.collection.objects.link(cam)
     temp.append(cam)
@@ -273,3 +273,263 @@ def place(obj, loc):
     bpy.context.view_layer.objects.active = obj
     bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
     return obj
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Model pipeline v2 (P0-11, docs/06_Model_Pipeline.md): richer shapes for the Detail stage, and the
+# Optimize + Validate stage every prop passes before export.
+# ---------------------------------------------------------------------------------------------------------------
+
+def _mesh_object(name, bm):
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    o = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(o)
+    bpy.ops.object.select_all(action="DESELECT")
+    o.select_set(True)
+    bpy.context.view_layer.objects.active = o
+    return o
+
+
+def rbox(name, size, loc=(0, 0, 0), swatch="beige", radius=0.01, segments=2):
+    """Rounded box (soft toy-like corners), bottom at loc z. Keep segments at 1-2: each one costs triangles."""
+    o = box(name, size, loc=loc, swatch=swatch)
+    m = o.modifiers.new("Round", "BEVEL")
+    m.width = min(radius, min(size) * 0.45)
+    m.segments = segments
+    m.limit_method = "NONE"
+    bpy.context.view_layer.objects.active = o
+    bpy.ops.object.modifier_apply(modifier=m.name)
+    set_swatch(o, swatch)
+    return o
+
+
+def lathe(name, profile, loc=(0, 0, 0), verts=10, swatch="beige", rot=(0, 0, 0)):
+    """Spin a side profile around the local Z axis: profile = [(radius, z), ...] from bottom to top.
+    Ends with radius > 0 get a flat cap. Good for knobs, eyepieces, bottles, lamp shades, chair bases.
+    The local origin (0, 0, 0) of the profile ends up at loc after rotating by rot."""
+    import mathutils
+    bm = bmesh.new()
+    rings = []
+    for r, z in profile:
+        if r <= 1e-6:
+            rings.append([bm.verts.new((0, 0, z))])
+        else:
+            rings.append([bm.verts.new((r * math.cos(2 * math.pi * i / verts), r * math.sin(2 * math.pi * i / verts), z))
+                          for i in range(verts)])
+    for a, b in zip(rings, rings[1:]):
+        if len(a) == 1 and len(b) == 1:
+            continue
+        for i in range(verts):
+            j = (i + 1) % verts
+            if len(a) == 1:
+                bm.faces.new((a[0], b[i], b[j]))
+            elif len(b) == 1:
+                bm.faces.new((a[i], b[0], a[j]))
+            else:
+                bm.faces.new((a[i], a[j], b[j], b[i]))
+    if len(rings[0]) > 1:
+        bm.faces.new(list(reversed(rings[0])))
+    if len(rings[-1]) > 1:
+        bm.faces.new(rings[-1])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    o = _mesh_object(name, bm)
+    o.rotation_euler = rot
+    o.location = loc
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    set_swatch(o, swatch)
+    return o
+
+
+def extrude(name, outline, depth, loc=(0, 0, 0), swatch="beige", bevel=0.0, axis="Y"):
+    """Extrude a 2D side outline: outline = [(x, z), ...] (counter-clockwise, may be concave) drawn in the XZ
+    plane and pushed `depth` along Y (centred on loc y). axis="X" draws it in the YZ plane as [(y, z), ...] and
+    pushes along X. For C-shaped arms, chair sides, brackets, signs: one shape instead of a pile of boxes."""
+    bm = bmesh.new()
+    h = depth / 2
+    if axis == "Y":
+        front = [bm.verts.new((x, -h, z)) for x, z in outline]
+        back = [bm.verts.new((x, h, z)) for x, z in outline]
+    else:
+        front = [bm.verts.new((-h, y, z)) for y, z in outline]
+        back = [bm.verts.new((h, y, z)) for y, z in outline]
+    n = len(outline)
+    bm.faces.new(front)
+    bm.faces.new(list(reversed(back)))
+    for i in range(n):
+        j = (i + 1) % n
+        bm.faces.new((front[i], back[i], back[j], front[j]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    o = _mesh_object(name, bm)
+    o.location = loc
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    if bevel > 0:
+        bevel_silhouette(o, bevel)
+    set_swatch(o, swatch)
+    return o
+
+
+def paint(obj, swatch, where):
+    """Recolour the faces of obj for which where(center, normal) is True (both mathutils.Vector, object space).
+    Use for colour breakup: trims, a darker top, a label band. Example: paint(o, "black", lambda c, n: n.z > 0.9)."""
+    faces = [p.index for p in obj.data.polygons if where(p.center, p.normal)]
+    set_swatch(obj, swatch, faces)
+    return obj
+
+
+def mirror_x(obj, name=None):
+    """A copy of obj mirrored across X = 0 (for left/right knobs, legs, handles)."""
+    c = obj.copy()
+    c.data = obj.data.copy()
+    c.name = name or obj.name + "_mx"
+    bpy.context.scene.collection.objects.link(c)
+    c.scale = (-1, 1, 1)
+    apply_transforms(c)
+    bm = bmesh.new()
+    bm.from_mesh(c.data)
+    bmesh.ops.reverse_faces(bm, faces=bm.faces)
+    bm.to_mesh(c.data)
+    bm.free()
+    return c
+
+
+def optimize(obj, merge=0.0005, dissolve_deg=0.5):
+    """Optimize stage: weld duplicate verts, drop zero-area faces, merge coplanar faces that share a swatch
+    (delimit UV, so colour boundaries survive), and point every normal outward."""
+    bm = bmesh.new()
+    bm.from_mesh(obj.data)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=merge)
+    bmesh.ops.dissolve_degenerate(bm, edges=bm.edges, dist=merge * 0.5)
+    bmesh.ops.dissolve_limit(bm, angle_limit=math.radians(dissolve_deg), use_dissolve_boundaries=False,
+                             verts=bm.verts, edges=bm.edges, delimit={"UV", "MATERIAL"})
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    loose = [v for v in bm.verts if not v.link_edges]
+    bmesh.ops.delete(bm, geom=loose, context="VERTS")
+    bm.to_mesh(obj.data)
+    bm.free()
+    obj.data.update()
+    flat_shade(obj)
+    return obj
+
+
+def validate(obj, plan=None):
+    """Game-ready check. Returns (errors, warnings) as lists of strings. Errors fail the build under --strict.
+    plan (the PLAN dict of a prop script) adds the budget and size checks."""
+    import mathutils
+    errors, warns = [], []
+    me = obj.data
+    tris = tri_count(obj)
+    mats = [m.name for m in me.materials if m]
+    if mats != [MAT_NAME]:
+        errors.append(f"materials {mats}: want exactly [{MAT_NAME}] (palette only)")
+    if not me.uv_layers:
+        errors.append("no UVs")
+    else:
+        uv = me.uv_layers.active.data
+        centres = [(i + 0.5) / len(SWATCHES) for i in range(len(SWATCHES))]
+        off = sum(1 for p in me.polygons for li in p.loop_indices
+                  if abs(uv[li].uv.y - 0.5) > 1e-3 or min(abs(uv[li].uv.x - c) for c in centres) > 1e-3)
+        if off:
+            errors.append(f"{off} UV loops off a palette swatch centre (colour will bleed)")
+    bb = [mathutils.Vector(c) for c in obj.bound_box]
+    minz = min(v.z for v in bb)
+    cx = (min(v.x for v in bb) + max(v.x for v in bb)) / 2
+    cy = (min(v.y for v in bb) + max(v.y for v in bb)) / 2
+    if abs(minz) > 0.002 or abs(cx) > 0.01 or abs(cy) > 0.01:
+        msg = f"origin not at base centre (bbox centre {cx:.3f},{cy:.3f}, floor {minz:.3f})"
+        # a plan can opt out (hinged doors pivot on the hinge); older scripts without a plan only get a warning
+        if plan and plan.get("origin", "base") == "base":
+            errors.append(msg)
+        elif not plan:
+            warns.append(msg)
+    if tuple(round(s, 4) for s in obj.scale) != (1, 1, 1) or any(abs(r) > 1e-5 for r in obj.rotation_euler):
+        errors.append("unapplied rotation/scale")
+    zero = sum(1 for p in me.polygons if p.area < 1e-8)
+    if zero:
+        errors.append(f"{zero} zero-area faces")
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    open_edges = sum(1 for e in bm.edges if len(e.link_faces) < 2)
+    bm.free()
+    if open_edges:
+        warns.append(f"{open_edges} open edges (holes show through the outline shader)")
+    if plan:
+        lo, hi = plan.get("tris", (0, 10 ** 9))
+        if tris > hi:
+            errors.append(f"{tris} tris over budget {hi}")
+        elif tris < lo:
+            warns.append(f"{tris} tris under {lo}: silhouette may read too plain")
+        want = plan.get("dims_m")
+        if want:
+            got = [round(d, 3) for d in obj.dimensions]
+            for axis, w, g in zip("XYZ", want, got):
+                if w and abs(g - w) / w > plan.get("dims_tol", 0.15):
+                    errors.append(f"size {axis} {g} m vs plan {w} m")
+        for s in plan.get("swatches", []):
+            if s not in PALETTE:
+                errors.append(f"plan swatch {s} not in palette")
+    return errors, warns
+
+
+def clay(obj):
+    """Shape-review look for the Blockout and Detail stages: one neutral grey material, so the silhouette is
+    judged before colour. Never exported (validate() rejects any material but the palette)."""
+    mat = bpy.data.materials.get("MAT_Clay")
+    if mat is None:
+        mat = bpy.data.materials.new("MAT_Clay")
+        mat.use_nodes = True
+        b = mat.node_tree.nodes.get("Principled BSDF")
+        b.inputs["Base Color"].default_value = (0.16, 0.16, 0.18, 1)
+        b.inputs["Roughness"].default_value = 0.9
+        mat.diffuse_color = (0.5, 0.5, 0.52, 1)
+    obj.data.materials.clear()
+    obj.data.materials.append(mat)
+    return obj
+
+
+STAGES = ("blockout", "detail", "final")
+
+
+def build_stage(mod, stage="final"):
+    """Run one stage of a prop script module (same call from tools/build_props.py and from Blender MCP).
+    v2 scripts define PLAN, blockout() and detail(parts); older scripts only build(), which counts as final.
+      blockout: primary shapes only, clay material   (pipeline step 3, shape review)
+      detail:   + secondary shapes and bevels, clay  (step 4, silhouette review)
+      final:    palette colours, optimize()d         (steps 4-5, the exported model)"""
+    if stage not in STAGES:
+        raise ValueError(f"stage {stage}: use one of {STAGES}")
+    clear_scene()
+    if hasattr(mod, "blockout"):
+        parts = mod.blockout()
+        if stage != "blockout":
+            parts = mod.detail(parts)
+        o = finish(mod.PLAN["name"], parts)
+    else:
+        o = mod.build()
+    if stage == "final":
+        optimize(o)
+    else:
+        clay(o)
+    return o
+
+
+def render_wire(obj, path, size=384):
+    """Optimize-stage render: the coloured model with its edges drawn on, to review topology and density."""
+    w = obj.copy()
+    w.data = obj.data.copy()
+    w.name = "WireOverlay"
+    bpy.context.scene.collection.objects.link(w)
+    m = w.modifiers.new("Wire", "WIREFRAME")
+    m.thickness = max(obj.dimensions) * 0.0035
+    m.use_replace = True
+    m.offset = 1.0
+    mat = bpy.data.materials.get("MAT_Wire") or bpy.data.materials.new("MAT_Wire")
+    mat.use_nodes = True
+    b = mat.node_tree.nodes.get("Principled BSDF")
+    b.inputs["Base Color"].default_value = (0.03, 0.03, 0.05, 1)
+    b.inputs["Roughness"].default_value = 1.0
+    w.data.materials.clear()
+    w.data.materials.append(mat)
+    render_thumbnail(obj, path, size, engine="CYCLES")
+    bpy.data.objects.remove(w)

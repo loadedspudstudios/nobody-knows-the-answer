@@ -7,8 +7,10 @@
   The solution and contradiction pairs never leave the host. Ghosts receive no evidence data.
 - Winning requires Who + How + Why all correct, one submission. Shuffle accusation option order at runtime.
 - Case data lives in data/cases/*.json; run `python3 tools/validate_cases.py data/cases docs/case_sheets` after edits.
-- New 3D assets: write a Blender Python script in art/scripts/props using art/scripts/nkta_helpers.py,
-  run it via Blender MCP (or headless with tools/build_props.py), export .glb to assets/models/.
+- New 3D assets follow docs/06_Model_Pipeline.md: write the model PLAN before any geometry
+  (tools/new_model.py), then blockout() and detail() in art/scripts/props with art/scripts/nkta_helpers.py,
+  then `python3 tools/model_pipeline.py PROP_Name` (optimize, validate, export .glb, in-game render).
+  It must pass validation; show Josh the plan with the review sheet.
 - Visual target: docs/img/concept_art_v1.png. Any feature outside the vertical slice adds its models to
   docs/04_Art_Remodel_List.md (section B) in the same PR.
 - Run GUT tests and the 4-instance smoke test before opening a PR.

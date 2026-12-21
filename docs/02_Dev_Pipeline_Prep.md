@@ -100,7 +100,11 @@ Reference mood: Dale & Dawson Stationery Supplies (bright, chunky, readable, fun
 
 ## 5. Blender MCP workflow (fast low-poly props)
 
-The loop for every prop:
+> **Superseded by [06 Model Pipeline v2](06_Model_Pipeline.md)** (2026-12-21): plan first, then blockout, detail,
+> optimize + validate, and an in-game render, with one command (`tools/model_pipeline.py`). The original loop is
+> kept below for history.
+
+The original loop for every prop:
 
 1. **[Josh]** Open Blender, start the MCP server, open `art/blender/props_workspace.blend`.
 2. Ask Claude something like: "Make PROP_OfficePhone: low-poly retro desk phone, coiled cord, 200 tris, palette swatches charcoal body and coral handset."

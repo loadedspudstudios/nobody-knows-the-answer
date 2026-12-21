@@ -38,6 +38,7 @@ Order rationale: networking and the session state machine come first because eve
 | P0-08 ✅ | ~~Blender MCP smoke test~~ Done 2026-12-18: character built live in Josh's Blender 5.3 via MCP. (Godot import check pending Godot install) | C+J | S |
 | P0-09 | Paper playtest cases 001 to 005 with 3 to 4 friends; log stuck points | J | M |
 | P0-10 | Fix case logic from paper playtest notes; re-validate | C | S |
+| P0-11 ✅ | Model pipeline v2 (docs/06_Model_Pipeline.md): plan, blockout, detail, optimize + validate, in-game render; microscope rebuilt as the first model | C | S |
 
 ## Phase 1: Networked office sandbox
 
