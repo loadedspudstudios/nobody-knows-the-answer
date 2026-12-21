@@ -47,11 +47,20 @@ static func _claim_slot() -> int:
 
 
 static func save_profile(profile: Dictionary) -> void:
-	## Written aside and swapped in: two windows on one PC share this file, and a half-written one would lose the ids.
-	var path := "user://profile.json"
+	write_json("user://profile.json", profile)
+
+
+static func write_json(path: String, data: Dictionary) -> void:
+	## Written aside and swapped in: two windows on one PC share these files, and a half-written one would lose the ids.
 	var tmp := "%s.%d.tmp" % [path, OS.get_process_id()]
 	var f := FileAccess.open(tmp, FileAccess.WRITE)
 	if f:
-		f.store_string(JSON.stringify(profile))
+		f.store_string(JSON.stringify(data))
 		f.close()
 		DirAccess.rename_absolute(ProjectSettings.globalize_path(tmp), ProjectSettings.globalize_path(path))
+
+
+static func tag(pid: String) -> String:
+	## P17-03: what other players may know someone by (volume and mute are remembered under it). One way: the id
+	## itself, which is what gets you your desk back, can't be worked out from it.
+	return ("nkta:" + pid).sha256_text().left(16)

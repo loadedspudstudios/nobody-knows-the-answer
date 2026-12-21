@@ -46,6 +46,17 @@ static func button(text: String, cb: Callable, parent: Control) -> Button:
 	return b
 
 
+## Marks one button of a "pick one" row as the current choice.
+static func choose(b: Button, chosen: bool) -> void:
+	b.disabled = chosen
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Palette.COLORS["coral"]
+	sb.set_corner_radius_all(3)
+	sb.set_content_margin_all(6)
+	b.add_theme_stylebox_override("disabled", sb)
+	b.add_theme_color_override("font_disabled_color", INK)
+
+
 static func vbox(parent: Control, sep: int = 8) -> VBoxContainer:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", sep)

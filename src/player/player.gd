@@ -32,6 +32,9 @@ var input_enabled: bool = true
 ## P5-05: coffee makes you 10% faster for a while (set on every peer by Distractions).
 var speed_mult: float = 1.0
 var ghost: bool = false
+var look_locked: bool = false  # P17-05: the mouse is steering the quick-call wheel
+var _icon: Sprite3D
+var _bubble: Label3D
 ## P13-04: riding the Archive's rolling ladder (the feet follow this node) and being squeezed by its cabinets.
 var perch: Node3D = null
 var _stuck_until_ms: int = 0
@@ -157,16 +160,54 @@ func apply_cosmetics(c: Dictionary) -> void:
 		CharacterLook.apply(_visual, c)
 
 
+## P17-04: a small sign over the head: "talk", "unheard" (a teammate can't hear them) or "" for none.
+func show_icon(icon: String) -> void:
+	if _icon == null:
+		if icon == "":
+			return
+		_icon = Sprite3D.new()
+		_icon.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		_icon.pixel_size = 0.004
+		_icon.position = Vector3(0, 2.24, 0)
+		add_child(_icon)
+	_icon.visible = icon != "" and not is_local()
+	if _icon.visible:
+		_icon.texture = Icons.texture(icon)
+
+
+## P17-05/06: what this player just called out or typed, over their head for a few seconds.
+func say(text: String) -> void:
+	if _bubble and is_instance_valid(_bubble):
+		_bubble.queue_free()
+	if is_local():
+		return
+	_bubble = Label3D.new()
+	_bubble.text = text
+	_bubble.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	_bubble.font_size = 40
+	_bubble.pixel_size = 0.004
+	_bubble.modulate = UiKit.INK
+	_bubble.outline_modulate = UiKit.PAPER
+	_bubble.outline_size = 26  # thick paper outline: reads as a bubble at any size
+	_bubble.width = 420
+	_bubble.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_bubble.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+	_bubble.position = Vector3(0, 2.4, 0)
+	add_child(_bubble)
+	get_tree().create_timer(clampf(2.5 + text.length() * 0.06, 3.0, 7.0)).timeout.connect(_bubble.queue_free)
+
+
 # --- input (local player only) ---------------------------------------------
 
 func _input(event: InputEvent) -> void:
 	## Mouse look runs in _input, before the GUI, so no HUD control under the (captured) cursor can eat it.
 	if not is_local() or Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		return
-	if event is InputEventMouseMotion:
+	if event is InputEventMouseMotion and not look_locked:
 		var mm := event as InputEventMouseMotion
-		_yaw -= mm.relative.x * MOUSE_SENS
-		_pitch = clampf(_pitch - mm.relative.y * MOUSE_SENS, -1.45, 1.45)
+		var sens := MOUSE_SENS * Settings.num("mouse_sens")
+		_yaw -= mm.relative.x * sens
+		_pitch = clampf(_pitch - mm.relative.y * sens * (-1.0 if Settings.on("invert_y") else 1.0), -1.45, 1.45)
 
 
 func _unhandled_input(event: InputEvent) -> void:
