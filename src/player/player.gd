@@ -33,6 +33,7 @@ var input_enabled: bool = true
 var speed_mult: float = 1.0
 var ghost: bool = false
 var look_locked: bool = false  # P17-05: the mouse is steering the quick-call wheel
+var aim_sway: float = 0.0  # P18-06: unsteady hands while holding a dart (radians; set by BreakProp)
 var _icon: Sprite3D
 var _bubble: Label3D
 ## P13-04: riding the Archive's rolling ladder (the feet follow this node) and being squeezed by its cabinets.
@@ -364,9 +365,22 @@ func client_set_seat(seat_path: NodePath) -> void:
 	if multiplayer.get_remote_sender_id() not in [1, 0]:
 		return
 	if seat_path.is_empty():
+		var old := seat
 		seat = null
 		sitting = false
-		global_position += global_transform.basis.z * -0.7
+		velocity = Vector3.ZERO
+		var exit := old.get_node_or_null("ExitPoint") as Node3D if is_instance_valid(old) else null
+		if exit:
+			global_position = exit.global_position  # P18: couches and the photocopier say where to stand
+		elif old is RaceChair:
+			# P18-04: it can be parked against a wall. Step off to the first side that's free.
+			for way: Vector3 in [Vector3.FORWARD, Vector3.LEFT, Vector3.RIGHT, Vector3.BACK]:
+				var step := global_transform.basis * way * 0.7
+				if not test_move(global_transform.translated(Vector3.UP * 0.05), step):
+					global_position += step
+					break
+		else:
+			global_position += global_transform.basis.z * -0.7
 	else:
 		seat = get_node_or_null(seat_path) as Seat
 		sitting = seat != null
@@ -394,6 +408,12 @@ func _physics_process(delta: float) -> void:
 
 func _local_move(delta: float) -> void:
 	look_pitch = _pitch
+	if _camera:
+		var t := Time.get_ticks_msec() * 0.001
+		_camera.rotation = Vector3(sin(t * 1.9) + 0.5 * sin(t * 3.1), sin(t * 1.3) + 0.5 * sin(t * 2.7), 0) * aim_sway
+	if seat is RaceChair:
+		_drive(seat as RaceChair, delta)
+		return
 	if seat != null:
 		velocity = Vector3.ZERO
 		global_position = seat.seat_point.global_position
@@ -434,6 +454,31 @@ func _local_move(delta: float) -> void:
 		velocity.y -= GRAVITY * delta
 	move_and_slide()
 	anim_speed = Vector2(velocity.x, velocity.z).length()
+
+
+## P18-04: pushing yourself around on a racing chair. Slow to start, slower to stop, bounces off everything.
+func _drive(chair: RaceChair, delta: float) -> void:
+	rotation.y = _yaw
+	anim_speed = 0.0
+	var input := Vector2.ZERO
+	if input_enabled and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		input = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+	if forced_input != Vector2.ZERO:
+		input = forced_input
+	var flat := Vector3(velocity.x, 0, velocity.z) * exp(-RaceChair.DRAG * delta)
+	if chair.locked():
+		flat = Vector3.ZERO
+	else:
+		flat += (Basis(Vector3.UP, _yaw) * Vector3(input.x, 0, input.y)).normalized() * RaceChair.PUSH * speed_mult * delta
+	velocity = Vector3(flat.x, 0.0 if is_on_floor() else velocity.y - GRAVITY * delta, flat.z)
+	var before := velocity
+	move_and_slide()
+	for i: int in get_slide_collision_count():
+		var n := get_slide_collision(i).get_normal()
+		if absf(n.y) < 0.5 and before.dot(n) < -0.5:
+			velocity = before.bounce(n) * RaceChair.BOUNCE
+			Sfx.play_at(self, "thunk", -8.0)
+			break
 
 
 func _animate(delta: float) -> void:

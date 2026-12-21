@@ -1,5 +1,7 @@
 # Development Phases and Tasks
 
+Version 0.5 · 2026-12-21 · Phase 18 built: the Break Room and bigger role rooms
+
 Version 0.4 · 2026-12-21 · Role-based evidence phases (24 to 27) and the C11 murder weapon library added
 
 Version 0.3 · 2026-12-20 · Steam review research phases (14 to 21) added; polish and Steam moved to the end
@@ -16,7 +18,7 @@ Order rationale: networking and the session state machine come first because eve
 |---|---|---|
 | 1 | 0 to 6: setup, sandbox, lobby loop, investigation, minigames, board, distractions, art and audio | Built; Josh's playtests open |
 | 2 | 9 to 13: side rooms | 9 to 13 built; Josh's playtests open |
-| 3 | **14 to 21: player research phases** (`docs/05_Player_Research_Steam_Reviews.md`) | 14 and 15 built; 16 to 21 not started |
+| 3 | **14 to 21: player research phases** (`docs/05_Player_Research_Steam_Reviews.md`) | 14 to 18 built; 19 to 21 not started; Josh's playtests open |
 | 4 | **24 to 27: role-based evidence** (design section 18: the evidence chain, the four departments, the six-section board) | Not started |
 | 5 | 7: external playtest of the full game | Not started |
 | 6 | 22: final polish | Not started |
@@ -421,16 +423,26 @@ From research R3 and Dale & Dawson's "downtime" complaint: the office is not a w
 
 | ID | Task | Owner | Size |
 |---|---|---|---|
-| P18-01 | Activity framework: lobby-only activity base (start, score, end, lock in INVESTIGATION), high-score board on the wall saved in the host's `agency.json` | C | M |
-| P18-02 | Paper basketball: crumple a misprint from the recycling box, 3 bins at 3 distances, streak counter, "nothing but net" bark | C | S |
-| P18-03 | Photocopier selfie: sit on the copier, pick 1 of 3 poses, it prints a halftone copy of your character (SubViewport) you can carry and pin on the doodle board | C | M |
-| P18-04 | Office chair racing: taped course on the carpet, 3 laps, 2 to 4 players, lap times on the high-score board | C | M |
-| P18-05 | Paper airplanes: fold 1 of 3 designs (dart, glider, "the brick"), throw, longest flight record, bonk bark on a head hit | C | S |
-| P18-06 | Darts: dartboard in the break area, 3 darts per turn, simple 301 for 1 to 4 players | C | S |
-| P18-07 | Coffee orders: the Supervisor orders ever sillier drinks over the intercom; make it at the machine in 3 steps (cup, brew, extra); streak count | C | S |
-| P18-08 | Filing challenge: 2 players sort falling sheets into 3 cabinets in 45 s, co-op or versus | C | S |
-| P18-09 | Break area: a couch, vending machine (random snack drop) and water cooler chat spot as a hangout; new props in art list B23 | C+J | M |
+| P18-01 ✅ | Activity framework: lobby-only activity base (start, score, end, lock in INVESTIGATION), high-score board on the wall saved in the host's `agency.json` | C | M |
+| P18-02 ✅ | Paper basketball: crumple a misprint from the recycling box, 3 bins at 3 distances, streak counter, "nothing but net" bark | C | S |
+| P18-03 ✅ | Photocopier selfie: sit on the copier, pick 1 of 3 poses, it prints a halftone copy of your character (SubViewport) you can carry and pin on the doodle board | C | M |
+| P18-04 ✅ | Office chair racing: taped course on the carpet, 3 laps, 2 to 4 players, lap times on the high-score board | C | M |
+| P18-05 ✅ | Paper airplanes: fold 1 of 3 designs (dart, glider, "the brick"), throw, longest flight record, bonk bark on a head hit | C | S |
+| P18-06 ✅ | Darts: dartboard in the break area, 3 darts per turn, simple 301 for 1 to 4 players | C | S |
+| P18-07 ✅ | Coffee orders: the Supervisor orders ever sillier drinks over the intercom; make it at the machine in 3 steps (cup, brew, extra); streak count | C | S |
+| P18-08 ✅ | Filing challenge: 2 players sort falling sheets into 3 cabinets in 45 s, co-op or versus | C | S |
+| P18-09 ✅ | Break area: a couch, vending machine (random snack drop) and water cooler chat spot as a hangout; new props in art list B23 | C+J | M |
 | P18-10 | Playtest: a lobby session with no case for 15 minutes | J | S |
+| P18-11 ✅ | Bigger role rooms (Josh, 2026-12-21): the four side rooms grow by half, from 30 m² to 45 m² (7.5 × 6 m), to leave space for later phases | C | S |
+
+**Built (P18-01 to P18-09, P18-11).** Choices worth knowing:
+- The Break Room is a new 14 × 10 m room behind the south wall, next to the coffee machine. It holds every activity, and it is locked while a case is on (`src/office/break_room.gd`, activities in `src/break/`).
+- When a case starts, every toy goes back in its box, open games end and photocopies are thrown away. Activities never read or write case data.
+- The whiteboard shows the top 3 of each activity and who tried how many tonight. Scores belong to the player (the public id tag), not the name, and are kept in the host's `agency.json`.
+- Every activity works alone: races become time trials, filing has a solo mode, darts counts how few darts you need.
+- Darts ends at zero or below, with no exact finish needed. Races count a lap only when all 12 parts of the track are driven inside the tape, so cutting through the lounge doesn't work.
+- The office coffee machine is unchanged (it still gives the in-case buff). The Supervisor's orders are made at the Break Room's own coffee bar.
+- The waiting-area armchairs moved from the office into the Break Room lounge.
 
 ### Phase 19: The Director and the office's personalities
 

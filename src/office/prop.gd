@@ -18,6 +18,12 @@ var _thunk_ready_ms: int = 0
 
 static func make(prop_name: String, label: String, shape: Shape3D, visual: Node3D, mass_kg: float) -> Prop:
 	var p := Prop.new()
+	fill(p, prop_name, label, shape, visual, mass_kg)
+	return p
+
+
+## Collision, visual and the transform synchronizer for a Prop or one of its subclasses.
+static func fill(p: Prop, prop_name: String, label: String, shape: Shape3D, visual: Node3D, mass_kg: float) -> void:
 	p.name = prop_name
 	p.display_name = label
 	p.mass = mass_kg
@@ -33,7 +39,6 @@ static func make(prop_name: String, label: String, shape: Shape3D, visual: Node3
 		cfg.property_set_replication_mode(NodePath(prop_path), SceneReplicationConfig.REPLICATION_MODE_ALWAYS)
 	sync.replication_config = cfg
 	p.add_child(sync)
-	return p
 
 
 func _ready() -> void:

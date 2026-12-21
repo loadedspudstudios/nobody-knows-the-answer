@@ -8,13 +8,16 @@ const H: float = 3.0
 const WAINSCOT: float = 1.0  # P6-12 lower wall band height
 const DOOR_W: float = 1.0
 const DOOR_H: float = 2.1
+## P18-11: door spacing follows the 6 m wide rooms (CCTV and the Archive share a wall, so exactly 6 m apart).
 ## P9-01 side rooms: [id, sign, role, wall side x (-1 west, +1 east), door z, locked-door jokes].
 const SIDE_ROOMS: Array[Array] = [
-	["interrogation", "INTERROGATION", Roles.LEAD, -1.0, -3.0, "Locked. The suspects are still practicing their alibis."],
-	["forensics", "FORENSICS LAB", Roles.FORENSIC, -1.0, 3.0, "Locked. Someone microwaved fish in there."],
-	["cctv", "CCTV ROOM", Roles.INTEL, 1.0, -1.5, "Locked. All 40 screens are showing the same pigeon."],
-	["archive", "RECORDS ARCHIVE", "", 1.0, 3.5, "Locked. The filing cabinets have unionized."],
+	["interrogation", "INTERROGATION", Roles.LEAD, -1.0, -3.2, "Locked. The suspects are still practicing their alibis."],
+	["forensics", "FORENSICS LAB", Roles.FORENSIC, -1.0, 3.2, "Locked. Someone microwaved fish in there."],
+	["cctv", "CCTV ROOM", Roles.INTEL, 1.0, -2.2, "Locked. All 40 screens are showing the same pigeon."],
+	["archive", "RECORDS ARCHIVE", "", 1.0, 3.8, "Locked. The filing cabinets have unionized."],
 ]
+## P18: the Break Room is behind the south wall, next to the coffee machine.
+const BREAK_DOOR_X: float = -6.7
 const PLAYER_SCENE: PackedScene = preload("res://scenes/player/player.tscn")
 const SPAWN_POINTS: Array[Vector3] = [Vector3(-1.5, 0, 3.5), Vector3(1.5, 0, 3.5), Vector3(-1.5, 0, 4.5), Vector3(1.5, 0, 4.5)]
 
@@ -89,6 +92,12 @@ func _ready() -> void:
 	var comms_ui := CommsUI.new()
 	comms_ui.name = "CommsUI"
 	add_child(comms_ui)
+	var games := BreakGames.new()  # P18: the Break Room's activities (host logic, same names on every peer)
+	games.name = "BreakGames"
+	add_child(games)
+	var break_ui := BreakUI.new()
+	break_ui.name = "BreakUI"
+	add_child(break_ui)
 	_build_environment()
 	_build_room()
 	_build_board_wall()
@@ -357,7 +366,10 @@ func _build_room() -> void:
 	_box(room, "Floor", Vector3(W + 0.2, 1.0, D + 0.2), Vector3(0, -0.5, 0), "carpet")  # P9-01: ends at the walls' outer face so side-room floors can meet it
 	_box(room, "Ceiling", Vector3(W, 0.1, D), Vector3(0, H + 0.05, 0), "ceiling", false)
 	# P6-12: two-tone walls like the reference rooms: darker wainscot below 1 m, cream above.
-	var walls: Array[Array] = [["WallNorth", Vector3(W, 0, 0.2), Vector3(0, 0, -D / 2)], ["WallSouth", Vector3(W, 0, 0.2), Vector3(0, 0, D / 2)]]
+	var walls: Array[Array] = [["WallNorth", Vector3(W, 0, 0.2), Vector3(0, 0, -D / 2)],
+			["WallSouth0", Vector3(BREAK_DOOR_X - DOOR_W / 2 + W / 2, 0, 0.2), Vector3((BREAK_DOOR_X - DOOR_W / 2 - W / 2) / 2, 0, D / 2)],
+			["WallSouth1", Vector3(W / 2 - BREAK_DOOR_X - DOOR_W / 2, 0, 0.2), Vector3((W / 2 + BREAK_DOOR_X + DOOR_W / 2) / 2, 0, D / 2)]]
+	_box(room, "WallSouthLintel", Vector3(DOOR_W, H - DOOR_H, 0.2), Vector3(BREAK_DOOR_X, DOOR_H + (H - DOOR_H) / 2, D / 2), "cream")  # P18: the Break Room door
 	# P9-01: the west and east walls are built in pieces around the side-room doorways.
 	for side: float in [-1.0, 1.0]:
 		var gaps: Array[float] = []
@@ -648,7 +660,7 @@ func _build_fixtures() -> void:
 	_swap_visual(wardrobe, "PROP_StandingMirror", Vector3(0, -1.0, 0), PI / 2)
 	add_child(wardrobe)
 	var rack := Toon.model("PROP_CoatRack")
-	rack.position = Vector3(-9.45, 0, -3.8)  # P10: moved off the observation window
+	rack.position = Vector3(-9.45, 0, 0.0)  # P18-11: between the west posters, clear of the wider rooms' doors
 	add_child(rack)
 	_label(wardrobe, "WARDROBE", Vector3(0.12, 1.12, 0), 40, PI / 2)
 	_fixture("SupervisorDoor", "Supervisor's door", "Knock on", ["INTERCOM: 'Go away, I'm in a meeting.'", "INTERCOM: 'Is it lunch? No? Then go away.'", "INTERCOM: 'Paper doesn't grow on trees.'"],
@@ -712,7 +724,9 @@ func _build_dressing() -> void:
 	dress.name = "Dressing"
 	add_child(dress)
 	# Baseboards.
-	for b: Array in [[Vector3(W, 0.1, 0.03), Vector3(0, 0.05, -D / 2 + 0.115)], [Vector3(W, 0.1, 0.03), Vector3(0, 0.05, D / 2 - 0.115)]]:
+	for b: Array in [[Vector3(W, 0.1, 0.03), Vector3(0, 0.05, -D / 2 + 0.115)],
+			[Vector3(BREAK_DOOR_X - DOOR_W / 2 - 0.08 + W / 2, 0.1, 0.03), Vector3((BREAK_DOOR_X - DOOR_W / 2 - 0.08 - W / 2) / 2, 0.05, D / 2 - 0.115)],
+			[Vector3(W / 2 - BREAK_DOOR_X - DOOR_W / 2 - 0.08, 0.1, 0.03), Vector3((W / 2 + BREAK_DOOR_X + DOOR_W / 2 + 0.08) / 2, 0.05, D / 2 - 0.115)]]:
 		dress.add_child(_mesh_box(b[0], "darkwood", b[1]))
 	for side: float in [-1.0, 1.0]:  # west and east, broken at the side-room doorways (P9-01)
 		var cuts: Array[float] = []
@@ -729,7 +743,7 @@ func _build_dressing() -> void:
 	# A02 logo wall on the east wall, between the CCTV and Archive doors.
 	var logo := Node3D.new()
 	logo.name = "LogoWall"
-	logo.position = Vector3(W / 2 - 0.11, 0, 1.0)
+	logo.position = Vector3(W / 2 - 0.11, 0, 0.8)
 	logo.rotation.y = -PI / 2
 	dress.add_child(logo)
 	logo.add_child(_mesh_box(Vector3(3.2, 2.3, 0.02), "navy", Vector3(0, 1.45, 0)))
@@ -772,15 +786,10 @@ func _build_dressing() -> void:
 	director.results_shown.connect(func(_r: Dictionary) -> void: _clock_end_ms = 0)
 	director.clock_synced.connect(func(left: float) -> void: _clock_end_ms = Time.get_ticks_msec() + int(left * 1000))
 	# A16 plants.
-	for spot: Vector3 in [Vector3(-9.35, 0, 1.9), Vector3(9.3, 0, 4.7), Vector3(9.3, 0, -3.3)]:  # P10: the NW plant moved under "HANG IN THERE"
+	for spot: Vector3 in [Vector3(-9.35, 0, 1.9), Vector3(9.3, 0, 4.95), Vector3(9.3, 0, -3.4)]:  # P10: the NW plant moved under "HANG IN THERE"
 		var plant := _box(dress, "FloorPlant", Vector3(0.45, 1.2, 0.45), spot + Vector3(0, 0.6, 0), "plant")
 		_swap_visual(plant, "PROP_PlantFloor", Vector3(0, -0.6, 0), randf() * TAU)
-	# A15 waiting area by the coffee machine.
-	for i: int in 2:
-		var ac := _box(dress, "Armchair%d" % i, Vector3(0.85, 0.8, 0.8), Vector3(-7.6 + i * 1.8, 0.4, 6.45), "navy")
-		_swap_visual(ac, "PROP_Armchair", Vector3(0, -0.4, 0), PI)
-	var table := _box(dress, "SideTable", Vector3(0.5, 0.55, 0.5), Vector3(-6.7, 0.275, 6.45), "darkwood")
-	_swap_visual(table, "PROP_SideTable", Vector3(0, -0.275, 0))
+	# A15: the waiting area's armchairs moved into the Break Room (P18-09); its door is here now.
 	# Motivational posters (comedic details).
 	var posters: Array[Array] = [
 		["TEAMWORK", "Because Nobody\ncan do it alone.", "blue", Vector3(-W / 2 + 0.11, 1.7, -1.2), PI / 2],
@@ -810,8 +819,8 @@ func _build_dressing() -> void:
 		["PRINTER (HAUNTED?)", Vector3(5.0, 0.98, -5.94), 0.0],
 		["WATER", Vector3(9.19, 1.0, 6.2), -PI / 2],
 		["ISLAND (NOT A REAL ISLAND)", Vector3(-0.9, 0.85, 0.722), 0.0],
-		["COAT", Vector3(-9.45, 1.3, -3.67), 0.0],
-		["DOOR", Vector3(-W / 2 + 0.2, 1.1, 3.0), PI / 2],
+		["COAT", Vector3(-9.45, 1.3, 0.13), 0.0],
+		["DOOR", Vector3(-W / 2 + 0.2, 1.1, 3.2), PI / 2],
 		["WALL", Vector3(W / 2 - 0.11, 0.4, 2.2), -PI / 2],
 		["FLOOR", Vector3(0.0, 0.006, 1.2), 0.0],
 		["CLOCK", Vector3(3.8, 2.05, -D / 2 + 0.2), 0.0],
@@ -859,6 +868,11 @@ func _build_doors() -> void:
 		room.rotation.y = 0.0 if side > 0 else PI
 		add_child(room)
 		Prop.extra_areas.append(room.global_bounds())
+	var br := BreakRoom.make()  # P18: behind the south wall, so its frame is turned a quarter
+	br.position = Vector3(BREAK_DOOR_X, 0, D / 2)
+	br.rotation.y = -PI / 2
+	add_child(br)
+	Prop.extra_areas.append(br.global_bounds())
 	_build_observation_window()
 
 
@@ -879,7 +893,7 @@ func _build_props() -> void:
 	var specs: Array[Array] = [
 		["Mug1", "coffee mug", Vector3(-6.4, 0.82, 2.4), "mug"],
 		["Mug2", "coffee mug", Vector3(6.3, 0.82, 2.3), "mug"],
-		["Mug3", "coffee mug", Vector3(-6.7, 0.7, 6.45), "mug"],
+		["Mug3", "coffee mug", Vector3(5.6, 0.82, 2.4), "mug"],
 		["Stapler", "stapler", Vector3(-6.4, 0.82, -2.1), "stapler"],
 		["Duck", "rubber duck", Vector3(0.6, 1.0, 0.2), "duck"],
 		["PaperBall1", "paper ball", Vector3(5.7, 0.82, -2.1), "paper"],

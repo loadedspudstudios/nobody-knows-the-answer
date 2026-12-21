@@ -370,6 +370,21 @@ def extrude(name, outline, depth, loc=(0, 0, 0), swatch="beige", bevel=0.0, axis
     return o
 
 
+def flat(name, outline, thickness, loc=(0, 0, 0), swatch="beige"):
+    """A flat plate: outline = [(x, y), ...] seen from above, `thickness` thick, bottom at loc z. Paper planes, wings, fins."""
+    bm = bmesh.new()
+    lo = [bm.verts.new((x, y, 0)) for x, y in outline]
+    hi = [bm.verts.new((x, y, thickness)) for x, y in outline]
+    bm.faces.new(lo)
+    bm.faces.new(list(reversed(hi)))
+    for i in range(len(outline)):
+        j = (i + 1) % len(outline)
+        bm.faces.new((lo[i], lo[j], hi[j], hi[i]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    o = _mesh_object(name, bm)
+    return set_swatch(o, swatch) or place(o, loc)
+
+
 def paint(obj, swatch, where):
     """Recolour the faces of obj for which where(center, normal) is True (both mathutils.Vector, object space).
     Use for colour breakup: trims, a darker top, a label band. Example: paint(o, "black", lambda c, n: n.z > 0.9)."""
