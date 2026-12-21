@@ -50,6 +50,7 @@ var _digs_by_id: Dictionary = {}
 var _dig_host: Dictionary = {}  # dig_id -> {"used": {index: true}, "lock_ms": int, "done": bool, "solved": bool, "open": bool}
 var _unlocked: Dictionary = {}  # evidence_id -> true once a hidden item has been earned
 var _unlock_due: Dictionary = {}  # evidence_id -> [ticks_msec, print?]
+var _printed: Dictionary = {}  # P14-02: evidence_id -> true once it went through the printer
 
 
 func _director() -> Director:
@@ -84,6 +85,7 @@ func host_begin(case_data: Dictionary, roles: Dictionary, on_submit: Callable) -
 	_dig_host = {}
 	_unlocked = {}
 	_unlock_due = {}
+	_printed = {}
 	for g: Dictionary in case_data.get("digs", []):
 		_digs_by_id[g["id"]] = g
 		_dig_host[g["id"]] = {"used": {}, "lock_ms": 0, "done": false, "solved": false, "open": str(g.get("requires", "")) == ""}
@@ -249,27 +251,42 @@ func _open() -> bool:
 
 @rpc("any_peer", "call_local", "reliable")
 func request_print(evidence_id: String) -> void:
+	if _open():
+		host_print(_sender(), evidence_id, "")
+
+
+func was_printed(evidence_id: String) -> bool:
+	return _printed.has(evidence_id)
+
+
+## Prints one of this player's items for 1 sheet of the role's paper. `note` goes in the sheet footer
+## (P14-03: "for Bob" when the print answers a request slip). Returns false if nothing printed.
+func host_print(peer: int, evidence_id: String, note: String) -> bool:
 	if not _open():
-		return
-	var peer := _sender()
+		return false
 	var e: Dictionary = _by_id.get(evidence_id, {})
 	if e.is_empty() or not (e["role"] in _roles.get(peer, [])) or not _visible(e):
-		return  # can't print what you can't see
+		return false  # can't print what you can't see
 	if e["kind"] == "lab" and labs_done_host(evidence_id) == false:
 		_c_toast.rpc_id(peer, "Nothing to print yet. Send the sample to the lab first.")
-		return
+		return false
 	var role: String = e["role"]
 	if int(paper[role]) <= 0:
 		_c_toast.rpc_id(peer, PAPER_LINES[0])
-		return
+		return false
 	paper[role] = int(paper[role]) - 1
 	_c_paper.rpc(paper)
-	_enqueue(_sheet_data(e, false))
+	var sheet := _sheet_data(e, false)
+	if note != "":
+		sheet["role"] = "%s, %s" % [sheet["role"], note]
+	_enqueue(sheet)
+	Activity.note(self, peer, "print")
 	var dist := _distractions()
 	if dist and int(paper[role]) == 1:
 		dist.host_intercom("One sheet left for the %s. Paper doesn't grow on trees. Well, it does. But not in here." % Roles.NAMES[role])
 	elif dist and int(paper[role]) == 0:
 		dist.host_intercom("The %s is out of paper. Out. Zero. I am not ordering more." % Roles.NAMES[role])
+	return true
 
 
 @rpc("any_peer", "call_local", "reliable")
@@ -283,6 +300,7 @@ func request_theory(text: String) -> void:
 	if text.is_empty():
 		return
 	_enqueue({"title": "THEORY", "text": text, "kind": "theory", "stamp": "", "eid": ""})  # theory cards print free
+	Activity.note(self, peer, "theory")
 
 
 @rpc("any_peer", "call_local", "reliable")
@@ -298,6 +316,7 @@ func request_compare(evidence_id: String, suspect_index: int) -> void:
 		return
 	var match: bool = e.get("matches", "") == list[suspect_index]["id"]
 	_c_compare.rpc_id(peer, evidence_id, suspect_index, match)
+	Activity.note(self, peer, "compare")
 
 
 @rpc("any_peer", "call_local", "reliable")
@@ -311,6 +330,7 @@ func request_lab(evidence_id: String) -> void:
 	var secs: float = float(e.get("delay_s", 45)) * _director().lab_scale()
 	_lab_due[evidence_id] = Time.get_ticks_msec() + int(secs * 1000)
 	_lab_started_host[evidence_id] = true
+	Activity.note(self, peer, "lab")
 	for p: int in _roles:
 		if e["role"] in _roles[p]:
 			_c_lab_started.rpc_id(p, evidence_id, secs)
@@ -345,8 +365,9 @@ func request_dig(dig_id: String, index: int) -> void:
 		_c_toast.rpc_id(peer, "Hang on, that's still going. %ds." % ceili((int(st["lock_ms"]) - now) / 1000.0))
 		return
 	st["used"][index] = true
+	Activity.note(self, peer, "dig")
 	var o: Dictionary = options[index]
-	var scale := _director().lab_scale()
+	var scale := _director().lab_scale() * Assist.factor(self, "station:" + str(g["role"]))  # P14-04: a helper halves the waits
 	var lock_s := 0.0
 	var unlocks: String = str(o.get("unlocks", ""))
 	if unlocks != "" and _by_id.has(unlocks) and not _unlocked.has(unlocks) and not _unlock_due.has(unlocks):
@@ -410,6 +431,7 @@ func request_final(picks: Dictionary) -> void:
 		if not (_tokens[field] as Dictionary).has(str(picks.get(field, ""))):
 			return
 	_final = {"peer": peer, "picks": picks, "until_ms": Time.get_ticks_msec() + int(FINAL_HOLD_SECONDS * 1000)}
+	Activity.note(self, peer, "accuse")
 	_c_final.rpc("start", Net.display_name(peer), FINAL_HOLD_SECONDS)
 
 
@@ -472,6 +494,8 @@ func _sheet_data(e: Dictionary, lab_result: bool) -> Dictionary:
 
 
 func _enqueue(data: Dictionary) -> void:
+	if str(data.get("eid", "")) != "":
+		_printed[str(data["eid"])] = true
 	_queue.append(data)
 	_c_printer.rpc(_queue.size())
 

@@ -32,7 +32,9 @@ func get_prompt(_player: Player) -> String:
 	var d: Director = o.get("director") as Director if o else null
 	if Session.state == Session.State.INVESTIGATION and d:
 		if not (Roles.FORENSIC in d.my_roles()) or d.is_ghost(multiplayer.get_unique_id()):
-			return "Lab bench (the Forensic runs the lab)"
+			var a := Assist.of(self)
+			var help := a.prompt("lab", global_position, multiplayer.get_unique_id()) if a else ""
+			return help if help != "" else "Lab bench (the Forensic runs the lab)"
 		var lab := _lab()
 		return "[E] Review the lab results" if lab and lab.progress >= 3 else "[E] Run the lab sequence"
 	return "[E] Inspect lab bench"
@@ -41,6 +43,9 @@ func get_prompt(_player: Player) -> String:
 func host_interact(player: Player) -> void:
 	var lab := _lab()
 	if Session.state == Session.State.INVESTIGATION and lab and lab.host_available():
+		var a := Assist.of(self)
+		if a and a.host_offer(player.peer_id, "lab", global_position):  # P14-04: hold the UV lamp
+			return
 		lab.host_open(player.peer_id)
 		return
 	if Session.state == Session.State.INVESTIGATION:

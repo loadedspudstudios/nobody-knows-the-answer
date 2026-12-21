@@ -286,6 +286,7 @@ func host_pin(peer: int, sheet_name: String, p: Vector2) -> String:
 		d.erase(k)
 	sheet.holder_id = 0
 	sheet.queue_free()
+	Activity.note(self, peer, "pin")
 	return _add_item(peer, d, p)
 
 
@@ -310,6 +311,7 @@ func host_move(peer: int, iid: String, p: Vector2, final: bool) -> bool:
 	it["v"] = int(it.get("v", 0)) + 1  # version: a late unreliable move never undoes a newer one
 	if final:
 		_bcast(&"_c_move", [iid, it["p"], it["v"]])
+		Activity.note(self, peer, "arrange")
 	else:
 		_bcast(&"_c_move_fast", [iid, it["p"], it["v"]])
 	return true
@@ -412,6 +414,7 @@ func host_string(peer: int, a: String, b: String, type: String) -> String:
 			_bcast(&"_c_string", [sid, s])
 			return sid
 	var sid := _id("s")
+	Activity.note(self, peer, "string")
 	strings[sid] = {"a": a, "b": b, "t": type, "flag": _is_contradiction(a, b), "by": peer}
 	_bcast(&"_c_string", [sid, strings[sid]])
 	return sid
@@ -447,6 +450,7 @@ func host_note(peer: int, on: String, p: Vector2, text: String) -> String:
 	text = text.strip_edges().replace("[", "(").replace("]", ")").substr(0, MAX_NOTE_CHARS)
 	if not _may_touch(peer) or text.is_empty():
 		return ""
+	Activity.note(self, peer, "note")
 	if on == "":
 		return _add_item(peer, {"title": "", "text": text, "kind": "note", "stamp": "", "eid": "", "role": ""}, p)
 	if not (items.has(on) or strings.has(on)):
@@ -485,6 +489,7 @@ func host_stamp(peer: int, iid: String, status: String) -> bool:
 	if d == null or not (Roles.LEAD in d.roles.get(peer, [])):
 		return false
 	items[iid]["st"] = status
+	Activity.note(self, peer, "mark")
 	_bcast(&"_c_item", [iid, items[iid], false])
 	return true
 

@@ -284,9 +284,9 @@ The bar was $90,000 in debt. Three weeks ago Rhonda bought a $500,000 'key perso
 
 **Key links (score bonus)**
 
-- E08 (Prints on the honey jar) —supports→ E10 (Lab: honey jar contents)
-- E01 (Statement: Rhonda Fiske) —contradicts→ E04 (Bar camera log)
-- E07 (Insurance policy and bar finances) —linked→ E13 (Scene photo: owner's office)
+- **WHO:** E01 (Statement: Rhonda Fiske, Lead Investigator) —contradicts→ E04 (Bar camera log, Intelligence Analyst)
+- **HOW:** E10 (Lab: honey jar contents, Forensic Analyst) —supports→ E12 (Witness: DJ Lance, Field Investigator)
+- **WHY:** E07 (Insurance policy and bar finances, Intelligence Analyst) —linked→ E13 (Scene photo: owner's office, Field Investigator)
 
 **Designed handoffs (information that only makes sense when two roles talk)**
 

@@ -145,6 +145,7 @@ func request_pick(index: int) -> void:
 	var s: Dictionary = list[index]
 	if not (_script["suspects"] as Dictionary).has(s["id"]):
 		return
+	Activity.note(self, peer, "room")
 	_iv["sid"] = s["id"]
 	_iv["index"] = index
 	_iv["name"] = s["name"]
@@ -158,6 +159,7 @@ func request_stance(index: int) -> void:
 	var peer := _sender()
 	if not _mine(peer, "stance") or index < 0 or index >= STANCES.size():
 		return
+	Activity.note(self, peer, "room")
 	_iv["stance"] = index
 	_iv["phase"] = "question"
 	_push()
@@ -168,6 +170,7 @@ func request_question(index: int) -> void:
 	var peer := _sender()
 	if not _mine(peer, "question") or index < 0 or index > 2:
 		return
+	Activity.note(self, peer, "room")
 	var rnd: int = _iv["round"]
 	var r: Dictionary = _round_script()
 	var stance: int = _iv["stance"]
@@ -226,6 +229,7 @@ func host_tap(peer: int) -> void:
 	if now < _tap_ms:
 		return
 	_tap_ms = now + TAP_COOLDOWN_MS
+	Activity.note(self, peer, "assist")  # P10-04 + P14-04: warning the Lead through the glass is an assist
 	_c_tap.rpc_id(int(_iv["peer"]), Net.display_name(peer))
 
 

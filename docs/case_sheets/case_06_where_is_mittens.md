@@ -292,9 +292,9 @@ Kev's Pet Finders has a 100% success rate because Kevin hides the pets first. At
 
 **Key links (score bonus)**
 
-- E09 (Prints on tuna can under the hedge) —supports→ E01 (Statement: Kevin Pham)
-- E04 (Doorbell camera, house 2) —supports→ E11 (Lab: fur from the wagon blanket)
-- E06 (Kev's Pet Finders ledger (from piggy bank)) —linked→ E08 (Maple Court neighborhood app)
+- **WHO:** E09 (Prints on tuna can under the hedge, Forensic Analyst) —supports→ E01 (Statement: Kevin Pham, Lead Investigator)
+- **HOW:** E04 (Doorbell camera, house 2, Intelligence Analyst) —supports→ E14 (Scene photos: Maple Court, Field Investigator)
+- **WHY:** E06 (Kev's Pet Finders ledger (from piggy bank), Intelligence Analyst) —contradicts→ E01 (Statement: Kevin Pham, Lead Investigator)
 
 **Designed handoffs (information that only makes sense when two roles talk)**
 

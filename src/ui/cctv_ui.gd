@@ -62,6 +62,7 @@ func close() -> void:
 
 
 func _set_modal(on: bool) -> void:
+	Activity.report(self, "room", on)  # P14-01
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if on else Input.MOUSE_MODE_CAPTURED
 	var p := Player.find(get_tree(), multiplayer.get_unique_id())
 	if p:

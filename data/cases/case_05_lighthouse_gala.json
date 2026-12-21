@@ -74,9 +74,9 @@
     { "a": "E11", "b": "E08", "kind": "forgery", "note": "The 'F.M.' note was printed in the director's office at 20:55." }
   ],
   "key_links": [
-    { "a": "E06", "b": "E07", "type": "supports" },
-    { "a": "E09", "b": "E10", "type": "supports" },
-    { "a": "E11", "b": "E08", "type": "linked" }
+    { "a": "E01", "b": "E04", "type": "contradicts", "answers": "who" },
+    { "a": "E10", "b": "E15", "type": "supports", "answers": "how" },
+    { "a": "E07", "b": "E01", "type": "supports", "answers": "why" }
   ],
   "handoffs": [
     { "from": "lead", "to": "intel", "clue": "Felix points at the Compass ledger in the Archive; it lands with the Intel." },

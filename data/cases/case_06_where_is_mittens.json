@@ -73,9 +73,9 @@
     { "a": "E03", "b": "E07", "kind": "red_herring", "note": "Barb secretly feeds Mittens. A diet crime, not a catnapping." }
   ],
   "key_links": [
-    { "a": "E09", "b": "E01", "type": "supports" },
-    { "a": "E04", "b": "E11", "type": "supports" },
-    { "a": "E06", "b": "E08", "type": "linked" }
+    { "a": "E09", "b": "E01", "type": "supports", "answers": "who" },
+    { "a": "E04", "b": "E14", "type": "supports", "answers": "how" },
+    { "a": "E06", "b": "E01", "type": "contradicts", "answers": "why" }
   ],
   "handoffs": [
     { "from": "intel", "to": "field", "clue": "Kev's ledger has a Watch slip naming an Archive box; the lost-pet reports land with the Field." },

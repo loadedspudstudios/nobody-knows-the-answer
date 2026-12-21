@@ -71,9 +71,9 @@
     { "a": "E03", "b": "E06", "kind": "red_herring", "note": "Mei says they hadn't talked in months; they argued about a blender that night." }
   ],
   "key_links": [
-    { "a": "E08", "b": "E10", "type": "supports" },
-    { "a": "E01", "b": "E04", "type": "contradicts" },
-    { "a": "E07", "b": "E13", "type": "linked" }
+    { "a": "E01", "b": "E04", "type": "contradicts", "answers": "who" },
+    { "a": "E10", "b": "E12", "type": "supports", "answers": "how" },
+    { "a": "E07", "b": "E13", "type": "linked", "answers": "why" }
   ],
   "handoffs": [
     { "from": "field", "to": "lead", "clue": "The sticky note in the office photo names an Archive box; Rhonda's staff file lands with the Lead." },

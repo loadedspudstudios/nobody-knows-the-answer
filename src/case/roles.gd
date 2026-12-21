@@ -27,6 +27,13 @@ const TOOLS: Dictionary = {
 }
 const STATIONS: Dictionary = {LEAD: "Case Desk", FORENSIC: "Lab Bench", INTEL: "Intel Computer", FIELD: "Field Desk"}
 const PAPER_PER_ROLE: int = 4
+## P14-06: party-size tuning. A player holding two roles works two stations, so smaller parties get a little more
+## time. Starting values; retune from the busy % in the playtest log (tools/busy_report.py).
+const PARTY_TIMER: Dictionary = {1: 1.15, 2: 1.15, 3: 1.05, 4: 1.0}
+
+
+static func timer_scale(player_count: int) -> float:
+	return float(PARTY_TIMER.get(player_count, 1.0))
 
 
 static func slots_for(player_count: int) -> Array:

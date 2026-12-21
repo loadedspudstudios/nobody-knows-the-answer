@@ -247,6 +247,11 @@ func _run_host_loop() -> void:
 	_host_checks["investigation_times_out_to_results"] = await _await_state(Session.State.RESULTS, 18.0)
 	var res: Dictionary = (get_tree().current_scene.get_node("LobbyUI").get("last_result") as Dictionary)
 	_host_checks["timeout_is_a_failed_case"] = res.get("solved", true) == false
+	var act := get_tree().current_scene.get_node("Activity") as Activity
+	var rep_ok: bool = int(act.last_report.get("party_size", 0)) == d.roles.size() and (act.last_report.get("players", []) as Array).size() == d.roles.size()
+	for pl: Dictionary in act.last_report.get("players", []):
+		rep_ok = rep_ok and pl.has("busy_pct") and pl.has("longest_gap_s") and float(pl["busy_pct"]) >= 0.0
+	_host_checks["telemetry_report_at_%d_players" % d.roles.size()] = rep_ok and (act.last_report.get("busy_pct_by_role", {}) as Dictionary).size() == 4
 	_host_checks["paper_enforced"] = inv.paper.values().min() >= 0
 	_host_checks["case_recorded"] = d._agency.history.size() == history_before + 1
 	d.request_continue()
@@ -271,6 +276,7 @@ func _run_host_loop() -> void:
 	await _host_forensics_checks(inv, d)
 	await _host_cctv_checks(inv, d)
 	await _host_archive_checks(inv, d)
+	await _host_phase14_checks(inv, d)
 	# P4-09: one key link on the board (case 001: E03 contradicts E04) is worth 5 points.
 	var k1 := _pin_test(inv, 1, "E03", "", Vector2(-3.0, 0.2))
 	var k2 := _pin_test(inv, 1, "E04", "23:10", Vector2(0.0, 0.2))
@@ -523,6 +529,23 @@ func _tell_clients_loop() -> void:
 		_lr["results_reveal_solution"] = str(r["solution"]["who"]) != "?" and str(r["solution"]["who"]) != ""
 		_lr["no_wardrobe_change_mid_case"] = int(Net.players[me]["cosmetics"]["hat"]) == 2
 		d.request_continue.rpc_id(1))
+	# P14-07: every lead and request slip this client receives must be its own.
+	var leads := get_tree().current_scene.get_node("Leads") as Leads
+	var inv0 := get_tree().current_scene.get_node("Investigation") as Investigation
+	_lr["leads_and_slips_only_mine"] = true
+	leads.changed.connect(func() -> void:
+		var mine := d.my_roles()
+		var ok := true
+		for s: Dictionary in leads.my_slips:
+			ok = ok and s["to_role"] in mine
+		for ld: Dictionary in leads.my_leads:
+			if str(ld.get("eid", "")) != "":
+				ok = ok and inv0.evidence.any(func(e: Dictionary) -> bool: return e["id"] == ld["eid"])
+			if str(ld.get("dig", "")) != "":
+				ok = ok and inv0.digs.any(func(g: Dictionary) -> bool: return g["id"] == ld["dig"])
+			ok = ok and not JSON.stringify(ld).contains("solution")
+		if not ok:
+			_lr["leads_and_slips_only_mine"] = false)
 	var dist := get_tree().current_scene.get_node("Distractions") as Distractions
 	dist.changed.connect(func() -> void:
 		if dist.jammed:
@@ -845,6 +868,8 @@ func _screenshot(prefix: String, args: Dictionary) -> void:
 		await _p12_shots(prefix, p)
 	if args.has("p13_shots"):
 		await _p13_shots(prefix, p)
+	if args.has("p14_shots"):
+		await _p14_shots(prefix, p)
 	if args.has("perf_report"):
 		await _perf_report()
 	if args.has("autotest"):
@@ -1718,6 +1743,20 @@ func _host_ghost_checks(inv: Investigation, d: Director) -> void:
 	_host_checks["ghost_got_no_archive_screen"] = not ar.views_sent.has(ghost)
 	var board := inv.board_node()
 	_host_checks["ghost_cannot_touch_board"] = board.host_note(ghost, "", Vector2.ZERO, "boo") == ""
+	# P14-06/07: ghosts get a haunt bingo card (3 pranks, text only) and never a lead or a request slip.
+	var leads := get_tree().current_scene.get_node("Leads") as Leads
+	var dist := get_tree().current_scene.get_node("Distractions") as Distractions
+	var no_leads := not leads.host_give_lead(ghost) and leads.host_slip(ghost, Roles.LEAD, 0, "s0") == ""
+	for entry: Dictionary in leads.sent_log:
+		no_leads = no_leads and int(entry["peer"]) != ghost
+	_host_checks["ghost_gets_no_leads_or_slips"] = no_leads
+	var cards: Array = dist.bingo_sent.get(ghost, [])
+	var bingo_ok := not cards.is_empty() and (cards[0] as Array).size() == 3
+	var titles: Array = (d._current["evidence"] as Array).map(func(e: Dictionary) -> String: return str(e["title"]))
+	for card: Array in cards:
+		for sq: Dictionary in card:
+			bingo_ok = bingo_ok and sq.keys().size() == 2 and sq.has("text") and sq.has("done") and not titles.has(sq["text"])
+	_host_checks["ghost_bingo_card_has_no_case_data"] = bingo_ok
 	t = 0.0
 	while _ghost_r.is_empty() and t < 15.0:
 		await _wait(0.2)
@@ -1767,6 +1806,10 @@ func _run_ghost() -> void:
 	dist.request_ghost_action.rpc_id(1, "flicker", NodePath())
 	await _wait(0.5)
 	r["ghost_rattle_and_flicker"] = dist.my_ghost_cooldown("rattle") > 0.0 and dist.my_ghost_cooldown("flicker") > 0.0
+	var leads := scene.get_node("Leads") as Leads
+	r["ghost_has_bingo_card"] = dist.my_bingo.size() == 3
+	r["ghost_bingo_flicker_square_done"] = dist.my_bingo.any(func(sq: Dictionary) -> bool: return str(sq["text"]).contains("Flicker") and sq["done"])
+	r["ghost_no_leads_or_slips"] = leads.my_leads.is_empty() and leads.my_slips.is_empty()
 	_ghost_report.rpc_id(1, r)
 	d.results_shown.connect(func(_res: Dictionary) -> void: d.request_continue.rpc_id(1))
 	d.returned_to_lobby.connect(func() -> void:
@@ -1774,3 +1817,156 @@ func _run_ghost() -> void:
 		_ghost_report.rpc_id(1, {"ghost_becomes_player_in_lobby": not d.is_ghost(me) and not p.ghost})
 		await _wait(0.3)
 		get_tree().quit(), CONNECT_ONE_SHOT)
+
+
+func _host_phase14_checks(inv: Investigation, d: Director) -> void:
+	## Phase 14 (case 001): telemetry counts actions; an idle player gets a lead that points at their own data;
+	## leads cap at 3; request slips reach only the target role and credit both players; assists halve waits and
+	## stop when the helper or the helped walks away; nothing sent carries the solution or an unearned item.
+	var scene := get_tree().current_scene
+	var act := scene.get_node("Activity") as Activity
+	var leads := scene.get_node("Leads") as Leads
+	var assist := scene.get_node("Assist") as Assist
+	d._deadline_ms += 15000
+	var acted := false
+	for peer: int in d.roles:
+		acted = acted or not act.actions_of(peer).is_empty()
+	_host_checks["telemetry_counts_actions"] = act.is_running() and acted
+	# P14-02: make a teammate idle (nothing open, nothing done for a long while): a lead turns up within a tick.
+	var c := -1
+	for peer: int in d.roles:
+		if peer != 1:
+			c = peer
+	act._p[c]["focus"] = {}
+	act._p[c]["last_ms"] = Time.get_ticks_msec() - int(Leads.LEAD_AFTER_S * act.scale() * 1000) - 5000
+	leads._quiet_ms.erase(c)
+	await _wait(0.4)
+	_host_checks["idle_player_gets_a_lead"] = not leads.host_leads(c).is_empty()
+	for i: int in 5:
+		leads.host_give_lead(c)
+	_host_checks["leads_capped_at_3"] = leads.host_leads(c).size() <= Leads.MAX_LEADS
+	# P14-03: a slip from one role to another. Find a sender and a target role held by somebody else.
+	var to_role := ""
+	var from := -1
+	for peer: int in d.roles:
+		var t: Array = leads.slip_targets(peer)
+		if not t.is_empty():
+			from = peer
+			to_role = t[0]
+			break
+	_host_checks["slip_refused_for_strangers"] = leads.host_slip(999, to_role, 0, "s0") == "" and leads.host_slip(from, to_role, 7, "s0") == "" and leads.host_slip(from, to_role, 0, "nope") == ""
+	var sid := leads.host_slip(from, to_role, 1, "s2")
+	await _wait(0.3)
+	var holders: Array = d.roles.keys().filter(func(p: int) -> bool: return to_role in d.roles[p])
+	var only_target := sid != "" and int(leads.lamps.get(to_role, 0)) == 1
+	var target_got := false
+	for entry: Dictionary in leads.sent_log:
+		if entry["what"] == "slips":
+			only_target = only_target and int(entry["peer"]) in holders
+			target_got = target_got or (entry["data"] as Array).any(func(x: Dictionary) -> bool: return x["id"] == sid)
+	_host_checks["slip_reaches_only_target_role"] = only_target and target_got
+	var answerer: int = holders[0]
+	var before_from := int(act.actions_of(from).get("request_answered", 0))
+	_host_checks["slip_wrong_role_cannot_answer"] = not leads.host_answer(from, sid, "") if not (to_role in d.roles[from]) else true
+	var answered := leads.host_answer(answerer, sid, "")
+	await _wait(0.2)
+	_host_checks["slip_answer_credits_both"] = answered and not leads.host_slips().has(sid) and int(act.actions_of(from).get("request_answered", 0)) == before_from + 1 and int(act.actions_of(answerer).get("request_answered", 0)) >= 1 and int(leads.lamps.get(to_role, 0)) == 0
+	# Answer by printing: one sheet of the target role's paper, the footer says who it was for.
+	var sid2 := leads.host_slip(from, to_role, 0, "s0")
+	var ev: Array = inv.sent_ids.get(answerer, []).filter(func(eid: String) -> bool: return inv._by_id[eid]["role"] == to_role and inv._by_id[eid]["kind"] != "lab")
+	var paper_before := int(inv.paper.get(to_role, 0))
+	var printed := paper_before > 0 and not ev.is_empty() and leads.host_answer(answerer, sid2, str(ev[0]))
+	_host_checks["slip_answer_by_print"] = printed and int(inv.paper[to_role]) == paper_before - 1 and inv._queue.any(func(q: Dictionary) -> bool: return str(q.get("role", "")).contains("for %s" % Net.display_name(from))) or paper_before == 0
+	# Privacy: nothing in any lead or slip names the solution, a contradiction pair or an item the player hasn't got.
+	var hidden_titles: Array = []
+	for e: Dictionary in d._current["evidence"]:
+		if e.get("hidden", false) and not (e["id"] in inv.unlocked_ids()):
+			hidden_titles.append(str(e["title"]))
+	var secret := JSON.stringify(d._current["solution"]["explanation"])
+	var private_ok := true
+	for entry: Dictionary in leads.sent_log:
+		var peer: int = entry["peer"]
+		private_ok = private_ok and not d.is_ghost(peer) and not (d.roles.get(peer, []) as Array).is_empty()
+		var text := JSON.stringify(entry["data"])
+		private_ok = private_ok and not text.contains(secret.substr(1, 40)) and not text.contains("contradiction")
+		for t: String in hidden_titles:
+			private_ok = private_ok and not text.contains(t)
+		for item: Dictionary in entry["data"]:
+			if str(item.get("eid", "")) != "":
+				private_ok = private_ok and (inv.sent_ids.get(peer, []) as Array).has(item["eid"])
+			if str(item.get("dig", "")) != "":
+				private_ok = private_ok and str(inv._digs_by_id[item["dig"]]["role"]) in d.roles[peer]
+	_host_checks["leads_and_slips_private"] = private_ok and not leads.sent_log.is_empty()
+	# P14-04: the host (the Lead) reads out numbers at another role's station. A remote teammate is moved on the
+	# host only for the length of the call, like the Archive checks, so the help drops on the next check.
+	var me := Player.find(get_tree(), 1)
+	var home := me.global_position
+	var other_role := ""
+	var helped := -1
+	for peer: int in d.roles:
+		if peer != 1 and not (Roles.LEAD in d.roles[peer]):
+			helped = peer
+			other_role = str(d.roles[peer][0])
+	var desk := scene.get_node(str(Roles.DESKS[other_role]) + "/Computer") as Node3D
+	var hp := Player.find(get_tree(), helped)
+	var was := hp.global_position
+	me.global_position = desk.global_position * Vector3(1, 0, 1) + Vector3(0.8, 0.05, 1.0)
+	hp.global_position = desk.global_position * Vector3(1, 0, 1) + Vector3(-0.3, 0.05, 0.9)
+	var own_task := not assist.host_offer(helped, "station:" + other_role, desk.global_position)
+	var offered := assist.host_offer(1, "station:" + other_role, desk.global_position)
+	var halved := Assist.factor(inv, "station:" + other_role) == Assist.FACTOR
+	hp.global_position = was
+	_host_checks["assist_halves_waits"] = own_task and offered and halved and int(act.actions_of(1).get("assist", 0)) >= 1
+	await _wait(0.6)
+	_host_checks["assist_stops_when_apart"] = not assist.helping.has("station:" + other_role) and Assist.factor(inv, "station:" + other_role) == 1.0
+	me.global_position = home
+	await _wait(0.2)
+
+
+func _p14_shots(prefix: String, p: Player) -> void:
+	## Phase 14 look (solo host, run with --fast): a lit request lamp and the lead cards in the office, the station's
+	## leads + slips view, the request slip form, and a ghost's haunt bingo card. The slip is faked locally (solo play
+	## has no other station to send one).
+	var d := _director()
+	var scene := get_tree().current_scene
+	var leads := scene.get_node("Leads") as Leads
+	p.request_release.rpc_id(1, Vector3.FORWARD, false)
+	(scene.get_node("Distractions") as Distractions).auto = false  # no fire drill closing the station mid-shot
+	d.request_propose("case_01")
+	await _await_state(Session.State.INVESTIGATION, 30.0)
+	d._deadline_ms += 120000
+	await _wait(1.0)
+	leads.host_give_lead(1)
+	leads.host_give_lead(1)
+	leads._c_slips([{"id": "R1", "from": "Cat", "from_role": "Forensic Analyst", "to_role": Roles.FIELD, "kind": 0, "subject": "Marty Bloom"}])
+	leads._c_lamps({Roles.FIELD: 1})
+	await _wait(0.5)
+	var desk := scene.get_node("FieldDesk/Computer") as Node3D
+	var at := desk.global_position * Vector3(1, 0, 1) + Vector3(-0.9, 0.05, 1.5)
+	var look := desk.global_position + Vector3(0, 0.15, 0) - (at + Vector3(0, 1.45, 0))
+	p.global_position = at
+	p.set("_yaw", atan2(-look.x, -look.z))
+	p.set("_pitch", atan2(look.y, Vector2(look.x, look.z).length()))
+	await _wait(0.8)
+	await _snap("%s_p14_lamp.png" % prefix)
+	var ui := scene.get_node("StationUI")
+	ui.call("open", Roles.FIELD)
+	var e: Dictionary = (scene.get_node("Investigation") as Investigation).evidence.filter(func(x: Dictionary) -> bool: return x["role"] == Roles.FIELD)[0]
+	ui.set("_last_item", e)
+	ui.call("_show_tool", "inbox")
+	await _wait(0.4)
+	await _snap("%s_p14_inbox_ui.png" % prefix)
+	var real_roles := d.roles
+	d.roles = {1: [Roles.LEAD, Roles.FIELD], 2: [Roles.FORENSIC], 3: [Roles.INTEL]}  # pretend teammates, this client only
+	ui.set("_compose", {"to": Roles.INTEL, "kind": 2, "subject": "s2"})
+	ui.call("_show_tool", "compose")
+	await _wait(0.4)
+	await _snap("%s_p14_slip_ui.png" % prefix)
+	d.roles = real_roles
+	ui.call("close")
+	var dist := scene.get_node("Distractions") as Distractions
+	leads._c_leads([])
+	leads._c_slips([])
+	dist._c_bingo([{"text": "Rattle the Forensic Analyst's bench", "done": true}, {"text": "Possess something near the Investigation Board", "done": false}, {"text": "Flicker a lamp", "done": true}])
+	await _wait(0.5)
+	await _snap("%s_p14_bingo.png" % prefix)

@@ -26,7 +26,7 @@ Five handcrafted cases for the vertical slice, plus bonus case 006 (Josh asked f
 - `solution`: `who`, `how`, `why` ids plus a plain-language explanation.
 - `evidence[]`: `id`, `role` (`lead|forensic|intel|field`), `tool` (role's tool id), `kind`, `title`, `body`, optional `timestamp`, `matches` (Print Compare only, the suspect id), `delay_s` (Lab Request only).
 - `contradictions[]`: pairs of evidence ids the board flags with "?!" when strung together. `kind` is `lie`, `red_herring`, `witness_conflict`, `forgery` or `linked_fact`. Only the host ever sees this.
-- `key_links[]`: 3 pairs plus string type, used for scoring.
+- `key_links[]`: 3 pairs plus string type, used for scoring. `answers` says which question the link settles (`who`, `how`, `why`, one each). P14-05 role balance: every player slot at 2, 3 and 4 players holds a key-link item, at 2 players every key link crosses both players, and no role holds more than 40% of the key-link items.
 - `handoffs[]`: design notes for testers, not used at runtime.
 
 Validate after editing: `python3 tools/validate_cases.py cases cases` (also regenerates the `.md` sheets).

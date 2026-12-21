@@ -291,9 +291,9 @@ Shaw discovered the museum's famous Captain's Compass was a replica. Nadia had s
 
 **Key links (score bonus)**
 
-- E06 (Email: Shaw to Okafor (3 days ago)) —supports→ E07 (Financial records (subpoenaed))
-- E09 (Prints on the brass telescope) —supports→ E10 (Autopsy photo: head wound)
-- E11 (Lab: note signed 'F.M.') —linked→ E08 (Museum office printer log)
+- **WHO:** E01 (Statement: Nadia Okafor, Lead Investigator) —contradicts→ E04 (Lighthouse door log, Intelligence Analyst)
+- **HOW:** E10 (Autopsy photo: head wound, Forensic Analyst) —supports→ E15 (Scene photos: lighthouse, Field Investigator)
+- **WHY:** E07 (Financial records (subpoenaed), Intelligence Analyst) —supports→ E01 (Statement: Nadia Okafor, Lead Investigator)
 
 **Designed handoffs (information that only makes sense when two roles talk)**
 

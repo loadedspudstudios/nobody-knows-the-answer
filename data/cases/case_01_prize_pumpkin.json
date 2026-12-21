@@ -70,9 +70,9 @@
     { "a": "E12", "b": "E04", "kind": "linked_fact", "note": "No vehicle exits and no tire tracks: rules out the truck method." }
   ],
   "key_links": [
-    { "a": "E03", "b": "E04", "type": "contradicts" },
-    { "a": "E08", "b": "E03", "type": "supports" },
-    { "a": "E09", "b": "E10", "type": "supports" }
+    { "a": "E03", "b": "E04", "type": "contradicts", "answers": "who" },
+    { "a": "E12", "b": "E09", "type": "supports", "answers": "how" },
+    { "a": "E06", "b": "E13", "type": "linked", "answers": "why" }
   ],
   "handoffs": [
     { "from": "field", "to": "lead", "clue": "The fairgrounds map margin names an Archive box (anyone can fetch it); the vendor file lands with the Lead." },
