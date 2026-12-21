@@ -155,3 +155,17 @@ Phases 24 to 27 in `03_Development_Phases.md` are planned with the ★ answer be
 - A ★ The Field Investigator interviews suspects and witnesses there; the Lead moves to the observation side of the glass (gets the tells, taps the glass). Interviews are Field's signature and the Lead stays the interpreter (design section 18.1)
 - B Keep suspect interrogation with the Lead (as built in Phase 10); Field interviews witnesses only, by phone at the Field desk
 - C Both: Field runs witness interviews in the room, the Lead keeps the one suspect interrogation per case
+
+## From the Social Behavior phase (2026-12-21)
+
+Phase 28 in `03_Development_Phases.md` is planned with the ★ answers below.
+
+**Q23. Where custom approval and denial stickers show up.**
+- A ★ On the case vote, and as a small extra beside Verified / Disproven marks on the board. The official marks keep their wording (P28-07, P28-08)
+- B Case vote only; the board stays clean
+- C They replace the wording of the marks on the board too (funnier, but harder to read at a glance)
+
+**Q24. What "claimed desk items" means.**
+- A ★ Personal items you pick in your Agent File, which appear on whichever desk you claim (P28-09)
+- B Items already lying around the office that you claim by putting your name on them
+- C Both: start with A, and let players keep one found item per session
