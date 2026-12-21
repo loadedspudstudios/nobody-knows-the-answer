@@ -6,7 +6,10 @@ const PROFILE_PATH: String = "user://profile.json"
 
 var _name_edit: LineEdit
 var _ip_edit: LineEdit
+var _pw_edit: LineEdit
 var _status: Label
+
+static var _args_used: bool = false
 
 
 func _ready() -> void:
@@ -18,6 +21,11 @@ func _ready() -> void:
 		_name_edit.text = args["name"]
 	if args.has("port"):
 		Net.port = int(args["port"])
+	if args.has("password"):
+		_pw_edit.text = args["password"]
+	if _args_used:
+		return  # --host and --join act once: after leaving, being kicked or losing the host, the menu stays put
+	_args_used = true
 	if args.has("host"):
 		_go.call_deferred(Net.Mode.HOST)
 	elif args.has("join"):
@@ -52,9 +60,11 @@ func _build_ui() -> void:
 	box.add_child(title)
 	_name_edit = _field(box, "Your name", str(Net.local_profile["name"]))
 	_name_edit.max_length = Net.MAX_NAME_LEN
-	_ip_edit = _field(box, "Host address (for Join)", "127.0.0.1")
+	_ip_edit = _field(box, "Host address (for Join)", str(Net.local_profile.get("last_address", "127.0.0.1")))
+	_pw_edit = _field(box, "Office password (optional)", Net.password)
+	_pw_edit.max_length = Net.MAX_PASSWORD_LEN
 	for spec: Array in [["Host an office", func() -> void: _go(Net.Mode.HOST)],
-			["Join an office", func() -> void: _go(Net.Mode.JOIN)],
+			["Rejoin the office" if Net.lost_connection else "Join an office", func() -> void: _go(Net.Mode.JOIN)],
 			["Quit", func() -> void: get_tree().quit()]]:
 		var b := Button.new()
 		b.text = spec[0]
@@ -65,7 +75,8 @@ func _build_ui() -> void:
 	_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_status.add_theme_color_override("font_color", Palette.COLORS["coral"])
 	box.add_child(_status)
-	Net.session_ended.connect(func(reason: String) -> void: _status.text = reason)
+	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_status.text = Net.last_reason  # the reason arrives before this scene does, so it's read, not listened for
 
 
 func _field(parent: Control, placeholder: String, value: String) -> LineEdit:
@@ -80,6 +91,9 @@ func _field(parent: Control, placeholder: String, value: String) -> LineEdit:
 func _go(mode: Net.Mode) -> void:
 	Net.mode = mode
 	Net.address = _ip_edit.text.strip_edges()
+	Net.password = _pw_edit.text.strip_edges()
+	if mode == Net.Mode.JOIN:
+		Net.local_profile["last_address"] = Net.address
 	Net.local_profile["name"] = Net._clean_name(_name_edit.text)
 	_save_profile()
 	get_tree().change_scene_to_file("res://scenes/office/office.tscn")
@@ -87,15 +101,19 @@ func _go(mode: Net.Mode) -> void:
 
 func _load_profile() -> void:
 	if not FileAccess.file_exists(PROFILE_PATH):
+		if PlayerIdentity.ensure_ids(Net.local_profile):
+			_save_profile()
 		return
 	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(PROFILE_PATH))
 	if data is Dictionary:
 		Net.local_profile["name"] = Net._clean_name(str((data as Dictionary).get("name", "Intern")))
 		Net.local_profile["cosmetics"] = Net._clean_cosmetics((data as Dictionary).get("cosmetics", {}))
+		Net.local_profile["last_address"] = str((data as Dictionary).get("last_address", "127.0.0.1"))
+		Net.local_profile["player_ids"] = (data as Dictionary).get("player_ids", [])
 		Net.local_profile["voice_mode"] = clampi(int((data as Dictionary).get("voice_mode", 0)), 0, 2)
+	if PlayerIdentity.ensure_ids(Net.local_profile):
+		_save_profile()  # P16-01: the first run with player ids
 
 
 func _save_profile() -> void:
-	var f := FileAccess.open(PROFILE_PATH, FileAccess.WRITE)
-	if f:
-		f.store_string(JSON.stringify(Net.local_profile))
+	PlayerIdentity.save_profile(Net.local_profile)

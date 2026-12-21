@@ -19,6 +19,7 @@ const KEYS: Dictionary = {
 	"skip": [KEY_SPACE],
 	"push_to_talk": [KEY_V],
 	"voice_mode": [KEY_M],
+	"pause_clock": [KEY_P],  # P16-03: host only, while someone is reconnecting
 }
 const MOUSE: Dictionary = {
 	"throw": MOUSE_BUTTON_LEFT,

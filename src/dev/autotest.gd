@@ -25,6 +25,12 @@ func _ready() -> void:
 	for a: String in OS.get_cmdline_user_args():
 		var kv := a.trim_prefix("--").split("=", true, 1)
 		args[kv[0]] = kv[1] if kv.size() > 1 else ""
+	if args.has("soak"):  # P16-07: tools/net_soak.py
+		var soak := SoakTest.new()
+		soak.name = "Soak"
+		add_child(soak)
+		soak.begin(args)
+		return
 	if args.has("screenshot"):
 		_screenshot.call_deferred(str(args["screenshot"]), args)
 	active = args.has("autotest")
@@ -887,6 +893,8 @@ func _screenshot(prefix: String, args: Dictionary) -> void:
 		await _p14_shots(prefix, p)
 	if args.has("p15_shots"):
 		await _p15_shots(prefix, p)
+	if args.has("p16_shots"):
+		await _p16_shots(prefix, p)
 	if args.has("perf_report"):
 		await _perf_report()
 	if args.has("autotest"):
@@ -2193,3 +2201,42 @@ func _p15_shots(prefix: String, p: Player) -> void:
 	await _wait(0.4)
 	await _snap("%s_p15_notebook.png" % prefix)
 	nb.close()
+
+
+func _p16_shots(prefix: String, p: Player) -> void:
+	## Phase 16 look (solo host, run with --fast): the resume card, the Esc menu with the host's panel (someone
+	## dropped, then the hand-over), and the HUD while the clock waits. Teammates are faked in the roster.
+	var d := _director()
+	var scene := get_tree().current_scene
+	var hud := scene.get_node("HUD")
+	p.request_release.rpc_id(1, Vector3.FORWARD, false)
+	(scene.get_node("Distractions") as Distractions).auto = false
+	d.resume_offered.emit({"number": "004", "title": "The Fair Heist", "left": 680.0, "team": ["Bob", "Cat"]})
+	await _wait(0.6)
+	await _snap(prefix + "_resume.png")
+	scene.get_node("LobbyUI").call("_close_resume")
+	d.request_propose("case_01")
+	await _await_state(Session.State.INVESTIGATION, 30.0)
+	d._deadline_ms += 900000
+	d._c_clock.rpc(680.0, false, 0.0)
+	d._deadline_ms = Time.get_ticks_msec() + 680000
+	d.roles = {1: ["lead"], 900001: ["intel"], 900003: ["forensic", "field"]}
+	Net.away[900001] = {"name": "Bob", "color": 1, "cosmetics": {}, "pid": "x", "until_ms": Time.get_ticks_msec() + 161000, "gone": false}
+	Net.players[900003] = {"name": "Dan", "color": 3, "cosmetics": Net._clean_cosmetics({})}
+	Net.roster_changed.emit()
+	await _wait(4.0)
+	d.host_toggle_pause()
+	await _wait(1.0)
+	await _snap(prefix + "_paused.png")
+	hud.call("_set_paused", true)
+	await _wait(0.5)
+	await _snap(prefix + "_host.png")
+	Net.away[900001]["until_ms"] = 0
+	await _wait(0.5)
+	await _snap(prefix + "_handover.png")
+	Net.players.erase(900003)
+	Net.lost_connection = true
+	Net.mode = Net.Mode.JOIN
+	Net.leave("Lost the connection to the host. If they're still there, rejoin to get your desk back.")
+	await _wait(1.0)
+	await _snap(prefix + "_menu.png")

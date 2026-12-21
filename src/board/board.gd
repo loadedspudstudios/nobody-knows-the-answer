@@ -638,6 +638,28 @@ func _ask_to_verify(marker: int, d: Dictionary) -> bool:
 	return sent
 
 
+# --- P16: drop, resume (a rejoiner gets the board from the late-join full sync above) ------------
+
+func host_dropped(peer: int) -> void:
+	_undo.erase(peer)
+	_drag_from.erase(peer)
+
+
+func host_snapshot(_to_pid: Dictionary) -> Dictionary:
+	return {"items": items.duplicate(true), "strings": strings.duplicate(true), "notes": notes.duplicate(true),
+		"history": history.duplicate(true), "next": _next, "verify": _verify_sent.duplicate()}
+
+
+func host_restore(s: Dictionary, _to_peer: Dictionary) -> void:
+	items = s["items"]
+	strings = s["strings"]
+	notes = s["notes"]
+	history = s["history"]
+	_next = int(s["next"])
+	_verify_sent = s["verify"]
+	_bcast(&"_c_full", [_state()])
+
+
 # --- P15-07: history + undo ----------------------------------------------------------------------
 
 func _short(iid: String) -> String:
@@ -650,10 +672,7 @@ func _short(iid: String) -> String:
 
 func _log(peer: int, what: String) -> void:
 	var entry := {"t": "%s %s" % [Net.display_name(peer), what], "c": Net.color_index(peer)}
-	history.append(entry)
-	while history.size() > HISTORY_MAX:
-		history.pop_front()
-	_bcast(&"_c_hist", [entry])
+	_bcast(&"_c_hist", [entry])  # the host adds it to its own strip there too
 
 
 func _remember(peer: int, action: Dictionary) -> void:
@@ -1049,7 +1068,7 @@ func _draw_item(iid: String, fresh: bool) -> void:
 		sm.height = 0.03
 		tack.mesh = sm
 		var tm := StandardMaterial3D.new()
-		tm.albedo_color = Palette.player_color(Net.color_index(int(it.get("by", 1))))
+		tm.albedo_color = Palette.player_color(int(it.get("c", 0)))
 		tack.material_override = tm
 		tack.position = Vector3(0, size.y / 2 - 0.04, 0.02)
 		node.add_child(tack)

@@ -5,7 +5,6 @@ extends Control
 
 signal closed
 
-const PROFILE_PATH: String = "user://profile.json"
 
 var _current: Dictionary = {}
 var _preview: Node3D
@@ -85,9 +84,7 @@ func close() -> void:
 		return
 	visible = false
 	Net.local_profile["cosmetics"] = Net._clean_cosmetics(_current)
-	var f := FileAccess.open(PROFILE_PATH, FileAccess.WRITE)
-	if f:
-		f.store_string(JSON.stringify(Net.local_profile))
+	PlayerIdentity.save_profile(Net.local_profile)
 	for c: Node in get_children():
 		c.queue_free()
 	_preview = null

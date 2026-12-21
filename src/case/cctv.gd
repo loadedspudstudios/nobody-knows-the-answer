@@ -213,6 +213,24 @@ func _push_keypad(peer: int, open_ui: bool) -> void:
 	_c_keypad.rpc_id(peer, v)
 
 
+# --- P16: rejoin, handover, resume ---------------------------------------------------------
+
+func host_sync_to(peer: int) -> void:
+	_c_public.rpc_id(peer, scrub_done, locker_open)
+	if _active() and host_viewer_ok(peer):
+		_push(peer, false)
+
+
+func host_snapshot(_to_pid: Dictionary) -> Dictionary:
+	return {"done": scrub_done, "open": locker_open, "last": _last, "code_last": _code_last}
+
+
+func host_restore(s: Dictionary, _to_peer: Dictionary) -> void:
+	_last = str(s["last"])
+	_code_last = str(s["code_last"])
+	_c_public.rpc(bool(s["done"]), bool(s["open"]))
+
+
 # --- host -> clients ------------------------------------------------------------------
 
 @rpc("authority", "call_local", "reliable")

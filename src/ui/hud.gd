@@ -7,6 +7,8 @@ var _state: Label
 var _hint: Label
 var _status: Label  # P5: fire drill countdown, caffeine, ghost cooldowns
 var _pause: PanelContainer
+var _host_panel: HostPanel  # P16-05
+var _shade: ColorRect
 var _bound_player: Player = null
 
 
@@ -80,7 +82,7 @@ func _refresh_status() -> void:
 		return
 	var me := multiplayer.get_unique_id()
 	var now := Time.get_ticks_msec()
-	var lines: PackedStringArray = []
+	var lines: PackedStringArray = _connection_lines()
 	if dist.drill_until_ms > now:
 		lines.append("🔥 FIRE DRILL! Get to the assembly point by the EXIT: %ds" % ceili((dist.drill_until_ms - now) / 1000.0))
 	elif dist.lock_until_ms > now:
@@ -99,12 +101,34 @@ func _refresh_status() -> void:
 	_status.text = "\n".join(lines)
 
 
+func _connection_lines() -> PackedStringArray:
+	## P16: who we're waiting for, the paused clock, and why a late joiner is standing around.
+	var lines: PackedStringArray = []
+	var d := get_parent().get_node_or_null("Director") as Director
+	if d == null:
+		return lines
+	if d.wait_note != "":
+		lines.append("⏳ " + d.wait_note)
+	for id: int in d.waiting_for():
+		lines.append("📡 %s lost connection. Desk held %s" % [Net.display_name(id), ResumeStore.clock(ceilf(Net.away_left(id)))])
+	if d.clock_paused:
+		var left := (d.pause_until_ms - Time.get_ticks_msec()) / 1000.0
+		lines.append("⏸ Case clock paused%s%s" % [" (%s)" % ResumeStore.clock(maxf(0.0, left)) if d.pause_until_ms > 0 else "", "   [P] start it" if Net.is_host() else ""])
+	elif d.can_pause():
+		lines.append("[P] Pause the case clock (once per case)")
+	if Net.is_host():
+		for id: int in Net.away:
+			if d.can_hand_over(id):
+				lines.append("[Esc] Hand %s's role to someone" % Net.display_name(id))
+	return lines
+
+
 func set_prompt(text: String) -> void:
 	_prompt.text = text
 
 
 func _refresh_roster() -> void:
-	var lines: PackedStringArray = ["THE NOBODY AGENCY (%d/4)" % Net.players.size()]
+	var lines: PackedStringArray = ["THE NOBODY AGENCY (%d/%d)" % [Net.players.size(), Net.max_players if Net.is_host() else Net.MAX_PLAYERS]]
 	var ids: Array = Net.players.keys()
 	ids.sort()
 	for id: int in ids:
@@ -112,6 +136,8 @@ func _refresh_roster() -> void:
 		var voice := get_parent().get_node_or_null("Voice") as VoiceChat
 		var talk := "  ))) talking" if voice and voice.is_talking(id) else ""
 		lines.append("• %s%s%s" % [Net.players[id]["name"], tag, talk])
+	for id: int in Net.away:
+		lines.append("• %s  (offline)" % Net.display_name(id))
 	var v := get_parent().get_node_or_null("Voice") as VoiceChat
 	if v and v.available:
 		lines.append("Voice: %s  [M] change" % VoiceChat.MODE_NAMES[v.mode])
@@ -125,16 +151,40 @@ func _refresh_state() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause_menu"):
 		_set_paused(not _pause.visible)
+	elif event.is_action_pressed("pause_clock") and Net.is_host():
+		(get_parent().get_node("Director") as Director).host_toggle_pause()
 
 
 func _set_paused(on: bool) -> void:
 	_pause.visible = on
+	_shade.visible = on
+	_host_panel.visible = on and Net.is_host()
+	UiKit.place(_pause, Vector2(0.5, 0.5), Vector2(-440 if Net.is_host() else -140, -90), Vector2(280, 180))
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if on else Input.MOUSE_MODE_CAPTURED
 	if _bound_player:
 		_bound_player.input_enabled = not on
 
 
+func _quit() -> void:
+	if Net.is_host():
+		(get_parent().get_node("Director") as Director).save_snapshot()  # P16-04
+	get_tree().quit()
+
+
 func _build_pause(root: Control) -> void:
+	var over := CanvasLayer.new()  # above the leads card, toasts and station screens
+	over.layer = 20
+	add_child(over)
+	_shade = ColorRect.new()
+	_shade.color = Color(0, 0, 0, 0.55)
+	_shade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_shade.visible = false
+	over.add_child(_shade)
+	root = _shade
+	_host_panel = HostPanel.new()
+	_host_panel.visible = false
+	root.add_child(_host_panel)
+	UiKit.place(_host_panel, Vector2(0.5, 0.5), Vector2(-140, -260), Vector2(600, 0))
 	_pause = PanelContainer.new()
 	_pause.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 	_pause.position = Vector2(-140, -90)
@@ -147,7 +197,7 @@ func _build_pause(root: Control) -> void:
 	# Rule of Three: Resume, Leave, Quit.
 	for spec: Array in [["Resume", func() -> void: _set_paused(false)],
 			["Leave office", func() -> void: Net.leave()],
-			["Quit game", func() -> void: get_tree().quit()]]:
+			["Quit game", _quit]]:
 		var b := Button.new()
 		b.text = spec[0]
 		b.custom_minimum_size = Vector2(240, 44)

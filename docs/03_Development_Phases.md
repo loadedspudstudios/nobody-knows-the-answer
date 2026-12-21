@@ -369,14 +369,21 @@ From research R6 and Scam Line's Steam Deck disconnect reviews. Everything here 
 
 | ID | Task | Owner | Size |
 |---|---|---|---|
-| P16-01 | Player identity: a persistent random player id in `user://profile.json`, sent on join, so a returning player is recognised over IP (and later mapped to the Steam id) | C | S |
-| P16-02 | Reconnect to role: a dropped player's role slot is held for 3 minutes; on rejoin they get their role, every item they had unlocked, open leads and requests, and a board full sync, not ghost status. Their carried sheet drops at their desk. If they don't return, the host can hand the role to a teammate (combined-role rules; that teammate then receives that role's evidence) | C | L |
-| P16-03 | Drop handling: "X lost connection" toast and intercom bark, seat and carried item freed, the host can pause the case timer while someone reconnects (once per case, up to 2 minutes) | C | S |
-| P16-04 | Host crash resume: the host writes an in-progress case snapshot every 30 s (`user://resume.json`: case, time left, unlocks, board, prints, scores). On relaunch the host is offered "Resume case 004 (11:20 left)" and the team rejoins into their roles. No mid-case host migration: moving the case to a player's machine would hand them the solution | C | M |
-| P16-05 | Host controls: player list in the host's Esc menu with kick, ban (for the session), lock lobby, max players, optional lobby password for IP joins; a kicked or banned player can't rejoin that session | C | M |
-| P16-06 | Smoother joins: joining during vote, reveal or results waits in the office instead of popping in mid-animation; mid-case joiners stay office ghosts | C | S |
-| P16-07 | Network soak autotest: forced disconnect + rejoin mid-case, host crash + resume, 3 cases back to back, 150 ms + 5% loss; checks privacy (a rejoiner gets only their role's data) | C | M |
+| P16-01 ✅ | Player identity: a persistent random player id in `user://profile.json`, sent on join, so a returning player is recognised over IP (and later mapped to the Steam id) | C | S |
+| P16-02 ✅ | Reconnect to role: a dropped player's role slot is held for 3 minutes; on rejoin they get their role, every item they had unlocked, open leads and requests, and a board full sync, not ghost status. Their carried sheet drops at their desk. If they don't return, the host can hand the role to a teammate (combined-role rules; that teammate then receives that role's evidence) | C | L |
+| P16-03 ✅ | Drop handling: "X lost connection" toast and intercom bark, seat and carried item freed, the host can pause the case timer while someone reconnects (once per case, up to 2 minutes) | C | S |
+| P16-04 ✅ | Host crash resume: the host writes an in-progress case snapshot every 30 s (`user://resume.json`: case, time left, unlocks, board, prints, scores). On relaunch the host is offered "Resume case 004 (11:20 left)" and the team rejoins into their roles. No mid-case host migration: moving the case to a player's machine would hand them the solution | C | M |
+| P16-05 ✅ | Host controls: player list in the host's Esc menu with kick, ban (for the session), lock lobby, max players, optional lobby password for IP joins; a kicked or banned player can't rejoin that session | C | M |
+| P16-06 ✅ | Smoother joins: joining during vote, reveal or results waits in the office instead of popping in mid-animation; mid-case joiners stay office ghosts | C | S |
+| P16-07 ✅ | Network soak autotest: forced disconnect + rejoin mid-case, host crash + resume, 3 cases back to back, 150 ms + 5% loss; checks privacy (a rejoiner gets only their role's data) | C | M |
 | P16-08 | Playtest: pull a network cable mid-case on purpose | J | S |
+
+**Built (P16-01 to P16-07).** The exit test runs as `python3 tools/net_soak.py`. Choices worth knowing:
+- The host checks a player's id, version and password during the connection handshake, so nobody receives game data before being let in. Player ids are never shown or sent to other players.
+- Kick and ban both last until the host closes the office. Ban also blocks the address.
+- Pausing stops only the case clock; people can keep working. It restarts by itself when everyone is back.
+- A role can be handed over once its 3 minutes are up, or right away after a kick. If the original player turns up later, they are an office ghost until the lobby.
+- A resumed case keeps its clock stopped until the whole team is back, or until the host starts it.
 
 ### Phase 17: Voice, comms and settings you can rely on
 

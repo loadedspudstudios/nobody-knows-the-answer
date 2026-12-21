@@ -127,6 +127,8 @@ func _ready() -> void:
 	d.investigation_started.connect(_on_investigation)
 	d.results_shown.connect(_on_results)
 	d.returned_to_lobby.connect(_on_lobby)
+	d.clock_synced.connect(_on_clock)
+	d.resume_offered.connect(_on_resume_offer)
 
 
 func _local_player() -> Player:
@@ -209,6 +211,7 @@ func _on_vote_started(info: Dictionary) -> void:
 	_last_votes = {}
 	Sfx.play_ui(get_tree(), "ding", -6.0)
 	close_folder()
+	_close_resume()
 	_wardrobe.close()
 	_timer_end_ms = Time.get_ticks_msec() + int(float(info["seconds"]) * 1000)
 	_timer_title = "VOTE"
@@ -301,6 +304,47 @@ func _on_investigation(seconds: float) -> void:
 	_timer_title = "CASE TIMER"
 	_refresh_paper_hud()
 	show_toast("Go to your station and press E. The briefing cards are on the island.")
+
+
+func _on_clock(left: float) -> void:
+	## P16: rejoining, pausing or resuming a case sets the clock without the "go to your station" send-off.
+	_briefing.visible = false
+	_timer_end_ms = Time.get_ticks_msec() + int(left * 1000)
+	_timer_title = "CASE TIMER"
+	_refresh_paper_hud()
+
+
+# --- P16-04: "Resume case 004 (11:20 left)" ------------------------------------------------------
+
+var _resume: PanelContainer
+
+
+func _on_resume_offer(info: Dictionary) -> void:
+	_resume = UiKit.panel()
+	_root.add_child(_resume)
+	UiKit.place(_resume, Vector2(0.5, 0.5), Vector2(-320, -150), Vector2(640, 0))
+	var box := UiKit.vbox(_resume, 12)
+	box.custom_minimum_size = Vector2(600, 0)
+	UiKit.label("UNFINISHED BUSINESS", 18, UiKit.INK, box)
+	UiKit.label("Case #%s: %s" % [info["number"], info["title"]], 30, UiKit.INK, box)
+	var team: Array = info["team"]
+	UiKit.label("The office went dark with %s on the clock.%s" % [ResumeStore.clock(info["left"]),
+		"" if team.is_empty() else " The clock waits until %s %s back." % [" and ".join(team), "is" if team.size() == 1 else "are"]], 18, UiKit.INK, box)
+	var row := UiKit.hbox(box, 12)
+	UiKit.button("Resume case %s (%s left)" % [info["number"], ResumeStore.clock(info["left"])], func() -> void:
+		_close_resume()
+		_director().host_resume(), row)
+	UiKit.button("Shred it", func() -> void:
+		_close_resume()
+		_director().host_shred_resume(), row)
+	_set_modal(true)
+
+
+func _close_resume() -> void:
+	if _resume:
+		_resume.queue_free()
+		_resume = null
+		_set_modal(false)
 
 
 func _on_results(r: Dictionary) -> void:
@@ -431,7 +475,10 @@ func toggle_reader_data(d: Dictionary) -> void:
 func _process(_delta: float) -> void:
 	if _timer_end_ms > 0:
 		var left := maxi(0, _timer_end_ms - Time.get_ticks_msec()) / 1000
-		_timer.text = "%s  %d:%02d" % [_timer_title, left / 60, left % 60]
+		var paused := _director().clock_paused
+		if paused:
+			left = int(_director().clock_left)
+		_timer.text = "%s  %d:%02d%s" % [_timer_title, left / 60, left % 60, "  (PAUSED)" if paused else ""]
 		if Session.state == Session.State.BRIEFING and Time.get_ticks_msec() < _swap_end_ms:
 			_timer.text += "\nSwap roles: look at a teammate, press [F] (%ds)" % ((_swap_end_ms - Time.get_ticks_msec()) / 1000)
 	else:

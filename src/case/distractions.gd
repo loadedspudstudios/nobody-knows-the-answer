@@ -154,7 +154,7 @@ func printer_jammed() -> bool:
 	return jammed
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if not multiplayer.has_multiplayer_peer() or not multiplayer.is_server():
 		return
 	var now := Time.get_ticks_msec()
@@ -168,6 +168,10 @@ func _process(_delta: float) -> void:
 	if drill_until_ms > 0 and now >= drill_until_ms:
 		_drill_check()
 	if not auto or Session.state != Session.State.INVESTIGATION or _total_s <= 0.0:
+		return
+	if _director().clock_paused:  # P16-03: the office holds its breath while the case clock is paused
+		_start_ms += int(round(delta * 1000))
+		_next_ms += int(round(delta * 1000))
 		return
 	var elapsed := (now - _start_ms) / 1000.0
 	if not _team_done and elapsed >= TEAM_AT * _total_s:
@@ -861,7 +865,45 @@ func _c_state(is_jammed: bool, progress: float, ringing: bool, target: int, dril
 	changed.emit()
 
 
+func host_rekey(old: int, new: int) -> void:
+	## P16-02: a rejoiner keeps their distraction count and whatever is left of their coffee.
+	if _hits.has(old) and not _hits.has(new):
+		_hits[new] = _hits[old]
+	_hits.erase(old)
+	if is_caffeinated(old) and Net.players.has(new) and not is_caffeinated(new):
+		_buzz_left[new] = (int(caffeinated[old]) - Time.get_ticks_msec()) / 1000.0
+	caffeinated.erase(old)
+	_brew_until.erase(old)
+
+
+func host_snapshot(to_pid: Dictionary) -> Dictionary:
+	var now := Time.get_ticks_msec()
+	var hits := {}
+	for peer: int in _hits:
+		if to_pid.has(peer):
+			hits[to_pid[peer]] = _hits[peer]
+	return {"ran_ms": now - _start_ms, "next_ms": _next_ms - now, "team_done": _team_done, "hits": hits.duplicate(true), "jam": jam_progress if jammed else -1.0}
+
+
+func host_restore(s: Dictionary, to_peer: Dictionary) -> void:
+	var now := Time.get_ticks_msec()
+	_start_ms = now - int(s["ran_ms"])
+	_next_ms = now + int(s["next_ms"])
+	_team_done = bool(s["team_done"])
+	for pid: String in s["hits"]:
+		if to_peer.has(pid):
+			_hits[to_peer[pid]] = s["hits"][pid]
+	if float(s["jam"]) >= 0.0:
+		_c_jam.rpc(true, float(s["jam"]))
+
+
+var _buzz_left: Dictionary = {}  # host: peer -> seconds of coffee to give back once they've spawned
+
+
 func host_sync_to(peer: int) -> void:
+	if _buzz_left.has(peer):
+		_c_caffeinated.rpc(peer, _buzz_left[peer])
+		_buzz_left.erase(peer)
 	host_bingo_for(peer)
 	var now := Time.get_ticks_msec()
 	_c_state.rpc_id(peer, jammed, jam_progress, phone_ringing, phone_target, maxf(0.0, (drill_until_ms - now) / 1000.0), maxf(0.0, (lock_until_ms - now) / 1000.0))

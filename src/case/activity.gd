@@ -100,7 +100,7 @@ func host_end(solved: bool) -> Dictionary:
 			"longest_gap_s": snappedf(float(st["longest_s"]) / scale(), 0.1), "idle_stretches": (st["gaps"] as Array).size(),
 			"actions": st["actions"],
 		})
-		for r: String in st["roles"]:
+		for r: String in ([] if st.get("left", false) else st["roles"]):
 			by_role[r] = snappedf(busy * 100.0, 0.1)
 	last_report = {
 		"case": _case_id, "party_size": _party, "solved": solved, "seconds": snappedf(total_s / scale(), 0.1),
@@ -228,6 +228,52 @@ func _tick(now: int) -> void:
 			st["idle_from_ms"] = int(st["last_ms"])
 		if not has_focus(peer):
 			idle_tick.emit(peer, (now - int(st["last_ms"])) / 1000.0)
+
+
+# --- P16: drop, rejoin, handover, resume (time spent disconnected never counts as idle) -----------
+
+func host_dropped(peer: int) -> void:
+	if _p.has(peer):
+		_close_gap(_p[peer], Time.get_ticks_msec())
+		_p[peer]["focus"] = {}
+
+
+func host_rekey(old: int, new: int) -> void:
+	if not _p.has(old):
+		return
+	var st: Dictionary = _p[old]
+	if _p.has(new):  # a handover: the teammate now works these roles too; the leaver keeps their own line in the log
+		_p[new]["roles"] = (_p[new]["roles"] as Array) + (st["roles"] as Array)
+		st["left"] = true
+		return
+	st["last_ms"] = Time.get_ticks_msec()
+	st["idle_from_ms"] = -1
+	st["focus"] = {}
+	_p[new] = st
+	_p.erase(old)
+
+
+func host_snapshot(to_pid: Dictionary) -> Dictionary:
+	var now := Time.get_ticks_msec()
+	var out := {}
+	for peer: int in _p:
+		if to_pid.has(peer):
+			var st: Dictionary = (_p[peer] as Dictionary).duplicate(true)
+			st["focus"] = {}
+			st["idle_from_ms"] = -1
+			st["last_ms"] = 0
+			out[to_pid[peer]] = st
+	return {"ran_ms": now - _start_ms, "p": out}
+
+
+func host_restore(s: Dictionary, to_peer: Dictionary) -> void:
+	var now := Time.get_ticks_msec()
+	_start_ms = now - int(s["ran_ms"])
+	_tick_ms = now
+	for pid: String in s["p"]:
+		if to_peer.has(pid):
+			_p[to_peer[pid]] = s["p"][pid]
+			_p[to_peer[pid]]["last_ms"] = now
 
 
 func _close_gap(st: Dictionary, now: int) -> void:

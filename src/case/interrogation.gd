@@ -230,7 +230,8 @@ func host_tap(peer: int) -> void:
 		return
 	_tap_ms = now + TAP_COOLDOWN_MS
 	Activity.note(self, peer, "assist")  # P10-04 + P14-04: warning the Lead through the glass is an assist
-	_c_tap.rpc_id(int(_iv["peer"]), Net.display_name(peer))
+	if Net.players.has(int(_iv["peer"])):
+		_c_tap.rpc_id(int(_iv["peer"]), Net.display_name(peer))
 
 
 func host_observers() -> Array:
@@ -310,6 +311,8 @@ func _push_lead(open_ui: bool) -> void:
 			view["choices"] = STANCES.duplicate()
 		"question":
 			view["choices"] = ((_script["questions"] as Array)[int(_iv["round"])] as Array).duplicate()
+	if not Net.players.has(peer):
+		return  # P16-02: the Lead dropped; they get this view when they're back
 	lead_views_sent[peer] = int(lead_views_sent.get(peer, 0)) + 1
 	_c_lead.rpc_id(peer, view)
 
@@ -328,6 +331,37 @@ func _send_observer(peer: int) -> void:
 	}
 	tells_sent[peer] = int(tells_sent.get(peer, 0)) + 1
 	_c_observer.rpc_id(peer, view)
+
+
+# --- P16: rejoin, handover, resume ---------------------------------------------------------
+
+func host_rekey(old: int, new: int) -> void:
+	if not _iv.is_empty() and int(_iv["peer"]) == old:
+		_iv["peer"] = new
+	_observers.erase(old)
+
+
+func host_sync_to(peer: int) -> void:
+	_c_public.rpc_id(peer, suspect_index, on_air, talk_seq)
+	if not _iv.is_empty() and int(_iv["peer"]) == peer and host_lead_ok(peer):
+		_push_lead(false)
+
+
+func host_snapshot(to_pid: Dictionary) -> Dictionary:
+	var iv := _iv.duplicate(true)
+	if not iv.is_empty():
+		iv["peer"] = str(to_pid.get(int(iv["peer"]), ""))
+	return {"iv": iv, "printed": _printed, "index": suspect_index, "air": on_air, "seq": talk_seq}
+
+
+func host_restore(s: Dictionary, to_peer: Dictionary) -> void:
+	_iv = s["iv"]
+	if not _iv.is_empty():
+		_iv["peer"] = int(to_peer.get(_iv["peer"], 0))
+		if int(_iv["peer"]) == 0:
+			_iv = {}
+	_printed = s["printed"]
+	_c_public.rpc(int(s["index"]), bool(s["air"]), int(s["seq"]))
 
 
 # --- host -> clients ------------------------------------------------------------------

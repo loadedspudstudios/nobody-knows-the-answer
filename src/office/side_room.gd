@@ -83,13 +83,13 @@ func host_viewers() -> Array:
 		return out
 	if id == "archive":  # P13-01 (Josh): until role 5 exists, any role can use the Archive. Still never ghosts.
 		for peer: int in d.roles:
-			if not (d.roles[peer] as Array).is_empty() and not d.is_ghost(peer):
+			if not (d.roles[peer] as Array).is_empty() and not d.is_ghost(peer) and Net.players.has(peer):
 				out.append(peer)
 		return out
 	if role.is_empty():
 		return out
 	for peer: int in d.roles:
-		if role in (d.roles[peer] as Array) and not d.is_ghost(peer):
+		if role in (d.roles[peer] as Array) and not d.is_ghost(peer) and Net.players.has(peer):
 			out.append(peer)
 	return out
 

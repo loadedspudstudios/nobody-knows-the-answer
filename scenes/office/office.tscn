@@ -17,7 +17,7 @@ script = ExtResource("1_office")
 
 [node name="PlayerSpawner" type="MultiplayerSpawner" parent="."]
 spawn_path = NodePath("../Players")
-spawn_limit = 4
+spawn_limit = 8
 
 [node name="Sheets" type="Node3D" parent="."]
 

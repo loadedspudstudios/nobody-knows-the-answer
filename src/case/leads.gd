@@ -220,8 +220,8 @@ static func _tool_label(role: String, tool: String) -> String:
 
 func _prune(peer: int) -> void:
 	## Drop leads that are done or no longer possible.
-	if not _leads.has(peer):
-		return
+	if not _leads.has(peer) or not Net.players.has(peer):
+		return  # P16-02: a dropped player's leads wait with their role
 	var live := candidates(peer).map(func(c: Dictionary) -> String: return c["key"])
 	var mine: Array = _leads[peer]
 	var keep := mine.filter(func(l: Dictionary) -> bool: return l["kind"] == "verify" or l["key"] in live)
@@ -253,6 +253,8 @@ func _send_leads(peer: int) -> void:
 	var out: Array = []
 	for l: Dictionary in _leads.get(peer, []):
 		out.append({"id": l["id"], "kind": l["kind"], "text": l["text"], "tool": l["tool"], "dig": l["dig"], "eid": l.get("eid", "")})
+	if not Net.players.has(peer):
+		return  # P16-02: dropped; they get their leads when they're back
 	sent_log.append({"peer": peer, "what": "leads", "data": out.duplicate(true)})
 	_c_leads.rpc_id(peer, out)
 
@@ -391,6 +393,48 @@ func _lamp_counts() -> Dictionary:
 	for s: Dictionary in _slips.values():
 		out[s["to_role"]] = int(out.get(s["to_role"], 0)) + 1
 	return out
+
+
+# --- P16: rejoin, handover, resume ----------------------------------------------------------
+
+func host_rekey(old: int, new: int) -> void:
+	if _leads.has(old):
+		var both: Array = (_leads.get(new, []) as Array) + (_leads[old] as Array)
+		_leads[new] = both.slice(0, MAX_LEADS)
+		_leads.erase(old)
+	_quiet_ms.erase(old)
+	for s: Dictionary in _slips.values():
+		if int(s["from_peer"]) == old:
+			s["from_peer"] = new
+
+
+func host_sync_to(peer: int) -> void:
+	_c_lamps.rpc_id(peer, _lamp_counts())
+	if not _roles_of(peer).is_empty():
+		_send_leads(peer)
+		_send_slips(peer)
+
+
+func host_snapshot(to_pid: Dictionary) -> Dictionary:
+	var by_pid := {}
+	for peer: int in _leads:
+		if to_pid.has(peer):
+			by_pid[to_pid[peer]] = _leads[peer]
+	var slips := _slips.duplicate(true)
+	for s: Dictionary in slips.values():
+		s["from_peer"] = str(to_pid.get(int(s["from_peer"]), ""))
+	return {"leads": by_pid.duplicate(true), "slips": slips, "next": _next}
+
+
+func host_restore(s: Dictionary, to_peer: Dictionary) -> void:
+	_next = int(s["next"])
+	for pid: String in s["leads"]:
+		if to_peer.has(pid):
+			_leads[to_peer[pid]] = s["leads"][pid]
+	_slips = s["slips"]
+	for slip: Dictionary in _slips.values():
+		slip["from_peer"] = int(to_peer.get(slip["from_peer"], 0))
+	_c_lamps.rpc(_lamp_counts())
 
 
 # --- host -> client ----------------------------------------------------------------------------

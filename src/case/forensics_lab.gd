@@ -204,6 +204,24 @@ func _push(peer: int, open_ui: bool = true) -> void:
 	_c_view.rpc_id(peer, v)
 
 
+# --- P16: rejoin, handover, resume ---------------------------------------------------------
+
+func host_sync_to(peer: int) -> void:
+	_c_progress.rpc_id(peer, _step)
+	if _active() and host_viewer_ok(peer):
+		_push(peer, false)
+
+
+func host_snapshot(_to_pid: Dictionary) -> Dictionary:
+	return {"step": _step, "last": _last}
+
+
+func host_restore(s: Dictionary, _to_peer: Dictionary) -> void:
+	_step = int(s["step"])
+	_last = str(s["last"])
+	_c_progress.rpc(_step)
+
+
 # --- host -> clients ------------------------------------------------------------------
 
 @rpc("authority", "call_local", "reliable")

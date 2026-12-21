@@ -110,9 +110,11 @@ func _distractions() -> Distractions:
 
 ## P5-09: late joiners are see-through office ghosts that walk through people, until the lobby.
 func refresh_ghost() -> void:
+	if not is_inside_tree():
+		return  # the office is closing around us
 	var d := _director()
 	var now_ghost := d != null and d.is_ghost(peer_id)
-	if now_ghost == ghost and is_inside_tree():
+	if now_ghost == ghost:
 		return
 	ghost = now_ghost
 	collision_layer = 0 if ghost else 1

@@ -183,9 +183,24 @@ func _on_player_removed(peer_id: int) -> void:
 		return
 	for s: Node in get_tree().get_nodes_in_group("seats"):
 		(s as Seat).host_vacate(peer_id)
+	_drop_at_desk(peer_id)
 	var node := players_root.get_node_or_null(str(peer_id))
 	if node:
 		node.queue_free()
+
+
+func _drop_at_desk(peer_id: int) -> void:
+	## P16-02: whatever a dropped player was carrying. Evidence goes on their own desk so it's there when they return.
+	for n: Node in get_tree().get_nodes_in_group("props"):
+		var p := n as Prop
+		if p.holder_id != peer_id:
+			continue
+		var held: Array = director.roles.get(peer_id, [])
+		if p is Sheet and not held.is_empty():
+			var desk := get_node(NodePath(Roles.DESKS[held[0]])) as Node3D
+			p.host_place(desk.to_global(Vector3(0.35, 0.79, 0.05)), Vector3.UP, 0.2)
+		else:
+			p.host_release(Vector3.DOWN, 0.5)
 
 
 @rpc("authority", "call_local", "reliable")
@@ -745,6 +760,7 @@ func _build_dressing() -> void:
 	dress.add_child(_clock_label)
 	director.investigation_started.connect(func(seconds: float) -> void: _clock_end_ms = Time.get_ticks_msec() + int(seconds * 1000))
 	director.results_shown.connect(func(_r: Dictionary) -> void: _clock_end_ms = 0)
+	director.clock_synced.connect(func(left: float) -> void: _clock_end_ms = Time.get_ticks_msec() + int(left * 1000))
 	# A16 plants.
 	for spot: Vector3 in [Vector3(-9.35, 0, 1.9), Vector3(9.3, 0, 4.7), Vector3(9.3, 0, -3.3)]:  # P10: the NW plant moved under "HANG IN THERE"
 		var plant := _box(dress, "FloorPlant", Vector3(0.45, 1.2, 0.45), spot + Vector3(0, 0.6, 0), "plant")
@@ -815,6 +831,8 @@ func _process(_delta: float) -> void:
 		return
 	if _clock_end_ms > 0 and Session.state == Session.State.INVESTIGATION:
 		var left := maxi(0, (_clock_end_ms - Time.get_ticks_msec()) / 1000)
+		if director.clock_paused:
+			left = int(director.clock_left)
 		_clock_label.text = "%02d:%02d" % [left / 60, left % 60]
 	else:
 		_clock_label.text = "--:--" if (Time.get_ticks_msec() / 600) % 2 == 0 else "  :  "
