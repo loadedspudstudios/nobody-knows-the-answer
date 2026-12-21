@@ -25,7 +25,9 @@ func get_prompt(_player: Player) -> String:
 	var d: Director = o.get("director") as Director if o else null
 	if Session.state == Session.State.INVESTIGATION and d:
 		if not (Roles.INTEL in d.my_roles()) or d.is_ghost(multiplayer.get_unique_id()):
-			return "CCTV console (the Intel reviews the tapes)"
+			var a := Assist.of(self)
+			var help := a.prompt("cctv", global_position, multiplayer.get_unique_id()) if a else ""
+			return help if help != "" else "CCTV console (the Intel reviews the tapes)"
 		var c := _cctv()
 		return "[E] Review the match" if c and c.scrub_done else "[E] Review the CCTV feeds"
 	return "[E] Inspect CCTV console"
@@ -34,6 +36,9 @@ func get_prompt(_player: Player) -> String:
 func host_interact(player: Player) -> void:
 	var c := _cctv()
 	if Session.state == Session.State.INVESTIGATION and c and c.host_available():
+		var a := Assist.of(self)
+		if a and a.host_offer(player.peer_id, "cctv", global_position):  # P14-04: read out timestamps
+			return
 		c.host_open(player.peer_id)
 		return
 	if Session.state == Session.State.INVESTIGATION:

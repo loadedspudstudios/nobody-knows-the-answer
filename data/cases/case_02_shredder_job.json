@@ -71,9 +71,9 @@
     { "a": "E02", "b": "E12", "kind": "red_herring", "note": "Theo lied about working late to hide that he was gambling." }
   ],
   "key_links": [
-    { "a": "E03", "b": "E04", "type": "contradicts" },
-    { "a": "E05", "b": "E06", "type": "supports" },
-    { "a": "E05", "b": "E13", "type": "linked" }
+    { "a": "E03", "b": "E04", "type": "contradicts", "answers": "who" },
+    { "a": "E09", "b": "E01", "type": "linked", "answers": "how" },
+    { "a": "E06", "b": "E11", "type": "supports", "answers": "why" }
   ],
   "handoffs": [
     { "from": "lead", "to": "intel", "clue": "Linda's statement names the Archive box for Gus Tavish's forms; the payroll setup form lands with the Intel." },

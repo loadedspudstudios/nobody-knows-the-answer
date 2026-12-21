@@ -8,6 +8,7 @@ extends Node
 signal changed
 signal call_received(text: String, tip: bool)
 signal intercom_said(text: String)
+signal bingo_changed
 
 const GAP_MIN: float = 60.0
 const GAP_MAX: float = 120.0
@@ -73,6 +74,7 @@ var phone_target: int = 0
 var drill_until_ms: int = 0
 var lock_until_ms: int = 0
 var caffeinated: Dictionary = {}  # peer -> local ticks_msec when it wears off
+var my_bingo: Array = []  # P14-06: this ghost's haunt bingo card [{text, done}]
 
 # --- host only ---
 var _rng := RandomNumberGenerator.new()
@@ -87,6 +89,8 @@ var _ring_until: int = 0
 var _brew_until: Dictionary = {}  # peer -> ms
 var _ghost_ready: Dictionary = {}  # "peer:action" -> ms
 var fired: Array = []  # host log for tests: [{kind, target, t}]
+var _bingo: Dictionary = {}  # P14-06: ghost peer -> [{text, action, target, done}]
+var bingo_sent: Dictionary = {}  # peer -> [cards] (autotest privacy check)
 
 
 func _office() -> Node:
@@ -110,7 +114,11 @@ func _ready() -> void:
 	auto = not OS.get_cmdline_user_args().has("--autotest")
 	Session.state_changed.connect(func(n: Session.State, _o: Session.State) -> void:
 		if n != Session.State.INVESTIGATION:
-			_reset_case_effects())
+			_reset_case_effects()
+		if n == Session.State.LOBBY:
+			_bingo = {}
+			my_bingo = []
+			bingo_changed.emit())
 
 
 # --- host lifecycle --------------------------------------------------------------------
@@ -710,6 +718,7 @@ func host_ghost_action(peer: int, action: String, target_path: NodePath) -> bool
 			if best == null:
 				return false
 			_c_ghost_fx.rpc("flicker", best.get_path(), peer)
+	_bingo_check(peer, action, get_node_or_null(target_path) if action != "flicker" else null)
 	_ghost_ready["%d:%s" % [peer, action]] = Time.get_ticks_msec() + int(GHOST_COOLDOWNS[action] * 1000)
 	_c_ghost_cd.rpc_id(peer, action, float(GHOST_COOLDOWNS[action]))
 	return true
@@ -763,6 +772,82 @@ func _c_ghost_fx(action: String, path: NodePath, _peer: int) -> void:
 			tw.tween_property(lamp, "light_energy", energy, 0.1)
 
 
+# --- P14-06: haunt bingo (a ghost-only goal, still no evidence data) -------------------------------
+
+const BINGO_RATTLE: Array = [
+	["desk:lead", "Rattle the Lead Investigator's desk"], ["desk:forensic", "Rattle the Forensic Analyst's bench"],
+	["desk:intel", "Rattle the Intelligence Analyst's desk"], ["desk:field", "Rattle the Field Investigator's desk"],
+	["seat", "Rattle a chair (someone may be in it)"], ["printer", "Rattle the printer"],
+]
+const BINGO_POSSESS: Array = [["prop", "Possess something and float it around"], ["board", "Possess something near the Investigation Board"]]
+const BINGO_FLICKER: Array = [["lamp", "Flicker a lamp"]]
+
+
+func host_bingo_for(peer: int) -> void:
+	## Three pranks, one per ghost power. Made when a ghost appears; reset in the lobby.
+	if not _director().is_ghost(peer):
+		return
+	if not _bingo.has(peer):
+		var card: Array = []
+		for pool: Array in [[BINGO_RATTLE, "rattle"], [BINGO_POSSESS, "possess"], [BINGO_FLICKER, "flicker"]]:
+			var sq: Array = pool[0][_rng.randi_range(0, (pool[0] as Array).size() - 1)]
+			card.append({"text": sq[1], "action": pool[1], "target": sq[0], "done": false})
+		_bingo[peer] = card
+	_send_bingo(peer)
+
+
+func host_bingo(peer: int) -> Array:
+	return _bingo.get(peer, [])
+
+
+func _send_bingo(peer: int) -> void:
+	var out: Array = (_bingo.get(peer, []) as Array).map(func(sq: Dictionary) -> Dictionary: return {"text": sq["text"], "done": sq["done"]})
+	(bingo_sent.get_or_add(peer, []) as Array).append(out)
+	_c_bingo.rpc_id(peer, out)
+
+
+func _bingo_check(peer: int, action: String, target: Node) -> void:
+	if not _bingo.has(peer):
+		return
+	var hit := false
+	for sq: Dictionary in _bingo[peer]:
+		if sq["done"] or sq["action"] != action or not _bingo_target(str(sq["target"]), target):
+			continue
+		sq["done"] = true
+		hit = true
+	if not hit:
+		return
+	_send_bingo(peer)
+	if (_bingo[peer] as Array).all(func(sq: Dictionary) -> bool: return sq["done"]):
+		_c_toast_all.rpc_id(peer, "👻 HAUNT BINGO! The office is officially haunted. Well done, spooky.")
+		host_intercom("Facilities says the office is haunted. Facilities also says the coffee is decaf. Facilities lies.")
+
+
+func _bingo_target(want: String, n: Node) -> bool:
+	match want:
+		"lamp":
+			return true
+		"prop":
+			return n is Prop
+		"board":
+			var board := _office().get_node_or_null("InvestigationBoard") as Node3D
+			return n is Prop and board != null and (n as Node3D).global_position.distance_to(board.global_position) < 5.0
+		"seat":
+			return n is Seat or (n != null and n.get_node_or_null("Seat") != null)
+		"printer":
+			return n != null and str(n.name) == "Printer"
+	if want.begins_with("desk:"):
+		var desk := n.get_node_or_null("Computer") as RoleDesk if n else null
+		return desk != null and desk.role == want.trim_prefix("desk:")
+	return false
+
+
+@rpc("authority", "call_local", "reliable")
+func _c_bingo(card: Array) -> void:
+	my_bingo = card
+	bingo_changed.emit()
+
+
 # --- state sync for late joiners -------------------------------------------------------------
 
 @rpc("authority", "call_local", "reliable")
@@ -777,5 +862,6 @@ func _c_state(is_jammed: bool, progress: float, ringing: bool, target: int, dril
 
 
 func host_sync_to(peer: int) -> void:
+	host_bingo_for(peer)
 	var now := Time.get_ticks_msec()
 	_c_state.rpc_id(peer, jammed, jam_progress, phone_ringing, phone_target, maxf(0.0, (drill_until_ms - now) / 1000.0), maxf(0.0, (lock_until_ms - now) / 1000.0))

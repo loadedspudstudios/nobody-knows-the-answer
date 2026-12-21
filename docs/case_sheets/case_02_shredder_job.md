@@ -287,9 +287,9 @@ Doug Pruitt invented employee 'Gus Tavish', paid him $4,000 a month for a year i
 
 **Key links (score bonus)**
 
-- E03 (Statement: Doug Pruitt) —contradicts→ E04 (Building keycard log)
-- E05 (Payroll deposits: 'Gus Tavish') —supports→ E06 (Account #8812 outgoing payment)
-- E05 (Payroll deposits: 'Gus Tavish') —linked→ E13 (Town map and parking chart)
+- **WHO:** E03 (Statement: Doug Pruitt, Lead Investigator) —contradicts→ E04 (Building keycard log, Intelligence Analyst)
+- **HOW:** E09 (Reassembled shred strips, Forensic Analyst) —linked→ E01 (Statement: Linda Crane, Lead Investigator)
+- **WHY:** E06 (Account #8812 outgoing payment, Intelligence Analyst) —supports→ E11 (Witness: Rosa, cleaning crew, Field Investigator)
 
 **Designed handoffs (information that only makes sense when two roles talk)**
 

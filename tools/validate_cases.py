@@ -24,6 +24,8 @@ def archive_shelf(date):  # "14 Oct" -> 0 (Jan-Apr, bottom), 1 (May-Aug, middle)
     parts = date.split(" ") if isinstance(date, str) else []
     if len(parts) != 2 or not parts[0].isdigit() or not 1 <= int(parts[0]) <= 31 or parts[1] not in MONTHS: return -1
     return MONTHS.index(parts[1]) // 4
+# P14-05: who holds which roles at each party size (must match Roles.slots_for in src/case/roles.gd)
+PARTY_SLOTS = {2: [("lead", "field"), ("forensic", "intel")], 3: [("lead", "field"), ("forensic",), ("intel",)], 4: [("lead",), ("forensic",), ("intel",), ("field",)]}
 def ev_role(c, eid): return next((e["role"] for e in c["evidence"] if e["id"] == eid), None)
 errs = []
 for f in sorted(glob.glob(os.path.join(src,"case_*.json"))):
@@ -45,6 +47,21 @@ for f in sorted(glob.glob(os.path.join(src,"case_*.json"))):
         for k in ("a","b"):
             if p[k] not in ids: errs.append(f"{cid}: link refs missing {p[k]}")
     if len(c["key_links"])!=3: errs.append(f"{cid}: need 3 key links")
+    # P14-05: role balance. Each key link answers one of Who / How / Why (all three covered). Every player slot at
+    # 2, 3 and 4 players holds a key-link item; at 2 players every key link crosses both players (so each of them
+    # holds an item on the Who, How and Why links); no single role holds more than 40% of the key-link items.
+    if sorted(k.get("answers", "") for k in c["key_links"]) != ["how", "who", "why"]:
+        errs.append(f"{cid}: key links must answer who, how and why once each (key_links[].answers)")
+    key_items = {k[x] for k in c["key_links"] for x in ("a", "b") if k[x] in ids}
+    key_roles = [ev_role(c, i) for i in key_items]
+    for r in ROLES:
+        if key_roles and key_roles.count(r) / len(key_roles) > 0.4: errs.append(f"{cid}: role {r} holds {key_roles.count(r)} of {len(key_roles)} key-link items (max 40%)")
+    for n, slots in PARTY_SLOTS.items():
+        for slot in slots:
+            if not any(r in slot for r in key_roles): errs.append(f"{cid}: at {n} players, the {'+'.join(slot)} player holds no key-link item")
+    for k in c["key_links"]:
+        ra, rb = ev_role(c, k["a"]), ev_role(c, k["b"])
+        if any(ra in slot and rb in slot for slot in PARTY_SLOTS[2]): errs.append(f"{cid}: key link {k['a']}-{k['b']} ({k.get('answers')}) sits with one player at 2 players")
     # P9-07: side rooms a case opens (doors stay locked otherwise during the case)
     rooms = c.get("rooms", [])
     if not isinstance(rooms, list) or any(r not in ROOMS for r in rooms) or len(set(rooms)) != len(rooms):
@@ -267,7 +284,7 @@ for f in sorted(glob.glob(os.path.join(src,"case_*.json"))):
           f"**Solution:** {sus[s['who']]['name']} · {next(m['label'] for m in c['methods'] if m['id']==s['how'])} · {next(m['label'] for m in c['motives'] if m['id']==s['why'])}", "", s["explanation"], "",
           "**Contradictions the board will flag**", "", "| Items | Kind | Note |", "|---|---|---|"]
     for p in c["contradictions"]: L.append(f"| {p['a']} ↔ {p['b']} | {p['kind']} | {p['note']} |")
-    L += ["", "**Key links (score bonus)**", ""] + [f"- {p['a']} ({ev[p['a']]['title']}) —{p['type']}→ {p['b']} ({ev[p['b']]['title']})" for p in c["key_links"]]
+    L += ["", "**Key links (score bonus)**", ""] + [f"- **{p.get('answers', '?').upper()}:** {p['a']} ({ev[p['a']]['title']}, {ROLES[ev[p['a']]['role']]}) —{p['type']}→ {p['b']} ({ev[p['b']]['title']}, {ROLES[ev[p['b']]['role']]})" for p in c["key_links"]]
     L += ["", "**Designed handoffs (information that only makes sense when two roles talk)**", ""] + [f"- {ROLES[h['from']]} → {ROLES[h['to']]}: {h['clue']}" for h in c["handoffs"]]
     open(os.path.join(out, os.path.basename(f).replace(".json",".md")),"w").write("\n".join(L)+"\n")
 print("\n".join(errs) if errs else "ALL CASES VALID")

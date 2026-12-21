@@ -72,9 +72,9 @@
     { "a": "E12", "b": "E13", "kind": "witness_conflict", "note": "Witnesses disagree. The phone log settles it: Pemberton is right, the DJ is wrong." }
   ],
   "key_links": [
-    { "a": "E08", "b": "E01", "type": "supports" },
-    { "a": "E07", "b": "E05", "type": "supports" },
-    { "a": "E04", "b": "E11", "type": "supports" }
+    { "a": "E08", "b": "E01", "type": "supports", "answers": "who" },
+    { "a": "E14", "b": "E04", "type": "supports", "answers": "how" },
+    { "a": "E07", "b": "E01", "type": "linked", "answers": "why" }
   ],
   "handoffs": [
     { "from": "intel", "to": "field", "clue": "The yacht log points at an old harbor statement in the Archive; it lands with the Field." },

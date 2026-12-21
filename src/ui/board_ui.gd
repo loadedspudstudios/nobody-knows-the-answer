@@ -132,6 +132,7 @@ func _me() -> Player:
 
 
 func _set_modal(on: bool) -> void:
+	Activity.report(self, "board", on)  # P14-01
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if on else Input.MOUSE_MODE_CAPTURED
 	var p := _me()
 	if p:

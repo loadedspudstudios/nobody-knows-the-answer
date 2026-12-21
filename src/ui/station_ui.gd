@@ -20,6 +20,9 @@ var _dig: Dictionary = {}  # P3B: the minigame open in the viewer
 var _dig_lock_label: Label
 var _dust: Dictionary = {}  # dig_id -> 0..1 dusting progress (lift)
 var _enhance: Dictionary = {}  # dig_id -> {"index": int, "step": int}
+var _inbox_btn: Button  # P14-02/03: leads + request slips
+var _last_item: Dictionary = {}  # the last evidence item viewed (a slip answer prints it)
+var _compose: Dictionary = {}  # P14-03 slip being written: {to, kind, subject, board}
 const ACTION_VERB: Dictionary = {
 	"interview": "Ask", "reinterview": "Ask", "warrant": "Request", "lift": "Use", "hotspot": "Inspect",
 	"labtest": "Run", "crossref": "Compare", "money": "Follow", "phone": "Dial", "enhance": "Enhance", "travel": "Check",
@@ -28,6 +31,10 @@ const ACTION_VERB: Dictionary = {
 
 func _inv() -> Investigation:
 	return get_parent().get_node("Investigation") as Investigation
+
+
+func _leads() -> Leads:
+	return get_parent().get_node_or_null("Leads") as Leads
 
 
 func _ready() -> void:
@@ -46,6 +53,12 @@ func _ready() -> void:
 	inv.dig_result.connect(func(_d: String, _i: int, _r: String) -> void: if not _dig.is_empty(): _refresh_viewer())
 	inv.digs_changed.connect(func() -> void: if _panel.visible: _show_tool(_tool, _dig.get("id", "")))
 	inv.accusation_options_changed.connect(func() -> void: if _tool == "accusation": _refresh_viewer())
+	var leads := _leads()
+	if leads:
+		leads.changed.connect(func() -> void:
+			_refresh_inbox_btn()
+			if _tool == "inbox":
+				_refresh_viewer())
 	Session.state_changed.connect(func(n: Session.State, _o: Session.State) -> void:
 		if n != Session.State.INVESTIGATION:
 			close())
@@ -76,6 +89,12 @@ func open(r: String) -> void:
 		b.pressed.connect(_show_tool.bind(t[0]))
 		b.set_meta("tool", t[0])
 		_tabs.add_child(b)
+	# P14-02/03: leads and request slips sit in their own row under the three tools.
+	var work := UiKit.hbox(root, 8)
+	_inbox_btn = UiKit.button("", _show_tool.bind("inbox"), work)
+	_inbox_btn.custom_minimum_size = Vector2(300, 34)
+	UiKit.button("✉ Send a request slip", _show_tool.bind("compose"), work).custom_minimum_size = Vector2(240, 34)
+	_refresh_inbox_btn()
 	var body := UiKit.hbox(root, 14)
 	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	var list_scroll := ScrollContainer.new()
@@ -106,6 +125,7 @@ func close() -> void:
 
 
 func _set_modal(on: bool) -> void:
+	Activity.report(self, "station", on)  # P14-01
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if on else Input.MOUSE_MODE_CAPTURED
 	var p := Player.find(get_tree(), multiplayer.get_unique_id())
 	if p:
@@ -139,7 +159,9 @@ func _show_tool(tool: String, keep_dig: String = "") -> void:
 		(b as Button).button_pressed = b.get_meta("tool") == tool
 	for c: Node in _list.get_children():
 		c.queue_free()
-	if tool == "theory" or tool == "accusation":
+	if tool == "inbox" or tool == "compose":
+		UiKit.label("Leads point at something that can change the board. Request slips are questions from teammates." if tool == "inbox" else "Ask another station a question. Works without a microphone.", 16, UiKit.INK, _list)
+	elif tool == "theory" or tool == "accusation":
 		UiKit.label("Pick one answer in each row, then hold the button. Everyone sees FINAL ANSWER? while you hold." if tool == "accusation" else "Write a theory. Theory cards print free.", 16, UiKit.INK, _list)
 	else:
 		var items := _items(tool)
@@ -192,6 +214,12 @@ func _refresh_viewer() -> void:
 		return
 	_clear_viewer()
 	match _tool:
+		"inbox":
+			_view_inbox()
+			return
+		"compose":
+			_view_compose()
+			return
 		"theory":
 			_view_theory()
 			return
@@ -207,6 +235,7 @@ func _refresh_viewer() -> void:
 	for e: Dictionary in _inv().evidence:
 		if e["id"] == _item["id"]:
 			_item = e
+	_last_item = _item
 	UiKit.label(str(_item["title"]), 26, UiKit.INK, _viewer)
 	if _item.has("timestamp"):
 		UiKit.label("Time: %s" % _item["timestamp"], 16, Color(0.6, 0.2, 0.2), _viewer)
@@ -523,3 +552,129 @@ func _dig_lift(g: Dictionary, usable: Callable) -> void:
 
 func debug_dust(dig_id: String) -> void:
 	_dust[dig_id] = 1.0
+
+
+# --- P14-02/03: leads and request slips ------------------------------------------------------
+
+func _refresh_inbox_btn() -> void:
+	if _inbox_btn == null or not is_instance_valid(_inbox_btn):
+		return
+	var l := _leads()
+	var leads := l.my_leads.size() if l else 0
+	var slips := l.my_slips.size() if l else 0
+	_inbox_btn.text = "🔎 Leads %d · 📨 Slips %d" % [leads, slips]
+	_inbox_btn.add_theme_color_override("font_color", Color(0.7, 0.15, 0.1) if slips > 0 else UiKit.INK)
+
+
+func _view_inbox() -> void:
+	var l := _leads()
+	if l == null:
+		return
+	UiKit.label("REQUEST SLIPS", 24, UiKit.INK, _viewer)
+	if l.my_slips.is_empty():
+		UiKit.label("No slips waiting.", 16, Color(0.35, 0.35, 0.4), _viewer)
+	for s: Dictionary in l.my_slips:
+		var card := UiKit.panel(Color(1.0, 0.97, 0.85), UiKit.INK, 2)
+		_viewer.add_child(card)
+		var v := UiKit.vbox(card, 6)
+		UiKit.label("To the %s, from %s (%s)" % [Roles.NAMES[s["to_role"]], s["from"], s["from_role"]], 15, Color(0.4, 0.4, 0.45), v)
+		UiKit.label("%s  Subject: %s" % [Leads.KINDS[int(s["kind"])], s["subject"]], 19, UiKit.INK, v).custom_minimum_size = Vector2(660, 0)
+		var row := UiKit.hbox(v, 8)
+		var sid: String = s["id"]
+		var answer: Dictionary = _last_item if not _last_item.is_empty() and _last_item.get("role", "") == s["to_role"] else {}
+		if answer.is_empty():
+			UiKit.label("(Open the item you want to send in your tools, then come back to print it.)", 14, Color(0.35, 0.35, 0.4), v)
+		else:
+			var eid: String = answer["id"]
+			var pb := UiKit.button("Print '%s' (1 sheet)" % str(answer["title"]).left(28), func() -> void: l.request_answer.rpc_id(1, sid, eid), row)
+			pb.disabled = int(_inv().paper.get(s["to_role"], 0)) <= 0
+		UiKit.button("Tick: nothing here (free)", func() -> void: l.request_answer.rpc_id(1, sid, ""), row)
+	UiKit.label("LEADS", 24, UiKit.INK, _viewer)
+	if l.my_leads.is_empty():
+		UiKit.label("No leads right now. If you run out of things to do, one turns up here.", 16, Color(0.35, 0.35, 0.4), _viewer)
+	for ld: Dictionary in l.my_leads:
+		var row := UiKit.hbox(_viewer, 8)
+		var t := UiKit.label("• " + str(ld["text"]), 17, UiKit.INK, row)
+		t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		t.custom_minimum_size = Vector2(500, 0)
+		var lid: String = ld["id"]
+		if str(ld["tool"]) != "":
+			UiKit.button("Go", _go_lead.bind(ld), row).custom_minimum_size = Vector2(60, 34)
+		UiKit.button("Dismiss", func() -> void: l.request_dismiss.rpc_id(1, lid), row).custom_minimum_size = Vector2(90, 34)
+
+
+func _go_lead(ld: Dictionary) -> void:
+	var tool := str(ld["tool"])
+	var has := false
+	for t: Array in Roles.TOOLS[role]:
+		has = has or t[0] == tool
+	if not has:
+		for r: String in _director_roles():
+			for t: Array in Roles.TOOLS[r]:
+				if t[0] == tool:
+					open(r)  # the lead is for your other station (combined roles)
+	_show_tool(tool, str(ld.get("dig", "")))
+	if str(ld.get("eid", "")) != "":
+		for e: Dictionary in _inv().evidence:
+			if e["id"] == ld["eid"]:
+				_item = e
+				_dig = {}
+				_refresh_viewer()
+
+
+func _director_roles() -> Array:
+	var d := get_parent().get_node_or_null("Director") as Director
+	return d.my_roles() if d else []
+
+
+func _view_compose() -> void:
+	var l := _leads()
+	if l == null:
+		return
+	UiKit.label("REQUEST SLIP", 24, UiKit.INK, _viewer)
+	var targets := l.slip_targets(multiplayer.get_unique_id())
+	if targets.is_empty():
+		UiKit.label("Nobody else holds a station right now.", 16, UiKit.INK, _viewer)
+		return
+	UiKit.label("To which station?", 18, UiKit.INK, _viewer)
+	var r1 := UiKit.hbox(_viewer, 8)
+	for r: String in targets:
+		_choice(r1, Roles.NAMES[r], _compose.get("to", "") == r, func() -> void: _compose["to"] = r)
+	UiKit.label("What do you want to know?", 18, UiKit.INK, _viewer)
+	var r2 := UiKit.hbox(_viewer, 8)
+	for i: int in Leads.KINDS.size():
+		_choice(r2, Leads.KINDS[i], int(_compose.get("kind", -1)) == i, func() -> void: _compose["kind"] = i)
+	var use_board: bool = _compose.get("board", false)
+	var head := UiKit.hbox(_viewer, 8)
+	UiKit.label("About whom?" if not use_board else "About which board item?", 18, UiKit.INK, head)
+	UiKit.button("Use a board item instead" if not use_board else "Use a suspect instead", func() -> void:
+		_compose["board"] = not use_board
+		_compose.erase("subject")
+		_refresh_viewer(), head).custom_minimum_size = Vector2(240, 30)
+	var r3 := UiKit.hbox(_viewer, 8)
+	var subjects := l.subject_options(use_board)
+	if subjects.is_empty():
+		UiKit.label("Nothing pinned on the board yet.", 15, Color(0.35, 0.35, 0.4), r3)
+	for pair: Array in subjects:
+		_choice(r3, str(pair[1]).left(26), _compose.get("subject", "") == pair[0], func() -> void: _compose["subject"] = pair[0])
+	var ready: bool = _compose.get("to", "") in targets and int(_compose.get("kind", -1)) >= 0 and _compose.get("subject", "") != ""
+	var send := UiKit.button("Send the slip", func() -> void:
+		l.request_slip.rpc_id(1, str(_compose["to"]), int(_compose["kind"]), str(_compose["subject"]))
+		_compose = {}
+		_refresh_viewer(), _viewer)
+	send.custom_minimum_size = Vector2(240, 44)
+	send.disabled = not ready
+
+
+func _choice(row: HBoxContainer, text: String, on: bool, cb: Callable) -> void:
+	var b := Button.new()
+	b.text = text
+	b.toggle_mode = true
+	b.button_pressed = on
+	b.custom_minimum_size = Vector2(220, 40)
+	b.clip_text = true
+	b.tooltip_text = text
+	b.pressed.connect(func() -> void:
+		cb.call()
+		_refresh_viewer())
+	row.add_child(b)

@@ -348,7 +348,7 @@ func _investigation() -> Investigation:
 
 func _to_investigation() -> void:
 	Session.request_state(Session.State.INVESTIGATION)
-	_case_seconds = float(_t["investigation"]) if float(_t["investigation"]) > 0.0 else float(_current["timer_seconds"])
+	_case_seconds = float(_t["investigation"]) if float(_t["investigation"]) > 0.0 else float(_current["timer_seconds"]) * Roles.timer_scale(roles.size())
 	_deadline_ms = Time.get_ticks_msec() + int(_case_seconds * 1000)
 	_investigation().host_begin(_current, roles, _on_accusation)
 	var iv := get_parent().get_node_or_null("Interrogation") as Interrogation
@@ -363,9 +363,15 @@ func _to_investigation() -> void:
 	var archive := get_parent().get_node_or_null("Archive") as Archive
 	if archive:
 		archive.host_begin(_current)  # P13: and which box holds the Archive file
+	var act := get_parent().get_node_or_null("Activity") as Activity
+	if act:
+		act.host_begin(_current, roles)  # P14-01
+	var leads := get_parent().get_node_or_null("Leads") as Leads
+	if leads:
+		leads.host_begin(_current)  # P14-02/03
 	var dist := distractions()
 	if dist:
-		dist.host_begin(float(_current["timer_seconds"]) if float(_t["investigation"]) <= 0.0 else _case_seconds)
+		dist.host_begin(_case_seconds)
 	_c_investigation.rpc(_case_seconds)
 
 
@@ -383,6 +389,12 @@ func _finish_case(solved: bool, reason: String, correct: Dictionary, chosen: Dic
 		team.append(Net.display_name(p))
 	var left := maxf(0.0, (_deadline_ms - Time.get_ticks_msec()) / 1000.0)
 	var parts := _investigation().score(solved, left, _case_seconds)
+	var act := get_parent().get_node_or_null("Activity") as Activity
+	if act:
+		act.host_end(solved)  # P14-01: busy % per role for the playtest log
+	var assist := get_parent().get_node_or_null("Assist") as Assist
+	if assist:
+		assist.host_clear()
 	var score: int = parts["total"]
 	var rep: int = score / 10
 	var gold := solved and score >= 90
@@ -417,6 +429,9 @@ func _to_lobby() -> void:
 	var archive := get_parent().get_node_or_null("Archive") as Archive
 	if archive:
 		archive.host_end()
+	var leads := get_parent().get_node_or_null("Leads") as Leads
+	if leads:
+		leads.host_end()
 	var board := _investigation().board_node()
 	if board:
 		board.host_lobby()

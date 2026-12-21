@@ -290,9 +290,9 @@ Percy owed $1.8M to Lucky Seven Lending. He left a note luring Reginald to the b
 
 **Key links (score bonus)**
 
-- E08 (Prints on note found in Reginald's coat) —supports→ E01 (Statement: Percy Vanderhoff)
-- E07 (Overdue notice: Lucky Seven Lending) —supports→ E05 (Ransom email)
-- E04 (Boathouse sensors and yacht GPS) —supports→ E11 (Lab: sand from yacht deck)
+- **WHO:** E08 (Prints on note found in Reginald's coat, Forensic Analyst) —supports→ E01 (Statement: Percy Vanderhoff, Lead Investigator)
+- **HOW:** E14 (Witness: Tyler, valet, Field Investigator) —supports→ E04 (Boathouse sensors and yacht GPS, Intelligence Analyst)
+- **WHY:** E07 (Overdue notice: Lucky Seven Lending, Intelligence Analyst) —linked→ E01 (Statement: Percy Vanderhoff, Lead Investigator)
 
 **Designed handoffs (information that only makes sense when two roles talk)**
 

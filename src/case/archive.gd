@@ -177,6 +177,7 @@ func host_crank(peer: int, aisle: int) -> void:
 		return
 	if _active() and not host_viewer_ok(peer):
 		return
+	Activity.note(self, peer, "room")
 	if aisle == open_aisle:
 		if _active():
 			_push(peer, false)
@@ -247,6 +248,7 @@ func host_pick(peer: int, aisle: int, shelf: int, box: int) -> void:
 		return
 	if Time.get_ticks_msec() < int(_lock_ms.get(peer, 0)):
 		return
+	Activity.note(self, peer, "room")
 	var boxes: Array = _ar["boxes"]
 	var code := str(boxes[box])
 	if AISLES[aisle] == str(_ar["aisle"]) and shelf == shelf_of(str(_ar["date"])) and code == str(_ar["box"]):
@@ -257,7 +259,7 @@ func host_pick(peer: int, aisle: int, shelf: int, box: int) -> void:
 		_c_box.rpc(false)
 	else:
 		picks_seen += 1
-		_lock_ms[peer] = Time.get_ticks_msec() + int(WRONG_LOCK_S * _director().lab_scale() * 1000)
+		_lock_ms[peer] = Time.get_ticks_msec() + int(WRONG_LOCK_S * _director().lab_scale() * Assist.factor(self, "archive") * 1000)  # P14-04
 		var h := absi(hash([_gag_seed, aisle, shelf, box]))
 		if h % 3 == 0:
 			gags_seen += 1

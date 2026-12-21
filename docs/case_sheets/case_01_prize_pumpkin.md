@@ -284,9 +284,9 @@ Marty Bloom returned on his vendor pass at 23:10, wheeled Big Bertha on his pie 
 
 **Key links (score bonus)**
 
-- E03 (Statement: Marty Bloom) —contradicts→ E04 (Fairground pass scanner log)
-- E08 (Print lifted from display podium rim) —supports→ E03 (Statement: Marty Bloom)
-- E09 (Dolly found behind the food court) —supports→ E10 (Lab: residue from pie stall floor)
+- **WHO:** E03 (Statement: Marty Bloom, Lead Investigator) —contradicts→ E04 (Fairground pass scanner log, Intelligence Analyst)
+- **HOW:** E12 (Scene photo: tracks in the mud, Field Investigator) —supports→ E09 (Dolly found behind the food court, Forensic Analyst)
+- **WHY:** E06 (Purchase records: Marty's Pie-Oneer Pies, Intelligence Analyst) —linked→ E13 (Fairgrounds map, Field Investigator)
 
 **Designed handoffs (information that only makes sense when two roles talk)**
 

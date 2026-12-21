@@ -118,6 +118,7 @@ func request_reagents(order: Array) -> void:
 func host_microscope(peer: int, index: int) -> void:
 	if not _ready_for(peer, 0) or index < 0 or index > 2:
 		return
+	Activity.note(self, peer, "room")
 	if index == int(_lab["microscope"]["answer"]):
 		_advance("Match on the slide. Next: sweep the item under the UV lamp.")
 	else:
@@ -127,6 +128,7 @@ func host_microscope(peer: int, index: int) -> void:
 func host_uv(peer: int, index: int) -> void:
 	if not _ready_for(peer, 1) or index < 0 or index > 2:
 		return
+	Activity.note(self, peer, "room")
 	if index == int(_lab["uv"]["answer"]):
 		_advance("Good swab. Next: run the reagents in the right order.")
 	else:
@@ -136,6 +138,7 @@ func host_uv(peer: int, index: int) -> void:
 func host_reagents(peer: int, order: Array) -> void:
 	if not _ready_for(peer, 2) or order.size() != 3:
 		return
+	Activity.note(self, peer, "room")
 	var want: Array = _lab["reagents"]["order"]
 	var ok := true
 	for i: int in 3:
@@ -163,7 +166,7 @@ func _advance(line: String) -> void:
 
 
 func _fail(seconds: float, line: String, foam: bool) -> void:
-	_lock_ms = Time.get_ticks_msec() + int(seconds * _director().lab_scale() * 1000)
+	_lock_ms = Time.get_ticks_msec() + int(seconds * _director().lab_scale() * Assist.factor(self, "lab") * 1000)  # P14-04
 	_last = line
 	if foam:
 		_c_foam.rpc()

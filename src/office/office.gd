@@ -66,6 +66,19 @@ func _ready() -> void:
 	var archive_ui := ArchiveUI.new()
 	archive_ui.name = "ArchiveUI"
 	add_child(archive_ui)
+	# Phase 14: activity telemetry, follow-up leads + request slips, and assists (host logic, same names on every peer).
+	var activity := Activity.new()
+	activity.name = "Activity"
+	add_child(activity)
+	var leads := Leads.new()
+	leads.name = "Leads"
+	add_child(leads)
+	var assist := Assist.new()
+	assist.name = "Assist"
+	add_child(assist)
+	var leads_ui := LeadsUI.new()
+	leads_ui.name = "LeadsUI"
+	add_child(leads_ui)
 	_build_environment()
 	_build_room()
 	_build_board_wall()
@@ -88,6 +101,9 @@ func _ready() -> void:
 	director.agency_changed.connect(_refresh_wall)
 	director.claims_changed.connect(_refresh_desks)
 	director.roles_changed.connect(_refresh_desks)
+	leads.lamps_changed.connect(func() -> void:
+		for d: RoleDesk in _desks:
+			d.refresh_lamp())
 	Net.roster_changed.connect(_refresh_desks)
 	var err := Net.start()
 	if err != OK:
