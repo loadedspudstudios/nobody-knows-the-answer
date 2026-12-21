@@ -155,11 +155,15 @@ func _update_visibility() -> void:
 
 func _build_shell() -> void:
 	var cx := HALF_WALL + DEPTH / 2
-	_solid("Floor", Vector3(DEPTH, 1.0, WIDTH + WALL_T * 2), Vector3(cx, -0.5, 0), floor_material())
+	# P13: the Archive shares the CCTV room's wall, so its floor and far wall stop at that wall instead of
+	# overlapping the CCTV room's own (coplanar faces z-fight).
+	var zlo := -WIDTH / 2 - WALL_T if id != "archive" else _minus_z_face()
+	var zhi := WIDTH / 2 + WALL_T
+	_solid("Floor", Vector3(DEPTH, 1.0, zhi - zlo), Vector3(cx, -0.5, (zlo + zhi) / 2), floor_material())
 	_solid("Ceiling", Vector3(DEPTH, 0.1, WIDTH), Vector3(cx, H + 0.05, 0), Palette.mat("ceiling"), false)
 	# Far wall and the two side walls, two-tone like the references.
 	var far_x := HALF_WALL + DEPTH + HALF_WALL
-	_two_tone("FarWall", Vector3(WALL_T, 0, WIDTH + WALL_T * 2), Vector3(far_x, 0, 0))
+	_two_tone("FarWall", Vector3(WALL_T, 0, zhi - zlo), Vector3(far_x, 0, (zlo + zhi) / 2))
 	for s: float in [-1.0, 1.0]:
 		if s < 0.0 and id == "archive":
 			continue  # P13: the CCTV room's +Z wall is this room's -Z wall (the doors are only 5 m apart)
@@ -914,7 +918,7 @@ func _build_archive() -> void:
 			head.pixel_size = 0.0035
 			head.modulate = Palette.COLORS["charcoal"]
 			head.outline_size = 0
-			head.position = Vector3(-0.2, 2.56, side * (CAR_D / 2 - 0.008))
+			head.position = Vector3(-0.2, 2.56, side * (CAR_D / 2 + 0.002))  # 1 cm proud of the plate
 			head.rotation.y = 0.0 if side > 0.0 else PI
 			c.add_child(head)
 			var plate := _mesh(Vector3(1.6, 0.17, 0.01), Vector3(-0.2, 2.56, side * (CAR_D / 2 - 0.014)), Palette.mat("offwhite"))
