@@ -189,6 +189,10 @@ Professor Edmund Shaw, maritime historian, was found dead at the bottom of the l
   Vivian never left the dance floor. She did the worm at 9:45. Twice. Nobody could look away.
 - **[E24] Witness follow-up: Omar, gala bartender** · 21:40 · *hidden until unlocked by D12#1*  
   After the professor came down, around 9:40, the director went up the staff corridor. She had a key ring the size of a donut. She came back without her shrimp.
+- **[E32] Witness: Captain Hal, retired keeper** · 21:40  
+  Nobody went up that lighthouse after the professor came down. I watched that door from the bar like a hawk, half nine till ten.
+- **[E33] Witness follow-up: Captain Hal** · *hidden until unlocked by D15#2*  
+  Like a hawk. A hawk that dozes. The gala punch is very strong. Also my stool faced the ballroom, not the door. I watch doors with my ears, mostly.
 
 **Scene Photos**
 
@@ -219,6 +223,11 @@ Professor Edmund Shaw, maritime historian, was found dead at the bottom of the l
   - Director's Office → lighthouse door: "Walk 2 min down the staff corridor."  
   - Ballroom → lighthouse door: "Walk 4 min, past the gallery and the bar."  
   - Lighthouse top → foot of the stairs: "Walk 1 min. Falling is faster. Not recommended."  
+- **[D15] Re-interview: Captain Hal, retired keeper** (reinterview, Witness Statements)  
+  _The Captain has one more sea story in him. Steer it._  
+  - Ever seen a ghost in the lighthouse? (locks 20s): "Twice. Both times it was a seagull."  
+  - Which way was your stool facing? ✔ → E33: "Facing? Well now..."  
+  - Did you know Edmund? (locks 20s): "Good man. Terrible at knots."  
 
 ## Interrogation Room (Lead interviews 1 of 3 suspects; observer behind the glass sees the tells)
 
@@ -288,6 +297,22 @@ Shaw discovered the museum's famous Captain's Compass was a replica. Nadia had s
 | E01 ↔ E04 | lie | Nadia says she never went near the lighthouse; her master key opened it at 21:41. |
 | E02 ↔ E04 | red_herring | Felix lied: he did go up, at 21:28, because of the note. He left at 21:33, before the time of death. |
 | E11 ↔ E08 | forgery | The 'F.M.' note was printed in the director's office at 20:55. |
+
+**Same Event, Two Views (host only; strung together they flag ?!)**
+
+- **V1: Did Felix go up the lighthouse?** E02 (Statement: Felix Moreau, Lead Investigator) vs E13 (Witness: Omar, gala bartender, Field Investigator): **E13 is right**, explained by E26 (Interview: Felix Moreau (rattled)). Felix says he never went near it; the bartender saw him go up at 9:30 and come down five minutes later. Felix's interview admits it.
+- **V2: Did anyone go up the lighthouse after Felix came down?** E32 (Witness: Captain Hal, retired keeper, Field Investigator) vs E04 (Lighthouse door log, Intelligence Analyst): **E04 is right**, explained by E33 (Witness follow-up: Captain Hal). Captain Hal dozed off facing the ballroom; the door log shows the director's master key going in at 21:41.
+
+**Unreliable witnesses**
+
+- E32 (Witness: Captain Hal, retired keeper): tell E33 via D15 (asleep_wrong_way). Captain Hal dozed off on punch with his back to the door.
+
+**Doubtful mark → verification lead**
+
+- E32 (Witness: Captain Hal, retired keeper) → Field Investigator: Re-interview Captain Hal (Witness Statements).
+- E04 (Lighthouse door log) → Intelligence Analyst: Re-check the lighthouse door log (Camera and Keycard Logs).
+- E02 (Statement: Felix Moreau) → Intelligence Analyst: Check the lighthouse door log for guest passes (Camera and Keycard Logs).
+- E13 (Witness: Omar, gala bartender) → Lead Investigator: Ask Felix about the lighthouse (Suspect Files).
 
 **Key links (score bonus)**
 

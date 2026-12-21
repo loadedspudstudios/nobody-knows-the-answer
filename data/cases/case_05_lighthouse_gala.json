@@ -65,7 +65,9 @@
     { "id": "E28", "role": "forensic", "tool": "lab_request", "kind": "record", "title": "Lab sequence: telescope grip", "hidden": true, "body": "Under the end cap, the wiped grip still holds hand lotion, 'Sea Breeze', which the museum only stocks in the staff room. Staff who can open the display case: one." },
     { "id": "E29", "role": "intel", "tool": "access_logs", "kind": "record", "title": "CCTV: two Nadias at 21:42", "hidden": true, "body": "At 21:42 Nadia is posing by the compass display on CAM 02 and unlocking the lighthouse door on CAM 03. The one in the gallery is the museum's brand-new wax figure of its director, unveiled at 21:38. The wax one doesn't have a master key.", "timestamp": "21:42" },
     { "id": "E30", "role": "intel", "tool": "money_records", "kind": "record", "title": "Locker: courier receipt", "hidden": true, "body": "Bagged in the CCTV evidence locker (gala coat check): a courier receipt. 'From: N. Okafor. To: Meridian Antiquities. Contents: 1 compass, antique (VERY real). Insured for $220,000.'" },
-    { "id": "E31", "role": "intel", "tool": "money_records", "kind": "record", "title": "Archive: Captain's Compass ledger", "hidden": true, "body": "Acquisitions ledger, Captain's Compass. Filed 5 Jan last year: 'Sent out for cleaning. Authorised: N. Okafor.' Returned six weeks later. No cleaning invoice, no conservator named. The maker's mark photo in this file doesn't match the compass in the case today." }
+    { "id": "E31", "role": "intel", "tool": "money_records", "kind": "record", "title": "Archive: Captain's Compass ledger", "hidden": true, "body": "Acquisitions ledger, Captain's Compass. Filed 5 Jan last year: 'Sent out for cleaning. Authorised: N. Okafor.' Returned six weeks later. No cleaning invoice, no conservator named. The maker's mark photo in this file doesn't match the compass in the case today." },
+    { "id": "E32", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness: Captain Hal, retired keeper", "body": "Nobody went up that lighthouse after the professor came down. I watched that door from the bar like a hawk, half nine till ten.", "timestamp": "21:40" },
+    { "id": "E33", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness follow-up: Captain Hal", "hidden": true, "body": "Like a hawk. A hawk that dozes. The gala punch is very strong. Also my stool faced the ballroom, not the door. I watch doors with my ears, mostly." }
   ],
   "contradictions": [
     { "a": "E01", "b": "E05", "kind": "lie", "note": "Nadia says she was on a long call; her phone log shows no calls." },
@@ -173,8 +175,27 @@
         { "label": "Director's Office → lighthouse door", "reply": "Walk 2 min down the staff corridor." },
         { "label": "Ballroom → lighthouse door", "reply": "Walk 4 min, past the gallery and the bar." },
         { "label": "Lighthouse top → foot of the stairs", "reply": "Walk 1 min. Falling is faster. Not recommended." }
+      ] },
+    { "id": "D15", "role": "field", "tool": "witness_statements", "action": "reinterview", "title": "Re-interview: Captain Hal, retired keeper", "prompt": "The Captain has one more sea story in him. Steer it.",
+      "options": [
+        { "label": "Ever seen a ghost in the lighthouse?", "reply": "Twice. Both times it was a seagull.", "retry_s": 20 },
+        { "label": "Which way was your stool facing?", "reply": "Facing? Well now...", "unlocks": "E33" },
+        { "label": "Did you know Edmund?", "reply": "Good man. Terrible at knots.", "retry_s": 20 }
       ] }
   ],
+  "two_views": [
+    { "id": "V1", "event": "Did Felix go up the lighthouse?", "a": "E02", "b": "E13", "true": "b", "explains": "E26", "note": "Felix says he never went near it; the bartender saw him go up at 9:30 and come down five minutes later. Felix's interview admits it." },
+    { "id": "V2", "event": "Did anyone go up the lighthouse after Felix came down?", "a": "E32", "b": "E04", "true": "b", "explains": "E33", "note": "Captain Hal dozed off facing the ballroom; the door log shows the director's master key going in at 21:41." }
+  ],
+  "witness_tells": [
+    { "witness": "E32", "tell": "E33", "dig": "D15", "kind": "asleep_wrong_way", "note": "Captain Hal dozed off on punch with his back to the door." }
+  ],
+  "verifies": {
+    "E32": {"role": "field", "tool": "witness_statements", "text": "Re-interview Captain Hal (Witness Statements)."},
+    "E04": {"role": "intel", "tool": "access_logs", "text": "Re-check the lighthouse door log (Camera and Keycard Logs)."},
+    "E02": {"role": "intel", "tool": "access_logs", "text": "Check the lighthouse door log for guest passes (Camera and Keycard Logs)."},
+    "E13": {"role": "lead", "tool": "suspect_files", "text": "Ask Felix about the lighthouse (Suspect Files)."}
+  },
   "rooms": ["interrogation", "forensics", "cctv", "archive"],
   "interrogation": {
     "questions": [

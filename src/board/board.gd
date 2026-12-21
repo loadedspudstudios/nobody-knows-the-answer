@@ -21,9 +21,22 @@ const MAX_NOTE_CHARS: int = 60
 const MAX_ITEMS: int = 80
 const STRING_TYPES: Array[String] = ["supports", "contradicts", "linked"]
 const STRING_LABELS: Dictionary = {"supports": "Supports", "contradicts": "Contradicts", "linked": "Linked"}
+## P15-08: Okabe-Ito colour-blind-safe colours, and every type also has its own pattern (solid, zig-zag,
+## dashed) and a glyph on its tag, so colour is never the only cue.
 const STRING_COLORS: Dictionary = {
-	"supports": Color(0.82, 0.12, 0.12), "contradicts": Color(0.15, 0.35, 0.9), "linked": Color(0.95, 0.95, 0.92),
+	"supports": Color(0.84, 0.37, 0.0), "contradicts": Color(0.0, 0.45, 0.7), "linked": Color(0.95, 0.95, 0.92),
 }
+const STRING_GLYPH: Dictionary = {"supports": "+", "contradicts": "vs", "linked": "="}
+const DISPROVEN_GREY: Color = Color(0.45, 0.45, 0.45)
+## P15-02: evidence marks (Rule of Three). Unmarked means nobody has checked it yet.
+const MARKS: Array[String] = ["verified", "doubtful", "disproven"]
+const MARK_TEXT: Dictionary = {"verified": "✔ VERIFIED", "doubtful": "? DOUBTFUL", "disproven": "✖ DISPROVEN"}
+const MARK_COLORS: Dictionary = {"verified": Color(0.0, 0.62, 0.45), "doubtful": Color(0.9, 0.6, 0.0), "disproven": Color(0.8, 0.1, 0.1)}
+## P15-03: the WHO / HOW / WHY theory slots along the bottom of the EVIDENCE zone (board space).
+const SLOTS: Array[String] = ["who", "how", "why"]
+const SLOT_SIZE: Vector2 = Vector2(1.06, 0.5)
+const SLOT_Y: float = -0.82
+const HISTORY_MAX: int = 8
 const STAMPS: Array[String] = ["open", "supported", "disproven"]
 const STAMP_TEXT: Dictionary = {"open": "OPEN", "supported": "SUPPORTED", "disproven": "DISPROVEN"}
 const TIMELINE_X: float = 1.67  # the right third of the board is the Timeline zone
@@ -31,9 +44,12 @@ const RULER_Y: float = -0.95
 const REACH: float = 9.0  # how far from the board (beyond its half-width) a player may stand and still work on it
 
 # --- replicated state (same on every peer) ---
-var items: Dictionary = {}  # iid -> {"d": sheet data, "p": Vector2, "by": peer, "st": stamp}
-var strings: Dictionary = {}  # sid -> {"a": iid, "b": iid, "t": type, "flag": bool}
-var notes: Dictionary = {}  # nid -> {"on": iid | sid | "", "p": Vector2, "text": String, "by": peer}
+## P15-01: everything also carries "nm" (the submitter's name) and "c" (their cursor colour index), stored at
+## creation so the tag survives the player leaving. P15-02: items carry "mk" (mark), "mby" + "mc" (who stamped it).
+var items: Dictionary = {}  # iid -> {"d": sheet data, "p": Vector2, "by": peer, "st": stamp, "nm", "c", "mk", "mby", "mc"}
+var strings: Dictionary = {}  # sid -> {"a": iid, "b": iid, "t": type, "flag": bool, "by", "nm", "c"}
+var notes: Dictionary = {}  # nid -> {"on": iid | sid | "", "p": Vector2, "text": String, "by": peer, "nm", "c"}
+var history: Array = []  # P15-07: [{"t": "Bob pinned 'Pass log'", "c": colour index}], newest last
 var cursors: Dictionary = {}  # peer -> Vector2 (only peers in close-up)
 var timeline: Dictionary = {}  # {"start": "HH:MM", "end": "HH:MM"} for the ruler, empty in the lobby
 var doodle: bool = true  # lobby mode: free notes and string, wiped when a case starts
@@ -41,6 +57,9 @@ var doodle: bool = true  # lobby mode: free notes and string, wiped when a case 
 # --- host only ---
 var _next: int = 1
 var _case: Dictionary = {}
+var _undo: Dictionary = {}  # P15-07: peer -> their last undoable action
+var _drag_from: Dictionary = {}  # peer -> {"iid", "p"} where their current drag started
+var _verify_sent: Dictionary = {}  # P15-02: eid -> true once a Doubtful mark has asked for a check
 
 # --- visuals ---
 var _root: Node3D
@@ -48,6 +67,7 @@ var _visuals: Dictionary = {}  # id -> Node3D
 var _cursor_nodes: Dictionary = {}
 var _ruler_labels: Array[Label3D] = []
 var _clearing: bool = false
+var _highlight: Node3D = null  # P15-08: "find on board" marker
 
 
 func _ready() -> void:
@@ -56,6 +76,7 @@ func _ready() -> void:
 	_root.name = "Pins"
 	_root.position = Vector3(0, 0, DEPTH / 2 + 0.004)
 	add_child(_root)
+	_build_slots()
 	if multiplayer.has_multiplayer_peer() and multiplayer.is_server():
 		Net.player_added.connect(func(peer: int) -> void:
 			if peer != 1:
@@ -210,6 +231,10 @@ func _reset_state() -> void:
 	items = {}
 	strings = {}
 	notes = {}
+	history = []
+	_undo = {}
+	_drag_from = {}
+	_verify_sent = {}
 	_next = 1
 
 
@@ -217,7 +242,7 @@ func _state_for(peer: int) -> Dictionary:
 	## P5-09: office ghosts see an empty board (pinned sheets are evidence).
 	var d := _director()
 	if d and d.is_ghost(peer):
-		return {"items": {}, "strings": {}, "notes": {}, "timeline": {}, "doodle": false}
+		return {"items": {}, "strings": {}, "notes": {}, "timeline": {}, "doodle": false, "history": []}
 	return _state()
 
 
@@ -232,7 +257,7 @@ func _bcast(method: StringName, args: Array) -> void:
 
 
 func _state() -> Dictionary:
-	return {"items": items, "strings": strings, "notes": notes, "timeline": timeline, "doodle": doodle}
+	return {"items": items, "strings": strings, "notes": notes, "timeline": timeline, "doodle": doodle, "history": history}
 
 
 func _id(prefix: String) -> String:
@@ -287,12 +312,16 @@ func host_pin(peer: int, sheet_name: String, p: Vector2) -> String:
 	sheet.holder_id = 0
 	sheet.queue_free()
 	Activity.note(self, peer, "pin")
-	return _add_item(peer, d, p)
+	var iid := _add_item(peer, d, p)
+	_remember(peer, {"k": "pin", "iid": iid})
+	_log(peer, "pinned '%s'" % _short(iid))
+	return iid
 
 
 func _add_item(peer: int, d: Dictionary, p: Vector2) -> String:
 	var iid := _id("i")
-	items[iid] = {"d": d, "p": _snap(d, clamp_to_board(p)), "by": peer, "st": "open" if str(d.get("kind", "")) == "theory" else ""}
+	items[iid] = {"d": d, "p": _snap(d, clamp_to_board(p)), "by": peer, "st": "open" if str(d.get("kind", "")) == "theory" else "",
+		"nm": Net.display_name(peer), "c": Net.color_index(peer), "mk": "", "mby": "", "mc": 0}
 	_bcast(&"_c_item", [iid, items[iid], true])
 	return iid
 
@@ -307,11 +336,19 @@ func host_move(peer: int, iid: String, p: Vector2, final: bool) -> bool:
 	if not _may_touch(peer) or not items.has(iid):
 		return false
 	var it: Dictionary = items[iid]
+	var drag: Dictionary = _drag_from.get(peer, {})
+	if drag.get("iid", "") != iid:
+		drag = {"iid": iid, "p": it["p"]}
+		_drag_from[peer] = drag
 	it["p"] = _snap(it["d"], clamp_to_board(p)) if final else clamp_to_board(p)
 	it["v"] = int(it.get("v", 0)) + 1  # version: a late unreliable move never undoes a newer one
 	if final:
 		_bcast(&"_c_move", [iid, it["p"], it["v"]])
 		Activity.note(self, peer, "arrange")
+		_drag_from.erase(peer)
+		_remember(peer, {"k": "move", "iid": iid, "from": drag["p"], "v": it["v"]})
+		var slot := slot_at(it["p"])
+		_log(peer, "moved '%s'%s" % [_short(iid), " into %s" % slot.to_upper() if slot != "" else ""])
 	else:
 		_bcast(&"_c_move_fast", [iid, it["p"], it["v"]])
 	return true
@@ -372,7 +409,9 @@ func host_unpin(peer: int, iid: String) -> bool:
 		var s := Sheet.find_last(get_tree())
 		if s:
 			s.holder_id = peer
+	_log(peer, "took down '%s'" % _short(iid))
 	_remove_item(iid)
+	_undo.erase(peer)  # the sheet is in their hands now; nothing to undo
 	return true
 
 
@@ -410,13 +449,18 @@ func host_string(peer: int, a: String, b: String, type: String) -> String:
 	for sid: String in strings:
 		var s: Dictionary = strings[sid]
 		if (s["a"] == a and s["b"] == b) or (s["a"] == b and s["b"] == a):
+			if s["t"] != type:
+				_remember(peer, {"k": "retype", "sid": sid, "old": s["t"], "new": type})
+				_log(peer, "changed a string to %s" % STRING_LABELS[type])
 			s["t"] = type  # re-stringing the same pair just changes its type
 			_bcast(&"_c_string", [sid, s])
 			return sid
 	var sid := _id("s")
 	Activity.note(self, peer, "string")
-	strings[sid] = {"a": a, "b": b, "t": type, "flag": _is_contradiction(a, b), "by": peer}
+	strings[sid] = {"a": a, "b": b, "t": type, "flag": _is_contradiction(a, b), "by": peer, "nm": Net.display_name(peer), "c": Net.color_index(peer)}
 	_bcast(&"_c_string", [sid, strings[sid]])
+	_remember(peer, {"k": "string", "sid": sid})
+	_log(peer, "ran %s string: '%s' to '%s'" % [STRING_LABELS[type].to_lower(), _short(a), _short(b)])
 	return sid
 
 
@@ -427,7 +471,8 @@ func _is_contradiction(a: String, b: String) -> bool:
 	var eb := str(items[b]["d"].get("eid", ""))
 	if ea == "" or eb == "":
 		return false
-	for pair: Dictionary in _case.get("contradictions", []):
+	# P15-04: Same Event, Two Views pairs flag like contradictions (still never saying which side is right).
+	for pair: Dictionary in _case.get("contradictions", []) + _case.get("two_views", []):
 		if (pair["a"] == ea and pair["b"] == eb) or (pair["a"] == eb and pair["b"] == ea):
 			return true
 	return false
@@ -435,8 +480,17 @@ func _is_contradiction(a: String, b: String) -> bool:
 
 @rpc("any_peer", "call_local", "reliable")
 func request_cut(sid: String) -> void:
-	if multiplayer.is_server() and _may_touch(_sender()) and strings.has(sid):
-		_remove_string(sid)
+	if multiplayer.is_server():
+		host_cut(_sender(), sid)
+
+
+func host_cut(peer: int, sid: String) -> bool:
+	if not _may_touch(peer) or not strings.has(sid):
+		return false
+	_remember(peer, {"k": "cut", "s": strings[sid].duplicate()})
+	_log(peer, "cut a string")
+	_remove_string(sid)
+	return true
 
 
 @rpc("any_peer", "call_local", "reliable")
@@ -452,25 +506,60 @@ func host_note(peer: int, on: String, p: Vector2, text: String) -> String:
 		return ""
 	Activity.note(self, peer, "note")
 	if on == "":
-		return _add_item(peer, {"title": "", "text": text, "kind": "note", "stamp": "", "eid": "", "role": ""}, p)
+		var iid := _add_item(peer, {"title": "", "text": text, "kind": "note", "stamp": "", "eid": "", "role": ""}, p)
+		_remember(peer, {"k": "pin", "iid": iid})
+		_log(peer, "stuck a note: \"%s\"" % text.left(24))
+		return iid
 	if not (items.has(on) or strings.has(on)):
 		return ""
 	for nid: String in notes:
 		if notes[nid]["on"] == on:  # one note per thing: writing again replaces it
+			_remember(peer, {"k": "noteedit", "nid": nid, "old": notes[nid]["text"], "new": text})
 			notes[nid]["text"] = text
+			notes[nid]["nm"] = Net.display_name(peer)
+			notes[nid]["c"] = Net.color_index(peer)
 			_bcast(&"_c_note", [nid, notes[nid]])
+			_log(peer, "rewrote a note: \"%s\"" % text.left(24))
 			return nid
 	var nid := _id("n")
-	notes[nid] = {"on": on, "p": p, "text": text, "by": peer}
+	notes[nid] = {"on": on, "p": p, "text": text, "by": peer, "nm": Net.display_name(peer), "c": Net.color_index(peer)}
 	_bcast(&"_c_note", [nid, notes[nid]])
+	_remember(peer, {"k": "note", "nid": nid})
+	_log(peer, "stuck a note: \"%s\"" % text.left(24))
 	return nid
 
 
 @rpc("any_peer", "call_local", "reliable")
+func request_post_note(text: String) -> void:
+	if multiplayer.is_server():
+		host_post_note(_sender(), text)
+
+
+func host_post_note(peer: int, text: String) -> String:
+	## P15-06: a pocket-notebook line goes up as an attributed sticky in a free spot of the EVIDENCE zone.
+	var spot := Vector2(-1.4, 0.62)
+	for i: int in 24:
+		var p := Vector2(-1.4 + (i % 8) * 0.4, 0.62 - (i / 8) * 0.3)
+		if item_at(p) == "":
+			spot = p
+			break
+	return host_note(peer, "", spot, text)
+
+
+@rpc("any_peer", "call_local", "reliable")
 func request_remove_note(nid: String) -> void:
-	if multiplayer.is_server() and _may_touch(_sender()) and notes.has(nid):
-		notes.erase(nid)
-		_bcast(&"_c_remove", ["note", nid])
+	if multiplayer.is_server():
+		host_remove_note(_sender(), nid)
+
+
+func host_remove_note(peer: int, nid: String) -> bool:
+	if not _may_touch(peer) or not notes.has(nid):
+		return false
+	_remember(peer, {"k": "unnote", "n": notes[nid].duplicate()})
+	_log(peer, "removed a note")
+	notes.erase(nid)
+	_bcast(&"_c_remove", ["note", nid])
+	return true
 
 
 @rpc("any_peer", "call_local", "reliable")
@@ -488,10 +577,217 @@ func host_stamp(peer: int, iid: String, status: String) -> bool:
 	var d := _director()
 	if d == null or not (Roles.LEAD in d.roles.get(peer, [])):
 		return false
+	_remember(peer, {"k": "stamp", "iid": iid, "old": items[iid]["st"], "new": status})
 	items[iid]["st"] = status
 	Activity.note(self, peer, "mark")
 	_bcast(&"_c_item", [iid, items[iid], false])
+	_log(peer, "stamped a theory %s" % STAMP_TEXT[status])
 	return true
+
+
+@rpc("any_peer", "call_local", "reliable")
+func request_mark(iid: String, mark: String) -> void:
+	if multiplayer.is_server():
+		host_mark(_sender(), iid, mark)
+
+
+func host_mark(peer: int, iid: String, mark: String) -> bool:
+	## P15-02: anyone on the case stamps evidence Verified / Doubtful / Disproven; the same stamp again (or "")
+	## takes it off. A Doubtful mark asks a role that can check the item for a verification job (once per item).
+	if not _may_touch(peer) or not items.has(iid) or not (mark in MARKS or mark == ""):
+		return false
+	var it: Dictionary = items[iid]
+	var eid := str(it["d"].get("eid", ""))
+	if eid == "" or str(it["d"].get("kind", "")) in ["theory", "note"]:
+		return false
+	if mark == str(it.get("mk", "")):
+		mark = ""
+	_remember(peer, {"k": "mark", "iid": iid, "old": [it.get("mk", ""), it.get("mby", ""), it.get("mc", 0)], "new": mark})
+	it["mk"] = mark
+	it["mby"] = Net.display_name(peer) if mark != "" else ""
+	it["mc"] = Net.color_index(peer) if mark != "" else 0
+	Activity.note(self, peer, "mark")
+	_bcast(&"_c_item", [iid, it, false])
+	_log(peer, ("marked '%s' %s" % [_short(iid), MARK_TEXT[mark].substr(2)]) if mark != "" else "took the mark off '%s'" % _short(iid))
+	if mark == "doubtful" and not _verify_sent.has(eid):
+		_verify_sent[eid] = _ask_to_verify(peer, it["d"])
+	return true
+
+
+func _ask_to_verify(marker: int, d: Dictionary) -> bool:
+	## The case's `verifies` entry names the role (and tool) that can check this item; by default its own role.
+	var eid := str(d.get("eid", ""))
+	var v: Dictionary = (_case.get("verifies", {}) as Dictionary).get(eid, {})
+	var e: Dictionary = {}
+	for x: Dictionary in _case.get("evidence", []):
+		if x["id"] == eid:
+			e = x
+	if e.is_empty():
+		return false
+	var role := str(v.get("role", e["role"]))
+	var tool := str(v.get("tool", e["tool"] if role == e["role"] else ""))
+	var text := "%s marked '%s' Doubtful. %s" % [Net.display_name(marker), str(d.get("title", "")).left(32), str(v.get("text", "Can you double-check it?"))]
+	var leads := _office().get_node_or_null("Leads") as Leads
+	var d2 := _director()
+	if leads == null or d2 == null:
+		return false
+	var sent := false
+	for peer: int in d2.roles:
+		if role in (d2.roles[peer] as Array) and not d2.is_ghost(peer):
+			sent = leads.host_add_verify_lead(peer, text, tool) or sent
+	return sent
+
+
+# --- P15-07: history + undo ----------------------------------------------------------------------
+
+func _short(iid: String) -> String:
+	if not items.has(iid):
+		return "?"
+	var d: Dictionary = items[iid]["d"]
+	var t := str(d.get("text", "")) if str(d.get("kind", "")) in ["note", "theory"] else str(d.get("title", ""))
+	return t.left(22) + ("…" if t.length() > 22 else "")
+
+
+func _log(peer: int, what: String) -> void:
+	var entry := {"t": "%s %s" % [Net.display_name(peer), what], "c": Net.color_index(peer)}
+	history.append(entry)
+	while history.size() > HISTORY_MAX:
+		history.pop_front()
+	_bcast(&"_c_hist", [entry])
+
+
+func _remember(peer: int, action: Dictionary) -> void:
+	_undo[peer] = action
+
+
+func can_undo(peer: int) -> bool:
+	return _undo.has(peer)
+
+
+@rpc("any_peer", "call_local", "reliable")
+func request_undo() -> void:
+	if multiplayer.is_server():
+		host_undo(_sender())
+
+
+func host_undo(peer: int) -> bool:
+	## Undo your own last action, only if nobody has changed that thing since (host-validated).
+	if not _may_touch(peer) or not _undo.has(peer):
+		return false
+	var a: Dictionary = _undo[peer]
+	_undo.erase(peer)
+	var ok := false
+	match str(a["k"]):
+		"pin":
+			var iid: String = a["iid"]
+			if items.has(iid):
+				if str(items[iid]["d"].get("kind", "")) == "note":
+					_remove_item(iid)
+					ok = true
+				else:
+					ok = host_unpin(peer, iid)  # back into your hands, like taking it down
+		"move":
+			var iid: String = a["iid"]
+			if items.has(iid) and int(items[iid].get("v", 0)) == int(a["v"]):
+				var it: Dictionary = items[iid]
+				it["p"] = a["from"]
+				it["v"] = int(it["v"]) + 1
+				_bcast(&"_c_move", [iid, it["p"], it["v"]])
+				ok = true
+		"string":
+			if strings.has(a["sid"]):
+				_remove_string(a["sid"])
+				ok = true
+		"retype":
+			var s: Dictionary = strings.get(a["sid"], {})
+			if not s.is_empty() and s["t"] == a["new"]:
+				s["t"] = a["old"]
+				_bcast(&"_c_string", [a["sid"], s])
+				ok = true
+		"cut":
+			var s: Dictionary = a["s"]
+			if items.has(s["a"]) and items.has(s["b"]) and not _strung(s["a"], s["b"]):
+				var sid := _id("s")
+				strings[sid] = s
+				_bcast(&"_c_string", [sid, s])
+				ok = true
+		"note":
+			if notes.has(a["nid"]):
+				notes.erase(a["nid"])
+				_bcast(&"_c_remove", ["note", a["nid"]])
+				ok = true
+		"noteedit":
+			var n: Dictionary = notes.get(a["nid"], {})
+			if not n.is_empty() and n["text"] == a["new"]:
+				n["text"] = a["old"]
+				_bcast(&"_c_note", [a["nid"], n])
+				ok = true
+		"unnote":
+			var n: Dictionary = a["n"]
+			if items.has(n["on"]) or strings.has(n["on"]):
+				var nid := _id("n")
+				notes[nid] = n
+				_bcast(&"_c_note", [nid, n])
+				ok = true
+		"mark", "stamp":
+			var iid: String = a["iid"]
+			var key := "mk" if a["k"] == "mark" else "st"
+			if items.has(iid) and str(items[iid].get(key, "")) == str(a["new"]):
+				var it: Dictionary = items[iid]
+				if a["k"] == "mark":
+					it["mk"] = a["old"][0]
+					it["mby"] = a["old"][1]
+					it["mc"] = a["old"][2]
+				else:
+					it["st"] = a["old"]
+				_bcast(&"_c_item", [iid, it, false])
+				ok = true
+	_undo.erase(peer)  # an undo is never itself undone (host_unpin may have cleared it already)
+	if ok:
+		_log(peer, "undid their last move")
+	return ok
+
+
+func _strung(a: String, b: String) -> bool:
+	for s: Dictionary in strings.values():
+		if (s["a"] == a and s["b"] == b) or (s["a"] == b and s["b"] == a):
+			return true
+	return false
+
+
+# --- P15-03: theory slots ------------------------------------------------------------------------
+
+static func slot_rect(slot: String) -> Rect2:
+	var i := SLOTS.find(slot)
+	var cx := (i - 1) * (SLOT_SIZE.x + 0.05)
+	return Rect2(Vector2(cx, SLOT_Y) - SLOT_SIZE / 2, SLOT_SIZE)
+
+
+static func slot_at(p: Vector2) -> String:
+	for slot: String in SLOTS:
+		if slot_rect(slot).has_point(p):
+			return slot
+	return ""
+
+
+func slot_contents(slot: String) -> Array[String]:
+	## What the team has pinned into a slot, as short labels (any peer: built from the replicated board).
+	var out: Array[String] = []
+	var ids: Array = items.keys()
+	ids.sort_custom(func(x: String, y: String) -> bool: return (items[x]["p"] as Vector2).x < (items[y]["p"] as Vector2).x)
+	for iid: String in ids:
+		if slot_at(items[iid]["p"]) == slot:
+			var d: Dictionary = items[iid]["d"]
+			var k := str(d.get("kind", ""))
+			out.append(("Theory: " + str(d.get("text", ""))) if k == "theory" else (("Note: " + str(d.get("text", ""))) if k == "note" else str(d.get("title", ""))))
+	return out
+
+
+func find_eid(eid: String) -> String:
+	for iid: String in items:
+		if str(items[iid]["d"].get("eid", "")) == eid:
+			return iid
+	return ""
 
 
 @rpc("any_peer", "call_remote", "unreliable_ordered")
@@ -532,15 +828,16 @@ func state_hash() -> int:
 	ids.sort()
 	for iid: String in ids:
 		var p: Vector2 = items[iid]["p"]
-		parts.append("%s:%.3f,%.3f:%s" % [iid, p.x, p.y, items[iid]["st"]])
+		parts.append("%s:%.3f,%.3f:%s:%s:%s:%s" % [iid, p.x, p.y, items[iid]["st"], items[iid].get("nm", ""), items[iid].get("mk", ""), items[iid].get("mby", "")])
 	ids = strings.keys()
 	ids.sort()
 	for sid: String in ids:
-		parts.append("%s:%s-%s:%s:%s" % [sid, strings[sid]["a"], strings[sid]["b"], strings[sid]["t"], strings[sid]["flag"]])
+		parts.append("%s:%s-%s:%s:%s:%s" % [sid, strings[sid]["a"], strings[sid]["b"], strings[sid]["t"], strings[sid]["flag"], strings[sid].get("nm", "")])
 	ids = notes.keys()
 	ids.sort()
 	for nid: String in ids:
-		parts.append("%s:%s:%s" % [nid, notes[nid]["on"], notes[nid]["text"]])
+		parts.append("%s:%s:%s:%s" % [nid, notes[nid]["on"], notes[nid]["text"], notes[nid].get("nm", "")])
+	parts.append(str(history.size()))
 	return "|".join(parts).hash()
 
 
@@ -553,15 +850,24 @@ func _c_full(state: Dictionary) -> void:
 	notes = state["notes"]
 	timeline = state["timeline"]
 	doodle = state["doodle"]
+	history = state.get("history", [])
 	_rebuild()
 
 
 @rpc("authority", "call_local", "reliable")
+func _c_hist(entry: Dictionary) -> void:
+	history.append(entry)
+	while history.size() > HISTORY_MAX:
+		history.pop_front()
+	changed.emit()
+
+
+@rpc("authority", "call_local", "reliable")
 func _c_item(iid: String, it: Dictionary, fresh: bool) -> void:
-	var old_st := str(items[iid].get("st", "")) if items.has(iid) else ""
+	var old_st := (str(items[iid].get("st", "")) + str(items[iid].get("mk", ""))) if items.has(iid) else ""
 	items[iid] = it
 	_draw_item(iid, fresh)
-	var new_st := str(it.get("st", ""))
+	var new_st := str(it.get("st", "")) + str(it.get("mk", ""))
 	if not fresh and new_st != old_st and new_st != "" and _visuals.has(iid):
 		Sfx.play_at(_visuals[iid] as Node3D, "stamp", -2.0, 10.0)
 	_redraw_strings_for(iid)
@@ -654,6 +960,7 @@ func _c_clear() -> void:
 	items = {}
 	strings = {}
 	notes = {}
+	history = []
 	timeline = {}
 	_build_ruler()
 	var rng := RandomNumberGenerator.new()
@@ -764,6 +1071,40 @@ func _draw_item(iid: String, fresh: bool) -> void:
 		stamp.rotation.z = 0.35
 		stamp.position = Vector3(0, -0.05, quad.position.z + 0.002)
 		node.add_child(stamp)
+		# P15-01: SUBMITTED BY under the paper, in the submitter's cursor colour.
+		var by := Label3D.new()
+		by.name = "By"
+		by.font_size = 20
+		by.pixel_size = 0.0016
+		by.outline_size = 6
+		by.outline_modulate = Color(0.1, 0.08, 0.06)
+		by.position = Vector3(0, -size.y / 2 - 0.022, quad.position.z + 0.001)
+		node.add_child(by)
+		# P15-02 + P15-08: the evidence mark, big enough to read from 3 m, with who stamped it.
+		var mark := Label3D.new()
+		mark.name = "Mark"
+		mark.font_size = 44
+		mark.pixel_size = 0.0021
+		mark.outline_size = 10
+		mark.outline_modulate = Color(1, 1, 1, 0.9)
+		mark.rotation.z = -0.22
+		mark.position = Vector3(0, 0.02, quad.position.z + 0.004)
+		node.add_child(mark)
+		var cross := Node3D.new()
+		cross.name = "Cross"
+		for sgn: float in [1.0, -1.0]:
+			var bar := MeshInstance3D.new()
+			var bm := BoxMesh.new()
+			bm.size = Vector3(size.length() * 0.92, 0.018, 0.002)
+			bar.mesh = bm
+			var bmat := StandardMaterial3D.new()
+			bmat.albedo_color = MARK_COLORS["disproven"]
+			bmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+			bar.material_override = bmat
+			bar.rotation.z = sgn * atan2(size.y, size.x)
+			bar.position.z = quad.position.z + 0.003 + (0.0005 if sgn > 0 else 0.0)
+			cross.add_child(bar)
+		node.add_child(cross)
 		_root.add_child(node)
 		_visuals[iid] = node
 		if is_note:
@@ -783,6 +1124,16 @@ func _draw_item(iid: String, fresh: bool) -> void:
 		stamp_label.modulate = {"open": Color(0.3, 0.3, 0.35), "supported": Color(0.1, 0.55, 0.2), "disproven": Color(0.8, 0.1, 0.1)}[st]
 	else:
 		stamp_label.text = ""
+	var by_label := node.get_node("By") as Label3D
+	by_label.text = "SUBMITTED BY: %s" % str(it.get("nm", "")).to_upper() if str(it.get("nm", "")) != "" else ""
+	by_label.modulate = Palette.player_color(int(it.get("c", 0)))
+	var mk := str(it.get("mk", ""))
+	var mark_label := node.get_node("Mark") as Label3D
+	mark_label.text = "%s\n%s" % [MARK_TEXT[mk], str(it.get("mby", "")).to_upper()] if mk != "" else ""
+	mark_label.modulate = MARK_COLORS.get(mk, Color.WHITE)
+	(node.get_node("Cross") as Node3D).visible = mk == "disproven"
+	var paper_mat := (node.get_node("Paper") as MeshInstance3D).material_override as StandardMaterial3D
+	paper_mat.albedo_color = Color(0.72, 0.72, 0.72) if mk == "disproven" else (Color(1.0, 0.92, 0.45) if is_note else (Color.WHITE if paper_mat.albedo_texture else Color(0.98, 0.97, 0.93)))
 
 
 func _theory_count(iid: String, type: String) -> int:
@@ -800,7 +1151,7 @@ func _texture_item(iid: String, quad: MeshInstance3D) -> void:
 	if tex and is_instance_valid(quad):
 		var mat := quad.material_override as StandardMaterial3D
 		mat.albedo_texture = tex
-		mat.albedo_color = Color.WHITE
+		mat.albedo_color = Color(0.72, 0.72, 0.72) if str(items.get(iid, {}).get("mk", "")) == "disproven" else Color.WHITE
 
 
 func _place_item(iid: String) -> void:
@@ -850,7 +1201,8 @@ func _draw_string(sid: String) -> void:
 	var node := Node3D.new()
 	node.name = sid
 	var mat := StandardMaterial3D.new()
-	mat.albedo_color = STRING_COLORS[s["t"]]
+	var dead := str(items[s["a"]].get("mk", "")) == "disproven" or str(items[s["b"]].get("mk", "")) == "disproven"
+	mat.albedo_color = DISPROVEN_GREY if dead else STRING_COLORS[s["t"]]  # P15-02: a Disproven item greys its strings
 	mat.roughness = 0.8
 	var pts: Array[Vector3] = []
 	var segs := 14
@@ -863,10 +1215,12 @@ func _draw_string(sid: String) -> void:
 			p += perp * (0.025 if i % 2 == 0 else -0.025)
 		pts.append(Vector3(p.x, p.y, 0.03 + 0.02 * 4.0 * t * (1.0 - t)))
 	for i: int in segs:
+		if s["t"] == "linked" and i % 2 == 1:
+			continue  # P15-08: "linked" is dashed
 		var seg := MeshInstance3D.new()
 		var cm := CylinderMesh.new()
-		cm.top_radius = 0.006
-		cm.bottom_radius = 0.006
+		cm.top_radius = 0.004 if dead else 0.006
+		cm.bottom_radius = 0.004 if dead else 0.006
 		cm.radial_segments = 5
 		cm.rings = 1
 		cm.height = pts[i].distance_to(pts[i + 1])
@@ -880,6 +1234,18 @@ func _draw_string(sid: String) -> void:
 		bs.z = bs.x.cross(bs.y)
 		seg.transform = Transform3D(bs, mid)
 		node.add_child(seg)
+	# P15-01 + P15-08: a tag at the middle with the type glyph and who ran it, in their colour.
+	var tag := Label3D.new()
+	tag.name = "Tag"
+	tag.text = "%s %s" % [STRING_GLYPH[s["t"]], str(s.get("nm", "")).to_upper()]
+	tag.font_size = 20
+	tag.pixel_size = 0.0016
+	tag.outline_size = 6
+	tag.outline_modulate = Color(0.1, 0.08, 0.06)
+	tag.modulate = Palette.player_color(int(s.get("c", 0)))
+	var tmid := a.lerp(b, 0.5) + Vector2(0, -sag - 0.03)
+	tag.position = Vector3(tmid.x, tmid.y, 0.06)
+	node.add_child(tag)
 	if s.get("flag", false):
 		var badge := Label3D.new()
 		badge.name = "Flag"
@@ -939,12 +1305,88 @@ func _redraw_notes() -> void:
 			l.modulate = UiKit.INK
 			l.position.z = 0.061
 			node.add_child(l)
+			var by := Label3D.new()
+			by.name = "By"
+			by.font_size = 16
+			by.pixel_size = 0.0015
+			by.outline_size = 5
+			by.outline_modulate = Color(0.1, 0.08, 0.06)
+			by.position = Vector3(0, -NOTE_SIZE.y / 2 + 0.018, 0.0615)
+			node.add_child(by)
 			_root.add_child(node)
 			_visuals[nid] = node
 		(node.get_node("Text") as Label3D).text = str(notes[nid]["text"])
+		var nby := node.get_node("By") as Label3D
+		nby.text = "BY %s" % str(notes[nid].get("nm", "")).to_upper() if str(notes[nid].get("nm", "")) != "" else ""
+		nby.modulate = Palette.player_color(int(notes[nid].get("c", 0)))
 		var p := note_pos(nid)
 		node.position = Vector3(p.x, p.y, 0.0)
 		node.rotation.z = 0.06 if nid.substr(1).to_int() % 2 == 0 else -0.05
+
+
+func _build_slots() -> void:
+	## P15-03: three dashed-red frames along the bottom of the EVIDENCE zone, labelled WHO? HOW? WHY?.
+	## They sit just in front of the cork and behind every pinned sheet (no shared plane with either).
+	for slot: String in SLOTS:
+		var r := slot_rect(slot)
+		var frame := Node3D.new()
+		frame.name = "Slot_" + slot
+		var mat := StandardMaterial3D.new()
+		mat.albedo_color = Color(0.75, 0.12, 0.1)
+		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		var c := r.get_center()
+		for side: Array in [[Vector2(c.x, r.end.y), true], [Vector2(c.x, r.position.y), true], [Vector2(r.position.x, c.y), false], [Vector2(r.end.x, c.y), false]]:
+			var length: float = r.size.x if side[1] else r.size.y
+			var n := int(length / 0.08)
+			for i: int in n:
+				if i % 2 == 1:
+					continue
+				var dash := MeshInstance3D.new()
+				var bm := BoxMesh.new()
+				bm.size = Vector3(0.05, 0.012, 0.001) if side[1] else Vector3(0.012, 0.05, 0.001)
+				dash.mesh = bm
+				dash.material_override = mat
+				var off := -length / 2 + (i + 0.5) * length / n
+				var at: Vector2 = side[0] + (Vector2(off, 0) if side[1] else Vector2(0, off))
+				dash.position = Vector3(at.x, at.y, 0.0008)
+				dash.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				frame.add_child(dash)
+		var l := Label3D.new()
+		l.text = slot.to_upper() + "?"
+		l.font_size = 48
+		l.pixel_size = 0.0024
+		l.outline_size = 0
+		l.modulate = Color(0.75, 0.12, 0.1)
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		l.position = Vector3(r.position.x + 0.02, r.end.y + 0.05, 0.0012)
+		frame.add_child(l)
+		_root.add_child(frame)
+
+
+func highlight(iid: String) -> void:
+	## P15-08: "find on board" from a station: a bouncing yellow arrow over the item for a few seconds (local only).
+	if _highlight and is_instance_valid(_highlight):
+		_highlight.queue_free()
+	_highlight = null
+	if not items.has(iid):
+		return
+	var arrow := Label3D.new()
+	arrow.text = "▼ HERE"
+	arrow.font_size = 96
+	arrow.pixel_size = 0.003
+	arrow.outline_size = 18
+	arrow.modulate = Color(1.0, 0.85, 0.1)
+	var p: Vector2 = items[iid]["p"]
+	var top := p.y + item_size(iid).y / 2 + 0.12
+	arrow.position = Vector3(p.x, top, 0.15)
+	_root.add_child(arrow)
+	_highlight = arrow
+	var tw := arrow.create_tween().set_loops(14)
+	tw.tween_property(arrow, "position:y", top + 0.08, 0.35).set_trans(Tween.TRANS_SINE)
+	tw.tween_property(arrow, "position:y", top, 0.35).set_trans(Tween.TRANS_SINE)
+	get_tree().create_timer(10.0).timeout.connect(func() -> void:
+		if is_instance_valid(arrow):
+			arrow.queue_free())
 
 
 func _redraw_cursors() -> void:

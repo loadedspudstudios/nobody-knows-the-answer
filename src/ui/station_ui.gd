@@ -260,6 +260,21 @@ func _refresh_viewer() -> void:
 	var printable: bool = _item["kind"] != "lab" or _inv().labs.get(_item["id"], {}).get("state", "") == "done"
 	var b := UiKit.button("Print finding (1 sheet)", func() -> void: _inv().request_print.rpc_id(1, str(_item["id"])), row)
 	b.disabled = not printable or int(_inv().paper.get(role, 0)) <= 0
+	# P15-08: is it on the board, who put it there, how is it marked? "Find on board" points at it.
+	var board := get_tree().get_first_node_in_group("board") as InvestigationBoard
+	if board:
+		var iid := board.find_eid(str(_item["id"]))
+		if iid == "":
+			UiKit.label("Not on the board yet.", 15, Color(0.45, 0.45, 0.45), row)
+		else:
+			var it: Dictionary = board.items[iid]
+			UiKit.button("📌 Find on board", func() -> void:
+				board.highlight(iid)
+				close(), row)
+			var info := "On the board, pinned by %s" % str(it.get("nm", "?"))
+			if str(it.get("mk", "")) != "":
+				info += " · %s by %s" % [str(it["mk"]).to_upper(), it["mby"]]
+			UiKit.label(info, 15, Color(0.3, 0.3, 0.35), row)
 
 
 func _highlight(body: String, term: String) -> String:
@@ -386,8 +401,16 @@ func _view_accusation() -> void:
 		UiKit.label("Only the Lead Investigator can file the accusation.", 18, UiKit.INK, _viewer)
 		return
 	UiKit.label("One shot. Who, How AND Why must all be right.", 18, Color(0.6, 0.2, 0.2), _viewer)
+	var board := get_tree().get_first_node_in_group("board") as InvestigationBoard
 	for field: String in ["who", "how", "why"]:
 		UiKit.label({"who": "WHO did it?", "how": "HOW?", "why": "WHY?"}[field], 20, UiKit.INK, _viewer)
+		# P15-03: what the team pinned in this slot, as a reminder only (no pre-pick, no hint).
+		if board:
+			var pinned := board.slot_contents(field)
+			var memo := "Your board's %s slot: %s" % [field.to_upper(), "; ".join(pinned).left(150) if not pinned.is_empty() else "(empty)"]
+			var ml := UiKit.label(memo, 14, Color(0.4, 0.4, 0.45), _viewer)
+			ml.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			ml.custom_minimum_size = Vector2(760, 0)
 		var row := UiKit.hbox(_viewer, 8)
 		var group := ButtonGroup.new()
 		for pair: Array in inv.accusation_options[field]:

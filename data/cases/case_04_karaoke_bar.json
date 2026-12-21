@@ -63,7 +63,9 @@
     { "id": "E26", "role": "forensic", "tool": "lab_request", "kind": "record", "title": "Lab sequence: honey spoon", "hidden": true, "body": "The spoon carries freshly cut oleander and one red wool fibre stuck in the honey. The leaf edges match cut stems on a potted plant, not anything stocked behind the bar." },
     { "id": "E27", "role": "intel", "tool": "access_logs", "kind": "record", "title": "CCTV: two red cardigans at 21:58", "hidden": true, "body": "At 21:58 a red cardigan is standing by the DJ booth on CAM 01 and stirring something at the tea station on CAM 03. The one by the booth hasn't blinked all night: it's Mandy, the bar's mannequin backup singer, wearing a spare red cardigan. The one at the tea station is very much alive.", "timestamp": "21:58" },
     { "id": "E28", "role": "intel", "tool": "money_records", "kind": "record", "title": "Locker: Steadfast Mutual envelope", "hidden": true, "body": "Bagged in the CCTV evidence locker (lost and found): an envelope from Steadfast Mutual to Rhonda Fiske. 'Your Key Person policy on Dean is now active. Payout: $500,000. Premium: $410/month.' Opened, then taped shut again." },
-    { "id": "E29", "role": "lead", "tool": "suspect_files", "kind": "record", "title": "Archive: staff file, Rhonda Fiske", "hidden": true, "body": "The Mic Drop staff file: Rhonda Fiske, owner. Training: 'Know Your Houseplants' evening course, certificate attached. Her notes in the margin: 'Oleander: pretty, hardy, VERY toxic. Do not put in tea.' Duties she wrote for herself: 'Make Dean's honey tea. Nobody else touches the honey.'" }
+    { "id": "E29", "role": "lead", "tool": "suspect_files", "kind": "record", "title": "Archive: staff file, Rhonda Fiske", "hidden": true, "body": "The Mic Drop staff file: Rhonda Fiske, owner. Training: 'Know Your Houseplants' evening course, certificate attached. Her notes in the margin: 'Oleander: pretty, hardy, VERY toxic. Do not put in tea.' Duties she wrote for herself: 'Make Dean's honey tea. Nobody else touches the honey.'" },
+    { "id": "E30", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness: Brenda, karaoke regular", "body": "Rhonda was on stage with me at ten to ten, singing our duet, 'Islands in the Stream'. Right next to me the whole song. I'd swear on my scarf.", "timestamp": "21:58" },
+    { "id": "E31", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness follow-up: Brenda", "hidden": true, "body": "I sing with my eyes closed. It's about the feeling. Someone in red was beside me... it might have been the mic stand. I hang my scarf on it. Also I owe Rhonda three months' bar tab, so she's lovely, she is." }
   ],
   "contradictions": [
     { "a": "E01", "b": "E04", "kind": "lie", "note": "Rhonda says she never went behind the bar; the camera shows a red cardigan at the tea station (needs DJ Lance's statement to tie the cardigan to Rhonda)." },
@@ -170,8 +172,27 @@
         { "label": "Owner's office → tea station", "reply": "Walk 10 seconds through the staff door." },
         { "label": "Bathrooms → DJ booth", "reply": "Walk 5 seconds. Kyle could pop out, edit the queue and pop back." },
         { "label": "Bar → stage", "reply": "Walk 15 seconds. Plenty of time to grab the mugs at 22:16." }
+      ] },
+    { "id": "D15", "role": "field", "tool": "witness_statements", "action": "reinterview", "title": "Re-interview: Brenda, karaoke regular", "prompt": "Brenda will answer one question if you hum the chorus.",
+      "options": [
+        { "label": "What key was the duet in?", "reply": "The key of LOVE, darling.", "retry_s": 20 },
+        { "label": "Were your eyes open while you sang?", "reply": "Darling, nobody's eyes are open for a key change...", "unlocks": "E31" },
+        { "label": "Did Dean sing tonight?", "reply": "He was about to. Poor lamb.", "retry_s": 20 }
       ] }
   ],
+  "two_views": [
+    { "id": "V1", "event": "Where was Kyle during Dean's song?", "a": "E02", "b": "E05", "true": "b", "explains": "E24", "note": "Kyle says he was in the bathroom; the karaoke system shows him logged in at the DJ booth. His interview admits he wasn't in the bathroom." },
+    { "id": "V2", "event": "Where was Rhonda at 21:58?", "a": "E30", "b": "E04", "true": "b", "explains": "E31", "note": "Brenda sings with her eyes closed and owes Rhonda money; the bar camera puts a red cardigan at the tea station at 21:58." }
+  ],
+  "witness_tells": [
+    { "witness": "E30", "tell": "E31", "dig": "D15", "kind": "eyes_closed_owes_money", "note": "Brenda sang with her eyes closed and owes Rhonda a bar tab." }
+  ],
+  "verifies": {
+    "E30": {"role": "field", "tool": "witness_statements", "text": "Re-interview Brenda (Witness Statements)."},
+    "E04": {"role": "intel", "tool": "access_logs", "text": "Re-check the bar camera log (Camera and Keycard Logs)."},
+    "E02": {"role": "intel", "tool": "access_logs", "text": "Check the karaoke system log (Camera and Keycard Logs)."},
+    "E05": {"role": "lead", "tool": "suspect_files", "text": "Ask Kyle where he was during Dean's song (Suspect Files)."}
+  },
   "rooms": ["interrogation", "forensics", "cctv", "archive"],
   "interrogation": {
     "questions": [

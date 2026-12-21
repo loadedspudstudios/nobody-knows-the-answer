@@ -202,6 +202,43 @@ for f in sorted(glob.glob(os.path.join(src,"case_*.json"))):
     for r in ROLES:
         if not any(g["role"]==r for g in digs): errs.append(f"{cid}: role {r} has no minigame")
     if len(c["handoffs"])<3: errs.append(f"{cid}: need >=3 handoffs")
+    # P15-04: Same Event, Two Views. Two roles get different accounts of one event; one side is right ("true") and a
+    # third item explains the other (a lie or a mistake). Host-only, like contradictions. 2 pairs per case.
+    reachable = lambda eid: eid in ids and (eid not in hidden or eid in unlocked_by)
+    tv = c.get("two_views", [])
+    if len(tv) != 2: errs.append(f"{cid}: needs exactly 2 two_views pairs (has {len(tv)})")
+    for v in tv:
+        vid = v.get("id", "?")
+        if not v.get("event") or not v.get("note"): errs.append(f"{cid}: two_views {vid} needs event + note")
+        if v.get("a") not in ids or v.get("b") not in ids: errs.append(f"{cid}: two_views {vid} refs a missing item"); continue
+        if ev_role(c, v["a"]) == ev_role(c, v["b"]): errs.append(f"{cid}: two_views {vid} sides both reach {ev_role(c, v['a'])} (each side must reach a different role)")
+        if v.get("true") not in ("a", "b"): errs.append(f"{cid}: two_views {vid} true must be 'a' or 'b'")
+        for k in ("a", "b"):
+            if not reachable(v[k]): errs.append(f"{cid}: two_views {vid} side {v[k]} can never be seen")
+        ex = v.get("explains")
+        if ex in (v["a"], v["b"]) or not reachable(ex): errs.append(f"{cid}: two_views {vid} explaining item {ex} must be a third item that exists and can be reached")
+    # P15-05: unreliable witnesses. A visible Field witness statement with a reliability tell (a hidden Field item)
+    # that one of their digs uncovers; the witness is the wrong side of a two_views pair.
+    wt = c.get("witness_tells", [])
+    if len(wt) < 1: errs.append(f"{cid}: needs at least 1 witness_tells entry")
+    for w in wt:
+        we = next((e for e in c["evidence"] if e["id"] == w.get("witness")), None)
+        if we is None or we.get("hidden") or (we["role"], we["tool"]) != ("field", "witness_statements"): errs.append(f"{cid}: witness_tells witness {w.get('witness')} must be a visible Field witness statement"); continue
+        te = next((e for e in c["evidence"] if e["id"] == w.get("tell")), None)
+        if te is None or not te.get("hidden") or te["role"] != "field": errs.append(f"{cid}: witness_tells tell {w.get('tell')} must be a hidden Field item")
+        if w.get("dig") not in dg or not any(o.get("unlocks") == w.get("tell") for o in dg[w["dig"]]["options"]): errs.append(f"{cid}: witness_tells dig {w.get('dig')} must exist and unlock {w.get('tell')}")
+        if not w.get("kind") or not w.get("note"): errs.append(f"{cid}: witness_tells {w['witness']} needs kind + note")
+        if not any(v.get(v.get("true") == "a" and "b" or "a") == w["witness"] and v.get("explains") == w.get("tell") for v in tv):
+            errs.append(f"{cid}: witness {w['witness']} must be the wrong side of a two_views pair explained by its tell")
+    # P15-02: who can double-check an item marked Doubtful (falls back to the item's own role and tool).
+    vfy = c.get("verifies", {})
+    for eid, v in vfy.items():
+        if eid not in ids: errs.append(f"{cid}: verifies names missing item {eid}")
+        if v.get("role") not in TOOLS or v.get("tool") not in TOOLS[v["role"]]: errs.append(f"{cid}: verifies {eid} needs a role and one of its tools")
+        if not v.get("text") or len(v["text"]) > 80: errs.append(f"{cid}: verifies {eid} text must be 1-80 chars")
+    for v in tv:
+        for k in ("a", "b"):
+            if v.get(k) in ids and v[k] not in vfy: errs.append(f"{cid}: two_views {v.get('id')} side {v[k]} needs a verifies entry")
     # write sheets
     sus = {x["id"]:x for x in c["suspects"]}; ev = {e["id"]:e for e in c["evidence"]}
     L = [f"# Case {c['number']}: {c['title']}", "",
@@ -284,6 +321,12 @@ for f in sorted(glob.glob(os.path.join(src,"case_*.json"))):
           f"**Solution:** {sus[s['who']]['name']} · {next(m['label'] for m in c['methods'] if m['id']==s['how'])} · {next(m['label'] for m in c['motives'] if m['id']==s['why'])}", "", s["explanation"], "",
           "**Contradictions the board will flag**", "", "| Items | Kind | Note |", "|---|---|---|"]
     for p in c["contradictions"]: L.append(f"| {p['a']} ↔ {p['b']} | {p['kind']} | {p['note']} |")
+    L += ["", "**Same Event, Two Views (host only; strung together they flag ?!)**", ""]
+    for v in c.get("two_views", []):
+        right = v[v["true"]]; wrong = v["b" if v["true"] == "a" else "a"]
+        L.append(f"- **{v['id']}: {v['event']}** {wrong} ({ev[wrong]['title']}, {ROLES[ev[wrong]['role']]}) vs {right} ({ev[right]['title']}, {ROLES[ev[right]['role']]}): **{right} is right**, explained by {v['explains']} ({ev[v['explains']]['title']}). {v['note']}")
+    L += ["", "**Unreliable witnesses**", ""] + [f"- {w['witness']} ({ev[w['witness']]['title']}): tell {w['tell']} via {w['dig']} ({w['kind']}). {w['note']}" for w in c.get("witness_tells", [])]
+    L += ["", "**Doubtful mark → verification lead**", ""] + [f"- {k} ({ev[k]['title']}) → {ROLES[v['role']]}: {v['text']}" for k, v in c.get("verifies", {}).items()]
     L += ["", "**Key links (score bonus)**", ""] + [f"- **{p.get('answers', '?').upper()}:** {p['a']} ({ev[p['a']]['title']}, {ROLES[ev[p['a']]['role']]}) —{p['type']}→ {p['b']} ({ev[p['b']]['title']}, {ROLES[ev[p['b']]['role']]})" for p in c["key_links"]]
     L += ["", "**Designed handoffs (information that only makes sense when two roles talk)**", ""] + [f"- {ROLES[h['from']]} → {ROLES[h['to']]}: {h['clue']}" for h in c["handoffs"]]
     open(os.path.join(out, os.path.basename(f).replace(".json",".md")),"w").write("\n".join(L)+"\n")
