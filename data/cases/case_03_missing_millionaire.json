@@ -64,7 +64,9 @@
     { "id": "E27", "role": "forensic", "tool": "lab_request", "kind": "record", "title": "Lab sequence: boathouse floor", "hidden": true, "body": "Boat-shoe prints in Gull Island sand run from the dock to the boathouse and back, worn without socks. Of the three suspects, only one came to the party in boat shoes." },
     { "id": "E28", "role": "intel", "tool": "access_logs", "kind": "record", "title": "CCTV: two Percys at 21:25", "hidden": true, "body": "At 21:25 Percy is standing by the cake on CAM 01 and helping Reginald onto the 'Golden Goose' on CAM 03. Zoom on the ballroom: it's his pastel sweater tied around a hat stand, wearing his sunglasses. Nobody noticed for an hour.", "timestamp": "21:25" },
     { "id": "E29", "role": "intel", "tool": "comms_logs", "kind": "record", "title": "Locker: Percy's phone", "hidden": true, "body": "Bagged in the CCTV evidence locker (coat check overflow): Percy's phone, still unlocked. Search history, 21:02: 'how long to sail to Gull Island'. 20:58: 'is it kidnapping if he likes boats'." },
-    { "id": "E30", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Archive: harbormaster's statement", "hidden": true, "body": "Gull Island harbormaster, filed 22 Jul: 'Young Mr. Percy brought the Golden Goose over at half past nine, timed the crossing with a stopwatch, ate one clam, and asked if the island has phone signal. It doesn't. He wrote that down and underlined it.'" }
+    { "id": "E30", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Archive: harbormaster's statement", "hidden": true, "body": "Gull Island harbormaster, filed 22 Jul: 'Young Mr. Percy brought the Golden Goose over at half past nine, timed the crossing with a stopwatch, ate one clam, and asked if the island has phone signal. It doesn't. He wrote that down and underlined it.'" },
+    { "id": "E31", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness: Bunny Ashcombe, guest", "body": "Percy? He never left my side from nine until midnight. We talked about yachts the whole time. Well, I talked. He nodded. Very attentive young man.", "timestamp": "21:30" },
+    { "id": "E32", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness follow-up: Bunny Ashcombe", "hidden": true, "body": "I'd had a few champagnes. Six. Nine. Who counts? Now that I picture it, 'Percy' never blinked and was very... flat. It may have been the cardboard Percy from the photo booth." }
   ],
   "contradictions": [
     { "a": "E01", "b": "E14", "kind": "lie", "note": "Percy says he never left; the valet saw him come in soaked at 23:35." },
@@ -171,8 +173,27 @@
         { "label": "Boathouse → Gull Island", "reply": "Yacht 40 min each way. Leaving 21:25 and back by 23:30 fits." },
         { "label": "Ballroom → boathouse", "reply": "Walk 5 min." },
         { "label": "Front gate (catering van) → Gull Island", "reply": "The catering van can't drive on water. Impossible." }
+      ] },
+    { "id": "D15", "role": "field", "tool": "witness_statements", "action": "reinterview", "title": "Re-interview: Bunny Ashcombe, guest", "prompt": "Bunny is on her tenth canape. One question.",
+      "options": [
+        { "label": "What did Percy say about yachts?", "reply": "'Mm.' And 'yes'. Mostly 'mm'.", "retry_s": 20 },
+        { "label": "How many champagnes had you had?", "reply": "Define 'had'...", "unlocks": "E32" },
+        { "label": "Did you see Reginald leave?", "reply": "Reginald who? Oh, the birthday boy! Is he still in the bathroom?", "retry_s": 20 }
       ] }
   ],
+  "two_views": [
+    { "id": "V1", "event": "Where was Cassandra at 21:30?", "a": "E12", "b": "E02", "true": "a", "explains": "E06", "note": "Mrs. Pemberton saw Cassandra in the garden; Cassandra says she never left. Her phone log shows a 13-minute call to her sister." },
+    { "id": "V2", "event": "Was Percy at the party all evening?", "a": "E31", "b": "E10", "true": "b", "explains": "E32", "note": "Bunny was tipsy and chatting to the cardboard Percy; Percy's boat shoes are soaked with seawater and black sand." }
+  ],
+  "witness_tells": [
+    { "witness": "E31", "tell": "E32", "dig": "D15", "kind": "drunk", "note": "Bunny had nine champagnes and was talking to a cardboard cut-out." }
+  ],
+  "verifies": {
+    "E31": {"role": "field", "tool": "witness_statements", "text": "Re-interview Bunny Ashcombe (Witness Statements)."},
+    "E10": {"role": "forensic", "tool": "evidence_exam", "text": "Look at Percy's boat shoes again (Evidence Exam)."},
+    "E12": {"role": "field", "tool": "witness_statements", "text": "Compare the guests' accounts (Witness Statements)."},
+    "E02": {"role": "intel", "tool": "comms_logs", "text": "Check Cassandra's phone records (Phone and Email Logs)."}
+  },
   "rooms": ["interrogation", "forensics", "cctv", "archive"],
   "interrogation": {
     "questions": [

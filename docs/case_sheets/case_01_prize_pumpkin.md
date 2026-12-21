@@ -183,6 +183,10 @@ Big Bertha, a 1,100 lb Atlantic Giant pumpkin and favorite to win the Millbrook 
   Around 11:30 I saw a guy pushing something big and round under a blue tarp toward the food stalls. Figured it was a delivery. Is that not normal?
 - **[E21] Witness follow-up: Lou, night janitor** · 23:30 · *hidden until unlocked by D12#3*  
   Now you mention it, he had an apron on. Pie-colored. And he was humming that jingle. 'Pie-Oneer, the pie is here.'
+- **[E29] Witness: Darla, funnel cake vendor** · 22:35  
+  At about 10:35 I saw Gordon Pike's green pickup parked by the livestock gate, plain as day. Engine running. Very suspicious. Very green.
+- **[E30] Witness follow-up: Darla** · *hidden until unlocked by D15#2*  
+  My glasses? On my head, where they always are when I'm frying. Now that you say it, the 'green truck' never moved all night. It might have been the big green dumpster by the livestock gate. Does a dumpster have headlights? No. No, it does not.
 
 **Scene Photos**
 
@@ -213,6 +217,11 @@ Big Bertha, a 1,100 lb Atlantic Giant pumpkin and favorite to win the Millbrook 
   - Podium → stall 7 (food court): "Walk 3 min. Pushing a 1,100 lb pumpkin on a dolly: about 12 min."  
   - Pike farm → fairgrounds: "Drive 25 min. A 14-minute call from home at 22:30 leaves no way to be here by 23:10."  
   - Security booth → podium: "Walk 4 min. Asleep: never."  
+- **[D15] Re-interview: Darla, funnel cake vendor** (reinterview, Witness Statements)  
+  _Darla is frying. She has time for one question between batches._  
+  - What was Gordon wearing? (locks 20s): "I didn't see Gordon, I saw his truck. Obviously."  
+  - Where were your glasses? ✔ → E30: "Oh. Hm. Hang on..."  
+  - Do you like Gordon? (locks 20s): "Love him. Hate his pumpkins."  
 
 ## Interrogation Room (Lead interviews 1 of 3 suspects; observer behind the glass sees the tells)
 
@@ -281,6 +290,22 @@ Marty Bloom returned on his vendor pass at 23:10, wheeled Big Bertha on his pie 
 | E03 ↔ E04 | lie | Marty says he never came back; his pass scanned in at 23:10. |
 | E02 ↔ E05 | red_herring | Wendy says she patrolled all night; the camera shows her asleep. She was napping, not stealing. |
 | E12 ↔ E04 | linked_fact | No vehicle exits and no tire tracks: rules out the truck method. |
+
+**Same Event, Two Views (host only; strung together they flag ?!)**
+
+- **V1: Where was the guard after 22:50?** E02 (Statement: Wendy Hale, Lead Investigator) vs E05 (Security booth camera summary, Intelligence Analyst): **E05 is right**, explained by E24 (Interview: Wendy Hale (rattled)). Wendy says she patrolled all night; the booth camera shows her asleep. Her own interview admits the nap.
+- **V2: Was Gordon Pike's truck at the livestock gate around 22:35?** E29 (Witness: Darla, funnel cake vendor, Field Investigator) vs E07 (Fair hotline call log, Intelligence Analyst): **E07 is right**, explained by E30 (Witness follow-up: Darla). Darla's 'green truck' was the green dumpster; she wasn't wearing her glasses. Gordon was on the phone at home from 22:30.
+
+**Unreliable witnesses**
+
+- E29 (Witness: Darla, funnel cake vendor): tell E30 via D15 (eyesight). Darla's glasses were on her head; the 'truck' was a dumpster.
+
+**Doubtful mark → verification lead**
+
+- E29 (Witness: Darla, funnel cake vendor) → Field Investigator: Re-interview Darla (Witness Statements).
+- E07 (Fair hotline call log) → Intelligence Analyst: Re-check the hotline call log (Phone and Email Logs).
+- E02 (Statement: Wendy Hale) → Intelligence Analyst: Check the security booth camera (Camera and Keycard Logs).
+- E05 (Security booth camera summary) → Lead Investigator: Ask Wendy where she was after 22:50 (Suspect Files).
 
 **Key links (score bonus)**
 

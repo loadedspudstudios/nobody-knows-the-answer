@@ -49,4 +49,7 @@ static func build_page(d: Dictionary) -> Control:
 	if str(d.get("stamp", "")) != "":
 		var stamp := UiKit.label(str(d["stamp"]), 22, Color(0.75, 0.2, 0.2), box)
 		stamp.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	if str(d.get("pby", "")) != "":  # P15-01: the footer says who printed it
+		var foot := UiKit.label("PRINTED BY %s" % str(d["pby"]).to_upper(), 14, Color(0.45, 0.45, 0.45), page)
+		foot.position = Vector2(28, Sheet.TEX_SIZE.y - 34)
 	return page

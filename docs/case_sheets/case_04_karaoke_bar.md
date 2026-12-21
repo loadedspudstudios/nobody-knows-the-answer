@@ -183,6 +183,10 @@ Dean 'The Voice' Castellano, six-time karaoke champion of The Mic Drop, collapse
   Dean always has his honey tea right before he sings. Everyone knows. Rhonda makes it herself, special, every time. She was wearing her red cardigan tonight, she always does.
 - **[E22] Witness follow-up: Gary, regular** · 21:58 · *hidden until unlocked by D12#1*  
   Didn't see a face. But someone in red came out of the office door, fiddled at the tea station, and went back. When Dean got his tea he said 'thanks, boss'.
+- **[E30] Witness: Brenda, karaoke regular** · 21:58  
+  Rhonda was on stage with me at ten to ten, singing our duet, 'Islands in the Stream'. Right next to me the whole song. I'd swear on my scarf.
+- **[E31] Witness follow-up: Brenda** · *hidden until unlocked by D15#2*  
+  I sing with my eyes closed. It's about the feeling. Someone in red was beside me... it might have been the mic stand. I hang my scarf on it. Also I owe Rhonda three months' bar tab, so she's lovely, she is.
 
 **Scene Photos**
 
@@ -213,6 +217,11 @@ Dean 'The Voice' Castellano, six-time karaoke champion of The Mic Drop, collapse
   - Owner's office → tea station: "Walk 10 seconds through the staff door."  
   - Bathrooms → DJ booth: "Walk 5 seconds. Kyle could pop out, edit the queue and pop back."  
   - Bar → stage: "Walk 15 seconds. Plenty of time to grab the mugs at 22:16."  
+- **[D15] Re-interview: Brenda, karaoke regular** (reinterview, Witness Statements)  
+  _Brenda will answer one question if you hum the chorus._  
+  - What key was the duet in? (locks 20s): "The key of LOVE, darling."  
+  - Were your eyes open while you sang? ✔ → E31: "Darling, nobody's eyes are open for a key change..."  
+  - Did Dean sing tonight? (locks 20s): "He was about to. Poor lamb."  
 
 ## Interrogation Room (Lead interviews 1 of 3 suspects; observer behind the glass sees the tells)
 
@@ -281,6 +290,22 @@ The bar was $90,000 in debt. Three weeks ago Rhonda bought a $500,000 'key perso
 | E01 ↔ E04 | lie | Rhonda says she never went behind the bar; the camera shows a red cardigan at the tea station (needs DJ Lance's statement to tie the cardigan to Rhonda). |
 | E02 ↔ E05 | red_herring | Kyle says he was in the bathroom; he was at the DJ booth sabotaging Dean's song choice. |
 | E03 ↔ E06 | red_herring | Mei says they hadn't talked in months; they argued about a blender that night. |
+
+**Same Event, Two Views (host only; strung together they flag ?!)**
+
+- **V1: Where was Kyle during Dean's song?** E02 (Statement: Kyle Brennan, Lead Investigator) vs E05 (Karaoke system log, Intelligence Analyst): **E05 is right**, explained by E24 (Interview: Kyle Brennan (rattled)). Kyle says he was in the bathroom; the karaoke system shows him logged in at the DJ booth. His interview admits he wasn't in the bathroom.
+- **V2: Where was Rhonda at 21:58?** E30 (Witness: Brenda, karaoke regular, Field Investigator) vs E04 (Bar camera log, Intelligence Analyst): **E04 is right**, explained by E31 (Witness follow-up: Brenda). Brenda sings with her eyes closed and owes Rhonda money; the bar camera puts a red cardigan at the tea station at 21:58.
+
+**Unreliable witnesses**
+
+- E30 (Witness: Brenda, karaoke regular): tell E31 via D15 (eyes_closed_owes_money). Brenda sang with her eyes closed and owes Rhonda a bar tab.
+
+**Doubtful mark → verification lead**
+
+- E30 (Witness: Brenda, karaoke regular) → Field Investigator: Re-interview Brenda (Witness Statements).
+- E04 (Bar camera log) → Intelligence Analyst: Re-check the bar camera log (Camera and Keycard Logs).
+- E02 (Statement: Kyle Brennan) → Intelligence Analyst: Check the karaoke system log (Camera and Keycard Logs).
+- E05 (Karaoke system log) → Lead Investigator: Ask Kyle where he was during Dean's song (Suspect Files).
 
 **Key links (score bonus)**
 

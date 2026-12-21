@@ -63,7 +63,9 @@
     { "id": "E26", "role": "forensic", "tool": "lab_request", "kind": "record", "title": "Lab sequence: 'Gus Tavish' W-4", "hidden": true, "body": "The green thumb smudge is gel ink pressed in while wet, the pen the supply closet orders for one person. The back of the form carries a desk-blotter imprint: 'OFFICE MANAGER - IN TRAY'." },
     { "id": "E27", "role": "intel", "tool": "access_logs", "kind": "record", "title": "CCTV: two Dougs at 19:15", "hidden": true, "body": "At 19:15 Doug is signing out at the lobby desk on CAM 02 and feeding the payroll binder into the shredder on CAM 03. The lobby clip is a loop: the wall clock in it says 17:15 and the same moth hits the lamp twice. Somebody patched the lobby feed with footage from when he really left.", "timestamp": "19:15" },
     { "id": "E28", "role": "intel", "tool": "money_records", "kind": "record", "title": "Locker: G. Tavish bank card", "hidden": true, "body": "Bagged in the CCTV evidence locker (lost and found): a debit card in the name G. TAVISH. The PIN is written on the back. In green gel ink." },
-    { "id": "E29", "role": "intel", "tool": "money_records", "kind": "record", "title": "Archive: payroll setup, G. Tavish", "hidden": true, "body": "Payroll setup form for 'Gus Tavish', filed 3 Feb. Direct deposit to account #8812. Emergency contact: Doug Pruitt. Relationship: 'cousin? friend. Colleague. Just put friend.' Approved: D.P., in green gel ink." }
+    { "id": "E29", "role": "intel", "tool": "money_records", "kind": "record", "title": "Archive: payroll setup, G. Tavish", "hidden": true, "body": "Payroll setup form for 'Gus Tavish', filed 3 Feb. Direct deposit to account #8812. Emergency contact: Doug Pruitt. Relationship: 'cousin? friend. Colleague. Just put friend.' Approved: D.P., in green gel ink." },
+    { "id": "E30", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness: Mr. Fenwick, guard next door", "body": "Ms. Crane's car was in your lot at ten past seven, lights on, engine running. Space 1, I'd swear to it. I watch that lot every night.", "timestamp": "19:10" },
+    { "id": "E31", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness follow-up: Mr. Fenwick", "hidden": true, "body": "Space 1, counting from the street end. Oh, you count from the door end? Then my space 1 is your space 3. Also I was watching the game on my phone. Overtime. Big overtime." }
   ],
   "contradictions": [
     { "a": "E03", "b": "E04", "kind": "lie", "note": "Doug says he left at 17:00 and never came back; badge 203 re-entered at 19:12." },
@@ -170,8 +172,27 @@
         { "label": "Office → 14 Elm Street", "reply": "Drive 8 min. Out at 17:00, home by 17:08, back for 19:12 with time to spare." },
         { "label": "Office → Lucky Clover Casino", "reply": "Drive 20 min. Theo left at 17:45 and the bartender has him by 18:00. It checks out." },
         { "label": "Parking space 3 → accounting office", "reply": "Walk 1 min." }
+      ] },
+    { "id": "D15", "role": "field", "tool": "witness_statements", "action": "reinterview", "title": "Re-interview: Mr. Fenwick, guard next door", "prompt": "Fenwick has five minutes before his next lap.",
+      "options": [
+        { "label": "Did you see the driver?", "reply": "Nope. Tinted windows. Very mysterious car.", "retry_s": 20 },
+        { "label": "Which end do you count the spaces from?", "reply": "The street end. Everybody does. Don't they?", "unlocks": "E31" },
+        { "label": "Do you like Ms. Crane?", "reply": "She brings me muffins. Bran. I don't like bran.", "retry_s": 20 }
       ] }
   ],
+  "two_views": [
+    { "id": "V1", "event": "Where was Theo after 18:00?", "a": "E02", "b": "E12", "true": "b", "explains": "E25", "note": "Theo says he worked late; the casino bartender says he was there from 18:00. Theo's own interview admits the casino." },
+    { "id": "V2", "event": "Was Linda Crane's car in the lot at 19:10?", "a": "E30", "b": "E04", "true": "b", "explains": "E31", "note": "Fenwick counts spaces from the other end: his 'space 1' is space 3, Doug's. Linda's badge left at 17:31 and never came back." }
+  ],
+  "witness_tells": [
+    { "witness": "E30", "tell": "E31", "dig": "D15", "kind": "wrong_spot", "note": "Fenwick counts parking spaces from the street end and was watching the game." }
+  ],
+  "verifies": {
+    "E30": {"role": "field", "tool": "witness_statements", "text": "Re-interview Mr. Fenwick (Witness Statements)."},
+    "E04": {"role": "intel", "tool": "access_logs", "text": "Re-check the keycard log (Camera and Keycard Logs)."},
+    "E02": {"role": "field", "tool": "witness_statements", "text": "Ask around about where Theo spent the evening (Witness Statements)."},
+    "E12": {"role": "lead", "tool": "suspect_files", "text": "Ask Theo where he really was (Suspect Files)."}
+  },
   "rooms": ["interrogation", "forensics", "cctv", "archive"],
   "interrogation": {
     "questions": [

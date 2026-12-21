@@ -190,6 +190,10 @@ Mittens, an orange tabby of considerable size and zero loyalty, has vanished fro
   He didn't come from the paper depot. He came from the Pham backyard, pulling an empty wagon, with a can opener on a string around his neck like a medal.
 - **[E30] Archive: lost-pet reports** · *hidden until unlocked by archive*  
   Neighborhood Watch lost-pet reports, filed 30 Sep. Garcia dog: lost Tuesday on paper route 3, found Wednesday by Kev's Pet Finders. Pemberton parrot: lost Monday on paper route 3, found Tuesday by Kev's Pet Finders. Watch captain's note: 'Suspicious? He's nine.'
+- **[E31] Witness: Mr. Delgado, house 5, jogger** · 07:40  
+  At 7:40 I saw Barb Kowalski carry an orange cat into her house! Round, orange, wriggling a bit. Bold as brass!
+- **[E32] Witness follow-up: Mr. Delgado** · *hidden until unlocked by D15#2*  
+  I don't jog with my contacts in. Everything orange is a cat without my contacts. Barb's salmon tins come in an orange box... Now I think about it, the cat was quite square.
 
 **Scene Photos**
 
@@ -220,6 +224,11 @@ Mittens, an orange tabby of considerable size and zero loyalty, has vanished fro
   - Hendersons' hedge → Pham tree house: "Walk 1 min. Wagon 2 min (with a cat in it, 3)."  
   - Pham house → end of paper route 3: "Bike 15 min. Starting 07:00, the route should be done by 07:15, not 09:15."  
   - Trout house → Sudsy's Car Wash: "Drive 6 min. Left 07:38, there by 07:44. The 07:45 loyalty swipe checks out."  
+- **[D15] Re-interview: Mr. Delgado, house 5** (reinterview, Witness Statements)  
+  _Mr. Delgado is jogging on the spot. Ask quickly._  
+  - How far do you jog? (locks 20s): "Four houses. Then I walk back. Then I lie down."  
+  - Do you jog with your contacts in? ✔ → E32: "Contacts? While jogging? Well..."  
+  - Does Barb own a cat? (locks 20s): "Not officially."  
 
 ## Interrogation Room (Lead interviews 1 of 3 suspects; observer behind the glass sees the tells)
 
@@ -289,6 +298,22 @@ Kev's Pet Finders has a 100% success rate because Kevin hides the pets first. At
 | E01 ↔ E06 | lie | Kevin says 'Who's Mittens?' but logged her as $50 pending at 07:50, before the reward was posted at 09:30. |
 | E02 ↔ E05 | red_herring | Dennis broke his own HOA rule by washing his car at 07:45. Embarrassing, not criminal. |
 | E03 ↔ E07 | red_herring | Barb secretly feeds Mittens. A diet crime, not a catnapping. |
+
+**Same Event, Two Views (host only; strung together they flag ?!)**
+
+- **V1: Did Dennis wash his car this morning?** E02 (Statement: Dennis Trout, Lead Investigator) vs E05 (Sudsy's Car Wash loyalty card, Intelligence Analyst): **E05 is right**, explained by E25 (Interview: Dennis Trout (rattled)). Dennis says he didn't; his car wash card says every Saturday at 07:45. His interview admits it.
+- **V2: Who carried Mittens off at 07:40?** E31 (Witness: Mr. Delgado, house 5, jogger, Field Investigator) vs E04 (Doorbell camera, house 2, Intelligence Analyst): **E04 is right**, explained by E32 (Witness follow-up: Mr. Delgado). Mr. Delgado wasn't wearing his contacts and saw Barb's orange box of salmon tins; the doorbell camera shows a meowing red wagon at 07:42.
+
+**Unreliable witnesses**
+
+- E31 (Witness: Mr. Delgado, house 5, jogger): tell E32 via D15 (eyesight). Mr. Delgado jogs without his contacts; the 'cat' was a box of salmon tins.
+
+**Doubtful mark → verification lead**
+
+- E31 (Witness: Mr. Delgado, house 5, jogger) → Field Investigator: Re-interview Mr. Delgado (Witness Statements).
+- E04 (Doorbell camera, house 2) → Intelligence Analyst: Re-check the doorbell camera (Camera and Keycard Logs).
+- E02 (Statement: Dennis Trout) → Intelligence Analyst: Check the car wash loyalty card (Camera and Keycard Logs).
+- E05 (Sudsy's Car Wash loyalty card) → Lead Investigator: Ask Dennis about his Saturday mornings (Suspect Files).
 
 **Key links (score bonus)**
 

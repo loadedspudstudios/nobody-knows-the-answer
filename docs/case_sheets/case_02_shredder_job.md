@@ -186,6 +186,10 @@ Papyrus & Sons Paper Co. is $48,000 short ahead of Friday's audit. Last night so
   Theo? He was here from 6 p.m. to close. Lost his car keys in a bet. Then won them back. Then lost them again.
 - **[E22] Witness follow-up: Rosa, cleaning crew** · 19:30 · *hidden until unlocked by D12#1*  
   Mr. Pruitt was in accounting at 7:30, feeding the shredder like it owed him money. He told me to skip his office tonight. He never tells me to skip anything.
+- **[E30] Witness: Mr. Fenwick, guard next door** · 19:10  
+  Ms. Crane's car was in your lot at ten past seven, lights on, engine running. Space 1, I'd swear to it. I watch that lot every night.
+- **[E31] Witness follow-up: Mr. Fenwick** · *hidden until unlocked by D15#2*  
+  Space 1, counting from the street end. Oh, you count from the door end? Then my space 1 is your space 3. Also I was watching the game on my phone. Overtime. Big overtime.
 
 **Scene Photos**
 
@@ -216,6 +220,11 @@ Papyrus & Sons Paper Co. is $48,000 short ahead of Friday's audit. Last night so
   - Office → 14 Elm Street: "Drive 8 min. Out at 17:00, home by 17:08, back for 19:12 with time to spare."  
   - Office → Lucky Clover Casino: "Drive 20 min. Theo left at 17:45 and the bartender has him by 18:00. It checks out."  
   - Parking space 3 → accounting office: "Walk 1 min."  
+- **[D15] Re-interview: Mr. Fenwick, guard next door** (reinterview, Witness Statements)  
+  _Fenwick has five minutes before his next lap._  
+  - Did you see the driver? (locks 20s): "Nope. Tinted windows. Very mysterious car."  
+  - Which end do you count the spaces from? ✔ → E31: "The street end. Everybody does. Don't they?"  
+  - Do you like Ms. Crane? (locks 20s): "She brings me muffins. Bran. I don't like bran."  
 
 ## Interrogation Room (Lead interviews 1 of 3 suspects; observer behind the glass sees the tells)
 
@@ -284,6 +293,22 @@ Doug Pruitt invented employee 'Gus Tavish', paid him $4,000 a month for a year i
 | E03 ↔ E04 | lie | Doug says he left at 17:00 and never came back; badge 203 re-entered at 19:12. |
 | E03 ↔ E09 | lie | Doug says he can't use payroll; the shredded approval is initialed D.P. |
 | E02 ↔ E12 | red_herring | Theo lied about working late to hide that he was gambling. |
+
+**Same Event, Two Views (host only; strung together they flag ?!)**
+
+- **V1: Where was Theo after 18:00?** E02 (Statement: Theo Marsh, Lead Investigator) vs E12 (Witness: Lucky Clover Casino bartender, Field Investigator): **E12 is right**, explained by E25 (Interview: Theo Marsh (rattled)). Theo says he worked late; the casino bartender says he was there from 18:00. Theo's own interview admits the casino.
+- **V2: Was Linda Crane's car in the lot at 19:10?** E30 (Witness: Mr. Fenwick, guard next door, Field Investigator) vs E04 (Building keycard log, Intelligence Analyst): **E04 is right**, explained by E31 (Witness follow-up: Mr. Fenwick). Fenwick counts spaces from the other end: his 'space 1' is space 3, Doug's. Linda's badge left at 17:31 and never came back.
+
+**Unreliable witnesses**
+
+- E30 (Witness: Mr. Fenwick, guard next door): tell E31 via D15 (wrong_spot). Fenwick counts parking spaces from the street end and was watching the game.
+
+**Doubtful mark → verification lead**
+
+- E30 (Witness: Mr. Fenwick, guard next door) → Field Investigator: Re-interview Mr. Fenwick (Witness Statements).
+- E04 (Building keycard log) → Intelligence Analyst: Re-check the keycard log (Camera and Keycard Logs).
+- E02 (Statement: Theo Marsh) → Field Investigator: Ask around about where Theo spent the evening (Witness Statements).
+- E12 (Witness: Lucky Clover Casino bartender) → Lead Investigator: Ask Theo where he really was (Suspect Files).
 
 **Key links (score bonus)**
 

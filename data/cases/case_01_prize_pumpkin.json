@@ -62,7 +62,9 @@
     { "id": "E25", "role": "forensic", "tool": "lab_request", "kind": "record", "title": "Lab sequence: dolly tarp", "hidden": true, "body": "Fibres match the blue tarp stencilled 'PIE TENT'. Under UV, the pulp handprint is a right hand with flour packed into the creases. Somebody bakes for a living." },
     { "id": "E26", "role": "intel", "tool": "access_logs", "kind": "record", "title": "CCTV: two Martys at 23:20", "hidden": true, "body": "At 23:20 Marty is standing at stall 7 on CAM 02 and wheeling a tarp-covered dolly out of the Produce Pavilion on CAM 03. The one at the stall hasn't moved in an hour: it's his life-size cardboard 'Pie-Oneer' standee. The real Marty is the one with the pumpkin.", "timestamp": "23:20" },
     { "id": "E27", "role": "intel", "tool": "money_records", "kind": "record", "title": "Locker: party supply order slip", "hidden": true, "body": "Bagged in the CCTV evidence locker: a carbon-copy order slip from Millbrook Party Supply. '1 banner: CHAMPION PUMPKIN PIE. Rush job. Paid cash. Name: M. Bloom.' Dated two days before the theft." },
-    { "id": "E28", "role": "lead", "tool": "suspect_files", "kind": "record", "title": "Archive: vendor file V-07", "hidden": true, "body": "Fair Board personnel file for vendor V-07, Marty Bloom. Last year's warning letter: 'Your Blue Ribbon Blueberry Pie may not be made from the blueberries that WON the blue ribbon.' Handwritten at the bottom: 'Keep him away from the produce. And the ribbons.'" }
+    { "id": "E28", "role": "lead", "tool": "suspect_files", "kind": "record", "title": "Archive: vendor file V-07", "hidden": true, "body": "Fair Board personnel file for vendor V-07, Marty Bloom. Last year's warning letter: 'Your Blue Ribbon Blueberry Pie may not be made from the blueberries that WON the blue ribbon.' Handwritten at the bottom: 'Keep him away from the produce. And the ribbons.'" },
+    { "id": "E29", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness: Darla, funnel cake vendor", "body": "At about 10:35 I saw Gordon Pike's green pickup parked by the livestock gate, plain as day. Engine running. Very suspicious. Very green.", "timestamp": "22:35" },
+    { "id": "E30", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness follow-up: Darla", "hidden": true, "body": "My glasses? On my head, where they always are when I'm frying. Now that you say it, the 'green truck' never moved all night. It might have been the big green dumpster by the livestock gate. Does a dumpster have headlights? No. No, it does not." }
   ],
   "contradictions": [
     { "a": "E03", "b": "E04", "kind": "lie", "note": "Marty says he never came back; his pass scanned in at 23:10." },
@@ -169,8 +171,27 @@
         { "label": "Podium → stall 7 (food court)", "reply": "Walk 3 min. Pushing a 1,100 lb pumpkin on a dolly: about 12 min." },
         { "label": "Pike farm → fairgrounds", "reply": "Drive 25 min. A 14-minute call from home at 22:30 leaves no way to be here by 23:10." },
         { "label": "Security booth → podium", "reply": "Walk 4 min. Asleep: never." }
+      ] },
+    { "id": "D15", "role": "field", "tool": "witness_statements", "action": "reinterview", "title": "Re-interview: Darla, funnel cake vendor", "prompt": "Darla is frying. She has time for one question between batches.",
+      "options": [
+        { "label": "What was Gordon wearing?", "reply": "I didn't see Gordon, I saw his truck. Obviously.", "retry_s": 20 },
+        { "label": "Where were your glasses?", "reply": "Oh. Hm. Hang on...", "unlocks": "E30" },
+        { "label": "Do you like Gordon?", "reply": "Love him. Hate his pumpkins.", "retry_s": 20 }
       ] }
   ],
+  "two_views": [
+    { "id": "V1", "event": "Where was the guard after 22:50?", "a": "E02", "b": "E05", "true": "b", "explains": "E24", "note": "Wendy says she patrolled all night; the booth camera shows her asleep. Her own interview admits the nap." },
+    { "id": "V2", "event": "Was Gordon Pike's truck at the livestock gate around 22:35?", "a": "E29", "b": "E07", "true": "b", "explains": "E30", "note": "Darla's 'green truck' was the green dumpster; she wasn't wearing her glasses. Gordon was on the phone at home from 22:30." }
+  ],
+  "witness_tells": [
+    { "witness": "E29", "tell": "E30", "dig": "D15", "kind": "eyesight", "note": "Darla's glasses were on her head; the 'truck' was a dumpster." }
+  ],
+  "verifies": {
+    "E29": {"role": "field", "tool": "witness_statements", "text": "Re-interview Darla (Witness Statements)."},
+    "E07": {"role": "intel", "tool": "comms_logs", "text": "Re-check the hotline call log (Phone and Email Logs)."},
+    "E02": {"role": "intel", "tool": "access_logs", "text": "Check the security booth camera (Camera and Keycard Logs)."},
+    "E05": {"role": "lead", "tool": "suspect_files", "text": "Ask Wendy where she was after 22:50 (Suspect Files)."}
+  },
   "rooms": ["interrogation", "forensics", "cctv", "archive"],
   "interrogation": {
     "questions": [

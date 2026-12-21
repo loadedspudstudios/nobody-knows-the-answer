@@ -13,6 +13,7 @@ const KEYS: Dictionary = {
 	"pause_menu": [KEY_ESCAPE],
 	"vote_yes": [KEY_Y],
 	"vote_no": [KEY_N],
+	"notebook": [KEY_N],  # P15-06 (only during a case, when vote_no means nothing)
 	"swap_role": [KEY_F],  # also: office ghosts flicker a lamp
 	"special": [KEY_R],  # spin your chair while seated; office ghosts rattle furniture
 	"skip": [KEY_SPACE],

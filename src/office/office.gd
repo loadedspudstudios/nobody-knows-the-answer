@@ -79,6 +79,9 @@ func _ready() -> void:
 	var leads_ui := LeadsUI.new()
 	leads_ui.name = "LeadsUI"
 	add_child(leads_ui)
+	var notebook := NotebookUI.new()  # P15-06
+	notebook.name = "NotebookUI"
+	add_child(notebook)
 	_build_environment()
 	_build_room()
 	_build_board_wall()

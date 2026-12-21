@@ -191,6 +191,10 @@ Eccentric shipping millionaire Reginald Vanderhoff vanished from his own 70th bi
   He came up from the dock path, not the house. Sailor's knot in his tie, seaweed on his shoulder. Said it was 'punch seaweed'.
 - **[E30] Archive: harbormaster's statement** · *hidden until unlocked by archive*  
   Gull Island harbormaster, filed 22 Jul: 'Young Mr. Percy brought the Golden Goose over at half past nine, timed the crossing with a stopwatch, ate one clam, and asked if the island has phone signal. It doesn't. He wrote that down and underlined it.'
+- **[E31] Witness: Bunny Ashcombe, guest** · 21:30  
+  Percy? He never left my side from nine until midnight. We talked about yachts the whole time. Well, I talked. He nodded. Very attentive young man.
+- **[E32] Witness follow-up: Bunny Ashcombe** · *hidden until unlocked by D15#2*  
+  I'd had a few champagnes. Six. Nine. Who counts? Now that I picture it, 'Percy' never blinked and was very... flat. It may have been the cardboard Percy from the photo booth.
 
 **Scene Photos**
 
@@ -219,6 +223,11 @@ Eccentric shipping millionaire Reginald Vanderhoff vanished from his own 70th bi
   - Boathouse → Gull Island: "Yacht 40 min each way. Leaving 21:25 and back by 23:30 fits."  
   - Ballroom → boathouse: "Walk 5 min."  
   - Front gate (catering van) → Gull Island: "The catering van can't drive on water. Impossible."  
+- **[D15] Re-interview: Bunny Ashcombe, guest** (reinterview, Witness Statements)  
+  _Bunny is on her tenth canape. One question._  
+  - What did Percy say about yachts? (locks 20s): "'Mm.' And 'yes'. Mostly 'mm'."  
+  - How many champagnes had you had? ✔ → E32: "Define 'had'..."  
+  - Did you see Reginald leave? (locks 20s): "Reginald who? Oh, the birthday boy! Is he still in the bathroom?"  
 
 ## Interrogation Room (Lead interviews 1 of 3 suspects; observer behind the glass sees the tells)
 
@@ -287,6 +296,22 @@ Percy owed $1.8M to Lucky Seven Lending. He left a note luring Reginald to the b
 | E01 ↔ E14 | lie | Percy says he never left; the valet saw him come in soaked at 23:35. |
 | E02 ↔ E12 | red_herring | Cassandra says she never left the ballroom; she stepped out to call her sister. |
 | E12 ↔ E13 | witness_conflict | Witnesses disagree. The phone log settles it: Pemberton is right, the DJ is wrong. |
+
+**Same Event, Two Views (host only; strung together they flag ?!)**
+
+- **V1: Where was Cassandra at 21:30?** E02 (Statement: Cassandra Vanderhoff, Lead Investigator) vs E12 (Witness: Mrs. Pemberton, guest, Field Investigator): **E12 is right**, explained by E06 (Cassandra's phone log). Mrs. Pemberton saw Cassandra in the garden; Cassandra says she never left. Her phone log shows a 13-minute call to her sister.
+- **V2: Was Percy at the party all evening?** E31 (Witness: Bunny Ashcombe, guest, Field Investigator) vs E10 (Coat check: Percy's boat shoes, Forensic Analyst): **E10 is right**, explained by E32 (Witness follow-up: Bunny Ashcombe). Bunny was tipsy and chatting to the cardboard Percy; Percy's boat shoes are soaked with seawater and black sand.
+
+**Unreliable witnesses**
+
+- E31 (Witness: Bunny Ashcombe, guest): tell E32 via D15 (drunk). Bunny had nine champagnes and was talking to a cardboard cut-out.
+
+**Doubtful mark → verification lead**
+
+- E31 (Witness: Bunny Ashcombe, guest) → Field Investigator: Re-interview Bunny Ashcombe (Witness Statements).
+- E10 (Coat check: Percy's boat shoes) → Forensic Analyst: Look at Percy's boat shoes again (Evidence Exam).
+- E12 (Witness: Mrs. Pemberton, guest) → Field Investigator: Compare the guests' accounts (Witness Statements).
+- E02 (Statement: Cassandra Vanderhoff) → Intelligence Analyst: Check Cassandra's phone records (Phone and Email Logs).
 
 **Key links (score bonus)**
 

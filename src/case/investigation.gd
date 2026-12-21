@@ -277,6 +277,7 @@ func host_print(peer: int, evidence_id: String, note: String) -> bool:
 	paper[role] = int(paper[role]) - 1
 	_c_paper.rpc(paper)
 	var sheet := _sheet_data(e, false)
+	sheet["pby"] = Net.display_name(peer)  # P15-01
 	if note != "":
 		sheet["role"] = "%s, %s" % [sheet["role"], note]
 	_enqueue(sheet)
@@ -299,7 +300,7 @@ func request_theory(text: String) -> void:
 	text = text.strip_edges().replace("[", "(").replace("]", ")").substr(0, MAX_THEORY_CHARS)
 	if text.is_empty():
 		return
-	_enqueue({"title": "THEORY", "text": text, "kind": "theory", "stamp": "", "eid": ""})  # theory cards print free
+	_enqueue({"title": "THEORY", "text": text, "kind": "theory", "stamp": "", "eid": "", "pby": Net.display_name(peer)})  # theory cards print free
 	Activity.note(self, peer, "theory")
 
 

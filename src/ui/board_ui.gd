@@ -31,6 +31,7 @@ var _note_edit: LineEdit
 var _note_target: String = ""
 var _note_point: Vector2 = Vector2.ZERO
 var _ui: Control
+var _history: VBoxContainer  # P15-07: who did what, at the board's edge
 
 
 func _ready() -> void:
@@ -65,7 +66,7 @@ func _ready() -> void:
 	var rbox := UiKit.vbox(_radial, 6)
 	UiKit.label("String type?", 16, Color.WHITE, rbox)
 	for t: String in InvestigationBoard.STRING_TYPES:
-		var b := UiKit.button(InvestigationBoard.STRING_LABELS[t], _pick_string.bind(t), rbox)
+		var b := UiKit.button("%s  %s" % [InvestigationBoard.STRING_GLYPH[t], InvestigationBoard.STRING_LABELS[t]], _pick_string.bind(t), rbox)
 		b.custom_minimum_size = Vector2(170, 40)
 		b.add_theme_color_override("font_color", InvestigationBoard.STRING_COLORS[t] if t != "linked" else Color.WHITE)
 	_note_box = UiKit.panel(Color(1.0, 0.92, 0.45))
@@ -78,6 +79,13 @@ func _ready() -> void:
 	_note_edit.custom_minimum_size = Vector2(400, 40)
 	_note_edit.text_submitted.connect(_submit_note)
 	nbox.add_child(_note_edit)
+	var hp := UiKit.panel(Color(0.08, 0.07, 0.06, 0.72))
+	hp.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_ui.add_child(hp)
+	UiKit.place(hp, Vector2(0.0, 0.5), Vector2(12, -150), Vector2(330, 10))
+	_history = UiKit.vbox(hp, 3)
+	_history.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_history.custom_minimum_size = Vector2(320, 0)
 	_close_overlays()
 	visible = false
 	Session.state_changed.connect(func(n: Session.State, _o: Session.State) -> void:
@@ -104,9 +112,12 @@ func open(b: InvestigationBoard) -> void:
 	_close_overlays()
 	_set_modal(true)
 	_update_camera()
-	_hint.text = "Click: pin held sheet · Drag: move · Drag from a tack: run string · Right-click: unpin / cut / remove\nN: sticky note · R: read · Wheel: zoom · WASD: pan · E or Esc: step back"
+	_hint.text = "Click: pin held sheet · Drag: move (drop into WHO / HOW / WHY) · Drag from a tack: run string · Right-click: unpin / cut / remove\nN: sticky note · R: read · 1 Verified · 2 Doubtful · 3 Disproven (again: unmark) · U: undo your last · Wheel: zoom · WASD: pan · E/Esc: back"
 	if _is_lead():
-		_hint.text += " · Theory cards: 1 Open, 2 Supported, 3 Disproven"
+		_hint.text += "\nTheory cards (Lead): 1 Open, 2 Supported, 3 Disproven"
+	if not board.changed.is_connected(_refresh_history):
+		board.changed.connect(_refresh_history)
+	_refresh_history()
 
 
 func close() -> void:
@@ -236,7 +247,14 @@ func _unhandled_input(event: InputEvent) -> void:
 				if bp != null:
 					var iid := board.item_at(bp)
 					if iid != "":
-						board.request_stamp.rpc_id(1, iid, InvestigationBoard.STAMPS[k - KEY_1])
+						var kind := str(board.items[iid]["d"].get("kind", ""))
+						if kind == "theory":
+							board.request_stamp.rpc_id(1, iid, InvestigationBoard.STAMPS[k - KEY_1])
+						elif kind != "note" and str(board.items[iid]["d"].get("eid", "")) != "":
+							board.request_mark.rpc_id(1, iid, InvestigationBoard.MARKS[k - KEY_1])
+			KEY_U, KEY_Z:
+				if k == KEY_U or (event as InputEventKey).ctrl_pressed:
+					board.request_undo.rpc_id(1)
 			_:
 				return
 		get_viewport().set_input_as_handled()
@@ -370,11 +388,42 @@ func _status_hover() -> void:
 	var iid := board.item_at(_hover_point)
 	if iid != "":
 		var it: Dictionary = board.items[iid]
-		_status.text = "%s%s" % [str(it["d"].get("title", "")) if str(it["d"].get("kind", "")) != "note" else "Note: " + str(it["d"].get("text", "")), "   [%s]" % str(it["st"]).to_upper() if str(it.get("st", "")) != "" else ""]
+		var t := str(it["d"].get("title", "")) if str(it["d"].get("kind", "")) != "note" else "Note: " + str(it["d"].get("text", ""))
+		if str(it.get("st", "")) != "":
+			t += "   [%s]" % str(it["st"]).to_upper()
+		if str(it.get("nm", "")) != "":
+			t += "   · submitted by %s" % it["nm"]
+		if str(it.get("mk", "")) != "":
+			t += "   · %s by %s" % [str(it["mk"]).to_upper(), it["mby"]]
+		var slot := InvestigationBoard.slot_at(it["p"])
+		if slot != "":
+			t += "   · in %s" % slot.to_upper()
+		_status.text = t
 		return
 	var sid := board.string_at(_hover_point)
 	if sid != "":
 		var s: Dictionary = board.strings[sid]
-		_status.text = "String: %s%s" % [InvestigationBoard.STRING_LABELS[s["t"]], "   ?! these two don't fit" if s.get("flag", false) else ""]
+		_status.text = "String: %s%s%s" % [InvestigationBoard.STRING_LABELS[s["t"]], "   by %s" % s["nm"] if str(s.get("nm", "")) != "" else "", "   ?! these two don't fit" if s.get("flag", false) else ""]
 		return
 	_status.text = ""
+
+
+func _refresh_history() -> void:
+	if not visible or board == null or not is_instance_valid(board):
+		return
+	for c: Node in _history.get_children():
+		_history.remove_child(c)
+		c.queue_free()
+	var head := UiKit.label("Board history (U: undo your last)", 14, Color(0.85, 0.85, 0.8), _history)
+	head.autowrap_mode = TextServer.AUTOWRAP_OFF
+	var recent: Array = board.history.slice(maxi(0, board.history.size() - 6))
+	if recent.is_empty():
+		UiKit.label("Nothing yet.", 13, Color(0.7, 0.7, 0.7), _history)
+	for e: Dictionary in recent:
+		var l := UiKit.label(str(e["t"]).left(48), 13, Palette.player_color(int(e["c"])), _history)
+		l.autowrap_mode = TextServer.AUTOWRAP_OFF
+		l.clip_text = true
+		l.add_theme_constant_override("outline_size", 4)
+		l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+	var hp := _history.get_parent() as Control
+	UiKit.place(hp, Vector2(0.0, 0.5), Vector2(12, -150), Vector2(340, 26 + 20 * _history.get_child_count()))
