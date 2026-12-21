@@ -1,5 +1,7 @@
 # Development Phases and Tasks
 
+Version 0.4 · 2026-12-21 · Role-based evidence phases (24 to 27) and the C11 murder weapon library added
+
 Version 0.3 · 2026-12-20 · Steam review research phases (14 to 21) added; polish and Steam moved to the end
 
 Each phase ends with something **playable** and a clear exit test. Task ids (P2-04) are meant to become GitHub issues. Owner: **C** = Claude Code, **J** = Josh, **C+J** = Claude builds, Josh reviews or tests. Size: S (under half a day of agent work), M (about a day), L (several days).
@@ -8,17 +10,18 @@ Each phase ends with something **playable** and a clear exit test. Task ids (P2-
 
 Order rationale: networking and the session state machine come first because everything else replicates through them. The board comes after the basic investigation loop so it is built against real case data. Art comes late, on top of working greybox.
 
-**Order of work (2026-12-20).** Phase numbers are ids, not the order. Build in this order:
+**Order of work (2026-12-21).** Phase numbers are ids, not the order. Build in this order:
 
 | Step | Phases | Status |
 |---|---|---|
 | 1 | 0 to 6: setup, sandbox, lobby loop, investigation, minigames, board, distractions, art and audio | Built; Josh's playtests open |
 | 2 | 9 to 13: side rooms | 9 to 13 built; Josh's playtests open |
 | 3 | **14 to 21: player research phases** (`docs/05_Player_Research_Steam_Reviews.md`) | 14 and 15 built; 16 to 21 not started |
-| 4 | 7: external playtest of the full game | Not started |
-| 5 | 22: final polish | Not started |
-| 6 | 23: Steam (was Phase 8) | Not started |
-| After launch | C1 to C10 content roadmap (some items pulled forward into 14 to 21; C9 art detail can run alongside any step before 22) | |
+| 4 | **24 to 27: role-based evidence** (design section 18: the evidence chain, the four departments, the six-section board) | Not started |
+| 5 | 7: external playtest of the full game | Not started |
+| 6 | 22: final polish | Not started |
+| 7 | 23: Steam (was Phase 8) | Not started |
+| After launch | C1 to C11 content roadmap (C11: 30-piece murder weapon library) (some items pulled forward into 14 to 21; C9 art detail can run alongside any step before 22) | |
 
 ---
 
@@ -462,9 +465,79 @@ From research section 7A and 7C and Dale & Dawson's customization praise. Gives 
 | P21-06 | Office growth, first 3 unlocks from C5 (kitchenette, bigger board panel, trophy shelf), visible next lobby | C+J | M |
 | P21-07 | Playtest: 5 cases in one session, then look at the wall together | J | S |
 
+## Phases 24 to 27: Role-based evidence (the identity of Nobody Knows)
+
+Added 2026-12-21 from Josh's role-based evidence design (`01_Vertical_Slice_Design.md` section 18). These phases make every role physically discover, process, package and carry its evidence to the board, so the board is the only place the whole truth exists. They come after Phases 16 to 21 and **before** the external playtest (Phase 7), so testers judge the game with its full identity. The old rules still win: Rule of Three for every choice, host authority (solutions, contradiction pairs, chains and reliability grades never leave the host, ghosts get no evidence), one Who + How + Why accusation.
+
+### Phase 24: The evidence chain
+
+Every department's evidence goes through one chain: receive, discover, capture, process, package, carry, pin, connect, judge (design 18.2).
+
+**Exit test:** in a 4-player run of case 001, every key-link item needs at least one action beyond reading it on a screen before it can reach the board; every pinned item shows its evidence number and origin label; every case has 3+ cross-department chains, and each department starts at least one.
+
+| ID | Task | Owner | Size |
+|---|---|---|---|
+| P24-01 | Evidence numbers and origin labels: the host assigns `EVIDENCE #NNN` when an item is first packaged; the label shows type, discovered by (department), processed by (player), source, result, confidence and status (live from marks). Replicated with board deltas and the late-join sync | C | M |
+| P24-02 | Physical item types: the 15 looks in design 18.3 (photo, bag, fingerprint card, lab report with coloured header, statement, transcript, CCTV still, green-bar financial report, dot-matrix phone log, folded map, timeline strip, suspect profile, sticky, theory card, red X card) as document-generator templates, readable at 3 m. Models in art list B27 | C+J | M |
+| P24-03 | Packaging: a label printer in each department; physical samples go into a clear evidence bag with their report and photo as **one** carried item; bags are free, report pages still use the paper budget | C | M |
+| P24-04 | Inconclusive results: case data `inconclusive` on a dig or lab outcome, with a follow-up (better sample, re-run, or a request to another role). Prints INCONCLUSIVE and opens a lead. Validator: never the only path to a key link without a follow-up; never random | C | M |
+| P24-05 | Result-driven leads: case data `leads_from` on items, so finishing one offers up to 3 named follow-ups through the Phase 14 lead system (design 18.7) | C | S |
+| P24-06 | Cross-department chains: case schema `chains` (first role's item unlocks the second role's dig), the finished item credits both departments; the 6 chain kinds in design 18.6. Validator: 3+ chains per case, each department starts one; content for cases 001 to 006 | C | L |
+| P24-07 | Handling comedy (player-driven only): one tack through two sheets (they move together until split with E), grabbing the wrong tack pulls a string off, two players grabbing one report tug for it. Nothing is ever destroyed; dropped items are rescued to a desk | C | S |
+| P24-08 | Autotest: labels and leads carry no solution, chain unlocks reach only the target role, inconclusive results never dead-end, ghosts get nothing | C | S |
+| P24-09 | Playtest: does carrying evidence to the board feel like progress, or like chores? | J | S |
+
+### Phase 25: Forensics and Intelligence departments
+
+**Exit test:** Forensics finishes the coffee-mug walkthrough (design 18.2) in case 001 in under 3 minutes; Intelligence finishes a financial trace and a CCTV still; both items arrive on the board through the evidence chain.
+
+| ID | Task | Owner | Size |
+|---|---|---|---|
+| P25-01 | Exam table: a sealed bag arrives in the lab tray (case data, or carried in by Field); place the object, rotate it with the mouse, sweep the UV lamp; 3 candidate spots, 1 real. Builds on P11-03 | C | M |
+| P25-02 | Forensic camera: photograph the found spot; a centred shot is clean, a sloppy one prints INCONCLUSIVE and can be retaken | C | S |
+| P25-03 | Print database at the lab computer: upload the photo, compare against 3 profiles with a ridge overlay; result `MATCH: NAME · 94% · VERIFIED` from case data | C | M |
+| P25-04 | One compare widget for the other lab tests: ballistics (casing marks), footwear, fabric, hair fibre, toolmark, blood, DNA. Each is "pick 1 of 3 references"; outputs the matching lab report type | C | M |
+| P25-05 | Financial database: search an account from a lead, pick the suspicious transaction out of 3, hop to the business registry (owner and relatives). Extends P3B-08; prints a financial transaction report | C | M |
+| P25-06 | CCTV request flow: building, camera, scrub, identify, capture still, timestamp, print. Building and camera are 3-option picks; extends Phase 12. Produces a timestamped still, which can contradict a witness | C | M |
+| P25-07 | More records on the Intel computer, grouped as 3 tabs (Records: employee, access logs, social; Comms: phone, texts, email; Surveillance: CCTV, GPS). Each search is 3-option and prints its report type | C | M |
+| P25-08 | Display rename: Forensic Analyst becomes **Forensics Specialist** in UI, taglines and docs (role id stays `forensic`) | C | S |
+| P25-09 | Content for cases 001 to 006, validator rules, privacy autotest | C | M |
+| P25-10 | Playtest: Forensics and Intelligence each run a full case | J | S |
+
+### Phase 26: Field and Lead departments
+
+**Exit test:** Field interviews two witnesses and one suspect per case with an approach choice and limited questions, producing signed statements; the Lead builds a timeline and a contradiction card from other departments' items without seeing any raw data of their own that names the culprit.
+
+| ID | Task | Owner | Size |
+|---|---|---|---|
+| P26-01 | **[J]** Q22: move the Interrogation Room from the Lead to the Field Investigator, with the Lead behind the glass (default A) | J | S |
+| P26-02 | Witness interviews: witness stand-ins (art list B29) in the Interrogation Room or by phone at the Field desk. Approach (Friendly / Professional / Aggressive), then 3 rounds of 1 of 3 questions; answers depend on the approach. Prints a signed statement with confidence and verification status | C | L |
+| P26-03 | Suspect interviews move to Field (per Q22); the Lead takes the observer side of the glass, gets the tells and taps the glass. Still one suspect interview per case | C | M |
+| P26-04 | Needs verification: Field marks a statement line, which becomes a Doubtful mark and a lead for Intelligence or Forensics | C | S |
+| P26-05 | Location inspection: point-and-click scene views (3 views, 3 hotspots each) produce a location report and an annotated photo. Extends P3B-11 | C | M |
+| P26-06 | Witness and vehicle identification: compare a description against 3 profiles; prints an identification report | C | S |
+| P26-07 | Lead timeline: drag timestamped items into the TIMELINE section in order; the Lead can print a timeline sheet snapshot | C | S |
+| P26-08 | Lead card types (3): Theory, Contradiction (red X, placed across two strung items, prints a contradiction report), Opportunity (who had access). Relationships stay strings | C | M |
+| P26-09 | Content for cases 001 to 006 (witness scripts, scenes, IDs), validator, autotest | C | M |
+| P26-10 | Playtest: does Field feel like a detective and the Lead like a strategist? | J | S |
+
+### Phase 27: The board where the truth lives
+
+**Exit test:** the board shows six sections; quality labels update as marks and contradictions change; the results screen grades reliability calls; the validator proves no single role's data covers Who, How and Why on its own.
+
+| ID | Task | Owner | Size |
+|---|---|---|---|
+| P27-01 | Six board sections: SUSPECTS, EVIDENCE, LOCATIONS, TIMELINE, MOTIVE, THEORIES (design 18.4). Guides only; ruler and WHO / HOW / WHY slots keep working. Header art in B27 | C | M |
+| P27-02 | Evidence quality labels: Confirmed / Strong / Uncertain / Contradictory / Disproven derived from the 3 marks, processing and contradictions (design 18.5); colour band on every label | C | S |
+| P27-03 | Reliability scoring: host-only case data `reliability` (planted lies, honest mistakes, trustworthy key items); results show each call right or wrong; new score table (design 18.5); validator | C | M |
+| P27-04 | "Nobody knows" validator rule: for every role (and combined role at 2 and 3 players), its own items cannot cover the key links for Who, How **and** Why together | C | S |
+| P27-05 | Results recap: "who found what" chain for each key item, by department and player | C | S |
+| P27-06 | Autotest: reliability grades never reach clients before results; six sections sync | C | S |
+| P27-07 | Playtest: does the board feel like the only place the truth exists? | J | S |
+
 ---
 
-## Phase 7: External playtest and tuning (runs after Phases 14 to 21)
+## Phase 7: External playtest and tuning (runs after Phases 14 to 21 and 24 to 27)
 
 Moved 2026-12-20: the external playtest now judges the game with the research phases in, so their fixes are tested by real groups before polish and Steam. The research targets are part of the exit test.
 
@@ -534,6 +607,7 @@ _Pulled forward on 2026-12-20 into Phases 14 to 22: C1 cases 007 to 010 and 3 sp
 | C10 | **Community cases (future):** Steam Workshop for player-made cases, built on the P20-05 authoring kit and the validator; only after the case format is stable. |
 | Cadence | **Content roadmap after launch:** one new handcrafted case a month (P20-05 kit), a new category or room mechanic each quarter, seasonal cosmetics. Dale & Dawson reviews show a stalled roadmap loses the player base. |
 | C9 | **Lived-in office pass:** the detail that makes the office and rooms feel like a real, slightly worn workplace. Full list below. |
+| C11 | **Murder weapon library:** 30 physical evidence pieces in 9 lookalike families (3 to 5 items of similar shape, colour and description each), with an exam-table weapon identification and a purchase-record chain. Full list below. |
 
 ### C9: Lived-in office pass (environment detail)
 
@@ -633,8 +707,61 @@ Added 2026-12-20 at Josh's request. The slice office reads well but is clean and
 | C9-11 | Screenshot before/after sheet from the same 6 camera spots; perf report must stay within the P6-11 budget | C | S |
 | C9-12 | Josh review: does it feel lived in without getting noisy? Mark items to cut or push further | J | S |
 
+### C11: Murder weapon library (30 lookalike evidence pieces)
+
+Added 2026-12-21 at Josh's request. Murder cases (comedic) get a library of 30 physical evidence pieces. The point is **lookalikes**: each weapon belongs to a family of 3 to 5 items with a similar shape, colour and description, so a witness saying "something small, black and L-shaped" or "a heavy red thing" fits several of them, and the team has to work out which one it really was.
+
+**How a murder case uses it.** The case picks one family and puts 3 of its items in play (Rule of Three): the real weapon and 2 lookalikes, each tied to a different suspect. Forensics examines the bagged items on the exam table and finds the **tell** that separates them; Intelligence ties the right one to a purchase or ownership record (the "identify a weapon" chain, design 18.6); Field finds where each one was. For murder cases the accusation's **How** options are those same 3 lookalikes. The family, lineup and answer are host-only.
+
+| Family (shared look) | # | Item | Look | The tell that separates it | Found by |
+|---|---|---|---|---|---|
+| **Small black handguns** (palm-sized, black, L-shaped) | W01 | Revolver (snub-nose) | Black, short barrel, round cylinder | One spent chamber; rifling matches the casing at the scene | Ballistics |
+| | W02 | Gun (semi-auto pistol) | Black, square slide | Filed serial number that the lab restores | Ballistics, UV |
+| | W03 | Starter pistol | Black, plugged barrel, faded red tip | Can't fire a bullet; blank residue only | Residue test |
+| | W04 | Hot glue gun | Black, L-shaped, trigger and nozzle | Dried glue strings and a scorched nozzle | Fibre test |
+| **Silver blades** (long silver blade, dark handle) | W05 | Knife (chef's knife) | 20 cm blade, black riveted handle | A chip in the edge matches the cut | Toolmark |
+| | W06 | Razor (folding straight razor) | Folding blade, black handle | A barber's initials engraved inside the handle | Exam hotspot |
+| | W07 | Letter opener | Silver, dull edge, crest on the handle | Edge too dull for a clean cut; ink stain | Toolmark |
+| | W08 | Cake knife | Silver, serrated, black handle | Frosting in the serrations glows under UV | UV sweep |
+| **Wooden clubs** (long, round, light wood) | W09 | Baseball bat | Light wood, taped grip | Wood grain pattern in the bruise; signed by a minor-league team | Fibre test |
+| | W10 | Rolling pin | Light wood, spinning handles | Flour packed in the grain | Residue test |
+| | W11 | Croquet mallet | Light wood, painted stripe | Blue paint flake at the scene | Fibre test |
+| **Steel bars** (grey, bent or hooked end) | W12 | Tire iron | Grey L-bar, socket end | Hex socket shape matches the mark | Toolmark |
+| | W13 | Crowbar | Grey bar, split claw end | Claw marks on the door frame | Toolmark |
+| | W14 | Fire poker | Grey bar, hook spur, brass knob | Soot and ash | Residue test |
+| **Heavy red desk items** (red, chunky, desk-sized) | W15 | Heavy red desk stapler | Red, long, chrome base | A staple still jammed in it matches the one at the scene; the victim's name engraved (it was "borrowed") | Exam hotspot |
+| | W16 | Hole punch | Red, chunky, lever on top | Paper dots inside match the confetti at the scene | Fibre test |
+| | W17 | Weighted tape dispenser | Red, heavy, tape roll | A fingerprint on the tape tab | Print lift |
+| **Red cylinders** (red, tall, nozzle or cap on top) | W18 | Fire extinguisher | Red, gauge, black hose | Gauge in the red (discharged); powder at the scene | Residue test |
+| | W19 | Thermos flask | Red, screw cup, dented | A cocoa ring and a dent that matches | Toolmark |
+| | W20 | Seltzer siphon | Red, chrome trigger head | Soda residue (it fizzes in the reagent test) | Reagent test |
+| **Gold trophies** (gold figure on a block base) | W21 | 2nd Place Trophy | Gold-ish figure, "2ND PLACE · REGIONAL CHILI" plaque | Plaque engraving; the 1st place winner is a suspect | Exam hotspot |
+| | W22 | 1st Place Trophy | Bigger gold figure, marble base | Figure's arm snapped off; the arm is at the scene | Exam hotspot |
+| | W23 | Bowling trophy | Gold bowler, heavy base | Weighted base matches the dent's depth | Toolmark |
+| | W24 | Participation trophy | Gold plastic, hollow | Too light to hurt anyone (rules itself out, comedy) | Weigh-in on the exam table |
+| **Yellow ducks** (yellow, small, beak) | W25 | Rubber duck | Yellow rubber, orange beak | A heel scuff on its back: someone stepped on it and fell | Footwear test |
+| | W26 | Duck-shaped soap | Pale yellow, matte | Melts under the lab lamp; soap scum at the scene | UV sweep |
+| | W27 | Duck bath thermometer | Yellow, red dial on its belly | Dial stuck at 41 °C, the bath the witness described | Exam hotspot |
+| **Fuzzy toys** (round, fuzzy, big eyes) | W28 | Talking toy owl ("Chatterfluff", our own design, not a real brand) | Fuzzy, big eyes, ear tufts | It repeats the last thing it heard: an audio clue Intelligence can clean up | Audio playback |
+| | W29 | Hamster plush | Fuzzy, round, big eyes | Stuffing replaced with a brick | Weigh-in on the exam table |
+| | W30 | Fuzzy slipper with eyes | Fuzzy, round toe, googly eyes | Carpet fibres from the victim's office | Fibre test |
+
+Nine families: 4 + 4 + 3 + 3 + 3 + 3 + 4 + 3 + 3 = 30. Every family has 3 to 5 members, so any case can field a lineup of 3. All designs are our own (the talking toy is a generic fuzzy owl, not a licensed toy).
+
+| ID | Task | Owner | Size |
+|---|---|---|---|
+| C11-01 | Weapon schema: library file `data/weapons.json` (id, family, look tags: shape, colour, size; description; tells per test) and a host-only case `weapon` block (family, lineup of 3, answer). Validator: lineup from one family, answer in the lineup, every decoy has a tell some role can reach, murder cases' How options are the lineup | C | M |
+| C11-02 | 30 models through the model pipeline (PLAN first, `tools/new_model.py`), one family per PR; family members share a silhouette and palette swatch on purpose, the tell is a small modelled detail. Family lineup sheets for Josh. Art list B28 | C+J | L |
+| C11-03 | Weapon examination at the exam table (P25-01): rotate, UV, magnify, weigh; pick the tell; prints a weapon identification sheet | C | M |
+| C11-04 | Ownership and purchase records for every weapon (receipts, registrations, a trophy engraving log) for Intelligence; the "identify a weapon" chain | C | S |
+| C11-05 | Field descriptions written to fit the whole family ("something red and heavy"), plus where each lineup item was found | C | S |
+| C11-06 | First 3 murder cases on the library (from the C1 themes), then at least one case per family over time | C+J | L |
+| C11-07 | Per-run variation (with P20-03): a murder case can re-roll which 2 family members are the decoys; the real weapon and culprit stay fixed | C | S |
+| C11-08 | Autotest: lineup answer never reaches a client, tells only reach Forensics, Rule of Three on the lineup | C | S |
+| C11-09 | Playtest: can the team tell lookalikes apart without it feeling unfair? | J | S |
+
 ## Critical path
 
-P0-03 → P0-04 → P1-01 → P1-03 → P2-04 → P3-01 → P3-02 → P3-08 → P3B-01 → P4-01 → P4-04 → P5-01 → (side rooms) → P14-01 → P14-02 → P15-02 → P16-02 → P17-02 → P19-01 → P20-03 → P7 → P22 → P23-02
+P0-03 → P0-04 → P1-01 → P1-03 → P2-04 → P3-01 → P3-02 → P3-08 → P3B-01 → P4-01 → P4-04 → P5-01 → (side rooms) → P14-01 → P14-02 → P15-02 → P16-02 → P17-02 → P19-01 → P20-03 → P24-01 → P24-06 → P25-01 → P26-02 → P27-03 → P7 → P22 → P23-02
 
-The biggest risks are **idle players** (P14-01 measures it before anything else is built on top), **reconnect** (P16-02 is the largest networking task and touches every private data path), **board feel** (P4-03, P4-04: if pinning and stringing isn't satisfying, the signature mechanic fails) and **case clarity** (paper playtests in P0-09 de-risk this cheaply). Prototype P4-03 and P4-04 as a single-player toy in Phase 1 spare time if possible.
+The biggest risks are **idle players** (P14-01 measures it before anything else is built on top), **reconnect** (P16-02 is the largest networking task and touches every private data path), **board feel** (P4-03, P4-04: if pinning and stringing isn't satisfying, the signature mechanic fails) and **case clarity** (paper playtests in P0-09 de-risk this cheaply). Added 2026-12-21: **evidence chores** (P24-09: if carrying evidence feels like busywork, shorten the chain before adding more departments' tools). Prototype P4-03 and P4-04 as a single-player toy in Phase 1 spare time if possible.
