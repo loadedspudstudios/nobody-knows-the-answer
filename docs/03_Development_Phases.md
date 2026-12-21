@@ -20,9 +20,10 @@ Order rationale: networking and the session state machine come first because eve
 | 2 | 9 to 13: side rooms | 9 to 13 built; Josh's playtests open |
 | 3 | **14 to 21: player research phases** (`docs/05_Player_Research_Steam_Reviews.md`) | 14 to 18 built; 19 to 21 not started; Josh's playtests open |
 | 4 | **24 to 27: role-based evidence** (design section 18: the evidence chain, the four departments, the six-section board) | Not started |
-| 5 | 7: external playtest of the full game | Not started |
-| 6 | 22: final polish | Not started |
-| 7 | 23: Steam (was Phase 8) | Not started |
+| 5 | **28: social behavior** (emotes, comic intros, custom stickers, claimed desk items) | Not started |
+| 6 | 7: external playtest of the full game | Not started |
+| 7 | 22: final polish | Not started |
+| 8 | 23: Steam (was Phase 8) | Not started |
 | After launch | C1 to C11 content roadmap (C11: 30-piece murder weapon library) (some items pulled forward into 14 to 21; C9 art detail can run alongside any step before 22) | |
 
 ---
@@ -566,7 +567,37 @@ Every department's evidence goes through one chain: receive, discover, capture, 
 
 ---
 
-## Phase 7: External playtest and tuning (runs after Phases 14 to 21 and 24 to 27)
+## Phase 28: Social behavior (being yourself in the office)
+
+Added 2026-12-21 from Josh's playthrough notes. Five features that let players show who they are: **emotes, comic intros, custom approval stickers, custom denial stickers and claimed desk items**. It runs after Phase 27, because the stickers sit on the finished board and the intros use the titles from P21-03, and before the external playtest (Phase 7), so testers see it. Phase numbers are ids, not the order.
+
+**Exit test:** in a 4-player session every player sets up their intro, both stickers and a desk item in under 3 minutes without help; each player uses an emote during a case at least once; a teammate can tell whose sticker and whose desk they are looking at without asking; nothing here reveals, blocks or changes evidence.
+
+**Rules for the whole phase**
+- **Expression only.** No feature gives an advantage, costs case time or touches case data.
+- **Three at a time.** 3 emotes on the wheel, 3 saved texts per sticker, 3 desk items out. The collection behind them may be bigger (Q20).
+- **Meaning never depends on custom text.** Approval is always green with a ✔, denial always red with a ✖.
+- **The host has the last word.** Clients send choices and text; the host cleans, limits and replicates them, as it does for names and chat.
+
+| ID | Task | Owner | Size |
+|---|---|---|---|
+| P28-01 | Agent File data: equipped emotes, intro, sticker texts and desk items saved in `user://profile.json`, sent with the join hello, cleaned by the host, replicated in the roster, kept through a reconnect (P16-02). Old profiles get defaults | C | M |
+| P28-02 | Agent File screen at the wardrobe mirror, with 3 tabs: Outfit (today's screen), Intro and Emotes, Stickers and Desk. Live preview of each; locks during a case like the wardrobe | C | M |
+| P28-03 | Emote system: hold B for a 3-slot wheel (same feel as the quick calls on C). Everyone nearby sees the body animation and a small icon over the head; you see your own hands. Moving or interacting cancels it. Works seated and with a sheet in hand, never drops the sheet, has a short cooldown | C | M |
+| P28-04 | First 9 emotes, pick 3 to equip: wave, slow clap, facepalm, finger guns, dramatic point, shrug, salute, shocked gasp, victory dance. New clips on `CHAR_Rig` with upper-body versions for seated and carrying | C+J | L |
+| P28-05 | High five: emote it at a teammate and they have 5 s to press E to complete it. Left hanging plays a sad sound | C | S |
+| P28-06 | Comic intros: each player builds their own reveal panel from 3 entrances (hat tip, trip into frame, heroic wind), 3 backdrops (starburst, speed lines, halftone dots) and 3 stingers. The banner line is a role tagline (default), an earned title (P21-03) or their own text, up to 40 characters. A "Play my intro" button previews it. Same length and unanimous skip as now | C | M |
+| P28-07 | Custom vote stickers: voting on a case slaps your sticker on the floating folder, where everyone sees it land. Accept uses your approval text, Decline your denial text, up to 24 characters each. 3 saved texts per kind, prefilled ("LET'S GO", "FINE, I GUESS", "MY MOM SAID YES" / "ABSOLUTELY NOT", "NOT ON MY LUNCH", "ASK MY LAWYER") and all editable | C | M |
+| P28-08 | Stickers on the board: marking evidence Verified or Disproven adds your approval or denial sticker, small, beside the official mark. The mark keeps its own wording and stays readable at 3 m; Doubtful has no sticker. Removing the mark removes the sticker | C | S |
+| P28-09 | Claimed desk items: pick up to 3 from a set of 9 (art list B30). When you claim a role desk they appear on its item spots with your nameplate; when you switch desks they move with you. A player holding two roles gets them on the first desk they claimed. Works with every desk, including the spare fifth one | C+J | M |
+| P28-10 | Borrowing: anyone can pick up, throw or hide a claimed item. Looking at it shows "Property of Dana". It goes home when a case starts, and its owner can call it back from their nameplate. Items stay clear of the station, printer tray and evidence spots, and are never mistaken for evidence (checked against the C11 weapon families) | C | S |
+| P28-11 | Custom text safety: single line, length caps, no control or markup characters, rate limit on edits. A "Show custom text" setting swaps everyone's text for the defaults on your screen; muting a player (P17-03) does it for that player. The host can reset a player's text from the player list. The word filter for public lobbies is P23-10 | C | S |
+| P28-12 | Autotest: replication to late joiners and after a reconnect, oversized and markup text cleaned by the host, emotes never move a player or drop a sheet, items go home at case start, ghosts can't emote or show custom text to the living during a case (same rule as chat) | C | S |
+| P28-13 | Playtest: 3 cases with 4 players, everyone builds an Agent File first. Are stickers funny on the third case, and do emotes help someone with no microphone? | J | S |
+
+**Suggested PR order:** P28-01 and 02, then emotes (03 to 05), intros (06), stickers (07, 08, 11) and desk items (09, 10). Custom text safety ships in the same PR as the first feature that shows typed text.
+
+## Phase 7: External playtest and tuning (runs after Phases 14 to 21 and 24 to 28)
 
 Moved 2026-12-20: the external playtest now judges the game with the research phases in, so their fixes are tested by real groups before polish and Steam. The research targets are part of the exit test.
 
@@ -616,6 +647,7 @@ Josh moved Steam out of Phase 6 on 2026-12-19 and, on 2026-12-20, to the very en
 | P23-07 | Rich presence ("Investigating case 004, 8:20 left") and join-from-friends-list | C | S |
 | P23-08 | Achievements and stats (from C7), tied to titles (P21-03) | C | S |
 | P23-09 | Steam Deck check: controller layout, 1280×800 UI, suspend/resume reconnect | C+J | M |
+| P23-10 | Word filter for names, chat and all custom text (P28-11) through Steam's text filtering, required before public lobbies (P23-06) go live | C | S |
 
 ---
 
@@ -628,7 +660,7 @@ _Pulled forward on 2026-12-20 into Phases 14 to 22: C1 cases 007 to 010 and 3 sp
 | C1 | **Cases:** cases 007 to 015 (one per theme: office party, school science fair, cruise ship talent show, haunted B&B, food truck rally, museum night, marathon, wedding cake, zoo escape). A special conditions library (power cut mid-case, one role muted, paper budget of 2, Supervisor on holiday, "the printer only prints in landscape"). More phone tips and joke calls per case. Each case gets its room blocks (interview script, lab sequence, CCTV feeds, archive file). |
 | C2 | **Roles 5 and 6:** Records Clerk (owns the Archive, filing cabinets, a date stamp and the "lost file" request) and Phone Desk (a switchboard with 3 lines, call transfers, a message pad). New desks for both (see C9 desk lists). 5 to 6 player balancing: paper budget, timer, distraction cadence and how many hidden items per role. |
 | C3 | **More distractions:** coffee spill (slip zone, mop it up), power outage (screens off, torch on, 20 s), computer crash (blue screen, reboot by holding E), surprise delivery (a parcel nobody ordered blocks a desk), filing disaster (a cabinet drawer dumps paper), Supervisor visit (everyone has to look busy), broken coffee machine, a pigeon got in, the fire alarm test that isn't a drill, a squeaky chair that won't stop. |
-| C4 | **Cosmetics:** pants and shoes categories, body types, hairstyles and facial hair, glasses, ties and lanyards, seasonal hats, more reveal animations and taglines, a desk nameplate style per player. |
+| C4 | **Cosmetics:** pants and shoes categories, body types, hairstyles and facial hair, glasses, ties and lanyards, seasonal hats, more reveal animations and taglines, a desk nameplate style per player. Custom intros, stickers and desk items start in Phase 28; this adds more of each. |
 | C5 | **Office growth by reputation:** unlock a kitchenette, a break room couch, a bigger board (second panel), framed press clippings, a trophy shelf, an aquarium, a better coffee machine, the Supervisor's office interior. Each unlock is visible the next time the team is in the lobby. |
 | C6 | **Procedural variations** on top of handcrafted templates: swap the culprit, shuffle red herrings, rename suspects, move the timeline, re-roll the locker code and the CCTV doubles. The validator runs on every generated variant. |
 | C7 | **Platform:** controller support, accessibility (subtitles for every bark and call, colour-blind string colours, hold-to-toggle options, text size), localization, Steam achievements and stats. |
