@@ -1,6 +1,6 @@
 # Nobody Knows The Answer: Vertical Slice Design
 
-Version 0.2 · 2026-12-18 · Status: Josh's answers to Q1–Q17 applied
+Version 0.3 · 2026-12-21 · Status: Josh's answers to Q1–Q17 applied; section 18 (role-based evidence identity) added
 
 ## 1. What the vertical slice must prove
 
@@ -145,7 +145,7 @@ Four roles in the slice. Each role owns one workstation with exactly three tools
 | Role | Station | Tool 1 | Tool 2 | Tool 3 |
 |---|---|---|---|---|
 | Lead Investigator | Case desk | Suspect Files (statements and alibis) | Theory Cards (write, set status) | Accusation Form |
-| Forensic Analyst | Lab bench | Print Compare (match a lifted print to 3 suspect print cards) | Evidence Exam (inspect item photos for details) | Lab Request (send a sample, result prints in 45s) |
+| Forensic Analyst (Forensics Specialist after the slice, section 18) | Lab bench | Print Compare (match a lifted print to 3 suspect print cards) | Evidence Exam (inspect item photos for details) | Lab Request (send a sample, result prints in 45s) |
 | Intelligence Analyst | Computer | Phone and Email Logs | Bank and Purchase Records | Camera and Keycard Logs |
 | Field Investigator | Field desk | Witness Statements | Scene Photos | Location Map |
 
@@ -304,3 +304,196 @@ More than one office room, office upgrades, 5–6 player roles, body type and ha
 Josh's Steam review research on Scam Line and Dale & Dawson Stationery Supplies set the rules for everything built after the side rooms. Full write-up: `05_Player_Research_Steam_Reviews.md`; tasks: Phases 14 to 21 in `03_Development_Phases.md`, before the external playtest, final polish and Steam.
 
 The short version: solving the case together is the gameplay, and the office is fun enough that nobody minds being there. The corkboard, asymmetric evidence and physical office interaction are the three defining mechanics. Nobody sits idle, no task is busywork, voice is preferred but never required, the board records and never solves, the office is never a waiting room, and friend groups come first.
+
+## 18. The identity of Nobody Knows: role-based evidence (2026-12-21)
+
+Added 2026-12-21 from Josh's role-based evidence design. This section is the game's identity statement. Everything after the slice is judged against it. Tasks: Phases 24 to 27 and content phase C11 in `03_Development_Phases.md`.
+
+> **Four players, four departments, four incomplete versions of the truth, and one enormous corkboard that brings everything together.**
+
+**The fundamental principle:** every player is responsible for physically discovering, processing, validating and submitting a different kind of evidence. Nobody receives a document, reads it aloud and is finished. Each player works their station, operates equipment, makes decisions, and produces a **physical evidence item** that is carried to the board. The Investigation Board is the **only** place where the complete picture of the case exists.
+
+- Forensics knows whose fingerprints were found.
+- Intelligence knows who paid whom.
+- Field knows who was seen at the scene.
+- The Lead knows how the evidence fits together.
+
+Nobody knows the whole story until the team talks and physically connects the evidence.
+
+### 18.1 The four departments
+
+| Role (display name) | Department | Gameplay identity | Signature interaction | Primary output |
+|---|---|---|---|---|
+| Lead Investigator | Central Investigation Office | Strategic deduction and organisation | Physical corkboard manipulation, theory cards, timeline | Theories, timelines, contradiction reports, the final accusation |
+| Forensics Specialist | Forensics Laboratory | Hands-on lab work | UV examination and fingerprint matching | Bagged physical evidence and lab reports |
+| Intelligence Analyst | Intelligence & Records | Digital detective work | Database searches and CCTV review | Printed digital records and timestamped stills |
+| Field Investigator | Field Operations | Interviews and environmental investigation | Witness interviews | Signed statements and location reports |
+
+Role ids in code stay `lead`, `forensic`, `intel`, `field`; only display names change ("Forensic Analyst" becomes "Forensics Specialist"). The Lead organises the investigation but **cannot access all the information** from their own desk. The Lead is not primarily collecting; they are interpreting.
+
+What exists today and what this section adds:
+
+| Department | Already built (slice + Phases 3.5 to 15) | Added by this section |
+|---|---|---|
+| Forensics | Print Compare, Lift the Print, Evidence Exam hotspots, lab test choice, Forensics Lab (microscope, UV sweep, reagents, match monitor) | Sealed evidence bags arrive at the lab; the item is placed on the exam table and **rotated** under UV; forensic camera photo; database compare with a confidence %; package into a labelled bag; weapon examination against lookalikes (C11); ballistics, footwear, fabric and toolmark comparisons; inconclusive results |
+| Intelligence | Logs and records viewers, cross-reference MATCH cards, follow the money, phone trace, CCTV Room scrub and locker | Financial database search and business registry hop; GPS and building access history; email and message recovery; CCTV stills printed with a timestamp; employee records and social connections |
+| Field | Witness statements, scene photo enhance, location map, alibi travel check, re-interview | **Witness interview room** with an approach choice; point-and-click location inspection; witness identification against suspect profiles; signed statements with a verification status; neighbourhood and vehicle reports |
+| Lead | Suspect Files, theory cards with stamps, accusation, warrant request, Interrogation Room, WHO / HOW / WHY slots | Six board sections, timeline arrangement, contradiction cards (red X), relationship and opportunity cards, contradiction reports printed from the board |
+
+**Who runs interviews.** In the new identity, interviews are Field's signature. The Interrogation Room (Phase 10, built for the Lead) becomes the **Field Investigator's** room for suspect and witness interviews, and the Lead moves to the observation side of the one-way glass, where they already get the tells. This keeps the Lead interpreting instead of collecting. Josh confirmed this on 2026-12-21 (Q22, answer A); Phase 26 builds it.
+
+### 18.2 The evidence chain (one loop for every role)
+
+Every piece of evidence, whatever department it comes from, goes through the same chain:
+
+| Step | What the player does | Example (fingerprint on a mug) |
+|---|---|---|
+| 1. Receive | A lead, sealed evidence bag or assignment arrives at the station | A sealed bag with the victim's coffee mug lands in the lab tray |
+| 2. Discover | Operate equipment to find something | Place the mug on the exam table, switch on the UV lamp, rotate it until a print glows |
+| 3. Capture | Turn the discovery into an item in your station inventory | Photograph the print with the forensic camera |
+| 4. Process / validate | Compare, search, cross-check; the result can be **inconclusive** | Upload to the print database, compare against 3 profiles: MATCH: DANIEL BROOKS, 94%, VERIFIED |
+| 5. Package | Print the report, bag or file it, and attach an **evidence label** | Report + photo go into a clear evidence bag, label printer stamps EVIDENCE #014 |
+| 6. Carry | Walk it to the board (one item in hand) | |
+| 7. Pin | Auto-tack through the label | |
+| 8. Connect | String it to suspects, places, the timeline, theories | Brooks, the victim's office, the mug, the timeline |
+| 9. Judge | Note and mark it (Verified / Doubtful / Disproven) | Verified |
+
+Steps 1 to 5 happen at the department's station or side room; steps 6 to 9 at the board, where the whole team can see them. Steps 8 and 9 already exist (Phases 4 and 15).
+
+**Inconclusive results.** Not every analysis gives an answer: a smudged print, a contaminated DNA sample, damaged weapon markings, no database match, a witness who didn't see clearly. An inconclusive result still prints (marked INCONCLUSIVE) and opens a follow-up lead: request more evidence from another department, or re-run the test with a better sample. Inconclusive results are written into case data, never random, so the team is never punished by dice.
+
+**Evidence ownership.** Every item carries its origin on its label, and the label is what everyone reads on the board:
+
+```
+EVIDENCE #014        Fingerprint Analysis
+Discovered by: Forensics          Processed by: Ghosty
+Source: Coffee mug (victim's office)
+Result: Daniel Brooks · 94%        Status: Verified
+```
+
+Evidence numbers count up per case in the order items are first packaged, so "#014" is a handle the team can say out loud.
+
+### 18.3 The physical evidence inventory
+
+Each output type has its own look, so players can tell what something is from across the room. These are the item **types** any department can produce.
+
+| Physical item | Appearance | Used for | Made by |
+|---|---|---|---|
+| Evidence photograph | Printed photo with white border | Visual evidence | Forensics, Field |
+| Evidence bag | Clear ziplock bag with a red-striped label | Physical samples and objects | Forensics |
+| Fingerprint card | White card, black print, ruler marks | Identity matching | Forensics |
+| Lab report (DNA, blood, fibre, ballistics, toolmark, footwear) | Printed lab sheet with a coloured header bar per test | Biological and physical analysis | Forensics |
+| Witness statement | Lined page with a signature | Testimony | Field |
+| Interview transcript | Stapled 2-page printout | Suspect questioning | Field |
+| CCTV still | Grey photo with a burned-in timestamp | Surveillance | Intelligence |
+| Financial report | Green-bar spreadsheet printout | Money trails | Intelligence |
+| Phone record | Dot-matrix call log | Communications | Intelligence |
+| Location map | Folded paper map with a pin hole | Geography | Field |
+| Timeline sheet | Printed strip with a time ruler | Event reconstruction | Lead, Intelligence (MATCH cards) |
+| Suspect profile | Mugshot card with details | Suspect identification | Lead (briefing) |
+| Handwritten note | Yellow sticky note | Player theories | Anyone |
+| Theory card | Coloured index card | Proposed explanations | Lead |
+| Contradiction marker | Red X card | Conflicting information | Lead |
+
+### 18.4 The board: six sections
+
+After the slice the corkboard grows from three zones (People, Evidence, Timeline) to six labelled sections. Sections are **guides, not choices**: anything can be pinned anywhere, so the Rule of Three is unaffected.
+
+| Section | Purpose |
+|---|---|
+| SUSPECTS | People potentially connected to the incident |
+| EVIDENCE | All collected physical and digital evidence |
+| LOCATIONS | Maps, buildings, scenes, relevant places |
+| TIMELINE | Chronological reconstruction (keeps the time ruler and snapping) |
+| MOTIVE | Financial, personal, professional or other motivations |
+| THEORIES | Theory cards, contradiction cards, the WHO / HOW / WHY slots |
+
+**Theory cards** are the Lead's unique tool: the Lead writes and pins them and stamps them **Open / Supported / Disproven** (built in Phase 4). Anyone can string evidence into a theory to support or contradict it, so deduction is collaborative rather than the Lead giving orders.
+
+### 18.5 Evidence quality (Rule of Three safe)
+
+The research design asks for five quality levels: Confirmed, Strong, Uncertain, Contradictory, Disproven. Players still choose from **three** stamps (Verified, Doubtful, Disproven, from Phase 15); the other levels come from where the item came from and from the board:
+
+| Quality shown on the label | How it is set |
+|---|---|
+| **Confirmed** | A player stamped Verified on an item that went through a processing step (database match, lab test, CCTV still) |
+| **Strong** | Unmarked testimony or records that nobody has checked yet (the default for statements) |
+| **Uncertain** | A player stamped Doubtful, or the item printed as INCONCLUSIVE |
+| **Contradictory** | Automatic: a Contradicts string runs to it, or the "?!" flag fired (on 1 and 2-star cases) |
+| **Disproven** | A player stamped Disproven |
+
+Statuses change as the case evolves: a witness statement that starts Strong becomes Disproven once a CCTV still contradicts it.
+
+**Scoring rewards judgement, not volume.** The game rewards correctly identifying unreliable evidence, not collecting the most paper. At the end of a case the host grades the marks against case data (host-only, like contradiction pairs): Disproven on a planted lie or a mistaken account, Verified on a key-link item. There is no live hint; the board never tells you if a mark is right until the results screen.
+
+| Component (post-slice score) | Points |
+|---|---|
+| Case solved (Who + How + Why) | 60 |
+| Key links on the board | up to 15 |
+| **Reliability calls** (correct Disproven / Verified marks, minus wrong Verified on a lie) | up to 10 |
+| Time remaining | up to 10 |
+| Prints left over | up to 5 |
+
+### 18.6 Cross-department chains
+
+Some evidence can only be finished by two departments. The first department's result becomes the second department's input (a lead or a request slip), and the finished item names both.
+
+| Investigation | First | Second | Final result |
+|---|---|---|---|
+| Identify a suspect | Forensics | Intelligence | Fingerprint matched to employee records |
+| Verify an alibi | Field | Intelligence | Witness statement contradicted by CCTV |
+| Establish motive | Intelligence | Field | Financial records connected to witness testimony |
+| Identify a weapon | Forensics | Intelligence | Weapon examination connected to purchase records |
+| Reconstruct an incident | Field | Intelligence | Witness account connected to phone and CCTV timestamps |
+| Identify an accomplice | Forensics | Field | Physical evidence connected to a witness identification |
+
+Every case has at least **3 chains**, and each department starts at least one. The accomplice chain is the "whole team cheers" moment: Forensics finds an unknown print, Intelligence finds that person messaging the suspect, Field gets a witness to identify them, and the Lead connects all three. (The accusation stays Who + How + Why; an accomplice is part of the How or Why, or a bonus line on the results screen, never a fourth required field.)
+
+### 18.7 Investigation leads keep everyone busy
+
+Completing a task generates follow-up leads from the discovery (built as the lead system in Phase 14). After this section, leads come from results, not only from untried tools:
+
+- Forensics identifies a print: *Identify the owner · Compare against employee records · Find who owns the object.*
+- Intelligence finds a phone number: *Identify the owner · Review its messages · Compare call times with the timeline.*
+
+Leads appear at the player's station; they pick which one to follow. Still max 3 open, still never filler.
+
+### 18.8 The rhythm of a 15-minute case
+
+| Time | Forensics | Intelligence | Field | Lead |
+|---|---|---|---|---|
+| 0 to 3 min | Examine physical evidence | Review communications | Interview first witness | Review case file, pin suspects |
+| 3 to 6 min | Find and capture a print | Search financial records | Inspect the scene | Build suspect profiles |
+| 6 to 9 min | Match the print | Find CCTV footage | Interview second witness | Build timeline and theories |
+| 9 to 12 min | Analyse more evidence, weapon exam | Verify money connections | Chase witness contradictions | Connect evidence, set motive |
+| 12 to 15 min | Submit final report | Submit final report | Submit final report | Make the accusation |
+
+Timing varies per case; what matters is that every player has meaningful work all the way through. Phase 14's telemetry measures it.
+
+### 18.9 Field interviews: the approach choice
+
+Field interviews start with an approach, 3 options (it reuses the Interrogation Room's stance system):
+
+| Approach | Effect |
+|---|---|
+| Friendly | Witness cooperates but may hold something back |
+| Professional | Balanced |
+| Aggressive | Can expose inconsistencies but makes the witness defensive (fewer answers) |
+
+Interviews give a **limited number of questions** (3 rounds, 1 of 3 questions each), so you can't click everything. Field can mark any statement **Needs verification**, which becomes a Doubtful mark and a lead for another department.
+
+### 18.10 Physical handling comedy
+
+Handling evidence is part of the fun, and mishaps come from the players, not the game:
+
+- Dropping a bag, or two players grabbing the same report.
+- Pinning two sheets together with one tack (they move as one until split).
+- Pulling a string off by grabbing the wrong tack.
+- Pinning a report in the wrong section.
+- Printers jamming (built) and optional office chaos (Director, Phase 19).
+
+The game **never randomly destroys or hides important evidence**. Anything dropped stays where it fell or is rescued to a desk; anything mis-pinned can be moved; undo covers your own last board action (Phase 15).
+
+### 18.11 Murder weapons and lookalikes (after launch, C11)
+
+Murder cases get a library of 30 physical weapon pieces in lookalike families (3 to 5 items each of similar shape, colour and description: a revolver next to a starter pistol and a hot glue gun; a baseball bat next to a rolling pin). A murder case shows 3 lookalikes from one family (Rule of Three), Forensics examines them for the tell that matters, and Intelligence ties the right one to a purchase record. Full list in `03_Development_Phases.md`, C11.

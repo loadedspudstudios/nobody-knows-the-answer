@@ -146,3 +146,12 @@ Phases 14 to 21 in `03_Development_Phases.md` are planned with the ★ answers b
 - A ★ Yes, as a fallback: global, short lines, off for ghosts during a case (P17-06)
 - B Quick-comms wheel only, no typing
 - C Neither; voice and request slips only
+
+## From the role-based evidence design (2026-12-21)
+
+Phases 24 to 27 in `03_Development_Phases.md` are planned with the ★ answer below.
+
+**Q22. Who runs the Interrogation Room.** Answered by Josh 2026-12-21: **A**.
+- A ★ The Field Investigator interviews suspects and witnesses there; the Lead moves to the observation side of the glass (gets the tells, taps the glass). Interviews are Field's signature and the Lead stays the interpreter (design section 18.1)
+- B Keep suspect interrogation with the Lead (as built in Phase 10); Field interviews witnesses only, by phone at the Field desk
+- C Both: Field runs witness interviews in the room, the Lead keeps the one suspect interrogation per case
