@@ -324,6 +324,9 @@ func host_fixture(f: Fixture, player: Player) -> bool:
 			host_brew(peer)
 			return true
 		"SupervisorDoor":
+			var room := _office().get_node_or_null("SupervisorRoom") as SupervisorRoom
+			if room:
+				room.host_knock()  # P18-16: he checks who it is
 			host_intercom(f.lines[_rng.randi_range(0, f.lines.size() - 1)].trim_prefix("INTERCOM: '").trim_suffix("'"))
 			return true
 	return false

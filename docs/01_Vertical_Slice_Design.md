@@ -70,13 +70,13 @@ All six states live inside **one** networked session. Nobody disconnects between
 
 ## 4. The office (one room for the slice)
 
-One open-plan office, 20 m × 14 m (widened 2026-12-18 so four players can move freely between desks, island and board), with a small glass-walled Supervisor's office in one corner. Future rooms (Interrogation, Forensics Lab, CCTV Room, Records Archive) open off the side walls; in the slice they are locked doors with a joke line. After the slice: those four rooms are 7.5 × 6 m each, and a 14 × 10 m Break Room behind the south wall holds the lobby activities (Phase 18). Visual target: `docs/img/concept_art_v1.png` (see `docs/04_Art_Remodel_List.md`). Its blinds are always closed. The Supervisor is never seen; he only speaks over the office intercom.
+One open-plan office, 20 m × 14 m (widened 2026-12-18 so four players can move freely between desks, island and board), with a small glass-walled Supervisor's office in one corner. Future rooms (Interrogation, Forensics Lab, CCTV Room, Records Archive) open off the side walls; in the slice they are locked doors with a joke line. After the slice: those four rooms are 7.5 × 6 m each, and a 14 × 10 m Break Room behind the south wall holds the lobby activities (Phase 18). Visual target: `docs/img/concept_art_v1.png` (see `docs/04_Art_Remodel_List.md`). Its blinds are usually shut; they open or part for interruptions such as a ringing phone, a knock or the last minute of a case (P18-16). The Supervisor is never seen: his chair is always turned away, and he only speaks over the office intercom.
 
 | Object | Lobby behavior | Investigation behavior |
 |---|---|---|
-| Central island | 5 case folders, pick up and read, propose | Open case folder shows briefing summary |
+| Central island | 3 drawers of case folders by difficulty (Cases A, B, C), read, propose; claim the Lead role | Drawers shut; Lead tools, accusation |
 | Investigation Board (whole wall) | Free doodling with pins and string (resets) | Persistent case board |
-| Lead Investigator desk | Sit, spin chair | Case desk tools, accusation |
+| Free fifth desk | Sit, spin chair, "Out for lunch" placard | Same; kept for a fifth player |
 | Forensic workstation | Sit, toy microscope | Forensic tools |
 | Intelligence workstation | Sit, screensaver | Intelligence tools |
 | Field desk | Sit, camera prop | Field tools |
@@ -119,7 +119,7 @@ One base body (stylized, chunky) with 3 skin tones and 3 hair colors (hair shape
 
 ## 7. Starting a case: island, folder, vote
 
-1. Any player picks up a folder from the island (E). The folder opens in their hands and shows: case name, difficulty (1 to 3 stars), estimated time, number of suspects (always 3 in the slice), case type, and one special condition.
+1. Any player pulls out a drawer in the island (Cases A easy, B harder, C hardest) and opens a folder (E). The folder opens in their hands and shows: case name, difficulty (1 to 3 stars), estimated time, number of suspects (always 3 in the slice), case type, and one special condition.
 2. Press E again to **Propose**. A big rubber-stamp "PROPOSED" lands on the folder, the folder floats above the island, and every player gets a vote prompt.
 3. Each player votes **Accept** or **Decline** from anywhere in the office. Not voting = waiting.
 4. Unanimous Accept starts the case. Any Decline cancels it with a sad trombone. A proposal times out after 30 seconds.
@@ -144,7 +144,7 @@ Four roles in the slice. Each role owns one workstation with exactly three tools
 
 | Role | Station | Tool 1 | Tool 2 | Tool 3 |
 |---|---|---|---|---|
-| Lead Investigator | Case desk | Suspect Files (statements and alibis) | Theory Cards (write, set status) | Accusation Form |
+| Lead Investigator | Case island | Suspect Files (statements and alibis) | Theory Cards (write, set status) | Accusation Form |
 | Forensic Analyst (Forensics Specialist after the slice, section 18) | Lab bench | Print Compare (match a lifted print to 3 suspect print cards) | Evidence Exam (inspect item photos for details) | Lab Request (send a sample, result prints in 45s) |
 | Intelligence Analyst | Computer | Phone and Email Logs | Bank and Purchase Records | Camera and Keycard Logs |
 | Field Investigator | Field desk | Witness Statements | Scene Photos | Location Map |
@@ -158,11 +158,11 @@ Four roles in the slice. Each role owns one workstation with exactly three tools
 | 4 | One role each |
 | 5–6 (post-slice) | Add Records Clerk (filing cabinets) and Phone Desk roles |
 
-**Claiming roles (in the lobby).** Before or during the vote, players claim a role by sitting at its desk and pressing E ("Claim"). A name tag appears on the desk for everyone.
+**Claiming roles (in the lobby).** Before or during the vote, players claim a role by sitting at its desk and pressing E ("Claim"); the Lead claims at the central island. A name tag appears on the desk for everyone.
 
 - Ties (two players want the same desk) and unclaimed roles are resolved randomly by the host when the case starts.
 - During the briefing there is a **15-second switch window**: two players who both press the swap button while looking at each other trade roles.
-- With 2 or 3 players, claiming either half of a combined pair (for example the Lead desk) claims the whole pair (Lead + Field).
+- With 2 or 3 players, claiming either half of a combined pair (for example Lead) claims the whole pair (Lead + Field).
 
 ### Private information, the core tension
 
@@ -213,7 +213,7 @@ The game never says who is lying. It only says "these two things don't fit". Red
 
 ### Theory cards
 
-The Lead Investigator writes theory cards at their desk (tool 2): a title (pick a suspect + a free-text line). The card prints for free and gets pinned like anything else. Strings into the theory card count as supporting or contradicting it. The Lead sets its status with a rubber stamp: **Open**, **Supported**, **Disproven**.
+The Lead Investigator writes theory cards at the island (tool 2): a title (pick a suspect + a free-text line). The card prints for free and gets pinned like anything else. Strings into the theory card count as supporting or contradicting it. The Lead sets its status with a rubber stamp: **Open**, **Supported**, **Disproven**.
 
 ### Persistence
 
@@ -221,7 +221,7 @@ The board persists for the whole case and is saved as a snapshot at the end. On 
 
 ## 11. Accusation and scoring
 
-The Lead Investigator submits at the Lead desk (tool 3). The form has three fields, each with 3 choices from the case data:
+The Lead Investigator submits at the island (tool 3). The form has three fields, each with 3 choices from the case data:
 
 - **Who** did it (3 suspects)
 - **How** (3 methods)

@@ -26,7 +26,7 @@ const SPAWN_POINTS: Array[Vector3] = [Vector3(-1.5, 0, 3.5), Vector3(1.5, 0, 3.5
 @onready var hud: CanvasLayer = $HUD
 @onready var director: Director = $Director
 
-var _folders: Array[CaseFolder] = []
+var _drawers: Array[CaseDrawer] = []
 var _desks: Array[RoleDesk] = []
 var _wall_labels: Array[Label3D] = []
 var _rep_label: Label3D
@@ -135,8 +135,8 @@ func _ready() -> void:
 
 
 func _refresh_folders() -> void:
-	for f: CaseFolder in _folders:
-		f.refresh()
+	for d: CaseDrawer in _drawers:
+		d.refresh()
 
 
 func _refresh_desks() -> void:
@@ -404,11 +404,6 @@ func _build_room() -> void:
 	# The room shell never blocks the key light: only furniture, props and people cast shadows.
 	for n: Node in room.find_children("*", "MeshInstance3D", true, false):
 		(n as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	# Supervisor's glass office in the north-east corner (blinds always closed).
-	_box(room, "SupGlassW", Vector3(0.08, H, 3.0), Vector3(W / 2 - 3.0, H / 2, -D / 2 + 1.5), "glass")
-	_box(room, "SupGlassS", Vector3(3.0, H, 0.08), Vector3(W / 2 - 1.5, H / 2, -D / 2 + 3.0), "glass")
-	_box(room, "SupBlinds", Vector3(2.9, H * 0.8, 0.02), Vector3(W / 2 - 1.5, H / 2, -D / 2 + 2.95), "beige", false)
-	_label(room, "SUPERVISOR\n(do not disturb)", Vector3(W / 2 - 1.5, 2.3, -D / 2 + 3.06), 48)
 	# Case Wall on the south wall.
 	_label(room, "AGENCY CASE WALL", Vector3(0, 2.6, D / 2 - 0.12), 72, PI)
 	for i: int in 5:
@@ -482,14 +477,12 @@ func _build_board_wall() -> void:
 func _build_island() -> void:
 	var island := _box(self, "CentralIsland", Vector3(3.0, 0.95, 1.4), Vector3(0, 0.475, 0), "wood")
 	_swap_visual(island, "PROP_Island", Vector3(0, -0.475, 0))
-	var folder_scene := load("res://assets/models/props/PROP_CaseFolder.glb") as PackedScene
-	for i: int in 6:
-		var f := CaseFolder.make(i, folder_scene.instantiate() as Node3D)
-		f.position = Vector3(-1.15 + (i % 3) * 1.15, 0.48, -0.3 + (i / 3) * 0.55)
-		f.rotation.y = [0.12, -0.2, 0.05, -0.08, 0.18, -0.15][i]
-		island.add_child(f)
-		_folders.append(f)
-	_label(island, "CASE FILES", Vector3(0, 0.3, 0.721), 48)
+	# P18-13: three drawers, one per difficulty, with the folders inside.
+	for i: int in CaseDrawer.TIERS.size():
+		var d := CaseDrawer.make(i, Vector3(-0.95 + i * 0.95, 0.13 - 0.475, 0.3925))
+		island.add_child(d)
+		_drawers.append(d)
+	_label(island, "CASE FILES", Vector3(0, 0.0, -0.676), 28, PI)
 	# A03: the angled "OPEN CASES" sign and the label maker that caused all this.
 	var sign := Node3D.new()
 	sign.name = "OpenCasesSign"
@@ -498,8 +491,8 @@ func _build_island() -> void:
 	sign.add_child(_mesh_box(Vector3(0.5, 0.22, 0.03), "darkwood", Vector3(0, 0, 0)))
 	sign.add_child(_mesh_box(Vector3(0.04, 0.24, 0.04), "darkwood", Vector3(0, -0.12, -0.05)))
 	var st := Label3D.new()
-	st.text = "OPEN CASES ➜"
-	st.font_size = 40
+	st.text = "OPEN CASES ↓"
+	st.font_size = 34
 	st.pixel_size = 0.0022
 	st.modulate = Palette.COLORS["gold"]
 	st.outline_size = 0
@@ -513,23 +506,28 @@ func _build_island() -> void:
 
 
 func _build_desks() -> void:
+	# P18-12/P18-14: every role sits next to its own room. The Lead works at the island ("LeadDesk" is only the
+	# things on top of it, at the same height as a desk top), and the fifth desk waits for a future role.
 	var desks: Array[Dictionary] = [
-		{"id": "LeadDesk", "label": "LEAD INVESTIGATOR", "pos": Vector3(-6.0, 0, 2.5), "color": "mustard", "role": Roles.LEAD},
-		{"id": "ForensicBench", "label": "FORENSICS LAB", "pos": Vector3(6.0, 0, 2.5), "color": "mint", "role": Roles.FORENSIC},
-		{"id": "IntelDesk", "label": "INTELLIGENCE", "pos": Vector3(-6.0, 0, -2.2), "color": "blue", "role": Roles.INTEL},
-		{"id": "FieldDesk", "label": "FIELD OFFICE", "pos": Vector3(6.0, 0, -2.2), "color": "coral", "role": Roles.FIELD},
+		{"id": "LeadDesk", "label": "LEAD INVESTIGATOR", "pos": Vector3(0, 0.17, -0.1), "color": "mustard", "role": Roles.LEAD},
+		{"id": "ForensicBench", "label": "FORENSICS LAB", "pos": Vector3(-6.0, 0, 2.5), "color": "mint", "role": Roles.FORENSIC},
+		{"id": "IntelDesk", "label": "INTELLIGENCE", "pos": Vector3(6.0, 0, -2.2), "color": "blue", "role": Roles.INTEL},
+		{"id": "FieldDesk", "label": "FIELD OFFICE", "pos": Vector3(-6.0, 0, -2.2), "color": "coral", "role": Roles.FIELD},
+		{"id": "OpenDesk", "label": "YOUR NAME HERE", "pos": Vector3(6.0, 0, 2.5), "color": "khaki", "role": ""},
 	]
 	for d: Dictionary in desks:
 		var root := Node3D.new()
 		root.name = d["id"]
 		root.position = d["pos"]
 		add_child(root)
-		var top := _box(root, "Top", Vector3(1.6, 0.06, 0.8), Vector3(0, 0.75, 0), "wood")
-		var base := _box(root, "Base", Vector3(1.5, 0.7, 0.7), Vector3(0, 0.37, -0.05), d["color"])
-		_swap_visual(top, "PROP_Desk", Vector3(0, -0.75, 0))
-		_swap_visual(base, "", Vector3.ZERO)
-		# Role colour accent strip along the front edge (concept art), plus desk clutter.
-		root.add_child(_mesh_box(Vector3(1.6, 0.04, 0.012), d["color"], Vector3(0, 0.755, 0.405)))
+		if d["role"] != Roles.LEAD:
+			var top := _box(root, "Top", Vector3(1.6, 0.06, 0.8), Vector3(0, 0.75, 0), "wood")
+			var base := _box(root, "Base", Vector3(1.5, 0.7, 0.7), Vector3(0, 0.37, -0.05), d["color"])
+			_swap_visual(top, "PROP_Desk", Vector3(0, -0.75, 0))
+			_swap_visual(base, "", Vector3.ZERO)
+			_add_chair(root, "Chair", Vector3(0, 0, 0.75), PI)
+			root.add_child(_mesh_box(Vector3(1.6, 0.04, 0.012), d["color"], Vector3(0, 0.755, 0.405)))
+		# Desk clutter (the strip above is the role colour accent from the concept art).
 		var kb := Toon.model("PROP_Keyboard", 0.006)
 		kb.position = Vector3(0, 0.78, 0.12)
 		root.add_child(kb)
@@ -547,10 +545,15 @@ func _build_desks() -> void:
 		var plant := Toon.model("PROP_PlantSad" if d["role"] == Roles.FIELD else "PROP_PlantSucculent")
 		plant.position = Vector3(0.66, 0.78, 0.26)
 		root.add_child(plant)
-		var monitor := RoleDesk.new()
+		var monitor: StaticBody3D
+		if d["role"] == "":
+			monitor = StaticBody3D.new()  # P18-14: nobody's computer yet, so it's switched off
+		else:
+			var rd := RoleDesk.new()
+			rd.role = d["role"]
+			_desks.append(rd)
+			monitor = rd
 		monitor.name = "Computer"
-		monitor.role = d["role"]
-		_desks.append(monitor)
 		monitor.position = Vector3(0, 1.0, -0.15)
 		var mcol := CollisionShape3D.new()
 		var msh := BoxShape3D.new()
@@ -566,7 +569,7 @@ func _build_desks() -> void:
 		screen.mesh = quad
 		var sm := StandardMaterial3D.new()
 		sm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		sm.albedo_color = (Palette.COLORS[d["color"]] as Color).lerp(Color(0.1, 0.12, 0.2), 0.45)
+		sm.albedo_color = (Palette.COLORS[d["color"]] as Color).lerp(Color(0.1, 0.12, 0.2), 0.45 if d["role"] != "" else 0.95)
 		screen.material_override = sm
 		screen.position = Vector3(0, -0.22 + 0.11 + 0.16, 0.046)
 		monitor.add_child(screen)
@@ -583,7 +586,22 @@ func _build_desks() -> void:
 		pl.outline_size = 0
 		pl.position = Vector3(0, 0, 0.017)
 		plate.add_child(pl)
-		_add_chair(root, "Chair", Vector3(0, 0, 0.75), PI)
+	_build_lunch_placard()
+
+
+## P18-14: the fifth desk is kept free for a fifth player.
+func _build_lunch_placard() -> void:
+	var f := _fixture("LunchPlacard", "placard", "Read the", ["OUT FOR LUNCH. Back in 5 minutes. (Dated 1994.)", "On the back: 'Desk reserved for detective number five.'", "{name} considers the sandwich. {name} reconsiders."],
+		Vector3(6.32, 0.78, 2.42), Vector3(0.46, 0.27, 0.24), "mustard", "res://assets/models/props/PROP_LunchPlacard.glb", 1.0)
+	var l := Label3D.new()
+	l.text = "OUT FOR\nLUNCH"
+	l.font_size = 64
+	l.pixel_size = 0.001
+	l.modulate = Palette.COLORS["red"]
+	l.outline_size = 0
+	l.position = Vector3(-0.055, 0.15, 0.029)
+	l.rotation.x = -atan2(0.082, 0.27)
+	f.add_child(l)
 
 
 func _add_box_shape(body: StaticBody3D, size: Vector3, color: String) -> void:
@@ -663,6 +681,10 @@ func _build_fixtures() -> void:
 	rack.position = Vector3(-9.45, 0, 0.0)  # P18-11: between the west posters, clear of the wider rooms' doors
 	add_child(rack)
 	_label(wardrobe, "WARDROBE", Vector3(0.12, 1.12, 0), 40, PI / 2)
+	var sup := SupervisorRoom.new()  # P18-16: his glass office in the north-east corner
+	sup.name = "SupervisorRoom"
+	sup.position = Vector3(W / 2 - 1.5, 0, -D / 2 + 1.5)
+	add_child(sup)
 	_fixture("SupervisorDoor", "Supervisor's door", "Knock on", ["INTERCOM: 'Go away, I'm in a meeting.'", "INTERCOM: 'Is it lunch? No? Then go away.'", "INTERCOM: 'Paper doesn't grow on trees.'"],
 		Vector3(W / 2 - 2.2, 0.0, -D / 2 + 3.05), Vector3(1.0, 2.1, 0.1), "wood", "res://assets/models/props/PROP_Door.glb", 1.0)
 	_fixture("WaterCooler", "water cooler", "Gossip at", ["{name} hears that Dave is 'a lot'.", "Glug. Glug. Gossip."],
@@ -786,7 +808,7 @@ func _build_dressing() -> void:
 	director.results_shown.connect(func(_r: Dictionary) -> void: _clock_end_ms = 0)
 	director.clock_synced.connect(func(left: float) -> void: _clock_end_ms = Time.get_ticks_msec() + int(left * 1000))
 	# A16 plants.
-	for spot: Vector3 in [Vector3(-9.35, 0, 1.9), Vector3(9.3, 0, 4.95), Vector3(9.3, 0, -3.4)]:  # P10: the NW plant moved under "HANG IN THERE"
+	for spot: Vector3 in [Vector3(-9.35, 0, 1.9), Vector3(9.3, 0, 4.95), Vector3(9.5, 0, -1.25)]:  # P10: the NW plant moved under "HANG IN THERE"
 		var plant := _box(dress, "FloorPlant", Vector3(0.45, 1.2, 0.45), spot + Vector3(0, 0.6, 0), "plant")
 		_swap_visual(plant, "PROP_PlantFloor", Vector3(0, -0.6, 0), randf() * TAU)
 	# A15: the waiting area's armchairs moved into the Break Room (P18-09); its door is here now.
@@ -818,7 +840,7 @@ func _build_dressing() -> void:
 	for tape: Array in [
 		["PRINTER (HAUNTED?)", Vector3(5.0, 0.98, -5.94), 0.0],
 		["WATER", Vector3(9.19, 1.0, 6.2), -PI / 2],
-		["ISLAND (NOT A REAL ISLAND)", Vector3(-0.9, 0.85, 0.722), 0.0],
+		["ISLAND (NOT A REAL ISLAND)", Vector3(-1.505, 0.78, 0.0), -PI / 2],
 		["COAT", Vector3(-9.45, 1.3, 0.13), 0.0],
 		["DOOR", Vector3(-W / 2 + 0.2, 1.1, 3.2), PI / 2],
 		["WALL", Vector3(W / 2 - 0.11, 0.4, 2.2), -PI / 2],
@@ -892,8 +914,8 @@ func _build_props() -> void:
 	var mug_scene := load("res://assets/models/props/PROP_Mug.glb") as PackedScene
 	var specs: Array[Array] = [
 		["Mug1", "coffee mug", Vector3(-6.4, 0.82, 2.4), "mug"],
-		["Mug2", "coffee mug", Vector3(6.3, 0.82, 2.3), "mug"],
-		["Mug3", "coffee mug", Vector3(5.6, 0.82, 2.4), "mug"],
+		["Mug2", "coffee mug", Vector3(5.75, 0.82, 2.75), "mug"],
+		["Mug3", "coffee mug", Vector3(5.55, 0.82, 2.7), "mug"],
 		["Stapler", "stapler", Vector3(-6.4, 0.82, -2.1), "stapler"],
 		["Duck", "rubber duck", Vector3(0.6, 1.0, 0.2), "duck"],
 		["PaperBall1", "paper ball", Vector3(5.7, 0.82, -2.1), "paper"],

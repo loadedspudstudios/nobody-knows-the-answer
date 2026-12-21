@@ -217,6 +217,15 @@ def sfx():
                           at(lowpass(noise(0.025), 6000) * decay(int(0.025 * SR), 100) * 0.5, 0.05, 0.3))
     # Footstep on carpet (soft) for later use, and a tack pin for the board.
     s["step"] = lowpass(noise(0.08), 700) * decay(int(0.08 * SR), 45)
+    # P18-16 the Supervisor's blinds: a run of small slat clicks. Its own noise source, so the sounds and
+    # music made after it stay exactly the same.
+    clicks = np.random.default_rng(18)
+    ticks = []
+    for i in range(14):
+        n = int(0.03 * SR)
+        x = bandpass(clicks.uniform(-1, 1, n), 1800, 6500) * decay(n, 130) * (0.5 + 0.5 * clicks.random())
+        ticks.append(at(x, 0.022 * i + 0.006 * clicks.random(), 0.45))
+    s["blinds"] = mix(*ticks)
     return s
 
 
