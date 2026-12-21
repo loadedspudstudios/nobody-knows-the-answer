@@ -96,6 +96,7 @@ Scripts written before v2 have no `PLAN`; they still build, get optimized, and o
 | `rbox(name, size, loc, swatch, radius, segments)` | rounded box |
 | `lathe(name, [(r, z), ...], loc, verts, swatch, rot)` | spin a side profile around Z |
 | `extrude(name, [(x, z), ...], depth, loc, swatch, bevel, axis)` | push a 2D outline into a solid |
+| `flat(name, [(x, y), ...], thickness, loc, swatch)` | a thin plate seen from above (paper planes, wings) |
 | `paint(obj, swatch, where)` | recolour faces where `where(center, normal)` is true |
 | `mirror_x(obj)` | mirrored copy across X = 0 |
 | `place(obj, loc)` | move and bake |

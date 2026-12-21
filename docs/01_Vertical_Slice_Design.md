@@ -70,7 +70,7 @@ All six states live inside **one** networked session. Nobody disconnects between
 
 ## 4. The office (one room for the slice)
 
-One open-plan office, 20 m × 14 m (widened 2026-12-18 so four players can move freely between desks, island and board), with a small glass-walled Supervisor's office in one corner. Future rooms (Interrogation, Forensics Lab, CCTV Room, Records Archive) open off the side walls; in the slice they are locked doors with a joke line. Visual target: `docs/img/concept_art_v1.png` (see `docs/04_Art_Remodel_List.md`). Its blinds are always closed. The Supervisor is never seen; he only speaks over the office intercom.
+One open-plan office, 20 m × 14 m (widened 2026-12-18 so four players can move freely between desks, island and board), with a small glass-walled Supervisor's office in one corner. Future rooms (Interrogation, Forensics Lab, CCTV Room, Records Archive) open off the side walls; in the slice they are locked doors with a joke line. After the slice: those four rooms are 7.5 × 6 m each, and a 14 × 10 m Break Room behind the south wall holds the lobby activities (Phase 18). Visual target: `docs/img/concept_art_v1.png` (see `docs/04_Art_Remodel_List.md`). Its blinds are always closed. The Supervisor is never seen; he only speaks over the office intercom.
 
 | Object | Lobby behavior | Investigation behavior |
 |---|---|---|

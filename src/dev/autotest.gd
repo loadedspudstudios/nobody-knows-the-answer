@@ -8,7 +8,7 @@ extends Node
 ## a locked folder, a declined vote, a unanimous vote, reveal, briefing role swap, results,
 ## a second case with a unanimous reveal skip, and privacy checks on every client.
 
-const TIMEOUT_S: float = 120.0
+const TIMEOUT_S: float = 180.0
 
 var active: bool = false
 var _expect: int = 2
@@ -19,6 +19,7 @@ var _done: bool = false
 var _expect_ghost: bool = false
 var _ghost_r: Dictionary = {}
 var _p17: P17Test
+var _p18: P18Test
 
 
 func _ready() -> void:
@@ -32,6 +33,9 @@ func _ready() -> void:
 		add_child(soak)
 		soak.begin(args)
 		return
+	_p18 = P18Test.new()
+	_p18.name = "P18"
+	add_child(_p18)
 	if args.has("screenshot"):
 		_screenshot.call_deferred(str(args["screenshot"]), args)
 	active = args.has("autotest")
@@ -86,6 +90,7 @@ func _run_host() -> void:
 	await _wait(0.3)
 	_host_checks["state_vote_to_lobby"] = Session.request_state(Session.State.LOBBY)
 	_host_checks.merge(await _p17.host_run())
+	_host_checks.merge(await _p18.host_run())
 	_tell_clients_go.rpc()
 	while _reports.size() < _expect - 1 and not _timed_out():
 		await _wait(0.25)
@@ -130,16 +135,16 @@ func _run_host_loop() -> void:
 	await _wait(0.2)
 	_host_checks["lobby_cover_pages_capped"] = dist._cover_pages().size() == Distractions.MAX_LOBBY_SHEETS
 	_host_checks["lobby_prank_call_answered"] = barked[0]
-	# Phase 9: four side rooms; doors open for anyone in the lobby; a prop thrown into a room stays there.
+	# Phase 9: four side rooms (and the Break Room, P18); doors open for anyone in the lobby; a prop thrown into a room stays there.
 	var side_rooms := get_tree().get_nodes_in_group("side_rooms")
-	_host_checks["side_rooms_built"] = side_rooms.size() == 4
+	_host_checks["side_rooms_built"] = side_rooms.size() == 5
 	var interro: SideRoom = side_rooms.filter(func(r: Node) -> bool: return (r as SideRoom).id == "interrogation").front()
 	interro.door.host_interact(host_p)
 	await _wait(0.6)
 	_host_checks["side_door_opens_in_lobby"] = interro.door.open and interro.dressing.visible
 	var duck := get_tree().current_scene.get_node("Props/Duck") as Prop
 	var duck_home := duck.global_position
-	duck.global_position = interro.to_global(Vector3(3.0, 0.3, 0.0))
+	duck.global_position = interro.to_global(Vector3(3.0, 0.3, -1.8))
 	duck.call("_rescue_if_lost")
 	_host_checks["prop_in_side_room_not_rescued"] = interro.contains_point(duck.global_position)
 	duck.global_position = duck_home
@@ -217,6 +222,7 @@ func _run_host_loop() -> void:
 			var any_role := sr.id == "archive" and not (d.roles.get(peer, []) as Array).is_empty()  # P13-01: any role
 			viewers_ok = viewers_ok and (sr.role in d.roles.get(peer, []) or any_role) and not d.is_ghost(peer)
 	_host_checks["side_rooms_locked_for_roomless_case"] = rooms_ok
+	_host_checks.merge(_p18.during_case())
 	_host_checks["room_viewers_are_role_holders"] = viewers_ok and (get_tree().get_nodes_in_group("side_rooms")[0] as SideRoom).host_viewers().size() >= 1
 	# P3B-14: hidden evidence never leaves the host until someone earns it.
 	var hidden_ids: Array = (d._current["evidence"] as Array).filter(func(e: Dictionary) -> bool: return e.get("hidden", false)).map(func(e: Dictionary) -> String: return e["id"])
@@ -902,6 +908,8 @@ func _screenshot(prefix: String, args: Dictionary) -> void:
 		await _p16_shots(prefix, p)
 	if args.has("p17_shots"):
 		await _p17_shots(prefix, p)
+	if args.has("p18_shots"):
+		await _p18.shots(prefix, _snap)
 	if args.has("perf_report"):
 		await _perf_report()
 	if args.has("autotest"):
@@ -1106,8 +1114,8 @@ func _p10_shots(prefix: String, p: Player) -> void:
 	await _wait(0.8)
 	var t := SideRoom.IV_TABLE
 	var shots: Array[Array] = [
-		["onair", Vector3(-6.4, 0.05, -2.9), PI / 2, 0.02],
-		["glass", Vector3(-8.6, 0.05, -4.3), PI / 2 - 0.12, -0.1],
+		["onair", Vector3(-6.4, 0.05, -3.1), PI / 2, 0.02],
+		["glass", Vector3(-8.6, 0.05, -4.5), PI / 2 - 0.12, -0.1],
 	]
 	for v: Array in shots:
 		p.global_position = v[1]

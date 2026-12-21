@@ -27,7 +27,7 @@ const ROUNDS: int = 3
 const TAP_COOLDOWN_MS: int = 2500
 ## The one-way window in the office's west wall, next to the Interrogation door (world space).
 const GLASS_X: float = -10.0
-const GLASS_Z: float = -4.6
+const GLASS_Z: float = -4.8  # local z +1.6 behind the door at z -3.2
 const GLASS_W: float = 1.3
 const GLASS_Y0: float = 1.0
 const GLASS_Y1: float = 2.1

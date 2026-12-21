@@ -1,6 +1,6 @@
 class_name SideRoom
 extends Node3D
-## Phase 9 groundwork: a 6 x 5 m room behind one of the office's side doors (docs/03_Development_Phases.md).
+## Phase 9 groundwork: a 7.5 x 6 m room (P18-11: 45 m2, was 6 x 5 m) behind one of the office's side doors (docs/03_Development_Phases.md).
 ## Same scene as the office, so walking in needs no loading screen.
 ##
 ## Local frame: origin on the office wall's centre line at the doorway, +X points away from the office,
@@ -13,8 +13,8 @@ extends Node3D
 ## of the room's role, never ghosts). Phases 10 to 13 route every room screen through it.
 ## P9-06 perf: the dressing is hidden while the door is shut and the local player isn't inside.
 
-const DEPTH: float = 6.0  # away from the office
-const WIDTH: float = 5.0  # along the office wall
+const DEPTH: float = 7.5  # away from the office
+const WIDTH: float = 6.0  # along the office wall
 const WALL_T: float = 0.2
 const H: float = 3.0
 const WAINSCOT: float = 1.0
@@ -29,18 +29,28 @@ var door: SideDoor
 var dressing: Node3D  # everything P9-06 may hide
 var _inside_local: bool = false
 var _at_glass_local: bool = false
+## This room's own size (the Break Room is bigger): interior depth along +X, and the two side walls' inner faces in Z.
+var depth: float = DEPTH
+var z0: float = -WIDTH / 2
+var z1: float = WIDTH / 2
 
 static var _floor_mat: StandardMaterial3D
 
 
 static func create(room_id: String, room_title: String, room_role: String, locked_lines: PackedStringArray) -> SideRoom:
 	var r := SideRoom.new()
-	r.id = room_id
-	r.title = room_title
-	r.role = room_role
-	r.name = "Room_" + room_id
-	r._locked_lines = locked_lines
+	r._setup(room_id, room_title, room_role, locked_lines)
 	return r
+
+
+func _setup(room_id: String, room_title: String, room_role: String, locked_lines: PackedStringArray) -> void:
+	id = room_id
+	title = room_title
+	role = room_role
+	name = "Room_" + room_id
+	_locked_lines = locked_lines
+	if id == "archive":
+		z0 += WALL_T  # P13: it shares the CCTV room's wall, 0.2 m further in
 
 
 var _locked_lines: PackedStringArray = []
@@ -112,18 +122,13 @@ func _director() -> Director:
 
 # --- queries --------------------------------------------------------------------
 
-## Inner face of the -Z side wall (the Archive shares the CCTV room's wall, 0.2 m further in).
-func _minus_z_face() -> float:
-	return -WIDTH / 2 + (WALL_T if id == "archive" else 0.0)
-
-
 func contains_point(world: Vector3) -> bool:
 	var p := to_local(world)
-	return p.x > HALF_WALL and p.x < HALF_WALL + DEPTH and absf(p.z) < WIDTH / 2 and p.y > -0.5 and p.y < H
+	return p.x > HALF_WALL and p.x < HALF_WALL + depth and p.z > z0 and p.z < z1 and p.y > -0.5 and p.y < H
 
 
 func global_bounds() -> AABB:
-	var a := global_transform * AABB(Vector3(HALF_WALL, -0.5, -WIDTH / 2), Vector3(DEPTH, H + 0.5, WIDTH))
+	var a := global_transform * AABB(Vector3(HALF_WALL, -0.5, z0), Vector3(depth, H + 0.5, z1 - z0))
 	return a
 
 
@@ -143,7 +148,7 @@ func _process(_delta: float) -> void:
 	if inside != _inside_local:
 		_inside_local = inside
 		_update_visibility()
-		Audio.set_muffled(get_tree().get_nodes_in_group("side_rooms").any(func(r: Node) -> bool: return (r as SideRoom)._inside_local))
+		Audio.set_muffled(get_tree().get_nodes_in_group("side_rooms").any(func(r: Node) -> bool: return (r as SideRoom)._inside_local and (r as SideRoom).id != "break"))
 
 
 func _update_visibility() -> void:
@@ -154,26 +159,26 @@ func _update_visibility() -> void:
 # --- construction --------------------------------------------------------------
 
 func _build_shell() -> void:
-	var cx := HALF_WALL + DEPTH / 2
+	var cx := HALF_WALL + depth / 2
 	# P13: the Archive shares the CCTV room's wall, so its floor and far wall stop at that wall instead of
 	# overlapping the CCTV room's own (coplanar faces z-fight).
-	var zlo := -WIDTH / 2 - WALL_T if id != "archive" else _minus_z_face()
-	var zhi := WIDTH / 2 + WALL_T
-	_solid("Floor", Vector3(DEPTH, 1.0, zhi - zlo), Vector3(cx, -0.5, (zlo + zhi) / 2), floor_material())
-	_solid("Ceiling", Vector3(DEPTH, 0.1, WIDTH), Vector3(cx, H + 0.05, 0), Palette.mat("ceiling"), false)
+	var zlo := z0 - WALL_T if id != "archive" else z0
+	var zhi := z1 + WALL_T
+	_solid("Floor", Vector3(depth, 1.0, zhi - zlo), Vector3(cx, -0.5, (zlo + zhi) / 2), _floor())
+	_solid("Ceiling", Vector3(depth, 0.1, z1 - z0), Vector3(cx, H + 0.05, (z0 + z1) / 2), Palette.mat("ceiling"), false)
 	# Far wall and the two side walls, two-tone like the references.
-	var far_x := HALF_WALL + DEPTH + HALF_WALL
+	var far_x := HALF_WALL + depth + HALF_WALL
 	_two_tone("FarWall", Vector3(WALL_T, 0, zhi - zlo), Vector3(far_x, 0, (zlo + zhi) / 2))
 	for s: float in [-1.0, 1.0]:
 		if s < 0.0 and id == "archive":
-			continue  # P13: the CCTV room's +Z wall is this room's -Z wall (the doors are only 5 m apart)
-		_two_tone("SideWall%d" % int(s), Vector3(DEPTH + WALL_T, 0, WALL_T), Vector3(HALF_WALL + (DEPTH + WALL_T) / 2, 0, s * (WIDTH / 2 + HALF_WALL)))
+			continue  # P13: the CCTV room's +Z wall is this room's -Z wall (the doors are one room width apart)
+		_two_tone("SideWall%d" % int(s), Vector3(depth + WALL_T, 0, WALL_T), Vector3(HALF_WALL + (depth + WALL_T) / 2, 0, z0 - HALF_WALL if s < 0.0 else z1 + HALF_WALL))
 	# Baseboards inside the room.
 	var bb := Node3D.new()
 	bb.name = "Baseboards"
 	add_child(bb)
-	for b: Array in [[Vector3(0.03, 0.1, WIDTH), Vector3(HALF_WALL + DEPTH - 0.015, 0.05, 0)],
-			[Vector3(DEPTH, 0.1, 0.03), Vector3(cx, 0.05, _minus_z_face() + 0.015)], [Vector3(DEPTH, 0.1, 0.03), Vector3(cx, 0.05, WIDTH / 2 - 0.015)]]:
+	for b: Array in [[Vector3(0.03, 0.1, z1 - z0), Vector3(HALF_WALL + depth - 0.015, 0.05, (z0 + z1) / 2)],
+			[Vector3(depth, 0.1, 0.03), Vector3(cx, 0.05, z0 + 0.015)], [Vector3(depth, 0.1, 0.03), Vector3(cx, 0.05, z1 - 0.015)]]:
 		bb.add_child(_mesh(b[0], b[1], Palette.mat("darkwood")))
 	for n: Node in find_children("*", "MeshInstance3D", true, false):
 		(n as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -182,6 +187,10 @@ func _build_shell() -> void:
 func _two_tone(n: String, size: Vector3, at: Vector3) -> void:
 	_solid(n, Vector3(size.x, H - WAINSCOT, size.z), at + Vector3(0, WAINSCOT + (H - WAINSCOT) / 2, 0), Palette.mat("roomwall"))
 	_solid(n + "Low", Vector3(size.x, WAINSCOT, size.z), at + Vector3(0, WAINSCOT / 2, 0), Palette.mat("wainscot"))
+
+
+func _floor() -> StandardMaterial3D:
+	return floor_material()
 
 
 static func floor_material() -> StandardMaterial3D:
@@ -243,7 +252,7 @@ func _build_door() -> void:
 
 
 func _build_lights() -> void:
-	var cx := HALF_WALL + DEPTH / 2
+	var cx := HALF_WALL + depth / 2
 	var panel := _mesh(Vector3(1.2, 0.03, 0.6), Vector3(cx, H - 0.012, 0), null)
 	var pm := StandardMaterial3D.new()
 	pm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
@@ -258,23 +267,23 @@ func _build_lights() -> void:
 	key.name = "HeroLamp"
 	key.light_color = Color(1.0, 0.82, 0.58)
 	key.light_energy = 0.9
-	key.omni_range = 4.5
+	key.omni_range = 5.5
 	key.position = Vector3(cx + 0.6, 2.1, 0.4)
 	dressing.add_child(key)
 	var fill := OmniLight3D.new()  # cool bounce so corners go lavender, not black
 	fill.light_color = Color(0.72, 0.76, 1.0)
 	fill.light_energy = 0.35
-	fill.omni_range = 6.0
+	fill.omni_range = 7.5
 	fill.position = Vector3(cx, 2.6, 0)
 	dressing.add_child(fill)
 
 
 func _build_kit() -> void:
 	## B13 shared kit, in the same spots in every room so each room phase only adds its feature set.
-	var far := HALF_WALL + DEPTH
+	var far := HALF_WALL + depth
 	# Two steel shelves on the far wall with archive boxes.
 	for s: float in [-1.0, 1.0]:
-		var shelf := _static_prop("PROP_SteelShelf", Vector3(far - 0.25, 0, s * 1.55), -PI / 2, Vector3(0.45, 1.9, 1.0))
+		var shelf := _static_prop("PROP_SteelShelf", Vector3(far - 0.25, 0, s * 1.85), -PI / 2, Vector3(0.45, 1.9, 1.0))
 		for level: int in 3:
 			for k: int in 2:
 				if (level + k + int(s)) % 3 == 0:
@@ -285,12 +294,12 @@ func _build_kit() -> void:
 				shelf.add_child(box)
 	# Dome camera in the corner above the door, watching the room.
 	var cam := Toon.model("PROP_DomeCamera", 0.008)
-	cam.position = Vector3(HALF_WALL + 0.35, H - 0.14, WIDTH / 2 - 0.35)
+	cam.position = Vector3(HALF_WALL + 0.35, H - 0.14, z1 - 0.35)
 	cam.rotation.y = -PI * 0.75
 	dressing.add_child(cam)
 	# Crest poster on the -Z side wall.
 	var poster := Toon.model("PROP_CrestPoster", 0.006)
-	poster.position = Vector3(HALF_WALL + 2.0, 1.15, _minus_z_face() + 0.03)
+	poster.position = Vector3(HALF_WALL + 2.0, 1.15, z0 + 0.03)
 	dressing.add_child(poster)
 	var slogan := Label3D.new()
 	slogan.text = "NOBODY KNOWS\n%s" % title
@@ -302,7 +311,7 @@ func _build_kit() -> void:
 	poster.add_child(slogan)
 	# Plant in the far corner, mug and evidence tent for the reference look.
 	var plant := Toon.model("PROP_PlantFloor")
-	plant.position = Vector3(far - 0.35, 0, _minus_z_face() + 0.35)
+	plant.position = Vector3(far - 0.35, 0, z0 + 0.35)
 	dressing.add_child(plant)
 	# Big room name on the far wall.
 	var name_l := Label3D.new()
@@ -331,7 +340,7 @@ func _build_feature() -> void:
 	if id == "archive":
 		_build_archive()
 		return
-	var cx := HALF_WALL + DEPTH / 2
+	var cx := HALF_WALL + depth / 2
 	var table := _static_prop("PROP_MetalTable", Vector3(cx + 0.4, 0, -0.2), PI / 2, Vector3(0.8, 0.76, 1.4))
 	var folder := Toon.model("PROP_CaseFolder", 0.006)
 	folder.position = Vector3(0.2, 0.76, 0.1)
@@ -367,7 +376,7 @@ func _build_feature() -> void:
 
 ## Table centre, in the room's frame. The interview runs along X: the suspect faces the one-way window's wall,
 ## the Lead sits with their back to it. Offset toward the window (local +Z) so the glass sees both faces.
-const IV_TABLE: Vector3 = Vector3(3.0, 0, 0.6)
+const IV_TABLE: Vector3 = Vector3(3.6, 0, 0.7)
 var on_air_label: Label3D
 var _on_air_light: OmniLight3D
 var stand_in: SuspectStandIn
@@ -421,7 +430,7 @@ func _build_interrogation() -> void:
 	pool.rotation.x = -PI / 2
 	dressing.add_child(pool)
 	# Camcorder in the corner by the door, aimed at the suspect.
-	var cam := _static_prop("PROP_CamcorderTripod", Vector3(1.5, 0, -1.4), 0.0, Vector3(0.5, 1.5, 0.5))
+	var cam := _static_prop("PROP_CamcorderTripod", Vector3(1.8, 0, -1.7), 0.0, Vector3(0.5, 1.5, 0.5))
 	var aim := t + Vector3(0.75, 0, 0) - cam.position
 	cam.rotation.y = atan2(aim.x, aim.z)
 	var rec := Label3D.new()
@@ -436,7 +445,7 @@ func _build_interrogation() -> void:
 	cam.add_child(rec)
 	# Mugshot height chart on the far wall, behind the suspect.
 	var chart := Toon.model("PROP_HeightChart", 0.006)
-	chart.position = Vector3(HALF_WALL + DEPTH - 0.02, 0, 0.45)
+	chart.position = Vector3(HALF_WALL + depth - 0.02, 0, 0.55)
 	chart.rotation.y = -PI / 2
 	dressing.add_child(chart)
 	for i: int in 7:
@@ -494,7 +503,8 @@ func _iv() -> Interrogation:
 
 # --- Phase 11: Forensics Lab -------------------------------------------------------------
 
-const LAB_BENCH: Vector3 = Vector3(3.0, 0, 0.2)
+const LAB_COUNTER_X: float = 4.6
+const LAB_BENCH: Vector3 = Vector3(3.6, 0, 0.0)
 var monitor_label: Label3D
 
 
@@ -526,23 +536,23 @@ func _build_forensics() -> void:
 	_static_prop("PROP_LabStool", b + Vector3(-0.85, 0, -0.3), 0.0, Vector3(0.45, 0.62, 0.45))
 	# Counter along the +Z wall, under the monitor.
 	var counter_z := WIDTH / 2 - 0.46
-	var counter := _static_prop("PROP_LabBench", Vector3(3.7, 0, counter_z), PI, Vector3(0.9, 0.92, 2.0))
+	var counter := _static_prop("PROP_LabBench", Vector3(LAB_COUNTER_X, 0, counter_z), PI, Vector3(0.9, 0.92, 2.0))
 	counter.rotation.y = 0.0  # glb long axis already runs along X (the wall)
 	for it: Array in [["PROP_DNAAnalyser", Vector3(0.55, 0, 0.05), PI], ["PROP_Microscope", Vector3(-0.15, 0, 0.0), PI],
 			["PROP_TestTubeRack", Vector3(-0.6, 0, 0.1), PI], ["PROP_SampleBottle", Vector3(0.1, 0, 0.2), 0.0]]:
 		var m := Toon.model(it[0], 0.006)
-		m.position = Vector3(3.7, 0.92, counter_z) + it[1]
+		m.position = Vector3(LAB_COUNTER_X, 0.92, counter_z) + it[1]
 		m.rotation.y = it[2]
 		dressing.add_child(m)
 	var glow := OmniLight3D.new()  # the analyser's blue slot
 	glow.light_color = Color(0.35, 0.6, 1.0)
 	glow.light_energy = 0.6
 	glow.omni_range = 1.4
-	glow.position = Vector3(4.25, 1.15, counter_z - 0.35)
+	glow.position = Vector3(LAB_COUNTER_X + 0.55, 1.15, counter_z - 0.35)
 	dressing.add_child(glow)
 	# Fingerprint wall monitor (P11-05): the readout is per client.
 	var mon := Toon.model("PROP_WallMonitor", 0.006)
-	mon.position = Vector3(3.4, 1.45, WIDTH / 2 - 0.04)
+	mon.position = Vector3(LAB_COUNTER_X - 0.3, 1.45, WIDTH / 2 - 0.04)
 	mon.rotation.y = PI
 	dressing.add_child(mon)
 	monitor_label = Label3D.new()
@@ -558,7 +568,7 @@ func _build_forensics() -> void:
 	var coat := Toon.model("PROP_LabCoatHook", 0.008)
 	coat.position = Vector3(1.0, 0.55, -WIDTH / 2 + 0.06)
 	dressing.add_child(coat)
-	var bin := _static_prop("PROP_BiohazardBin", Vector3(4.9, 0, -WIDTH / 2 + 0.3), -PI / 2, Vector3(0.36, 0.62, 0.36))
+	var bin := _static_prop("PROP_BiohazardBin", Vector3(6.2, 0, -WIDTH / 2 + 0.3), -PI / 2, Vector3(0.36, 0.62, 0.36))
 	var bh := Label3D.new()
 	bh.text = "☣\nBIOHAZARD"
 	bh.font_size = 30
@@ -568,7 +578,7 @@ func _build_forensics() -> void:
 	bh.position = Vector3(0, 0.32, 0.16)
 	bin.add_child(bh)
 	var skull := Toon.model("PROP_Skull", 0.006)
-	skull.position = Vector3(HALF_WALL + DEPTH - 0.28, 1.9, -1.4)
+	skull.position = Vector3(HALF_WALL + depth - 0.28, 1.9, -1.7)
 	skull.rotation.y = -PI / 2 + 0.4
 	dressing.add_child(skull)
 	var motto := Label3D.new()
@@ -577,7 +587,7 @@ func _build_forensics() -> void:
 	motto.pixel_size = 0.004
 	motto.modulate = Palette.COLORS["charcoal"]
 	motto.outline_size = 0
-	motto.position = Vector3(HALF_WALL + DEPTH - 0.012, 2.12, 0)
+	motto.position = Vector3(HALF_WALL + depth - 0.012, 2.12, 0)
 	motto.rotation.y = -PI / 2
 	dressing.add_child(motto)
 	var lab := _lab()
@@ -614,11 +624,11 @@ func _refresh_monitor() -> void:
 
 # --- Phase 12: CCTV Room ----------------------------------------------------------------
 
-## The +Z wall's inner face. The Archive next door is only 5 m from the CCTV door, so the two rooms share this wall
+## The +Z wall's inner face. The Archive next door is only one room width (6 m) from the CCTV door, so the two rooms share this wall
 ## (P13: the Archive builds no -Z wall of its own).
 const CCTV_WALL_Z: float = WIDTH / 2
-const CCTV_DESK: Vector3 = Vector3(3.2, 0, CCTV_WALL_Z - 0.42)
-const CCTV_LOCKER: Vector3 = Vector3(4.3, 0, -WIDTH / 2 + 0.3)
+const CCTV_DESK: Vector3 = Vector3(4.0, 0, CCTV_WALL_Z - 0.42)
+const CCTV_LOCKER: Vector3 = Vector3(5.2, 0, -WIDTH / 2 + 0.3)
 const WALL_PLAY_SPEED: float = 1.0  # tape minutes per second on the wall while nobody scrubs
 var wall_feeds: Array[CctvFeed] = []
 var _wall_vps: Array[SubViewport] = []
@@ -703,7 +713,7 @@ func _build_cctv() -> void:
 	head.rotation.y = PI
 	dressing.add_child(head)
 	# Poster on the far wall, between the shelves.
-	var far := HALF_WALL + DEPTH
+	var far := HALF_WALL + depth
 	var poster := _mesh(Vector3(0.02, 1.15, 0.8), Vector3(far - 0.015, 1.3, 0.0), Palette.mat("black"))
 	poster.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	dressing.add_child(poster)
@@ -757,7 +767,7 @@ func _build_cctv() -> void:
 	locker.add_child(sign)
 	dressing.add_child(locker)
 	# Evidence table in the middle of the room.
-	var t := Vector3(3.3, 0, -0.45)
+	var t := Vector3(4.0, 0, -0.45)
 	_static_prop("PROP_MetalTable", t, 0.0, Vector3(1.4, 0.76, 0.8))
 	for it: Array in [["PROP_EvidenceBag", Vector3(-0.4, 0, 0.1), 0.2], ["PROP_BaggedGun", Vector3(-0.05, 0, 0.15), -0.3],
 			["PROP_EvidenceTent", Vector3(0.18, 0, 0.0), 0.3], ["PROP_PhotoCamera", Vector3(0.35, 0, -0.2), 2.4],
@@ -821,15 +831,15 @@ func _tick_wall(delta: float) -> void:
 ## P13-02 layout (local frame): 4 carriages of mobile shelving run away from the door (along +X) against the shared
 ## -Z wall. Carriage 0 is fixed; the other 3 roll on rails, so exactly one of the 3 aisles between them is open
 ## (Archive.open_aisle). A jammed aisle stays half open for 3 s with someone squeezed inside.
-const STACK_X0: float = 2.6  # the aisle mouths (crank wheels) face the door
+const STACK_X0: float = 3.6  # the aisle mouths (crank wheels) face the door
 const STACK_LEN: float = 2.6
 const CAR_D: float = 0.5
-const AISLE_W: float = 0.9
+const AISLE_W: float = 1.2
 const JAM_W: float = 0.5
 const STACK_Z0: float = -WIDTH / 2 + WALL_T + 0.05
-const LADDER_X: float = 3.8
+const LADDER_X: float = 4.8
 const SHELF_BOARDS: Array[float] = [0.1, 0.58, 1.06, 1.54, 2.02]  # PROP_MobileShelf board heights
-const ARCHIVE_DESK: Vector3 = Vector3(1.75, 0, 1.75)
+const ARCHIVE_DESK: Vector3 = Vector3(2.2, 0, 2.1)
 const MOBILE_SHELF_OFFSET: float = 0.105  # the glb's origin is its bounding-box centre, crank wheel included
 var carriages: Array[ArchiveStackFixture] = []
 var ladder: RollingLadderFixture
@@ -938,7 +948,7 @@ func _build_archive() -> void:
 		carriages.append(c)
 	# Floor rails the carriages roll on.
 	for x: float in [STACK_X0 + 0.3, STACK_X0 + STACK_LEN - 0.3]:
-		var rail := _mesh(Vector3(0.06, 0.012, 3.5), Vector3(x, 0.006, STACK_Z0 + 1.75), Palette.mat("steel"))
+		var rail := _mesh(Vector3(0.06, 0.012, 3.4), Vector3(x, 0.006, STACK_Z0 + 1.7), Palette.mat("steel"))
 		rail.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		dressing.add_child(rail)
 	# P13-04: the rolling ladder, climbed from the aisle mouth side; its rider stands on the platform.
@@ -990,11 +1000,11 @@ func _build_archive() -> void:
 	dressing.add_child(_found_label)
 	# Filing cabinets along the +Z wall, a box cart by the shared wall.
 	for k: int in 3:
-		_static_prop("PROP_FilingCabinet", Vector3(3.4 + k * 0.56, 0, WIDTH / 2 - 0.32), PI, Vector3(0.5, 1.3, 0.6))
+		_static_prop("PROP_FilingCabinet", Vector3(4.6 + k * 0.56, 0, WIDTH / 2 - 0.32), PI, Vector3(0.5, 1.3, 0.6))
 	var plant := Toon.model("PROP_PlantSucculent", 0.006)
-	plant.position = Vector3(4.52, 1.3, WIDTH / 2 - 0.32)
+	plant.position = Vector3(5.72, 1.3, WIDTH / 2 - 0.32)
 	dressing.add_child(plant)
-	_static_prop("PROP_BoxCart", Vector3(1.05, 0, STACK_Z0 + 0.45), 0.25, Vector3(0.9, 1.0, 0.5))
+	_static_prop("PROP_BoxCart", Vector3(1.6, 0, STACK_Z0 + 0.5), 0.25, Vector3(0.9, 1.0, 0.5))
 	# "RECORD ARCHIVES" crest poster on the +Z wall by the door.
 	var crest := Toon.model("PROP_CrestPoster", 0.006)
 	crest.position = Vector3(1.0, 1.25, WIDTH / 2 - 0.03)
