@@ -510,7 +510,7 @@ Every department's evidence goes through one chain: receive, discover, capture, 
 
 | ID | Task | Owner | Size |
 |---|---|---|---|
-| P26-01 | **[J]** Q22: move the Interrogation Room from the Lead to the Field Investigator, with the Lead behind the glass (default A) | J | S |
+| P26-01 ✅ | **[J]** Q22: move the Interrogation Room from the Lead to the Field Investigator, with the Lead behind the glass. **Josh, 2026-12-21: yes (A)** | J | S |
 | P26-02 | Witness interviews: witness stand-ins (art list B29) in the Interrogation Room or by phone at the Field desk. Approach (Friendly / Professional / Aggressive), then 3 rounds of 1 of 3 questions; answers depend on the approach. Prints a signed statement with confidence and verification status | C | L |
 | P26-03 | Suspect interviews move to Field (per Q22); the Lead takes the observer side of the glass, gets the tells and taps the glass. Still one suspect interview per case | C | M |
 | P26-04 | Needs verification: Field marks a statement line, which becomes a Doubtful mark and a lead for Intelligence or Forensics | C | S |

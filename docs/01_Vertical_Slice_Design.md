@@ -340,7 +340,7 @@ What exists today and what this section adds:
 | Field | Witness statements, scene photo enhance, location map, alibi travel check, re-interview | **Witness interview room** with an approach choice; point-and-click location inspection; witness identification against suspect profiles; signed statements with a verification status; neighbourhood and vehicle reports |
 | Lead | Suspect Files, theory cards with stamps, accusation, warrant request, Interrogation Room, WHO / HOW / WHY slots | Six board sections, timeline arrangement, contradiction cards (red X), relationship and opportunity cards, contradiction reports printed from the board |
 
-**Who runs interviews.** In the new identity, interviews are Field's signature. The Interrogation Room (Phase 10, built for the Lead) becomes the **Field Investigator's** room for suspect and witness interviews, and the Lead moves to the observation side of the one-way glass, where they already get the tells. This keeps the Lead interpreting instead of collecting. Open question Q22 tracks Josh's call; Phase 26 is written for this answer.
+**Who runs interviews.** In the new identity, interviews are Field's signature. The Interrogation Room (Phase 10, built for the Lead) becomes the **Field Investigator's** room for suspect and witness interviews, and the Lead moves to the observation side of the one-way glass, where they already get the tells. This keeps the Lead interpreting instead of collecting. Josh confirmed this on 2026-12-21 (Q22, answer A); Phase 26 builds it.
 
 ### 18.2 The evidence chain (one loop for every role)
 
