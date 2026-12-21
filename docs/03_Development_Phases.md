@@ -1,6 +1,6 @@
 # Development Phases and Tasks
 
-Version 0.5 · 2026-12-21 · Phase 18 built: the Break Room and bigger role rooms
+Version 0.5 · 2026-12-21 · Phase 18 built: the Break Room, bigger role rooms, the office rearranged (P18-12 to P18-16)
 
 Version 0.4 · 2026-12-21 · Role-based evidence phases (24 to 27) and the C11 murder weapon library added
 
@@ -435,6 +435,11 @@ From research R3 and Dale & Dawson's "downtime" complaint: the office is not a w
 | P18-09 ✅ | Break area: a couch, vending machine (random snack drop) and water cooler chat spot as a hangout; new props in art list B23 | C+J | M |
 | P18-10 | Playtest: a lobby session with no case for 15 minutes | J | S |
 | P18-11 ✅ | Bigger role rooms (Josh, 2026-12-21): the four side rooms grow by half, from 30 m² to 45 m² (7.5 × 6 m), to leave space for later phases | C | S |
+| P18-12 ✅ | The Lead works at the central island (Josh, 2026-12-21): the role is claimed there, and the Lead has no desk | C | S |
+| P18-13 ✅ | Case drawers in the island: Cases A (Easy), B (Harder), C (Hardest), one per difficulty, with sticky notes; the folders lie inside | C | S |
+| P18-14 ✅ | Every desk by its own room: Forensics takes the old Lead desk by the lab, Intelligence sits by CCTV, Field by Interrogation | C | S |
+| P18-15 ✅ | A free fifth desk for a fifth player, with an "Out for lunch" placard for now | C | S |
+| P18-16 ✅ | Supervisor's office: desk, chair, intercom, mug and blinds that react to the office | C | M |
 
 **Built (P18-01 to P18-09, P18-11).** Choices worth knowing:
 - The Break Room is a new 14 × 10 m room behind the south wall, next to the coffee machine. It holds every activity, and it is locked while a case is on (`src/office/break_room.gd`, activities in `src/break/`).
@@ -444,6 +449,12 @@ From research R3 and Dale & Dawson's "downtime" complaint: the office is not a w
 - Darts ends at zero or below, with no exact finish needed. Races count a lap only when all 12 parts of the track are driven inside the tape, so cutting through the lounge doesn't work.
 - The office coffee machine is unchanged (it still gives the in-case buff). The Supervisor's orders are made at the Break Room's own coffee bar.
 - The waiting-area armchairs moved from the office into the Break Room lounge.
+
+**Built (P18-12 to P18-16).** Choices worth knowing:
+- A drawer opens for everyone, only in the lobby, and shuts by itself when a case starts. It is sorted by the case's `difficulty` (1 to 3) and holds up to 6 folders.
+- The fifth desk has no role: its computer is off, and anyone can sit there.
+- The blinds are shut most of the time. They open while the phone rings (and 3 s after) and in the last minute of a case; a few slats part on a knock, during a printer jam, and at random every 35 to 80 s; they stay shut during a fire drill. The host decides, so everyone sees the same (`src/office/supervisor_room.gd`).
+- The Supervisor stays unseen: his chair always has its back to the glass. P19-03 can drive the same blinds.
 
 ### Phase 19: The Director and the office's personalities
 

@@ -1,6 +1,7 @@
 class_name RoleDesk
 extends StaticBody3D
 ## P2-08: the desk computer. In the lobby, using it claims (or un-claims) that desk's role.
+## P18-12: the Lead has no desk; their computer stands on the central island.
 
 var role: String = Roles.LEAD
 var _tag: Label3D

@@ -20,6 +20,7 @@ var _expect_ghost: bool = false
 var _ghost_r: Dictionary = {}
 var _p17: P17Test
 var _p18: P18Test
+var _layout: LayoutTest
 
 
 func _ready() -> void:
@@ -36,6 +37,9 @@ func _ready() -> void:
 	_p18 = P18Test.new()
 	_p18.name = "P18"
 	add_child(_p18)
+	_layout = LayoutTest.new()
+	_layout.name = "Layout"
+	add_child(_layout)
 	if args.has("screenshot"):
 		_screenshot.call_deferred(str(args["screenshot"]), args)
 	active = args.has("autotest")
@@ -91,6 +95,7 @@ func _run_host() -> void:
 	_host_checks["state_vote_to_lobby"] = Session.request_state(Session.State.LOBBY)
 	_host_checks.merge(await _p17.host_run())
 	_host_checks.merge(await _p18.host_run())
+	_host_checks.merge(await _layout.host_run())
 	_tell_clients_go.rpc()
 	while _reports.size() < _expect - 1 and not _timed_out():
 		await _wait(0.25)
@@ -223,6 +228,7 @@ func _run_host_loop() -> void:
 			viewers_ok = viewers_ok and (sr.role in d.roles.get(peer, []) or any_role) and not d.is_ghost(peer)
 	_host_checks["side_rooms_locked_for_roomless_case"] = rooms_ok
 	_host_checks.merge(_p18.during_case())
+	_host_checks.merge(_layout.during_case())
 	_host_checks["room_viewers_are_role_holders"] = viewers_ok and (get_tree().get_nodes_in_group("side_rooms")[0] as SideRoom).host_viewers().size() >= 1
 	# P3B-14: hidden evidence never leaves the host until someone earns it.
 	var hidden_ids: Array = (d._current["evidence"] as Array).filter(func(e: Dictionary) -> bool: return e.get("hidden", false)).map(func(e: Dictionary) -> String: return e["id"])
@@ -431,7 +437,7 @@ func _run_client() -> void:
 	r["walk_distance_m"] = snappedf(p.global_position.distance_to(start), 0.01)
 	r["walked"] = p.global_position.distance_to(start) > 1.5
 	# 2) sit on a chair and stand up
-	var chairs := ["LeadDesk/Chair", "ForensicBench/Chair", "IntelDesk/Chair", "FieldDesk/Chair"]
+	var chairs := ["OpenDesk/Chair", "ForensicBench/Chair", "IntelDesk/Chair", "FieldDesk/Chair"]
 	var chair := get_tree().current_scene.get_node(chairs[int(lane) % chairs.size()]) as Seat
 	p.global_position = chair.global_position + Vector3(0, 0.05, 0.9)
 	await _wait(0.3)
@@ -910,6 +916,8 @@ func _screenshot(prefix: String, args: Dictionary) -> void:
 		await _p17_shots(prefix, p)
 	if args.has("p18_shots"):
 		await _p18.shots(prefix, _snap)
+	if args.has("layout_shots"):
+		await _layout.shots(prefix, _snap)
 	if args.has("perf_report"):
 		await _perf_report()
 	if args.has("autotest"):
@@ -1846,7 +1854,7 @@ func _run_ghost() -> void:
 	p.request_interact.rpc_id(1, prop.get_path())
 	await _wait(0.6)
 	r["ghost_possess_has_cooldown"] = prop.holder_id != me and dist.my_ghost_cooldown("possess") > 0.0
-	var chair := scene.get_node("LeadDesk/Chair") as Node3D
+	var chair := scene.get_node("OpenDesk/Chair") as Node3D
 	p.global_position = chair.global_position + Vector3(0, 0.05, 1.2)
 	await _wait(0.4)
 	dist.request_ghost_action.rpc_id(1, "rattle", chair.get_path())

@@ -35,7 +35,7 @@ R spin your chair while seated · Office ghosts (joined mid-case): E possess a p
 ## Things to try
 **The Investigation Board** (north wall): walk up and press E for the close-up. Click to pin the sheet you're holding, drag paper to move it, drag from a tack to another item to run string (Supports / Contradicts / Linked), right-click to unpin, cut a string or remove a note, N for a sticky note, R to read, wheel to zoom, WASD to pan, E or Esc to step back. The Lead stamps theory cards with 1 / 2 / 3. In the lobby the board is a doodle board.
 
-Sit at every desk, throw the rubber duck at someone, knock on the Supervisor's door, brew coffee, ping the board, pick up a mug and place it on the island with Q. Lost items (thrown out of the room or under the floor) pop back onto the floor by themselves.
+Sit at every desk, throw the rubber duck at someone, knock on the Supervisor's door (watch the blinds), brew coffee, ping the board, pick up a mug and place it on the island with Q. Lost items (thrown out of the room or under the floor) pop back onto the floor by themselves.
 
 **The Break Room** (south wall, next to the coffee machine; open in the lobby, locked during a case). E takes or starts things, left click throws:
 
@@ -48,7 +48,7 @@ Sit at every desk, throw the rubber duck at someone, knock on the Supervisor's d
 - Photocopier: sit on it, pick a pose, take your copy to the doodle board.
 - Vending machine, couch, armchairs and water cooler: no score, just hanging out.
 
-Phase 2 lobby loop: change your outfit at the wardrobe mirror, claim a role at a desk computer, open a case folder on the island and propose it, vote, watch the comic reveal, read the briefing (swap roles in the first 15 s), then investigate: press E at your own station (3 tools per role), print findings at the shared printer (4 sheets per role), pick up sheets and right-click to read them, and have the Lead file the accusation (Who + How + Why, hold the button for 3 s) before the case timer runs out. The newspaper shows what you got right and your score. Back in the office, the Case Wall shows the case. Cases 4 and 5 are locked until the agency has reputation; launch with `-- --unlock_all` to open every folder for playtests.
+Phase 2 lobby loop: change your outfit at the wardrobe mirror, claim a role at a desk computer (the Lead's is on the central island), pull out a drawer in the island (Cases A easy, B harder, C hardest), open a case folder and propose it, vote, watch the comic reveal, read the briefing (swap roles in the first 15 s), then investigate: press E at your own station (3 tools per role), print findings at the shared printer (4 sheets per role), pick up sheets and right-click to read them, and have the Lead file the accusation (Who + How + Why, hold the button for 3 s) before the case timer runs out. The newspaper shows what you got right and your score. Back in the office, the Case Wall shows the case. Cases 4 and 5 are locked until the agency has reputation; launch with `-- --unlock_all` to open every folder for playtests.
 
 **Distractions (Phase 5)**: during a case the Supervisor's intercom will name people. A jammed printer (red light) blocks every print until someone mashes E at it; a second person mashing with you halves the work, and a coffee makes it instant. When the phone rings, whoever answers hears a private call (sometimes a real tip-off); voices are muffled while you stand next to it. At 60% of the timer comes the Fire Drill: get to the green assembly point by the EXIT sign within 20 s or lose a sheet of paper. Coffee takes 5 s and keeps you caffeinated for 3 min. Join a game mid-case to try being an office ghost.
 
@@ -59,7 +59,7 @@ Bad-network test (Linux, about 90 s): `python3 tools/net_soak.py` runs two 4-pla
 
 Opus codec check: `godot --headless -s res://src/dev/voice_codec_check.gd` → `VOICE CODEC PASS`.
 
-Screenshots of every Phase 2 screen: `godot -- --host --screenshot=/tmp/shot --loop_shots`. Phase 5 distractions: `--p5_shots`. Phase 6 office look: `--p6_shots` (also walks through the side rooms). Side rooms on their own: `--p12_shots` (CCTV), `--p13_shots` (Records Archive). Drops, resume and the host panel: `--p16_shots`. Settings, chat and the quick-call wheel: `--p17_shots`. The Break Room, its activities and the bigger role rooms: `--p18_shots`.
+Screenshots of every Phase 2 screen: `godot -- --host --screenshot=/tmp/shot --loop_shots`. Phase 5 distractions: `--p5_shots`. Phase 6 office look: `--p6_shots` (also walks through the side rooms). Side rooms on their own: `--p12_shots` (CCTV), `--p13_shots` (Records Archive). Drops, resume and the host panel: `--p16_shots`. Settings, chat and the quick-call wheel: `--p17_shots`. The Break Room, its activities and the bigger role rooms: `--p18_shots`. The island, desks and the Supervisor's office: `--layout_shots`.
 
 ## Audio
 
