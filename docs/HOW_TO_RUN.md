@@ -17,8 +17,16 @@ Or just press F5 with one instance and use the menu: **Host an office**, then ru
 - Friends: type the host's IP, click **Join an office**.
 - Voice: in-game proximity voice (P2-14). Press M to cycle Open mic (voice activated) → Push-to-talk (hold V) → Muted. Teammates are at full volume within 4 m and silent past 18 m. Your mode is saved. Voice uses the TwoVoIP addon (Opus, MIT) in `addons/twovoip`; only the Windows and Linux x64 libraries are included.
 
+## When the connection drops
+- **You dropped:** click **Rejoin the office** on the menu within 3 minutes. Your role, evidence, leads and the board come back, and whatever you carried is on your desk. A dead line can take 10 to 15 s to be noticed.
+- **A teammate dropped (host):** press **P** to stop the case clock for up to 2 minutes, once per case. After 3 minutes, Esc lets you hand their role to someone.
+- **The host's game closed or crashed:** host again and pick **Resume case**. The case is saved every 30 s and the clock waits for the team. **Shred it** throws the save away.
+- **Host panel (Esc):** kick, ban, lock the office, 2 to 4 players, and an optional password. Friends coming back mid-case never need the password.
+
+To try it with several windows on one PC, close a client window mid-case and start it again. Each window claims its own player id in the order they start, so restart only one at a time, or give each window its own with `--pid=bob`.
+
 ## Controls
-WASD move · Shift run · Mouse look · E interact (sit, pick up, use) · LMB throw · Q place on the desk/floor you aim at (or drop) · Tab ping · Esc menu (Resume, Leave, Quit)
+WASD move · Shift run · Mouse look · E interact (sit, pick up, use) · LMB throw · Q place on the desk/floor you aim at (or drop) · Tab ping · Esc menu (Resume, Leave, Quit, plus the host panel) · P pause the case clock (host, while someone is missing)
 Y / N vote on a proposed case · F offer a role swap (look at a teammate during the briefing) · Space skip the reveal (everyone must press it) and leave the results screen
 R spin your chair while seated · Office ghosts (joined mid-case): E possess a prop, R rattle the furniture you look at, F flicker the nearest lamp
 
@@ -34,9 +42,11 @@ Phase 2 lobby loop: change your outfit at the wardrobe mirror, claim a role at a
 ## Automated check
 `godot --headless -- --host --autotest --expect=4 --fast` and 3 × `godot --headless -- --join=127.0.0.1 --name=X --autotest --fast` → prints `AUTOTEST PASS`. The test covers movement, seats, props, pings, desk claims, cosmetics, a locked folder, a declined vote, two full cases (reveal, role swap, results, unanimous reveal skip) and checks that clients never receive case files or the solution before the results. `--fast` shortens the reveal, briefing, investigation and results timers. Add `--ghost` to the host and start one more client with `--ghost` after the host log prints `ghost window` to test a mid-case office ghost (2 or 3 players; the office holds 4).
 
+Bad-network test (Linux, about 90 s): `python3 tools/net_soak.py` runs two 4-player offices behind a 150 ms, 5% loss line. One kills and unplugs clients; the other crashes and resumes the host, then plays 3 cases back to back. Prints `NETWORK SOAK PASS`. Pass `--ping`, `--loss` or `--only reconnect` to change it.
+
 Opus codec check: `godot --headless -s res://src/dev/voice_codec_check.gd` → `VOICE CODEC PASS`.
 
-Screenshots of every Phase 2 screen: `godot -- --host --screenshot=/tmp/shot --loop_shots`. Phase 5 distractions: `--p5_shots`. Phase 6 office look: `--p6_shots` (also walks through the side rooms). Side rooms on their own: `--p12_shots` (CCTV), `--p13_shots` (Records Archive).
+Screenshots of every Phase 2 screen: `godot -- --host --screenshot=/tmp/shot --loop_shots`. Phase 5 distractions: `--p5_shots`. Phase 6 office look: `--p6_shots` (also walks through the side rooms). Side rooms on their own: `--p12_shots` (CCTV), `--p13_shots` (Records Archive). Drops, resume and the host panel: `--p16_shots`.
 
 ## Audio
 

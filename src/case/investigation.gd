@@ -51,6 +51,7 @@ var _dig_host: Dictionary = {}  # dig_id -> {"used": {index: true}, "lock_ms": i
 var _unlocked: Dictionary = {}  # evidence_id -> true once a hidden item has been earned
 var _unlock_due: Dictionary = {}  # evidence_id -> [ticks_msec, print?]
 var _printed: Dictionary = {}  # P14-02: evidence_id -> true once it went through the printer
+var _compares_host: Dictionary = {}  # P16-02: evidence_id -> {suspect_index: bool}, so a rejoiner keeps their results
 
 
 func _director() -> Director:
@@ -86,6 +87,7 @@ func host_begin(case_data: Dictionary, roles: Dictionary, on_submit: Callable) -
 	_unlocked = {}
 	_unlock_due = {}
 	_printed = {}
+	_compares_host = {}
 	for g: Dictionary in case_data.get("digs", []):
 		_digs_by_id[g["id"]] = g
 		_dig_host[g["id"]] = {"used": {}, "lock_ms": 0, "done": false, "solved": false, "open": str(g.get("requires", "")) == ""}
@@ -129,7 +131,7 @@ func _sanitize(e: Dictionary) -> Dictionary:
 	var out := {"id": e["id"], "role": e["role"], "tool": e["tool"], "kind": e["kind"], "title": e["title"], "body": e["body"]}
 	if e.has("timestamp"):
 		out["timestamp"] = e["timestamp"]
-	if e["kind"] == "lab":
+	if e["kind"] == "lab" and not labs_done_host(e["id"]):
 		out["body"] = "Sample bagged and labelled. Send it to the lab to get a result."
 	return out
 
@@ -206,9 +208,8 @@ func _process(_delta: float) -> void:
 		if now >= int(_lab_due[eid]):
 			_lab_due.erase(eid)
 			var e: Dictionary = _by_id[eid]
-			for peer: int in _roles:
-				if e["role"] in _roles[peer]:
-					_c_lab_done.rpc_id(peer, eid, e["body"])
+			for peer: int in _holders(e["role"]):
+				_c_lab_done.rpc_id(peer, eid, e["body"])
 			_enqueue(_sheet_data(e, true))  # lab results auto-print, free
 	# P3B: delayed unlocks (lab tests, warrants).
 	for eid: String in _unlock_due.keys():
@@ -316,6 +317,7 @@ func request_compare(evidence_id: String, suspect_index: int) -> void:
 	if suspect_index < 0 or suspect_index >= list.size():
 		return
 	var match: bool = e.get("matches", "") == list[suspect_index]["id"]
+	(_compares_host.get_or_add(evidence_id, {}) as Dictionary)[suspect_index] = match
 	_c_compare.rpc_id(peer, evidence_id, suspect_index, match)
 	Activity.note(self, peer, "compare")
 
@@ -332,9 +334,8 @@ func request_lab(evidence_id: String) -> void:
 	_lab_due[evidence_id] = Time.get_ticks_msec() + int(secs * 1000)
 	_lab_started_host[evidence_id] = true
 	Activity.note(self, peer, "lab")
-	for p: int in _roles:
-		if e["role"] in _roles[p]:
-			_c_lab_started.rpc_id(p, evidence_id, secs)
+	for p: int in _holders(e["role"]):
+		_c_lab_started.rpc_id(p, evidence_id, secs)
 
 
 var _lab_started_host: Dictionary = {}
@@ -483,6 +484,139 @@ func score(solved: bool, seconds_left: float, seconds_total: float) -> Dictionar
 	parts["key_found"] = found
 	parts["key_total"] = (_case.get("key_links", []) as Array).size()
 	return parts
+
+
+# --- P16: drop, rejoin, handover, resume ------------------------------------------------------
+
+func host_dropped(peer: int) -> void:
+	## A Lead who vanishes while holding "submit" has let go of it.
+	if not _final.is_empty() and int(_final["peer"]) == peer:
+		_final = {}
+		_c_final.rpc("cancel", Net.display_name(peer), 0.0)
+
+
+func host_rekey(old: int, new: int) -> void:
+	if sent_ids.has(old):
+		sent_ids[new] = (sent_ids.get(new, []) as Array) + (sent_ids[old] as Array)
+		sent_ids.erase(old)
+
+
+func host_sync_to(peer: int) -> void:
+	## Everything this player's roles have earned so far, in one message (rejoin, handover, resume).
+	## Built from the same sanitizers as the live messages, so it can't carry more than they would have.
+	var held: Array = _roles.get(peer, [])
+	if held.is_empty() or _case.is_empty():
+		return
+	var now := Time.get_ticks_msec()
+	var mine: Array = []
+	var my_labs := {}
+	var my_compares := {}
+	for e: Dictionary in _case["evidence"]:
+		if not (e["role"] in held) or not _visible(e):
+			continue
+		mine.append(_sanitize(e))
+		var eid: String = e["id"]
+		if _lab_due.has(eid):
+			my_labs[eid] = maxf(0.0, (int(_lab_due[eid]) - now) / 1000.0)
+		elif labs_done_host(eid):
+			my_labs[eid] = -1.0
+		if _compares_host.has(eid):
+			my_compares[eid] = _compares_host[eid]
+	var my_digs: Array = []
+	var states := {}
+	for g: Dictionary in _digs_by_id.values():
+		var st: Dictionary = _dig_host[g["id"]]
+		if not (g["role"] in held) or not st["open"]:
+			continue
+		my_digs.append(_sanitize_dig(g))
+		if not (st["used"] as Dictionary).is_empty():
+			var replies := {}
+			for i: int in st["used"]:
+				replies[i] = str(g["options"][i].get("reply", ""))
+			states[g["id"]] = {"replies": replies, "lock_s": maxf(0.0, (int(st["lock_ms"]) - now) / 1000.0), "done": st["done"]}
+	sent_ids[peer] = mine.map(func(e: Dictionary) -> String: return e["id"])
+	var names: Array = (_case["suspects"] as Array).map(func(s: Dictionary) -> String: return s["name"])
+	_c_resume.rpc_id(peer, {
+		"evidence": mine, "paper": paper, "suspects": names, "digs": my_digs, "dig_state": states, "labs": my_labs,
+		"compares": my_compares, "options": _public_options() if Roles.LEAD in held else {},
+	})
+	_c_printer.rpc_id(peer, _queue.size())
+
+
+func host_snapshot(_to_pid: Dictionary) -> Dictionary:
+	## Ids and progress only: the case file itself is read from data/cases again on resume.
+	var now := Time.get_ticks_msec()
+	var labs_left := {}
+	for eid: String in _lab_started_host:
+		labs_left[eid] = maxi(0, int(_lab_due[eid]) - now) if _lab_due.has(eid) else -1
+	var due := {}
+	for eid: String in _unlock_due:
+		due[eid] = [maxi(0, int(_unlock_due[eid][0]) - now), _unlock_due[eid][1]]
+	var dig_copy: Dictionary = _dig_host.duplicate(true)
+	for id: String in dig_copy:
+		dig_copy[id]["lock_ms"] = maxi(0, int(dig_copy[id]["lock_ms"]) - now)
+	var sheets: Array = []
+	for n: Node in get_tree().get_nodes_in_group("sheets"):
+		var s := n as Sheet
+		if s.is_queued_for_deletion():
+			continue
+		var d: Dictionary = s.data.duplicate()
+		for k: String in ["name", "pos", "vel"]:
+			d.erase(k)
+		sheets.append({"d": d, "p": s.global_position})
+	return {
+		"paper": paper.duplicate(), "queue": _queue.duplicate(true), "labs": labs_left, "due": due, "digs": dig_copy,
+		"unlocked": _unlocked.keys(), "printed": _printed.keys(), "compares": _compares_host.duplicate(true), "sheets": sheets,
+	}
+
+
+func host_restore(s: Dictionary, _to_peer: Dictionary) -> void:
+	## Runs right after host_begin(), so anything the snapshot doesn't mention is already at its starting value.
+	var now := Time.get_ticks_msec()
+	paper = s["paper"]
+	_queue = s["queue"]
+	for eid: String in s["labs"]:
+		_lab_started_host[eid] = true
+		if int(s["labs"][eid]) >= 0:
+			_lab_due[eid] = now + int(s["labs"][eid])
+	for eid: String in s["due"]:
+		_unlock_due[eid] = [now + int(s["due"][eid][0]), s["due"][eid][1]]
+	for id: String in s["digs"]:
+		_dig_host[id] = s["digs"][id]
+		_dig_host[id]["lock_ms"] = now + int(_dig_host[id]["lock_ms"])
+	for eid: String in s["unlocked"]:
+		_unlocked[eid] = true
+	for eid: String in s["printed"]:
+		_printed[eid] = true
+	_compares_host = s["compares"]
+	for n: Node in get_tree().get_nodes_in_group("sheets"):
+		n.queue_free()  # the fresh briefing cards: the snapshot has the ones that were really lying around
+	for sh: Dictionary in s["sheets"]:
+		spawn_sheet(sh["d"], sh["p"], Vector3.ZERO)
+
+
+@rpc("authority", "call_local", "reliable")
+func _c_resume(s: Dictionary) -> void:
+	evidence = s["evidence"]
+	digs = s["digs"]
+	paper = s["paper"]
+	suspects = s["suspects"]
+	accusation_options = s["options"]
+	compares = s["compares"]
+	submitted = false
+	var now := Time.get_ticks_msec()
+	labs = {}
+	for eid: String in s["labs"]:
+		var left := float(s["labs"][eid])
+		labs[eid] = {"state": "done", "until_ms": 0} if left < 0.0 else {"state": "running", "until_ms": now + int(left * 1000)}
+	dig_state = {}
+	for id: String in s["dig_state"]:
+		var st: Dictionary = s["dig_state"][id]
+		dig_state[id] = {"replies": st["replies"], "lock_until_ms": now + int(float(st["lock_s"]) * 1000), "done": st["done"]}
+	evidence_changed.emit()
+	digs_changed.emit()
+	paper_changed.emit()
+	accusation_options_changed.emit()
 
 
 # --- printer + sheets (P3-07/08/09) ---------------------------------------------------------

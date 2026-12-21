@@ -10,6 +10,9 @@ var seat_point: Marker3D
 func _ready() -> void:
 	add_to_group("seats")
 	seat_point = get_node("SeatPoint") as Marker3D
+	Net.player_added.connect(func(peer: int) -> void:  # P16-02: rejoiners and late joiners see who sits where
+		if occupant_id != 0 and multiplayer.is_server() and peer != 1:
+			_sync_occupant.rpc_id(peer, occupant_id))
 
 
 func get_prompt(player: Player) -> String:

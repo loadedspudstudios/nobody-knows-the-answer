@@ -309,6 +309,27 @@ func _sync() -> void:
 	_c_public.rpc(open_aisle, jam_aisle, ladder_peer, file_found)
 
 
+# --- P16: rejoin, resume (late joiners already get the public state in _ready) --------------------
+
+func host_rekey(old: int, new: int) -> void:
+	for d: Dictionary in [_lock_ms, _last]:
+		if d.has(old):
+			d[new] = d[old]
+			d.erase(old)
+	views_sent.erase(old)
+
+
+func host_snapshot(_to_pid: Dictionary) -> Dictionary:
+	return {"aisle": open_aisle, "found": file_found, "seed": _gag_seed}
+
+
+func host_restore(s: Dictionary, _to_peer: Dictionary) -> void:
+	open_aisle = int(s["aisle"])
+	file_found = bool(s["found"])
+	_gag_seed = int(s["seed"])
+	_sync()
+
+
 # --- host -> clients ------------------------------------------------------------------
 
 @rpc("authority", "call_local", "reliable")

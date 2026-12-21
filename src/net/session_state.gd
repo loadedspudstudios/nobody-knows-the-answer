@@ -34,6 +34,12 @@ func request_state(to: State) -> bool:
 	return true
 
 
+## Host only: P16-04 jumps straight from the lobby into the investigation when a crashed case is resumed.
+func host_resume_investigation() -> void:
+	if multiplayer.is_server() and state == State.LOBBY:
+		_apply.rpc(State.INVESTIGATION)
+
+
 func sync_to_peer(peer_id: int) -> void:
 	_apply.rpc_id(peer_id, state)
 

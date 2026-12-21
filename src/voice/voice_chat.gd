@@ -82,9 +82,7 @@ func set_mode(m: Mode) -> void:
 		_mic_on.button_pressed = m != Mode.MUTED
 		_vox.button_pressed = m == Mode.OPEN_MIC
 		_ptt.button_pressed = false
-	var f := FileAccess.open("user://profile.json", FileAccess.WRITE)
-	if f:
-		f.store_string(JSON.stringify(Net.local_profile))
+	PlayerIdentity.save_profile(Net.local_profile)
 	mode_changed.emit(m)
 
 

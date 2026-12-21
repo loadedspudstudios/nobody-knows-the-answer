@@ -20,8 +20,21 @@ signal investigation_started(seconds: float)
 signal results_shown(result: Dictionary)
 signal returned_to_lobby
 signal toast(text: String)
+signal clock_synced(left: float)  # P16: the case clock changed (rejoin, pause, resume); see clock_paused
+signal resume_offered(info: Dictionary)  # P16-04, host only: {number, title, left, team}
+signal wait_note_changed
 
 const VOTE_SECONDS: float = 30.0
+const PAUSE_SECONDS: float = 120.0  # P16-03: once per case
+const SNAPSHOT_SECONDS: float = 30.0  # P16-04
+## Everything that holds per-case state. Each may implement host_dropped(peer), host_rekey(old, new),
+## host_sync_to(peer), host_snapshot(to_pid) and host_restore(snapshot, to_peer).
+const CASE_SYSTEMS: Array[String] = ["Investigation", "InvestigationBoard", "Interrogation", "ForensicsLab", "Cctv", "Archive", "Activity", "Leads", "Distractions"]
+const DROP_BARKS: Array[String] = [
+	"{name} has left the building. Nobody touch their desk. Nobody touch their lunch.",
+	"We've lost {name}. Not emotionally. Technically. Keep working.",
+	"{name}'s chair is empty. I'm not paying the chair.",
+]
 
 # --- replicated to every peer ---
 var catalog: Array = []  # folder summaries
@@ -29,6 +42,10 @@ var agency_public: Dictionary = {"reputation": 0, "wall": []}
 var claims: Dictionary = {}  # peer_id -> role id (desk claims in the lobby)
 var roles: Dictionary = {}  # peer_id -> [role ids] for the running case
 var unlock_all: bool = false
+var clock_paused: bool = false  # P16-03
+var clock_left: float = 0.0  # seconds on the case clock while it's paused
+var pause_until_ms: int = 0  # when a pause ends by itself (0 = when the host says so)
+var wait_note: String = ""  # P16-06: why this late joiner is waiting in the office
 
 # --- host only ---
 var _cases: Dictionary = {}
@@ -42,11 +59,20 @@ var _skips: Dictionary = {}
 var _swap_requests: Dictionary = {}
 var _swap_until_ms: int = 0
 var _continues: Dictionary = {}
+var _pause_used: bool = false
+var _snap_ms: int = 0
 var _rng := RandomNumberGenerator.new()
 var _t: Dictionary = {}
 
 
 func _ready() -> void:
+	Session.state_changed.connect(func(n: Session.State, _o: Session.State) -> void:
+		if n != Session.State.INVESTIGATION:
+			clock_paused = false
+			pause_until_ms = 0
+		if wait_note != "":  # P16-06: whatever they were waiting for has moved on
+			wait_note = ""
+			wait_note_changed.emit())
 	var args := {}
 	for a: String in OS.get_cmdline_user_args():
 		var kv := a.trim_prefix("--").split("=", true, 1)
@@ -73,13 +99,25 @@ func setup() -> void:
 		catalog.append(CaseLibrary.summary(c))
 	if OS.get_cmdline_user_args().has("--autotest"):
 		Agency.path = "user://agency_autotest.json"
-		DirAccess.remove_absolute(ProjectSettings.globalize_path(Agency.path))
+		ResumeStore.path = "user://resume_autotest.json"
+		if not OS.get_cmdline_user_args().has("--resume"):
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(Agency.path))
+			ResumeStore.clear()
 	_agency = Agency.load_or_new()
 	agency_public = _agency.public()
 	Net.player_added.connect(_on_player_added)
 	Net.player_removed.connect(_on_player_removed)
 	catalog_changed.emit()
 	agency_changed.emit()
+	Net.should_hold = func(peer: int) -> bool: return Session.state != Session.State.RESULTS and not (roles.get(peer, []) as Array).is_empty()
+	Net.player_returning.connect(_on_player_returning)
+	Net.host_leaving.connect(save_snapshot)
+	_offer_resume.call_deferred()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST and Net.is_host():
+		save_snapshot()
 
 
 func is_unlocked(summary: Dictionary) -> bool:
@@ -126,19 +164,261 @@ func _on_player_added(id: int) -> void:
 	_c_claims.rpc_id(id, claims)
 	if not roles.is_empty():
 		_c_roles.rpc_id(id, roles)
-	if is_ghost(id):
+	_welcome(id)
+	_after_roster_change()
+
+
+func _welcome(id: int) -> void:
+	## What a newcomer or a returning player needs to know, by the moment they walked in (P16-02, P16-06).
+	var ghost := is_ghost(id)
+	match Session.state:
+		Session.State.VOTE:
+			_c_wait.rpc_id(id, "The team is voting on a case. Have a look around; you'll be on it if they take it.")
+		Session.State.REVEAL:
+			_c_wait.rpc_id(id, "The team is having their mugshots taken. Hang on in the office for a moment.")
+		Session.State.RESULTS:
+			_c_wait.rpc_id(id, "The team is reading about their last case. You're in as soon as they're back.")
+			return
+		Session.State.BRIEFING:
+			if not ghost:
+				var now := Time.get_ticks_msec()
+				_c_briefing.rpc_id(id, CaseLibrary.briefing(_current), maxf(0.0, (_deadline_ms - now) / 1000.0), maxf(0.0, (_swap_until_ms - now) / 1000.0))
+		Session.State.INVESTIGATION:
+			_sync_case(id)
+	if ghost:
 		_c_toast.rpc_id(id, "You arrived mid-case, so you're an office ghost until the team gets back to the lobby. You can hear everyone (they can't hear you). [E] possess a prop, [R] rattle furniture, [F] flicker a lamp.")
 		var dist := distractions()
-		if dist:
+		if dist and Session.state != Session.State.INVESTIGATION:
 			dist.host_sync_to(id)
 
 
 func _on_player_removed(id: int) -> void:
 	claims.erase(id)
 	_c_claims.rpc(claims)
-	if Session.state == Session.State.VOTE and _votes.has(id):
-		_votes.erase(id)
-		_check_votes()
+	if Net.away.has(id):
+		_each(&"host_dropped", [id])
+		var gone: bool = Net.away[id]["gone"]
+		_c_toast.rpc("%s is out of the office. The host can hand their role to someone (Esc)." % Net.display_name(id) if gone
+			else "%s lost connection. Their desk is held for %s." % [Net.display_name(id), ResumeStore.clock(Net.HOLD_SECONDS)])
+		if Session.state == Session.State.INVESTIGATION:
+			save_snapshot()
+			_bark_later(DROP_BARKS[_rng.randi_range(0, DROP_BARKS.size() - 1)].replace("{name}", Net.display_name(id)))
+	else:
+		_c_toast.rpc("%s left the office." % Net.display_name(id))
+	match Session.state:
+		Session.State.VOTE:
+			if _votes.has(id):
+				_votes.erase(id)
+				_check_votes()
+		Session.State.REVEAL:
+			_skips.erase(id)
+			_check_skips()
+		Session.State.RESULTS:
+			_continues.erase(id)
+			_check_continues()
+
+
+func _bark_later(text: String) -> void:
+	## After the toast has been read (the intercom uses the same line on screen).
+	await get_tree().create_timer(3.5 * lab_scale()).timeout
+	var dist := distractions()
+	if dist and Session.state == Session.State.INVESTIGATION:
+		dist.host_intercom(text)
+
+
+# --- P16-02: back to your desk, and handing a role over -------------------------------------------
+
+func _each(method: StringName, args: Array) -> void:
+	for n: String in CASE_SYSTEMS:
+		var node := get_parent().get_node_or_null(n)
+		if node and node.has_method(method):
+			node.callv(method, args)
+
+
+func _on_player_returning(id: int, old: int) -> void:
+	## Runs before player_added, so every late-join sync that listens to it already sees a role holder, not a ghost.
+	if roles.has(old):
+		roles[id] = roles[old]
+		roles.erase(old)
+	for d: Dictionary in [_seen_reveal, _skips]:
+		if d.has(old):
+			d[id] = d[old]
+			d.erase(old)
+	_each(&"host_rekey", [old, id])
+	_c_roles.rpc(roles)
+	_c_toast.rpc("%s is back at their desk." % Net._clean_name(str(Net.players[id]["name"])))
+
+
+func _sync_case(id: int) -> void:
+	_each(&"host_sync_to", [id])
+	_c_clock.rpc_id(id, time_left(), clock_paused, _pause_left())
+
+
+func can_hand_over(old: int) -> bool:
+	return Net.is_host() and Session.state in [Session.State.BRIEFING, Session.State.INVESTIGATION] \
+		and Net.away.has(old) and roles.has(old) and Net.away_left(old) <= 0.0
+
+
+func host_hand_over(old: int, to: int) -> bool:
+	## The hold ran out (or they were kicked): a teammate takes the role on top of their own, with its evidence.
+	if not can_hand_over(old) or not Net.players.has(to) or (roles.get(to, []) as Array).is_empty():
+		return false
+	var who := Net.display_name(old)
+	var given: Array = roles[old]
+	roles[to] = (roles[to] as Array) + given
+	roles.erase(old)
+	_each(&"host_rekey", [old, to])
+	Net.host_release_seats([old])
+	_c_roles.rpc(roles)
+	if Session.state == Session.State.INVESTIGATION:
+		_sync_case(to)
+	_c_toast.rpc("%s takes over as %s for %s." % [Net.display_name(to), Roles.display(given), who])
+	_after_roster_change()
+	return true
+
+
+func waiting_for() -> Array:
+	## Dropped players who may still come back within their hold (any peer).
+	return Net.away.keys().filter(func(p: int) -> bool: return Net.away_left(p) > 0.0)
+
+
+# --- P16-03: the case clock ------------------------------------------------------------------------
+
+func time_left() -> float:
+	return clock_left if clock_paused else maxf(0.0, (_deadline_ms - Time.get_ticks_msec()) / 1000.0)
+
+
+func _pause_left() -> float:
+	return maxf(0.0, (pause_until_ms - Time.get_ticks_msec()) / 1000.0) if pause_until_ms > 0 else 0.0
+
+
+func can_pause() -> bool:
+	return Net.is_host() and Session.state == Session.State.INVESTIGATION and not clock_paused and not _pause_used and not waiting_for().is_empty()
+
+
+func host_toggle_pause() -> void:
+	if not Net.is_host() or Session.state != Session.State.INVESTIGATION:
+		return
+	if clock_paused:
+		host_unpause("The host started the case clock again.")
+	elif can_pause():
+		_pause_used = true
+		_pause(PAUSE_SECONDS)
+		_c_toast.rpc("The case clock is paused for up to %s while we wait for %s." % [
+			ResumeStore.clock(PAUSE_SECONDS), ", ".join(waiting_for().map(func(p: int) -> String: return Net.display_name(p)))])
+
+
+func _pause(seconds: float) -> void:
+	_c_clock.rpc(time_left(), true, seconds)
+
+
+func host_unpause(text: String) -> void:
+	if not clock_paused:
+		return
+	_deadline_ms = Time.get_ticks_msec() + int(clock_left * 1000)
+	_c_clock.rpc(clock_left, false, 0.0)
+	_c_toast.rpc(text)
+
+
+func _after_roster_change() -> void:
+	if clock_paused and Net.away.is_empty():
+		host_unpause("Everyone's here. The case clock is running.")
+
+
+@rpc("authority", "call_local", "reliable")
+func _c_clock(left: float, paused: bool, pause_s: float) -> void:
+	clock_paused = paused
+	clock_left = left
+	pause_until_ms = Time.get_ticks_msec() + int(pause_s * 1000) if paused and pause_s > 0.0 else 0
+	clock_synced.emit(left)
+
+
+@rpc("authority", "call_local", "reliable")
+func _c_wait(text: String) -> void:
+	wait_note = text
+	wait_note_changed.emit()
+
+
+# --- P16-04: snapshot and resume --------------------------------------------------------------------
+
+func save_snapshot() -> bool:
+	if not Net.is_host() or Session.state != Session.State.INVESTIGATION or _current.is_empty() or _investigation().submitted:
+		return false
+	_snap_ms = Time.get_ticks_msec() + int(SNAPSHOT_SECONDS * 1000)
+	var to_pid := {}
+	var people := {}
+	var held := {}
+	for peer: int in roles:
+		var pid := Net.pid_of(peer)
+		if pid == "":
+			continue
+		to_pid[peer] = pid
+		held[pid] = roles[peer]
+		people[pid] = {"name": Net.display_name(peer), "color": Net.color_index(peer), "cosmetics": Net._info(peer).get("cosmetics", {})}
+	var systems := {}
+	for n: String in CASE_SYSTEMS:
+		var node := get_parent().get_node_or_null(n)
+		if node and node.has_method(&"host_snapshot"):
+			systems[n] = node.call(&"host_snapshot", to_pid)
+	return ResumeStore.save({
+		"case_id": _current["id"], "case_hash": ResumeStore.case_hash(_cases[_current["id"]]), "left": time_left(),
+		"seconds": _case_seconds, "pause_used": _pause_used, "host_pid": Net.pid_of(1), "roles": held, "people": people, "systems": systems,
+	})
+
+
+func _offer_resume() -> void:
+	var s := ResumeStore.load_snapshot(_cases)
+	if s.is_empty() or Session.state != Session.State.LOBBY:
+		return
+	var c: Dictionary = _cases[s["case_id"]]
+	var team: Array = []
+	for pid: String in s["people"]:
+		if pid != s["host_pid"]:
+			team.append(s["people"][pid]["name"])
+	resume_offered.emit({"number": c["number"], "title": c["title"], "left": float(s["left"]), "team": team})
+
+
+func host_shred_resume() -> void:
+	if Net.is_host() and Session.state == Session.State.LOBBY:
+		ResumeStore.clear()
+
+
+func host_resume() -> bool:
+	## Straight back into the case. Teammates who aren't in the office yet are held seats under stand-in ids, exactly
+	## as if they had dropped, so coming back is the same path as any reconnect. The clock waits for them.
+	if not Net.is_host() or Session.state != Session.State.LOBBY:
+		return false
+	var s := ResumeStore.load_snapshot(_cases)
+	if s.is_empty():
+		return false
+	_current = _cases[s["case_id"]].duplicate(true)
+	var to_peer := {}
+	roles = {}
+	for pid: String in s["people"]:
+		var peer: int = 1 if pid == s["host_pid"] else Net.peer_of(pid)
+		if peer == 0:
+			peer = Net.host_hold_seat(pid, s["people"][pid])
+		to_peer[pid] = peer
+		roles[peer] = s["roles"][pid]
+		_seen_reveal[peer] = true
+	Net._broadcast_roster()
+	_c_roles.rpc(roles)
+	Session.host_resume_investigation()
+	_case_seconds = float(s["seconds"])
+	_deadline_ms = Time.get_ticks_msec() + int(float(s["left"]) * 1000)
+	_begin_systems()
+	_pause_used = bool(s["pause_used"])
+	for n: String in s["systems"]:
+		var node := get_parent().get_node_or_null(n)
+		if node and node.has_method(&"host_restore"):
+			node.call(&"host_restore", s["systems"][n], to_peer)
+	_c_investigation.rpc(float(s["left"]))
+	if not Net.away.is_empty():
+		_pause(0.0)
+	for peer: int in Net.players:
+		_sync_case(peer)
+	_c_toast.rpc("Case #%s is back on, right where you left it." % _current["number"])
+	return true
 
 
 # --- client requests ---------------------------------------------------------------
@@ -220,9 +500,19 @@ func request_vote(yes: bool) -> void:
 func request_skip() -> void:
 	if not Net.is_host() or Session.state != Session.State.REVEAL or not _current.get("skippable", false):
 		return
+	if not roles.has(_sender()):
+		return  # P16-06: a late joiner isn't in the reveal, so they don't get a say in skipping it
 	_skips[_sender()] = true
-	_c_skip.rpc(_skips.size(), Net.players.size())
-	if _skips.size() >= Net.players.size():
+	_c_skip.rpc(_skips.size(), _team_here().size())
+	_check_skips()
+
+
+func _team_here() -> Array:
+	return roles.keys().filter(func(p: int) -> bool: return Net.players.has(p))
+
+
+func _check_skips() -> void:
+	if not _skips.is_empty() and _skips.size() >= _team_here().size():
 		_to_briefing()
 
 
@@ -232,7 +522,7 @@ func request_swap(target: int) -> void:
 	if not Net.is_host() or Session.state != Session.State.BRIEFING or Time.get_ticks_msec() > _swap_until_ms:
 		return
 	var id := _sender()
-	if target == id or not roles.has(target):
+	if target == id or not roles.has(target) or not Net.players.has(target):
 		return
 	_swap_requests[id] = target
 	if _swap_requests.get(target, 0) == id:
@@ -252,14 +542,27 @@ func request_swap(target: int) -> void:
 func request_continue() -> void:
 	if not Net.is_host() or Session.state != Session.State.RESULTS:
 		return
+	if not roles.has(_sender()):
+		return
 	_continues[_sender()] = true
-	if _continues.size() >= Net.players.size():
+	_check_continues()
+
+
+func _check_continues() -> void:
+	if not _continues.is_empty() and _continues.size() >= _team_here().size():
 		_to_lobby()
 
 
 # --- host flow -------------------------------------------------------------------------
 
 func _process(_delta: float) -> void:
+	if Net.is_host() and Session.state == Session.State.INVESTIGATION:
+		if Time.get_ticks_msec() >= _snap_ms:
+			save_snapshot()
+		if clock_paused:
+			if pause_until_ms > 0 and Time.get_ticks_msec() >= pause_until_ms:
+				host_unpause("The pause is over. The case clock is running.")
+			return
 	if not Net.is_host() or _deadline_ms == 0 or Time.get_ticks_msec() < _deadline_ms:
 		return
 	match Session.state:
@@ -350,6 +653,13 @@ func _to_investigation() -> void:
 	Session.request_state(Session.State.INVESTIGATION)
 	_case_seconds = float(_t["investigation"]) if float(_t["investigation"]) > 0.0 else float(_current["timer_seconds"]) * Roles.timer_scale(roles.size())
 	_deadline_ms = Time.get_ticks_msec() + int(_case_seconds * 1000)
+	_begin_systems()
+	_c_investigation.rpc(_case_seconds)
+
+
+func _begin_systems() -> void:
+	_pause_used = false
+	_snap_ms = Time.get_ticks_msec() + int(SNAPSHOT_SECONDS * 1000)
 	_investigation().host_begin(_current, roles, _on_accusation)
 	var iv := get_parent().get_node_or_null("Interrogation") as Interrogation
 	if iv:
@@ -372,7 +682,6 @@ func _to_investigation() -> void:
 	var dist := distractions()
 	if dist:
 		dist.host_begin(_case_seconds)
-	_c_investigation.rpc(_case_seconds)
 
 
 func _on_accusation(correct: Dictionary, chosen: Dictionary) -> void:
@@ -387,7 +696,8 @@ func _finish_case(solved: bool, reason: String, correct: Dictionary, chosen: Dic
 	var team: Array = []
 	for p: int in roles:
 		team.append(Net.display_name(p))
-	var left := maxf(0.0, (_deadline_ms - Time.get_ticks_msec()) / 1000.0)
+	var left := time_left()
+	ResumeStore.clear()  # P16-04: it's over, nothing to come back to
 	var parts := _investigation().score(solved, left, _case_seconds)
 	var act := get_parent().get_node_or_null("Activity") as Activity
 	if act:
@@ -438,6 +748,7 @@ func _to_lobby() -> void:
 	_current = {}
 	_proposal = {}
 	roles = {}
+	Net.host_release_seats(Net.away.keys())
 	Session.request_state(Session.State.LOBBY)
 	_c_lobby.rpc(agency_public)
 
