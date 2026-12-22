@@ -77,6 +77,59 @@ static func write(words: String, size_pt: int, parent: Control, typed: bool = fa
 	return l
 
 
+## A sticky tab you can press: every button on paper.
+static func tab(words: String, cb: Callable, parent: Control, color: Color, size_pt: int = 22) -> Button:
+	var b := Button.new()
+	b.text = words
+	b.focus_mode = Control.FOCUS_NONE
+	b.add_theme_font_override("font", Fonts.hand())
+	b.add_theme_font_size_override("font_size", size_pt)
+	CaseFile._flat(b, color, PENCIL if color.get_luminance() > 0.5 else Color.WHITE)
+	if cb.is_valid():
+		b.pressed.connect(cb)
+	parent.add_child(b)
+	return b
+
+
+## A line you write on: no box, just handwriting on the paper.
+static func pen_line(parent: Control, size_pt: int, hint: String = "") -> LineEdit:
+	var e := LineEdit.new()
+	e.placeholder_text = hint
+	for st: String in ["normal", "focus", "read_only"]:
+		e.add_theme_stylebox_override(st, StyleBoxEmpty.new())
+	e.add_theme_font_override("font", Fonts.hand())
+	e.add_theme_font_size_override("font_size", size_pt)
+	e.add_theme_color_override("font_color", PENCIL)
+	e.add_theme_color_override("caret_color", STAMP_RED)
+	e.add_theme_color_override("font_placeholder_color", Color(FAINT, 0.8))
+	parent.add_child(e)
+	return e
+
+
+## A single line of writing at a fixed spot (it never wraps).
+static func line(words: String, size_pt: int, parent: Control, at: Vector2, typed: bool = false, color: Color = PENCIL) -> Label:
+	var l := write(words, size_pt, parent, typed, color)
+	l.autowrap_mode = TextServer.AUTOWRAP_OFF
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	l.position = at
+	return l
+
+
+## A paragraph in a box: the writing gets smaller, down to `least`, until all of it fits.
+static func paragraph(words: String, size_pt: int, parent: Control, area: Rect2, typed: bool = false, least: int = 12) -> Label:
+	var l := write(words, size_pt, parent, typed)
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	l.position = area.position
+	l.custom_minimum_size.x = area.size.x
+	l.size = Vector2(area.size.x, 0)
+	var pt := size_pt
+	while pt > least and l.get_combined_minimum_size().y > area.size.y:
+		pt -= 1
+		l.add_theme_font_size_override("font_size", pt)
+	l.size = area.size
+	return l
+
+
 ## "VICTIM:  Bertha, a pumpkin": a faint handwritten label with its value in typewriter ink.
 static func field(label_text: String, value: String, parent: Control, size_pt: int = 18) -> void:
 	var v := UiKit.vbox(parent, -3)

@@ -1,7 +1,7 @@
 class_name Fonts
-## P29-02/03: the four typefaces of the paper and computer look (docs/07_Evidence_Style.md).
+## P29-02/03: the typefaces of the paper and computer look (docs/07_Evidence_Style.md).
 ## They are drawn as distance fields, so a screen scaled up to 1080p or 4K keeps crisp letters.
-## Licences sit next to the files in assets/ui/fonts (Patrick Hand and VT323: OFL, Special Elite: Apache 2.0).
+## Licences sit next to the files in assets/ui/fonts (Patrick Hand, VT323 and Abril Fatface: OFL, Special Elite: Apache 2.0).
 
 const DIR: String = "res://assets/ui/fonts/%s.ttf"
 
@@ -18,7 +18,7 @@ static func warm() -> void:
 	if _warmed:
 		return
 	_warmed = true
-	_task = WorkerThreadPool.add_task(_render.bind([typed(), hand(), ui(), terminal()]), false, "Warm the paper and computer fonts")
+	_task = WorkerThreadPool.add_task(_render.bind([typed(), hand(), ui(), terminal(), headline()]), false, "Warm the paper and computer fonts")
 
 
 ## The engine aborts on the way out if a background task was never collected, so Settings calls this when the game closes.
@@ -50,6 +50,11 @@ static func typed() -> Font:
 ## Green-screen terminal text on the lab and CCTV computers.
 static func terminal() -> Font:
 	return _load("VT323-Regular")
+
+
+## Newspaper headlines.
+static func headline() -> Font:
+	return _load("AbrilFatface-Regular")
 
 
 ## The computers' plain interface font (the engine's default, as a distance field).

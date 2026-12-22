@@ -937,6 +937,8 @@ func _screenshot(prefix: String, args: Dictionary) -> void:
 		await _layout.shots(prefix, _snap)
 	if args.has("p29_shots"):
 		await _p29.shots(prefix, _snap)
+	if args.has("p29b_shots"):
+		await _p29.shots2(prefix, _snap)
 	if args.has("p19_shots"):
 		await _p19.shots(prefix, _snap)
 	if args.has("perf_report"):

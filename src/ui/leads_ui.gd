@@ -18,7 +18,7 @@ func _dist() -> Distractions:
 
 func _ready() -> void:
 	layer = 2
-	_panel = UiKit.panel(Color(0.98, 0.95, 0.8, 0.92), UiKit.INK, 3)
+	_panel = UiKit.panel(PaperKit.PAPER, PaperKit.PAPER_EDGE, 2)  # P29-09: a slip of paper in the same hand as the rest
 	_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_panel.visible = false
 	add_child(_panel)
@@ -59,7 +59,7 @@ func refresh() -> void:
 		if not l.my_slips.is_empty() or not l.my_leads.is_empty():
 			lines.append(["Work them at your station.", 13, Color(0.35, 0.35, 0.4)])
 	for ln: Array in lines:
-		var lab := UiKit.label(ln[0], ln[1], ln[2], _box)
+		var lab := PaperKit.write(ln[0], int(ln[1]) + (5 if ln[1] == 18 else 2), _box, false, ln[2])
 		lab.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		lab.custom_minimum_size = Vector2(320, 0)
 	_panel.visible = not lines.is_empty()

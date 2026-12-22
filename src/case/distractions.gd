@@ -547,8 +547,7 @@ func _ring_loop(phone: Node3D) -> void:
 
 @rpc("authority", "call_local", "reliable")
 func _c_call(text: String, tip: bool) -> void:
-	call_received.emit(text, tip)
-	_director().toast.emit(("📞 TIP-OFF (only you heard this): " if tip else "📞 ") + text)
+	call_received.emit(text, tip)  # P29-12: PhoneSlip writes it down
 
 
 func voice_muffled_near_phone(listener: Vector3) -> bool:

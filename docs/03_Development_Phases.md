@@ -643,6 +643,10 @@ Added 2026-12-22 from Josh's reference, ReStory: Chill Electronics Repairs: simp
 | P29-06 ✅ | Highlight: a pale line on what E would use, a fainter one on loose evidence nearby | C | S |
 | P29-07 ✅ | Autotest: models only reach the evidence's own role, ghosts get no case file and no glint, pages and computers open and close | C | S |
 | P29-08 | Playtest: does it have the ReStory feel? Which models, screens or colours are off? | J | S |
+| P29-09 ✅ | Board close-up: typed zone headers, coloured name tape, stamp frames, a round ?! sticker, a "Who did what" notepad, a key strip, a string picker that shows the yarn, and notes written on the sticky itself | C | M |
+| P29-10 ✅ | Records Archive: a wooden counter with crank wheels, shelves and boxes, and MISFILED / FILE FOUND stamps | C | S |
+| P29-11 ✅ | Results: The Daily Clue front page with a headline, the board as its picture, the truth, pen marks on the answer and a score box | C | S |
+| P29-12 ✅ | Spiral notebook, and a pink "While you were out" slip for phone tips | C | S |
 
 Not restyled yet: the investigation board close-up, results newspaper, notebook, phone and archive screens, and real scene photos for the Enhance minigame (art list B09).
 

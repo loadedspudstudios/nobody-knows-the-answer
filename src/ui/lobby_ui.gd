@@ -9,7 +9,7 @@ var _banner_text: Label
 var _timer: Label
 var _folder: CaseFile  # P29-02: the folder in the lobby, and the open case file during a case (G)
 var _briefing: CaseFile  # the same file, held at the side while everybody still walks around
-var _results: PanelContainer
+var _results: Newspaper
 var _wardrobe: WardrobeUI
 var _reveal: RevealSequence
 var _modal: bool = false
@@ -20,7 +20,6 @@ var _timer_title: String = ""
 var _swap_end_ms: int = 0
 var _briefing_data: Dictionary = {}
 var _results_end_ms: int = 0
-var _results_hint: Label
 var _final_banner: PanelContainer
 var _final_text: Label
 var _final_end_ms: int = 0
@@ -78,14 +77,10 @@ func _ready() -> void:
 	UiKit.fit(_folder, CaseFile.DESIGN, 0.94)
 	_folder.closed.connect(close_folder)
 
-	_results = UiKit.panel(UiKit.PAPER, UiKit.INK, 8)
-	_results.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_results.offset_left = 120
-	_results.offset_right = -120
-	_results.offset_top = 50
-	_results.offset_bottom = -50
+	_results = Newspaper.new()  # P29-11
 	_results.visible = false
 	_root.add_child(_results)
+	UiKit.fit(_results, Newspaper.DESIGN, 0.96)
 
 	_wardrobe = WardrobeUI.new()
 	_wardrobe.closed.connect(func() -> void: _set_modal(false))
@@ -415,60 +410,9 @@ func _on_results(r: Dictionary) -> void:
 	_timer_end_ms = 0
 	_briefing.visible = false
 	close_folder()
-	for c: Node in _results.get_children():
-		c.queue_free()
-	var box := UiKit.vbox(_results, 10)
-	var mast := UiKit.label("THE DAILY CLUE", 30, UiKit.INK, box)
-	mast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	box.add_child(HSeparator.new())
-	var headline := "AGENCY CRACKS CASE #%s!" % r["number"] if r["solved"] else "AGENCY BAFFLED BY %s" % str(r["title"]).to_upper()
-	var h := UiKit.label(headline, 46, UiKit.INK, box)
-	h.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	UiKit.label(str(r["reason"]), 20, UiKit.INK, box)
-	var sol: Dictionary = r["solution"]
-	var correct: Dictionary = r.get("correct", {})
-	var chosen: Dictionary = r.get("chosen", {})
-	if not chosen.is_empty():
-		for field: String in ["who", "how", "why"]:
-			var ok: bool = correct.get(field, false)
-			UiKit.label("%s  %s: you said \"%s\"" % ["✔" if ok else "✘", field.to_upper(), chosen[field]], 20, Color(0.15, 0.5, 0.2) if ok else Color(0.7, 0.15, 0.15), box)
-	UiKit.label("THE TRUTH: It was %s. How: %s. Why: %s." % [sol["who"], sol["how"], sol["why"]], 22, UiKit.INK, box)
-	UiKit.label(str(sol["explanation"]), 18, UiKit.INK, box)
-	box.add_child(HSeparator.new())
-	UiKit.label("Agents on the case: %s" % ", ".join(r["team"]), 18, UiKit.INK, box)
-	var parts: Dictionary = r.get("parts", {})
-	var row := UiKit.hbox(box, 16)
-	var col := UiKit.vbox(row, 6)
-	col.custom_minimum_size = Vector2(560, 0)  # autowrap labels in a VBox inside an HBox need a width
-	if not parts.is_empty():
-		UiKit.label("Solved %d + Board links %d + Time %d + Paper left %d = %d / 100" % [parts["solved"], parts["links"], parts["time"], parts["paper"], parts["total"]], 16, UiKit.INK, col)
-		UiKit.label("Key links on the board: %d of %d found" % [int(parts.get("key_found", 0)), int(parts.get("key_total", 3))], 16, UiKit.INK, col)
-	# P4-10: the finished board, as the case display.
-	var board := get_tree().current_scene.get_node_or_null("InvestigationBoard") as InvestigationBoard
-	if board:
-		var shot := TextureRect.new()
-		shot.custom_minimum_size = Vector2(440, 97)
-		shot.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		shot.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		row.add_child(shot)
-		_fill_snapshot(board, shot)
-	UiKit.label("Score %d   ·   Reputation +%d (agency total %d)%s" % [int(r["score"]), int(r["rep"]), int(r["reputation"]), "   ·   GOLD BADGE!" if r.get("gold", false) else ""], 18, UiKit.INK, col)
-	_results_hint = UiKit.label("[Space] Back to the office", 18, UiKit.INK, box)
+	_results.print_edition(r, get_tree().current_scene.get_node_or_null("InvestigationBoard") as InvestigationBoard)
 	_results.visible = true
-	_results.pivot_offset = _results.size / 2
-	_results.rotation = -TAU * 1.5
-	_results.scale = Vector2.ONE * 0.05
-	var tw := create_tween().set_parallel()
-	tw.tween_property(_results, "rotation", 0.0, 0.9).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	tw.tween_property(_results, "scale", Vector2.ONE, 0.9).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-
-
-func _fill_snapshot(board: InvestigationBoard, shot: TextureRect) -> void:
-	var tex := await board.take_snapshot()
-	if tex and is_instance_valid(shot):
-		shot.texture = tex
-	elif is_instance_valid(shot):
-		shot.queue_free()
+	_results.spin_in()
 
 
 func _on_lobby() -> void:
@@ -605,5 +549,4 @@ func _unhandled_input(event: InputEvent) -> void:
 		Session.State.RESULTS:
 			if event.is_action_pressed("skip"):
 				d.request_continue.rpc_id(1)
-				if _results_hint:
-					_results_hint.text = "Waiting for the rest of the agency…"
+				_results.set_hint("Waiting for the rest of the agency…")

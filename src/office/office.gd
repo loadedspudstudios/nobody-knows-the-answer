@@ -82,6 +82,9 @@ func _ready() -> void:
 	var leads_ui := LeadsUI.new()
 	leads_ui.name = "LeadsUI"
 	add_child(leads_ui)
+	var slip := PhoneSlip.new()  # P29-12
+	slip.name = "PhoneSlip"
+	add_child(slip)
 	var notebook := NotebookUI.new()  # P15-06
 	notebook.name = "NotebookUI"
 	add_child(notebook)
@@ -300,7 +303,7 @@ func _box(parent: Node, n: String, size: Vector3, pos: Vector3, color: String, s
 	return body
 
 
-func _label(parent: Node3D, text: String, pos: Vector3, size: int = 64, rot_y: float = 0.0) -> void:
+func _label(parent: Node3D, text: String, pos: Vector3, size: int = 64, rot_y: float = 0.0) -> Label3D:
 	var l := Label3D.new()
 	l.text = text
 	l.font_size = size
@@ -310,6 +313,7 @@ func _label(parent: Node3D, text: String, pos: Vector3, size: int = 64, rot_y: f
 	l.position = pos
 	l.rotation.y = rot_y
 	parent.add_child(l)
+	return l
 
 
 func _build_environment() -> void:
@@ -481,7 +485,7 @@ func _build_board_wall() -> void:
 	for i: int in 3:
 		# A07: paper header cards pinned to the cork.
 		_box(board, "Header%d" % i, Vector3(1.5, 0.24, 0.01), Vector3(-3.33 + i * 3.33, 0.95, 0.045), "offwhite", false)
-		_label(board, zones[i], Vector3(-3.33 + i * 3.33, 0.95, 0.052), 56)
+		_label(board, zones[i], Vector3(-3.33 + i * 3.33, 0.938, 0.052), 48).font = Fonts.typed()  # P29-09
 	# A07: dark wood frame around the cork.
 	var fw := InvestigationBoard.W
 	var fh := InvestigationBoard.H
