@@ -2,8 +2,7 @@ class_name Closet
 ## P21-04/P21-05: everything the wardrobe holds. The first three of a category are always there; most of the rest are
 ## unlocked by the agency's reputation ("rep") or by a title you have earned ("title", see Titles). P31 added a second
 ## body, hairstyles, skin tones, the clothes that came with them and the ridiculous hats. Both bodies wear everything.
-## Clothes never change how a case
-## plays, so this list may go past three (open question Q20, answer A).
+## Clothes never change how a case plays, so this list may go past three (open question Q20, answer A).
 ## An item is [label, mesh in CHAR_Base.glb ("" = nothing), unlock rule]. Only ever add to the end of a list: saved
 ## profiles and case records store the index.
 
