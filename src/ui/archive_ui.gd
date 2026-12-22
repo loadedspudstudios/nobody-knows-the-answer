@@ -27,6 +27,7 @@ func _ready() -> void:
 	_panel.visible = false
 	add_child(_panel)
 	UiKit.fit(_panel, DESIGN, 0.95)
+	UiKit.backdrop(_panel)
 	_archive().view_changed.connect(_on_view)
 	_archive().public_changed.connect(func() -> void:
 		if _panel.visible:
@@ -98,9 +99,8 @@ func _build() -> void:
 	var v := _view
 	var a := _archive()
 	var found: bool = v.get("found", false)
-	PaperKit.tab("✕", close, _panel, PaperKit.TAB_BLUE).position = Vector2(1104, 24)
-	PaperKit.line("RECORDS ARCHIVE", 25, _panel, Vector2(66, 36), true, Color(0.25, 0.17, 0.09))
-	PaperKit.line("Preserve. Protect. Solve.", 20, _panel, Vector2(344, 38), false, Color(0.96, 0.86, 0.68))
+	PaperKit.tab("✕", close, _panel, PaperKit.TAB_BLUE).position = Vector2(1096, 22)
+	PaperKit.line("Preserve. Protect. Solve.", 25, _panel, Vector2(330, 32), false, Look.PAPER)
 	if found:
 		_file_found(str(v.get("last", "")))
 		return
@@ -141,7 +141,7 @@ func _build() -> void:
 
 
 func _heading(n: String, words: String, at: Vector2) -> void:
-	var dot := PaperKit.make(PaperKit.Bit.STICKY, _panel, at, Vector2(32, 32), -4, Palette.COLORS["mustard"])
+	var dot := PaperKit.make(PaperKit.Bit.STICKY, _panel, at, Vector2(32, 32), -4, Look.GOLD)
 	dot.text = n
 	PaperKit.line(words, 25, _panel, at + Vector2(44, -1), false, Color(0.98, 0.93, 0.83))
 
@@ -186,28 +186,23 @@ func _file_found(last: String) -> void:
 	PaperKit.paragraph("It's at the station of whoever handles that kind of record. Ask them to read it out or print it.", 23, _panel, Rect2(366, 430, 450, 120))
 
 
-## The archive's wooden counter with a brass name plate.
+## The archive's wooden counter with a name tag.
 class Counter:
 	extends Control
 
 	func _draw() -> void:
-		var wood := Palette.COLORS["wood"] as Color
-		draw_style_box(RetroScreen.box(Color(0.05, 0.04, 0.03, 0.4), Color.TRANSPARENT, 0, 18), Rect2(Vector2(8, 12), size))
-		draw_style_box(RetroScreen.box(wood.darkened(0.42), wood.darkened(0.62), 4, 16), Rect2(Vector2.ZERO, size))
-		draw_style_box(RetroScreen.box(wood.darkened(0.26), wood.darkened(0.48), 2, 10), Rect2(14, 14, size.x - 28, size.y - 28))
+		Look.frame(self, Rect2(Vector2.ZERO, size), Look.WOOD.darkened(0.22), Look.WOOD, 16, 24)
 		for i: int in 5:  # planks
-			var y := 14 + (size.y - 28) * (i + 1) / 6.0
-			draw_line(Vector2(16, y), Vector2(size.x - 16, y), wood.darkened(0.36), 2.0)
-		draw_style_box(RetroScreen.box(Color(0.80, 0.64, 0.30), Color(0.52, 0.38, 0.14), 2, 5), Rect2(44, 28, 280, 42))
-		for x: float in [53.0, 315.0]:
-			draw_circle(Vector2(x, 49), 3.2, Color(0.45, 0.32, 0.12))
+			var y := 16 + (size.y - 32) * (i + 1) / 6.0
+			draw_line(Vector2(20, y), Vector2(size.x - 20, y), Color(Look.WOOD.darkened(0.3), 0.55), 2.0)
+		Look.tag(self, Vector2(44, 26), "RECORDS ARCHIVE", 27)
 
 
 ## One thing on the counter you can pick: the end of an aisle, a shelf, or a box.
 class Thing:
 	extends Button
 	enum Kind { AISLE, SHELF, BOX }
-	const CARD: Color = Color(0.80, 0.63, 0.42)
+	const CARD: Color = Color(0.850, 0.620, 0.380)
 	var kind: Kind = Kind.BOX
 	var words: String = ""
 	var sub: String = ""
@@ -227,20 +222,18 @@ class Thing:
 		if kind == Kind.BOX and disabled:
 			draw_rect(r, Color(0.20, 0.13, 0.08, 0.45))
 		if lit or on:  # the same pale line the office uses for whatever you're about to touch
-			draw_style_box(RetroScreen.box(Color.TRANSPARENT, Color(0.80, 0.94, 1.0) if lit else Palette.COLORS["mustard"], 4, 8), r.grow(3))
+			draw_style_box(RetroScreen.box(Color.TRANSPARENT, Look.LIT if lit else Look.GOLD, 5, 14), r.grow(5))
 
 	func _label(at: Rect2, text_words: String, pt: int) -> void:
-		draw_rect(Rect2(at.position + Vector2(2, 3), at.size), Color(0.1, 0.07, 0.04, 0.25))
-		draw_rect(at, PaperKit.PAPER)
-		draw_rect(at, PaperKit.PAPER_EDGE, false, 1.4)
-		while pt > 12 and Fonts.typed().get_string_size(text_words, HORIZONTAL_ALIGNMENT_LEFT, -1, pt).x > at.size.x - 12:
+		Look.slab(Look.CARD, 2, 6, 0, 0, 2).draw(get_canvas_item(), at)
+		while pt > 12 and Fonts.bold().get_string_size(text_words, HORIZONTAL_ALIGNMENT_LEFT, -1, pt).x > at.size.x - 12:
 			pt -= 1
-		draw_string(Fonts.typed(), Vector2(at.position.x, at.get_center().y + pt * 0.34), text_words, HORIZONTAL_ALIGNMENT_CENTER, at.size.x, pt, PaperKit.PENCIL)
+		draw_string(Fonts.bold(), Vector2(at.position.x, at.get_center().y + pt * 0.34), text_words, HORIZONTAL_ALIGNMENT_CENTER, at.size.x, pt, PaperKit.PENCIL)
 
 	func _aisle(r: Rect2) -> void:
 		var steel := (Palette.COLORS["steel"] as Color).lightened(0.08)
-		draw_style_box(RetroScreen.box(steel, steel.darkened(0.45), 3, 7), r)
-		draw_rect(Rect2(8, 8, r.size.x - 16, 7), steel.lightened(0.22))
+		Look.slab(steel, 3, 12, 0, 0, 5).draw(get_canvas_item(), r)
+		draw_rect(Rect2(14, 10, r.size.x - 28, 6), steel.lightened(0.22))
 		_label(Rect2(100, 24, r.size.x - 116, 38), words, 19)
 		draw_string(Fonts.hand(), Vector2(100, 95), "open" if on else "crank it", HORIZONTAL_ALIGNMENT_CENTER, r.size.x - 116, 23, Color.WHITE if not disabled or on else Color(1, 1, 1, 0.45))
 		var c := Vector2(52, r.size.y / 2 + 2)  # the hand wheel
@@ -254,7 +247,7 @@ class Thing:
 
 	func _shelf_row(r: Rect2) -> void:
 		var steel := (Palette.COLORS["steel"] as Color)
-		draw_rect(r, steel.darkened(0.52))
+		Look.slab(steel.darkened(0.52), 3, 10, 0, 0, 3).draw(get_canvas_item(), r)
 		draw_rect(Rect2(0, 0, 12, r.size.y), steel)
 		draw_rect(Rect2(r.size.x - 12, 0, 12, r.size.y), steel)
 		var y := r.size.y - 14.0
@@ -263,9 +256,8 @@ class Thing:
 			var h: float = [58.0, 50.0, 62.0, 54.0][(i + words.length()) % 4]
 			var b := Rect2(26 + i * 80, y - h, w, h)
 			var col := CARD.darkened(0.06 * (i % 3))
-			draw_rect(b, col)
-			draw_rect(Rect2(b.position, Vector2(w, 12)), col.lightened(0.14))
-			draw_rect(b, col.darkened(0.45), false, 2)
+			Look.slab(col, 2, 5, 0, 0, 0).draw(get_canvas_item(), b)
+			draw_line(b.position + Vector2(3, 13), b.position + Vector2(w - 3, 13), col.darkened(0.35), 2)
 			draw_rect(Rect2(b.position + Vector2(18, 22), Vector2(30, 14)), PaperKit.PAPER)
 		draw_rect(Rect2(0, y, r.size.x, 14), steel.lightened(0.12))
 		draw_rect(Rect2(0, y + 11, r.size.x, 3), steel.darkened(0.3))
@@ -274,12 +266,9 @@ class Thing:
 
 	func _box(r: Rect2) -> void:
 		var side := Rect2(10, 26, r.size.x - 20, r.size.y - 30)
-		draw_rect(Rect2(side.position + Vector2(4, 6), side.size), Color(0, 0, 0, 0.22))
-		draw_rect(side, CARD)
-		draw_rect(side, CARD.darkened(0.5), false, 2.5)
+		Look.slab(CARD, 3, 8, 0, 0, 6).draw(get_canvas_item(), side)
 		var up := 6.0 if is_hovered() and not disabled else 0.0  # the lid lifts when you reach for it
 		var lid := Rect2(3, 6 - up, r.size.x - 6, 30)
-		draw_rect(lid, CARD.lightened(0.16))
-		draw_rect(lid, CARD.darkened(0.5), false, 2.5)
+		Look.slab(CARD.lightened(0.12), 3, 8, 0, 0, 3).draw(get_canvas_item(), lid)
 		_label(Rect2(66, 48, r.size.x - 132, 42), "BOX " + words, 24)
 		draw_style_box(RetroScreen.box(CARD.darkened(0.55), Color.TRANSPARENT, 0, 6), Rect2(r.size.x / 2 - 24, 96, 48, 11))

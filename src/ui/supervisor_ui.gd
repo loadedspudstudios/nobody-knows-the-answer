@@ -53,6 +53,7 @@ func _set_mode(m: String) -> void:
 
 func _on_asked(question: String, options: Array) -> void:
 	_panel.resize(Vector2(1000, 560), 0.85)
+	_panel.top = Desk.Top.WOOD
 	_panel.lay_out("THE SUPERVISOR", "on the intercom")
 	PaperKit.make(PaperKit.Bit.SHEET, _panel, Vector2(54, 98), Vector2(892, 178), -0.4)
 	PaperKit.paragraph("“%s”" % question, 46, _panel, Rect2(86, 112, 828, 152), false, 24)
@@ -74,22 +75,28 @@ func _on_form(info: Dictionary) -> void:
 	picks = [-1, -1, -1]
 	_boxes = []
 	_panel.resize(Vector2(1000, 690), 0.92)
+	_panel.top = Desk.Top.FOLDER
 	_panel.lay_out(str(info["title"]), "for %s" % Net.display_name(int(info["for"])))
-	PaperKit.make(PaperKit.Bit.SHEET, _panel, Vector2(54, 94), Vector2(892, 470), -0.3)
-	PaperKit.paragraph(str(info["line"]), 34, _panel, Rect2(82, 104, 836, 84), false, 20).add_theme_color_override("font_color", PaperKit.STAMP_RED)
+	PaperKit.paragraph(str(info["line"]), 38, _panel, Rect2(54, 92, 892, 88), false, 22).add_theme_color_override("font_color", PaperKit.STAMP_RED)
+	PaperKit.make(PaperKit.Bit.RULE, _panel, Vector2(54, 178), Vector2(892, 4))
 	for r: int in 3:
 		var spec: Dictionary = Barks.FORM_ROWS[r]
 		var y := 200.0 + r * 118
-		PaperKit.line("%d. %s" % [r + 1, spec["label"]], 32, _panel, Vector2(82, y + 28))
+		PaperKit.line("%d. %s" % [r + 1, spec["label"]], 32, _panel, Vector2(54, y + 30))
 		var buttons: Array[PickCard] = []
 		for i: int in 3:
-			buttons.append(PickCard.make(_panel, Rect2(282 + i * 214, y, 204, 104), spec["options"][i], tick.bind(r, i)))
+			buttons.append(PickCard.make(_panel, Rect2(286 + i * 222, y, 212, 104), spec["options"][i], tick.bind(r, i)))
 		_boxes.append(buttons)
-	_file = PaperKit.tab("File it", file, _panel, Palette.COLORS["plant"], 36)
-	_file.position = Vector2(54, 588)
+	var foot := Panel.new()
+	foot.add_theme_stylebox_override("panel", Look.slab(Look.WOOD, 3, 12, 0, 0, 0))
+	foot.position = Vector2(40, 562)
+	foot.size = Vector2(920, 96)
+	_panel.add_child(foot)
+	_file = PaperKit.tab("File it!", file, _panel, Look.GREEN, 36)
+	_file.position = Vector2(56, 576)
 	_file.size = Vector2(230, 68)
 	_file.disabled = true
-	_verdict = PaperKit.line("Tick one in each row.", 32, _panel, Vector2(312, 600), false, _panel.ink())
+	_verdict = PaperKit.line("Tick one in each row.", 32, _panel, Vector2(312, 588), false, Look.PAPER)
 	_set_mode("form")
 
 
@@ -110,7 +117,7 @@ func _on_rejected(box: int) -> void:
 	if mode != "form":
 		return
 	_verdict.text = "REJECTED. Box %d: %s." % [box + 1, Barks.FORM_ROWS[box]["label"]]
-	_verdict.add_theme_color_override("font_color", Palette.COLORS["mustard"])
+	_verdict.add_theme_color_override("font_color", Look.GOLD)
 	Sfx.play_ui(get_tree(), "vote_no")
 
 

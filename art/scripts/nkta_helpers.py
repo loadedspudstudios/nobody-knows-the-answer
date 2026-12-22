@@ -3,43 +3,43 @@
 Use from Blender MCP (execute_blender_code) or headless:
     import sys; sys.path.append(r"<repo>/art/scripts"); import nkta_helpers as nk
 
-Style rules: flat colors from one shared palette texture, chunky silhouettes,
+Style rules (docs/08_Art_Style.md): soft edges, painted tiles from one shared atlas, baked warm shading, chunky silhouettes,
 1 unit = 1 m, origin at base center, glTF export with +Y up.
 """
 import bpy, bmesh, math, os
 
 # 24-swatch shared palette (append only: existing swatches keep their column) (index order = column in palette.png)
 PALETTE = {
-    "beige":    (0.93, 0.86, 0.72),
-    "mint":     (0.60, 0.86, 0.74),
-    "coral":    (0.96, 0.49, 0.42),
-    "mustard":  (0.95, 0.76, 0.25),
-    "blue":     (0.42, 0.58, 0.93),
-    "wood":     (0.58, 0.40, 0.26),
-    "offwhite": (0.97, 0.96, 0.92),
-    "charcoal": (0.22, 0.23, 0.28),
+    "beige":    (0.93, 0.82, 0.64),
+    "mint":     (0.56, 0.77, 0.62),
+    "coral":    (0.87, 0.43, 0.31),
+    "mustard":  (0.95, 0.71, 0.25),
+    "blue":     (0.30, 0.50, 0.82),
+    "wood":     (0.74, 0.46, 0.25),
+    "offwhite": (0.98, 0.94, 0.86),
+    "charcoal": (0.26, 0.24, 0.25),
     # characters
-    "skin_light": (0.98, 0.84, 0.72),
-    "skin_mid":   (0.84, 0.62, 0.45),
-    "skin_dark":  (0.47, 0.31, 0.21),
+    "skin_light": (0.96, 0.76, 0.60),
+    "skin_mid":   (0.85, 0.58, 0.39),
+    "skin_dark":  (0.47, 0.30, 0.20),
     "hair_dark":  (0.14, 0.11, 0.10),
     "hair_brown": (0.45, 0.29, 0.17),
     "hair_ginger": (0.85, 0.45, 0.20),
-    "khaki":      (0.78, 0.68, 0.48),
-    "red":        (0.85, 0.15, 0.15),  # investigation string
+    "khaki":      (0.77, 0.61, 0.41),
+    "red":        (0.78, 0.17, 0.16),  # investigation string
     # Phase 6 set dressing (concept art: dark wood, gold crest, plants, navy chairs, blue-grey metal)
-    "darkwood":   (0.42, 0.27, 0.18),
-    "gold":       (0.93, 0.72, 0.22),
-    "plant":      (0.30, 0.62, 0.36),
-    "navy":       (0.27, 0.34, 0.56),
-    "steel":      (0.52, 0.60, 0.68),
-    "cream":      (0.90, 0.85, 0.75),
-    "carpet":     (0.42, 0.45, 0.54),
-    "black":      (0.13, 0.14, 0.18),
+    "darkwood":   (0.45, 0.27, 0.16),
+    "gold":       (0.93, 0.69, 0.27),
+    "plant":      (0.37, 0.61, 0.25),
+    "navy":       (0.22, 0.33, 0.54),
+    "steel":      (0.53, 0.58, 0.64),
+    "cream":      (0.95, 0.86, 0.73),
+    "carpet":     (0.74, 0.55, 0.42),
+    "black":      (0.15, 0.14, 0.16),
     # P6-13 / Phase 9 (append only: glbs built before this keep a 24-wide strip, Godot matches the width)
-    "sky":        (0.70, 0.88, 0.95),  # lens glass, screens
-    "slate":      (0.55, 0.53, 0.60),  # side-room wainscot and metal furniture
-    "white":      (0.92, 0.93, 0.95),  # lab equipment, lab coat
+    "sky":        (0.66, 0.83, 0.91),  # lens glass, screens
+    "slate":      (0.53, 0.49, 0.49),  # side-room wainscot and metal furniture
+    "white":      (0.95, 0.93, 0.90),  # lab equipment, lab coat
 }
 SWATCHES = list(PALETTE.keys())
 MAT_NAME = "MAT_NKTA_Palette"
@@ -49,19 +49,29 @@ def srgb_to_linear(c):
     return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
 
 
+GRID = (8, 4)  # tiles in assets/textures/atlas.png (tools/make_textures.py): swatch i sits in column i % 8, row i // 8
+
+
 def palette_image():
-    img = bpy.data.images.get("nkta_palette")
+    """An 8 x 4 pixel stand-in for the painted atlas, so glbs stay tiny. Godot swaps in the real one (Toon)."""
+    img = bpy.data.images.get("palette")
     if img:
         return img
-    w = len(SWATCHES)
-    img = bpy.data.images.new("nkta_palette", width=w, height=1, alpha=False)
-    px = []
-    for name in SWATCHES:
-        r, g, b = (srgb_to_linear(v) for v in PALETTE[name])
-        px += [r, g, b, 1.0]
+    cols, rows = GRID
+    img = bpy.data.images.new("palette", cols, rows)
+    px = [0.0] * (cols * rows * 4)
+    for i in range(cols * rows):
+        name = SWATCHES[i] if i < len(SWATCHES) else SWATCHES[0]
+        c, r = i % cols, rows - 1 - i // cols  # Blender images start at the bottom row
+        px[(r * cols + c) * 4:(r * cols + c) * 4 + 4] = [*PALETTE[name], 1.0]
     img.pixels = px
     img.pack()
     return img
+
+
+def tile_centre(swatch):
+    i = SWATCHES.index(swatch)
+    return (i % GRID[0] + 0.5) / GRID[0], 1.0 - (i // GRID[0] + 0.5) / GRID[1]
 
 
 def palette_material():
@@ -89,13 +99,18 @@ def set_swatch(obj, swatch, faces=None):
         me.uv_layers.new(name="UVMap")
     if MAT_NAME not in [m.name for m in me.materials if m]:
         me.materials.append(palette_material())
-    u = (SWATCHES.index(swatch) + 0.5) / len(SWATCHES)
+    u, v = tile_centre(swatch)
     uv = me.uv_layers.active.data
     target = set(range(len(me.polygons))) if faces is None else set(faces)
     for poly in me.polygons:
         if poly.index in target:
             for li in poly.loop_indices:
-                uv[li].uv = (u, 0.5)
+                uv[li].uv = (u, v)
+
+
+def smooth_verts(verts, radius):
+    """P30: round things are properly round. Counts under 8 are a shape choice (hex pencils, square posts) and stay."""
+    return verts if verts < 8 else max(verts, 24 if radius > 0.12 else 18 if radius > 0.03 else 12)
 
 
 def box(name, size, loc=(0, 0, 0), swatch="beige", bevel=0.0):
@@ -112,7 +127,7 @@ def box(name, size, loc=(0, 0, 0), swatch="beige", bevel=0.0):
 
 
 def cylinder(name, radius, depth, loc=(0, 0, 0), verts=10, swatch="beige", rot=(0, 0, 0)):
-    bpy.ops.mesh.primitive_cylinder_add(vertices=verts, radius=radius, depth=depth,
+    bpy.ops.mesh.primitive_cylinder_add(vertices=smooth_verts(verts, radius), radius=radius, depth=depth,
                                         location=(loc[0], loc[1], loc[2] + depth / 2), rotation=rot)
     o = bpy.context.active_object
     o.name = name
@@ -237,6 +252,8 @@ def render_thumbnail(obj, path, size=512, engine="BLENDER_WORKBENCH"):
 
 def sphere(name, radius, loc=(0, 0, 0), swatch="beige", segments=8, rings=6, scale=(1, 1, 1)):
     """Low-poly UV sphere centred at loc."""
+    if segments >= 7:
+        segments, rings = max(segments, 18 if radius > 0.05 else 12), max(rings, 12 if radius > 0.05 else 8)
     bpy.ops.mesh.primitive_uv_sphere_add(segments=segments, ring_count=rings, radius=radius, location=loc)
     o = bpy.context.active_object
     o.name = name
@@ -248,7 +265,7 @@ def sphere(name, radius, loc=(0, 0, 0), swatch="beige", segments=8, rings=6, sca
 
 def cone(name, r1, r2, depth, loc=(0, 0, 0), verts=8, swatch="beige", rot=(0, 0, 0)):
     """Truncated cone with its bottom at loc z (r1 bottom radius, r2 top radius)."""
-    bpy.ops.mesh.primitive_cone_add(vertices=verts, radius1=r1, radius2=r2, depth=depth,
+    bpy.ops.mesh.primitive_cone_add(vertices=smooth_verts(verts, max(r1, r2)), radius1=r1, radius2=r2, depth=depth,
                                     location=(loc[0], loc[1], loc[2] + depth / 2), rotation=rot)
     o = bpy.context.active_object
     o.name = name
@@ -310,7 +327,7 @@ def lathe(name, profile, loc=(0, 0, 0), verts=10, swatch="beige", rot=(0, 0, 0),
     Ends with radius > 0 get a flat cap (caps=False leaves them open: label bands, and hollow rings whose
     profile ends where it starts). Good for knobs, eyepieces, bottles, lamp shades, chair bases.
     The local origin (0, 0, 0) of the profile ends up at loc after rotating by rot."""
-    import mathutils
+    verts = smooth_verts(verts, max(r for r, _z in profile))
     bm = bmesh.new()
     rings = []
     for r, z in profile:
@@ -429,6 +446,233 @@ def optimize(obj, merge=0.0005, dissolve_deg=0.5):
     return obj
 
 
+SOFT_COST = 5  # rounding every edge may cost up to this many times the sculpt's own triangle budget
+UV_PAD = 0.07  # share of a tile kept clear at each side, so neighbouring colours never bleed in
+
+
+def _shells(bm):
+    """The separate pieces of a joined model, as lists of faces."""
+    seen, out = set(), []
+    for f0 in bm.faces:
+        if f0 in seen:
+            continue
+        seen.add(f0)
+        todo, shell = [f0], []
+        while todo:
+            f = todo.pop()
+            shell.append(f)
+            for v in f.verts:
+                for g in v.link_faces:
+                    if g not in seen:
+                        seen.add(g)
+                        todo.append(g)
+        out.append(shell)
+    return out
+
+
+def _bounds(faces):
+    import mathutils
+    vs = [v.co for f in faces for v in f.verts]
+    lo = mathutils.Vector([min(v[i] for v in vs) for i in range(3)])
+    return lo, mathutils.Vector([max(v[i] for v in vs) for i in range(3)]) - lo
+
+
+def soften(obj, shade=True, width=0.2, ground=True):
+    """P30, the last step of every model: the soft hand-painted look of docs/img/style_target_v2.png.
+      1 round: every hard edge of every piece gets a bevel sized to that piece, then smooth shading
+      2 unwrap: each piece is laid onto its swatch's painted atlas tile at real size, grain along its long side
+      3 shade: warm contact shadows and lighter worn edges are baked into vertex colours"""
+    bm = bmesh.new()
+    bm.from_mesh(obj.data)
+    worn = bm.faces.layers.int.new("worn")
+    for shell in _shells(bm):
+        _lo, d = _bounds(shell)
+        thin, big = min(d), max(d)
+        if big < 0.02 or thin < 0.003:
+            continue
+        w = max(0.0012, min(width * thin, 0.022))
+        hard = [e for e in {e for f in shell for e in f.edges}
+                if len(e.link_faces) == 2 and e.calc_face_angle(0) > math.radians(50)]
+        if hard:
+            res = bmesh.ops.bevel(bm, geom=hard, offset=w, offset_type="OFFSET", segments=2 if w > 0.005 else 1, profile=0.5,
+                                  affect="EDGES", clamp_overlap=True)
+            for f in res["faces"]:
+                f[worn] = 1
+    bmesh.ops.dissolve_degenerate(bm, edges=bm.edges, dist=0.0001)
+    bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.calc_area() < 1e-8], context="FACES_ONLY")
+    _unwrap(bm)
+    bm.normal_update()
+    for f in bm.faces:
+        f.smooth = True
+    for e in bm.edges:
+        e.smooth = len(e.link_faces) != 2 or e.calc_face_angle(0) < math.radians(52)
+    if shade:
+        _bake_shade(bm, worn, ground)
+    bm.faces.layers.int.remove(bm.faces.layers.int["worn"])
+    bm.to_mesh(obj.data)
+    bm.free()
+    obj.data.update()
+    bpy.ops.object.select_all(action="DESELECT")
+    obj.select_set(True)
+    bpy.context.view_layer.objects.active = obj
+    m = obj.modifiers.new("Weighted", "WEIGHTED_NORMAL")  # big faces stay flat, only the rounded edge turns
+    m.keep_sharp = True
+    m.weight = 80
+    bpy.ops.object.modifier_move_to_index(modifier=m.name, index=0)
+    bpy.ops.object.modifier_apply(modifier=m.name)
+    return obj
+
+
+def _unwrap(bm):
+    import random
+    uv = bm.loops.layers.uv.verify()
+    cols, rows = GRID
+    for n, shell in enumerate(_shells(bm)):
+        lo, d = _bounds(shell)
+        order = sorted(range(3), key=lambda i: -d[i])  # the grain follows the longest side
+        size = max(0.6, max(d) * 1.02)  # a tile covers 0.6 m, or the whole piece when that is longer
+        rng = random.Random(n * 31 + len(shell))
+        off = [rng.random() * (1.0 - d[i] / size) for i in range(3)]
+        for f in shell:
+            c = f.loops[0][uv].uv
+            col, row = min(cols - 1, int(c.x * cols)), min(rows - 1, int(c.y * rows))
+            axis = max(range(3), key=lambda i: abs(f.normal[i]))
+            a, b = [i for i in order if i != axis]
+            for l in f.loops:
+                p = [(l.vert.co[i] - lo[i]) / size + off[i] for i in (a, b)]
+                l[uv].uv = [(k + UV_PAD + min(1.0, max(0.0, t)) * (1 - 2 * UV_PAD)) / m for k, t, m in zip((col, row), p, (cols, rows))]
+
+
+_RAYS = None
+
+
+def _bake_shade(bm, worn, ground):
+    import mathutils
+    from mathutils.bvhtree import BVHTree
+    global _RAYS
+    if _RAYS is None:  # 26 directions over a sphere
+        _RAYS = []
+        for i in range(52):
+            z = 1 - 2 * (i + 0.5) / 52
+            r, a = math.sqrt(1 - z * z), i * 2.399963
+            _RAYS.append(mathutils.Vector((r * math.cos(a), r * math.sin(a), z)))
+    bm.verts.ensure_lookup_table()
+    lo, d = _bounds(bm.faces)
+    reach = min(0.45, max(0.03, max(d) * 0.35))
+    tree = BVHTree.FromBMesh(bm)
+    layer = bm.loops.layers.float_color.new("Col")
+    dark = mathutils.Vector((0.40, 0.24, 0.20))  # shadows are warm brown, never grey
+    seen = {}
+    for f in bm.faces:
+        for l in f.loops:
+            v = l.vert
+            key = (v.index, round(f.normal.x, 1), round(f.normal.y, 1), round(f.normal.z, 1))
+            if key not in seen:
+                n = (v.normal + f.normal * 2).normalized()
+                at, hit, total = v.co + f.normal * 0.0015 + (f.calc_center_median() - v.co).normalized() * 0.0008, 0.0, 0.0
+                for r in _RAYS:
+                    w = r.dot(n)
+                    if w <= 0.12:
+                        continue
+                    total += w
+                    _p, _n, _i, dist = tree.ray_cast(at, r, reach)
+                    if dist is not None:
+                        hit += w * (1 - 0.6 * dist / reach)
+                    elif ground and r.z < 0 and (at.z - lo.z) / -r.z < reach:
+                        hit += w * 0.55 * (1 - (at.z - lo.z) / -r.z / reach)
+                seen[key] = hit / max(total, 1e-6)
+            k = min(1.0, seen[key] * 1.15)
+            k = k * k * (3 - 2 * k) * 0.45 + k * 0.55
+            light = 1.0 if f[worn] else 0.86
+            c = mathutils.Vector((light, light, light)).lerp(dark * light, k * 0.85)
+            l[layer] = (c.x, c.y, c.z, 1.0)
+
+
+def loft(name, rings, loc=(0, 0, 0), swatch="beige", verts=16, power=2.6):
+    """P30: a soft body shape. rings = [(z, half_x, half_y, centre_x, centre_y), ...] from bottom to top (centres optional).
+    power 2 is an ellipse, 4 is nearly a box. For torsos, heads, limbs, cushions, shoes."""
+    bm = bmesh.new()
+    loops = []
+    for r in rings:
+        z, hx, hy = r[:3]
+        cx, cy = r[3:5] if len(r) >= 5 else (0.0, 0.0)
+        ring = []
+        for i in range(verts):
+            a = 2 * math.pi * (i + 0.5) / verts
+            c, s = math.cos(a), math.sin(a)
+            ring.append(bm.verts.new((cx + hx * math.copysign(abs(c) ** (2 / power), c), cy + hy * math.copysign(abs(s) ** (2 / power), s), z)))
+        loops.append(ring)
+    for a, b in zip(loops, loops[1:]):
+        for i in range(verts):
+            j = (i + 1) % verts
+            bm.faces.new((a[i], a[j], b[j], b[i]))
+    bm.faces.new(list(reversed(loops[0])))
+    bm.faces.new(loops[-1])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    o = _mesh_object(name, bm)
+    return set_swatch(o, swatch) or place(o, loc)
+
+
+def torus(name, ring, tube, loc=(0, 0, 0), swatch="beige", rot=(0, 0, 0), arc=(0, 360), verts=16, sides=8):
+    """P30: a bent tube (mug handles, rings, wheel rims). arc = (start, end) in degrees; open ends get caps."""
+    bm = bmesh.new()
+    full = arc[1] - arc[0] >= 360
+    loops = []
+    for i in range(verts + (0 if full else 1)):
+        a = math.radians(arc[0] + (arc[1] - arc[0]) * i / verts)
+        loops.append([bm.verts.new(((ring + tube * math.cos(t)) * math.cos(a), (ring + tube * math.cos(t)) * math.sin(a), tube * math.sin(t)))
+                      for t in (2 * math.pi * k / sides for k in range(sides))])
+    for a, b in zip(loops, loops[1:] + (loops[:1] if full else [])):
+        for k in range(sides):
+            j = (k + 1) % sides
+            bm.faces.new((a[k], b[k], b[j], a[j]))
+    if not full:
+        bm.faces.new(loops[0])
+        bm.faces.new(list(reversed(loops[-1])))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    o = _mesh_object(name, bm)
+    o.rotation_euler = rot
+    o.location = loc
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    set_swatch(o, swatch)
+    return o
+
+
+def leaf(name, length, width, loc, yaw, pitch, swatch="plant", droop=0.5, segs=5):
+    """P30: one pointed, folded, drooping leaf growing from loc. yaw turns it round Z, pitch lifts it (radians)."""
+    bm = bmesh.new()
+    rows, x, z, a = [], 0.0, 0.0, pitch
+    for i in range(segs + 1):
+        t = i / segs
+        w = width * 0.5 * (math.sin(math.pi * min(1.0, 0.12 + t * 0.88)) ** 0.8) if i < segs else 0.0
+        rows.append((x, z, w))
+        x += math.cos(a) * length / segs
+        z += math.sin(a) * length / segs
+        a -= droop / segs * (1 + t)
+    th = 0.004
+    top, bot = [], []
+    for x, z, w in rows:
+        if w <= 1e-5:
+            v = bm.verts.new((x, 0, z))
+            top.append((v, v, v))
+            bot.append((v, v, v))
+        else:
+            top.append((bm.verts.new((x, -w, z + w * 0.35)), bm.verts.new((x, 0, z)), bm.verts.new((x, w, z + w * 0.35))))
+            bot.append((top[-1][0], bm.verts.new((x, 0, z - th)), top[-1][2]))
+    for a0, a1, b0, b1 in zip(top, top[1:], bot, bot[1:]):
+        for k in (0, 1):
+            for q in ((a0[k], a0[k + 1], a1[k + 1], a1[k]), (b0[k + 1], b0[k], b1[k], b1[k + 1])):
+                q = list(dict.fromkeys(q))
+                if len(q) > 2:
+                    bm.faces.new(q)
+    bm.faces.new((top[0][0], top[0][1], top[0][2], bot[0][1]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    o = _mesh_object(name, bm)
+    o.rotation_euler = (0, 0, yaw)
+    bpy.ops.object.transform_apply(location=False, rotation=True, scale=True)
+    return set_swatch(o, swatch) or place(o, loc)
+
+
 def validate(obj, plan=None):
     """Game-ready check. Returns (errors, warnings) as lists of strings. Errors fail the build under --strict.
     plan (the PLAN dict of a prop script) adds the budget and size checks."""
@@ -443,11 +687,16 @@ def validate(obj, plan=None):
         errors.append("no UVs")
     else:
         uv = me.uv_layers.active.data
-        centres = [(i + 0.5) / len(SWATCHES) for i in range(len(SWATCHES))]
-        off = sum(1 for p in me.polygons for li in p.loop_indices
-                  if abs(uv[li].uv.y - 0.5) > 1e-3 or min(abs(uv[li].uv.x - c) for c in centres) > 1e-3)
+        off = 0
+        for p in me.polygons:
+            cells = set()
+            for li in p.loop_indices:
+                x, y = uv[li].uv.x * GRID[0], uv[li].uv.y * GRID[1]
+                cells.add((int(x), int(y)))
+                off += min(x % 1, 1 - x % 1, y % 1, 1 - y % 1) < UV_PAD * 0.9
+            off += len(cells) > 1
         if off:
-            errors.append(f"{off} UV loops off a palette swatch centre (colour will bleed)")
+            errors.append(f"{off} UV corners outside their atlas tile (colour will bleed)")
     bb = [mathutils.Vector(c) for c in obj.bound_box]
     minz = min(v.z for v in bb)
     cx = (min(v.x for v in bb) + max(v.x for v in bb)) / 2
@@ -472,8 +721,8 @@ def validate(obj, plan=None):
         warns.append(f"{open_edges} open edges (holes show through the outline shader)")
     if plan:
         lo, hi = plan.get("tris", (0, 10 ** 9))
-        if tris > hi:
-            errors.append(f"{tris} tris over budget {hi}")
+        if tris > hi * SOFT_COST:
+            errors.append(f"{tris} tris over budget {hi} x {SOFT_COST} for the soft pass")
         elif tris < lo:
             warns.append(f"{tris} tris under {lo}: silhouette may read too plain")
         want = plan.get("dims_m")
@@ -512,7 +761,7 @@ def build_stage(mod, stage="final"):
     v2 scripts define PLAN, blockout() and detail(parts); older scripts only build(), which counts as final.
       blockout: primary shapes only, clay material   (pipeline step 3, shape review)
       detail:   + secondary shapes and bevels, clay  (step 4, silhouette review)
-      final:    palette colours, optimize()d         (steps 4-5, the exported model)"""
+      final:    palette colours, optimize()d         (steps 4-5, the exported model): soften() rounds, unwraps and shades it"""
     if stage not in STAGES:
         raise ValueError(f"stage {stage}: use one of {STAGES}")
     clear_scene()
@@ -525,6 +774,12 @@ def build_stage(mod, stage="final"):
         o = mod.build()
     if stage == "final":
         optimize(o)
+        low = min(v.co.z for v in o.data.vertices)
+        soften(o)
+        drift = low - min(v.co.z for v in o.data.vertices)  # rounding a sharp rim can lift the model a few mm
+        if abs(drift) > 1e-4:
+            for v in o.data.vertices:
+                v.co.z += drift
     else:
         clay(o)
     return o

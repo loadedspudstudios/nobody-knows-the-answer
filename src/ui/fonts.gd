@@ -1,7 +1,7 @@
 class_name Fonts
-## P29-02/03: the typefaces of the paper and computer look (docs/07_Evidence_Style.md).
+## P30-03: the game's typefaces (docs/08_Art_Style.md). Asap Condensed is on every screen; the rest are for one thing each.
 ## They are drawn as distance fields, so a screen scaled up to 1080p or 4K keeps crisp letters.
-## Licences sit next to the files in assets/ui/fonts (Patrick Hand, VT323 and Abril Fatface: OFL, Special Elite: Apache 2.0).
+## Licences sit next to the files in assets/ui/fonts (Special Elite: Apache 2.0, the others: OFL).
 
 const DIR: String = "res://assets/ui/fonts/%s.ttf"
 
@@ -10,6 +10,7 @@ const EXTRA: String = "·–—‘’“”…•°é"
 static var _cache: Dictionary = {}
 static var _warmed: bool = false
 static var _task: int = -1
+static var _symbols: Font = ThemeDB.fallback_font
 
 
 ## Work out every letter's shape ahead of time, on a background thread. Done on first use instead, it froze every
@@ -18,7 +19,7 @@ static func warm() -> void:
 	if _warmed:
 		return
 	_warmed = true
-	_task = WorkerThreadPool.add_task(_render.bind([typed(), hand(), ui(), terminal(), headline()]), false, "Warm the paper and computer fonts")
+	_task = WorkerThreadPool.add_task(_render.bind([typed(), hand(), bold(), scrawl(), press(), ui(), terminal(), headline()]), false, "Warm the paper and computer fonts")
 
 
 ## The engine aborts on the way out if a background task was never collected, so Settings calls this when the game closes.
@@ -37,13 +38,28 @@ static func _render(fonts: Array) -> void:
 			f.render_range(0, Vector2i(16, 0), code, code)
 
 
-## Handwriting: titles and notes on paper.
+## Labels, buttons and small headings.
 static func hand() -> Font:
+	return _load("AsapCondensed-SemiBold")
+
+
+## Everything you read in full: facts, statements, printouts.
+static func typed() -> Font:
+	return _load("AsapCondensed-Medium")
+
+
+## Titles, name tags and stamps.
+static func bold() -> Font:
+	return _load("AsapCondensed-Bold")
+
+
+## Real handwriting: only what a player wrote (the notebook, sticky notes).
+static func scrawl() -> Font:
 	return _load("PatrickHand-Regular")
 
 
-## The agency's typewriter: everything official on paper.
-static func typed() -> Font:
+## The newspaper's small print.
+static func press() -> Font:
 	return _load("SpecialElite-Regular")
 
 
@@ -57,17 +73,16 @@ static func headline() -> Font:
 	return _load("AbrilFatface-Regular")
 
 
-## The computers' plain interface font (the engine's default, as a distance field).
+## The computers' interface.
 static func ui() -> Font:
-	if not _cache.has("ui"):
-		var base := ThemeDB.fallback_font as FontFile
-		if base == null:
-			_cache["ui"] = ThemeDB.fallback_font
-		else:
-			var f := base.duplicate() as FontFile
-			f.multichannel_signed_distance_field = true
-			_cache["ui"] = f
-	return _cache["ui"]
+	return _load("AsapCondensed-Medium")
+
+
+## Signs, prompts and anything else that never names a font.
+static func set_default() -> void:
+	var f := hand()  # first: it falls back to the engine's own font for stars, ticks and arrows
+	ThemeDB.get_default_theme().default_font = f
+	ThemeDB.fallback_font = f
 
 
 static func _load(file: String) -> Font:
@@ -77,6 +92,8 @@ static func _load(file: String) -> Font:
 			return ThemeDB.fallback_font
 		var f := src.duplicate() as FontFile
 		f.multichannel_signed_distance_field = true
-		f.fallbacks = [ThemeDB.fallback_font]  # stars, ticks and arrows
+		f.set_extra_spacing(0, TextServer.SPACING_SPACE, 2)  # the condensed letters sit very close together
+		f.set_extra_spacing(0, TextServer.SPACING_GLYPH, 0)
+		f.fallbacks = [_symbols]  # stars, ticks and arrows
 		_cache[file] = f
 	return _cache[file]

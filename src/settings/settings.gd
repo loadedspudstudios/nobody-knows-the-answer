@@ -39,6 +39,7 @@ func _exit_tree() -> void:
 
 
 func _ready() -> void:
+	Fonts.set_default()
 	for a: String in OS.get_cmdline_user_args():
 		if a.begins_with("--autotest") or a.begins_with("--screenshot"):
 			path = "user://settings_autotest.json"  # tests start from the defaults and leave the player's file alone

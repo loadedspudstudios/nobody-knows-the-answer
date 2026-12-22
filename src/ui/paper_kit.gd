@@ -1,25 +1,24 @@
 class_name PaperKit
 extends Control
 ## P29-02: the bits of stationery every paper screen is made of: sheets, tape, paperclips, polaroids, sticky tabs,
-## rubber stamps and evidence icons. Each bit is a Control that draws itself in flat palette colours.
+## rubber stamps and evidence icons. Each bit is a Control that draws itself.
 
-enum Bit { SHEET, TAPE, CLIP, TAB, STICKY, STAMP, PHOTO, ICON, RULE, BOARD_CLIP }
+enum Bit { SHEET, TAPE, CLIP, TAB, STICKY, STAMP, PHOTO, ICON, RULE }
 
-const PAPER: Color = Color(0.965, 0.945, 0.875)
-const PAPER_EDGE: Color = Color(0.80, 0.755, 0.64)
-const MANILA: Color = Color(0.875, 0.755, 0.545)
-const MANILA_DARK: Color = Color(0.70, 0.565, 0.375)
-const PENCIL: Color = Color(0.24, 0.23, 0.26)
-const FAINT: Color = Color(0.56, 0.52, 0.47)
-const STAMP_RED: Color = Color(0.78, 0.20, 0.17)
-const TAB_BLUE: Color = Color(0.45, 0.63, 0.83)
+const PAPER: Color = Look.PAPER
+const PAPER_EDGE: Color = Color(0.72, 0.60, 0.46)
+const MANILA: Color = Color(0.905, 0.745, 0.510)
+const MANILA_DARK: Color = Color(0.760, 0.565, 0.340)
+const PENCIL: Color = Look.INK
+const FAINT: Color = Color(0.50, 0.42, 0.36)
+const STAMP_RED: Color = Look.RED
+const TAB_BLUE: Color = Look.BLUE
 
 var bit: Bit = Bit.SHEET
 var tint: Color = PAPER
 var text: String = ""
 var picture: Texture2D = null
 var kind: String = ""
-var seed_value: int = 1
 
 
 static func make(b: Bit, parent: Control, pos: Vector2, size_px: Vector2, degrees: float = 0.0, color: Color = PAPER) -> PaperKit:
@@ -32,7 +31,6 @@ static func make(b: Bit, parent: Control, pos: Vector2, size_px: Vector2, degree
 	k.pivot_offset = size_px / 2
 	k.rotation_degrees = degrees
 	k.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	k.seed_value = int(pos.x * 7 + pos.y * 13 + size_px.x)
 	if parent:
 		parent.add_child(k)
 	return k
@@ -56,7 +54,7 @@ static func photo(parent: Control, pos: Vector2, size_px: Vector2, degrees: floa
 
 
 static func stamp(parent: Control, pos: Vector2, words: String, degrees: float, color: Color = STAMP_RED) -> PaperKit:
-	var w := Fonts.typed().get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, 24).x + 28
+	var w := Fonts.bold().get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, 27).x + 32
 	var k := make(Bit.STAMP, parent, pos, Vector2(w, 42), degrees, color)
 	k.text = words
 	return k
@@ -78,100 +76,86 @@ static func theme() -> Theme:
 	var t := Theme.new()
 	t.default_font = Fonts.hand()
 	t.default_font_size = 22
-	var card := Color(0.93, 0.88, 0.76)
 	for type: StringName in [&"Button", &"OptionButton"]:
-		for st: String in ["normal", "hover", "pressed", "disabled", "hover_pressed"]:
-			var c: Color = {"normal": card, "hover": Color(0.80, 0.92, 0.98), "disabled": card.lerp(Color.GRAY, 0.35)}.get(st, Palette.COLORS["mustard"])
-			var sb := RetroScreen.box(c, BoardPiece.INK, 3, 5, 14, 5)
-			sb.shadow_color = Color(0.1, 0.07, 0.04, 0.25)
-			sb.shadow_size = 2
-			sb.shadow_offset = Vector2(2, 3)
-			t.set_stylebox(st, type, sb)
-		t.set_stylebox("focus", type, StyleBoxEmpty.new())
+		for st: String in ["normal", "hover", "pressed", "disabled", "hover_pressed", "focus"]:
+			t.set_stylebox(st, type, Look.state_box(st, Look.CARD if not st.contains("pressed") else Look.GOLD, 9, 16, 6))
 		for c: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
-			t.set_color(c, type, BoardPiece.INK)
-		t.set_color("font_disabled_color", type, Color(BoardPiece.INK, 0.5))
+			t.set_color(c, type, Look.INK)
+		t.set_color("font_disabled_color", type, Color(Look.INK, 0.5))
 	for st: String in ["normal", "focus", "read_only"]:
-		t.set_stylebox(st, &"LineEdit", RetroScreen.box(Color.WHITE, BoardPiece.INK if st != "focus" else Color(0.30, 0.55, 0.85), 3, 5, 12, 5))
+		t.set_stylebox(st, &"LineEdit", RetroScreen.box(Color(1.0, 0.985, 0.95), Look.INK if st != "focus" else Look.BLUE, 3, 9, 14, 5))
 	t.set_color("font_color", &"LineEdit", PENCIL)
 	t.set_color("caret_color", &"LineEdit", STAMP_RED)
 	t.set_color("font_placeholder_color", &"LineEdit", FAINT)
-	t.set_stylebox("slider", &"HSlider", RetroScreen.box(Color(0.78, 0.73, 0.62), BoardPiece.INK, 2, 6, 0, 6))
+	t.set_stylebox("slider", &"HSlider", RetroScreen.box(Color(0.80, 0.70, 0.57), Look.INK, 3, 8, 0, 7))
 	for st: String in ["grabber_area", "grabber_area_highlight"]:
-		t.set_stylebox(st, &"HSlider", RetroScreen.box(Palette.COLORS["mustard"], BoardPiece.INK, 2, 6, 0, 6))
-	var knob := _dot(Palette.COLORS["coral"])
+		t.set_stylebox(st, &"HSlider", RetroScreen.box(Look.GOLD, Look.INK, 3, 8, 0, 7))
+	var knob := _dot(Look.CARD)
 	for st: String in ["grabber", "grabber_highlight", "grabber_disabled"]:
 		t.set_icon(st, &"HSlider", knob)
 	t.set_icon("unchecked", &"CheckBox", _tick(false))
 	t.set_icon("checked", &"CheckBox", _tick(true))
 	for st: String in ["normal", "hover", "pressed", "hover_pressed", "focus"]:
 		t.set_stylebox(st, &"CheckBox", StyleBoxEmpty.new())
-	t.set_stylebox("background", &"ProgressBar", RetroScreen.box(Color(0.78, 0.73, 0.62), BoardPiece.INK, 3, 6))
-	t.set_stylebox("fill", &"ProgressBar", RetroScreen.box(Palette.COLORS["plant"], BoardPiece.INK, 3, 6))
+	t.set_stylebox("background", &"ProgressBar", RetroScreen.box(Color(0.80, 0.70, 0.57), Look.INK, 3, 9))
+	t.set_stylebox("fill", &"ProgressBar", RetroScreen.box(Look.GREEN, Look.INK, 3, 9))
 	_theme = t
 	return t
 
 
-static func _dot(c: Color) -> Texture2D:
-	var img := Image.create(26, 26, false, Image.FORMAT_RGBA8)
-	for y: int in 26:
-		for x: int in 26:
-			var d := Vector2(x - 12.5, y - 12.5).length()
-			img.set_pixel(x, y, Color((c if d < 9.0 else BoardPiece.INK) as Color, clampf(12.8 - d, 0.0, 1.0)))
+static func _svg(shapes: String) -> Texture2D:
+	var img := Image.new()
+	img.load_svg_from_string("<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'>%s</svg>" % shapes)
 	return ImageTexture.create_from_image(img)
+
+
+static func _dot(c: Color) -> Texture2D:
+	return _svg("<circle cx='16' cy='16' r='13' fill='#%s' stroke='#%s' stroke-width='3'/>" % [c.to_html(false), Look.INK.to_html(false)])
 
 
 static func _tick(on: bool) -> Texture2D:
-	var img := Image.create(28, 28, false, Image.FORMAT_RGBA8)
-	img.fill_rect(Rect2i(2, 2, 24, 24), BoardPiece.INK)
-	img.fill_rect(Rect2i(5, 5, 18, 18), Color.WHITE)
-	if on:
-		for seg: Array in [[Vector2(8, 14), Vector2(12, 19)], [Vector2(12, 19), Vector2(20, 8)]]:
-			for i: int in 24:
-				var p := (seg[0] as Vector2).lerp(seg[1], i / 23.0)
-				img.fill_rect(Rect2i(Vector2i(p) - Vector2i(1, 1), Vector2i(3, 3)), Palette.COLORS["red"])
-	return ImageTexture.create_from_image(img)
+	var ink := Look.INK.to_html(false)
+	return _svg("<rect x='2.5' y='2.5' width='27' height='27' rx='7' fill='#%s' stroke='#%s' stroke-width='3'/>%s" % [
+		(Look.GREEN if on else Look.CARD).to_html(false), ink, "<path d='M9 16 L14 22 L23 10' fill='none' stroke='white' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/>" if on else ""])
 
 
-## The panel of a plain menu: a sheet of card with a dark outline.
+## The panel of a plain menu: a card in a thick wooden frame.
 static func card_box() -> StyleBoxFlat:
-	var sb := RetroScreen.box(PAPER, BoardPiece.INK, 5, 8, 24, 20)
-	sb.shadow_color = Color(0.05, 0.04, 0.03, 0.35)
-	sb.shadow_size = 3
-	sb.shadow_offset = Vector2(7, 9)
+	var sb := RetroScreen.box(PAPER, Look.FRAME, 12, 20, 30, 26)
+	sb.border_blend = false
+	sb.shadow_color = Color(Look.INK, 0.9)
+	sb.shadow_size = 4
 	return sb
 
 
-## Handwritten or typed text on paper.
+## Words on paper: `typed` for things you read in full, otherwise a label. Big labels are titles, in bold.
 static func write(words: String, size_pt: int, parent: Control, typed: bool = false, color: Color = PENCIL) -> Label:
 	var l := UiKit.label(words, size_pt, color, parent)
-	l.add_theme_font_override("font", Fonts.typed() if typed else Fonts.hand())
-	if typed:
-		l.add_theme_constant_override("line_spacing", 2)
+	l.add_theme_font_override("font", Fonts.typed() if typed else (Fonts.bold() if size_pt >= 30 else Fonts.hand()))
 	return l
 
 
-## A sticky tab you can press: every button on paper.
+## A raised button: every button on paper.
 static func tab(words: String, cb: Callable, parent: Control, color: Color, size_pt: int = 22) -> Button:
 	var b := Button.new()
 	b.text = words
 	b.focus_mode = Control.FOCUS_NONE
 	b.add_theme_font_override("font", Fonts.hand())
 	b.add_theme_font_size_override("font_size", size_pt)
-	CaseFile._flat(b, color, PENCIL if color.get_luminance() > 0.5 else Color.WHITE)
+	Look.paint(b, color)
 	if cb.is_valid():
 		b.pressed.connect(cb)
 	parent.add_child(b)
 	return b
 
 
-## A line you write on: no box, just handwriting on the paper.
+## A line you write on: no box, just your own handwriting on the paper.
 static func pen_line(parent: Control, size_pt: int, hint: String = "") -> LineEdit:
 	var e := LineEdit.new()
 	e.placeholder_text = hint
 	for st: String in ["normal", "focus", "read_only"]:
 		e.add_theme_stylebox_override(st, StyleBoxEmpty.new())
-	e.add_theme_font_override("font", Fonts.hand())
+	e.add_theme_font_override("font", Fonts.scrawl())
 	e.add_theme_font_size_override("font_size", size_pt)
 	e.add_theme_color_override("font_color", PENCIL)
 	e.add_theme_color_override("caret_color", STAMP_RED)
@@ -204,10 +188,10 @@ static func paragraph(words: String, size_pt: int, parent: Control, area: Rect2,
 	return l
 
 
-## "VICTIM:  Bertha, a pumpkin": a faint handwritten label with its value in typewriter ink.
+## "VICTIM: / Bertha, a pumpkin": a small bold label with its value under it.
 static func field(label_text: String, value: String, parent: Control, size_pt: int = 18) -> void:
 	var v := UiKit.vbox(parent, -3)
-	write(label_text.to_upper(), size_pt - 3, v, false, FAINT)
+	write(label_text.to_upper() + ":", size_pt - 3, v).add_theme_font_override("font", Fonts.bold())
 	write(value, size_pt, v, true)
 
 
@@ -221,51 +205,29 @@ func _draw() -> void:
 		Bit.CLIP:
 			_clip()
 		Bit.TAB, Bit.STICKY:
-			_shadow(r, 3.0)
-			draw_rect(r, tint)
-			draw_rect(Rect2(0, 0, size.x, size.y * 0.16), tint.darkened(0.07))
+			Look.slab(tint, 3 if bit == Bit.TAB or size.x < 60 else 0, 7 if bit == Bit.TAB else (minf(size.x, size.y) / 2 if size.x < 60 else 3.0), 0, 0, 3).draw(get_canvas_item(), r)
 			if text != "":
-				var f := Fonts.hand()
+				var f := Fonts.bold()
 				var pt := 26 if bit == Bit.TAB else 20
 				var w := f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, pt)
-				draw_string(f, Vector2((size.x - w.x) / 2, size.y / 2 + pt * 0.34), text, HORIZONTAL_ALIGNMENT_LEFT, -1, pt, Color.WHITE if bit == Bit.TAB else PENCIL)
+				draw_string(f, Vector2((size.x - w.x) / 2, size.y / 2 + pt * 0.36), text, HORIZONTAL_ALIGNMENT_LEFT, -1, pt, Color.WHITE if bit == Bit.TAB else PENCIL)
 		Bit.STAMP:
-			var c := Color(tint, 0.85)
-			draw_rect(r.grow(-2), c, false, 3.0)
-			draw_string(Fonts.typed(), Vector2(14, size.y / 2 + 9), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 24, c)
+			var c := Color(tint, 0.92)
+			draw_style_box(RetroScreen.box(Color(PAPER, 0.55), c, 4, 7), r)
+			draw_string(Fonts.bold(), Vector2(16, size.y / 2 + 10), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 27, c)
 		Bit.PHOTO:
 			_photo(r)
 		Bit.ICON:
 			_icon(r, kind)
 		Bit.RULE:
-			draw_line(Vector2(0, 2), Vector2(size.x, 1), Color(PENCIL, 0.55), 1.8, true)
-		Bit.BOARD_CLIP:
-			_board_clip()
+			draw_line(Vector2(0, 2), Vector2(size.x, 2), Color(PAPER_EDGE, 0.9), 2.0, true)
 
 
-func _shadow(r: Rect2, drop: float) -> void:
-	draw_rect(Rect2(r.position + Vector2(drop, drop + 1), r.size), Color(0.12, 0.08, 0.05, 0.22))
-
-
-## A sheet with a slightly uneven, hand-cut edge.
+## A sheet of card: rounded corners, a soft shadow and a thin edge.
 func _sheet(r: Rect2) -> void:
-	var rng := RandomNumberGenerator.new()
-	rng.seed = seed_value
-	var pts := PackedVector2Array()
-	var corners: Array[Vector2] = [Vector2.ZERO, Vector2(r.size.x, 0), r.size, Vector2(0, r.size.y)]
-	for i: int in 4:
-		var a := corners[i]
-		var b := corners[(i + 1) % 4]
-		var out := (b - a).normalized().orthogonal()
-		for s: int in 7:
-			pts.append(a.lerp(b, s / 7.0) + out * rng.randf_range(-1.6, 1.6))
-	var under := PackedVector2Array()
-	for p: Vector2 in pts:
-		under.append(p + Vector2(4, 5))
-	draw_colored_polygon(under, Color(0.12, 0.08, 0.05, 0.20))
-	draw_colored_polygon(pts, tint)
-	pts.append(pts[0])
-	draw_polyline(pts, PAPER_EDGE, 1.6, true)
+	var sb := Look.slab(tint, 2, minf(10.0, minf(size.x, size.y) * 0.12), 0, 0, 5, tint.darkened(0.42))
+	sb.shine = 0.025
+	sb.draw(get_canvas_item(), r)
 
 
 func _tape() -> void:
@@ -305,26 +267,11 @@ func _clip() -> void:
 	draw_polyline(path, tint.lightened(0.25), 1.8, true)
 
 
-func _board_clip() -> void:
-	var w := size.x
-	var h := size.y
-	var body := PackedVector2Array([Vector2(0, h), Vector2(0, h * 0.55), Vector2(w * 0.08, h * 0.4), Vector2(w * 0.3, h * 0.4),
-		Vector2(w * 0.36, 0), Vector2(w * 0.64, 0), Vector2(w * 0.7, h * 0.4), Vector2(w * 0.92, h * 0.4), Vector2(w, h * 0.55), Vector2(w, h)])
-	var under := PackedVector2Array()
-	for p: Vector2 in body:
-		under.append(p + Vector2(3, 5))
-	draw_colored_polygon(under, Color(0.12, 0.08, 0.05, 0.28))
-	draw_colored_polygon(body, tint)
-	draw_rect(Rect2(4, h * 0.6, w - 8, 4), tint.lightened(0.35))
-	draw_rect(Rect2(0, h - 7, w, 7), tint.darkened(0.25))
-	draw_circle(Vector2(w / 2, h * 0.24), 6, tint.darkened(0.45))
-
-
 func _photo(r: Rect2) -> void:
-	_shadow(r, 4.0)
-	draw_rect(r, tint)
-	draw_rect(r, PAPER_EDGE, false, 1.2)
-	var foot := 30.0 if text != "" else 10.0
+	var card := Look.slab(tint, 2, 6, 0, 0, 7, Color(0.45, 0.36, 0.30))
+	card.shine = 0.02
+	card.draw(get_canvas_item(), r)
+	var foot := 32.0 if text != "" else 10.0
 	var inner := Rect2(9, 9, size.x - 18, size.y - 9 - foot)
 	if picture:
 		var ts := picture.get_size()
@@ -337,12 +284,14 @@ func _photo(r: Rect2) -> void:
 			src.size.y = ts.x / want
 			src.position.y = (ts.y - src.size.y) / 2
 		draw_texture_rect_region(picture, inner, src)
+	elif kind.begins_with("scene:"):
+		SceneArt.paint(self, inner, kind.trim_prefix("scene:"))
 	else:
 		_icon(inner, kind)
 	draw_colored_polygon(PackedVector2Array([inner.position, inner.position + Vector2(inner.size.x * 0.35, 0), inner.position + Vector2(0, inner.size.y * 0.6)]), Color(1, 1, 1, 0.10))
 	if text != "":
 		var f := Fonts.hand()
-		var pt := 18
+		var pt := 22
 		while pt > 11 and f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, pt).x > size.x - 10:
 			pt -= 1
 		var w := f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, pt).x
@@ -358,7 +307,8 @@ func _icon(r: Rect2, what: String) -> void:
 	var pal := Palette.COLORS
 	var backs: Dictionary = {"statement": "mustard", "mugshot": "coral", "photo": "steel", "print": "slate", "map": "mint", "email": "blue", "text": "blue",
 		"post": "blue", "log": "navy", "record": "mint", "match": "coral", "lab": "sky", "freebie": "beige"}
-	draw_rect(r, (pal.get(backs.get(what, "beige"), Color.GRAY) as Color).lerp(Color(0.95, 0.93, 0.88), 0.35))
+	var back := (pal.get(backs.get(what, "beige"), Color.GRAY) as Color).lerp(Color(0.95, 0.93, 0.88), 0.35)
+	Look.gradient(get_canvas_item(), r, 5.0, back.lightened(0.18), back.darkened(0.16))
 	match what:
 		"statement", "mugshot", "freebie":  # a person
 			draw_circle(at.call(0, -12), 17 * u, PENCIL)

@@ -317,40 +317,40 @@ func _label(parent: Node3D, text: String, pos: Vector3, size: int = 64, rot_y: f
 
 
 func _build_environment() -> void:
-	## P6-12 flat cartoon look (art/reference_art): a warm key light, cool lavender fill in the shadows,
-	## soft contact shadows under furniture and a little bloom on lamps and screens.
+	## P30 (docs/08_Art_Style.md): late-afternoon warmth like the style target. A low golden key light, warm fill so
+	## shadows go brown instead of grey, soft contact shadows, and pendant lamps that glow a little.
 	var env := Environment.new()
 	env.background_mode = Environment.BG_COLOR
-	env.background_color = Color(0.36, 0.38, 0.46)
+	env.background_color = Color(0.42, 0.30, 0.24)
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color(0.80, 0.82, 0.96)  # cool fill: shadow sides go lavender, not grey
-	env.ambient_light_energy = 0.55
+	env.ambient_light_color = Color(1.0, 0.91, 0.88)
+	env.ambient_light_energy = 0.50
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	env.tonemap_exposure = 1.0
 	env.tonemap_white = 5.0
 	env.ssao_enabled = true  # Forward+ only; soft grounding under desks and in corners
-	env.ssao_radius = 0.8
-	env.ssao_intensity = 1.6
-	env.ssao_light_affect = 0.15
+	env.ssao_radius = 1.0
+	env.ssao_intensity = 2.0
+	env.ssao_light_affect = 0.25
 	env.glow_enabled = true
-	env.glow_intensity = 0.5
+	env.glow_intensity = 0.7
 	env.glow_bloom = 0.0
-	env.glow_hdr_threshold = 1.1
+	env.glow_hdr_threshold = 1.0
 	env.glow_blend_mode = Environment.GLOW_BLEND_MODE_SOFTLIGHT
 	env.adjustment_enabled = true
-	env.adjustment_saturation = 1.12
-	env.adjustment_contrast = 1.08
+	env.adjustment_saturation = 1.02
+	env.adjustment_contrast = 1.05
 	var we := WorldEnvironment.new()
 	we.environment = env
 	we.add_to_group("quality_env")  # P17-07
 	add_child(we)
 	var sun := DirectionalLight3D.new()
-	sun.rotation_degrees = Vector3(-55, 35, 0)
-	sun.light_energy = 1.05
-	sun.light_color = Color(1.0, 0.88, 0.74)  # P6-06: warm evening light
+	sun.rotation_degrees = Vector3(-48, 38, 0)
+	sun.light_energy = 1.0
+	sun.light_color = Color(1.0, 0.86, 0.68)  # low golden sun
 	sun.shadow_enabled = true
-	sun.shadow_blur = 1.5  # soft-edged cartoon shadows
-	sun.shadow_opacity = 0.75
+	sun.shadow_blur = 2.6  # soft edges
+	sun.shadow_opacity = 0.7
 	# P6-11: the room is 20 x 14 m, so 2 splits over 24 m keep shadows crisp at half the shadow passes.
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
 	sun.directional_shadow_max_distance = 24.0
@@ -362,23 +362,39 @@ func _build_environment() -> void:
 		lamp.add_to_group("lamps")  # P5-09: ghosts can flicker these
 		lamp.position = Vector3([-6.0, 0.0, 6.0][i % 3], 2.3, -3.0 if i < 3 else 3.0)
 		lamp.omni_range = 6.0
-		lamp.light_energy = 0.3
-		lamp.light_color = Color(1, 0.92, 0.8)
+		lamp.light_energy = 0.95
+		lamp.light_color = Color(1.0, 0.84, 0.64)
 		add_child(lamp)
-		var panel := MeshInstance3D.new()  # recessed ceiling panel light (A01)
-		var pb := BoxMesh.new()
-		pb.size = Vector3(1.4, 0.03, 0.7)
-		panel.mesh = pb
-		var pm := StandardMaterial3D.new()
-		pm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		pm.albedo_color = Color(1.0, 0.97, 0.88)
-		pm.emission_enabled = true  # P6-12: blooms a little like the reference ceiling panels
-		pm.emission = Color(1.0, 0.95, 0.82)
-		pm.emission_energy_multiplier = 1.6
-		panel.material_override = pm
-		panel.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		panel.position = Vector3(lamp.position.x, H - 0.012, lamp.position.z)
-		add_child(panel)
+		add_child(pendant(Vector3(lamp.position.x, H - 0.72, lamp.position.z)))
+	for i: int in 5:  # P30: ceiling beams between the lamps
+		var beam := _mesh_box(Vector3(0.22, 0.16, D), "darkwood", Vector3(-7.6 + i * 3.8, H - 0.08, 0))
+		beam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(beam)
+
+
+## P30: a hanging dome lamp with a glowing mouth, its rim at `at`.
+static func pendant(at: Vector3) -> Node3D:
+	var root := Toon.model("PROP_PendantLamp")
+	root.position = at
+	var disc := MeshInstance3D.new()
+	disc.name = "Glow"
+	var cm := CylinderMesh.new()
+	cm.top_radius = 0.235
+	cm.bottom_radius = 0.235
+	cm.height = 0.004
+	disc.mesh = cm
+	disc.position.y = 0.045
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.albedo_color = Color(1.0, 0.88, 0.62)
+	m.emission_enabled = true
+	m.emission = Color(1.0, 0.78, 0.45)
+	m.emission_energy_multiplier = 1.5
+	disc.material_override = m
+	root.add_child(disc)
+	for mi: Node in root.find_children("*", "MeshInstance3D", true, false):
+		(mi as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return root
 
 
 func _build_room() -> void:
@@ -849,25 +865,28 @@ func _build_dressing() -> void:
 	logo.position = Vector3(W / 2 - 0.11, 0, 0.8)
 	logo.rotation.y = -PI / 2
 	dress.add_child(logo)
-	logo.add_child(_mesh_box(Vector3(3.2, 2.3, 0.02), "navy", Vector3(0, 1.45, 0)))
-	var crest := Toon.model("PROP_BadgeCrest")
-	crest.position = Vector3(0, 1.3, 0.02)
-	logo.add_child(crest)
-	var title := Label3D.new()
-	title.text = "THE NOBODY AGENCY"
-	title.font_size = 96
-	title.pixel_size = 0.0045
-	title.modulate = Palette.COLORS["gold"]
-	title.outline_size = 0
-	title.position = Vector3(0, 1.0, 0.03)
-	logo.add_child(title)
+	logo.add_child(_mesh_box(Vector3(1.62, 2.06, 0.04), "darkwood", Vector3(0, 1.62, 0)))
+	var poster := MeshInstance3D.new()  # P30: the NOBODY AGENCY poster from the style target
+	var pq := QuadMesh.new()
+	pq.size = Vector2(1.5, 1.934)
+	poster.mesh = pq
+	var pmat := StandardMaterial3D.new()
+	pmat.albedo_texture = load("res://assets/textures/poster_nobody.png") as Texture2D
+	Toon.toonify(pmat)
+	poster.material_override = pmat
+	poster.position = Vector3(0, 1.62, 0.022)
+	logo.add_child(poster)
+	for x: float in [-1.25, 1.25]:
+		var crest := Toon.model("PROP_BadgeCrest")
+		crest.position = Vector3(x, 1.55, 0.02)
+		logo.add_child(crest)
 	var motto := Label3D.new()
 	motto.text = "Nobody knows the answer. Yet."
 	motto.font_size = 48
-	motto.pixel_size = 0.004
-	motto.modulate = Palette.COLORS["cream"]
+	motto.pixel_size = 0.003
+	motto.modulate = Palette.COLORS["darkwood"]
 	motto.outline_size = 0
-	motto.position = Vector3(0, 0.72, 0.03)
+	motto.position = Vector3(0, 0.44, 0.03)
 	logo.add_child(motto)
 	# A14 filing cabinets between the board and the printer, A11 countdown clock above them.
 	for x: float in [3.5, 4.05]:
@@ -889,7 +908,7 @@ func _build_dressing() -> void:
 	director.results_shown.connect(func(_r: Dictionary) -> void: _clock_end_ms = 0)
 	director.clock_synced.connect(func(left: float) -> void: _clock_end_ms = Time.get_ticks_msec() + int(left * 1000))
 	# A16 plants.
-	for spot: Vector3 in [Vector3(-9.35, 0, 1.9), Vector3(9.3, 0, 4.95), Vector3(9.5, 0, -1.25)]:  # P10: the NW plant moved under "HANG IN THERE"
+	for spot: Vector3 in [Vector3(-9.35, 0, 1.9), Vector3(9.3, 0, 4.95), Vector3(9.5, 0, -1.25), Vector3(-9.5, 0, -1.25), Vector3(9.5, 0, 2.65)]:  # P10: the NW plant moved under "HANG IN THERE"
 		var plant := _box(dress, "FloorPlant", Vector3(0.45, 1.2, 0.45), spot + Vector3(0, 0.6, 0), "plant")
 		_swap_visual(plant, "PROP_PlantFloor", Vector3(0, -0.6, 0), randf() * TAU)
 	# A15: the waiting area's armchairs moved into the Break Room (P18-09); its door is here now.

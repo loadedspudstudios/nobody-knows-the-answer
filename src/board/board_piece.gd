@@ -1,13 +1,13 @@
 class_name BoardPiece
 extends Control
 ## P29-13: what a printed item turns into when it is pinned: one object you can name from across the room, a few big
-## words and one short fact (case data `pin`). The full page is still behind R. Everything is drawn flat with one dark
-## outline, like the Records Archive counter.
+## words and one short fact (case data `pin`). The full page is still behind R. Everything is lit from above and has one
+## dark outline and rounded corners, like every other screen (Look).
 
 const SIZE: Vector2 = Vector2(420, 480)
 const BOX: Rect2 = Rect2(14, 12, 384, 448)  # the piece itself; the rest is room for its shadow
-const INK: Color = Color(0.16, 0.15, 0.19)
-const CARD: Color = Color(0.985, 0.965, 0.90)
+const INK: Color = Look.INK
+const CARD: Color = Look.CARD
 const NEWSPRINT: Color = Color(0.90, 0.885, 0.83)
 const LINE: float = 5.0
 const SKIN: Array[Color] = [Color(0.96, 0.78, 0.64), Color(0.93, 0.72, 0.56), Color(0.80, 0.58, 0.42), Color(0.50, 0.33, 0.24)]
@@ -154,14 +154,27 @@ func _draw() -> void:
 			_quote()
 
 
-## A cut-out shape: soft shadow, flat colour, dark outline.
+## A cut-out shape: soft shadow, a lit face, dark outline.
 func _shape(pts: PackedVector2Array, color: Color) -> void:
 	var under := PackedVector2Array()
 	for p: Vector2 in pts:
 		under.append(p + Vector2(8, 11))
 	draw_colored_polygon(under, Color(0.12, 0.07, 0.03, 0.30))
-	draw_colored_polygon(pts, color)
+	_tint(pts, color)
 	_outline(pts)
+
+
+## A face lit from above: a little lighter at the top, a little darker at the bottom.
+func _tint(pts: PackedVector2Array, color: Color, much: float = 0.09) -> void:
+	var lo := INF
+	var hi := -INF
+	for p: Vector2 in pts:
+		lo = minf(lo, p.y)
+		hi = maxf(hi, p.y)
+	var cols := PackedColorArray()
+	for p: Vector2 in pts:
+		cols.append(color.lightened(much).lerp(color.darkened(much), (p.y - lo) / maxf(1.0, hi - lo)))
+	draw_polygon(pts, cols)
 
 
 func _outline(pts: PackedVector2Array, width: float = LINE) -> void:
@@ -171,8 +184,14 @@ func _outline(pts: PackedVector2Array, width: float = LINE) -> void:
 	draw_polyline(ring, INK, width, true)
 
 
-static func _rect(r: Rect2) -> PackedVector2Array:
-	return PackedVector2Array([r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y)])
+static func _rect(r: Rect2, corner: float = 18.0) -> PackedVector2Array:
+	var rad := minf(corner, minf(r.size.x, r.size.y) * 0.25)
+	var pts := PackedVector2Array()
+	for k: int in 4:
+		var c := Vector2(r.position.x + rad if k in [0, 3] else r.end.x - rad, r.position.y + rad if k < 2 else r.end.y - rad)
+		for i: int in 6:
+			pts.append(c + Vector2.from_angle(PI + PI / 2 * (k + i / 5.0)) * rad)
+	return pts
 
 
 static func _oval(c: Vector2, rx: float, ry: float, from: float = 0.0, to: float = TAU) -> PackedVector2Array:
@@ -242,14 +261,16 @@ func _picture(r: Rect2) -> void:
 ## Something somebody said: a speech bubble with their name on it.
 func _quote() -> void:
 	var r := Rect2(BOX.position + Vector2(0, 14), Vector2(BOX.size.x, 372))
-	var pts := PackedVector2Array([r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(170, r.end.y), Vector2(92, 456), Vector2(96, r.end.y), Vector2(r.position.x, r.end.y)])
+	var pts := _rect(r)
+	for p: Vector2 in [Vector2(96, r.end.y), Vector2(92, 456), Vector2(170, r.end.y)]:  # the tail, between the bottom corners
+		pts.insert(18, p)
 	_shape(pts, CARD)
 	var band := Rect2(r.position, Vector2(r.size.x, 78))
-	draw_rect(band, Palette.COLORS["blue"].lerp(Color.WHITE, 0.25))
+	Look.gradient(get_canvas_item(), band, 18, Look.BLUE.lightened(0.18), Look.BLUE)
 	draw_line(Vector2(band.position.x, band.end.y), band.end, INK, LINE * 0.7)
 	_outline(pts)
-	_words(who.to_upper(), Fonts.typed(), band.grow_individual(-16, -20, -16, -4), 40, INK, 1)
-	_words("“%s”" % big, Fonts.hand(), Rect2(30, 110, 352, 178), 84, INK, 3)
+	_words(who.to_upper(), Fonts.bold(), band.grow_individual(-16, -20, -16, -4), 42, Color.WHITE, 1)
+	_words("“%s”" % big, Fonts.bold(), Rect2(30, 110, 352, 178), 84, INK, 3)
 	_words(fact, Fonts.hand(), Rect2(30, 296, 352, 90), 42, PaperKit.STAMP_RED)
 
 
@@ -262,8 +283,8 @@ func _bag() -> void:
 	_picture(Rect2(30, 74, 352, 246))
 	draw_colored_polygon(PackedVector2Array([Vector2(40, 84), Vector2(92, 84), Vector2(56, 300), Vector2(40, 300)]), Color(1, 1, 1, 0.45))
 	draw_colored_polygon(PackedVector2Array([Vector2(106, 84), Vector2(118, 84), Vector2(82, 300), Vector2(70, 300)]), Color(1, 1, 1, 0.45))
-	draw_rect(Rect2(r.position, Vector2(r.size.x, 40)), PaperKit.STAMP_RED)  # the seal
-	_words("EVIDENCE", Fonts.typed(), Rect2(110, 15, 192, 36), 30, Color.WHITE, 1)
+	Look.gradient(get_canvas_item(), Rect2(r.position, Vector2(r.size.x, 42)), 18, Look.RED.lightened(0.1), Look.RED.darkened(0.08))  # the seal
+	_words("EVIDENCE", Fonts.bold(), Rect2(110, 15, 192, 36), 30, Color.WHITE, 1)
 	draw_line(Vector2(r.position.x, 54), Vector2(r.end.x, 54), Color(0.35, 0.55, 0.70), 4.0)
 	_outline(pts)
 	_label(Rect2(26, 322, 360, 126))
@@ -271,9 +292,9 @@ func _bag() -> void:
 
 ## A white label with the big words and the fact, stuck onto a piece.
 func _label(r: Rect2) -> void:
-	draw_rect(r, CARD)
-	_outline(_rect(r), LINE * 0.7)
-	_words(big, Fonts.typed(), Rect2(r.position + Vector2(10, 6), Vector2(r.size.x - 20, r.size.y * 0.54)), 60, INK, 2 if big.length() > 15 else 1)
+	_tint(_rect(r, 12), CARD, 0.04)
+	_outline(_rect(r, 12), LINE * 0.7)
+	_words(big, Fonts.bold(), Rect2(r.position + Vector2(10, 6), Vector2(r.size.x - 20, r.size.y * 0.54)), 60, INK, 2 if big.length() > 15 else 1)
 	_words(fact, Fonts.hand(), Rect2(r.position + Vector2(10, r.size.y * 0.58), Vector2(r.size.x - 20, r.size.y * 0.38)), 38, PaperKit.STAMP_RED, 1)
 
 
@@ -296,13 +317,13 @@ func _fingerprint() -> void:
 
 ## A polaroid.
 func _photo() -> void:
-	_shape(_rect(BOX), Color(0.995, 0.99, 0.97))
+	_shape(_rect(BOX), Color(0.99, 0.975, 0.94))
 	var pic := Rect2(34, 32, 344, 270)
-	draw_rect(pic, Color(0.46, 0.60, 0.62))
-	draw_rect(Rect2(pic.position + Vector2(0, 196), Vector2(pic.size.x, 74)), Color(0.36, 0.48, 0.50))
+	Look.gradient(get_canvas_item(), pic, 12, Color(0.80, 0.68, 0.56), Color(0.52, 0.40, 0.36))
+	Look.gradient(get_canvas_item(), Rect2(pic.position + Vector2(0, 196), Vector2(pic.size.x, 74)), 12, Color(0.50, 0.34, 0.26), Color(0.62, 0.42, 0.30))
 	_picture(pic.grow(-8))
-	_outline(_rect(pic), LINE * 0.7)
-	_words(big, Fonts.hand(), Rect2(30, 308, 352, 84), 72, INK, 2 if big.length() > 15 else 1)
+	_outline(_rect(pic, 12), LINE * 0.7)
+	_words(big, Fonts.bold(), Rect2(30, 308, 352, 84), 72, INK, 2 if big.length() > 15 else 1)
 	_words(fact, Fonts.hand(), Rect2(30, 392, 352, 56), 40, PaperKit.STAMP_RED, 1)
 
 
@@ -324,7 +345,7 @@ func _news() -> void:
 	draw_line(Vector2(36, 74), Vector2(376, 74), INK, 4.0)
 	_words(big, Fonts.headline(), Rect2(36, 80, 340, 196), 92, INK, 3)
 	draw_line(Vector2(36, 284), Vector2(376, 284), INK, 2.0)
-	_words(fact, Fonts.typed(), Rect2(36, 290, 340, 88), 40, PaperKit.STAMP_RED)
+	_words(fact, Fonts.bold(), Rect2(36, 290, 340, 88), 40, PaperKit.STAMP_RED)
 	for i: int in 4:  # the small print nobody reads
 		for col: int in 2:
 			draw_rect(Rect2(40 + col * 174, 388 + i * 14, [158, 146, 158, 104][(i + col) % 4], 6), Color(INK, 0.28))
@@ -343,9 +364,9 @@ func _slip() -> void:
 	for i: int in 3:
 		draw_rect(Rect2(l + 30, 48 + i * 18, [188, 244, 140][i], 8), Color(INK, 0.28))
 	_dashes(112)
-	_words(big, Fonts.typed(), Rect2(l + 14, 120, r - l - 28, 148), 80, INK, 3)
+	_words(big, Fonts.bold(), Rect2(l + 14, 120, r - l - 28, 148), 80, INK, 3)
 	_dashes(278)
-	_words(fact, Fonts.typed(), Rect2(l + 14, 284, r - l - 28, 92), 40, PaperKit.STAMP_RED)
+	_words(fact, Fonts.bold(), Rect2(l + 14, 284, r - l - 28, 92), 40, PaperKit.STAMP_RED)
 	var x := l + 34
 	var i := 0
 	while x < r - 36:  # barcode
@@ -378,7 +399,7 @@ func _map() -> void:
 		draw_polyline(PackedVector2Array(road), Color(0.98, 0.95, 0.80), 17.0, true)
 	for at: Vector2 in [Vector2(52, 236), Vector2(238, 62), Vector2(326, 64), Vector2(330, 280)]:
 		var h := Rect2(at, Vector2(44, 34))
-		draw_rect(h, Palette.COLORS["coral"])
+		_tint(_rect(h), Palette.COLORS["coral"])
 		_outline(_rect(h), 4.0)
 	for s: float in [-1.0, 1.0]:
 		draw_line(Vector2(300 - 38, 172 - 38 * s), Vector2(300 + 38, 172 + 38 * s), INK, 24.0, true)
@@ -393,24 +414,24 @@ func _theory() -> void:
 	var pink := Color(0.98, 0.62, 0.66)
 	_shape(pts, pink)
 	draw_colored_polygon(PackedVector2Array([Vector2(BOX.end.x, BOX.end.y - 54), Vector2(BOX.end.x - 54, BOX.end.y), Vector2(BOX.end.x - 54, BOX.end.y - 54)]), pink.darkened(0.2))
-	_words("THEORY", Fonts.typed(), Rect2(34, 40, 344, 60), 54, INK, 1)
+	_words("THEORY", Fonts.bold(), Rect2(34, 40, 344, 60), 54, INK, 1)
 	draw_line(Vector2(44, 104), Vector2(368, 104), INK, 4.0)
-	_words(big, Fonts.hand(), Rect2(34, 112, 344, 286), 84, INK, 5)
+	_words(big, Fonts.bold(), Rect2(34, 112, 344, 286), 84, INK, 5)
 
 
 ## A booking photo: height lines, a face, and the name on a board.
 func _mugshot() -> void:
 	var pts := _rect(BOX)
-	_shape(pts, Color(0.70, 0.79, 0.82))
+	_shape(pts, Color(0.74, 0.77, 0.80))
 	for i: int in 6:
 		var y := 40.0 + i * 50.0
 		draw_line(Vector2(BOX.position.x, y), Vector2(BOX.end.x, y), Color(1, 1, 1, 0.75), 6.0 if i % 2 == 0 else 3.0)
 	_face(Vector2(206, 176))
 	_outline(pts)
 	var sign := Rect2(40, 330, 332, 116)
-	draw_rect(sign, INK)
-	draw_rect(sign.grow(-7), Color(0.98, 0.98, 0.95), false, 3.0)
-	_words(big.to_upper(), Fonts.typed(), Rect2(52, 338, 308, 64), 56, Color.WHITE, 1)
+	draw_style_box(RetroScreen.box(INK, INK, 0, 14), sign)
+	draw_style_box(RetroScreen.box(Color.TRANSPARENT, Look.TAG, 3, 9), sign.grow(-7))
+	_words(big.to_upper(), Fonts.bold(), Rect2(52, 338, 308, 64), 56, Color.WHITE, 1)
 	_words(fact, Fonts.hand(), Rect2(52, 398, 308, 42), 38, Color(1.0, 0.84, 0.35), 1)
 
 
@@ -420,7 +441,7 @@ func _face(c: Vector2) -> void:
 	var hair := str(mug.get("hair", "short"))
 	var top := Palette.COLORS.get(mug.get("top"), Palette.COLORS["steel"]) as Color
 	var part := func(p: PackedVector2Array, col: Color) -> void:
-		draw_colored_polygon(p, col)
+		_tint(p, col, 0.12)
 		_outline(p, 5.0)
 	if hair in ["bob", "long"]:  # behind the head
 		var low := 74.0 if hair == "bob" else 150.0

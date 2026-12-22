@@ -24,6 +24,7 @@ var _layout: LayoutTest
 var _p29: P29Test
 var _p19: P19Test
 var _p20: P20Test
+var _p30: P30Test
 
 
 func _ready() -> void:
@@ -52,6 +53,9 @@ func _ready() -> void:
 	_p20 = P20Test.new()
 	_p20.name = "P20"
 	add_child(_p20)
+	_p30 = P30Test.new()
+	_p30.name = "P30"
+	add_child(_p30)
 	if args.has("screenshot"):
 		_screenshot.call_deferred(str(args["screenshot"]), args)
 	active = args.has("autotest")
@@ -895,6 +899,10 @@ func _screenshot(prefix: String, args: Dictionary) -> void:
 		await _wait(0.2)
 	var p := Player.find(get_tree(), me)
 	await _wait(1.0)
+	if args.has("style_shots"):
+		await _p30.shots(prefix, _snap)
+		get_tree().quit()
+		return
 	# Shot 1: spawn view over the shoulder toward the island and board.
 	await _snap(prefix + "_1.png")
 	# Shot 2: walk toward the board.

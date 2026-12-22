@@ -31,6 +31,7 @@ func _ready() -> void:
 	_prompt = _make_label(root, 26, Control.PRESET_CENTER)
 	UiKit.place(_prompt, Vector2(0.5, 0.5), Vector2(-300, 40), Vector2(600, 40))
 	_prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	Look.pill(_prompt)
 
 	_roster = UiKit.vbox(root, 0)
 	_roster.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -38,7 +39,7 @@ func _ready() -> void:
 	_state = _make_label(root, 20, Control.PRESET_TOP_RIGHT)
 	UiKit.place(_state, Vector2(1, 0), Vector2(-280, 12), Vector2(264, 30))
 	_state.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	_hint = _make_label(root, 16, Control.PRESET_BOTTOM_LEFT)
+	_hint = _make_label(root, 18, Control.PRESET_BOTTOM_LEFT)
 	UiKit.place(_hint, Vector2(0, 1), Vector2(16, -36), Vector2(1200, 24))
 	_hint.text = "E interact · LMB throw · Q place/drop · Tab ping · C quick call · Enter chat · M mute · Esc menu and all keys"
 	_hint.modulate = Color(1, 1, 1, 0.7)
@@ -73,8 +74,9 @@ func _make_label(parent: Control, size: int, preset: Control.LayoutPreset) -> La
 	var l := Label.new()
 	l.set_anchors_and_offsets_preset(preset)
 	l.add_theme_font_size_override("font_size", size)
-	l.add_theme_color_override("font_outline_color", Color.BLACK)
-	l.add_theme_constant_override("outline_size", 6)
+	l.add_theme_font_override("font", Fonts.bold() if size >= 24 else Fonts.hand())
+	l.add_theme_color_override("font_outline_color", Look.INK)
+	l.add_theme_constant_override("outline_size", 7)
 	parent.add_child(l)
 	return l
 
@@ -182,6 +184,7 @@ func _connection_lines() -> PackedStringArray:
 
 func set_prompt(text: String) -> void:
 	_prompt.text = text
+	Look.hug(_prompt, Vector2(0.5, 0.5), 40.0)
 
 
 func _refresh_roster() -> void:
@@ -277,7 +280,7 @@ func _build_pause(root: Control) -> void:
 	over.layer = 20
 	add_child(over)
 	_shade = ColorRect.new()
-	_shade.color = Color(0, 0, 0, 0.55)
+	_shade.color = Color(0.10, 0.06, 0.04, 0.55)
 	_shade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_shade.visible = false
 	over.add_child(_shade)

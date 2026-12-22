@@ -198,7 +198,10 @@ class Bubble:
 
 	func _draw() -> void:
 		var r := Rect2(26, 4, size.x - 38, size.y - 20)
-		_shape(PackedVector2Array([r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y), Vector2(r.position.x, 118), Vector2(0, 96), Vector2(r.position.x, 74)]), CARD)
+		var pts := BoardPiece._rect(r)
+		for y: float in [118.0, 96.0, 74.0]:  # the tail, after the bottom left corner
+			pts.append(Vector2(0.0 if y == 96.0 else r.position.x, y))
+		_shape(pts, CARD)
 
 
 ## Pressure from calm to lawyer, with the sweet spot where they crack in between.
@@ -214,10 +217,10 @@ class Stress:
 	func _draw() -> void:
 		var bar := Rect2(0, 0, size.x, 22)
 		var at := bar.size.x * crack / lawyer
-		draw_rect(bar, Palette.COLORS["mint"])
-		draw_rect(Rect2(at, 0, bar.size.x - at, 22), Palette.COLORS["mustard"])
-		draw_rect(Rect2(bar.size.x - 14, 0, 14, 22), Palette.COLORS["red"])
-		draw_rect(bar, BoardPiece.INK, false, 4.0)
+		draw_style_box(RetroScreen.box(Palette.COLORS["mint"], Look.INK, 0, 8), bar)
+		draw_rect(Rect2(at, 0, bar.size.x - at - 14, 22), Look.GOLD)
+		draw_style_box(RetroScreen.box(Look.RED, Look.INK, 0, 6), Rect2(bar.size.x - 16, 0, 16, 22))
+		draw_style_box(RetroScreen.box(Color.TRANSPARENT, Look.INK, 4, 8), bar)
 		var x := clampf(bar.size.x * stress / lawyer, 8.0, bar.size.x - 8.0)
 		draw_colored_polygon(PackedVector2Array([Vector2(x, 14), Vector2(x - 11, -8), Vector2(x + 11, -8)]), BoardPiece.INK)
 		draw_string(Fonts.hand(), Vector2(at + 4, 44), "cracks", HORIZONTAL_ALIGNMENT_LEFT, -1, 20, PaperKit.PENCIL)

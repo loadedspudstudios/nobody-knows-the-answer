@@ -54,6 +54,7 @@ func _ready() -> void:
 	_panel.visible = false
 	add_child(_panel)
 	UiKit.fit(_panel, RetroScreen.DESIGN)
+	UiKit.backdrop(_panel)
 	_panel.closed.connect(close)
 	var inv := _inv()
 	inv.paper_changed.connect(_refresh_paper)
@@ -170,13 +171,13 @@ func _show_tool(tool: String, keep_dig: String = "") -> void:
 	for c: Node in _list.get_children():
 		c.queue_free()
 	if tool == "inbox" or tool == "compose":
-		UiKit.label("Leads point at something that can change the board. Request slips are questions from teammates." if tool == "inbox" else "Ask another station a question. Works without a microphone.", 16, UiKit.INK, _list)
+		UiKit.label("Leads point at something that can change the board. Request slips are questions from teammates." if tool == "inbox" else "Ask another station a question. Works without a microphone.", 19, UiKit.INK, _list)
 	elif tool == "theory" or tool == "accusation":
-		UiKit.label("Pick one answer in each row, then hold the button. Everyone sees FINAL ANSWER? while you hold." if tool == "accusation" else "Write a theory. Theory cards print free.", 16, UiKit.INK, _list)
+		UiKit.label("Pick one answer in each row, then hold the button. Everyone sees FINAL ANSWER? while you hold." if tool == "accusation" else "Write a theory. Theory cards print free.", 19, UiKit.INK, _list)
 	else:
 		var items := _items(tool)
 		if items.is_empty():
-			UiKit.label("Nothing in this tool for this case.", 16, UiKit.INK, _list)
+			UiKit.label("Nothing in this tool for this case.", 19, UiKit.INK, _list)
 		for e: Dictionary in items:
 			var b := RetroScreen.card(_list, str(e.get("model", "")), str(e["kind"]), str(e["title"]), _card_note(e))
 			b.set_meta("id", e["id"])
@@ -255,16 +256,16 @@ func _refresh_viewer() -> void:
 		if e["id"] == _item["id"]:
 			_item = e
 	_last_item = _item
-	UiKit.label(str(_item["title"]), 24, UiKit.INK, _viewer)
+	UiKit.label(str(_item["title"]), 28, UiKit.INK, _viewer)
 	if _item.has("timestamp"):
-		UiKit.label("Time: %s" % _item["timestamp"], 16, Color(0.6, 0.2, 0.2), _viewer)
+		UiKit.label("Time: %s" % _item["timestamp"], 19, Color(0.6, 0.2, 0.2), _viewer)
 	var logs := _tool in ["comms_logs", "money_records", "access_logs"]
 	var into: Control = _viewer
-	var wide := 700.0
+	var wide := 762.0
 	if logs:
 		_search_box()
 		into = RetroScreen.terminal(_viewer)
-		wide = 660.0
+		wide = 722.0
 	elif EvidenceView.has_model(str(_item.get("model", ""))):
 		_exam_mat(str(_item["model"]), 214)
 	else:
@@ -273,12 +274,12 @@ func _refresh_viewer() -> void:
 		pic.custom_minimum_size = Vector2(190, 184)
 		into.add_child(pic)
 		PaperKit.photo(pic, Vector2(6, 8), Vector2(172, 160), -2.0, null, str(_item["kind"]))
-		wide = 480.0
+		wide = 560.0
 	var text := RichTextLabel.new()
 	text.bbcode_enabled = true
 	text.fit_content = true
 	text.add_theme_color_override("default_color", RetroScreen.PHOSPHOR if logs else UiKit.INK)
-	text.add_theme_font_size_override("normal_font_size", [18, 24, 30][_zoom] + (4 if logs else 0))
+	text.add_theme_font_size_override("normal_font_size", [21, 26, 32][_zoom] + (3 if logs else 0))
 	if logs:
 		text.add_theme_font_override("normal_font", Fonts.terminal())
 	text.text = _highlight(str(_item["body"]), _search)
@@ -298,14 +299,14 @@ func _refresh_viewer() -> void:
 	if board:
 		var iid := board.find_eid(str(_item["id"]))
 		if iid == "":
-			UiKit.label("Not on the board yet.", 15, Color(0.45, 0.45, 0.45), row)
+			UiKit.label("Not on the board yet.", 18, Color(0.45, 0.45, 0.45), row)
 		else:
 			var it: Dictionary = board.items[iid]
 			_btn("📌 Find on board", func() -> void:
 				board.highlight(iid)
 				close(), row)
 			var info := "On the board, pinned by %s" % str(it.get("nm", "?"))
-			UiKit.label(info, 15, Color(0.3, 0.3, 0.35), row)
+			UiKit.label(info, 18, Color(0.3, 0.3, 0.35), row)
 	_text_size_row(row)
 
 
@@ -329,7 +330,7 @@ func _highlight(body: String, term: String) -> String:
 
 func _search_box() -> void:
 	var row := UiKit.hbox(_viewer, 8)
-	UiKit.label("Search:", 16, UiKit.INK, row)
+	UiKit.label("Search:", 19, UiKit.INK, row)
 	var edit := LineEdit.new()
 	edit.text = _search
 	edit.placeholder_text = "badge number, time, name…"
@@ -345,9 +346,9 @@ func _search_box() -> void:
 
 ## P29-05: the real thing, on the exam mat.
 func _exam_mat(model: String, height: float = 262.0) -> EvidenceView:
-	var v := EvidenceView.make(model, Vector2(700, height))
+	var v := EvidenceView.make(model, Vector2(762, height))
 	_viewer.add_child(v)
-	UiKit.label("Drag to turn it. Scroll to zoom.", 14, RetroScreen.MUTED, _viewer)
+	UiKit.label("Drag to turn it. Scroll to zoom.", 17, RetroScreen.MUTED, _viewer)
 	return v
 
 
@@ -355,7 +356,7 @@ func _text_size_row(row: HBoxContainer) -> void:
 	var gap := Control.new()
 	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(gap)
-	UiKit.label("Text size", 14, RetroScreen.MUTED, row)
+	UiKit.label("Text size", 17, RetroScreen.MUTED, row)
 	for z: int in 3:
 		var b := _btn("A", func() -> void:
 			_zoom = z
@@ -371,7 +372,7 @@ func _btn(text: String, cb: Callable, parent: Control, green: bool = false) -> B
 
 
 func _compare_row() -> void:
-	UiKit.label("Compare against the suspect print cards:", 16, UiKit.INK, _viewer)
+	UiKit.label("Compare against the suspect print cards:", 19, UiKit.INK, _viewer)
 	var row := UiKit.hbox(_viewer, 8)
 	var results: Dictionary = _inv().compares.get(_item["id"], {})
 	for i: int in _inv().suspects.size():
@@ -418,11 +419,11 @@ func _process(_delta: float) -> void:
 func _view_theory() -> void:
 	UiKit.label("Theory card", 26, UiKit.INK, _viewer)
 	var edit := TextEdit.new()
-	edit.custom_minimum_size = Vector2(700, 160)
+	edit.custom_minimum_size = Vector2(762, 160)
 	edit.placeholder_text = "e.g. Marty came back at 23:10 with the dolly."
 	edit.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
 	_viewer.add_child(edit)
-	UiKit.label("Up to %d characters. Pin it on the board and argue about it." % Investigation.MAX_THEORY_CHARS, 14, UiKit.INK, _viewer)
+	UiKit.label("Up to %d characters. Pin it on the board and argue about it." % Investigation.MAX_THEORY_CHARS, 17, UiKit.INK, _viewer)
 	_btn("Print theory card (free)", func() -> void:
 		if edit.text.strip_edges() != "":
 			_inv().request_theory.rpc_id(1, edit.text.left(Investigation.MAX_THEORY_CHARS))
@@ -439,7 +440,7 @@ func _view_accusation() -> void:
 	if inv.accusation_options.is_empty():
 		UiKit.label("Only the Lead Investigator can file the accusation.", 18, UiKit.INK, _viewer)
 		return
-	UiKit.label("One shot. Who, How AND Why must all be right.", 17, Color(0.6, 0.2, 0.2), top)
+	UiKit.label("One shot. Who, How AND Why must all be right.", 20, Color(0.6, 0.2, 0.2), top)
 	var board := get_tree().get_first_node_in_group("board") as InvestigationBoard
 	for field: String in ["who", "how", "why"]:
 		var head := UiKit.hbox(_viewer, 14)
@@ -448,9 +449,9 @@ func _view_accusation() -> void:
 		if board:
 			var pinned := board.slot_contents(field)
 			var memo := "Your board's %s slot: %s" % [field.to_upper(), "; ".join(pinned).left(150) if not pinned.is_empty() else "(empty)"]
-			var ml := UiKit.label(memo, 14, Color(0.4, 0.4, 0.45), head)
+			var ml := UiKit.label(memo, 17, Color(0.4, 0.4, 0.45), head)
 			ml.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			ml.custom_minimum_size = Vector2(540, 0)
+			ml.custom_minimum_size = Vector2(600, 0)
 		var row := UiKit.hbox(_viewer, 8)
 		var group := ButtonGroup.new()
 		for pair: Array in inv.accusation_options[field]:
@@ -459,7 +460,7 @@ func _view_accusation() -> void:
 			b.toggle_mode = true
 			b.button_group = group
 			b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			b.custom_minimum_size = Vector2(228, 52)
+			b.custom_minimum_size = Vector2(248, 56)
 			b.tooltip_text = pair[1]
 			b.button_pressed = _picks.get(field, "") == pair[0]
 			b.pressed.connect(func() -> void:
@@ -504,7 +505,7 @@ func _view_dig() -> void:
 	var locked := _dig_lock_left() > 0.0
 	UiKit.label(str(g["title"]), 26, UiKit.INK, _viewer)
 	if str(g.get("prompt", "")) != "":
-		UiKit.label(str(g["prompt"]), 17, Color(0.3, 0.3, 0.35), _viewer)
+		UiKit.label(str(g["prompt"]), 20, Color(0.3, 0.3, 0.35), _viewer)
 	var usable := func(i: int) -> bool:
 		return not done and not locked and (g.get("repeat", false) or not replies.has(i))
 	match str(g["action"]):
@@ -526,8 +527,8 @@ func _view_dig() -> void:
 		var keys: Array = replies.keys()
 		keys.sort()
 		for i: int in keys:
-			var note := UiKit.label("• %s\n   %s" % [g["options"][i]["label"], replies[i]], 17, UiKit.INK, _viewer)
-			note.custom_minimum_size = Vector2(700, 0)
+			var note := UiKit.label("• %s\n   %s" % [g["options"][i]["label"], replies[i]], 20, UiKit.INK, _viewer)
+			note.custom_minimum_size = Vector2(762, 0)
 
 
 func _dig_buttons(g: Dictionary, usable: Callable) -> void:
@@ -536,7 +537,7 @@ func _dig_buttons(g: Dictionary, usable: Callable) -> void:
 		var b := Button.new()
 		b.text = "%s: %s" % [verb, g["options"][i]["label"]]
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		b.custom_minimum_size = Vector2(620, 44)
+		b.custom_minimum_size = Vector2(680, 46)
 		b.disabled = not usable.call(i)
 		b.pressed.connect(_pick.bind(i))
 		_viewer.add_child(b)
@@ -559,7 +560,7 @@ func _dig_photo(g: Dictionary, usable: Callable) -> void:
 	var enh: Dictionary = _enhance.get(g["id"], {})
 	var photo := ColorRect.new()
 	photo.color = Color(0.72, 0.77, 0.82)
-	photo.custom_minimum_size = Vector2(700, 270)
+	photo.custom_minimum_size = Vector2(762, 270)
 	photo.mouse_filter = Control.MOUSE_FILTER_PASS
 	_viewer.add_child(photo)
 	var still := StillFrame.new()
@@ -575,7 +576,7 @@ func _dig_photo(g: Dictionary, usable: Callable) -> void:
 		if chosen:
 			b.text = "▣ %s  (x%d)" % [o["label"], int(pow(2, int(enh.get("step", 0))))]
 		b.disabled = not usable.call(i)
-		b.position = Vector2(float(pos[0]) * 700.0 - 95.0, float(pos[1]) * 270.0 - 18.0)
+		b.position = Vector2(float(pos[0]) * 762.0 - 95.0, float(pos[1]) * 270.0 - 18.0)
 		b.size = Vector2(190, 36)
 		b.clip_text = true
 		b.tooltip_text = str(o["label"])
@@ -599,7 +600,7 @@ func _dig_photo(g: Dictionary, usable: Callable) -> void:
 		eb.custom_minimum_size = Vector2(260, 48)
 		eb.disabled = not usable.call(int(enh["index"]))
 	elif g["action"] == "enhance":
-		UiKit.label("Pick a region on the photo first.", 16, Color(0.3, 0.3, 0.35), _viewer)
+		UiKit.label("Pick a region on the photo first.", 19, Color(0.3, 0.3, 0.35), _viewer)
 
 
 func _dig_lift(g: Dictionary, usable: Callable) -> void:
@@ -608,14 +609,14 @@ func _dig_lift(g: Dictionary, usable: Callable) -> void:
 	var known := dust >= 1.0 or not (_inv().dig_state.get(g["id"], {}).get("replies", {}) as Dictionary).is_empty()
 	if known:  # the card comes off the surface once it is dusted
 		_exam_mat("PROP_EvPrintCard", 150)
-		UiKit.label("Dusted. Pick the best lift:", 17, UiKit.INK, _viewer)
+		UiKit.label("Dusted. Pick the best lift:", 20, UiKit.INK, _viewer)
 		_dig_buttons(g, usable)
 		return
 	if EvidenceView.has_model(str(g.get("model", ""))):
 		_exam_mat(str(g["model"]), 210)
 	var pad := ColorRect.new()
 	pad.color = Color(0.25, 0.25, 0.28).lerp(Color(0.8, 0.8, 0.82), dust)
-	pad.custom_minimum_size = Vector2(700, 96)
+	pad.custom_minimum_size = Vector2(762, 96)
 	pad.mouse_filter = Control.MOUSE_FILTER_STOP
 	_viewer.add_child(pad)
 	var cap := UiKit.label("Hold the mouse button and brush here to dust the surface: %d%%" % int(dust * 100), 18, Color(0.95, 0.95, 0.95) if dust < 0.5 else UiKit.INK, pad)
@@ -653,31 +654,31 @@ func _view_inbox() -> void:
 	var l := _leads()
 	if l == null:
 		return
-	UiKit.label("REQUEST SLIPS", 24, UiKit.INK, _viewer)
+	UiKit.label("REQUEST SLIPS", 28, UiKit.INK, _viewer)
 	if l.my_slips.is_empty():
-		UiKit.label("No slips waiting.", 16, Color(0.35, 0.35, 0.4), _viewer)
+		UiKit.label("No slips waiting.", 19, Color(0.35, 0.35, 0.4), _viewer)
 	for s: Dictionary in l.my_slips:
 		var card := UiKit.panel(Color(1.0, 0.97, 0.85), UiKit.INK, 2)
 		_viewer.add_child(card)
 		var v := UiKit.vbox(card, 6)
-		UiKit.label("To the %s, from %s (%s)" % [Roles.NAMES[s["to_role"]], s["from"], s["from_role"]], 15, Color(0.4, 0.4, 0.45), v)
-		UiKit.label("%s  Subject: %s" % [Leads.KINDS[int(s["kind"])], s["subject"]], 19, UiKit.INK, v).custom_minimum_size = Vector2(660, 0)
+		UiKit.label("To the %s, from %s (%s)" % [Roles.NAMES[s["to_role"]], s["from"], s["from_role"]], 18, Color(0.4, 0.4, 0.45), v)
+		UiKit.label("%s  Subject: %s" % [Leads.KINDS[int(s["kind"])], s["subject"]], 19, UiKit.INK, v).custom_minimum_size = Vector2(722, 0)
 		var row := UiKit.hbox(v, 8)
 		var sid: String = s["id"]
 		var answer: Dictionary = _last_item if not _last_item.is_empty() and _last_item.get("role", "") == s["to_role"] else {}
 		if answer.is_empty():
-			UiKit.label("(Open the item you want to send in your tools, then come back to print it.)", 14, Color(0.35, 0.35, 0.4), v)
+			UiKit.label("(Open the item you want to send in your tools, then come back to print it.)", 17, Color(0.35, 0.35, 0.4), v)
 		else:
 			var eid: String = answer["id"]
 			var pb := _btn("Print '%s' (1 sheet)" % str(answer["title"]).left(28), func() -> void: l.request_answer.rpc_id(1, sid, eid), row)
 			pb.disabled = int(_inv().paper.get(s["to_role"], 0)) <= 0
 		_btn("Tick: nothing here (free)", func() -> void: l.request_answer.rpc_id(1, sid, ""), row)
-	UiKit.label("LEADS", 24, UiKit.INK, _viewer)
+	UiKit.label("LEADS", 28, UiKit.INK, _viewer)
 	if l.my_leads.is_empty():
-		UiKit.label("No leads right now. If you run out of things to do, one turns up here.", 16, Color(0.35, 0.35, 0.4), _viewer)
+		UiKit.label("No leads right now. If you run out of things to do, one turns up here.", 19, Color(0.35, 0.35, 0.4), _viewer)
 	for ld: Dictionary in l.my_leads:
 		var row := UiKit.hbox(_viewer, 8)
-		var t := UiKit.label("• " + str(ld["text"]), 17, UiKit.INK, row)
+		var t := UiKit.label("• " + str(ld["text"]), 20, UiKit.INK, row)
 		t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		t.custom_minimum_size = Vector2(500, 0)
 		var lid: String = ld["id"]
@@ -714,10 +715,10 @@ func _view_compose() -> void:
 	var l := _leads()
 	if l == null:
 		return
-	UiKit.label("REQUEST SLIP", 24, UiKit.INK, _viewer)
+	UiKit.label("REQUEST SLIP", 28, UiKit.INK, _viewer)
 	var targets := l.slip_targets(multiplayer.get_unique_id())
 	if targets.is_empty():
-		UiKit.label("Nobody else holds a station right now.", 16, UiKit.INK, _viewer)
+		UiKit.label("Nobody else holds a station right now.", 19, UiKit.INK, _viewer)
 		return
 	UiKit.label("To which station?", 18, UiKit.INK, _viewer)
 	var r1 := UiKit.hbox(_viewer, 8)
@@ -737,7 +738,7 @@ func _view_compose() -> void:
 	var r3 := UiKit.hbox(_viewer, 8)
 	var subjects := l.subject_options(use_board)
 	if subjects.is_empty():
-		UiKit.label("Nothing pinned on the board yet.", 15, Color(0.35, 0.35, 0.4), r3)
+		UiKit.label("Nothing pinned on the board yet.", 18, Color(0.35, 0.35, 0.4), r3)
 	for pair: Array in subjects:
 		_choice(r3, str(pair[1]).left(26), _compose.get("subject", "") == pair[0], func() -> void: _compose["subject"] = pair[0])
 	var ready: bool = _compose.get("to", "") in targets and int(_compose.get("kind", -1)) >= 0 and _compose.get("subject", "") != ""

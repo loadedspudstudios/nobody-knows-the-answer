@@ -65,28 +65,18 @@ func _ready() -> void:
 func _floor() -> StandardMaterial3D:
 	## Warm cream and mint diner tiles, so the room feels like the opposite of an interrogation.
 	if _break_floor == null:
-		var img := Image.create(2, 2, false, Image.FORMAT_RGB8)
-		for i: int in 4:
-			img.set_pixel(i % 2, i / 2, Color(0.72, 0.68, 0.6) if i in [0, 3] else Color(0.5, 0.62, 0.58))
-		_break_floor = SideRoom.floor_material().duplicate() as StandardMaterial3D
-		_break_floor.albedo_texture = ImageTexture.create_from_image(img)
+		_break_floor = StandardMaterial3D.new()
+		Palette.surface(_break_floor, "tile", 1.0)
+		Toon.toonify(_break_floor)
 	return _break_floor
 
 
 func _build_lights() -> void:
-	var pm := StandardMaterial3D.new()
-	pm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	pm.albedo_color = Color(1.0, 0.95, 0.85)
-	pm.emission_enabled = true
-	pm.emission = Color(1.0, 0.92, 0.78)
-	pm.emission_energy_multiplier = 1.4
 	for z: float in [-9.2, -5.2, -1.2]:
 		for x: float in [2.8, 7.6]:
-			var panel := _mesh(Vector3(1.2, 0.03, 0.6), Vector3(x, H - 0.012, z), pm)
-			panel.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			dressing.add_child(panel)
+			dressing.add_child((get_tree().get_first_node_in_group("office")).call("pendant", Vector3(x, H - 0.55, z)))
 	for spot: Array in [[Vector3(5.2, 2.2, -5.4), 1.0, 7.5, Color(1.0, 0.84, 0.62)], [Vector3(5.5, 2.4, 0.4), 0.7, 7.0, Color(1.0, 0.88, 0.7)],
-			[Vector3(7.5, 2.4, -10.0), 0.7, 6.0, Color(1.0, 0.88, 0.7)], [Vector3(2.0, 2.4, -9.0), 0.4, 7.0, Color(0.75, 0.8, 1.0)]]:
+			[Vector3(7.5, 2.4, -10.0), 0.7, 6.0, Color(1.0, 0.88, 0.7)], [Vector3(2.0, 2.4, -9.0), 0.4, 7.0, Color(1.0, 0.9, 0.8)]]:
 		var o := OmniLight3D.new()
 		o.position = spot[0]
 		o.light_energy = spot[1]

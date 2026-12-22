@@ -12,8 +12,9 @@
   then `python3 tools/model_pipeline.py PROP_Name` (optimize, validate, export .glb, in-game render).
   It must pass validation; show Josh the plan with the review sheet.
 - Evidence, paper, computer screens and the highlight follow docs/07_Evidence_Style.md
-  (use CaseFile, PaperKit, RetroScreen, EvidenceView, Highlight).
-- Visual target: docs/img/concept_art_v1.png. Any feature outside the vertical slice adds its models to
+  (use CaseFile, PaperKit, RetroScreen, EvidenceView, Highlight, Look).
+- Visual target: docs/img/style_target_v2.png, rules in docs/08_Art_Style.md (draw screens with `Look`, recolour with
+  tools/make_textures.py). Any feature outside the vertical slice adds its models to
   docs/04_Art_Remodel_List.md (section B) in the same PR.
 - Run GUT tests and the 4-instance smoke test before opening a PR.
 - One feature per PR, titled with its task id (e.g. "P2-04 Case loader").

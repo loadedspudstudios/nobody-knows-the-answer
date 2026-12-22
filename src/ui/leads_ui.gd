@@ -18,7 +18,7 @@ func _dist() -> Distractions:
 
 func _ready() -> void:
 	layer = 2
-	_panel = UiKit.panel(PaperKit.PAPER, PaperKit.PAPER_EDGE, 2)  # P29-09: a slip of paper in the same hand as the rest
+	_panel = UiKit.panel(PaperKit.PAPER)  # P29-09: a slip of paper in the same hand as the rest
 	_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_panel.visible = false
 	add_child(_panel)

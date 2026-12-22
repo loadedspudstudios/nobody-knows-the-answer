@@ -126,7 +126,7 @@ func _files_fit(ui: Node, d: Director) -> bool:
 		await get_tree().process_frame
 		for i: int in f.page_count():
 			var need := f.page_height(i)
-			if need > CaseFile.PAGE.size.y - 40.0:
+			if need > CaseFile.PAGE.size.y - CaseFile.FOOT:
 				ok = false
 				print("[p29] %s page %d needs %d px" % [id, i + 1, int(need)])
 		f.queue_free()

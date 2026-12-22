@@ -22,6 +22,7 @@ func _ready() -> void:
 	_panel.visible = false
 	add_child(_panel)
 	UiKit.fit(_panel, RetroScreen.DESIGN)
+	UiKit.backdrop(_panel)
 	_panel.set_app("LabRat 98", "C:\\LABRAT\\SAMPLES\\TODAY.SMP")
 	_panel.show_tabs(false)
 	_panel.add_chip("LabRat 98", _keep_chip).button_pressed = true
@@ -105,9 +106,9 @@ func _build() -> void:
 		var chip := PanelContainer.new()
 		chip.add_theme_stylebox_override("panel", RetroScreen.box(RetroScreen.GREEN if past else (RetroScreen.BLUE if now else Color(0.86, 0.85, 0.80)), RetroScreen.LINE, 1, 3, 14, 5))
 		steps.add_child(chip)
-		UiKit.label(("✔ " if past else "") + names[i], 16, Color.WHITE if past or now else RetroScreen.MUTED, chip).autowrap_mode = TextServer.AUTOWRAP_OFF
+		UiKit.label(("✔ " if past else "") + names[i], 18, Color.WHITE if past or now else RetroScreen.MUTED, chip).autowrap_mode = TextServer.AUTOWRAP_OFF
 	if str(v.get("last", "")) != "":
-		UiKit.label(v["last"], 17, Color(0.45, 0.25, 0.2) if v["last"].contains("FOAM") or v["last"].begins_with("No") or v["last"].begins_with("That") else Color(0.2, 0.45, 0.3), info)
+		UiKit.label(v["last"], 19, Color(0.45, 0.25, 0.2) if v["last"].contains("FOAM") or v["last"].begins_with("No") or v["last"].begins_with("That") else Color(0.2, 0.45, 0.3), info)
 	if v.has("prompt"):
 		UiKit.label(v["prompt"], 19, UiKit.INK, root)
 	match str(v["step"]):
@@ -123,7 +124,7 @@ func _build() -> void:
 				if Time.get_ticks_msec() / 1000.0 >= _lock_until:
 					_lab().request_uv.rpc_id(1, i))
 			root.add_child(sweep)
-			UiKit.label("Move the lamp with the mouse. Click a glowing spot to swab it.", 15, Color(0.35, 0.4, 0.5), root)
+			UiKit.label("Move the lamp with the mouse. Click a glowing spot to swab it.", 17, Color(0.35, 0.4, 0.5), root)
 		"reagents":
 			var row := UiKit.hbox(root, 14)
 			var shown := UiKit.label("Order: (pick 3)", 18, UiKit.INK, null)
@@ -149,7 +150,7 @@ func _build() -> void:
 			RetroScreen.print_line(sv, "Match: %.1f%%" % float(v["match"]), 40, Color(0.75, 1.0, 0.8))
 			RetroScreen.print_line(sv, "Subject: %s" % v["readout"], 28)
 			RetroScreen.print_line(sv, "Status: report in your Lab Request tab. Print it to share it.", 22, RetroScreen.PHOSPHOR.darkened(0.15))
-			UiKit.label("One sample per case. The rest of the team only sees 'ANALYZING...' on the monitor until you print.", 15, Color(0.35, 0.4, 0.5), root)
+			UiKit.label("One sample per case. The rest of the team only sees 'ANALYZING...' on the monitor until you print.", 17, Color(0.35, 0.4, 0.5), root)
 	_lock_label = UiKit.label("", 18, Color(0.75, 0.2, 0.15), root)
 
 

@@ -1,20 +1,21 @@
 class_name RetroScreen
 extends Control
-## P29-03: every computer in the agency. A chunky beige CRT fills the view with the office still visible around it,
-## and runs our own early-2000s desktop: blue title bar, browser tabs, an address bar, listing cards and a taskbar.
+## P29-03, P30-03: every computer in the agency. A dark rounded monitor fills the view with the office still visible
+## around it, and runs our own early-2000s desktop: blue title bar, browser tabs, an address bar, listing cards and a taskbar.
 ## Screens put their content in `body`; the theme restyles any plain Button, LineEdit or TextEdit inside.
 
 signal closed
 
 const DESIGN: Vector2 = Vector2(1240, 704)
-const GLASS: Rect2 = Rect2(42, 28, 1156, 620)
-const BLUE: Color = Color(0.13, 0.36, 0.78)
-const BLUE_LIGHT: Color = Color(0.86, 0.92, 0.98)
-const CREAM: Color = Color(0.945, 0.925, 0.86)
-const LINE: Color = Color(0.56, 0.64, 0.76)
-const GREEN: Color = Color(0.40, 0.69, 0.25)
-const INK: Color = Color(0.13, 0.14, 0.19)
-const MUTED: Color = Color(0.42, 0.45, 0.52)
+const GLASS: Rect2 = Rect2(24, 22, 1192, 660)
+const BLUE: Color = Color(0.165, 0.375, 0.760)
+const NAVY: Color = Color(0.140, 0.225, 0.440)  # the taskbar
+const BLUE_LIGHT: Color = Color(0.850, 0.890, 0.950)
+const CREAM: Color = Color(0.965, 0.925, 0.850)
+const LINE: Color = Color(0.700, 0.620, 0.520)
+const GREEN: Color = Look.GREEN
+const INK: Color = Color(0.165, 0.140, 0.150)
+const MUTED: Color = Color(0.430, 0.390, 0.380)
 const PHOSPHOR: Color = Color(0.36, 0.95, 0.55)
 
 static var _theme: Theme
@@ -101,7 +102,7 @@ func add_chip(text: String, cb: Callable) -> Button:
 	b.text = text
 	b.toggle_mode = true
 	b.theme_type_variation = &"ChipButton"
-	b.custom_minimum_size = Vector2(196, 28)
+	b.custom_minimum_size = Vector2(196, 30)
 	b.pressed.connect(cb)
 	chips.add_child(b)
 	return b
@@ -119,14 +120,7 @@ func _process(_delta: float) -> void:
 
 func _bar(parent: Control, color: Color, height: float, side: float = 8.0) -> HBoxContainer:
 	var p := PanelContainer.new()
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = color
-	sb.border_color = color.lightened(0.35)
-	sb.border_width_top = 2
-	sb.content_margin_left = side
-	sb.content_margin_right = side
-	sb.content_margin_top = 3
-	sb.content_margin_bottom = 2
+	var sb := Look.slab(color, 0, 1, side, 3, 0)
 	p.add_theme_stylebox_override("panel", sb)
 	p.custom_minimum_size.y = height
 	parent.add_child(p)
@@ -163,31 +157,31 @@ func _build() -> void:
 	col.set_anchors_preset(Control.PRESET_FULL_RECT)
 	col.add_theme_constant_override("separation", 0)
 	_glass.add_child(col)
-	var head := _bar(col, BLUE, 30)
-	_title = _text(head, 16, Color.WHITE)
+	var head := _bar(col, BLUE, 38, 14)
+	_title = _text(head, 21, Color.WHITE)
 	_spacer(head)
 	var x := Button.new()
 	x.text = "✕"
 	x.theme_type_variation = &"CloseButton"
-	x.custom_minimum_size = Vector2(30, 24)
+	x.custom_minimum_size = Vector2(38, 30)
 	x.pressed.connect(func() -> void: closed.emit())
 	head.add_child(x)
-	tabs = _bar(col, Color(0.68, 0.79, 0.93), 38)
+	tabs = _bar(col, Color(0.690, 0.755, 0.850), 38)
 	_tab_bar = tabs.get_parent() as PanelContainer
 	tabs.add_theme_constant_override("separation", 3)
 	var addr := _bar(col, BLUE_LIGHT, 36)
-	_text(addr, 14, MUTED).text = "Address"
+	_text(addr, 16, MUTED).text = "Address"
 	var field := PanelContainer.new()
 	field.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	field.add_theme_stylebox_override("panel", box(Color.WHITE, LINE, 1, 0, 6, 1))
+	field.add_theme_stylebox_override("panel", box(Color.WHITE, LINE, 2, 5, 10, 0))
 	addr.add_child(field)
-	_address = _text(field, 15, INK)
-	tray = _text(addr, 16, INK)
+	_address = _text(field, 17, INK)
+	tray = _text(addr, 18, INK)
 	body = PanelContainer.new()
 	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	body.add_theme_stylebox_override("panel", box(CREAM, CREAM, 0, 0, 14, 12))
 	col.add_child(body)
-	var bar := _bar(col, BLUE, 34, 0)
+	var bar := _bar(col, NAVY, 38, 5)
 	var off := Button.new()
 	off.text = "  Log off [Esc]  "
 	off.theme_type_variation = &"StartButton"
@@ -197,16 +191,16 @@ func _build() -> void:
 	chips.add_theme_constant_override("separation", 4)
 	bar.add_child(chips)
 	_spacer(bar)
-	_clock = _text(bar, 15, Color.WHITE)
-	_text(bar, 15, Color.WHITE).text = " "
+	_clock = _text(bar, 18, Color.WHITE)
+	_text(bar, 18, Color.WHITE).text = " "
 	_balloon = PanelContainer.new()
 	_balloon.visible = false
-	_balloon.add_theme_stylebox_override("panel", box(Color(1.0, 0.99, 0.86), Color(0.35, 0.35, 0.3), 1, 7, 14, 9))
+	_balloon.add_theme_stylebox_override("panel", Look.slab(Color(1.0, 0.97, 0.84), 3, 11, 16, 11, 6))
 	_balloon.gui_input.connect(func(ev: InputEvent) -> void:  # click it away
 		if ev is InputEventMouseButton and (ev as InputEventMouseButton).pressed:
 			_balloon.hide())
 	_glass.add_child(_balloon)
-	_balloon_text = UiKit.label("", 15, INK, _balloon)
+	_balloon_text = UiKit.label("", 18, INK, _balloon)
 	_balloon_text.custom_minimum_size.x = 330
 	_balloon_text.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var glare := Glare.new()
@@ -215,49 +209,19 @@ func _build() -> void:
 	_glass.add_child(glare)
 
 
-## The CRT case: beige plastic, a deep lip, a badge, buttons, a power light and somebody's duck sticker.
+## The monitor: a dark rounded case with a thin lip and a power light.
 func _draw() -> void:
-	var cream := Palette.COLORS["cream"] as Color
-	draw_style_box(box(Color(0.05, 0.04, 0.06, 0.35), Color.TRANSPARENT, 0, 44), Rect2(Vector2(10, 14), size))
-	draw_style_box(box(cream, cream.darkened(0.42), 4, 42), Rect2(Vector2.ZERO, size))
-	draw_style_box(box(cream.lightened(0.25), Color.TRANSPARENT, 0, 38), Rect2(6, 6, size.x - 12, 26))
-	draw_style_box(box(cream, Color.TRANSPARENT, 0, 38), Rect2(6, 12, size.x - 12, size.y - 22))
-	draw_style_box(box(cream.darkened(0.16), cream.darkened(0.28), 2, 22), GLASS.grow(15))
-	draw_style_box(box(Color(0.07, 0.07, 0.09), Color(0.16, 0.15, 0.17), 3, 14), GLASS.grow(7))
-	var y := size.y - 22.0
-	draw_style_box(box(cream.darkened(0.55), Color.TRANSPARENT, 0, 5), Rect2(size.x / 2 - 80, y - 11, 160, 22))
-	draw_string(Fonts.ui(), Vector2(size.x / 2 - 80, y + 5), "SNOOPTRON 15", HORIZONTAL_ALIGNMENT_CENTER, 160, 14, cream)
-	for i: int in 3:
-		draw_style_box(box(cream.darkened(0.12), cream.darkened(0.38), 2, 5), Rect2(size.x - 250 + i * 40, y - 8, 30, 16))
-	draw_circle(Vector2(size.x - 104, y), 6, Color(0.35, 0.9, 0.5))
-	draw_arc(Vector2(size.x - 104, y), 7, 0, TAU, 20, cream.darkened(0.4), 1.5, true)
-	draw_style_box(box(cream.darkened(0.08), cream.darkened(0.4), 2, 11), Rect2(size.x - 82, y - 11, 22, 22))
-	_duck(Vector2(92, y - 2))
+	Look.frame(self, Rect2(Vector2.ZERO, size), Look.NIGHT.lightened(0.10), Color(0.05, 0.05, 0.08), 17, 26)
+	draw_circle(Vector2(size.x - 46, size.y - 11), 3.6, Color(0.45, 0.95, 0.55))
 
 
-func _duck(at: Vector2) -> void:
-	var white := Color(1, 1, 1, 0.95)
-	for pass_i: int in 2:
-		var g := 4.0 if pass_i == 0 else 0.0
-		var c: Color = white if pass_i == 0 else Palette.COLORS["mustard"]
-		draw_circle(at + Vector2(0, 4), 11 + g, c)
-		draw_circle(at + Vector2(9, -7), 7.5 + g, c)
-		draw_circle(at + Vector2(-9, 1), 6 + g, c)
-	draw_colored_polygon(PackedVector2Array([at + Vector2(15, -9), at + Vector2(24, -5), at + Vector2(15, -3)]), Palette.COLORS["coral"])
-	draw_circle(at + Vector2(11, -9), 1.6, INK)
-
-
-## Faint scanlines and a diagonal shine over the glass.
+## The soft shine over the glass, and its rounded corners.
 class Glare:
 	extends Control
 
 	func _draw() -> void:
-		var y := 0.0
-		while y < size.y:
-			draw_line(Vector2(0, y), Vector2(size.x, y), Color(0.1, 0.15, 0.3, 0.035), 1.0)
-			y += 3.0
 		draw_colored_polygon(PackedVector2Array([Vector2(size.x * 0.62, 0), Vector2(size.x * 0.8, 0), Vector2(size.x * 0.55, size.y), Vector2(size.x * 0.37, size.y)]), Color(1, 1, 1, 0.025))
-		draw_rect(Rect2(Vector2.ZERO, size), Color(0.05, 0.08, 0.2, 0.25), false, 3.0)
+		draw_style_box(RetroScreen.box(Color.TRANSPARENT, Color(0.08, 0.09, 0.15), 7, 14), Rect2(Vector2.ZERO, size).grow(4))
 
 
 static func box(bg: Color, border: Color, width: int, radius: int, side: float = 0.0, top: float = 0.0) -> StyleBoxFlat:
@@ -274,13 +238,12 @@ static func box(bg: Color, border: Color, width: int, radius: int, side: float =
 	return sb
 
 
-static func _button(t: Theme, type: StringName, normal: Color, border: Color, ink: Color, radius: int = 3, on: Color = Color(0.99, 0.86, 0.50)) -> void:
+static func _button(t: Theme, type: StringName, normal: Color, border: Color, ink: Color, radius: int = 7, on: Color = Look.GOLD.lightened(0.25)) -> void:
 	if type != &"Button":
 		t.set_type_variation(type, &"Button")
 	var states: Dictionary = {"normal": normal, "hover": normal.lightened(0.45) if normal.get_luminance() < 0.8 else Color(1.0, 0.96, 0.82), "pressed": on, "hover_pressed": on, "disabled": Color(0.87, 0.86, 0.82)}
 	for st: String in states:
-		var sb := box(states[st], border if st != "disabled" else Color(0.76, 0.75, 0.72), 1, radius, 10, 4)
-		sb.border_width_bottom = 2 if st != "pressed" else 1
+		var sb := Look.slab(states[st], 2, radius, 10, 4, 0.0 if st in ["pressed", "disabled"] else 2.0, border if st != "disabled" else Color(0.70, 0.66, 0.60))
 		t.set_stylebox(st, type, sb)
 	t.set_stylebox("focus", type, StyleBoxEmpty.new())
 	for c: String in ["font_color", "font_hover_color", "font_focus_color"]:
@@ -295,25 +258,25 @@ static func os_theme() -> Theme:
 		return _theme
 	var t := Theme.new()
 	t.default_font = Fonts.ui()
-	t.default_font_size = 16
-	_button(t, &"Button", Color(0.965, 0.96, 0.94), LINE, INK)
-	_button(t, &"GreenButton", GREEN, GREEN.darkened(0.35), Color.WHITE)
-	_button(t, &"TabButton", Color(0.80, 0.87, 0.95), LINE, MUTED, 3, BLUE_LIGHT)
-	_button(t, &"ChipButton", Color(0.24, 0.49, 0.90), Color(0.10, 0.28, 0.62), Color.WHITE, 3, Color(0.08, 0.24, 0.58))
-	_button(t, &"CardButton", Color(0.99, 0.985, 0.96), Color(0.80, 0.78, 0.70), INK, 2, Color(1.0, 0.93, 0.70))
-	_button(t, &"StartButton", GREEN.darkened(0.12), GREEN.darkened(0.4), Color.WHITE, 6)
-	_button(t, &"CloseButton", Color(0.86, 0.29, 0.20), Color.WHITE, Color.WHITE)
-	_button(t, &"PinButton", Color(0.97, 0.98, 0.96, 0.94), Color(0.45, 0.85, 0.95), INK, 12)
+	t.default_font_size = 19
+	_button(t, &"Button", Look.CARD, LINE.darkened(0.45), INK)
+	_button(t, &"GreenButton", GREEN, GREEN.darkened(0.5), Color.WHITE)
+	_button(t, &"TabButton", Color(0.820, 0.860, 0.915), Color(0.42, 0.48, 0.60), MUTED, 7, CREAM.lightened(0.4))
+	_button(t, &"ChipButton", Color(0.225, 0.345, 0.620), NAVY.darkened(0.4), Color.WHITE, 6, Color(0.36, 0.50, 0.80))
+	_button(t, &"CardButton", Color(0.990, 0.965, 0.915), LINE.lightened(0.2), INK, 7, Color(1.0, 0.915, 0.660))
+	_button(t, &"StartButton", GREEN, GREEN.darkened(0.5), Color.WHITE, 7)
+	_button(t, &"CloseButton", BLUE.lightened(0.12), Color(0.80, 0.88, 1.0), Color.WHITE, 6)
+	_button(t, &"PinButton", Color(0.99, 0.97, 0.93, 0.96), Look.INK, INK, 9)
 	for type: StringName in [&"LineEdit", &"TextEdit"]:
 		for st: String in ["normal", "focus", "read_only"]:
-			t.set_stylebox(st, type, box(Color.WHITE, LINE if st != "focus" else BLUE, 1 if st != "focus" else 2, 1, 8, 4))
+			t.set_stylebox(st, type, box(Color(1.0, 0.99, 0.97), LINE if st != "focus" else BLUE, 2, 6, 10, 4))
 		t.set_color("font_color", type, INK)
 		t.set_color("font_placeholder_color", type, Color(0.6, 0.62, 0.68))
 		t.set_color("caret_color", type, INK)
 	t.set_color("selection_color", &"LineEdit", Color(0.55, 0.72, 0.98))
-	t.set_stylebox("scroll", &"VScrollBar", box(Color(0.88, 0.90, 0.94), Color.TRANSPARENT, 0, 2, 7, 0))
+	t.set_stylebox("scroll", &"VScrollBar", box(Color(0.86, 0.81, 0.74), Color.TRANSPARENT, 0, 6, 7, 0))
 	for st: String in ["grabber", "grabber_highlight", "grabber_pressed"]:
-		t.set_stylebox(st, &"VScrollBar", box(Color(0.66, 0.77, 0.94) if st == "grabber" else Color(0.50, 0.66, 0.92), Color.WHITE, 1, 3, 7, 8))
+		t.set_stylebox(st, &"VScrollBar", box(Color(0.55, 0.64, 0.80) if st == "grabber" else BLUE, Color(0.36, 0.42, 0.56), 1, 6, 7, 8))
 	_theme = t
 	return t
 
@@ -358,14 +321,15 @@ static func card(parent: Control, model: String, kind: String, title: String, su
 	l.max_lines_visible = 2
 	l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	l.custom_minimum_size.y = 42
-	l.add_theme_font_size_override("font_size", 15)
+	l.add_theme_font_override("font", Fonts.hand())
+	l.add_theme_font_size_override("font_size", 19)
 	l.add_theme_color_override("font_color", INK)
-	l.add_theme_constant_override("line_spacing", -1)
+	l.add_theme_constant_override("line_spacing", -3)
 	col.add_child(l)
 	var s := Label.new()
 	s.text = sub
 	s.clip_text = true
-	s.add_theme_font_size_override("font_size", 13)
+	s.add_theme_font_size_override("font_size", 16)
 	s.add_theme_color_override("font_color", sub_color)
 	col.add_child(s)
 	return b
@@ -392,7 +356,7 @@ static func button(text: String, cb: Callable, parent: Control, green: bool = fa
 ## The white page inside a program, with its own scrollbar. Returns the column to fill.
 static func page(parent: Control, width: float = 0.0) -> VBoxContainer:
 	var p := PanelContainer.new()
-	p.add_theme_stylebox_override("panel", box(Color(0.995, 0.99, 0.975), LINE, 1, 0, 14, 10))
+	p.add_theme_stylebox_override("panel", box(Color(0.995, 0.975, 0.935), LINE, 2, 9, 16, 10))
 	p.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	p.custom_minimum_size.x = width
 	if width == 0.0:
@@ -409,7 +373,7 @@ static func page(parent: Control, width: float = 0.0) -> VBoxContainer:
 ## A black pane with green terminal text, for results and match readouts.
 static func terminal(parent: Control) -> VBoxContainer:
 	var p := PanelContainer.new()
-	p.add_theme_stylebox_override("panel", box(Color(0.03, 0.07, 0.05), Color(0.16, 0.36, 0.26), 2, 2, 16, 10))
+	p.add_theme_stylebox_override("panel", box(Color(0.05, 0.09, 0.08), Look.INK, 4, 9, 16, 10))
 	parent.add_child(p)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 2)
