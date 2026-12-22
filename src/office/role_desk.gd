@@ -7,6 +7,7 @@ var role: String = Roles.LEAD
 var _tag: Label3D
 var _lamp: MeshInstance3D
 var _lamp_light: OmniLight3D
+var _blue: Node3D  # P19-05
 
 
 func _ready() -> void:
@@ -104,8 +105,45 @@ func refresh_lamp() -> void:
 	_lamp_light.visible = on
 
 
+## P19-05: a crash turns the screen blue until somebody reboots it (every peer).
+func set_crashed(on: bool) -> void:
+	if (_blue != null) == on:
+		return
+	if not on:
+		_blue.queue_free()
+		_blue = null
+		return
+	_blue = Node3D.new()
+	_blue.position = Vector3(0, 0.05, 0.05)  # just in front of the role-coloured screen
+	add_child(_blue)
+	var quad := MeshInstance3D.new()
+	var q := QuadMesh.new()
+	q.size = Vector2(0.52, 0.3)
+	quad.mesh = q
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.albedo_color = Color(0.08, 0.2, 0.85)
+	quad.material_override = m
+	_blue.add_child(quad)
+	var l := Label3D.new()
+	l.text = ":(\nA THING\nHAPPENED"
+	l.font_size = 40
+	l.pixel_size = 0.0018
+	l.outline_size = 0
+	l.position.z = 0.004
+	_blue.add_child(l)
+
+
+func _interruptions() -> Interruptions:
+	return get_tree().current_scene.get_node_or_null("Interruptions") as Interruptions
+
+
 func get_prompt(player: Player) -> String:
 	if Session.state == Session.State.INVESTIGATION:
+		var i := _interruptions()
+		var trouble := i.desk_prompt(role, player.peer_id) if i else ""
+		if trouble != "":
+			return trouble
 		var d := _director()
 		if d and role in d.roles.get(player.peer_id, []):
 			var slips := int(_leads_lamps().get(role, 0))
@@ -125,6 +163,9 @@ func host_interact(player: Player) -> void:
 	if d == null:
 		return
 	if Session.state == Session.State.INVESTIGATION:
+		var i := _interruptions()
+		if i and i.host_desk_blocked(role, player):
+			return  # P19-05: crashed (this starts the reboot) or buried under a parcel
 		if role in d.roles.get(player.peer_id, []):
 			_open_station.rpc_id(player.peer_id)
 			return

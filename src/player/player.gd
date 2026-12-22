@@ -40,6 +40,11 @@ var _bubble: Label3D
 var perch: Node3D = null
 var _stuck_until_ms: int = 0
 var _stuck_exit: Vector3 = Vector3.ZERO
+const SLIP_MS: int = 900
+const SLIP_SPEED: float = 5.2
+var _slip_until_ms: int = 0
+var _slip_dir: Vector3 = Vector3.ZERO
+var _torch: SpotLight3D = null
 ## Dev/test hook: when non-zero, replaces keyboard movement (used by the headless autotest).
 var forced_input: Vector2 = Vector2.ZERO
 
@@ -393,6 +398,38 @@ func get_stuck(seconds: float, exit_at: Vector3) -> void:
 	_stuck_exit = exit_at
 
 
+## P19-05: stepped in the coffee. Slides on in the same direction, arms out, until friction remembers its job.
+func slip(direction: Vector3) -> void:
+	if seat != null or perch != null or _slip_until_ms != 0:
+		return
+	_slip_until_ms = Time.get_ticks_msec() + SLIP_MS
+	_slip_dir = Vector3(direction.x, 0, direction.z).normalized()
+
+
+func is_slipping() -> bool:
+	return _slip_until_ms != 0
+
+
+## P19-05: everyone's torch comes on in a power cut. Runs on every peer, so you see where your teammates point theirs.
+func set_torch(on: bool) -> void:
+	if not on:
+		if _torch:
+			_torch.queue_free()
+			_torch = null
+		return
+	if _torch or ghost:
+		return
+	_torch = SpotLight3D.new()
+	_torch.name = "Torch"
+	_torch.light_color = Color(1.0, 0.95, 0.8)
+	_torch.light_energy = 5.0
+	_torch.spot_range = 11.0
+	_torch.spot_angle = 27.0
+	_torch.spot_attenuation = 0.7
+	_torch.position = Vector3(0.22, -0.18, -0.25)
+	_head.add_child(_torch)
+
+
 func is_stuck() -> bool:
 	return _stuck_until_ms != 0
 
@@ -440,6 +477,16 @@ func _local_move(delta: float) -> void:
 		global_position = _stuck_exit
 		return
 	rotation.y = _yaw
+	if _slip_until_ms != 0:
+		var left := (_slip_until_ms - Time.get_ticks_msec()) / float(SLIP_MS)
+		if left <= 0.0:
+			_slip_until_ms = 0
+		if _camera:
+			_camera.rotation.z = sin(clampf(left, 0.0, 1.0) * PI) * 0.35
+		velocity = Vector3(_slip_dir.x, 0, _slip_dir.z) * SLIP_SPEED * clampf(left, 0.0, 1.0) + Vector3(0, 0.0 if is_on_floor() else velocity.y - GRAVITY * delta, 0)
+		move_and_slide()
+		anim_speed = 0.0
+		return
 	var input := Vector2.ZERO
 	if input_enabled and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		input = Input.get_vector("move_left", "move_right", "move_forward", "move_back")

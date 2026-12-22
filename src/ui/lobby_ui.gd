@@ -280,10 +280,14 @@ func _refresh_briefing() -> void:
 	var b := _briefing_data
 	var lines: PackedStringArray = [
 		"CASE #%s: %s" % [b["number"], b["title"]], "",
+	]
+	if b.has("mood"):  # P19-02
+		lines.append_array(["TODAY'S SUPERVISOR: %s. %s" % [b["mood"]["name"], b["mood"]["blurb"]], ""])
+	lines.append_array([
 		str(b["summary"]), "",
 		"Victim: %s" % b["victim"], "Location: %s" % b["location"], "Time window: %s" % b["time_window"], "",
 		"SUSPECTS",
-	]
+	])
 	for s: Dictionary in b["suspects"]:
 		lines.append("• %s, %s" % [s["name"], s["occupation"]])
 	lines.append("")

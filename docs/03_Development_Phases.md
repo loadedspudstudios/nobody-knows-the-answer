@@ -1,5 +1,7 @@
 # Development Phases and Tasks
 
+Version 0.6 · 2026-12-21 · Phase 19 built: an adaptive distraction Director, four Supervisor moods, new interruptions and four office characters
+
 Version 0.5 · 2026-12-21 · Phase 18 built: the Break Room, bigger role rooms, the office rearranged (P18-12 to P18-16)
 
 Version 0.4 · 2026-12-21 · Role-based evidence phases (24 to 27) and the C11 murder weapon library added
@@ -18,7 +20,7 @@ Order rationale: networking and the session state machine come first because eve
 |---|---|---|
 | 1 | 0 to 6: setup, sandbox, lobby loop, investigation, minigames, board, distractions, art and audio | Built; Josh's playtests open |
 | 2 | 9 to 13: side rooms | 9 to 13 built; Josh's playtests open |
-| 3 | **14 to 21: player research phases** (`docs/05_Player_Research_Steam_Reviews.md`) | 14 to 18 built; 19 to 21 not started; Josh's playtests open |
+| 3 | **14 to 21: player research phases** (`docs/05_Player_Research_Steam_Reviews.md`) | 14 to 19 built; 20 and 21 not started; Josh's playtests open |
 | 4 | **24 to 27: role-based evidence** (design section 18: the evidence chain, the four departments, the six-section board) | Not started |
 | 5 | **28: social behavior** (emotes, comic intros, custom stickers, claimed desk items) | Not started |
 | 6 | 7: external playtest of the full game | Not started |
@@ -464,14 +466,25 @@ From research R5, section 7B and Dale & Dawson's environmental comedy. Already b
 
 | ID | Task | Owner | Size |
 |---|---|---|---|
-| P19-01 | Adaptive pacing: the Director scores progress (unlocks, key links pinned, theory slots filled) against time left, idle players and open distractions. Quiet first 3 minutes; ramps after; backs off when the team is struggling; never more than 1 open distraction per player and 1 team event at a time; idle players are preferred targets. Simulation test for 2, 3, 4 players | C | M |
-| P19-02 | Supervisor moods (one per case, on the briefing; a case can pin one): Micromanager (status demands), Bureaucrat (forms), Chaos Coordinator (more team events), Slacker (fewer, pointless distractions) | C | M |
-| P19-03 | Status update demand: the intercom asks for an update; the Lead answers at the intercom with 1 of 3 replies; a convincing one buys quiet, a bad one brings a 3-box Bureaucrat form. The Supervisor's blinds may snap open and shut; he is never seen | C | S |
-| P19-04 | Recurring NPCs (simple wander + interaction, art list B24): Janitor (mop cart; may return a dropped sheet or remark that a dig is untried, never new data), Receptionist (front desk voice, routes calls, "visitor" drop-offs of a sealed statement = a hidden item via case data), IT Technician (fixes the computer crash, faster with coffee), The Intern Who Knows Nothing (useless advice, never about the solution) | C+J | L |
-| P19-05 | New interruptions pulled forward from C3: computer crash (hold E to reboot or fetch IT), power cut (team event: screens off, torches on, 20 s), surprise delivery (parcel blocks a desk), coffee spill (slip zone, mop it up), evidence spill (bumping the sheet tray scatters sheets) | C | M |
-| P19-06 | NPC and Supervisor voice line sets (placeholder text-to-bark, recorded lines in Phase 22) | C+J | S |
-| P19-07 | Autotest: NPC hand-offs send nothing to ghosts or wrong roles; Director caps hold | C | S |
+| P19-01 ✅ | Adaptive pacing: the Director scores progress (unlocks, key links pinned, theory slots filled) against time left, idle players and open distractions. Quiet first 3 minutes; ramps after; backs off when the team is struggling; never more than 1 open distraction per player and 1 team event at a time; idle players are preferred targets. Simulation test for 2, 3, 4 players | C | M |
+| P19-02 ✅ | Supervisor moods (one per case, on the briefing; a case can pin one): Micromanager (status demands), Bureaucrat (forms), Chaos Coordinator (more team events), Slacker (fewer, pointless distractions) | C | M |
+| P19-03 ✅ | Status update demand: the intercom asks for an update; the Lead answers at the intercom with 1 of 3 replies; a convincing one buys quiet, a bad one brings a 3-box Bureaucrat form. The Supervisor's blinds may snap open and shut; he is never seen | C | S |
+| P19-04 ✅ | Recurring NPCs (simple wander + interaction, art list B24): Janitor (mop cart; may return a dropped sheet or remark that a dig is untried, never new data), Receptionist (front desk voice, routes calls, "visitor" drop-offs of a sealed statement = a hidden item via case data), IT Technician (fixes the computer crash, faster with coffee), The Intern Who Knows Nothing (useless advice, never about the solution) | C+J | L |
+| P19-05 ✅ | New interruptions pulled forward from C3: computer crash (hold E to reboot or fetch IT), power cut (team event: screens off, torches on, 20 s), surprise delivery (parcel blocks a desk), coffee spill (slip zone, mop it up), evidence spill (bumping the sheet tray scatters sheets) | C | M |
+| P19-06 🟡 | NPC and Supervisor voice line sets (placeholder text-to-bark, recorded lines in Phase 22) | C+J | S |
+| P19-07 ✅ | Autotest: NPC hand-offs send nothing to ghosts or wrong roles; Director caps hold | C | S |
 | P19-08 | Playtest: one case per Supervisor mood | J | S |
+
+**Built (P19-01 to P19-07).** Choices worth knowing:
+- The Director's rules are plain functions in `src/case/pacing.gd`, used by both the live game and the simulated cases. In a simulated 15-minute case with four players, a team that falls behind gets about 2 individual interruptions in the second half; a cruising team gets about 7 (about 1 and 5 with two players). At most 5 per player per case.
+- Quiet time is the first 3 minutes, or the first quarter of a very short case. Nothing new starts in the last 45 seconds.
+- Moods come out of a shuffled bag, so four cases in a row show all four. Case 006 pins the Micromanager. `--mood=slacker` (or `micromanager`, `bureaucrat`, `chaos`) forces one for a playtest.
+- Each mood likes one kind of answer (numbers, procedure, drama or brevity) and can't stand another. The three replies always hold the one he likes and the one he hates. The briefing blurb hints at it.
+- A good status update buys 90 seconds of quiet. A bad one, or none, puts a form on the Lead: three boxes at the front desk, and no printing for the Lead until it's filed (or 75 seconds pass). Any teammate may fill it in.
+- The visitor's envelope is a new hidden Field statement in each of the six cases. It clears an innocent suspect and never names the culprit.
+- Evidence spill: the printer now has an out tray. Running past it scatters what's lying there; walking doesn't.
+- The Janitor's remark about an untried minigame goes only to a player who already has that minigame.
+- Recorded lines (Phase 22) drop in as `assets/audio/voice/<who>_<set>_<number>.ogg`; until then each character mumbles at their own pitch.
 
 ### Phase 20: Case variety and replay
 

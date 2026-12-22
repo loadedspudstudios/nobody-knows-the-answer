@@ -95,6 +95,7 @@ func _refresh_status() -> void:
 		lines.append("Stations locked for the drill: %ds" % ceili((dist.lock_until_ms - now) / 1000.0))
 	if dist.jammed:
 		lines.append("Printer JAMMED: mash [E] at the printer (%d%%)" % int(dist.jam_progress * 100))
+	lines.append_array(_office_life_lines(me, now))
 	if dist.is_caffeinated(me):
 		var left := (int(dist.caffeinated[me]) - now) / 1000
 		lines.append("☕ Caffeinated %d:%02d" % [left / 60, left % 60])
@@ -105,6 +106,39 @@ func _refresh_status() -> void:
 			cds.append("%s [%s] %s" % [String(a[0]).capitalize(), a[1], "ready" if cd <= 0.0 else "%ds" % ceili(cd)])
 		lines.append("👻 OFFICE GHOST · " + " · ".join(cds))
 	_status.text = "\n".join(lines)
+
+
+## Phase 19: what the Supervisor wants, what broke, and what's waiting at the front desk.
+func _office_life_lines(me: int, now: int) -> PackedStringArray:
+	var lines: PackedStringArray = []
+	var d := get_parent().get_node("Director") as Director
+	var calls := get_parent().get_node_or_null("SupervisorCalls") as SupervisorCalls
+	var trouble := get_parent().get_node_or_null("Interruptions") as Interruptions
+	var staff := get_parent().get_node_or_null("OfficeStaff") as OfficeStaff
+	if calls == null or trouble == null or staff == null or Session.state != Session.State.INVESTIGATION:
+		return lines
+	var mine: Array = d.roles.get(me, [])
+	if trouble.power_out():
+		lines.append("🔦 POWER CUT. Back on in %ds" % ceili((trouble.power_until_ms - now) / 1000.0))
+	if calls.call_kind != "":
+		var left := maxi(0, ceili((calls.call_until_ms - now) / 1000.0))
+		if calls.may_answer(me):
+			lines.append("📢 The Supervisor wants %s. Intercom on the island: %ds" % ["a STATUS UPDATE" if calls.call_kind == "status" else "a word with you", left])
+		else:
+			lines.append("📢 The Supervisor is waiting for %s: %ds" % ["the Lead" if calls.call_kind == "status" else Net.display_name(calls.call_target), left])
+	if calls.form_target != 0:
+		lines.append("📝 Your printing is on hold. Fill in the form at the front desk" if calls.form_target == me else "📝 %s has a form to fill in at the front desk" % Net.display_name(calls.form_target))
+	for role: String in trouble.crashed:
+		var p := trouble.reboot_progress()
+		if trouble.my_reboot.get("role", "") == role and p >= 0.0:
+			lines.append("Rebooting %s: %d%% (keep holding [E])" % [Roles.STATIONS[role], int(p * 100)])
+		else:
+			lines.append("💻 %s has CRASHED. Hold [E] there%s" % [Roles.STATIONS[role], ", or fetch IT" if role in mine else ""])
+	if trouble.parcel_role in mine:
+		lines.append("📦 There's a parcel on your desk. Move it")
+	if staff.visitor_role in mine:
+		lines.append("✉ A sealed envelope is waiting for you at the front desk")
+	return lines
 
 
 func _connection_lines() -> PackedStringArray:

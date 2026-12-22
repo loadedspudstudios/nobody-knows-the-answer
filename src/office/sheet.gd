@@ -63,6 +63,15 @@ func _ready() -> void:
 		_render.call_deferred()
 
 
+func _physics_process(delta: float) -> void:
+	super._physics_process(delta)
+	# P19-05: paper is so thin that a hard landing can leave it pressed into the carpet, where nobody would find it.
+	if multiplayer.is_server() and holder_id == 0 and not freeze and global_position.y < 0.004 and global_position.y > -0.3 and linear_velocity.y > -1.0:
+		global_transform = Transform3D(Basis(Vector3.UP, global_rotation.y), Vector3(global_position.x, 0.012, global_position.z))
+		linear_velocity = Vector3.ZERO
+		angular_velocity = Vector3.ZERO
+
+
 func _render() -> void:
 	var tex := await SheetRenderer.render(self, data)
 	if tex and is_instance_valid(_mesh):

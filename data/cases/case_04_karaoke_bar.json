@@ -65,7 +65,8 @@
     { "id": "E28", "role": "intel", "tool": "money_records", "kind": "record", "title": "Locker: Steadfast Mutual envelope", "hidden": true, "body": "Bagged in the CCTV evidence locker (lost and found): an envelope from Steadfast Mutual to Rhonda Fiske. 'Your Key Person policy on Dean is now active. Payout: $500,000. Premium: $410/month.' Opened, then taped shut again." },
     { "id": "E29", "role": "lead", "tool": "suspect_files", "kind": "record", "title": "Archive: staff file, Rhonda Fiske", "hidden": true, "body": "The Mic Drop staff file: Rhonda Fiske, owner. Training: 'Know Your Houseplants' evening course, certificate attached. Her notes in the margin: 'Oleander: pretty, hardy, VERY toxic. Do not put in tea.' Duties she wrote for herself: 'Make Dean's honey tea. Nobody else touches the honey.'" },
     { "id": "E30", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness: Brenda, karaoke regular", "body": "Rhonda was on stage with me at ten to ten, singing our duet, 'Islands in the Stream'. Right next to me the whole song. I'd swear on my scarf.", "timestamp": "21:58" },
-    { "id": "E31", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness follow-up: Brenda", "hidden": true, "body": "I sing with my eyes closed. It's about the feeling. Someone in red was beside me... it might have been the mic stand. I hang my scarf on it. Also I owe Rhonda three months' bar tab, so she's lovely, she is." }
+    { "id": "E31", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness follow-up: Brenda", "hidden": true, "body": "I sing with my eyes closed. It's about the feeling. Someone in red was beside me... it might have been the mic stand. I hang my scarf on it. Also I owe Rhonda three months' bar tab, so she's lovely, she is." },
+    {"id": "E32", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Sealed statement: Sal, pizza driver", "hidden": true, "body": "The bartender, Mei, paid me at the front door at 21:58. In coins. From a tip jar. It took four minutes and we both lost count twice. She was with me until gone ten. She tipped me a button.", "timestamp": "21:58"}
   ],
   "contradictions": [
     { "a": "E01", "b": "E04", "kind": "lie", "note": "Rhonda says she never went behind the bar; the camera shows a red cardigan at the tea station (needs DJ Lance's statement to tie the cardigan to Rhonda)." },
@@ -88,6 +89,7 @@
     "Yeah, this is Green Thumb Nursery. A lady in a red cardigan asked us last month which houseplants are 'the most dangerous, hypothetically'. Thought you should know.",
     "Hi, I'm calling about the blender? I'm Mei's sister. She just wants the blender back. It's a really good blender."
   ],
+  "visitor": {"role": "field", "unlocks": "E32", "at": 0.4},
   "digs": [
     { "id": "D1", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Interview: Rhonda Fiske", "prompt": "Rhonda is wearing her red cardigan. She says it's her lucky cardigan.",
       "options": [

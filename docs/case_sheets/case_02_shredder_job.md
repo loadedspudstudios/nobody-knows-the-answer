@@ -190,6 +190,8 @@ Papyrus & Sons Paper Co. is $48,000 short ahead of Friday's audit. Last night so
   Ms. Crane's car was in your lot at ten past seven, lights on, engine running. Space 1, I'd swear to it. I watch that lot every night.
 - **[E31] Witness follow-up: Mr. Fenwick** · *hidden until unlocked by D15#2*  
   Space 1, counting from the street end. Oh, you count from the door end? Then my space 1 is your space 3. Also I was watching the game on my phone. Overtime. Big overtime.
+- **[E32] Sealed statement: Linda Crane's neighbor** · 17:50 · *hidden until unlocked by visitor at the front desk*  
+  Linda's car pulled into her driveway at ten to six and stayed there all night. I know because it was blocking my bins. I left a note on it at eight and another at nine. Both notes were still there in the morning. So was the car.
 
 **Scene Photos**
 

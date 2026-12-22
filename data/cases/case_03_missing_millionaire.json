@@ -66,7 +66,8 @@
     { "id": "E29", "role": "intel", "tool": "comms_logs", "kind": "record", "title": "Locker: Percy's phone", "hidden": true, "body": "Bagged in the CCTV evidence locker (coat check overflow): Percy's phone, still unlocked. Search history, 21:02: 'how long to sail to Gull Island'. 20:58: 'is it kidnapping if he likes boats'." },
     { "id": "E30", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Archive: harbormaster's statement", "hidden": true, "body": "Gull Island harbormaster, filed 22 Jul: 'Young Mr. Percy brought the Golden Goose over at half past nine, timed the crossing with a stopwatch, ate one clam, and asked if the island has phone signal. It doesn't. He wrote that down and underlined it.'" },
     { "id": "E31", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness: Bunny Ashcombe, guest", "body": "Percy? He never left my side from nine until midnight. We talked about yachts the whole time. Well, I talked. He nodded. Very attentive young man.", "timestamp": "21:30" },
-    { "id": "E32", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness follow-up: Bunny Ashcombe", "hidden": true, "body": "I'd had a few champagnes. Six. Nine. Who counts? Now that I picture it, 'Percy' never blinked and was very... flat. It may have been the cardboard Percy from the photo booth." }
+    { "id": "E32", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness follow-up: Bunny Ashcombe", "hidden": true, "body": "I'd had a few champagnes. Six. Nine. Who counts? Now that I picture it, 'Percy' never blinked and was very... flat. It may have been the cardboard Percy from the photo booth." },
+    {"id": "E33", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Sealed statement: Mrs. Bell, party cook", "hidden": true, "body": "Mr. Higgins stood at my elbow polishing champagne flutes from twenty past nine until half past ten. All two hundred. He holds each one up to the light and sighs. The only time he left the kitchen was before that, for the cellar.", "timestamp": "21:20"}
   ],
   "contradictions": [
     { "a": "E01", "b": "E14", "kind": "lie", "note": "Percy says he never left; the valet saw him come in soaked at 23:35." },
@@ -89,6 +90,7 @@
     "Gull Island Marina Cafe. A young man in a pastel sweater used our Wi-Fi last night and didn't buy anything. Also there's an old man here who won't stop yelling about cake.",
     "This is Lucky Seven Lending calling for Percy Vanderhoff. Tell him we're very patient people. Until Friday."
   ],
+  "visitor": {"role": "field", "unlocks": "E33", "at": 0.4},
   "digs": [
     { "id": "D1", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Interview: Percy Vanderhoff", "prompt": "Percy's trousers are still damp. He insists it's fashion.",
       "options": [

@@ -1,21 +1,17 @@
 class_name Distractions
 extends Node
-## Phase 5: the living office. The host runs a distraction director (P5-01) that fires one individual
-## distraction every 60-120 s (never the same player twice within 60 s) and one team-wide Fire Drill
-## at 60% of the case timer. Also owns the coffee buff, the Supervisor's intercom, lobby fun and the
+## Phase 5 and 19: the living office. The host runs a distraction Director. The rules (when, what, who) are in
+## Pacing (P19-01: it watches how the team is doing; P19-02: the Supervisor's mood decides what he throws at them).
+## This node asks them every frame and starts the jam, the phone and the Fire Drill itself; computer crashes, power
+## cuts, deliveries and spills are in Interruptions, status updates and forms in SupervisorCalls. Also owns the coffee buff, the Supervisor's intercom, lobby fun and the
 ## office ghosts' actions. Everything is host-decided; clients get small "this happened" messages.
 
 signal changed
 signal call_received(text: String, tip: bool)
 signal intercom_said(text: String)
 signal bingo_changed
+signal mood_changed
 
-const GAP_MIN: float = 60.0
-const GAP_MAX: float = 120.0
-const MIN_PER_PLAYER: int = 2
-const MAX_PER_PLAYER: int = 4
-const PLAYER_COOLDOWN: float = 60.0
-const TEAM_AT: float = 0.6
 const JAM_PRESSES: int = 6  # ~3 s of mashing E
 const HELPER_WINDOW_MS: int = 1000
 const RING_SECONDS: float = 25.0
@@ -37,19 +33,6 @@ const JOKE_CALLS: Array[String] = [
 	"\"This is your car's extended warranty calling. Your car is also a suspect.\"",
 	"\"Wrong number. But while I have you: do you know where my keys are?\"",
 	"\"Hello, it's the printer. I'm calling from inside the office.\"",
-]
-const JAM_LINES: Array[String] = [
-	"{name}, the printer is jammed. You broke it. You fix it.",
-	"{name}. The printer. AGAIN.",
-	"Printer jam! {name}, that's on you.",
-]
-const PHONE_LINES: Array[String] = [
-	"{name}! Phone! Answer the phone!",
-	"{name}, are you going to get that? Somebody get that. {name}, get that.",
-	"The phone is ringing, {name}. It's for you. I didn't check. Answer it.",
-]
-const DRILL_LINES: Array[String] = [
-	"FIRE DRILL. Everyone to the assembly point by the exit. You have twenty seconds. Leave the evidence.",
 ]
 const PRANK_LINES: Array[String] = [
 	"Who is this? Is this a prank call? I can see you through the blinds.",
@@ -74,15 +57,16 @@ var phone_target: int = 0
 var drill_until_ms: int = 0
 var lock_until_ms: int = 0
 var caffeinated: Dictionary = {}  # peer -> local ticks_msec when it wears off
+var mood: String = ""  # P19-02: public, it's on the briefing
 var my_bingo: Array = []  # P14-06: this ghost's haunt bingo card [{text, done}]
 
 # --- host only ---
 var _rng := RandomNumberGenerator.new()
-var _next_ms: int = 0
-var _team_done: bool = false
 var _start_ms: int = 0
 var _total_s: float = 0.0
-var _hits: Dictionary = {}  # peer -> {"n", "t"} (see choose())
+var _st: Dictionary = {}  # what the Director remembers (Pacing.fresh)
+var open: Dictionary = {}  # kind -> peer: individual distractions nobody has dealt with yet
+var _mood_bag: Array = []
 var _last_late: Array = []
 var _presses: Dictionary = {}  # peer -> ms of last press
 var _ring_until: int = 0
@@ -103,6 +87,18 @@ func _director() -> Director:
 
 func _inv() -> Investigation:
 	return _office().get_node("Investigation") as Investigation
+
+
+func _interruptions() -> Interruptions:
+	return _office().get_node_or_null("Interruptions") as Interruptions
+
+
+func _calls() -> SupervisorCalls:
+	return _office().get_node_or_null("SupervisorCalls") as SupervisorCalls
+
+
+func _staff() -> OfficeStaff:
+	return _office().get_node_or_null("OfficeStaff") as OfficeStaff
 
 
 func _scale() -> float:
@@ -126,13 +122,62 @@ func _ready() -> void:
 func host_begin(total_seconds: float) -> void:
 	_start_ms = Time.get_ticks_msec()
 	_total_s = total_seconds
-	_team_done = false
-	_hits = {}
+	open = {}
 	fired = []
 	for n: Node in _cover_pages():
 		n.queue_free()  # the lobby's silly cover pages don't belong in a case
-	_next_ms = _start_ms + int(_rng.randf_range(GAP_MIN, GAP_MAX) * _scale() * 1000)
+	_st = Pacing.fresh(total_seconds / _scale(), _rng)
+	if not Pacing.MOODS.has(mood):
+		host_pick_mood({})  # a resumed case brings its own in a moment
 	_c_state.rpc(false, 0.0, false, 0, 0.0, 0.0)
+	_c_mood.rpc(mood)
+	if auto:
+		_say_later("mood_" + mood, 6.0)
+
+
+func _say_later(set_name: String, seconds: float) -> void:
+	await get_tree().create_timer(seconds * _scale()).timeout
+	if Session.state == Session.State.INVESTIGATION:
+		host_bark(set_name)
+
+
+## P19-02: a case can pin a mood; otherwise they come out of a shuffled bag, so four cases show all four.
+## --mood=slacker picks one for a playtest.
+func host_pick_mood(case_data: Dictionary) -> String:
+	mood = str(case_data.get("mood", ""))
+	for a: String in OS.get_cmdline_user_args():
+		if a.begins_with("--mood="):
+			mood = a.trim_prefix("--mood=")
+	if not Pacing.MOODS.has(mood):
+		if _mood_bag.is_empty():
+			_mood_bag = Pacing.MOODS.keys()
+			Roles._shuffle(_mood_bag, _rng)
+		mood = _mood_bag.pop_back()
+	else:
+		_mood_bag.erase(mood)
+	return mood
+
+
+@rpc("authority", "call_local", "reliable")
+func _c_mood(id: String) -> void:
+	mood = id
+	mood_changed.emit()
+
+
+## An individual distraction is waiting for this player / has been dealt with.
+func host_opened(kind: String, target: int) -> void:
+	open[kind] = target
+	fired.append({"kind": kind, "target": target})
+
+
+func host_closed(kind: String) -> void:
+	open.erase(kind)
+
+
+## A satisfied Supervisor leaves the team alone for a while.
+func host_hush(seconds: float) -> void:
+	if not _st.is_empty():
+		_st["hush"] = maxf(float(_st["hush"]), _elapsed() + seconds)
 
 
 func _reset_case_effects() -> void:
@@ -147,7 +192,8 @@ func _reset_case_effects() -> void:
 
 
 func stations_locked() -> bool:
-	return Time.get_ticks_msec() < lock_until_ms
+	var i := _interruptions()
+	return Time.get_ticks_msec() < lock_until_ms or (i != null and i.power_out())
 
 
 func printer_jammed() -> bool:
@@ -167,26 +213,73 @@ func _process(delta: float) -> void:
 			_c_caffeinated.rpc(peer, CAFFEINE_SECONDS * _brew_scale())
 	if drill_until_ms > 0 and now >= drill_until_ms:
 		_drill_check()
-	if not auto or Session.state != Session.State.INVESTIGATION or _total_s <= 0.0:
+	if Session.state != Session.State.INVESTIGATION or _total_s <= 0.0:
 		return
 	if _director().clock_paused:  # P16-03: the office holds its breath while the case clock is paused
 		_start_ms += int(round(delta * 1000))
-		_next_ms += int(round(delta * 1000))
 		return
-	var elapsed := (now - _start_ms) / 1000.0
-	if not _team_done and elapsed >= TEAM_AT * _total_s:
-		_team_done = true
-		host_fire_drill()
-	elif now >= _next_ms:
-		var s := _scale()
-		var peers := _eligible_peers()
-		var pick := choose(elapsed / s, peers, _hits, jammed, phone_ringing, 1.0, _rng)
-		_next_ms = now + int(next_gap(elapsed / s, _total_s / s, peers, _hits, _rng) * s * 1000)
-		match str(pick.get("kind", "")):
-			"jam":
-				host_jam(int(pick["target"]))
-			"phone":
-				host_ring(int(pick["target"]))
+	if auto:
+		host_tick()
+
+
+func _elapsed() -> float:
+	return (Time.get_ticks_msec() - _start_ms) / 1000.0 / _scale()
+
+
+## P19-01: one look around the office, and at most one new distraction.
+func host_tick() -> void:
+	var pick := Pacing.tick(_elapsed(), _st, _context(), _rng)
+	if not pick.is_empty():
+		host_start(pick["kind"], pick["target"])
+
+
+func _context() -> Dictionary:
+	var peers := _eligible_peers()
+	var act := _office().get_node_or_null("Activity") as Activity
+	var idle := {}
+	for p: int in peers:
+		idle[p] = act.idle_for(p) / _scale() if act else 0.0
+	var i := _interruptions()
+	return {
+		"total": _total_s / _scale(), "peers": peers, "open": open, "idle": idle, "progress": team_progress(), "mood": mood,
+		"leads": peers.filter(func(p: int) -> bool: return Roles.LEAD in _director().roles[p]),
+		"team_open": drill_until_ms > 0 or stations_locked() or (i != null and i.power_out()),
+	}
+
+
+func team_progress() -> float:
+	## Host: 0 to 1. Never sent anywhere: "you're behind" is the Supervisor's to feel, not the players' to read.
+	var inv := _inv()
+	var hidden := 0
+	for e: Dictionary in _director()._current.get("evidence", []):
+		hidden += 1 if e.get("hidden", false) else 0
+	var board := inv.board_node()
+	var slots := 0
+	for slot: String in InvestigationBoard.SLOTS:
+		slots += 1 if board and not board.slot_contents(slot).is_empty() else 0
+	return Pacing.progress(inv.unlocked_ids().size(), hidden, board.key_links_found() if board else 0, slots)
+
+
+func host_start(kind: String, target: int) -> void:
+	match kind:
+		"jam":
+			host_jam(target)
+		"phone":
+			host_ring(target)
+		"fire_drill":
+			host_fire_drill()
+		"crash":
+			_interruptions().host_crash(target)
+		"power_cut":
+			_interruptions().host_power_cut()
+		"delivery":
+			_interruptions().host_deliver(target)
+		"coffee":
+			_interruptions().host_spill(target)
+		"status", "pointless":
+			_calls().host_call(kind, target)
+		"form":
+			_calls().host_form(target)
 
 
 func _eligible_peers() -> Array:
@@ -198,80 +291,27 @@ func _eligible_peers() -> Array:
 	return out
 
 
-## P5-01: the rules of the director, shared by the live game and the schedule preview the tests run,
-## so the rules are tested exactly as they play.
-## hits: peer -> {"n": distractions so far, "t": seconds when last hit}.
-static func choose(now_s: float, peers: Array, hits: Dictionary, is_jammed: bool, is_ringing: bool, scale: float, rng: RandomNumberGenerator) -> Dictionary:
-	var ok: Array = peers.filter(func(p: int) -> bool:
-		var h: Dictionary = hits.get(p, {})
-		return h.is_empty() or (now_s - float(h["t"]) >= PLAYER_COOLDOWN * scale and int(h["n"]) < MAX_PER_PLAYER))
-	if ok.is_empty():
-		return {}
-	var kinds: Array = []
-	if not is_jammed:
-		kinds.append("jam")
-	if not is_ringing:
-		kinds.append("phone")
-	if kinds.is_empty():
-		return {}
-	# Fairness: whoever has had the fewest distractions goes next (ties broken at random).
-	var fewest := 999
-	for p: int in ok:
-		fewest = mini(fewest, int((hits.get(p, {"n": 0}) as Dictionary)["n"]))
-	var pool: Array = ok.filter(func(p: int) -> bool: return int((hits.get(p, {"n": 0}) as Dictionary)["n"]) == fewest)
-	var target: int = pool[rng.randi_range(0, pool.size() - 1)]
-	var kind: String = kinds[rng.randi_range(0, kinds.size() - 1)]
-	hits[target] = {"n": int((hits.get(target, {"n": 0}) as Dictionary)["n"]) + 1, "t": now_s}
-	return {"kind": kind, "target": target, "t": now_s}
-
-
-static func next_gap(now_s: float, total_s: float, peers: Array, hits: Dictionary, rng: RandomNumberGenerator) -> float:
-	## 60-120 s, but hurry up (60 s) when someone still owes their 2 distractions and time is short.
-	var owed := 0
-	for p: int in peers:
-		owed += maxi(0, MIN_PER_PLAYER - int((hits.get(p, {"n": 0}) as Dictionary)["n"]))
-	var left := total_s - now_s
-	if owed > 0 and left / owed < (GAP_MIN + GAP_MAX) / 2.0 + 10.0:
-		return GAP_MIN
-	return rng.randf_range(GAP_MIN, GAP_MAX)
-
-
-static func plan(total_s: float, peers: Array, seed: int) -> Array:
-	## Dry run of a whole case at real timings: every distraction the director would fire.
-	var rng := RandomNumberGenerator.new()
-	rng.seed = seed
-	var out: Array = []
-	var hits := {}
-	var team_at := TEAM_AT * total_s
-	var team_done := false
-	var t := rng.randf_range(GAP_MIN, GAP_MAX)
-	while t < total_s:
-		if not team_done and team_at <= t:
-			out.append({"kind": "fire_drill", "target": 0, "t": team_at})
-			team_done = true
-		var pick := choose(t, peers, hits, false, false, 1.0, rng)
-		if not pick.is_empty():
-			out.append(pick)
-		t += next_gap(t, total_s, peers, hits, rng)
-	if not team_done:
-		out.append({"kind": "fire_drill", "target": 0, "t": team_at})
-	return out
-
-
 # --- P5-06: the Supervisor's intercom ------------------------------------------------------
 
-func host_intercom(text: String) -> void:
-	_c_intercom.rpc(text)
+func host_intercom(text: String, clip: String = "") -> void:
+	_c_intercom.rpc(text, clip)
+
+
+## P19-06: one of his written lines, in today's mood if there is one for it.
+func host_bark(set_name: String, target: int = 0) -> void:
+	var line := Barks.pick("supervisor", set_name, {"name": Net.display_name(target)}, mood)
+	host_intercom(line[0], line[1])
 
 
 @rpc("authority", "call_local", "reliable")
-func _c_intercom(text: String) -> void:
+func _c_intercom(text: String, clip: String) -> void:
 	var speaker := _office().get_node_or_null("IntercomSpeaker") as Node3D
 	if speaker:
 		Sfx.play_at(speaker, "intercom", -2.0, 40.0)
 		var tw := speaker.create_tween()
 		tw.tween_property(speaker, "scale", Vector3.ONE * 1.25, 0.1)
 		tw.tween_property(speaker, "scale", Vector3.ONE, 0.25)
+		Barks.speak(speaker, "supervisor", text, clip, -8.0, 40.0)
 	intercom_said.emit(text)
 	_director().toast.emit("📢 SUPERVISOR: " + text)
 
@@ -279,6 +319,10 @@ func _c_intercom(text: String) -> void:
 # --- fixtures hook (printer, phone, coffee, Supervisor's door) ------------------------------
 
 func fixture_prompt(f: Fixture, player: Player) -> String:
+	if str(f.name) in ["Intercom", "FormTray"]:
+		return _calls().prompt(str(f.name), player.peer_id)
+	if str(f.name) == "FrontDesk":
+		return _staff().prompt("receptionist", player.peer_id)
 	if _director().is_ghost(player.peer_id) and str(f.name) in ["Printer", "Telephone", "CoffeeMachine"]:
 		return "Your ghostly hands pass right through the %s" % f.display_name
 	match str(f.name):
@@ -300,6 +344,11 @@ func host_fixture(f: Fixture, player: Player) -> bool:
 	var peer := player.peer_id
 	var ghost := _director().is_ghost(peer)
 	match str(f.name):
+		"Intercom", "FormTray":
+			return _calls().host_use(str(f.name), peer)
+		"FrontDesk":
+			_staff().host_talk("receptionist", player)
+			return true
 		"Printer":
 			if ghost:
 				return true
@@ -340,9 +389,9 @@ func host_jam(target: int) -> void:
 	jammed = true
 	jam_progress = 0.0
 	_presses = {}
-	fired.append({"kind": "jam", "target": target})
+	host_opened("jam", target)
 	_c_jam.rpc(true, 0.0)
-	host_intercom(JAM_LINES[_rng.randi_range(0, JAM_LINES.size() - 1)].replace("{name}", Net.display_name(target)))
+	host_bark("jam", target)
 
 
 func host_fix_press(peer: int) -> void:
@@ -361,6 +410,7 @@ func host_fix_press(peer: int) -> void:
 	if jam_progress >= 0.999:
 		jammed = false
 		jam_progress = 0.0
+		host_closed("jam")
 		_c_jam.rpc(false, 0.0)
 		_c_toast_all.rpc("%s cleared the printer jam." % Net.display_name(peer))
 	else:
@@ -416,9 +466,11 @@ func host_ring(target: int) -> void:
 	phone_ringing = true
 	phone_target = target
 	_ring_until = Time.get_ticks_msec() + int(RING_SECONDS * maxf(_scale(), 0.2) * 1000)
-	fired.append({"kind": "phone", "target": target})
+	host_opened("phone", target)
 	_c_ring.rpc(true, target)
-	host_intercom(PHONE_LINES[_rng.randi_range(0, PHONE_LINES.size() - 1)].replace("{name}", Net.display_name(target)))
+	host_bark("phone", target)
+	if _staff():
+		_staff().host_route_call(target)
 
 
 func host_answer(peer: int, roll: float) -> String:
@@ -437,9 +489,18 @@ func host_answer(peer: int, roll: float) -> String:
 	return kind
 
 
+## P19-04: the Receptionist takes the call. Quick and quiet, but nobody hears whether it was a tip.
+func host_take_call() -> bool:
+	if not phone_ringing:
+		return false
+	_stop_ring(0, "")
+	return true
+
+
 func _stop_ring(answered_by: int, _kind: String) -> void:
 	phone_ringing = false
 	phone_target = 0
+	host_closed("phone")
 	_c_ring.rpc(false, answered_by)
 
 
@@ -493,7 +554,7 @@ func voice_muffled_near_phone(listener: Vector3) -> bool:
 # --- P5-04: fire drill ----------------------------------------------------------------------
 
 func host_fire_drill() -> void:
-	if drill_until_ms > 0:
+	if drill_until_ms > 0 or stations_locked():
 		return
 	fired.append({"kind": "fire_drill", "target": 0})
 	var s := _scale()
@@ -501,7 +562,7 @@ func host_fire_drill() -> void:
 	var lock := LOCK_SECONDS * s
 	drill_until_ms = Time.get_ticks_msec() + int(to_point * 1000)
 	_c_drill.rpc(to_point, lock)
-	host_intercom(DRILL_LINES[0])
+	host_bark("drill")
 
 
 func _drill_check() -> void:
@@ -870,9 +931,13 @@ func _c_state(is_jammed: bool, progress: float, ringing: bool, target: int, dril
 
 func host_rekey(old: int, new: int) -> void:
 	## P16-02: a rejoiner keeps their distraction count and whatever is left of their coffee.
-	if _hits.has(old) and not _hits.has(new):
-		_hits[new] = _hits[old]
-	_hits.erase(old)
+	var hits: Dictionary = _st.get("hits", {})
+	if hits.has(old) and not hits.has(new):
+		hits[new] = hits[old]
+	hits.erase(old)
+	for kind: String in open:
+		if open[kind] == old:
+			open[kind] = new
 	if is_caffeinated(old) and Net.players.has(new) and not is_caffeinated(new):
 		_buzz_left[new] = (int(caffeinated[old]) - Time.get_ticks_msec()) / 1000.0
 	caffeinated.erase(old)
@@ -882,21 +947,26 @@ func host_rekey(old: int, new: int) -> void:
 func host_snapshot(to_pid: Dictionary) -> Dictionary:
 	var now := Time.get_ticks_msec()
 	var hits := {}
-	for peer: int in _hits:
+	for peer: int in _st.get("hits", {}):
 		if to_pid.has(peer):
-			hits[to_pid[peer]] = _hits[peer]
-	return {"ran_ms": now - _start_ms, "next_ms": _next_ms - now, "team_done": _team_done, "hits": hits.duplicate(true), "jam": jam_progress if jammed else -1.0}
+			hits[to_pid[peer]] = _st["hits"][peer]
+	var st := _st.duplicate(true)
+	st["hits"] = hits.duplicate(true)
+	return {"ran_ms": now - _start_ms, "st": st, "mood": mood, "jam": jam_progress if jammed else -1.0}
 
 
 func host_restore(s: Dictionary, to_peer: Dictionary) -> void:
 	var now := Time.get_ticks_msec()
 	_start_ms = now - int(s["ran_ms"])
-	_next_ms = now + int(s["next_ms"])
-	_team_done = bool(s["team_done"])
-	for pid: String in s["hits"]:
+	_st = s["st"]
+	var hits := {}
+	for pid: String in _st["hits"]:
 		if to_peer.has(pid):
-			_hits[to_peer[pid]] = s["hits"][pid]
+			hits[to_peer[pid]] = _st["hits"][pid]
+	_st["hits"] = hits
+	_c_mood.rpc(str(s["mood"]))
 	if float(s["jam"]) >= 0.0:
+		open["jam"] = 0  # whoever broke it, it still needs fixing
 		_c_jam.rpc(true, float(s["jam"]))
 
 
@@ -908,5 +978,6 @@ func host_sync_to(peer: int) -> void:
 		_c_caffeinated.rpc(peer, _buzz_left[peer])
 		_buzz_left.erase(peer)
 	host_bingo_for(peer)
+	_c_mood.rpc_id(peer, mood)
 	var now := Time.get_ticks_msec()
 	_c_state.rpc_id(peer, jammed, jam_progress, phone_ringing, phone_target, maxf(0.0, (drill_until_ms - now) / 1000.0), maxf(0.0, (lock_until_ms - now) / 1000.0))

@@ -18,6 +18,7 @@ PALETTE_NAMES = {"beige", "mint", "coral", "mustard", "blue", "wood", "offwhite"
 def cctv_time_ok(t): return isinstance(t, str) and len(t) == 5 and t[2] == ":" and t[:2].isdigit() and t[3:].isdigit() and int(t[:2]) < 24 and int(t[3:]) < 60
 def cctv_min(t): return int(t[:2]) * 60 + int(t[3:])
 # P13: Records Archive vocabulary (must match src/case/archive.gd)
+MOODS = {"micromanager", "bureaucrat", "chaos", "slacker"}
 ARCHIVE_AISLES = {"financial": ("intel", "money_records"), "personnel": ("lead", "suspect_files"), "witness": ("field", "witness_statements")}
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 def archive_shelf(date):  # "14 Oct" -> 0 (Jan-Apr, bottom), 1 (May-Aug, middle), 2 (Sep-Dec, top: needs the ladder)
@@ -191,6 +192,14 @@ for f in sorted(glob.glob(os.path.join(src,"case_*.json"))):
         ce = next((e for e in c["evidence"] if e["id"] == clue), None)
         if ce is None or ce.get("hidden") or (ae is not None and ce["role"] == ae["role"]) or box not in ce["body"] or str(ar.get("date")) not in ce["body"] or str(aisle).upper() not in ce["body"]:
             errs.append(f"{cid}: archive clue {clue} must be a visible item of another role whose body shows the aisle (in capitals), date and box")
+    # P19-02: a case may pin the Supervisor's mood. P19-04: the visitor who leaves a sealed statement at the front desk.
+    if c.get("mood") not in (None, *MOODS): errs.append(f"{cid}: mood must be one of {sorted(MOODS)}")
+    vi = c.get("visitor") or {}
+    ve = next((e for e in c["evidence"] if e["id"] == vi.get("unlocks")), None)
+    if ve is None or ve["id"] not in hidden or ve["role"] != vi.get("role"): errs.append(f"{cid}: visitor must unlock a hidden item of the role it names")
+    elif ve["id"] in unlocked_by: errs.append(f"{cid}: visitor item {ve['id']} is also unlocked by {unlocked_by[ve['id']]}")
+    else: unlocked_by.setdefault(ve["id"], []).append("visitor at the front desk")
+    if not isinstance(vi.get("at"), (int, float)) or not 0.25 <= vi["at"] <= 0.6: errs.append(f"{cid}: visitor 'at' must be a share of the case between 0.25 and 0.6")
     for h in hidden:
         if h not in unlocked_by: errs.append(f"{cid}: hidden item {h} can never be unlocked")
     for g in digs:  # every dig reachable (no cycles, chain ends at an open dig)

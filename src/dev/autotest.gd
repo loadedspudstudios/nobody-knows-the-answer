@@ -21,6 +21,7 @@ var _ghost_r: Dictionary = {}
 var _p17: P17Test
 var _p18: P18Test
 var _layout: LayoutTest
+var _p19: P19Test
 
 
 func _ready() -> void:
@@ -40,6 +41,9 @@ func _ready() -> void:
 	_layout = LayoutTest.new()
 	_layout.name = "Layout"
 	add_child(_layout)
+	_p19 = P19Test.new()
+	_p19.name = "P19"
+	add_child(_p19)
 	if args.has("screenshot"):
 		_screenshot.call_deferred(str(args["screenshot"]), args)
 	active = args.has("autotest")
@@ -264,6 +268,7 @@ func _run_host_loop() -> void:
 	_host_checks["unlocked_evidence_only_to_role_holders"] = unlocked_ok
 	d._deadline_ms += 40000  # room for the Phase 5 checks (and a mid-case ghost)
 	await _host_distraction_checks(inv, d)
+	_host_checks.merge(await _p19.host_run(_phone_target()))
 	if _expect_ghost:
 		await _host_ghost_checks(inv, d)
 	d._deadline_ms = Time.get_ticks_msec() + 1000
@@ -918,6 +923,8 @@ func _screenshot(prefix: String, args: Dictionary) -> void:
 		await _p18.shots(prefix, _snap)
 	if args.has("layout_shots"):
 		await _layout.shots(prefix, _snap)
+	if args.has("p19_shots"):
+		await _p19.shots(prefix, _snap)
 	if args.has("perf_report"):
 		await _perf_report()
 	if args.has("autotest"):
@@ -1420,35 +1427,16 @@ func _host_distraction_checks(inv: Investigation, d: Director) -> void:
 	peers.sort()
 	var a: int = _phone_target()
 	var b: int = peers[0] if peers[0] != a else peers[peers.size() - 1]
-	# P5-01: the director's rules, over 20 simulated 15-minute cases for 2, 3 and 4 players.
-	var plan_ok := true
-	for n: int in [2, 3, 4]:
-		var ps: Array = range(1, n + 1)
-		for seed: int in 20:
-			var events := Distractions.plan(900.0, ps, seed)
-			var drills := events.filter(func(e: Dictionary) -> bool: return e["kind"] == "fire_drill")
-			plan_ok = plan_ok and drills.size() == 1 and is_equal_approx(float(drills[0]["t"]), 540.0)
-			var solo := events.filter(func(e: Dictionary) -> bool: return e["kind"] != "fire_drill")
-			for i: int in range(1, solo.size()):
-				plan_ok = plan_ok and float(solo[i]["t"]) - float(solo[i - 1]["t"]) >= 59.99
-			for p: int in ps:
-				var mine := solo.filter(func(e: Dictionary) -> bool: return e["target"] == p)
-				plan_ok = plan_ok and mine.size() >= 2 and mine.size() <= 4
-				for i: int in range(1, mine.size()):
-					plan_ok = plan_ok and float(mine[i]["t"]) - float(mine[i - 1]["t"]) >= 59.99
-	_host_checks["director_schedule_rules"] = plan_ok
 	_host_checks["director_quiet_in_autotest"] = not dist.auto and dist.fired.is_empty()
 	# The live director fires on its own when it's due.
-	dist._team_done = true  # (the team Fire Drill is tested on its own below)
+	dist._st["team_i"] = 99  # (the team events are tested on their own)
+	dist._st["next"] = 0.0
+	dist._start_ms = Time.get_ticks_msec() - int(dist._total_s * 500)  # half time
 	dist.auto = true
-	dist._next_ms = Time.get_ticks_msec()
 	await _wait(0.3)
 	dist.auto = false
 	_host_checks["director_fires_live"] = dist.fired.size() == 1 and int(dist.fired[0]["target"]) in peers
-	if dist.phone_ringing:
-		dist._stop_ring(0, "")
-	while dist.jammed:
-		dist.host_fix_press(1)
+	_p19.clear()
 	await _wait(0.3)
 	# P5-02: printer jam blocks the queue; 6 solo presses, fewer with a helper.
 	dist.host_jam(a)
@@ -1811,6 +1799,7 @@ func _host_ghost_checks(inv: Investigation, d: Director) -> void:
 		for sq: Dictionary in card:
 			bingo_ok = bingo_ok and sq.keys().size() == 2 and sq.has("text") and sq.has("done") and not titles.has(sq["text"])
 	_host_checks["ghost_bingo_card_has_no_case_data"] = bingo_ok
+	_host_checks.merge(await _p19.host_ghost_run(ghost))
 	t = 0.0
 	while _ghost_r.is_empty() and t < 15.0:
 		await _wait(0.2)

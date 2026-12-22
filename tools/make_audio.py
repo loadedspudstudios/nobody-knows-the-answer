@@ -226,6 +226,31 @@ def sfx():
         x = bandpass(clicks.uniform(-1, 1, n), 1800, 6500) * decay(n, 130) * (0.5 + 0.5 * clicks.random())
         ticks.append(at(x, 0.022 * i + 0.006 * clicks.random(), 0.45))
     s["blinds"] = mix(*ticks)
+    s.update(office_life())
+    return s
+
+
+def office_life():
+    """P19: the placeholder voice (one mumble per word, pitched per character) and the new interruptions.
+    Its own noise source, like the blinds, so everything made before and after it stays the same."""
+    r = np.random.default_rng(19)
+    hiss = lambda sec: r.uniform(-1, 1, int(sec * SR))
+    s = {}
+    t = t_axis(0.17)
+    voice = saw(150, 0.17, 24) * (1 + 0.2 * np.sin(2 * np.pi * 7 * t))
+    s["mumble"] = (bandpass(voice, 280, 900) + bandpass(voice, 1000, 1500) * 0.35) * adsr(len(t), 0.02, 0.04, 0.7, 0.06)
+    s["glitch"] = mix(*[at(square(f, 0.07, 6) * 0.5, 0.075 * i, 0.9) for i, f in enumerate((880, 440, 1320, 220, 660, 110))],
+                      at(square(98, 0.4, 5) * decay(int(0.4 * SR), 5) * 0.8, 0.46, 0.9))
+    s["power_down"] = mix(sweep(420, 28, 1.3) * decay(int(1.3 * SR), 2.2), lowpass(hiss(1.3), 900) * decay(int(1.3 * SR), 9) * 0.6,
+                          at(sine(70, 0.25) * decay(int(0.25 * SR), 18), 0.0, 1.3))
+    s["power_up"] = mix(sweep(60, 520, 0.8) * np.linspace(0, 1, int(0.8 * SR)) ** 2 * decay(int(0.8 * SR), 1.0) * 0.5,
+                        at(lowpass(hiss(0.04), 6000) * 0.8, 0.02, 0.8), at(lowpass(hiss(0.04), 6000) * 0.6, 0.3, 0.8))
+    s["splat"] = mix(lowpass(hiss(0.5), 1400) * decay(int(0.5 * SR), 11), sweep(320, 90, 0.5) * decay(int(0.5 * SR), 14) * 0.5,
+                     at(sweep(700, 1300, 0.05) * decay(int(0.05 * SR), 40) * 0.3, 0.2, 0.5))
+    s["slip"] = mix(sweep(500, 1500, 0.35) * adsr(int(0.35 * SR), 0.02, 0.05, 0.8, 0.1) * 0.5, at(sine(95, 0.3) * decay(int(0.3 * SR), 14), 0.4, 0.75),
+                    at(lowpass(hiss(0.15), 1200) * decay(int(0.15 * SR), 30), 0.4, 0.75))
+    s["mop"] = bandpass(hiss(0.4), 500, 2600) * np.abs(np.sin(2 * np.pi * 2.6 * t_axis(0.4))) * 0.7
+    s["bell"] = mix(sine(2350, 1.1) * decay(int(1.1 * SR), 5), sine(4120, 1.1) * decay(int(1.1 * SR), 8) * 0.35)
     return s
 
 

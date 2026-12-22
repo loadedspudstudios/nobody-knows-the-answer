@@ -187,6 +187,8 @@ Big Bertha, a 1,100 lb Atlantic Giant pumpkin and favorite to win the Millbrook 
   At about 10:35 I saw Gordon Pike's green pickup parked by the livestock gate, plain as day. Engine running. Very suspicious. Very green.
 - **[E30] Witness follow-up: Darla** · *hidden until unlocked by D15#2*  
   My glasses? On my head, where they always are when I'm frying. Now that you say it, the 'green truck' never moved all night. It might have been the big green dumpster by the livestock gate. Does a dumpster have headlights? No. No, it does not.
+- **[E31] Sealed statement: Mrs. Pike** · 22:30 · *hidden until unlocked by visitor at the front desk*  
+  Gordon was on the telephone to the fair from half past ten. Fourteen minutes. I timed it, for the divorce. About eleven he drove off 'to glare at a pumpkin' and he was back by half past, sulking. No pumpkin. I would have noticed eleven hundred pounds of pumpkin.
 
 **Scene Photos**
 

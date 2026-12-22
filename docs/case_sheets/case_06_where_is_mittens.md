@@ -194,6 +194,8 @@ Mittens, an orange tabby of considerable size and zero loyalty, has vanished fro
   At 7:40 I saw Barb Kowalski carry an orange cat into her house! Round, orange, wriggling a bit. Bold as brass!
 - **[E32] Witness follow-up: Mr. Delgado** · *hidden until unlocked by D15#2*  
   I don't jog with my contacts in. Everything orange is a cat without my contacts. Barb's salmon tins come in an orange box... Now I think about it, the cat was quite square.
+- **[E33] Sealed statement: Barb Kowalski's sister** · 07:35 · *hidden until unlocked by visitor at the front desk*  
+  Barb rang me at 07:35 and we talked until ten past eight, same as every morning. She kept putting the phone down to call 'Mittens! Breakfast!' out of the window. No cat came. She was very cut up about it. I had to hear about it for half an hour.
 
 **Scene Photos**
 

@@ -5,6 +5,7 @@ Produces one armature 'CHAR_Rig' with:
   - CHAR_Base mesh (body). Material slots: palette, MAT_NKTA_Skin, MAT_NKTA_Hair
     (Godot overrides the Skin/Hair slot colors for the 3 skin tones and 3 hair colors).
   - 8 cosmetic meshes (COS_*). Godot toggles visibility. "No hat" = hide both hats.
+  - 4 office character outfits (COS_NPC_*, P19-04), hidden on players.
 Each body part is skinned 100% to one bone (chunky, rigid-limb style, no weight painting needed).
 Character faces -Y in Blender (exports facing +Z in glTF/Godot).
 """
@@ -196,11 +197,91 @@ def cosmetics(rig):
     return out
 
 
+def npc_outfits(rig):
+    """P19-04 (B24): one full outfit per recurring office character. Godot shows exactly one of these on an NPC and
+    hides them all on players (CharacterLook). Every shell is at least 5 mm outside the body, so nothing z-fights."""
+    LR = (("L", 1), ("R", -1))
+    R90X, R90Y = (math.radians(90), 0, 0), (0, math.radians(90), 0)
+    out = []
+
+    def shell(tag, swatch, forearm=True, legs=None):
+        P = [part(f"{tag}_chest", (0.465, 0.305, 0.41), (0, 0, 0.905), "chest", swatch, 0.04)]
+        for s, x in LR:
+            P.append(part(f"{tag}_sleeve{s}", (0.128, 0.138, 0.24), (0.29 * x, 0, 0.97), f"upper_arm.{s}", swatch, 0.015))
+            if forearm:
+                P.append(part(f"{tag}_cuff{s}", (0.116, 0.126, 0.185), (0.29 * x, 0, 0.772), f"forearm.{s}", swatch, 0.015))
+            if legs:
+                P += [part(f"{tag}_thigh{s}", (0.165, 0.178, 0.262), (0.111 * x, 0, 0.43), f"thigh.{s}", legs, 0.015),
+                      part(f"{tag}_shin{s}", (0.148, 0.158, 0.20), (0.111 * x, 0, 0.20), f"shin.{s}", legs, 0.015)]
+        if legs:
+            P.append(part(f"{tag}_hips", (0.405, 0.265, 0.175), (0, 0, 0.632), "hips", legs, 0.02))
+        return P
+
+    # Mort, the Janitor: slate-blue coverall, flat cap, big moustache, a ring of keys nobody has ever counted.
+    j = shell("ja", "steel", legs="steel")
+    j += [part("ja_zip", (0.022, 0.012, 0.36), (0, -0.156, 0.90), "chest", "charcoal"),
+          part("ja_patch", (0.12, 0.012, 0.055), (0.115, -0.156, 1.0), "chest", "offwhite"),
+          part("ja_name", (0.08, 0.010, 0.014), (0.115, -0.163, 1.0), "chest", "red"),
+          part("ja_belt", (0.415, 0.275, 0.035), (0, 0, 0.705), "hips", "black"),
+          cyl("ja_ring", 0.045, 0.012, (-0.215, -0.03, 0.635), "hips", "gold", 10, R90Y),
+          part("ja_key1", (0.014, 0.022, 0.08), (-0.218, -0.045, 0.565), "hips", "gold"),
+          part("ja_key2", (0.014, 0.022, 0.07), (-0.218, -0.010, 0.57), "hips", "mustard"),
+          part("ja_rag", (0.09, 0.02, 0.15), (0.09, 0.145, 0.60), "hips", "coral"),
+          cyl("ja_cap", 0.232, 0.085, (0, 0.01, 1.595), "head", "navy", 10),
+          part("ja_visor", (0.28, 0.12, 0.025), (0, -0.245, 1.565), "head", "navy", 0.01)]
+    j += [part(f"ja_tache{s}", (0.085, 0.035, 0.045), (0.042 * x, -0.21, 1.245), "head", "offwhite", 0.012) for s, x in LR]
+    out.append(finish("COS_NPC_Janitor", j, rig))
+
+    # Dolores, the Receptionist: coral blazer, cream blouse, brooch, scarf and a very high bun.
+    r = shell("re", "coral")
+    r += [part("re_blouse", (0.13, 0.012, 0.30), (0, -0.155, 0.96), "chest", "cream"),
+          part("re_skirt", (0.425, 0.285, 0.30), (0, 0, 0.575), "hips", "navy", 0.02),
+          part("re_scarf", (0.22, 0.24, 0.05), (0, -0.01, 1.125), "neck", "mint", 0.015),
+          part("re_knot", (0.06, 0.04, 0.09), (0.05, -0.155, 1.075), "chest", "mint", 0.01),
+          cyl("re_brooch", 0.026, 0.012, (0.15, -0.158, 1.03), "chest", "gold", 8, R90X),
+          cyl("re_bunbase", 0.135, 0.07, (0, 0.05, 1.605), "head", "hair_ginger", 10),
+          cyl("re_bun", 0.10, 0.10, (0, 0.05, 1.68), "head", "hair_ginger", 10),
+          part("re_pencil", (0.30, 0.018, 0.018), (0, 0.05, 1.655), "head", "mustard")]
+    r += [part(f"re_lapel{s}", (0.05, 0.018, 0.26), (0.088 * x, -0.159, 0.98), "chest", "red") for s, x in LR]
+    r += [part(f"re_ear{s}", (0.022, 0.022, 0.05), (0.232 * x, 0.0, 1.245), "head", "gold") for s, x in LR]
+    out.append(finish("COS_NPC_Receptionist", r, rig))
+
+    # Desmond from IT: green hoodie, tool belt, cable over the shoulder.
+    t = shell("it", "plant")
+    t += [part("it_pocket", (0.26, 0.014, 0.11), (0, -0.158, 0.80), "chest", "charcoal", 0.005),
+          part("it_hood", (0.30, 0.12, 0.13), (0, 0.17, 1.07), "chest", "plant", 0.04),
+          part("it_belt", (0.415, 0.275, 0.05), (0, 0, 0.695), "hips", "wood"),
+          part("it_pouch", (0.045, 0.12, 0.13), (0.222, -0.02, 0.62), "hips", "wood", 0.01),
+          part("it_driver", (0.022, 0.022, 0.09), (0.222, -0.04, 0.71), "hips", "red"),
+          part("it_tester", (0.05, 0.09, 0.12), (-0.225, -0.02, 0.62), "hips", "mustard", 0.008),
+          part("it_beanie", (0.435, 0.415, 0.13), (0, 0.01, 1.555), "head", "navy", 0.05),
+          part("it_beanband", (0.445, 0.425, 0.045), (0, 0.01, 1.505), "head", "mustard", 0.012)]
+    t += [part(f"it_cord{s}", (0.012, 0.012, 0.13), (0.05 * x, -0.16, 1.02), "chest", "offwhite") for s, x in LR]
+    out.append(finish("COS_NPC_IT", t, rig))
+
+    # Pip, the Intern Who Knows Nothing: a shirt two sizes too big, a tie two sizes too short, a lanyard for a giant.
+    n = shell("in", "offwhite")
+    n += [part("in_tail", (0.45, 0.30, 0.16), (0, 0, 0.665), "hips", "offwhite", 0.02),
+          part("in_tie", (0.075, 0.016, 0.13), (0, -0.160, 1.02), "chest", "mint"),
+          part("in_strapL", (0.04, 0.014, 0.33), (0.105, -0.161, 0.95), "chest", "mustard"),
+          part("in_strapR", (0.04, 0.014, 0.33), (-0.105, -0.161, 0.95), "chest", "mustard"),
+          part("in_badge", (0.27, 0.016, 0.20), (0, -0.166, 0.735), "chest", "mustard", 0.006),
+          part("in_card", (0.235, 0.012, 0.165), (0, -0.175, 0.735), "chest", "offwhite"),
+          part("in_photo", (0.07, 0.010, 0.085), (-0.065, -0.182, 0.745), "chest", "blue"),
+          part("in_line1", (0.10, 0.010, 0.022), (0.05, -0.182, 0.77), "chest", "red"),
+          part("in_line2", (0.10, 0.010, 0.012), (0.05, -0.182, 0.725), "chest", "charcoal"),
+          part("in_tuft", (0.05, 0.05, 0.10), (0.03, 0.02, 1.615), "head", "hair_brown", 0.015),
+          part("in_tuft2", (0.04, 0.04, 0.075), (-0.03, 0.05, 1.605), "head", "hair_brown", 0.012)]
+    n += [part(f"in_cuffroll{s}", (0.135, 0.145, 0.055), (0.29 * x, 0, 0.695), f"forearm.{s}", "offwhite", 0.012) for s, x in LR]
+    out.append(finish("COS_NPC_Intern", n, rig))
+    return out
+
+
 def build():
     ensure_palette()
     for o in list(bpy.data.objects):
         bpy.data.objects.remove(o, do_unlink=True)
     rig = build_rig()
     base = body(rig)
-    cos = cosmetics(rig)
+    cos = cosmetics(rig) + npc_outfits(rig)
     return rig, base, cos

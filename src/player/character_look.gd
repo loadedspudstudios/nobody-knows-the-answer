@@ -6,6 +6,8 @@ const SCENE_PATH: String = "res://assets/models/characters/CHAR_Base.glb"
 const HATS: Array[String] = ["COS_Hat_Fedora", "COS_Hat_Cap", ""]
 const OUTFITS: Array[String] = ["COS_Outfit_ShirtTie", "COS_Outfit_Hawaiian", "COS_Outfit_Trench"]
 const ACCESSORIES: Array[String] = ["COS_Acc_Glasses", "COS_Acc_Lanyard", "COS_Acc_Headset"]
+## P19-04: the office characters' outfits, in the same glb. Never shown on a player.
+const NPC_OUTFITS: Array[String] = ["COS_NPC_Janitor", "COS_NPC_Receptionist", "COS_NPC_IT", "COS_NPC_Intern"]
 ## Rule of Three labels shown in the wardrobe.
 const LABELS: Dictionary = {
 	"hat": ["Fedora", "Baseball cap", "No hat"],
@@ -25,6 +27,8 @@ const POSE_CLIPS: Array[String] = ["Pose_Thumbs", "Pose_Point", "Pose_Cheer"]
 static func instantiate() -> Node3D:
 	var n := (load(SCENE_PATH) as PackedScene).instantiate() as Node3D
 	Toon.apply(n, 0.014)  # P6-01: toon bands, rim and outline on every character
+	for outfit: String in NPC_OUTFITS:
+		(n.find_child(outfit, true, false) as MeshInstance3D).visible = false
 	var ap := animator(n)
 	if ap:
 		for clip: StringName in ap.get_animation_list():
@@ -61,6 +65,16 @@ static func apply(visual: Node3D, c: Dictionary) -> void:
 			tint.roughness = 0.85
 			Toon.toonify(tint)
 			body.set_surface_override_material(i, tint)
+
+
+## P19-04: an office character: one outfit, plus any of the ordinary accessories.
+static func apply_npc(visual: Node3D, outfit: String, skin: int, hair: int, extras: Array[String]) -> void:
+	apply(visual, {"skin": skin, "hair": hair})
+	for list: Array[String] in [HATS, OUTFITS, ACCESSORIES, NPC_OUTFITS]:
+		for mesh_name: String in list:
+			var m := visual.find_child(mesh_name, true, false) as MeshInstance3D if mesh_name != "" else null
+			if m:
+				m.visible = mesh_name == outfit or mesh_name in extras
 
 
 static func bones(visual: Node3D) -> Dictionary:

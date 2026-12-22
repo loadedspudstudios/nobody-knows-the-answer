@@ -64,7 +64,8 @@
     { "id": "E27", "role": "intel", "tool": "money_records", "kind": "record", "title": "Locker: party supply order slip", "hidden": true, "body": "Bagged in the CCTV evidence locker: a carbon-copy order slip from Millbrook Party Supply. '1 banner: CHAMPION PUMPKIN PIE. Rush job. Paid cash. Name: M. Bloom.' Dated two days before the theft." },
     { "id": "E28", "role": "lead", "tool": "suspect_files", "kind": "record", "title": "Archive: vendor file V-07", "hidden": true, "body": "Fair Board personnel file for vendor V-07, Marty Bloom. Last year's warning letter: 'Your Blue Ribbon Blueberry Pie may not be made from the blueberries that WON the blue ribbon.' Handwritten at the bottom: 'Keep him away from the produce. And the ribbons.'" },
     { "id": "E29", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness: Darla, funnel cake vendor", "body": "At about 10:35 I saw Gordon Pike's green pickup parked by the livestock gate, plain as day. Engine running. Very suspicious. Very green.", "timestamp": "22:35" },
-    { "id": "E30", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness follow-up: Darla", "hidden": true, "body": "My glasses? On my head, where they always are when I'm frying. Now that you say it, the 'green truck' never moved all night. It might have been the big green dumpster by the livestock gate. Does a dumpster have headlights? No. No, it does not." }
+    { "id": "E30", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness follow-up: Darla", "hidden": true, "body": "My glasses? On my head, where they always are when I'm frying. Now that you say it, the 'green truck' never moved all night. It might have been the big green dumpster by the livestock gate. Does a dumpster have headlights? No. No, it does not." },
+    {"id": "E31", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Sealed statement: Mrs. Pike", "hidden": true, "body": "Gordon was on the telephone to the fair from half past ten. Fourteen minutes. I timed it, for the divorce. About eleven he drove off 'to glare at a pumpkin' and he was back by half past, sulking. No pumpkin. I would have noticed eleven hundred pounds of pumpkin.", "timestamp": "22:30"}
   ],
   "contradictions": [
     { "a": "E03", "b": "E04", "kind": "lie", "note": "Marty says he never came back; his pass scanned in at 23:10." },
@@ -87,6 +88,7 @@
     "Hi, this is Darlene Pike. Gordon was home all night snoring through game show reruns. I have never been so bored in my life.",
     "Hello? Is this the pie place? I'd like to pre-order one Champion Pumpkin Pie. The flyer says 'made from a winner'."
   ],
+  "visitor": {"role": "field", "unlocks": "E31", "at": 0.35},
   "digs": [
     { "id": "D1", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Interview: Marty Bloom", "prompt": "Marty is wearing his apron. He says it's a coincidence.",
       "options": [
