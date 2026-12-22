@@ -9,6 +9,7 @@ const EXTRA: String = "·–—‘’“”…•°é"
 
 static var _cache: Dictionary = {}
 static var _warmed: bool = false
+static var _task: int = -1
 
 
 ## Work out every letter's shape ahead of time, on a background thread. Done on first use instead, it froze every
@@ -17,7 +18,14 @@ static func warm() -> void:
 	if _warmed:
 		return
 	_warmed = true
-	WorkerThreadPool.add_task(_render.bind([typed(), hand(), ui(), terminal()]), false, "Warm the paper and computer fonts")
+	_task = WorkerThreadPool.add_task(_render.bind([typed(), hand(), ui(), terminal()]), false, "Warm the paper and computer fonts")
+
+
+## The engine aborts on the way out if a background task was never collected, so Settings calls this when the game closes.
+static func finish_warming() -> void:
+	if _task != -1:
+		WorkerThreadPool.wait_for_task_completion(_task)
+		_task = -1
 
 
 static func _render(fonts: Array) -> void:

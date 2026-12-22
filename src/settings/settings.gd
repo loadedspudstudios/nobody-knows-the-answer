@@ -34,6 +34,10 @@ var _people: Dictionary = {}  # player tag -> {"v": 0 to 2, "m": bool}, newest l
 var _save_at_ms: int = 0
 
 
+func _exit_tree() -> void:
+	Fonts.finish_warming()
+
+
 func _ready() -> void:
 	for a: String in OS.get_cmdline_user_args():
 		if a.begins_with("--autotest") or a.begins_with("--screenshot"):
