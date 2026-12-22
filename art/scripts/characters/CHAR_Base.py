@@ -7,6 +7,10 @@ Produces one armature 'CHAR_Rig' with:
   - Cosmetic meshes (COS_*), listed for the game in src/player/closet.gd. Godot toggles visibility.
     P21-05: everything worn round the neck reaches from 0.142 to 0.178 m in front, so it sits right on every outfit.
   - 4 office character outfits (COS_NPC_*, P19-04), hidden on players.
+  - Hairstyles (COS_Hair_*) and the plain black shoes are pieces of their own (P31), so heels and bald heads work.
+P31: build(female=True) makes the same list of meshes for the female body. Nothing is modelled twice: finish() bends every
+  piece, body and clothes alike, through one shape (female_shape), so whatever fits one body fits the other.
+  The bones are the same for both. New pieces live in CHAR_Extras.py (clothes, hair) and CHAR_Hats.py.
 P30: soft, rounded shapes (nk.loft) after docs/img/style_target_v2.png: a wide rounded head, sloping sleeves, mitten hands.
 Each body part is still skinned 100% to one bone (no weight painting needed), so every clip works unchanged.
 Character faces -Y in Blender (exports facing +Z in glTF/Godot).
@@ -14,7 +18,8 @@ Character faces -Y in Blender (exports facing +Z in glTF/Godot).
 import bmesh, bpy, math
 import nkta_helpers as nk
 
-SKIN_SLOT, HAIR_SLOT = "MAT_NKTA_Skin", "MAT_NKTA_Hair"
+SKIN_SLOT, HAIR_SLOT, GLOW_SLOT = "MAT_NKTA_Skin", "MAT_NKTA_Hair", "MAT_NKTA_Glow"
+FEMALE = False  # set by build()
 
 BONES = {  # name: (head, tail, parent)
     "root":        ((0, 0, 0), (0, 0, 0.2), None),
@@ -22,6 +27,8 @@ BONES = {  # name: (head, tail, parent)
     "chest":       ((0, 0, 0.70), (0, 0, 1.10), "hips"),
     "neck":        ((0, 0, 1.10), (0, 0, 1.13), "chest"),
     "head":        ((0, 0, 1.13), (0, 0, 1.53), "neck"),
+    "spin":        ((0, 0, 1.55), (0, 0, 1.75), "head"),  # P31: turned by HatFx (disco ball, propeller, siren, saucer)
+    "tail":        ((0, 0.17, 1.62), (0, 0.17, 1.80), "head"),  # P31: swung by HatFx (the cat)
     "upper_arm.L": ((0.29, 0, 1.08), (0.29, 0, 0.86), "chest"),
     "forearm.L":   ((0.29, 0, 0.86), (0.29, 0, 0.66), "upper_arm.L"),
     "hand.L":      ((0.29, 0, 0.66), (0.29, 0, 0.53), "forearm.L"),
@@ -79,8 +86,8 @@ def soft(name, rings, bone, swatch, slot=None, power=2.6, verts=16):
     return _bind(nk.loft(name, rings, swatch=swatch, power=power, verts=verts), bone, swatch, slot)
 
 
-def ball(name, r, center, bone, swatch, scale=(1, 1, 1), slot=None):
-    seg = (6, 4) if r < 0.024 else (8, 6)
+def ball(name, r, center, bone, swatch, scale=(1, 1, 1), slot=None, rough=None):
+    seg = rough or ((6, 4) if r < 0.024 else (8, 6))
     return _bind(nk.sphere(name, r, center, swatch, *seg, scale=scale), bone, swatch, slot)
 
 
@@ -130,8 +137,69 @@ def cyl(name, r, depth, center, bone, swatch, verts=10, rot=(0, 0, 0)):
     return o
 
 
+def _curve(z, points):
+    """Smooth interpolation through [(z, value), ...]."""
+    if z <= points[0][0]:
+        return points[0][1]
+    for (z0, a), (z1, b) in zip(points, points[1:]):
+        if z <= z1:
+            t = (z - z0) / (z1 - z0)
+            return a + (b - a) * t * t * (3 - 2 * t)
+    return points[-1][1]
+
+
+def female_shape(co, bone):
+    """P31: where a point of the first body, or of anything worn on it, sits on the female body."""
+    x, y, z = co
+    side = 1 if x >= 0 else -1
+    if bone in ("chest", "hips", "neck", "root"):
+        x *= _curve(z, [(0.45, 1.04), (0.60, 1.07), (0.70, 0.90), (0.78, 0.80), (0.90, 0.86), (1.02, 0.88), (1.12, 0.80)])
+        y *= _curve(z, [(0.50, 1.04), (0.62, 1.06), (0.72, 0.90), (0.80, 0.84), (1.02, 0.88), (1.12, 0.82)])
+        if y < 0:  # the chest: one soft shape, the same for skin, shirt and tie, so layers stay in order
+            up = math.exp(-((z - 0.945) / (0.062 if z < 0.945 else 0.080)) ** 2)
+            y -= 0.040 * up * (1 - 0.30 * math.exp(-(x / 0.030) ** 2)) * max(0.0, 1 - (abs(x) / 0.185) ** 4) * min(1.0, -y / 0.09)
+    elif bone.startswith(("upper_arm", "forearm", "hand")):
+        k = 0.90 if bone.startswith("hand") else 0.84
+        x = side * (0.288 + (abs(x) - 0.288) * k - _curve(z, [(0.60, 0.004), (1.0, 0.030)]))
+        y *= k
+    elif bone.startswith(("thigh", "shin", "foot")):
+        k = _curve(z, [(0.05, 0.86), (0.20, 0.90), (0.30, 0.86), (0.50, 1.02)]) if not bone.startswith("foot") else 0.88
+        x = side * (0.108 + (abs(x) - 0.108) * k)
+        y *= k
+    elif bone == "head":  # a slimmer jaw; from the eyes up both heads are the same, so hats fit
+        x *= _curve(z, [(1.13, 0.86), (1.32, 1.0)])
+        y *= _curve(z, [(1.13, 0.90), (1.30, 1.0)])
+    return x, y, z
+
+
+def to_female(o):
+    o.data.transform(o.matrix_basis)  # the shape is measured from the floor, not from the first piece's own middle
+    o.matrix_basis.identity()
+    names = {g.index: g.name for g in o.vertex_groups}
+    bm = bmesh.new()
+    bm.from_mesh(o.data)
+    deform = bm.verts.layers.deform.verify()
+
+    def bone(v):
+        w = v[deform].items()
+        return names[w[0][0]] if len(w) == 1 else "hips"  # only skirts follow more than one bone
+    # Flat pieces need points in the middle before they can bend round a curve.
+    for axis, cuts in (((0, 0, 1), (0.78, 0.82, 0.86, 0.90, 0.93, 0.96, 0.99, 1.03, 1.07)), ((1, 0, 0), (-0.13, -0.09, -0.05, 0.0, 0.05, 0.09, 0.13))):
+        for c in cuts:
+            faces = [f for f in bm.faces if all(bone(v) == "chest" for v in f.verts) and f.calc_center_median().y < -0.02]
+            geom = faces + list({e for f in faces for e in f.edges}) + list({v for f in faces for v in f.verts})
+            bmesh.ops.bisect_plane(bm, geom=geom, dist=0.0015, plane_co=[a * c for a in axis], plane_no=axis)
+    for v in bm.verts:
+        v.co = female_shape(v.co, bone(v))
+    bm.to_mesh(o.data)
+    bm.free()
+
+
 def finish(name, pieces, rig):
     o = nk.join(name, pieces)
+    o.data.validate()
+    if FEMALE and not name.startswith("COS_Hat_"):
+        to_female(o)
     nk.soften(o, ground=False)
     bpy.context.scene.cursor.location = (0, 0, 0)
     bpy.ops.object.origin_set(type="ORIGIN_CURSOR")
@@ -165,7 +233,6 @@ def body(rig):
     R90X = (math.radians(90), 0, 0)
     for s, x in (("L", 1), ("R", -1)):
         P += [
-            part(f"shoe.{s}", (0.145, 0.255, 0.09), (0.11 * x, -0.045, 0.045), f"foot.{s}", "black", 0.036),
             shin(f"shin.{s}", s, x, "charcoal"),
             thigh(f"thigh.{s}", s, x, "charcoal"),
             upper_arm(f"uparm.{s}", s, x, "offwhite"),
@@ -176,25 +243,22 @@ def body(rig):
             ball(f"ear.{s}", 0.045, (0.207 * x, 0.012, 1.315), "head", "skin_mid", (0.45, 0.75, 1.05), SKIN_SLOT),
             ball(f"eyewhite.{s}", 0.042, (0.082 * x, -0.183, 1.345), "head", "offwhite", (0.95, 0.35, 1.2)),
             ball(f"pupil.{s}", 0.024, (0.076 * x, -0.194, 1.342), "head", "black", (0.95, 0.35, 1.2)),
-            part(f"brow.{s}", (0.095, 0.02, 0.024), (0.086 * x, -0.195, 1.425), "head", "hair_dark", 0.009),
+            part(f"brow.{s}", (0.095, 0.02, 0.016 if FEMALE else 0.024), (0.086 * x, -0.195, 1.430 if FEMALE else 1.425), "head", "hair_dark", 0.009),
         ]
+        if FEMALE:
+            P += [_bind(nk.extrude(f"lash.{s}{i}", [(0.100 * x, 1.378 - i * 0.012), (0.132 * x, 1.402 - i * 0.022), (0.118 * x, 1.366 - i * 0.012)][::-x], 0.012, (0, -0.196, 0), "black"), "head") for i in range(2)]
     P += [
         hips("hips", "charcoal"),
         soft("belt", [(0.692, 0.200, 0.131), (0.724, 0.202, 0.132)], "hips", "darkwood", power=3.8, verts=24),
         part("buckle", (0.055, 0.014, 0.036), (0, -0.134, 0.708), "hips", "gold", 0.005),
         torso("chest", "offwhite"),
-        cyl("neck", 0.075, 0.07, (0, 0, 1.13), "neck", "skin_mid"),
+        _bind(nk.cylinder("neck", 0.075, 0.07, (0, 0, 1.095), 10, "skin_mid"), "neck", "skin_mid", SKIN_SLOT),
         soft("head", [(1.12, 0.105, 0.105), (1.135, 0.150, 0.145), (1.175, 0.187, 0.174), (1.24, 0.203, 0.187), (1.33, 0.206, 0.190), (1.43, 0.203, 0.188),
                       (1.50, 0.190, 0.176), (1.535, 0.155, 0.145), (1.55, 0.095, 0.09)], "head", "skin_mid", SKIN_SLOT, 3.2, 28),
-        ball("nose", 0.034, (0, -0.197, 1.285), "head", "skin_mid", (0.95, 0.85, 1.05), SKIN_SLOT),
+        ball("nose", 0.026 if FEMALE else 0.034, (0, -0.193 if FEMALE else -0.197, 1.285), "head", "skin_mid", (0.95, 0.85, 1.05), SKIN_SLOT),
+        ball("mouth", 0.030, (0, -0.183, 1.222), "head", "red", (1.15, 0.30, 0.50)) if FEMALE else
         _bind(nk.torus("mouth", 0.075, 0.0055, (0, -0.187, 1.283), "darkwood", R90X, (247, 293), 8, 6), "head"),
-        soft("hair_top", [(1.462, 0.213, 0.198, 0, 0.006), (1.52, 0.212, 0.197, 0, 0.006), (1.565, 0.188, 0.172, 0, 0.006), (1.592, 0.130, 0.12, 0, 0.01), (1.60, 0.06, 0.055, 0, 0.01)],
-             "head", "hair_brown", HAIR_SLOT, 3.0, 24),
-        soft("hair_back", [(1.215, 0.150, 0.045, 0, 0.155), (1.26, 0.195, 0.066, 0, 0.142), (1.38, 0.213, 0.085, 0, 0.122), (1.49, 0.213, 0.09, 0, 0.115)],
-             "head", "hair_brown", HAIR_SLOT, 3.0, 20),
-        part("hair_fringe", (0.345, 0.055, 0.062), (0.01, -0.172, 1.492), "head", "hair_brown", 0.028, HAIR_SLOT),
     ]
-    P += [part(f"sideburn{x}", (0.026, 0.07, 0.14), (0.204 * x, -0.055, 1.42), "head", "hair_brown", 0.01, HAIR_SLOT) for x in (1, -1)]
     return finish("CHAR_Base", P, rig)
 
 
@@ -310,7 +374,7 @@ def closet(rig):
         nk.paint(prop[0], sw, lambda c, n, k=k: int((math.atan2(c.y - 0.006, c.x) + math.pi) / (math.pi / 3)) % 6 == k)
     prop += [soft("pr_visor", [(1.488, 0.150, 0.14, 0, -0.20), (1.512, 0.146, 0.132, 0, -0.20)], "head", "red", power=2.8, verts=20),
              cyl("pr_pin", 0.010, 0.07, (0, 0.006, 1.705), "head", "steel"), ball("pr_nut", 0.022, (0, 0.006, 1.745), "head", "mustard")]
-    prop += [_bind(nk.flat(f"pr_blade{s}", [(0.012 * x, -0.018), (0.15 * x, -0.036), (0.185 * x, 0.0), (0.15 * x, 0.036), (0.012 * x, 0.018)][::x], 0.010, (0, 0.006, 1.727), "mustard" if x > 0 else "red"), "head") for s, x in LR]
+    prop += [_bind(nk.flat(f"pr_blade{s}", [(0.012 * x, -0.018), (0.15 * x, -0.036), (0.185 * x, 0.0), (0.15 * x, 0.036), (0.012 * x, 0.018)][::x], 0.010, (0, 0.006, 1.727), "mustard" if x > 0 else "red"), "spin") for s, x in LR]
     item("COS_Hat_Propeller", prop)
 
     # --- tops
@@ -522,11 +586,14 @@ def npc_outfits(rig):
     return out
 
 
-def build():
+def build(female=False):
+    global FEMALE
+    import CHAR_Extras, CHAR_Hats
+    FEMALE = female
     ensure_palette()
     for o in list(bpy.data.objects):
         bpy.data.objects.remove(o, do_unlink=True)
     rig = build_rig()
     base = body(rig)
-    cos = cosmetics(rig) + closet(rig) + npc_outfits(rig)
+    cos = cosmetics(rig) + closet(rig) + CHAR_Extras.build(rig) + CHAR_Hats.build(rig) + npc_outfits(rig)
     return rig, base, cos

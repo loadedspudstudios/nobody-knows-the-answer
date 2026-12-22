@@ -41,7 +41,7 @@ static func make(who: String, info: Dictionary) -> OfficeNpc:
 	n.add_child(visual)
 	var extras: Array[String] = []
 	extras.assign(info.get("extras", []))
-	CharacterLook.apply_npc(visual, info["outfit"], info["skin"], info["hair"], extras)
+	CharacterLook.apply_npc(visual, info["outfit"], info["skin"], info["hair"], extras, int(info.get("body", 0)))
 	n._anim = CharacterLook.animator(visual)
 	var b := CharacterLook.bones(visual)
 	n._skeleton = b["skeleton"]

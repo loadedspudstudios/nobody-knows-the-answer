@@ -14,9 +14,11 @@ const DEFAULTS: Dictionary = {
 	# voice
 	"input_device": "Default", "output_device": "Default", "voice_mode": 0, "mic_muted": false, "vox_db": -34.0, "denoise": 1,
 	# video
-	"fps_cap": 1, "vsync": true, "background_throttle": true, "quality": 2, "render_scale": 1.0, "fullscreen": false,
+	"fps_cap": 1, "vsync": true, "background_throttle": true, "quality": 2, "render_scale": 1.0, "fullscreen": false, "hat_lights": true,  # P31-06
 	# controls
 	"mouse_sens": 1.0, "invert_y": false,
+	# what other players wrote themselves (P31-08): off swaps it for the game's own lines
+	"custom_text": true,
 }
 const RANGES: Dictionary = {
 	"master": [0.0, 1.0], "music": [0.0, 1.0], "sfx": [0.0, 1.0], "voice": [0.0, 1.0], "voice_mode": [0, 2],

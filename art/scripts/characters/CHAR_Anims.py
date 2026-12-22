@@ -11,6 +11,9 @@ It rebuilds CHAR_Base (same mesh and cosmetics) and adds these actions, all loop
   Pose_Thumbs 1.0 s  reveal pose 0: arms folded across the chest, little bounce
   Pose_Point  1.0 s  reveal pose 1: points at the camera
   Pose_Cheer  1.0 s  reveal pose 2: both arms up, wiggling
+  Intro_Tip   1.5 s  comic intro (P31-07): strolls in, tips the hat, nods. Plays once, then a pose follows
+  Intro_Trip  1.5 s  comic intro: runs in, trips, lies there, pops up as if nothing happened. Once
+  Intro_Wind  1.5 s  comic intro: turns slowly into the wind, chin up, fists on hips. Once
 
 Angles are rotations about each bone's local X axis (positive = forward for legs and arms on this rig),
 which is the same convention the Godot fallback in player.gd uses, so either can stand in for the other.
@@ -25,7 +28,11 @@ FPS = 24
 
 
 def _q(angle):
-    return Quaternion((1, 0, 0), angle)
+    """A number turns about the bone's X; a tuple is (x, y, z), turned x first (for the root: pitch, yaw, roll)."""
+    if isinstance(angle, (int, float)):
+        return Quaternion((1, 0, 0), angle)
+    x, y, z = angle
+    return Quaternion((0, 1, 0), y) @ Quaternion((0, 0, 1), z) @ Quaternion((1, 0, 0), x)
 
 
 def _clip(rig, name, seconds, keys, loc_keys=None):
@@ -113,6 +120,37 @@ def build_actions(rig):
         "upper_arm.L": _wave(0.15, -2.7), "upper_arm.R": _wave(0.15, -2.7, math.pi),
         "forearm.L": _hold(-0.4), "forearm.R": _hold(-0.4),
         "head": _wave(0.08, -0.1),
+    }))
+    # P31-07 comic intros. The reveal's camera looks at x = 0; -1.6 is out of the picture on the left.
+    steps = lambda n, amp, t1, sign: [(t1 * i / n, sign * amp * (1 if i % 2 else -1)) for i in range(n)] + [(t1 + 0.06, 0.0), (1.0, 0.0)]
+    knees = lambda n, amp, t1, odd: [(t1 * i / n, amp if i % 2 == odd else 0.0) for i in range(n)] + [(t1 + 0.06, 0.0), (1.0, 0.0)]
+    acts.append(_clip(rig, "Intro_Tip", 1.5, {
+        "root": [(0.0, (0, 1.35, 0)), (0.34, (0, 1.35, 0)), (0.46, (0, 0, 0)), (1.0, (0, 0, 0))],
+        "thigh.L": steps(4, 0.55, 0.36, 1), "thigh.R": steps(4, 0.55, 0.36, -1), "shin.L": knees(4, 0.5, 0.36, 0), "shin.R": knees(4, 0.5, 0.36, 1),
+        "upper_arm.L": steps(4, 0.4, 0.36, -1),
+        "upper_arm.R": [(0.0, 0.3), (0.12, -0.3), (0.24, 0.3), (0.40, 0.0), (0.56, (-2.15, 0, 0.22)), (0.80, (-2.15, 0, 0.22)), (0.94, 0.0), (1.0, 0.0)],
+        "forearm.R": [(0.0, 0.0), (0.40, 0.0), (0.56, -1.05), (0.66, -0.85), (0.80, -1.05), (0.94, 0.0), (1.0, 0.0)],
+        "head": [(0.0, 0.0), (0.54, 0.0), (0.66, 0.32), (0.78, 0.32), (0.90, -0.05), (1.0, 0.0)],
+        "chest": [(0.0, 0.05), (0.54, 0.0), (0.68, 0.14), (0.80, 0.14), (0.92, 0.0), (1.0, 0.0)],
+    }, {"root": [(0.0, (-1.2, 0, 0)), (0.38, (0, 0, 0)), (1.0, (0, 0, 0))]}))
+    acts.append(_clip(rig, "Intro_Trip", 1.5, {
+        "root": [(0.0, (0.15, 1.45, 0)), (0.26, (0.25, 1.45, 0)), (0.40, (1.50, 1.45, 0)), (0.44, (1.42, 1.45, 0)), (0.48, (1.50, 1.45, 0)), (0.70, (1.50, 1.45, 0)), (0.80, (0.4, 0.6, 0)), (0.88, (-0.12, 0, 0)), (0.95, (0, 0, 0)), (1.0, (0, 0, 0))],
+        "thigh.L": [(0.0, -0.9), (0.08, 0.7), (0.16, -0.9), (0.24, 0.6), (0.40, 0.1), (0.56, 0.0), (0.70, 0.0), (0.80, -0.8), (0.90, 0.0), (1.0, 0.0)],
+        "thigh.R": [(0.0, 0.9), (0.08, -0.8), (0.16, 0.8), (0.24, 0.9), (0.40, 0.5), (0.52, 0.0), (0.70, 0.0), (0.80, -0.8), (0.90, 0.0), (1.0, 0.0)],
+        "shin.L": [(0.0, 0.2), (0.08, 1.0), (0.16, 0.2), (0.24, 1.0), (0.42, 1.3), (0.56, 0.2), (0.64, 0.9), (0.70, 0.2), (0.80, 1.2), (0.90, 0.0), (1.0, 0.0)],
+        "shin.R": [(0.0, 1.0), (0.08, 0.2), (0.16, 1.0), (0.24, 0.6), (0.42, 0.9), (0.54, 0.0), (0.80, 1.2), (0.90, 0.0), (1.0, 0.0)],
+        "upper_arm.L": [(0.0, 0.8), (0.08, -0.8), (0.16, 0.8), (0.26, -1.6), (0.36, -2.9), (0.70, -2.9), (0.84, -1.0), (0.95, 0.0), (1.0, 0.0)],
+        "upper_arm.R": [(0.0, -0.8), (0.08, 0.8), (0.16, -0.8), (0.26, -2.0), (0.36, -2.7), (0.70, -2.7), (0.84, -1.0), (0.95, 0.0), (1.0, 0.0)],
+        "head": [(0.0, 0.0), (0.24, 0.0), (0.38, -0.5), (0.50, 0.1), (0.62, -0.35), (0.72, -0.1), (0.90, 0.0), (1.0, 0.0)],
+    }, {"root": [(0.0, (-1.25, 0, 0)), (0.24, (-0.70, 0, 0)), (0.32, (-0.78, 0.16, 0)), (0.40, (-1.05, 0.17, 0)), (0.44, (-1.03, 0.21, 0)), (0.48, (-1.02, 0.17, 0)), (0.70, (-1.02, 0.17, 0)), (0.80, (-0.25, 0.22, 0)), (0.90, (0, 0, 0)), (1.0, (0, 0, 0))]}))
+    hands = lambda x: [(0.0, 0.0), (0.42, 0.0), (0.62, (0.15, 0, -0.75 * x)), (1.0, (0.15, 0, -0.75 * x))]
+    acts.append(_clip(rig, "Intro_Wind", 1.5, {
+        "root": [(0.0, (0, 2.7, 0)), (0.20, (0, 2.6, 0)), (0.60, (0.02, 0.15, 0)), (1.0, (0.02, 0.0, 0))],
+        "chest": [(0.0, 0.10), (0.4, 0.05), (0.66, -0.10), (0.76, -0.07), (0.86, -0.11), (1.0, -0.08)],
+        "head": [(0.0, 0.30), (0.35, 0.25), (0.66, -0.22), (1.0, -0.18)],
+        "upper_arm.L": hands(1), "upper_arm.R": hands(-1),
+        "forearm.L": [(0.0, 0.0), (0.42, 0.0), (0.62, (0, 0, 1.5)), (1.0, (0, 0, 1.5))], "forearm.R": [(0.0, 0.0), (0.42, 0.0), (0.62, (0, 0, -1.5)), (1.0, (0, 0, -1.5))],
+        "thigh.L": [(0.0, 0.0), (0.45, 0.0), (0.62, (0, 0, -0.14)), (1.0, (0, 0, -0.14))], "thigh.R": [(0.0, 0.0), (0.45, 0.0), (0.62, (0, 0, 0.14)), (1.0, (0, 0, 0.14))],
     }))
     # Leave the rig in rest pose with no active action so the exported bind pose is clean.
     rig.animation_data.action = None

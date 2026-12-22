@@ -38,8 +38,13 @@ const COLORS: Dictionary = {
 const PLAYER_COLORS: Array[Color] = [
 	Color(0.96, 0.49, 0.42), Color(0.42, 0.58, 0.93), Color(0.60, 0.86, 0.74), Color(0.95, 0.76, 0.25),
 ]
-const SKIN: Array[Color] = [Color(0.96, 0.76, 0.60), Color(0.85, 0.58, 0.39), Color(0.47, 0.30, 0.20)]
-const HAIR: Array[Color] = [Color(0.14, 0.11, 0.10), Color(0.45, 0.29, 0.17), Color(0.85, 0.45, 0.20)]
+## Only ever add to the end: saved looks store the index. The first three belong to the mugshots and models too.
+const SKIN: Array[Color] = [Color(0.96, 0.76, 0.60), Color(0.85, 0.58, 0.39), Color(0.47, 0.30, 0.20),
+	Color(0.99, 0.87, 0.77), Color(0.93, 0.70, 0.52), Color(0.78, 0.60, 0.40), Color(0.71, 0.46, 0.29), Color(0.59, 0.38, 0.25), Color(0.33, 0.20, 0.14),
+	Color(0.47, 0.74, 0.32), Color(0.62, 0.42, 0.80), Color(0.36, 0.60, 0.90), Color(0.97, 0.55, 0.70), Color(0.97, 0.55, 0.18), Color(0.98, 0.84, 0.28),
+	Color(0.85, 0.22, 0.20), Color(0.36, 0.78, 0.74), Color(0.66, 0.68, 0.72)]
+const HAIR: Array[Color] = [Color(0.14, 0.11, 0.10), Color(0.45, 0.29, 0.17), Color(0.85, 0.45, 0.20),
+	Color(0.93, 0.76, 0.42), Color(0.72, 0.72, 0.73), Color(0.95, 0.47, 0.66), Color(0.30, 0.55, 0.88), Color(0.45, 0.72, 0.36)]
 
 ## P30: big plain surfaces get a seamless painted texture, laid on in metres: name -> [texture, metres per repeat].
 const SURFACES: Dictionary = {"carpet": ["planks", 2.0], "cream": ["plaster", 3.0], "roomwall": ["roomwall", 3.0], "wainscot": ["panel", 1.0],

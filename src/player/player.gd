@@ -61,6 +61,7 @@ var _pitch: float = 0.0
 var _head: Node3D
 var _camera: Camera3D
 var _name_tag: Label3D
+var _over: float = 0.0  # how much taller than usual the hat makes you
 var _prompt: String = ""
 var _focus: Node = null
 var _highlight: Highlight = null
@@ -167,6 +168,10 @@ func refresh_profile() -> void:
 func apply_cosmetics(c: Dictionary) -> void:
 	if _visual:
 		CharacterLook.apply(_visual, c)
+		_over = maxf(0.0, CharacterLook.height(_visual) - 1.80)  # P31: a traffic cone lifts your name tag
+		_name_tag.position.y = 2.0 + _over
+		if _icon:
+			_icon.position.y = 2.24 + _over
 
 
 ## P17-04: a small sign over the head: "talk", "unheard" (a teammate can't hear them) or "" for none.
@@ -177,7 +182,7 @@ func show_icon(icon: String) -> void:
 		_icon = Sprite3D.new()
 		_icon.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		_icon.pixel_size = 0.004
-		_icon.position = Vector3(0, 2.24, 0)
+		_icon.position = Vector3(0, 2.24 + _over, 0)
 		add_child(_icon)
 	_icon.visible = icon != "" and not is_local()
 	if _icon.visible:
@@ -201,7 +206,7 @@ func say(text: String) -> void:
 	_bubble.width = 420
 	_bubble.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_bubble.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
-	_bubble.position = Vector3(0, 2.4, 0)
+	_bubble.position = Vector3(0, 2.4 + _over, 0)
 	add_child(_bubble)
 	get_tree().create_timer(clampf(2.5 + text.length() * 0.06, 3.0, 7.0)).timeout.connect(_bubble.queue_free)
 

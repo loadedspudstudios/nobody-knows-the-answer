@@ -26,6 +26,7 @@ var _p19: P19Test
 var _p20: P20Test
 var _p30: P30Test
 var _p21: P21Test
+var _p31: P31Test
 
 
 func _ready() -> void:
@@ -57,6 +58,9 @@ func _ready() -> void:
 	_p21 = P21Test.new()
 	_p21.name = "P21"
 	add_child(_p21)
+	_p31 = P31Test.new()
+	_p31.name = "P31"
+	add_child(_p31)
 	_p30 = P30Test.new()
 	_p30.name = "P30"
 	add_child(_p30)
@@ -963,6 +967,8 @@ func _screenshot(prefix: String, args: Dictionary) -> void:
 		await _p20.shots(prefix, _snap)
 	if args.has("p21_shots"):
 		await _p21.shots(prefix, _snap)
+	if args.has("p31_shots"):
+		await _p31.shots(prefix, _snap, str(args["p31_shots"]))
 	if args.has("p19_shots"):
 		await _p19.shots(prefix, _snap)
 	if args.has("perf_report"):
