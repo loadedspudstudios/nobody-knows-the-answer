@@ -61,6 +61,7 @@ func open() -> void:
 	_desk.visible = true
 	_desk.closed.connect(close)
 	_desk.lay_out("WARDROBE")
+	_tabs.clear()  # last visit's buttons went with last visit's desk
 	_section_tabs = []
 	for i: int in SECTIONS.size():
 		var b := PaperKit.tab(SECTIONS[i][0], show_section.bind(i), _desk, Look.CARD, 30)
@@ -192,7 +193,7 @@ func _closet_cards(cat: String) -> void:
 		cards.append(c)
 	if rolls:  # open where the thing you wear is
 		var row := order.find(int(_current.get(cat, 0))) / 2
-		(func() -> void: if is_instance_valid(scroll): scroll.scroll_vertical = maxi(0, int((row - 1) * (h + 14)))).call_deferred()
+		scroll.set_deferred("scroll_vertical", maxi(0, int((row - 1) * (h + 14))))
 
 
 # --- the comic intro (P31-07) --------------------------------------------------------------------------

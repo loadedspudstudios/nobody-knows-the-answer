@@ -59,6 +59,43 @@ func client_run() -> Dictionary:
 	return out
 
 
+## P31-11, Josh's report: dress, walk off, come back and dress again. Every section and tab, three visits running.
+func gear() -> Dictionary:
+	var ui := get_tree().current_scene.get_node("LobbyUI")
+	var w := ui.get("_wardrobe") as WardrobeUI
+	var me := multiplayer.get_unique_id()
+	var before: Dictionary = (Net.players[me]["cosmetics"] as Dictionary).duplicate()
+	var intro: Dictionary = (Net.players[me]["intro"] as Dictionary).duplicate()
+	var whole := true
+	var kept := true
+	var mirror := get_tree().current_scene.find_child("WardrobeMirror", true, false) as Wardrobe
+	whole = mirror != null and mirror.get_parent().get_parent() is BreakRoom
+	for visit: int in 3:
+		ui.call("open_wardrobe")
+		await _wait(0.05)
+		for section: Array in WardrobeUI.SECTIONS:
+			for tab: String in section[1]:
+				w.show_tab(tab)
+				var shown: Array = w._tabs.values().filter(func(b: Variant) -> bool: return is_instance_valid(b) and (b as Node).is_inside_tree())
+				whole = whole and w.visible and shown.size() == (section[1] as Array).size() and w._grid.find_children("*", "PickCard", true, false).size() == \
+					(3 if Closet.ITEMS.get(tab) == null else (Closet.ITEMS[tab] as Array).size())
+		w.show_tab("outfit")
+		w._pick("outfit", visit % 3)
+		w._pick("body", visit % 2)
+		w._pick_intro("in", visit)
+		await _wait(0.4)
+		w.close()
+		await _wait(0.2)
+		kept = kept and int(Net.players[me]["cosmetics"]["outfit"]) == visit % 3 and int(Net.players[me]["cosmetics"]["body"]) == visit % 2 and int(Net.players[me]["intro"]["in"]) == visit
+		var p := Player.find(get_tree(), me)
+		if p:
+			whole = whole and p.input_enabled
+	_d().request_cosmetics.rpc_id(1, before, str(Net.players[me]["title"]))
+	_d().request_intro.rpc_id(1, intro)
+	await _wait(0.3)
+	return {"p31_wardrobe_opens_whole_every_time": whole, "p31_every_visit_changes_my_clothes": kept}
+
+
 # --- pictures ------------------------------------------------------------------------------------
 
 ## People side by side in rows, each in their own look, seen from `yaw`.
@@ -120,6 +157,20 @@ func shots(prefix: String, snap: Callable, only: String = "") -> void:
 	get_viewport().disable_3d = false
 	if only in ["", "room"]:
 		await _room_shots(prefix, snap)
+	if only == "break":
+		var room := (get_tree().current_scene.get_node("BreakGames") as BreakGames).room
+		Player.find(get_tree(), 1).request_release.rpc_id(1, Vector3.FORWARD, false)
+		room.door.host_set_open(true)
+		for v: Array in [["wardrobe", Vector3(6.6, 0.05, -9.4), -0.25], ["wardrobe_wide", Vector3(8.6, 0.05, -5.6), 0.5]]:
+			var p := Player.find(get_tree(), 1)
+			p.global_position = room.to_global(v[1])
+			p.set("_yaw", room.global_rotation.y + v[2])
+			p.set("_pitch", -0.05)
+			await _wait(1.0)
+			await snap.call("%s_p31_%s.png" % [prefix, v[0]])
+		await snap.call("%s_p31_prompt.png" % prefix)
+	if only == "gear":
+		print("GEAR ", await gear())
 	if only in ["", "ui"]:
 		await _ui_shots(prefix, snap)
 	if only in ["", "reveal"]:
