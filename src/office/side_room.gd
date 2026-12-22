@@ -7,7 +7,7 @@ extends Node3D
 ## Z runs along the wall. The office builds the wall itself (with the doorway gap); this node builds the
 ## floor, ceiling and the other three walls, the swinging door, lights and the shared room kit (art list B13).
 ##
-## P9-03 look: moodier than the office, like the reference rooms: lavender-grey walls over a slate wainscot,
+## P9-03 look: moodier than the office, like the reference rooms: warm plaster over wood panelling,
 ## checker vinyl floor, one warm hero lamp, a ceiling panel, a dome camera watching the door.
 ## P9-04 privacy hook: host_viewers() names the only peers a room screen may ever send data to (the holders
 ## of the room's role, never ghosts). Phases 10 to 13 route every room screen through it.
@@ -194,22 +194,10 @@ func _floor() -> StandardMaterial3D:
 
 
 static func floor_material() -> StandardMaterial3D:
-	## Checker vinyl tiles (0.5 m), slate and grey, from the reference rooms.
+	## Checker vinyl, 0.5 m tiles, in two warm browns (P30).
 	if _floor_mat == null:
-		var img := Image.create(2, 2, false, Image.FORMAT_RGB8)
-		var a := Color(0.47, 0.47, 0.51)
-		var b := Color(0.37, 0.37, 0.42)
-		img.set_pixel(0, 0, a)
-		img.set_pixel(1, 1, a)
-		img.set_pixel(1, 0, b)
-		img.set_pixel(0, 1, b)
 		_floor_mat = StandardMaterial3D.new()
-		_floor_mat.albedo_texture = ImageTexture.create_from_image(img)
-		_floor_mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-		_floor_mat.uv1_triplanar = true
-		_floor_mat.uv1_world_triplanar = true
-		_floor_mat.uv1_scale = Vector3.ONE  # one 2 x 2 repeat per metre = 0.5 m tiles
-		_floor_mat.roughness = 0.85
+		Palette.surface(_floor_mat, "vinyl", 1.0)
 		Toon.toonify(_floor_mat)
 	return _floor_mat
 
@@ -253,25 +241,16 @@ func _build_door() -> void:
 
 func _build_lights() -> void:
 	var cx := HALF_WALL + depth / 2
-	var panel := _mesh(Vector3(1.2, 0.03, 0.6), Vector3(cx, H - 0.012, 0), null)
-	var pm := StandardMaterial3D.new()
-	pm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	pm.albedo_color = Color(1.0, 0.97, 0.9)
-	pm.emission_enabled = true
-	pm.emission = Color(1.0, 0.95, 0.85)
-	pm.emission_energy_multiplier = 1.4
-	panel.material_override = pm
-	panel.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	dressing.add_child(panel)
+	dressing.add_child((get_tree().get_first_node_in_group("office")).call("pendant", Vector3(cx + 0.6, H - 0.72, 0.4)))
 	var key := OmniLight3D.new()  # warm hero lamp
 	key.name = "HeroLamp"
-	key.light_color = Color(1.0, 0.82, 0.58)
+	key.light_color = Color(1.0, 0.80, 0.55)
 	key.light_energy = 0.9
 	key.omni_range = 5.5
 	key.position = Vector3(cx + 0.6, 2.1, 0.4)
 	dressing.add_child(key)
-	var fill := OmniLight3D.new()  # cool bounce so corners go lavender, not black
-	fill.light_color = Color(0.72, 0.76, 1.0)
+	var fill := OmniLight3D.new()  # warm bounce so corners never go black
+	fill.light_color = Color(1.0, 0.86, 0.72)
 	fill.light_energy = 0.35
 	fill.omni_range = 7.5
 	fill.position = Vector3(cx, 2.6, 0)

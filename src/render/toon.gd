@@ -1,23 +1,21 @@
 class_name Toon
-## P6-01 / P6-12: the game's look. Every material is a soft 2-band toon (Godot's toon diffuse, no specular)
-## with a faint rim light, and chunky props and characters get a thin inverted-hull outline
-## (assets/shaders/outline.gdshader). Call Toon.apply(node) on anything built from a glb or Palette materials.
+## The game's 3D look (docs/08_Art_Style.md, target docs/img/style_target_v2.png). P30 replaced the hard toon bands
+## and black outlines with soft, warm, painted materials: wrapped light, a little sheen, the painted atlas from
+## tools/make_textures.py, and the warm shading baked into every model's vertex colours by nkta_helpers.soften().
+## Call Toon.apply(node) on anything built from a glb or Palette materials. (The name stayed: 100 call sites use it.)
 ##
-## P6-12 outline fix: low-poly meshes have split (hard-edge) normals, so pushing the hull out along them tore
-## every corner apart and the outline floated off the model. Toon.outline() now gives each mesh a copy that
-## carries a welded, corner-corrected outline direction per vertex (CUSTOM0) plus its rest normal (CUSTOM1);
-## the shader rotates that direction by the skinned normal so animated characters stay outlined too.
-## Width is now screen-space (about 1.5 px at 1080p), so lines stay tight up close and never vanish far off.
-##
-## P6-12 palette: every glb's embedded palette strip is swapped for one shared strip built from Palette,
-## so the art style can be retuned in one place (src/office/palette.gd) without rebuilding the models.
+## The dark hull outline is off (OUTLINES). Its welded meshes are still what the item highlight draws with, so
+## outline_mesh() stays: low-poly meshes have split normals, and pushing a hull out along them would tear it apart.
 
+const OUTLINES: bool = false
+const ATLAS: Texture2D = preload("res://assets/textures/atlas.png")
 const OUTLINE_SHADER: Shader = preload("res://assets/shaders/outline.gdshader")
-const RIM: float = 0.2
-const RIM_TINT: float = 0.7
-const ROUGHNESS: float = 0.75  # also softens the toon band edge in Godot's toon diffuse
+const RIM: float = 0.12
+const RIM_TINT: float = 0.8
+const ROUGHNESS: float = 0.62
+const SHEEN: float = 0.28
 const PALETTE_MAT: String = "MAT_NKTA_Palette"
-## Swatch order of art/scripts/nkta_helpers.py PALETTE (column index in the glb palette strip).
+## Swatch order of art/scripts/nkta_helpers.py PALETTE (tile index in the atlas, 8 to a row).
 const SWATCHES: Array[String] = [
 	"beige", "mint", "coral", "mustard", "blue", "wood", "offwhite", "charcoal",
 	"skin_light", "skin_mid", "skin_dark", "hair_dark", "hair_brown", "hair_ginger", "khaki", "red",
@@ -28,19 +26,6 @@ const SWATCHES: Array[String] = [
 static var _outlines: Dictionary = {}  # width -> ShaderMaterial
 static var _done: Dictionary = {}  # material instance id -> true
 static var _outlined_meshes: Dictionary = {}  # source mesh instance id -> [source, ArrayMesh]
-static var _palette_tex: Dictionary = {}  # strip width -> ImageTexture
-
-
-## The shared palette strip, `width` swatches wide. A glb keeps the strip width it was built with (UVs sit on
-## swatch centres), so older 24-wide glbs and newer wider ones each get a strip of their own width.
-static func palette_texture(width: int = SWATCHES.size()) -> ImageTexture:
-	width = clampi(width, 1, SWATCHES.size())
-	if not _palette_tex.has(width):
-		var img := Image.create(width, 1, false, Image.FORMAT_RGB8)
-		for i: int in width:
-			img.set_pixel(i, 0, Palette.swatch(SWATCHES[i]))
-		_palette_tex[width] = ImageTexture.create_from_image(img)
-	return _palette_tex[width]
 
 
 static func toonify(m: Material) -> void:
@@ -51,11 +36,14 @@ static func toonify(m: Material) -> void:
 	if sm.shading_mode == BaseMaterial3D.SHADING_MODE_UNSHADED:
 		return
 	if sm.resource_name.begins_with(PALETTE_MAT) and sm.albedo_texture:
-		sm.albedo_texture = palette_texture(sm.albedo_texture.get_width())
-		sm.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-	sm.diffuse_mode = BaseMaterial3D.DIFFUSE_TOON
-	sm.specular_mode = BaseMaterial3D.SPECULAR_DISABLED  # flat colour bands, no glossy hotspots
-	sm.roughness = maxf(sm.roughness, ROUGHNESS)
+		sm.albedo_texture = ATLAS
+		sm.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	sm.vertex_color_use_as_albedo = true  # the baked shading (meshes without any count as white)
+	sm.diffuse_mode = BaseMaterial3D.DIFFUSE_LAMBERT_WRAP
+	sm.specular_mode = BaseMaterial3D.SPECULAR_SCHLICK_GGX
+	sm.metallic = 0.0
+	sm.metallic_specular = SHEEN
+	sm.roughness = ROUGHNESS
 	sm.rim_enabled = true
 	sm.rim = RIM
 	sm.rim_tint = RIM_TINT
@@ -71,9 +59,9 @@ static func outline_material(width: float = 0.012) -> ShaderMaterial:
 	return _outlines[width]
 
 
-## Give one mesh instance a tight outline: swaps in the outline-ready copy of its mesh and sets the overlay.
+## Give one mesh instance a tight outline, when OUTLINES are on: swaps in the outline-ready copy of its mesh and sets the overlay.
 static func outline(mi: MeshInstance3D, width: float = 0.012) -> void:
-	if mi.mesh == null:
+	if mi.mesh == null or not OUTLINES:
 		return
 	var om := outline_mesh(mi.mesh)
 	if om != mi.mesh:
@@ -175,7 +163,7 @@ static func _pack3(v: PackedVector3Array) -> PackedFloat32Array:
 	return out
 
 
-## Toon every material under `node`; give meshes an outline when `outline_width` > 0.
+## Restyle every material under `node`; give meshes an outline when `outline_width` > 0.
 static func apply(node: Node, outline_width: float = 0.0) -> void:
 	var mi := node as MeshInstance3D
 	if mi and mi.mesh:
@@ -190,7 +178,7 @@ static func apply(node: Node, outline_width: float = 0.0) -> void:
 		apply(c, outline_width)
 
 
-## Instance a glb scene from res://assets/models/props, toon it and (optionally) outline it.
+## Instance a glb scene from res://assets/models/props in the game's look.
 static func model(prop_name: String, outline_width: float = 0.012) -> Node3D:
 	var scene := load("res://assets/models/props/%s.glb" % prop_name) as PackedScene
 	var n := scene.instantiate() as Node3D
