@@ -41,6 +41,8 @@ static func make_sheet(d: Dictionary) -> Sheet:
 	ink.albedo_color = Color.WHITE
 	face.material_override = ink
 	mesh.add_child(face)
+	if EvidenceType.of_sheet(d) == EvidenceType.SAMPLE:
+		visual.add_child(_bag(paper))
 	var s := Sheet.new()
 	# Prop.make builds collision, visual and the transform synchronizer; copy its children over.
 	var base := Prop.make(str(d["name"]), "", shape, visual, 0.05)
@@ -81,6 +83,39 @@ func _ready() -> void:
 		_render.call_deferred()
 
 
+## P24-03: a real thing travels in its evidence bag: the report on its card, under clear plastic with a red seal.
+static func _bag(paper: Vector2) -> Node3D:
+	var root := Node3D.new()
+	root.name = "Bag"
+	for part: Array in [[Vector3(paper.x + 0.05, 0.010, paper.y + 0.07), Vector3(0, 0.0015, -0.005), Color(0.80, 0.92, 0.98, 0.26)],
+			[Vector3(paper.x + 0.052, 0.012, 0.022), Vector3(0, 0.0015, -(paper.y + 0.07) / 2 + 0.006), Color(Look.RED, 1.0)]]:
+		var m := MeshInstance3D.new()
+		var bm := BoxMesh.new()
+		bm.size = part[0]
+		m.mesh = bm
+		m.position = part[1]
+		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var mat := StandardMaterial3D.new()
+		mat.albedo_color = part[2]
+		mat.roughness = 0.12
+		if (part[2] as Color).a < 1.0:
+			mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		m.material_override = mat
+		root.add_child(m)
+	return root
+
+
+## P24-07: a lost page turns up on the desk of the department it came from. Nothing is ever really gone.
+func _rescue_if_lost() -> void:
+	var was := global_position
+	super._rescue_if_lost()
+	if global_position.is_equal_approx(was) or not data.has("label"):
+		return
+	var inv := get_tree().current_scene.get_node_or_null("Investigation") as Investigation
+	if inv:
+		global_transform = Transform3D(Basis.IDENTITY, inv.desk_spot(str((data["label"]["from"] as Array).back())))
+
+
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
 	# P19-05: paper is so thin that a hard landing can leave it pressed into the carpet, where nobody would find it.
@@ -88,6 +123,20 @@ func _physics_process(delta: float) -> void:
 		global_transform = Transform3D(Basis(Vector3.UP, global_rotation.y), Vector3(global_position.x, 0.012, global_position.z))
 		linear_velocity = Vector3.ZERO
 		angular_velocity = Vector3.ZERO
+
+
+## P24-07: two pairs of hands on it: it hangs between them and goes to whoever is pulling harder.
+func _process(delta: float) -> void:
+	super._process(delta)
+	var tug := Tug.of(self)
+	if tug == null or not tug.tugs.has(str(name)):
+		return
+	var t: Dictionary = tug.tugs[str(name)]
+	var a := Player.find(get_tree(), t["a"])
+	var b := Player.find(get_tree(), t["b"])
+	if a and b:
+		var way := 0.5 + 0.35 * clampf(float(t["n"]) / Tug.WIN, -1.0, 1.0)
+		global_position = a.hold_point.global_position.lerp(b.hold_point.global_position, way) + Vector3(0, 0.02 * sin(Time.get_ticks_msec() * 0.04), 0)
 
 
 func _render() -> void:

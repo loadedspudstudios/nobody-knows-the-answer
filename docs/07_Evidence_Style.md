@@ -25,6 +25,23 @@ Overall look, colours, frames and fonts: `08_Art_Style.md` (Josh's new style, 20
 - Pieces: `PaperKit` (sheet, tape, paperclip, photo, stamp, icon) and `CaseFile` (folder with pages).
 - Text that may run long goes through `PaperKit.paragraph()`, which shrinks it to fit its box, and `PaperKit.line()` for one line that must not wrap.
 
+### What a printed page says about itself (P24)
+
+You can tell a page's kind from across the room, before you read a word. `EvidenceType.of()` picks the kind, `PageLook` draws it.
+
+| Kind | Look |
+|---|---|
+| Statement / transcript | Lined, signed / stapled pages with a side margin |
+| Fingerprint | White card with ruler edges |
+| Physical item | Clear bag, red striped seal |
+| Lab report | Coloured header: teal test, red result, amber lab sequence |
+| CCTV still | Grey frame, REC, the time burned in |
+| Bank / phone / access log | Tractor-feed paper: green bars / blue bars / plain |
+| Map / timeline | Fold lines on green / ruler across the top |
+
+- **Every page carries one label**, bottom left: number on the department's colour, kind, who packed it, state in red. Colours: Lead mustard, Forensics mint, Intel blue, Field coral.
+- Long text gets a smaller picture first, then smaller type, never under 17 pt. The autotest builds every page of every case and fails if one runs under its label.
+
 ### The other paper screens
 
 Each one is a single real object, never a panel with buttons on it. **The Records Archive is the target look for the others** (Josh, 2026-12-22): big shapes, dark outline, one thing to do at a time, few words in large type.
@@ -80,9 +97,11 @@ Concise like Keep Talking and Nobody Explodes: the object carries the informatio
 | `slip` | Till slip | Logs, messages, money |
 | `map` | Folded map with a red X | Places |
 | `quote` | Speech bubble | What somebody said |
+| `still`, `lab`, `bank`, `phone`, `strip` | CCTV frame, lab report, green-bar printout, call log, time ruler | Picked by the game from the kind of evidence (P24). Case files keep writing `photo`, `bag`, `news` or `slip` |
 
 - **Words live in the case data**: `"pin": {"piece": "bag", "big": "DOLLY", "fact": "says PIE TENT", "prop": "PROP_EvDolly"}`. `big` is at most 20 characters, `fact` at most 26. Suspects carry `"mug"`. The validator checks both. The fact states what the page says and never what it means.
 - **Colour says who**: tack and sticky are in the player's colour. Point at a thing for its title and their name.
+- **The small tag top left is the evidence number**, in the colour of the department it came from. Two colours: two departments found it together.
 - **Twine goes behind the pieces.** White first, then red (clashes), blue (linked) or green (backs it up).
 - **Nothing covers a piece**: zone names above, clock in the corner, keys in one strip below.
 - Pictures: `--board_shots` (with `PIECES=1` in the environment, also a sheet of every piece in every case).

@@ -25,6 +25,10 @@ var fact: String = ""
 var who: String = ""  # quotes: whose words
 var prop: Texture2D = null
 var mug: Dictionary = {}
+var no: String = ""  # P24-01: "#14", on a tag in the colour of the department it came from
+var from: Array = []
+var time: String = ""  # stills: burned into the picture
+var title: String = ""
 
 
 ## The object, words and picture for a pinned sheet's data. Sheets without `pin` data (theories, selfies, interview
@@ -40,6 +44,7 @@ static func describe(d: Dictionary) -> Dictionary:
 		out = {"piece": "theory", "big": str(d.get("text", "")), "fact": "", "prop": "", "who": ""}
 	elif out["piece"] == "":
 		out["piece"] = {"statement": "quote", "print": "print", "map": "map", "photo": "photo", "log": "slip", "email": "slip"}.get(kind, "news")
+	out["piece"] = EvidenceType.PIECE.get(EvidenceType.of_sheet(d), out["piece"])  # P24-02
 	if out["big"] == "":
 		out["big"] = title.trim_prefix("SUSPECT: ")
 	if out["piece"] == "quote":
@@ -58,6 +63,10 @@ static func build(d: Dictionary) -> BoardPiece:
 	b.who = w["who"]
 	b.prop = _cutouts.get(w["prop"])
 	b.mug = d.get("mug", {})
+	b.no = EvidenceType.number(d)
+	b.from = (d.get("label", {}) as Dictionary).get("from", [])
+	b.time = str(d.get("stamp", ""))
+	b.title = str(d.get("title", ""))
 	if b.piece == "mug" and b.mug.is_empty():
 		b.mug = random_face(b.big)
 	return b
@@ -150,8 +159,34 @@ func _draw() -> void:
 			_map()
 		"theory":
 			_theory()
+		"still":
+			_still()
+		"lab":
+			_lab()
+		"bank":
+			_bank()
+		"phone":
+			_phone()
+		"strip":
+			_strip()
 		_:
 			_quote()
+	if no != "":
+		_number()
+
+
+## P24-01: the evidence number, on a tag hanging over the top left corner.
+func _number() -> void:
+	var w := maxf(92.0, Fonts.bold().get_string_size(no, HORIZONTAL_ALIGNMENT_LEFT, -1, 50).x + 26.0)
+	var r := Rect2(2, 2, w, 60)
+	draw_colored_polygon(_rect(Rect2(r.position + Vector2(4, 6), r.size), 12), Color(0.12, 0.07, 0.03, 0.30))
+	draw_colored_polygon(_rect(r, 12), EvidenceType.color(from[0]) if not from.is_empty() else CARD)
+	if from.size() > 1:  # two departments, two colours
+		var half := Rect2(r.get_center().x, r.position.y, w / 2, r.size.y)
+		draw_colored_polygon(_rect(half, 12), EvidenceType.color(from[1]))
+		draw_rect(Rect2(half.position, Vector2(14, half.size.y)), EvidenceType.color(from[1]))
+	_outline(_rect(r, 12), 4.0)
+	_words(no, Fonts.bold(), r.grow(-3), 50, INK, 1)
 
 
 ## A cut-out shape: soft shadow, a lit face, dark outline.
@@ -312,6 +347,11 @@ func _fingerprint() -> void:
 			var t := a + gap + (TAU - gap * 2.0) * s / 39.0
 			ring.append(c + Vector2(0, 16) * (1.0 - k) + Vector2(cos(t) * 108 * k, sin(t) * 136 * k) + Vector2(sin(t * 3.0 + i) * 2.5, 0))
 		draw_polyline(ring, INK, 7.0, true)
+	if big == EvidenceType.INCONCLUSIVE:  # P24-04: somebody's thumb went right through it
+		for i: int in 9:
+			var y := 118.0 + i * 20.0
+			var run := PackedVector2Array([Vector2(74 + i * 5, y + 44), Vector2(170, y + 14), Vector2(262, y - 2), Vector2(342 - i * 4, y - 34)])
+			draw_polyline(run, Color(0.56, 0.58, 0.60, 0.80) if i % 2 == 0 else Color(0.83, 0.87, 0.90, 0.92), 21.0, true)
 	_label(Rect2(26, 330, 360, 118))
 
 
@@ -406,6 +446,90 @@ func _map() -> void:
 		draw_line(Vector2(300 - 36, 172 - 36 * s), Vector2(300 + 36, 172 + 36 * s), PaperKit.STAMP_RED, 15.0, true)
 	_outline(pts)
 	_label(Rect2(26, 322, 360, 116))
+
+
+## A frame off a security tape.
+func _still() -> void:
+	_shape(_rect(BOX), Color(0.22, 0.23, 0.25))
+	SheetRenderer.Still.paint(self, Rect2(30, 28, 352, 282), prop, time, 36)
+	_outline(_rect(Rect2(30, 28, 352, 282), 4), LINE * 0.7)
+	_words(big, Fonts.bold(), Rect2(30, 316, 352, 80), 66, Color.WHITE, 2 if big.length() > 15 else 1)
+	_words(fact, Fonts.hand(), Rect2(30, 396, 352, 52), 40, Color(1.0, 0.84, 0.35), 1)
+
+
+## A lab report: a coloured band for the kind of test, and what was in the tube.
+func _lab() -> void:
+	var c := PageLook.lab_color(title)
+	_shape(_rect(BOX), CARD)
+	Look.gradient(get_canvas_item(), Rect2(BOX.position, Vector2(BOX.size.x, 84)), 18, c.lightened(0.14), c)
+	draw_line(Vector2(BOX.position.x, 96), Vector2(BOX.end.x, 96), INK, LINE * 0.7)
+	_words("LAB REPORT", Fonts.bold(), Rect2(100, 34, 290, 56), 48, Color.WHITE, 1)
+	_picture(Rect2(40, 104, 332, 158))
+	for i: int in 3:  # the readout
+		draw_line(Vector2(36, 276 + i * 12), Vector2(376, 276 + i * 12), Color(INK, 0.16), 2.0)
+	var trace := PackedVector2Array()
+	for i: int in 40:
+		trace.append(Vector2(36 + i * 8.7, 298 - (26.0 if i % 11 == 6 else (10.0 if i % 11 in [5, 7] else 0.0)) - (i % 3) * 1.5))
+	draw_polyline(trace, c, 5.0, true)
+	_outline(_rect(BOX))
+	_words(big, Fonts.bold(), Rect2(26, 306, 360, 90), 70, INK, 2 if big.length() > 15 else 1)
+	_words(fact, Fonts.hand(), Rect2(26, 396, 360, 54), 40, PaperKit.STAMP_RED, 1)
+
+
+## Fan-fold computer paper with bars across it and holes down the sides.
+func _fanfold(bar: Color) -> void:
+	_shape(_rect(BOX, 8), Color(0.985, 0.985, 0.965))
+	for i: int in 5:
+		draw_rect(Rect2(52, 62 + i * 82, 308, 41), bar)
+	for x: float in [34.0, 378.0]:
+		for i: int in 9:
+			draw_circle(Vector2(x, 38 + i * 50), 9.5, Color(0.36, 0.27, 0.20))
+	for x: float in [52.0, 360.0]:
+		draw_line(Vector2(x, 14), Vector2(x, 458), Color(INK, 0.35), 2.5)
+
+
+## Bank and purchase records.
+func _bank() -> void:
+	_fanfold(PageLook.GREEN_BAR)
+	_words("$ $ $", Fonts.bold(), Rect2(110, 24, 240, 44), 44, Look.GREEN, 1)
+	_words(big, Fonts.bold(), Rect2(60, 74, 292, 230), 80, INK, 3)
+	draw_line(Vector2(64, 316), Vector2(348, 316), INK, 5.0)
+	draw_line(Vector2(64, 325), Vector2(348, 325), INK, 2.5)
+	_words(fact, Fonts.bold(), Rect2(60, 334, 292, 112), 46, PaperKit.STAMP_RED)
+
+
+## A phone company printout.
+func _phone() -> void:
+	_fanfold(PageLook.BLUE_BAR)
+	var c := Vector2(206, 104)  # the receiver
+	draw_arc(c + Vector2(0, 52), 78, PI + 0.42, TAU - 0.42, 30, INK, 40, true)
+	draw_arc(c + Vector2(0, 52), 78, PI + 0.42, TAU - 0.42, 30, Look.BLUE, 30, true)
+	for s: float in [-1.0, 1.0]:
+		var ear := _rect(Rect2(c + Vector2(72 * s - 29, 4), Vector2(58, 42)), 12)
+		_tint(ear, Look.BLUE)
+		_outline(ear, 5.0)
+	_words(big, Fonts.bold(), Rect2(60, 164, 292, 158), 76, INK, 2)
+	_dashes(330)
+	_words(fact, Fonts.bold(), Rect2(60, 340, 292, 106), 46, PaperKit.STAMP_RED)
+
+
+## Two times laid against each other on a ruler.
+func _strip() -> void:
+	_shape(_rect(BOX, 8), CARD)
+	var r := Rect2(BOX.position, Vector2(BOX.size.x, 118))
+	Look.gradient(get_canvas_item(), r, 0, Look.TAG.lightened(0.1), Look.TAG)
+	for i: int in 17:
+		var x := r.position.x + 8 + i * 23.0
+		draw_line(Vector2(x, r.end.y), Vector2(x, r.end.y - (46.0 if i % 4 == 0 else 24.0)), INK, 5.0 if i % 4 == 0 else 3.0)
+	draw_line(Vector2(r.position.x, r.end.y), r.end, INK, LINE)
+	for x: float in [100.0, 306.0]:
+		draw_line(Vector2(x, 130), Vector2(x, 166), INK, 5.0)
+		draw_circle(Vector2(x, 170), 15, INK)
+		draw_circle(Vector2(x, 170), 10, Look.RED)
+	draw_line(Vector2(115, 170), Vector2(291, 170), Look.RED, 8.0)
+	_outline(_rect(BOX, 8))
+	_words(big, Fonts.bold(), Rect2(28, 194, 356, 150), 84, INK, 2)
+	_words(fact, Fonts.bold(), Rect2(28, 350, 356, 98), 46, PaperKit.STAMP_RED)
 
 
 ## The Lead's theory: a big pink sticky.

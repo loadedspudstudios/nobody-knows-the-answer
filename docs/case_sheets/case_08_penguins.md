@@ -32,10 +32,13 @@ Millbrook Zoo had twelve penguins at lunchtime. It now has eleven penguins and a
 
 - **[E01] Statement: Nina Patel**  
   I counted the penguins at a quarter to three, like I always do. Twelve. I count them every hour. I would never skip a count. Why, did somebody say I skipped a count?
+  *Leads once packed: ask the Intelligence Analyst about Nina Patel*
 - **[E02] Statement: Rex Calloway**  
   I sell ice creams outside the gate. I have never been inside the zoo. I don't know any penguins, socially or otherwise. My beard has always had sprinkles in it.
+  *Leads once packed: ask the Intelligence Analyst about Rex Calloway*
 - **[E03] Statement: Dolly Vance**  
   I was filming flamingos all afternoon. Penguins? Very last year. I wouldn't be seen dead with a penguin. Unless the light was good. Was the light good?
+  *Leads once packed: ask the Intelligence Analyst about Dolly Vance*
 - **[E14] Interview: Rex Calloway (cracked)** · *hidden until unlocked by D1#1, interview S2*  
   Look, he walked out with me! He held my hand! Flipper. He has his own stool, he has a little hat, and he has bitten nine people and they all came BACK. You can't teach that.
 - **[E23] Interview: Nina Patel (rattled)** · *hidden until unlocked by interview S1*  
@@ -44,6 +47,8 @@ Millbrook Zoo had twelve penguins at lunchtime. It now has eleven penguins and a
   All right, I love penguins. I have a penguin lamp. When I fell over I saw a yellow raincoat go past with a man in a paper hat, and I thought, that child has beautiful posture.
 - **[E28] Archive: trader file, Rex Calloway** · *hidden until unlocked by archive*  
   Trader file: Rex Calloway. Last winter's warning letter: 'Your sign said COME AND MEET A REAL SNOWMAN. It was your brother. He was very cold.' Rex's reply: 'Next time I'll use a professional.'
+- **[E35] Interview: Rex Calloway, about the raincoat** · *hidden until unlocked by D19#2*  
+  It's for my nephew. He's sixty-two centimetres. Lovely swimmer. He doesn't do sleeves. No, you can't meet him, he's working. He's very good with the public. He bites.
 
 **Theory Cards** and **Accusation Form** are tools, not evidence.
 
@@ -69,6 +74,11 @@ Millbrook Zoo had twelve penguins at lunchtime. It now has eleven penguins and a
   - Harbour pitch permits ✔ → E15 after 30s: "Warrant granted. The permit reaches Intel in about 30 seconds."  
   - Flamingo medical records: "Denied. 'They've suffered enough.'"  
   - The zoo's laundry list: "Granted. Forty towels. No penguins. The judge is disappointed."  
+- **[D19] Interview: Rex Calloway, about the raincoat** (interview, Suspect Files) · opens when Forensic Analyst pins E09  
+  _Rex would like to sell you a cone instead._  
+  - Is it going to rain? (locks 20s): "It might. Somewhere. On somebody short."  
+  - Who was the raincoat for? ✔ → E35: "My nephew. You wouldn't know him..."  
+  - What flavour is yellow? (locks 20s): "Banana. It's always banana."  
 
 
 ## Forensic Analyst (private)
@@ -77,8 +87,9 @@ Millbrook Zoo had twelve penguins at lunchtime. It now has eleven penguins and a
 
 - **[E08] Prints on the side gate latch**  
   A sticky set of prints on the penguin house side gate. They smell of vanilla. Compare against the 3 suspect print cards.
+  *Leads once packed: dust the sprat bucket too (D5)*
   *Print Compare answer (shown to Forensic only after they pick): matches Rex Calloway.*
-- **[E16] Clean lift: sprat bucket** · *hidden until unlocked by D5#3*  
+- **[E16] Clean lift: sprat bucket** · *hidden until unlocked by D5#3, D20#2*  
   A clean print on the handle of a sprat bucket left by the pool. Compare against the 3 suspect print cards.
   *Print Compare answer (shown to Forensic only after they pick): matches Rex Calloway.*
 
@@ -86,6 +97,7 @@ Millbrook Zoo had twelve penguins at lunchtime. It now has eleven penguins and a
 
 - **[E09] A small yellow raincoat**  
   A child's raincoat from a bin at the harbour. Wet on the INSIDE. The sleeves were never used. In the pocket, a cloakroom slip: 'Zoo lost property is in the CCTV evidence locker. Code 539.'
+  *Leads once packed: look closer at the raincoat (D6)*
 - **[E17] Detail: inside the hood** · *hidden until unlocked by D6#2*  
   Folded inside the raincoat's hood is a tiny paper hat, hand-made, with 'ROYAL ICES' on it in crayon. There is a bite out of the brim.
 
@@ -97,13 +109,17 @@ Millbrook Zoo had twelve penguins at lunchtime. It now has eleven penguins and a
   The coins from the gift shop till carry vanilla, wafer dust and sprat. The lab says only one kind of person touches all three before three o'clock.
 - **[E25] Lab sequence: the wet lining** · *hidden until unlocked by forensics lab*  
   Pool water, sprat oil and icing sugar, all in one glove-sized patch on the left side. Somebody who sells sweets held a flipper all the way to the gate.
+- **[E34] Lab result: Rex's left shoe** · *hidden until unlocked by D18#1*  
+  There's half an ice cream wafer stuck in the tread. The other half is in one of the big shoe prints beside the penguin pool. They fit together perfectly.
+- **[E36] Smudged lift: sprat bucket** · *hidden until unlocked by D5#2*  
+  A wet woolly smudge with something sticky underneath it. The lab can prove that it was a bucket.
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
 - **[D5] Lift the print: sprat bucket** (lift, Print Compare)  
   _Dust the handle, then pick the best of three lifts._  
   - Lift 1: a flipper (locks 15s): "Not on file. We should start a file."  
-  - Lift 2: a wet mitten: "Keeper's mitten. Smells of duty."  
+  - Lift 2: a wet mitten → inconclusive, E36: "Keeper's mitten. Smells of duty."  
   - Lift 3: a sticky thumb ✔ → E16: "Clean lift! It's in Print Compare now."  
 - **[D6] Examine: the yellow raincoat** (hotspot, Evidence Exam)  
   _Click the spot that matters._  
@@ -115,6 +131,16 @@ Millbrook Zoo had twelve penguins at lunchtime. It now has eleven penguins and a
   - Food traces ✔ → E18 after 45s: "Sample sent. The lab will print the result when it's back."  
   - Counterfeit check (locks 45s): "They're real. They're just disgusting."  
   - DNA (locks 45s): "A cone. The lab says cones don't have DNA. They checked."  
+- **[D18] Lab test: Rex's left shoe** (labtest, Lab Request) · opens when Lead Investigator pins E02  
+  _He says he has never been inside the zoo. Pick one test._  
+  - What's in the tread ✔ → E34 after 45s: "Sample sent. The lab will print the result when it's back."  
+  - Shoe polish (locks 30s): "None. Not ever."  
+  - Smell (locks 30s): "Vanilla, then regret."  
+- **[D20] Clean it up: sprat bucket** (labtest, Lab Request) · opens when D5 comes back inconclusive  
+  _The lift was a mess. The lab knows three ways to rescue it._  
+  - Compare it with a mitten (locks 20s): "It matches the other mitten."  
+  - Dry it and dust again ✔ → E16 after 30s: "That did it. A clean print is on its way."  
+  - Ask a penguin (locks 20s): "Eleven penguins, no comment."  
 
 
 ## Intelligence Analyst (private)
@@ -128,12 +154,17 @@ Millbrook Zoo had twelve penguins at lunchtime. It now has eleven penguins and a
 
 - **[E06] Orders: Rex's Royal Ices**  
   Three days ago: 20 kg of sprats. 1 stool, extra small. 1 painted sign: 'COME AND MEET A REAL PENGUIN'. There is no fish-flavoured ice cream on the menu.
+  *Leads once packed: find out who paid for the sprats (D9)*
 - **[E15] Warrant: harbour pitch permit** · *hidden until unlocked by D4#1*  
   Harbour Pitch Permit, today from 15:30. Trader: R. Calloway. Staff on van: 2. Name of second staff member: 'Mr. S. Waddles'. Box ticked: 'formal wear'.
 - **[E20] Royal Ices sales book** · *hidden until unlocked by D10#3*  
   Monday 4 cones. Tuesday 3 cones. Wednesday 1 cone, refunded. Today from 15:40: 61 cones. Written beside it: 'HE IS A STAR' and a small drawing of a penguin in a crown.
 - **[E27] Locker: a dropped shopping list** · *hidden until unlocked by cctv locker*  
   Bagged in the CCTV evidence locker (zoo lost property): a page from a Royal Ices order book. 'Sprats: yes. Stool: yes. Sign: yes. Penguin: PENDING.' The last word has been crossed out and replaced with 'yes'.
+- **[E33] MATCH: the sprats by the pool** · *hidden until unlocked by D17#3*  
+  Zoo kitchen: herring, every day, no sprats. The penguins are firm about it.  
+  Rex's Royal Ices: 20 kg of sprats, three days ago.  
+  The trail by the pool: sprats.
 
 **Camera and Keycard Logs**
 
@@ -142,6 +173,7 @@ Millbrook Zoo had twelve penguins at lunchtime. It now has eleven penguins and a
   14:52 gift shop: sale, 1 child's raincoat, yellow  
   15:05 main gate OUT: 1 adult, 1 child  
   NOTE: the height sensor made the child 62 cm tall. It left wet footprints.
+  *Leads once packed: line up two of the logs (D8)*
 - **[E05] Penguin house door log** · 14:36  
   14:30 Keeper card 5 IN (feeding time)  
   14:36 Keeper card 5 OUT  
@@ -176,6 +208,11 @@ Millbrook Zoo had twelve penguins at lunchtime. It now has eleven penguins and a
   - Millbrook Zoo: ""Zoo. Yes. Twelve. I mean ELEVEN. I mean twelve. Who is this?""  
   - The harbour office: ""There's a queue round the lighthouse. We don't know what for. We've joined it.""  
   - Rex's Royal Ices: ""You're through to Rex's. We're busy. HONK. That was the van.""  
+- **[D17] Cross-reference: whose sprats?** (crossref, Bank and Purchase Records) · opens when Field Investigator pins E12  
+  _There were sprats by the pool. Find out who buys them._  
+  - Sprat order + Dolly's video (locks 15s): "No match. Flamingos eat shrimp. It's how they stay pink."  
+  - Raincoat sale + sprinkle order (locks 15s): "No match. Different kind of sprinkle."  
+  - Sprat order + zoo kitchen order ✔ → E33: "MATCH! Printing a card for the board."  
 
 
 ## Field Investigator (private)
@@ -184,6 +221,7 @@ Millbrook Zoo had twelve penguins at lunchtime. It now has eleven penguins and a
 
 - **[E11] Witness: Tam, gift shop** · 14:52  
   A man bought our smallest raincoat just before three. Paid in sticky coins. He asked if it came with a longer nose. I thought, poor kid.
+  *Leads once packed: ask Tam one more thing (D12)*
 - **[E21] Witness follow-up: Tam, gift shop** · 14:52 · *hidden until unlocked by D12#2*  
   Beard, with sprinkles in. Paper hat. And he had a bucket with him that he kept shushing. No, not the bucket. Something behind the postcard stand. It shushed him back.
 - **[E29] Witness: Mr. Boggs, bench by the gate** · 15:03  
@@ -197,6 +235,7 @@ Millbrook Zoo had twelve penguins at lunchtime. It now has eleven penguins and a
 
 - **[E12] Scene photo: the penguin pool**  
   Eleven penguins looking the other way. The side gate is open. Beside it: small wet footprints, big shoe prints, and a trail of sprats and rainbow sprinkles.
+  *Leads once packed: look closer at the photos (D13)*
 - **[E22] Enhanced: the main gate** · 15:05 · *hidden until unlocked by D13#3*  
   ENHANCED. A man in a striped apron holds hands with a very small person in a yellow raincoat. Under the hood: a beak. The man is looking at the sky and whistling.
 
@@ -204,6 +243,7 @@ Millbrook Zoo had twelve penguins at lunchtime. It now has eleven penguins and a
 
 - **[E13] Zoo and harbour map**  
   Penguin pool, gift shop, main gate: a straight walk, five minutes. Ice cream pitch 2 outside the gate has been empty since 15:15. Note in the margin: 'Trader complaints: Records Archive, PERSONNEL, filed 2 Aug, box PR-33.'
+  *Leads once packed: check the walking times (D14)*
 - **[E32] Trail map: pool to harbour** · 15:40 · *hidden until unlocked by D16#1*  
   The trail: penguin pool, gift shop, main gate, then a small van to the harbour. There's a queue all the way round the lighthouse. Everyone in it has a plaster on one finger.
 
@@ -229,7 +269,7 @@ Millbrook Zoo had twelve penguins at lunchtime. It now has eleven penguins and a
   - What colour was the penguin? (locks 20s): "Penguin colour."  
   - Did it make a noise? (locks 20s): "It jingled."  
   - Did the penguin have a zip? ✔ → E30: "A zip? Well. Yes, now you..."  
-- **[D16] Last seen trail: Sir Waddles** (trail, Location Map)  
+- **[D16] Last seen trail: Sir Waddles** (trail, Location Map) · opens when Intelligence Analyst pins E04  
   _Three places saw him. Ask Intel what was logged, and when._  
   Sightings in order: Penguin pool → Gift shop → Main gate  
   Decided by: E04 "14:52 gift shop" (Intelligence Analyst); E04 "15:05 main gate OUT" (Intelligence Analyst)  
@@ -334,6 +374,13 @@ Ice cream sales were down, so Rex Calloway ordered a sign saying 'COME AND MEET 
 - Intelligence Analyst → Field Investigator: The gate and gift shop times put the last seen trail in order.
 - Field Investigator → Lead Investigator: The map's margin names an Archive box; the trader file lands with Lead.
 - Forensic Analyst → Intelligence Analyst: The locker code is in the raincoat's pocket.
+
+**Evidence chains** (pinning the first item opens the task; the other department sees only the kind of task until then)
+
+- Intelligence Analyst pins E04 (Gate and gift shop log) → Field Investigator gets D16 (Last seen trail: Sir Waddles) → E32 · reconstruct, waiting card: "The trail of sightings"
+- Field Investigator pins E12 (Scene photo: the penguin pool) → Intelligence Analyst gets D17 (Cross-reference: whose sprats?) → E33 · identify, waiting card: "Two records to compare"
+- Lead Investigator pins E02 (Statement: Rex Calloway) → Forensic Analyst gets D18 (Lab test: Rex's left shoe) → E34 · alibi, waiting card: "A second sample to test"
+- Forensic Analyst pins E09 (A small yellow raincoat) → Lead Investigator gets D19 (Interview: Rex Calloway, about the raincoat) → E35 · statement, waiting card: "One more question for a suspect"
 
 **Every replay is dealt again** (P20-03): locker code, Archive box, CCTV decoys, suspect order and minigame options, plus:
 

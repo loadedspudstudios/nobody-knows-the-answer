@@ -32,16 +32,21 @@ The World's Second-Largest Button, four feet across and the pride of the Millbro
 
 - **[E01] Statement: Harold Finch**  
   I came for ten minutes, to gloat, and I left at eight o'clock sharp. Zips are the future. I have never enjoyed a button in my life. Not one. Not even the shiny ones.
+  *Leads once packed: ask the Intelligence Analyst about Harold Finch*
 - **[E02] Statement: Vera Plum**  
   I ran the knitting workshop in the cafe from 20:45 to 21:45 and I never left my stool. I hardly noticed the big button. What size was it? Forty-eight inches, four holes, matte finish? I wouldn't know.
+  *Leads once packed: ask the Intelligence Analyst about Vera Plum*
 - **[E03] Statement: Pearl Ostrander**  
   I led the torchlight tour. I dust that button every night and say goodnight to it. Somebody once asked to borrow it. The loan form is in the Records Archive: FINANCIAL, filed 12 Jun, box F-21. We said no.
+  *Leads once packed: ask the Intelligence Analyst about Pearl Ostrander*
 - **[E14] Interview: Vera Plum (cracked)** · *hidden until unlocked by D1#1, interview S2*  
   Fine! It's not stolen, it's SEWN ON. Do you know how long a buttonhole that size takes? Eleven days! I asked nicely. They sent me a LEAFLET. You can have it back at half past ten.
 - **[E23] Interview: Harold Finch (rattled)** · *hidden until unlocked by interview S1*  
   I stayed. All right? I stayed until half past nine. I bought magnets. I bought a TEA TOWEL. While I hid behind the postcards, a round table went by on its own with a needle sticking up behind it.
 - **[E24] Interview: Pearl Ostrander (rattled)** · *hidden until unlocked by interview S3*  
   I should have said. That knitting lady came last Tuesday with a tape measure. She measured the button twice and stroked it once. I thought it was love. I know love when I see it.
+- **[E35] Interview: Vera Plum, about the judging** · *hidden until unlocked by D19#1*  
+  Rule four. It must do up. Well, it does up. It didn't do up at nine o'clock last night, and now it does. Beautifully. That's all I'm saying about rule four.
 
 **Theory Cards** and **Accusation Form** are tools, not evidence.
 
@@ -67,6 +72,11 @@ The World's Second-Largest Button, four feet across and the pride of the Millbro
   - Zipper Museum visitor numbers: "Granted. Four. Four visitors. The judge asks you to be kind."  
   - The planetarium's star list: "Denied. 'It's stars.'"  
   - Millbrook Van Hire ✔ → E15 after 30s: "Warrant granted. The hire records reach Intel in about 30 seconds."  
+- **[D19] Interview: Vera Plum, about the judging** (interview, Suspect Files) · opens when Intelligence Analyst pins E07  
+  _Vera is counting stitches. Out loud. At you._  
+  - Does the cardigan do up yet? ✔ → E35: "It does now. Since last night..."  
+  - Who is the judge? (locks 20s): "A man with a ruler. He has never laughed."  
+  - What's it for? (locks 20s): "Warmth. And glory. Mostly glory."  
 
 
 ## Forensic Analyst (private)
@@ -76,7 +86,7 @@ The World's Second-Largest Button, four feet across and the pride of the Millbro
 - **[E08] Prints on the empty pedestal**  
   Ten clear fingerprints under the rim of the pedestal, where someone took a very heavy lift. Compare against the 3 suspect print cards.
   *Print Compare answer (shown to Forensic only after they pick): matches Vera Plum.*
-- **[E16] Clean lift: trolley handle** · *hidden until unlocked by D5#2*  
+- **[E16] Clean lift: trolley handle** · *hidden until unlocked by D5#2, D20#1*  
   A clean right hand on the trolley handle, with a strand of beige wool stuck across it. Compare against the 3 suspect print cards.
   *Print Compare answer (shown to Forensic only after they pick): matches Vera Plum.*
 
@@ -84,6 +94,7 @@ The World's Second-Largest Button, four feet across and the pride of the Millbro
 
 - **[E09] Cafe trolley from the terrace**  
   A flat trolley the cafe uses for tables. Beige wool is wound round one axle. Property tag: 'Left gloves and scarves are in the CCTV evidence locker. Code 468.'
+  *Leads once packed: dust the trolley's handle (D5); look closer at the trolley (D6)*
 - **[E17] Detail: the knot in the axle** · *hidden until unlocked by D6#3*  
   The wool in the axle isn't just tangled. Somebody stopped, tutted and tied it off in a perfect slip knot. You can't teach that kind of panic.
 
@@ -95,12 +106,16 @@ The World's Second-Largest Button, four feet across and the pride of the Millbro
   The underside of the tablecloth has a ring of button polish, forty-eight inches across, with four round gaps in the middle. That was not a table.
 - **[E25] Lab sequence: axle wool** · *hidden until unlocked by forensics lab*  
   Beige Regret wool, soaked in the museum's own button polish. Under UV, one thumbprint of hand cream sits on the knot: 'Lanolin Dream', for people who knit all day.
+- **[E33] Lab result: the workshop stool** · *hidden until unlocked by D17#2*  
+  For about twenty minutes a person sat here. After that it was something round, light and very woolly. Whatever it was, it didn't teach anybody to knit.
+- **[E36] Smudged lift: trolley handle** · *hidden until unlocked by D5#1*  
+  Somebody's hand is in there, under a good spoonful of gravy. The lab can see fingers. It can also see a pea.
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
 - **[D5] Lift the print: trolley handle** (lift, Print Compare)  
   _Dust the handle, then pick the best of three lifts._  
-  - Lift 1: gravy (locks 15s): "Definitely gravy. Tuesday's."  
+  - Lift 1: gravy → inconclusive, E36: "Definitely gravy. Tuesday's."  
   - Lift 2: a woolly right hand ✔ → E16: "Clean lift! It's in Print Compare now."  
   - Lift 3: a waiter's thumb: "Colin's. He sends his regards."  
 - **[D6] Examine: the cafe trolley** (hotspot, Evidence Exam)  
@@ -113,6 +128,16 @@ The World's Second-Largest Button, four feet across and the pride of the Millbro
   - Soup (locks 45s): "Minestrone. The lab is hungry now."  
   - Polish and pressure marks ✔ → E18 after 45s: "Sample sent. The lab will print the result when it's back."  
   - Moth DNA (locks 45s): "One moth. He has an alibi."  
+- **[D17] Lab test: the workshop stool** (labtest, Lab Request) · opens when Lead Investigator pins E02  
+  _Somebody sat on it all evening. Or something did. Pick one test._  
+  - Blood / DNA (locks 30s): "One splinter. An old one."  
+  - Wear and fluff ✔ → E33 after 45s: "Sample sent. The lab will print the result when it's back."  
+  - Varnish (locks 30s): "Museum brown. The lab has no feelings about it."  
+- **[D20] Clean it up: trolley handle** (labtest, Lab Request) · opens when D5 comes back inconclusive  
+  _The lift was a mess. The lab knows three ways to rescue it._  
+  - Steam the gravy off ✔ → E16 after 30s: "It lifted right off. A clean print is on its way."  
+  - Thicken it (locks 20s): "That's a pie now."  
+  - Taste it (locks 20s): "Tuesday's. We did say."  
 
 
 ## Intelligence Analyst (private)
@@ -126,6 +151,7 @@ The World's Second-Largest Button, four feet across and the pride of the Millbro
 
 - **[E06] Orders: Plum Knitwear**  
   400 balls of wool, colour 'Beige Regret'. 1 needle, five feet long. Handwritten at the bottom of the order: 'STILL NEED: one (1) button. BIG.'
+  *Leads once packed: find out where the money went (D9)*
 - **[E15] Warrant: Millbrook Van Hire** · *hidden until unlocked by D4#3*  
   Customer: V. Plum. One van, one night. Extra: 'a ramp, for round things.' Reason for hire: 'cardigan'. Return time: 'after the record'.
 - **[E20] World record entry form** · *hidden until unlocked by D10#2*  
@@ -142,6 +168,7 @@ The World's Second-Largest Button, four feet across and the pride of the Millbro
   21:08 Guest band 22 IN (Hall of Buttons)  
   21:16 Guest band 22 OUT (Hall of Buttons)  
   21:40 Staff key 3 OUT (planetarium, with tour)
+  *Leads once packed: line up two of the logs (D8)*
 - **[E05] Gift shop till camera** · 21:12  
   21:12 a man in a jumpsuit with eleven zips buys six button fridge magnets and a tea towel. Looks left. Looks right. Whispers 'gift wrap'.
 - **[E19] MATCH: band 22 and the rolling table** · 21:16 · *hidden until unlocked by D8#2*  
@@ -174,7 +201,7 @@ The World's Second-Largest Button, four feet across and the pride of the Millbro
   - World Record Office: ""Rule 4? It must do up. We had an incident with a poncho.""  
   - The Zipper Museum: ""You've reached the Zipper Museum. We are open. Please come. Please.""  
   - Millbrook Button Museum: ""If you have found a button, please describe it. If it is four feet wide, please hold.""  
-- **[D16] Getaway route: the three ways out** (getaway, Camera and Keycard Logs)  
+- **[D16] Getaway route: the three ways out** (getaway, Camera and Keycard Logs) · opens when Field Investigator pins E12  
   _Which way did the button leave? Ask Field which way the wheel tracks go._  
   Decided by: E12 "leads toward the cafe" (Field Investigator)  
   - Front doors (locks 15s) [Band 14 out, 21:31 · Man hugging a paper bag]: "Harold and his magnets. He asked us not to look in the bag."  
@@ -188,6 +215,7 @@ The World's Second-Largest Button, four feet across and the pride of the Millbro
 
 - **[E11] Witness: Colin, cafe waiter** · 21:15  
   About quarter past nine a big round table rolled past me with a tablecloth on, heading for the terrace. I said excuse me. We don't own any round tables.
+  *Leads once packed: ask Colin one more thing (D12)*
 - **[E21] Witness follow-up: Colin, cafe waiter** · 21:15 · *hidden until unlocked by D12#2*  
   Someone was pushing it, bent right down. Two knitting needles in the hair. I thought the table was humming. Tables don't hum, do they? No. She was humming.
 - **[E29] Witness: Nigel, cloakroom attendant** · 21:12  
@@ -196,11 +224,14 @@ The World's Second-Largest Button, four feet across and the pride of the Millbro
   The scouts camp on the roof on Museum Night, don't they. Tents have zips. Sleeping bags have zips. It smelled of marshmallows. I may have been unfair to the man.
 - **[E31] Sealed statement: a tour guest** · 21:10 · *hidden until unlocked by visitor at the front desk*  
   I was on the torchlight tour. Pearl never left us, from nine until twenty to ten. I know because I needed the toilet from ten past. She whispered for forty minutes without breathing in.
+- **[E34] Witness follow-up: Colin, about the trolley** · 21:25 · *hidden until unlocked by D18#3*  
+  We have six. At ten past nine I counted five. At twenty-five past I found the other one on the terrace ramp, lying on its side, with wool in its wheels. It looked tired.
 
 **Scene Photos**
 
 - **[E12] Scene photo: Hall of Buttons**  
   An empty pedestal. One set of thin wheel tracks in the floor polish leads toward the cafe. The skylight above is shut, and a spider has built a home on its handle.
+  *Leads once packed: look closer at the photos (D13)*
 - **[E22] Enhanced: the car park** · *hidden until unlocked by D13#3*  
   ENHANCED. Through the back window of the van in bay 9: a beige sleeve the size of a canoe, and something round and flat under a tablecloth.
 
@@ -208,6 +239,7 @@ The World's Second-Largest Button, four feet across and the pride of the Millbro
 
 - **[E13] Museum floor plan**  
   The Hall of Buttons opens into the cafe. The cafe terrace has a ramp to the car park. The planetarium is at the far end. Tonight's parking: bay 9, a van marked PLUM KNITWEAR.
+  *Leads once packed: check the walking times (D14)*
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
@@ -231,6 +263,11 @@ The World's Second-Largest Button, four feet across and the pride of the Millbro
   - Which coat is Mr. Finch's? (locks 20s): "The one with the zips. All zips. No coat."  
   - Was anyone else on the roof? ✔ → E30: "Only the scouts. With their tents. And their... oh."  
   - Is this my coat? (locks 20s): "No."  
+- **[D18] Re-interview: Colin, about the trolley** (reinterview, Witness Statements) · opens when Forensic Analyst pins E09  
+  _Colin counts trolleys to relax._  
+  - Who folds the napkins? (locks 20s): "Me. They're swans. They're meant to be swans."  
+  - What's good here? (locks 20s): "The door. Sorry. Long night."  
+  - Is a trolley missing? ✔ → E34: "Not now. But at ten past nine..."  
 
 ## Interrogation Room (Lead interviews 1 of 3 suspects; observer behind the glass sees the tells)
 
@@ -329,6 +366,13 @@ Vera Plum's World's Largest Cardigan had to have a working button by 10 a.m., an
 - Lead Investigator → Intelligence Analyst: Pearl's statement names the Archive box; the refused loan lands with Intel.
 - Field Investigator → Intelligence Analyst: The wheel tracks decide which exit in the getaway route is the right one.
 - Forensic Analyst → Intelligence Analyst: The locker code is on the trolley's tag.
+
+**Evidence chains** (pinning the first item opens the task; the other department sees only the kind of task until then)
+
+- Field Investigator pins E12 (Scene photo: Hall of Buttons) → Intelligence Analyst gets D16 (Getaway route: the three ways out) → E32 · reconstruct, waiting card: "The way out"
+- Lead Investigator pins E02 (Statement: Vera Plum) → Forensic Analyst gets D17 (Lab test: the workshop stool) → E33 · alibi, waiting card: "A second sample to test"
+- Forensic Analyst pins E09 (Cafe trolley from the terrace) → Field Investigator gets D18 (Re-interview: Colin, about the trolley) → E34 · reconstruct, waiting card: "One more witness question"
+- Intelligence Analyst pins E07 (Email: World Record Office to V. Plum) → Lead Investigator gets D19 (Interview: Vera Plum, about the judging) → E35 · motive, waiting card: "One more question for a suspect"
 
 **Every replay is dealt again** (P20-03): locker code, Archive box, CCTV decoys, suspect order and minigame options, plus:
 

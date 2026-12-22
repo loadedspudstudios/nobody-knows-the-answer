@@ -32,16 +32,21 @@ Ventriloquist Monty Sparkle was found under a sandbag on the stage of the cruise
 
 - **[E01] Statement: Gloria Vane**  
   Darling, I host. I was at the curtain for the whole interval, smiling. I haven't been up in the fly loft since 1998. There are spiders. The votes are counted fairly, by me, alone, in a cupboard.
+  *Leads once packed: ask the Intelligence Analyst about Gloria Vane*
 - **[E02] Statement: Duke Fontaine**  
   I was in my cabin for the interval, resting the instrument. I mean my throat. I have won the Golden Anchor seven years running. I've never asked how. It would be rude to ask how.
+  *Leads once packed: ask the Intelligence Analyst about Duke Fontaine*
 - **[E03] Statement: Dr. Ingrid Holm**  
   Monty took my rabbit trick in 2009. I was over it by 2010. Mostly. In the interval I treated a passenger in the ship's hospital. It took eighteen minutes. The trombone was very far in.
+  *Leads once packed: ask the Intelligence Analyst about Dr. Ingrid Holm*
 - **[E15] Interview: Gloria Vane (cracked)** · *hidden until unlocked by D1#1, interview S1*  
   He was going to stop the SHOW! Do you know how many people come to see Duke win? They've got BADGES! I only cut a rope! Gravity did the rest! Gravity! Somebody interview gravity!
 - **[E24] Interview: Duke Fontaine (rattled)** · *hidden until unlocked by interview S2*  
   All RIGHT. I was in the hot tub. In my jacket. Singers aren't meant to have chlorine, it's in my contract. I sang to a duck. It was the best audience I've had all week.
 - **[E25] Interview: Dr. Holm (rattled)** · *hidden until unlocked by interview S3*  
   I won last year. By forty votes. I saw the slips, and then I heard her say 'Duke'. I said nothing. I did a very sad card trick about it. Nobody understood it.
+- **[E36] Interview: Gloria Vane, about Monty's texts** · *hidden until unlocked by D19#1*  
+  Monty counted everything. Sheep. Stairs. There is no vote box, darling, and if there were, it certainly wouldn't be in a cupboard behind the curtain with a mop.
 
 **Theory Cards** and **Accusation Form** are tools, not evidence.
 
@@ -67,6 +72,11 @@ Ventriloquist Monty Sparkle was found under a sandbag on the stage of the cruise
   - Duke's slippers: "Granted. They're damp. That's all they are."  
   - Gloria's cabin safe ✔ → E16 after 30s: "Warrant granted. The books reach Intel in about 30 seconds."  
   - The rabbit's balcony: "Denied. He's a resident."  
+- **[D19] Interview: Gloria Vane, about Monty's texts** (interview, Suspect Files) · opens when Intelligence Analyst pins E06  
+  _Gloria has turned her phone face down. And sat on it._  
+  - What did Monty want to tell the Captain? ✔ → E36: "Tell him? Nothing! Monty was always counting things..."  
+  - Is that real gold? (locks 20s): "It's real glitter, darling."  
+  - Do you ever say no? (locks 20s): "I say 'after the break'."  
 
 
 ## Forensic Analyst (private)
@@ -75,8 +85,9 @@ Ventriloquist Monty Sparkle was found under a sandbag on the stage of the cruise
 
 - **[E09] Prints on the fly loft cleat**  
   A cleat is the hook a stage rope ties to. Number 4 has one fresh handprint, with gold glitter in it. Compare against the 3 suspect print cards.
+  *Leads once packed: dust the gold scissors (D5)*
   *Print Compare answer (shown to Forensic only after they pick): matches Gloria Vane.*
-- **[E17] Clean lift: the scissors** · *hidden until unlocked by D5#3*  
+- **[E17] Clean lift: the scissors** · *hidden until unlocked by D5#3, D20#3*  
   The big gold scissors for cutting ribbons at ceremonies. One clean thumb on the handle, and rope fluff on the blade. Compare against the 3 suspect print cards.
   *Print Compare answer (shown to Forensic only after they pick): matches Gloria Vane.*
 
@@ -84,6 +95,7 @@ Ventriloquist Monty Sparkle was found under a sandbag on the stage of the cruise
 
 - **[E10] Sandbag 4 and its rope end**  
   The rope end is flat and neat. Ropes that break look like a mop. This one looks like cheese. The bag is stencilled 'STAGE PROPERTY. Lost and found: CCTV evidence locker, code 853.'
+  *Leads once packed: look closer at the bag (D6)*
 - **[E18] Detail: gold in the cut** · *hidden until unlocked by D6#2*  
   Tiny flecks of gold paint are pressed into the cut. Whatever sliced this rope was gold all over. Nobody paints a real knife gold.
 - **[E33] Time of death: 21:45** · 21:45 · *hidden until unlocked by D16#2*  
@@ -97,12 +109,14 @@ Ventriloquist Monty Sparkle was found under a sandbag on the stage of the cruise
   Stage-grade gold glitter. It sheds. The lab has it now. Everybody in the lab has it. It matches one jacket on the whole ship.
 - **[E26] Lab sequence: rope fibres** · *hidden until unlocked by forensics lab*  
   Fibres crushed from both sides: scissors, not a knife. Brass polish and gold paint in the cut. Same scissors that opened the ship's new buffet on Tuesday.
+- **[E37] Smudged lift: the gold scissors** · *hidden until unlocked by D5#1*  
+  A thumb, probably, under quite a lot of Tuesday's prawn cocktail. The lab can't tell whose. The lab can tell you it needed lemon.
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
 - **[D5] Lift the print: the gold scissors** (lift, Print Compare)  
   _Dust the handle, then pick the best of three lifts._  
-  - Lift 1: a blob of buffet (locks 15s): "Prawn cocktail. Tuesday's."  
+  - Lift 1: a blob of buffet → inconclusive, E37: "Prawn cocktail. Tuesday's."  
   - Lift 2: a ribbon: "It's just a ribbon."  
   - Lift 3: a clean thumb ✔ → E17: "Clean lift! It's in Print Compare now."  
 - **[D6] Examine: sandbag 4** (hotspot, Evidence Exam)  
@@ -115,7 +129,7 @@ Ventriloquist Monty Sparkle was found under a sandbag on the stage of the cruise
   - Glitter analysis ✔ → E19 after 45s: "Sample sent. The lab will print the result when it's back."  
   - Sea salt (locks 45s): "It's a ship. Everything is sea salt."  
   - Poison (locks 45s): "It's rope. The lab is worried about you."  
-- **[D16] Time of death: Monty's last interval** (death_window, Evidence Exam)  
+- **[D16] Time of death: Monty's last interval** (death_window, Evidence Exam) · opens when Field Investigator pins E12  
   _Pick the window that fits all three. Ask Field about Monty's watch._  
   HALF A DEGREE COOL (half an hour, measured at 22:20)  
   STOPPED AT 22:45 (but he was found at 22:05?)  
@@ -124,6 +138,11 @@ Ventriloquist Monty Sparkle was found under a sandbag on the stage of the cruise
   - 20:45 to 21:00 (locks 15s): "He was on stage, drinking water while the dummy sang. Very much alive."  
   - 21:40 to 21:50 ✔ → E33: "Temperature, watch and cheese puff all agree. Exam note added."  
   - 22:40 to 22:50 (locks 15s): "He was found at 22:05. He can't die after that. It's a rule."  
+- **[D20] Clean it up: the gold scissors** (labtest, Lab Request) · opens when D5 comes back inconclusive  
+  _The lift was a mess. The lab knows three ways to rescue it._  
+  - Add lemon (locks 20s): "Much better. Still a prawn."  
+  - Compare it with the ham (locks 20s): "The ham isn't a suspect. It's a prize."  
+  - Lift the prawn off ✔ → E17 after 30s: "Off it came. A clean print is on its way."  
 
 
 ## Intelligence Analyst (private)
@@ -139,6 +158,7 @@ Ventriloquist Monty Sparkle was found under a sandbag on the stage of the cruise
 
 - **[E08] The Princess Barbara side bets**  
   A little gold book: bets on the talent show, $18,000 tonight, all paid if Duke wins. Banker: 'G.V.' A note on the last page: 'Last year's trouble: Records Archive, WITNESS STATEMENTS, 19 Sep, box W-26.'
+  *Leads once packed: find out who keeps the bank (D9)*
 - **[E16] Warrant: Gloria's cabin safe** · *hidden until unlocked by D4#2*  
   Seven little gold books, one a year. Every year the bets are on Duke, and every year the bank is 'G.V.' The total would buy a small boat. There's a brochure for a small boat.
 - **[E21] Payout list for tonight** · *hidden until unlocked by D10#2*  
@@ -153,6 +173,7 @@ Ventriloquist Monty Sparkle was found under a sandbag on the stage of the cruise
   21:39 Master card 01 IN  
   21:48 Master card 01 OUT  
   No other cards all evening.
+  *Leads once packed: line up two of the logs (D8)*
 - **[E05] Deck 9 hot tub camera** · 21:34  
   21:34 a man in a navy tuxedo jacket and swimming trunks gets into the hot tub. He sings to a rubber duck. 22:00 he gets out, looks at the clock and runs.
 - **[E20] MATCH: loft card and the thud** · 21:45 · *hidden until unlocked by D8#3*  
@@ -161,6 +182,10 @@ Ventriloquist Monty Sparkle was found under a sandbag on the stage of the cruise
   Nobody else was up there.
 - **[E27] CCTV: two Glorias at 21:45** · 21:45 · *hidden until unlocked by cctv scrub*  
   At 21:45 Gloria is smiling at the curtain on CAM 01 and up in the fly loft on CAM 02. The one at the curtain is a life-size cardboard Gloria saying 'WIN A HAM'. It smiles more naturally.
+- **[E34] MATCH: the host's microphone** · 21:38 · *hidden until unlocked by D17#2*  
+  Host microphone, any normal interval: one 'darling' every forty seconds.  
+  Tonight: none at all from 21:38 to 21:49.  
+  Master card 01 went up to the fly loft at 21:39.
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
@@ -184,6 +209,11 @@ Ventriloquist Monty Sparkle was found under a sandbag on the stage of the cruise
   - Cabin 412: ""I'm fine. The trombone's fine. Dr. Holm was marvellous. Please don't call again.""  
   - The engraver on deck 5: ""'DUKE', yes, she ordered it on Monday. I said what if someone else wins? She laughed for ages.""  
   - The bridge: ""Princess Barbara. We changed the clocks at noon. Back one hour. It's all anyone rings about.""  
+- **[D17] Cross-reference: the host's microphone** (crossref, Camera and Keycard Logs) · opens when Lead Investigator pins E01  
+  _The sound desk records every microphone. Which entry goes with it?_  
+  - Host microphone + hot tub camera 21:34 (locks 15s): "No match. The duck got a different show."  
+  - Host microphone + fly loft card 21:39 ✔ → E34: "MATCH! Printing a timeline card."  
+  - Host microphone + trombone call 21:38 (locks 15s): "No match. That's another loud noise."  
 
 
 ## Field Investigator (private)
@@ -192,6 +222,7 @@ Ventriloquist Monty Sparkle was found under a sandbag on the stage of the cruise
 
 - **[E12] Witness: Barnaby, stagehand** · 21:30  
   I tied sandbag 4 myself at half past nine, double knot, gave it a swing. It can't come down unless you cut it. Poor Monty. Clocks went back an hour at noon and he never put his watch back. Never did. Always early for lunch.
+  *Leads once packed: ask Barnaby one more thing (D12)*
 - **[E22] Witness follow-up: Barnaby** · *hidden until unlocked by D12#1*  
   I swept that ladder at twelve minutes past nine. When I went back up after, it was gold. Every rung. I've been sneezing sparkles. That jacket's a safety hazard.
 - **[E29] Archive: last year's complaint** · *hidden until unlocked by archive*  
@@ -202,11 +233,14 @@ Ventriloquist Monty Sparkle was found under a sandbag on the stage of the cruise
   I went back to give her a piece of my mind. It's a bathrobe, dear. White. On a hook. I've left it a note anyway.
 - **[E32] Sealed statement: cabin 412** · 21:40 · *hidden until unlocked by visitor at the front desk*  
   I'd like my name left out of this. Dr. Holm was with me from twenty to ten until two minutes to. She never let go of the trombone. She counted down from three and pulled on two.
+- **[E35] Witness follow-up: Barnaby, about the rope** · 21:40 · *hidden until unlocked by D18#3*  
+  The big ribbon scissors hang on a hook by the curtain. I went to borrow them at twenty to ten and the hook was empty. Ten minutes later they were back. With fluff on.
 
 **Scene Photos**
 
 - **[E13] Backstage photo: the vote cupboard**  
   A cupboard behind the curtain. A shoebox of vote slips, two hundred of them saying 'DUKE' in the same gold pen. A mop. A framed photo of Gloria.
+  *Leads once packed: look closer at the photos (D13)*
 - **[E23] Enhanced: up in the ropes** · 21:44 · *hidden until unlocked by D13#2*  
   ENHANCED. High above the curtain, between two sandbags: a gold elbow, a gold cuff and a very large pair of scissors. The prompt desk clock says 21:44.
 
@@ -214,6 +248,7 @@ Ventriloquist Monty Sparkle was found under a sandbag on the stage of the cruise
 
 - **[E14] Deck plan: the Barnacle Theatre**  
   A ladder behind the curtain goes to the fly loft. One minute up. The ship's hospital is 6 decks down, 9 minutes each way. The hot tub is on the roof. The trapdoor is nailed shut and has a piano on it.
+  *Leads once packed: check the walking times (D14)*
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
@@ -237,6 +272,11 @@ Ventriloquist Monty Sparkle was found under a sandbag on the stage of the cruise
   - What did the doctor say? (locks 20s): "Nothing. Very rude."  
   - Did you see her face? (locks 20s): "I looked at the coat, dear. It was a nice coat."  
   - Was it hanging on anything? ✔ → E31: "Well, now you mention it..."  
+- **[D18] Re-interview: Barnaby, about the rope** (reinterview, Witness Statements) · opens when Forensic Analyst pins E10  
+  _Barnaby is holding the other end. He won't let go._  
+  - Do you carry a knife? (locks 20s): "I carry a spoon. It's for the yoghurt."  
+  - How many knots do you know? (locks 20s): "Two. Double, and worse."  
+  - What on this stage could cut that? ✔ → E35: "Only the big ones. Hang on..."  
 
 ## Interrogation Room (Lead interviews 1 of 3 suspects; observer behind the glass sees the tells)
 
@@ -335,6 +375,13 @@ Gloria Vane had been fixing the talent show for years and taking bets on it. Mon
 - Intelligence Analyst → Field Investigator: Monty's '212, not 12' lands once Field finds the box of vote slips.
 - Intelligence Analyst → Field Investigator: The bet book names the Archive box; last year's complaint lands with Field.
 - Forensic Analyst → Intelligence Analyst: The locker code is stencilled on sandbag 4.
+
+**Evidence chains** (pinning the first item opens the task; the other department sees only the kind of task until then)
+
+- Field Investigator pins E12 (Witness: Barnaby, stagehand) → Forensic Analyst gets D16 (Time of death: Monty's last interval) → E33 · reconstruct, waiting card: "The time of death"
+- Lead Investigator pins E01 (Statement: Gloria Vane) → Intelligence Analyst gets D17 (Cross-reference: the host's microphone) → E34 · alibi, waiting card: "Two records to compare"
+- Forensic Analyst pins E10 (Sandbag 4 and its rope end) → Field Investigator gets D18 (Re-interview: Barnaby, about the rope) → E35 · weapon, waiting card: "One more witness question"
+- Intelligence Analyst pins E06 (Texts: Monty and Gloria) → Lead Investigator gets D19 (Interview: Gloria Vane, about Monty's texts) → E36 · motive, waiting card: "One more question for a suspect"
 
 **Every replay is dealt again** (P20-03): locker code, Archive box, CCTV decoys, suspect order and minigame options, plus:
 

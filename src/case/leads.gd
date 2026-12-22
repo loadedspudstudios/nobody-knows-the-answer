@@ -8,6 +8,9 @@ extends Node
 ## for their role that nobody has finished. No filler. At most MAX_LEADS open per player; a lead goes away once it's
 ## done or no longer possible.
 ##
+## P24-05: some evidence also carries up to 3 named follow-ups (`leads_from`). They turn up when it is packed: a task of
+## the player's own, or a ready-written request slip for a teammate. They only repeat what the item itself says.
+##
 ## Request slips: from any station, pick another role, 1 of 3 kinds and a subject (1 of 3 suspects, or 1 of the last
 ## 3 board items). The target station's request lamp lights (the lamp is public, the slip is not) and the slip shows
 ## on their screen. Answering it (print one of your items, or tick "nothing here") credits both players.
@@ -22,6 +25,7 @@ const MAX_LEADS: int = 3
 const LEAD_AFTER_S: float = 60.0
 const MAX_SLIPS: int = 3  # open slips per target role (Rule of Three)
 const KINDS: Array[String] = ["Where was someone?", "Who touched something?", "Why would someone?"]
+const ASK_TEXT: Array[String] = ["where was %s?", "what did %s touch?", "why would %s do it?"]
 const ROOM_TEXT: Dictionary = {
 	"interrogation": "Interrogation Room B is free. Interview a suspect (one interview per case).",
 	"forensics": "The Forensics Lab sample is still waiting on the bench.",
@@ -40,6 +44,7 @@ var sent_log: Array = []  # [{peer, what, data}] every lead and slip sent (autot
 var _leads: Dictionary = {}  # peer -> [lead]
 var _slips: Dictionary = {}  # id -> {id, from_peer, from, from_role, to_role, kind, subject}
 var _quiet_ms: Dictionary = {}  # peer -> ticks when they last got a lead (one per idle stretch)
+var _asked: Dictionary = {}  # P24-05: follow-up key -> true once its slip was sent
 var _next: int = 1
 var _case: Dictionary = {}
 
@@ -80,6 +85,7 @@ func host_begin(case_data: Dictionary) -> void:
 	_case = case_data
 	_leads = {}
 	_slips = {}
+	_asked = {}
 	_quiet_ms = {}
 	sent_log = []
 	_c_lamps.rpc({})
@@ -158,6 +164,8 @@ func candidates(peer: int) -> Array:
 		var s: Dictionary = _slips[sid]
 		if s["to_role"] in held:
 			out.append({"key": "slip:" + sid, "kind": "request", "text": "Answer %s's request slip: %s (%s)" % [s["from"], KINDS[int(s["kind"])], s["subject"]], "tool": "", "dig": ""})
+	# 1b. P24-05: what an item they packed points at.
+	out.append_array(follow_ups(peer))
 	# 2. An item they earned (unlocked) but haven't printed, while they still have paper.
 	for eid: String in inv.unlocked_ids():
 		var e: Dictionary = inv._by_id.get(eid, {})
@@ -176,6 +184,76 @@ func candidates(peer: int) -> Array:
 	for room: String in _room_tasks(held):
 		out.append({"key": "room:" + room, "kind": "room", "text": ROOM_TEXT[room], "tool": "", "dig": ""})
 	return out
+
+
+## P24-05: the named follow-ups of everything this player's roles have packed, that can still be done.
+func follow_ups(peer: int) -> Array:
+	var out: Array = []
+	var inv := _inv()
+	var held := _roles_of(peer)
+	for e: Dictionary in _case.get("evidence", []):
+		if not e.has("leads_from") or not (e["role"] in held) or not inv.was_printed(e["id"]) or not (inv.sent_ids.get(peer, []) as Array).has(e["id"]):
+			continue
+		var tag := "#%d" % int(inv._numbers.get(e["id"], 0))
+		for i: int in (e["leads_from"] as Array).size():
+			var f: Dictionary = e["leads_from"][i]
+			var key := "from:%s:%d" % [e["id"], i]
+			if f.has("dig"):
+				var st: Dictionary = inv._dig_host.get(f["dig"], {})
+				if st.get("open", false) and not st.get("done", false) and (st.get("used", {}) as Dictionary).is_empty():
+					out.append({"key": key, "kind": "dig", "text": "From %s: %s" % [tag, f["text"]], "tool": inv._digs_by_id[f["dig"]]["tool"], "dig": f["dig"]})
+			elif not _asked.has(key) and f["ask"] in slip_targets(peer):
+				var who := _suspect_index(str(f["who"]))
+				var name: String = _case["suspects"][who]["name"]
+				out.append({"key": key, "kind": "ask", "text": "From %s: ask the %s: %s" % [tag, Roles.NAMES[f["ask"]], ASK_TEXT[int(f["kind"])] % name], "tool": "", "dig": "",
+					"to": f["ask"], "about": int(f["kind"]), "subject": "s%d" % who})
+	return out
+
+
+func _suspect_index(id: String) -> int:
+	for i: int in (_case["suspects"] as Array).size():
+		if _case["suspects"][i]["id"] == id:
+			return i
+	return 0
+
+
+## P24-05: an item was just packed: its follow-ups go straight into the player's leads, as far as there is room.
+func host_packed(peer: int, eid: String) -> void:
+	if not _active():
+		return
+	_prune(peer)
+	var mine: Array = _leads.get_or_add(peer, [])
+	var added := false
+	for c: Dictionary in follow_ups(peer):
+		if not str(c["key"]).begins_with("from:%s:" % eid) or mine.size() >= MAX_LEADS:
+			continue
+		if mine.any(func(l: Dictionary) -> bool: return l["key"] == c["key"] or (c["dig"] != "" and l["dig"] == c["dig"])):
+			continue
+		c["id"] = "L%d" % _next
+		_next += 1
+		mine.append(c)
+		added = true
+	if added:
+		_send_leads(peer)
+		_inv()._c_toast.rpc_id(peer, "New leads at your station.")
+
+
+@rpc("any_peer", "call_local", "reliable")
+func request_lead_slip(lead_id: String) -> void:
+	if multiplayer.is_server():
+		host_lead_slip(_sender(), lead_id)
+
+
+## The follow-up is a question for a teammate: send it as it is written.
+func host_lead_slip(peer: int, lead_id: String) -> String:
+	for l: Dictionary in _leads.get(peer, []):
+		if l["id"] == lead_id and l["kind"] == "ask":
+			var sid := host_slip(peer, l["to"], int(l["about"]), l["subject"])
+			if sid != "":
+				_asked[l["key"]] = true
+				_prune(peer)
+			return sid
+	return ""
 
 
 func _room_tasks(held: Array) -> Array:
@@ -413,11 +491,12 @@ func host_snapshot(to_pid: Dictionary) -> Dictionary:
 	var slips := _slips.duplicate(true)
 	for s: Dictionary in slips.values():
 		s["from_peer"] = str(to_pid.get(int(s["from_peer"]), ""))
-	return {"leads": by_pid.duplicate(true), "slips": slips, "next": _next}
+	return {"leads": by_pid.duplicate(true), "slips": slips, "next": _next, "asked": _asked.duplicate()}
 
 
 func host_restore(s: Dictionary, to_peer: Dictionary) -> void:
 	_next = int(s["next"])
+	_asked = s.get("asked", {})
 	for pid: String in s["leads"]:
 		if to_peer.has(pid):
 			_leads[to_peer[pid]] = s["leads"][pid]

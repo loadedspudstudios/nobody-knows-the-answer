@@ -89,6 +89,12 @@ func _ready() -> void:
 	var notebook := NotebookUI.new()  # P15-06
 	notebook.name = "NotebookUI"
 	add_child(notebook)
+	var pack := PackUI.new()  # P24-03
+	pack.name = "PackUI"
+	add_child(pack)
+	var tug := Tug.new()  # P24-07
+	tug.name = "Tug"
+	add_child(tug)
 	var comms := Comms.new()  # P17-04/05/06
 	comms.name = "Comms"
 	add_child(comms)
@@ -610,6 +616,11 @@ func _build_desks() -> void:
 			var base := _box(root, "Base", Vector3(1.5, 0.7, 0.7), Vector3(0, 0.37, -0.05), d["color"])
 			_swap_visual(top, "PROP_Desk", Vector3(0, -0.75, 0))
 			_swap_visual(base, "", Vector3.ZERO)
+			if d["role"] != "":  # P24-03: every department has its own label printer (the Lead's is on the island)
+				var maker := Toon.model("PROP_LabelMaker")
+				maker.position = Vector3(-0.42, 0.78, 0.06)
+				maker.rotation.y = 0.35
+				root.add_child(maker)
 			_add_chair(root, "Chair", Vector3(0, 0, 0.75), PI)
 			root.add_child(_mesh_box(Vector3(1.6, 0.04, 0.012), d["color"], Vector3(0, 0.755, 0.405)))
 		# Desk clutter (the strip above is the role colour accent from the concept art).

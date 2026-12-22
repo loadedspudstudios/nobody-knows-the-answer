@@ -25,11 +25,12 @@ The target after launch is **one new case a month**.
 4. **The rest of the evidence (2 h).** Every `body` says what the item is for. Then its `pin`: a few big words (20 characters) and one short fact (26).
 5. **Minigames (1 h).** Three options each. The wrong ones should be the funniest lines in the case.
 6. **The signature minigame** (D16). Put the deciding fact in the item that `needs` points at, word for word.
-7. **The rooms (1 h).** Interview tells, lab, CCTV and the Archive box.
-8. **Replays (`vary`, 30 min).** Two more false witnesses and two or three small details to swap.
-9. **Check as you go:** `python3 tools/new_case.py --check` lists the TODOs left and anything that doesn't fit.
-10. **Publish:** `python3 tools/new_case.py --publish` moves finished drafts into the game, writes their case sheets and checks every case 50 ways.
-11. **Play it:** `godot -- --host --unlock_all`. Add `--case_seed=0` to get it exactly as written, or `--case_seed=7` for one particular deal.
+7. **The chains (1 h).** D16 to D19 open when a teammate pins the right item, D20 when a lift comes back smudged. Read each one from the other side: does that pin really give them something new to ask?
+8. **The rooms (1 h).** Interview tells, lab, CCTV and the Archive box.
+9. **Replays (`vary`, 30 min).** Two more false witnesses and two or three small details to swap.
+10. **Check as you go:** `python3 tools/new_case.py --check` lists the TODOs left and anything that doesn't fit.
+11. **Publish:** `python3 tools/new_case.py --publish` moves finished drafts into the game, writes their case sheets and checks every case 50 ways.
+12. **Play it:** `godot -- --host --unlock_all`. Add `--case_seed=0` to get it exactly as written, or `--case_seed=7` for one particular deal.
 
 Before publishing, ask:
 
@@ -82,6 +83,9 @@ The validator is Python and the game is GDScript, so the dealing exists twice. A
 - `solution`: `who`, `how`, `why` ids plus a plain-language explanation.
 - `evidence[]`: `id`, `role` (`lead|forensic|intel|field`), `tool` (role's tool id), `kind`, `title`, `body`, optional `timestamp`, `matches` (Print Compare only, the suspect id), `delay_s` (Lab Request only).
 - `model` (P29-05, optional, on evidence and `digs[]`): the 3D evidence model that illustrates it, `PROP_Ev*` from `assets/models/props`. A `hotspot` minigame with a model needs `at: [x, y, z]` (metres, in the model's space) on every option.
+- `chains[]` (P24-06, host only): 3 or more `{id, kind, from: {role, item}, to: {role, dig}, ask, result}`. Pinning `item` to the board opens `dig` for the other department, and nothing else does. `result` is what that minigame unlocks. Every department starts at least one, and a chain always crosses to the other side of a team of 2. `kind` is `identify`, `alibi`, `motive`, `weapon`, `reconstruct`, `accomplice` or `statement`. The waiting player sees only `ask` (40 characters) and which department it depends on, so `ask` says what kind of task it is, never a name, a number or what the item says.
+- `inconclusive` (P24-04, on a minigame option): the hidden item this option gives instead of a result (`"inconclusive": true` on the item). It proves nothing and closes the minigame, so another minigame with `after_inconclusive: "<dig id>"` must unlock the same thing the right option would have.
+- `leads_from[]` (P24-05, on evidence, up to 3): follow-ups that appear in the holder's leads once the item is packed. `{dig, text}` points at one of their own minigames without giving the answer away. `{ask, kind, who}` fills in a request slip for another department (`kind` 0 where were they, 1 what did they touch, 2 why would they do it).
 - `contradictions[]`: pairs of evidence ids the board flags with "?!" when strung together. `kind` is `lie`, `red_herring`, `witness_conflict`, `forgery` or `linked_fact`. Only the host ever sees this.
 - `key_links[]`: 3 pairs plus string type, used for scoring. `answers` says which question the link settles (`who`, `how`, `why`, one each). P14-05 role balance: every player slot at 2, 3 and 4 players holds a key-link item, at 2 players every key link crosses both players, and no role holds more than 40% of the key-link items.
 - `two_views[]` (P15-04, host only): exactly 2 pairs `{id, event, a, b, true: "a"|"b", explains, note}`. Two roles get different accounts of one event; `true` names the right side, `explains` is a third reachable item that shows why the other side is a lie or a mistake. The two sides must reach different roles. Strung together they flag ?! like contradictions (not on 3-star cases).

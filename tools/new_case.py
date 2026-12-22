@@ -34,7 +34,57 @@ def build(t, number, title, category, condition="", difficulty=1, unlock=0):
         c["condition"] = condition
     c["evidence"].append(sig["evidence"])
     c["digs"].append(sig["dig"])
+    add_chains(c, sig["dig"])
     return c
+
+
+# P24: what a teammate's pin opens, per department: (tool, action, wait for a wrong answer, kind, pin piece, waiting card)
+CHAIN_TASKS = {
+    "lead": ("suspect_files", "interview", 20, "statement", "quote", "One more question for a suspect"),
+    "forensic": ("lab_request", "labtest", 30, "record", "bag", "A second sample to test"),
+    "intel": ("access_logs", "crossref", 15, "match", "slip", "Two records to compare"),
+    "field": ("witness_statements", "reinterview", 20, "statement", "quote", "One more witness question"),
+}
+CHAIN_FROM = {"lead": "E03", "forensic": "E10", "intel": "E08", "field": "E13"}
+CHAIN_WAIT = {"death_window": "The time of death", "trail": "The trail of sightings", "getaway": "The way out", "leak": "Three copies of one secret"}
+
+
+def add_chains(c, sig):
+    """P24-04..06: four evidence chains (each department starts one), the inconclusive lift with its second test, and
+    the follow-up leads. The first chain is the signature minigame: pinning the item it `needs` opens it."""
+    first = next(e for e in c["evidence"] if e["id"] == sig["needs"][0]["eid"])
+    chains = [{"id": "C1", "kind": "reconstruct", "from": {"role": first["role"], "item": first["id"]}, "to": {"role": sig["role"], "dig": sig["id"]},
+               "ask": CHAIN_WAIT[sig["action"]], "result": next(o["unlocks"] for o in sig["options"] if o.get("unlocks"))}]
+    # everybody starts one, and it always goes to the other side of a team of 2
+    to = {"field->intel": {"lead": "forensic", "forensic": "field", "intel": "lead"}, "field->forensic": {"lead": "intel", "forensic": "field", "intel": "lead"},
+          "intel->field": {"field": "intel", "lead": "forensic", "forensic": "lead"}}[f"{first['role']}->{sig['role']}"]
+    n = int(c["evidence"][-1]["id"][1:])
+    for i, (a, b) in enumerate(to.items()):
+        tool, action, wait, kind, piece, ask = CHAIN_TASKS[b]
+        eid, did = f"E{n + 1 + i}", f"D{17 + i}"
+        pin = {"piece": piece, "big": "TODO BIG WORDS", "fact": "TODO one short fact"}
+        if piece == "bag":
+            pin["prop"] = "PROP_EvSample"
+        c["evidence"].append({"id": eid, "role": b, "tool": tool, "kind": kind, "title": f"TODO title {eid}", "pin": pin, "hidden": True, "body": "TODO what the teammate's pin made it possible to find out"})
+        right = {"label": "TODO choice A (right)", "reply": "TODO reply", "unlocks": eid}
+        if action == "labtest":
+            right["delay_s"] = 45
+        if action == "crossref":
+            right["print"] = True
+        c["digs"].append({"id": did, "role": b, "tool": tool, "action": action, "title": f"TODO what {CHAIN_FROM[a]} makes them ask", "prompt": "TODO one line",
+                          "options": [right] + [{"label": f"TODO choice {x}", "reply": "TODO reply", "retry_s": wait} for x in "BC"]})
+        chains.append({"id": f"C{i + 2}", "kind": "statement", "from": {"role": a, "item": CHAIN_FROM[a]}, "to": {"role": b, "dig": did}, "ask": ask, "result": eid})
+    eid = f"E{n + 4}"
+    lift = next(g for g in c["digs"] if g["action"] == "lift")
+    smudge = next(o for o in lift["options"] if o.get("retry_s"))
+    del smudge["retry_s"]
+    smudge["inconclusive"] = eid
+    c["evidence"].append({"id": eid, "role": "forensic", "tool": "lab_request", "kind": "record", "inconclusive": True, "title": "TODO the smudged lift", "pin": {"piece": "print", "big": "INCONCLUSIVE", "fact": "TODO why it's no use"}, "hidden": True, "body": "TODO what covered the print"})
+    c["digs"].append({"id": "D20", "role": "forensic", "tool": "lab_request", "action": "labtest", "title": "TODO how to rescue the smudged lift", "prompt": "TODO one line", "after_inconclusive": lift["id"],
+                      "options": [{"label": "TODO choice A (right)", "reply": "TODO reply", "unlocks": next(o["unlocks"] for o in lift["options"] if o.get("unlocks")), "delay_s": 30}] + [{"label": f"TODO choice {x}", "reply": "TODO reply", "retry_s": 20} for x in "BC"]})
+    c["chains"] = chains
+    for eid, dig in {"E03": "D1", "E09": "D5", "E10": "D6", "E04": "D8", "E08": "D9", "E12": "D12", "E13": "D13", "E14": "D14"}.items():
+        next(e for e in c["evidence"] if e["id"] == eid)["leads_from"] = [{"dig": dig, "text": "TODO where to look next"}]
 
 
 def dump(x, ind=0):

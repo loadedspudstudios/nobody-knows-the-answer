@@ -17,6 +17,7 @@ signal dig_result(dig_id: String, index: int, reply: String)
 
 const PRINT_SECONDS: float = 3.0
 const FINAL_HOLD_SECONDS: float = 3.0
+const BAG_SECONDS: float = 1.5  # P24-03: a department's own label printer is quicker than the big one
 const MAX_THEORY_CHARS: int = 140
 const PAPER_LINES: Array[String] = [
 	"SUPERVISOR: Paper doesn't grow on trees. Well. It does. But not OUR trees.",
@@ -31,6 +32,7 @@ var accusation_options: Dictionary = {}  # "who"|"how"|"why" -> [[token, label] 
 var submitted: bool = false
 var suspects: Array = []  # public suspect names, in briefing order
 var digs: Array = []  # P3B: this peer's open minigames, sanitized (labels only, never replies or unlocks)
+var waiting: Array = []  # P24-06: tasks of mine that need a teammate's find first: [{id, role, tool, needs, ask}]
 var dig_state: Dictionary = {}  # dig_id -> {"replies": {index: reply}, "lock_until_ms": int, "done": bool}
 
 # --- host only ---
@@ -52,6 +54,11 @@ var _dig_host: Dictionary = {}  # dig_id -> {"used": {index: true}, "lock_ms": i
 var _unlocked: Dictionary = {}  # evidence_id -> true once a hidden item has been earned
 var _unlock_due: Dictionary = {}  # evidence_id -> [ticks_msec, print?]
 var _printed: Dictionary = {}  # P14-02: evidence_id -> true once it went through the printer
+var _numbers: Dictionary = {}  # P24-01: evidence_id -> its number in this case, given when it is first packed
+var _chains: Dictionary = {}  # P24-06: chain id -> chain, straight from the case file
+var _chain_of_dig: Dictionary = {}  # dig_id -> chain
+var _chain_of_item: Dictionary = {}  # evidence_id -> the chain it came out of
+var _bag_busy_until: int = 0
 var _compares_host: Dictionary = {}  # P16-02: evidence_id -> {suspect_index: bool}, so a rejoiner keeps their results
 
 
@@ -90,9 +97,19 @@ func host_begin(case_data: Dictionary, roles: Dictionary, on_submit: Callable) -
 	_unlock_due = {}
 	_printed = {}
 	_compares_host = {}
+	_numbers = {}
+	_bag_busy_until = 0
+	_print_busy_until = 0
+	_chains = {}
+	_chain_of_dig = {}
+	_chain_of_item = {}
+	for ch: Dictionary in case_data.get("chains", []):
+		_chains[ch["id"]] = ch
+		_chain_of_dig[ch["to"]["dig"]] = ch
+		_chain_of_item[ch["result"]] = ch
 	for g: Dictionary in case_data.get("digs", []):
 		_digs_by_id[g["id"]] = g
-		_dig_host[g["id"]] = {"ordered": false, "used": {}, "lock_ms": 0, "done": false, "solved": false, "open": str(g.get("requires", "")) == ""}
+		_dig_host[g["id"]] = {"ordered": false, "used": {}, "lock_ms": 0, "done": false, "solved": false, "open": _starts_open(g)}
 	var names: Array = (case_data["suspects"] as Array).map(func(s: Dictionary) -> String: return s["name"])
 	sent_ids = {}
 	for peer: int in Net.players:
@@ -107,11 +124,24 @@ func host_begin(case_data: Dictionary, roles: Dictionary, on_submit: Callable) -
 		for g: Dictionary in case_data.get("digs", []):
 			if g["role"] in held and _dig_host[g["id"]]["open"]:
 				my_digs.append(_sanitize_dig(g))
-		_c_begin.rpc_id(peer, mine, paper, names, opts, my_digs)
+		_c_begin.rpc_id(peer, mine, paper, names, opts, my_digs, _waiting_for(held))
 	_spawn_freebies()
 	var board := board_node()
 	if board:
 		board.host_begin(case_data)
+
+
+func _starts_open(g: Dictionary) -> bool:
+	return str(g.get("requires", "")) == "" and str(g.get("after_inconclusive", "")) == "" and not _chain_of_dig.has(g["id"])
+
+
+## P24-06: what these roles could do if a teammate found the right thing. Says who to talk to, never what about.
+func _waiting_for(held: Array) -> Array:
+	var out: Array = []
+	for ch: Dictionary in _chains.values():
+		if ch["to"]["role"] in held and not _dig_host[ch["to"]["dig"]]["open"]:
+			out.append({"id": ch["id"], "role": ch["to"]["role"], "tool": _digs_by_id[ch["to"]["dig"]]["tool"], "needs": ch["from"]["role"], "ask": ch["ask"]})
+	return out
 
 
 func board_node() -> InvestigationBoard:
@@ -130,13 +160,15 @@ func host_end() -> void:
 
 func _sanitize(e: Dictionary) -> Dictionary:
 	## Only what the player's own screen shows. Print matches stay on the host; lab results only after the lab.
-	var out := {"id": e["id"], "role": e["role"], "tool": e["tool"], "kind": e["kind"], "title": e["title"], "body": e["body"]}
+	var out := {"id": e["id"], "role": e["role"], "tool": e["tool"], "kind": e["kind"], "title": e["title"], "body": e["body"], "type": EvidenceType.of(e)}
 	if e.has("timestamp"):
 		out["timestamp"] = e["timestamp"]
 	if e.has("model"):
 		out["model"] = e["model"]  # P29-05: which evidence model illustrates it
 	if e["kind"] == "lab" and not labs_done_host(e["id"]):
 		out["body"] = "Sample bagged and labelled. Send it to the lab to get a result."
+	else:
+		out["pin"] = e.get("pin", {})  # P24-03: the packing screen shows the thing itself
 	return out
 
 
@@ -207,22 +239,32 @@ func _process(_delta: float) -> void:
 	var dist := _distractions()
 	if dist and dist.printer_jammed():
 		pass  # P5-02: nothing prints until someone clears the jam
-	elif not _queue.is_empty() and now >= _print_busy_until:
-		if _print_busy_until != 0:
-			_eject(_queue.pop_front())
-			_print_busy_until = 0 if _queue.is_empty() else now + int(PRINT_SECONDS * _director().lab_scale() * 1000)
-		else:
-			_print_busy_until = now + int(PRINT_SECONDS * _director().lab_scale() * 1000)
-		if _print_busy_until != 0:
-			_c_printing.rpc()
-		_c_printer.rpc(_queue.size())
+	elif now >= _print_busy_until:
+		var next := _next_out(false)
+		if next >= 0:
+			if _print_busy_until != 0:
+				_eject(_queue.pop_at(next))
+				next = _next_out(false)
+			_print_busy_until = 0 if next < 0 else now + int(PRINT_SECONDS * _director().lab_scale() * 1000)
+			if next >= 0:
+				_c_printing.rpc()
+			_c_printer.rpc(_queue.size())
+	# P24-03: real things come out at the label printer on their department's own desk, jam or no jam.
+	if now >= _bag_busy_until:
+		var bag := _next_out(true)
+		if bag >= 0:
+			if _bag_busy_until != 0:
+				_bag_out(_queue.pop_at(bag))
+				bag = _next_out(true)
+			_bag_busy_until = 0 if bag < 0 else now + int(BAG_SECONDS * _director().lab_scale() * 1000)
+			_c_printer.rpc(_queue.size())
 	# Labs.
 	for eid: String in _lab_due.keys():
 		if now >= int(_lab_due[eid]):
 			_lab_due.erase(eid)
 			var e: Dictionary = _by_id[eid]
 			for peer: int in _holders(e["role"]):
-				_c_lab_done.rpc_id(peer, eid, e["body"])
+				_c_lab_done.rpc_id(peer, eid, e["body"], e.get("pin", {}))
 			_enqueue(_sheet_data(e, true))  # lab results auto-print, free
 	# P3B: delayed unlocks (lab tests, warrants).
 	for eid: String in _unlock_due.keys():
@@ -235,6 +277,14 @@ func _process(_delta: float) -> void:
 		var f := _final
 		_final = {}
 		_submit(f["peer"], f["picks"])
+
+
+## The first thing waiting for the big printer, or for a label printer (-1: nothing).
+func _next_out(sample: bool) -> int:
+	for i: int in _queue.size():
+		if (EvidenceType.of_sheet(_queue[i]) == EvidenceType.SAMPLE) == sample:
+			return i
+	return -1
 
 
 # --- client requests ---------------------------------------------------------------
@@ -308,10 +358,14 @@ func host_print(peer: int, evidence_id: String, note: String) -> bool:
 	_c_paper.rpc(paper)
 	var sheet := _sheet_data(e, false)
 	sheet["pby"] = Net.display_name(peer)  # P15-01
+	sheet["label"]["by"] = Net.display_name(peer)
 	if note != "":
 		sheet["role"] = "%s, %s" % [sheet["role"], note]
 	_enqueue(sheet)
 	Activity.note(self, peer, "print")
+	var leads := _office().get_node_or_null("Leads") as Leads
+	if leads:
+		leads.host_packed(peer, evidence_id)  # P24-05
 	var dist := _distractions()
 	if dist and int(paper[role]) == 1:
 		dist.host_intercom("One sheet left for the %s. Paper doesn't grow on trees. Well, it does. But not in here." % Roles.NAMES[role])
@@ -411,6 +465,10 @@ func request_dig(dig_id: String, index: int) -> void:
 			_unlock_due[unlocks] = [now + int(delay * 1000), o.get("print", false)]
 		st["solved"] = true
 		st["done"] = true
+	elif str(o.get("inconclusive", "")) != "":
+		# P24-04: a real result that proves nothing. This way is closed; the follow-up test is open instead.
+		_unlock(str(o["inconclusive"]), true)
+		st["done"] = true
 	elif o.get("next", false):
 		st["solved"] = true  # follow-the-money hop: opens the next dig
 		st["done"] = true
@@ -425,6 +483,14 @@ func request_dig(dig_id: String, index: int) -> void:
 		_c_dig.rpc_id(p, dig_id, index, str(o.get("reply", "")), lock_s, st["done"])
 	if st["solved"]:
 		_open_followups(dig_id)
+		var first := str(g.get("after_inconclusive", ""))
+		if first != "" and not _dig_host[first]["solved"]:  # the long way round to the same place
+			_dig_host[first]["solved"] = true
+			_open_followups(first)
+	elif str(o.get("inconclusive", "")) != "":
+		for f: Dictionary in _digs_by_id.values():
+			if str(f.get("after_inconclusive", "")) == dig_id:
+				_open_dig(f)
 
 
 ## P20-02: the last seen trail. Three sightings in the order they happened, then request_dig() picks where it led.
@@ -455,10 +521,29 @@ func request_dig_order(dig_id: String, order: Array) -> void:
 
 func _open_followups(dig_id: String) -> void:
 	for g: Dictionary in _digs_by_id.values():
-		if str(g.get("requires", "")) == dig_id and not _dig_host[g["id"]]["open"]:
-			_dig_host[g["id"]]["open"] = true
-			for p: int in _holders(g["role"]):
-				_c_dig_open.rpc_id(p, _sanitize_dig(g))
+		if str(g.get("requires", "")) == dig_id:
+			_open_dig(g)
+
+
+func _open_dig(g: Dictionary) -> bool:
+	if _dig_host[g["id"]]["open"]:
+		return false
+	_dig_host[g["id"]]["open"] = true
+	for p: int in _holders(g["role"]):
+		_c_dig_open.rpc_id(p, _sanitize_dig(g), str((_chain_of_dig.get(g["id"], {}) as Dictionary).get("id", "")))
+	return true
+
+
+## P24-06: something is up on the board. If another department was waiting for it, their task opens, and stays open
+## whatever happens to the item afterwards. Only that department hears what the task is.
+func host_pinned(eid: String) -> void:
+	if eid == "" or not _active():
+		return
+	for ch: Dictionary in _chains.values():
+		if ch["from"]["item"] == eid and _open_dig(_digs_by_id[ch["to"]["dig"]]):
+			for p: int in _holders(ch["from"]["role"]):
+				if not (p in _holders(ch["to"]["role"])):
+					_c_toast.rpc_id(p, "The %s can work with what you found." % Roles.NAMES[ch["to"]["role"]])
 
 
 func _unlock(eid: String, auto_print: bool) -> void:
@@ -470,6 +555,14 @@ func _unlock(eid: String, auto_print: bool) -> void:
 		if not (sent_ids.get(p, []) as Array).has(eid):
 			(sent_ids.get_or_add(p, []) as Array).append(eid)
 		_c_unlock.rpc_id(p, _sanitize(e))
+	if _chain_of_item.has(eid):  # P24-06: found together, so it counts for both
+		var ch: Dictionary = _chain_of_item[eid]
+		for r: String in [ch["from"]["role"], ch["to"]["role"]]:
+			for p: int in _holders(r):
+				Activity.tally(self, p, "chain")
+		for p: int in _holders(ch["from"]["role"]):
+			if not (p in _holders(ch["to"]["role"])):
+				_c_toast.rpc_id(p, "Your find paid off: %s" % e["title"])
 	if auto_print:
 		_enqueue(_sheet_data(e, false))  # free copy (MATCH cards, warrant returns)
 
@@ -613,7 +706,7 @@ func host_sync_to(peer: int) -> void:
 	sent_ids[peer] = mine.map(func(e: Dictionary) -> String: return e["id"])
 	var names: Array = (_case["suspects"] as Array).map(func(s: Dictionary) -> String: return s["name"])
 	_c_resume.rpc_id(peer, {
-		"evidence": mine, "paper": paper, "suspects": names, "digs": my_digs, "dig_state": states, "labs": my_labs,
+		"evidence": mine, "paper": paper, "suspects": names, "digs": my_digs, "waiting": _waiting_for(held), "dig_state": states, "labs": my_labs,
 		"compares": my_compares, "options": _public_options() if Roles.LEAD in held else {},
 	})
 	_c_printer.rpc_id(peer, _queue.size())
@@ -642,7 +735,7 @@ func host_snapshot(_to_pid: Dictionary) -> Dictionary:
 		sheets.append({"d": d, "p": s.global_position})
 	return {
 		"paper": paper.duplicate(), "queue": _queue.duplicate(true), "labs": labs_left, "due": due, "digs": dig_copy,
-		"unlocked": _unlocked.keys(), "printed": _printed.keys(), "compares": _compares_host.duplicate(true), "sheets": sheets,
+		"unlocked": _unlocked.keys(), "printed": _printed.keys(), "numbers": _numbers.duplicate(), "compares": _compares_host.duplicate(true), "sheets": sheets,
 	}
 
 
@@ -664,6 +757,7 @@ func host_restore(s: Dictionary, _to_peer: Dictionary) -> void:
 		_unlocked[eid] = true
 	for eid: String in s["printed"]:
 		_printed[eid] = true
+	_numbers = s.get("numbers", {})
 	_compares_host = s["compares"]
 	for n: Node in get_tree().get_nodes_in_group("sheets"):
 		n.queue_free()  # the fresh briefing cards: the snapshot has the ones that were really lying around
@@ -675,6 +769,7 @@ func host_restore(s: Dictionary, _to_peer: Dictionary) -> void:
 func _c_resume(s: Dictionary) -> void:
 	evidence = s["evidence"]
 	digs = s["digs"]
+	waiting = s["waiting"]
 	paper = s["paper"]
 	suspects = s["suspects"]
 	accusation_options = s["options"]
@@ -698,11 +793,32 @@ func _c_resume(s: Dictionary) -> void:
 # --- printer + sheets (P3-07/08/09) ---------------------------------------------------------
 
 func _sheet_data(e: Dictionary, lab_result: bool) -> Dictionary:
+	var pin: Dictionary = (e.get("pin", {}) as Dictionary).duplicate()
+	var who := _matched(e)
+	if who != "":
+		pin["fact"] = "it's %s" % who
 	return {
 		"title": e["title"], "text": _cut(e["body"]) if _director().condition() == "landscape" else e["body"], "kind": e["kind"], "stamp": e.get("timestamp", ""),
 		"eid": e["id"], "role": Roles.NAMES[e["role"]] if not lab_result else "Lab result",
-		"model": e.get("model", ""), "pin": e.get("pin", {}),  # P29-13: what it looks like on the board
+		"model": e.get("model", ""), "pin": pin,  # P29-13: what it looks like on the board
+		"type": EvidenceType.of(e), "label": _label(e, who),
 	}
+
+
+## P24-01: the label as it stands now. It is not updated later: pack it again and the new copy says more.
+func _label(e: Dictionary, who: String) -> Dictionary:
+	var ch: Dictionary = _chain_of_item.get(e["id"], {})
+	var from: Array = [e["role"]] if ch.is_empty() else [ch["from"]["role"], e["role"]]
+	return {"from": from, "by": "", "state": EvidenceType.state_of(e if ch.is_empty() else e.merged({"chain": true}), _compares_host.get(e["id"], {}), who)}
+
+
+## The suspect somebody has already matched this print to ("" if nobody has).
+func _matched(e: Dictionary) -> String:
+	var got: Dictionary = _compares_host.get(e["id"], {})
+	for i: int in got:
+		if got[i]:
+			return str(_case["suspects"][i]["name"])
+	return ""
 
 
 ## P20-06: the sideways printer. The end of the text never makes it onto the paper, so its owner has to say it.
@@ -714,8 +830,13 @@ static func _cut(text: String) -> String:
 func _enqueue(data: Dictionary) -> void:
 	if _director().condition() == "landscape":
 		data["wide"] = true
-	if str(data.get("eid", "")) != "":
-		_printed[str(data["eid"])] = true
+	var key := str(data.get("eid", ""))
+	if key != "":
+		_printed[key] = true
+	elif EvidenceType.of_sheet(data) == EvidenceType.TRANSCRIPT:
+		key = str(data["title"])
+	if key != "":  # P24-01: a second copy keeps the number
+		data["no"] = int(_numbers.get_or_add(key, _numbers.size() + 1))
 	_queue.append(data)
 	_c_printer.rpc(_queue.size())
 
@@ -724,6 +845,19 @@ func _eject(data: Dictionary) -> void:
 	var printer := _office().get_node("Printer") as Node3D
 	var pos := printer.global_position + Vector3(0.0, 0.82, 0.5)
 	spawn_sheet(data, pos, Vector3(0, 0.5, 1.6))
+
+
+## P24-03: a thing in its evidence bag, on the desk of whoever it belongs to.
+func _bag_out(data: Dictionary) -> void:
+	var role := str((data["label"]["from"] as Array).back())
+	spawn_sheet(data, desk_spot(role), Vector3.ZERO)
+	_c_labelled.rpc(role)
+
+
+## A clear bit of this department's desk (the island for anything that belongs to nobody).
+func desk_spot(role: String) -> Vector3:
+	var desk := _office().get_node_or_null(str(Roles.DESKS.get(role, "LeadDesk"))) as Node3D
+	return desk.global_position + Vector3(0.42, 0.88, 0.2) if desk else Vector3(0, 1.1, 0.3)
 
 
 func spawn_sheet(data: Dictionary, pos: Vector3, impulse: Vector3) -> void:
@@ -752,9 +886,10 @@ func _spawn_freebies() -> void:
 # --- host -> client -------------------------------------------------------------------
 
 @rpc("authority", "call_local", "reliable")
-func _c_begin(items: Array, p: Dictionary, names: Array, options: Dictionary, my_digs: Array) -> void:
+func _c_begin(items: Array, p: Dictionary, names: Array, options: Dictionary, my_digs: Array, locked: Array) -> void:
 	evidence = items
 	digs = my_digs
+	waiting = locked
 	dig_state = {}
 	paper = p
 	suspects = names
@@ -771,6 +906,7 @@ func _c_begin(items: Array, p: Dictionary, names: Array, options: Dictionary, my
 func _c_end() -> void:
 	evidence = []
 	digs = []
+	waiting = []
 	dig_state = {}
 	accusation_options = {}
 	labs = {}
@@ -796,12 +932,13 @@ func _c_dig_order(dig_id: String, order: Array, lock_s: float) -> void:
 
 
 @rpc("authority", "call_local", "reliable")
-func _c_dig_open(g: Dictionary) -> void:
+func _c_dig_open(g: Dictionary, chain: String = "") -> void:
+	waiting = waiting.filter(func(w: Dictionary) -> bool: return w["id"] != chain)
 	for x: Dictionary in digs:
 		if x["id"] == g["id"]:
 			return
 	digs.append(g)
-	_director().toast.emit("New lead: %s" % g["title"])
+	_director().toast.emit(("Something on the board opened a task for you: %s" if chain != "" else "New lead: %s") % g["title"])
 	digs_changed.emit()
 
 
@@ -835,6 +972,13 @@ func _c_printing() -> void:
 
 
 @rpc("authority", "call_local", "reliable")
+func _c_labelled(role: String) -> void:
+	var desk := _office().get_node_or_null(str(Roles.DESKS[role])) as Node3D
+	if desk:
+		Sfx.play_at(desk, "printer", -8.0, 9.0, 1.7)
+
+
+@rpc("authority", "call_local", "reliable")
 func _c_toast(text: String) -> void:
 	_director().toast.emit(text)
 
@@ -854,11 +998,12 @@ func _c_lab_started(evidence_id: String, seconds: float) -> void:
 
 
 @rpc("authority", "call_local", "reliable")
-func _c_lab_done(evidence_id: String, body: String) -> void:
+func _c_lab_done(evidence_id: String, body: String, pin: Dictionary) -> void:
 	labs[evidence_id] = {"state": "done", "until_ms": 0}
 	for e: Dictionary in evidence:
 		if e["id"] == evidence_id:
 			e["body"] = body
+			e["pin"] = pin
 	lab_changed.emit(evidence_id)
 
 

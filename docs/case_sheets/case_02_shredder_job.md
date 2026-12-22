@@ -32,16 +32,21 @@ Papyrus & Sons Paper Co. is $48,000 short ahead of Friday's audit. Last night so
 
 - **[E01] Statement: Linda Crane**  
   I left at 17:30. Last week I found a payroll name I didn't recognize, Gus Tavish, and I told Doug. He said he'd 'look into it'. HR told me his new-hire forms went to the Records Archive: FINANCIAL, filed 3 Feb, box F-12.
+  *Leads once packed: ask the Intelligence Analyst about Linda Crane*
 - **[E02] Statement: Theo Marsh**  
   I worked late making sales calls until 9 p.m. Very dedicated. Ask anyone. Don't ask anyone at a casino.
+  *Leads once packed: ask the Intelligence Analyst about Theo Marsh*
 - **[E03] Statement: Doug Pruitt**  
   I left at 17:00 sharp, like always. I don't even know how the payroll software works. Home address: 14 Elm Street.
+  *Leads once packed: ask the Intelligence Analyst about Doug Pruitt*
 - **[E15] Interview: Doug Pruitt (cracked)** · *hidden until unlocked by D1#2, interview S3*  
   Fine. I came back at 19:12. To shred. Recreationally. It's relaxing. Who is Gus? Gus is my dog. I mean Gus is an employee. A very good employee. Who is a dog.
 - **[E24] Interview: Linda Crane (rattled)** · *hidden until unlocked by interview S1*  
   I kept a photocopy of the payroll page before it went missing. Gus Tavish's home address is 14 Elm Street. I didn't push it because I wasn't sure whose house that was. Now I think I am.
 - **[E25] Interview: Theo Marsh (rattled)** · *hidden until unlocked by interview S2*  
   I wasn't making sales calls, I was at the Lucky Dice. I drove back for my phone around 19:20 and the shredder was running in accounting. Doug's car was in the lot. Doug never stays late. Doug barely stays on time.
+- **[E36] Interview: Doug Pruitt, about next week** · *hidden until unlocked by D19#3*  
+  I've booked Monday off. And every day after Monday. It's a dental thing. The dentist asked me to bring two hundred buns.
 
 **Theory Cards** and **Accusation Form** are tools, not evidence.
 
@@ -67,6 +72,11 @@ Papyrus & Sons Paper Co. is $48,000 short ahead of Friday's audit. Last night so
   - Rollin' Kitchens customer file ✔ → E16 after 30s: "Warrant granted. The file reaches Intel in about 30 seconds."  
   - Theo's casino tab: "Granted. It's $3,400 and a pair of car keys. Not this case, though."  
   - The office coffee fund: "Denied. 'Leave the coffee fund alone.'"  
+- **[D19] Interview: Doug Pruitt, about next week** (interview, Suspect Files) · opens when Intelligence Analyst pins E06  
+  _Doug has a wall calendar. He is standing in front of it._  
+  - Is that a mustard stain? (locks 20s): "It's a brooch."  
+  - Do you like parades? (locks 20s): "Who told you about the parade? I mean yes."  
+  - Any plans for next week? ✔ → E36: "Next week? I'm away. From Monday. It's nothing..."  
 
 
 ## Forensic Analyst (private)
@@ -75,8 +85,9 @@ Papyrus & Sons Paper Co. is $48,000 short ahead of Friday's audit. Last night so
 
 - **[E08] Prints on the shredder bin lid**  
   Clear thumb print on the inside of the shredder bin lid. Compare against the 3 suspect print cards.
+  *Leads once packed: dust the binder rings too (D5)*
   *Print Compare answer (shown to Forensic only after they pick): matches Doug Pruitt.*
-- **[E17] Clean lift: payroll binder rings** · *hidden until unlocked by D5#3*  
+- **[E17] Clean lift: payroll binder rings** · *hidden until unlocked by D5#3, D20#3*  
   A clean thumb print on the empty binder rings, inked green. Compare against the 3 suspect print cards.
   *Print Compare answer (shown to Forensic only after they pick): matches Doug Pruitt.*
 
@@ -84,6 +95,7 @@ Papyrus & Sons Paper Co. is $48,000 short ahead of Friday's audit. Last night so
 
 - **[E09] Reassembled shred strips**  
   Partial page: 'PAYROLL APPROVAL - EMP: G. TAVISH - APPROVED: D.P.' Signed in green ink.
+  *Leads once packed: look closer at the strips (D6)*
 - **[E18] Detail: doodle on a shred strip** · *hidden until unlocked by D6#1*  
   On one strip, in the margin: a doodle of a hot dog truck named 'GUS'S DOGS', drawn in green gel ink.
 
@@ -95,13 +107,17 @@ Papyrus & Sons Paper Co. is $48,000 short ahead of Friday's audit. Last night so
   Pen pressure, slant and the loopy capital G match Doug Pruitt's signature on the office supply orders. Gus Tavish writes exactly like Doug.
 - **[E26] Lab sequence: 'Gus Tavish' W-4** · *hidden until unlocked by forensics lab*  
   The green thumb smudge is gel ink pressed in while wet, the pen the supply closet orders for one person. The back of the form carries a desk-blotter imprint: 'OFFICE MANAGER - IN TRAY'.
+- **[E34] Lab result: the payroll keyboard** · *hidden until unlocked by D17#1*  
+  The G, U and S keys are worn smooth and smell of mustard. A label underneath gives the password hint: 'my dog'. Somebody knows this software very well.
+- **[E37] Smudged lift: binder rings** · *hidden until unlocked by D5#2*  
+  A bit of a pinky, too small to compare. It has some green ink on it. The lab won't rule out a raccoon.
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
 - **[D5] Lift the print: binder rings** (lift, Print Compare)  
   _Dust the rings, then pick the best of three lifts._  
   - Lift 1: shredder dust smear (locks 15s): "Confetti. Beautiful, useless confetti."  
-  - Lift 2: a partial pinky: "Too small. Could be anyone's pinky. Could be a raccoon."  
+  - Lift 2: a partial pinky → inconclusive, E37: "Too small. Could be anyone's pinky. Could be a raccoon."  
   - Lift 3: full green-inked thumb ✔ → E17: "Clean lift! It's in Print Compare now."  
 - **[D6] Examine: reassembled shred strips** (hotspot, Evidence Exam)  
   _Zoom in and click the spot that matters._  
@@ -113,6 +129,16 @@ Papyrus & Sons Paper Co. is $48,000 short ahead of Friday's audit. Last night so
   - Handwriting analysis ✔ → E19 after 45s: "Sample sent. The lab will print the result when it's back."  
   - Fibers (locks 45s): "Office carpet fibers. Every form in the building has them."  
   - Blood / DNA (locks 45s): "Mustard. It's mustard. The lab is hungry now."  
+- **[D17] Lab test: the payroll keyboard** (labtest, Lab Request) · opens when Lead Investigator pins E03  
+  _It's a normal keyboard. It smells of lunch. Pick one test._  
+  - Key wear and stains ✔ → E34 after 45s: "Sample sent. The lab will print the result when it's back."  
+  - Fibers (locks 30s): "Cat hair. The office has no cat. Another day, another case."  
+  - Blood / DNA (locks 30s): "One sneeze. Theo's. It was a loud one."  
+- **[D20] Clean it up: binder rings** (labtest, Lab Request) · opens when D5 comes back inconclusive  
+  _The lift was a mess. The lab knows three ways to rescue it._  
+  - Make the pinky bigger (locks 20s): "It is now a large pinky. Still a raccoon, possibly."  
+  - Ask the raccoon (locks 20s): "The raccoon wants a lawyer."  
+  - Follow the green ink ✔ → E17 after 30s: "The ink runs round to a full thumb. A clean print is on its way."  
 
 
 ## Intelligence Analyst (private)
@@ -129,6 +155,7 @@ Papyrus & Sons Paper Co. is $48,000 short ahead of Friday's audit. Last night so
 
 - **[E05] Payroll deposits: 'Gus Tavish'**  
   $4,000 monthly for 12 months to account #8812, holder G. Tavish. Account mailing address: 14 Elm Street.
+  *Leads once packed: follow the money in that account (D9)*
 - **[E06] Account #8812 outgoing payment**  
   $46,500 to 'Rollin' Kitchens Inc.', memo: 'food truck chassis + hot dog grill, deluxe'.
 - **[E16] Warrant: Rollin' Kitchens customer file** · *hidden until unlocked by D4#1*  
@@ -177,7 +204,7 @@ Papyrus & Sons Paper Co. is $48,000 short ahead of Friday's audit. Last night so
   - Elm Street post office: ""I keep delivering bank letters for a 'Gus Tavish' to the Pruitt house. Nobody named Gus lives there. There's a dog named Gus, though.""  
   - Rollin' Kitchens: ""Calling for Mr. Pruitt about the hot dog grill upgrade. Oh, wrong number? Tell him the relish dispenser is in.""  
   - Lucky Clover Casino: ""Lucky Clover. Theo? He's here right now. He just bet his tie.""  
-- **[D16] Leak trace: the audit memo** (leak, Phone and Email Logs)  
+- **[D16] Leak trace: the audit memo** (leak, Phone and Email Logs) · opens when Field Investigator pins E14  
   _Linda sent three copies, each with its own typo. One was printed beside the shredder. Ask Field what it says._  
   Decided by: E14 "Firday" (Field Investigator)  
   - Linda (locks 15s) [The audit is on Friday. Bring all your reciepts. The payroll binder stays on the shelf.]: "Linda's own copy. She checked it with a calculator."  
@@ -191,6 +218,7 @@ Papyrus & Sons Paper Co. is $48,000 short ahead of Friday's audit. Last night so
 
 - **[E11] Witness: Rosa, cleaning crew** · 19:30  
   The manager's car was in the lot around 7:30. Space 3. It has a bumper sticker that says 'I'd rather be grilling'.
+  *Leads once packed: ask Rosa one more thing (D12)*
 - **[E12] Witness: Lucky Clover Casino bartender** · 18:00  
   Theo? He was here from 6 p.m. to close. Lost his car keys in a bet. Then won them back. Then lost them again.
 - **[E22] Witness follow-up: Rosa, cleaning crew** · 19:30 · *hidden until unlocked by D12#1*  
@@ -201,11 +229,14 @@ Papyrus & Sons Paper Co. is $48,000 short ahead of Friday's audit. Last night so
   Space 1, counting from the street end. Oh, you count from the door end? Then my space 1 is your space 3. Also I was watching the game on my phone. Overtime. Big overtime.
 - **[E32] Sealed statement: Linda Crane's neighbor** · 17:50 · *hidden until unlocked by visitor at the front desk*  
   Linda's car pulled into her driveway at ten to six and stayed there all night. I know because it was blocking my bins. I left a note on it at eight and another at nine. Both notes were still there in the morning. So was the car.
+- **[E35] Witness follow-up: Rosa, about the bins** · 20:00 · *hidden until unlocked by D18#2*  
+  There were two bags of confetti by the back stairs at eight. Mr. Pruitt carried them out himself. He said they were for a parade. There was no parade. I checked.
 
 **Scene Photos**
 
 - **[E14] Scene photo: accounting office**  
   Overflowing shredder, payroll binder rings empty on the floor, a green pen under the desk. Beside the shredder, a printed memo: 'The audit is on Firday.' A sticky note on the monitor: 'Lost and found is in the CCTV locker, code 582. STOP ASKING. - D.'
+  *Leads once packed: look closer at the photo (D13)*
 - **[E23] Enhanced: green pen under the desk** · *hidden until unlocked by D13#2*  
   ENHANCED. The green pen under the desk has a label-maker sticker: 'D. PRUITT - DO NOT TOUCH - THIS MEANS YOU, THEO'.
 
@@ -213,6 +244,7 @@ Papyrus & Sons Paper Co. is $48,000 short ahead of Friday's audit. Last night so
 
 - **[E13] Town map and parking chart**  
   Parking: space 1 Linda Crane, space 2 Theo Marsh, space 3 Doug Pruitt. Residences: 14 Elm Street = Pruitt residence. No 'Tavish' at any town address.
+  *Leads once packed: check the driving times (D14)*
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
@@ -236,6 +268,11 @@ Papyrus & Sons Paper Co. is $48,000 short ahead of Friday's audit. Last night so
   - Did you see the driver? (locks 20s): "Nope. Tinted windows. Very mysterious car."  
   - Which end do you count the spaces from? ✔ → E31: "The street end. Everybody does. Don't they?"  
   - Do you like Ms. Crane? (locks 20s): "She brings me muffins. Bran. I don't like bran."  
+- **[D18] Re-interview: Rosa, about the bins** (reinterview, Witness Statements) · opens when Forensic Analyst pins E09  
+  _Rosa has emptied every bin in this building. Twice._  
+  - How's your back? (locks 20s): "Worse. Thank you for asking."  
+  - Where did all the shreds go? ✔ → E35: "Hm. Now there's a story..."  
+  - Who leaves the most mess? (locks 20s): "Whoever eats at the printer."  
 
 ## Interrogation Room (Lead interviews 1 of 3 suspects; observer behind the glass sees the tells)
 
@@ -334,6 +371,13 @@ Doug Pruitt invented employee 'Gus Tavish', paid him $4,000 a month for a year i
 - Intelligence Analyst → Field Investigator: The Tavish account's address only matters once Field reads 14 Elm St = Pruitt residence.
 - Forensic Analyst → Field Investigator: Green ink on the approval plus the green pen in the scene photo.
 - Field Investigator → Intelligence Analyst: The CCTV evidence locker code is on Field's 'Scene photo: accounting office'; Intel can't open the locker without it.
+
+**Evidence chains** (pinning the first item opens the task; the other department sees only the kind of task until then)
+
+- Field Investigator pins E14 (Scene photo: accounting office) → Intelligence Analyst gets D16 (Leak trace: the audit memo) → E33 · identify, waiting card: "Three copies of one secret"
+- Lead Investigator pins E03 (Statement: Doug Pruitt) → Forensic Analyst gets D17 (Lab test: the payroll keyboard) → E34 · alibi, waiting card: "A second sample to test"
+- Forensic Analyst pins E09 (Reassembled shred strips) → Field Investigator gets D18 (Re-interview: Rosa, about the bins) → E35 · reconstruct, waiting card: "One more witness question"
+- Intelligence Analyst pins E06 (Account #8812 outgoing payment) → Lead Investigator gets D19 (Interview: Doug Pruitt, about next week) → E36 · motive, waiting card: "One more question for a suspect"
 
 **Every replay is dealt again** (P20-03): locker code, Archive box, CCTV decoys, suspect order and minigame options, plus:
 

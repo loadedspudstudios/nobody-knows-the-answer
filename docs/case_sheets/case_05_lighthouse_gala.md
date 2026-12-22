@@ -32,16 +32,21 @@ Professor Edmund Shaw, maritime historian, was found dead at the bottom of the l
 
 - **[E01] Statement: Nadia Okafor**  
   From 21:30 to 22:15 I was in my office on a long phone call with a donor. I never went near the lighthouse. I have the only key to the display cases, but that's just procedure.
+  *Leads once packed: ask the Intelligence Analyst about Nadia Okafor*
 - **[E02] Statement: Felix Moreau**  
   I never went near the lighthouse. Edmund and I were rivals, yes, but academic rivals. We fought with footnotes. If you want a real scandal, ask the Records Archive for the Compass ledger: FINANCIAL, filed 5 Jan, box F-33.
+  *Leads once packed: ask the Intelligence Analyst about Dr. Felix Moreau*
 - **[E03] Statement: Vivian Shaw**  
   I was in the ballroom all night. Edmund hated dancing, so I danced for both of us. Yes, I know about the life insurance. Everyone has life insurance.
+  *Leads once packed: ask the Intelligence Analyst about Vivian Shaw*
 - **[E17] Interview: Nadia Okafor (cracked)** · *hidden until unlocked by D1#1, interview S3*  
   I may have stepped out of my office. Briefly. To check on the lighthouse. Because I care about lighthouses. A normal amount. The phone call was... also brief. And imaginary.
 - **[E26] Interview: Felix Moreau (rattled)** · *hidden until unlocked by interview S1*  
   I did go up, at 21:20, to tell Edmund his shipwreck dating was wrong. We argued about footnotes. He was alive when I left at 21:35. On the way down I passed nobody, but I heard keys jingling below. A lot of keys.
 - **[E27] Interview: Vivian Shaw (rattled)** · *hidden until unlocked by interview S2*  
   At dinner Edmund told me the Compass in the case was a fake. He was going to confront 'the person responsible' tonight. He said 'she'll have to explain the replica.' I thought he meant the gift shop.
+- **[E38] Interview: Nadia Okafor, about the consulting** · *hidden until unlocked by D19#2*  
+  I consulted. On packaging. It was one box. Small, round, very well padded. Compass-sized. I mean small-sized. It was mostly a box about boxes.
 
 **Theory Cards** and **Accusation Form** are tools, not evidence.
 
@@ -67,6 +72,11 @@ Professor Edmund Shaw, maritime historian, was found dead at the bottom of the l
   - Meridian Antiquities emails ✔ → E18 after 30s: "Warrant granted. The emails reach Intel in about 30 seconds."  
   - Vivian's insurance file: "Granted. Intel already has it. The judge says 'read your own files'."  
   - The caterer's shrimp invoice: "Denied. 'We will never know who took the shrimp.'"  
+- **[D19] Interview: Nadia Okafor, about the consulting** (interview, Suspect Files) · opens when Intelligence Analyst pins E07  
+  _Nadia has started tidying a desk that is already tidy._  
+  - How is Geneva? (locks 20s): "Clean. Expensive. I've heard."  
+  - What did you advise them on? ✔ → E38: "Oh, this and that. Mostly this..."  
+  - Can I see the gift shop accounts? (locks 20s): "It's all magnets. Magnets and shame."  
 
 
 ## Forensic Analyst (private)
@@ -75,8 +85,9 @@ Professor Edmund Shaw, maritime historian, was found dead at the bottom of the l
 
 - **[E09] Prints on the brass telescope**  
   The telescope from the lighthouse display case. Handle was wiped, but a print remains under the end cap. Compare against the 3 suspect print cards.
+  *Leads once packed: dust the lighthouse railing too (D5)*
   *Print Compare answer (shown to Forensic only after they pick): matches Nadia Okafor.*
-- **[E19] Clean lift: lighthouse railing** · *hidden until unlocked by D5#3*  
+- **[E19] Clean lift: lighthouse railing** · *hidden until unlocked by D5#3, D20#2*  
   A clean print on the top-landing railing, right where someone would steady themselves. Compare against the 3 suspect print cards.
   *Print Compare answer (shown to Forensic only after they pick): matches Nadia Okafor.*
 
@@ -84,6 +95,7 @@ Professor Edmund Shaw, maritime historian, was found dead at the bottom of the l
 
 - **[E10] Autopsy photo: head wound**  
   A circular wound, 4 cm across, on the back of the head. Other injuries match a fall. A stair edge does not make a circle.
+  *Leads once packed: look closer at the wound (D6)*
 - **[E20] Detail: brass flakes in the wound** · *hidden until unlocked by D6#1*  
   Tiny flakes of brass in the edge of the circular head wound. Stairs are made of stone.
 - **[E35] The professor's wristwatch** · 21:46 · *hidden until unlocked by D16#2*  
@@ -99,13 +111,15 @@ Professor Edmund Shaw, maritime historian, was found dead at the bottom of the l
   The brass flakes match the telescope's dented end cap: same alloy, same tarnish, same 1880s maker's polish.
 - **[E28] Lab sequence: telescope grip** · *hidden until unlocked by forensics lab*  
   Under the end cap, the wiped grip still holds hand lotion, 'Sea Breeze', which the museum only stocks in the staff room. Staff who can open the display case: one.
+- **[E39] Smudged lift: lighthouse railing** · *hidden until unlocked by D5#2*  
+  Something that was once a print, under a crust of salt. It might be a finger. It might be the sea.
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
 - **[D5] Lift the print: lighthouse railing** (lift, Print Compare)  
   _Dust the railing, then pick the best of three lifts._  
   - Lift 1: a monocle smudge (locks 15s): "A perfect circle of nose grease. Very Felix. Not a print."  
-  - Lift 2: rail dust and salt: "Sea air ruined this one."  
+  - Lift 2: rail dust and salt → inconclusive, E39: "Sea air ruined this one."  
   - Lift 3: clean full fingertip ✔ → E19: "Clean lift! It's in Print Compare now."  
 - **[D6] Examine: autopsy photo** (hotspot, Evidence Exam)  
   _Zoom in and click the spot that matters._  
@@ -117,7 +131,7 @@ Professor Edmund Shaw, maritime historian, was found dead at the bottom of the l
   - Fibers (locks 45s): "Tweed. He was a historian. Of course it's tweed."  
   - Metal comparison ✔ → E21 after 45s: "Sample sent. The lab will print the result when it's back."  
   - Toxicology (locks 45s): "Champagne. No toxins. Lovely vintage, though."  
-- **[D16] Time of death: the last hour** (death_window, Evidence Exam)  
+- **[D16] Time of death: the last hour** (death_window, Evidence Exam) · opens when Field Investigator pins E14  
   _Pick the window that fits all three. Ask Field when the shrimp came out._  
   ONE DEGREE COOL (an hour, measured at 22:45)  
   SMASHED (hour hand near ten, no minute hand)  
@@ -126,6 +140,11 @@ Professor Edmund Shaw, maritime historian, was found dead at the bottom of the l
   - 21:10 to 21:30 (locks 15s): "Then whose shrimp is this? The kitchen hadn't served any."  
   - 21:40 to 21:55 ✔ → E35: "Temperature, watch and shrimp all agree. Exam note added."  
   - 22:00 to 22:15 (locks 15s): "Too warm for that. And he was found at 22:10, very much finished."  
+- **[D20] Clean it up: lighthouse railing** (labtest, Lab Request) · opens when D5 comes back inconclusive  
+  _The lift was a mess. The lab knows three ways to rescue it._  
+  - Add vinegar (locks 20s): "It's nearly a crisp now."  
+  - Blow the salt away ✔ → E19 after 30s: "Off it goes. A clean print is on its way."  
+  - Compare it with a seagull (locks 20s): "The seagull has an alibi. It was over there."  
 
 
 ## Intelligence Analyst (private)
@@ -143,6 +162,7 @@ Professor Edmund Shaw, maritime historian, was found dead at the bottom of the l
 
 - **[E07] Financial records (subpoenaed)**  
   N. Okafor: $220,000 received from 'Meridian Antiquities, Geneva' last year, memo 'consulting'. V. Shaw: beneficiary of $1M life policy on E. Shaw, purchased 2011.
+  *Leads once packed: find out where the money went (D9)*
 - **[E23] Invoice: Okafor Villa Renovations** · *hidden until unlocked by D10#2*  
   'Okafor Villa, Lake Como. Infinity pool, tiled with tiny compass mosaics. $210,000. Paid in full.'
 - **[E30] Locker: courier receipt** · *hidden until unlocked by cctv locker*  
@@ -159,12 +179,17 @@ Professor Edmund Shaw, maritime historian, was found dead at the bottom of the l
   21:52 DIRECTOR MASTER KEY OUT
 - **[E08] Museum office printer log** · 20:55  
   20:55 'note_final.docx', 1 page, user NOKAFOR, printer: Director's Office.
+  *Leads once packed: line up two of the logs (D8)*
 - **[E22] MATCH: the note's printer → the lighthouse key** · 21:41 · *hidden until unlocked by D8#2*  
   Printer log: 'note_final.docx' printed by NOKAFOR at 20:55.  
   Lighthouse door: DIRECTOR MASTER KEY in at 21:41.  
   The note said 21:40.
 - **[E29] CCTV: two Nadias at 21:42** · 21:42 · *hidden until unlocked by cctv scrub*  
   At 21:42 Nadia is posing by the compass display on CAM 02 and unlocking the lighthouse door on CAM 03. The one in the gallery is the museum's brand-new wax figure of its director, unveiled at 21:38. The wax one doesn't have a master key.
+- **[E36] MATCH: the key register** · 21:41 · *hidden until unlocked by D17#1*  
+  Master keys ever cut: one. Signed out to N. Okafor, return date 'never'.  
+  It opens the staff room, the lighthouse door and every display case.  
+  It was used at 21:41.
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
@@ -188,6 +213,11 @@ Professor Edmund Shaw, maritime historian, was found dead at the bottom of the l
   - Meridian Antiquities, Geneva: ""Returning Ms. Okafor's call about acquiring a second item from the collection. Is she available? No? We'll call back.""  
   - Gala caterer: ""Someone took a whole tray of shrimp up the staff corridor at 9:40 and never brought it back. Not a clue, just upsetting.""  
   - Vivian's dance instructor: ""Vivian? My best student. The worm at 9:45 was historic. Two worms. I cried.""  
+- **[D17] Cross-reference: the key register** (crossref, Camera and Keycard Logs) · opens when Lead Investigator pins E01  
+  _Every museum key is in the register. Which entry goes with it?_  
+  - Lighthouse door 21:41 + key register ✔ → E36: "MATCH! Printing a card for the board."  
+  - Felix's pass 21:28 + key register (locks 15s): "No match. A guest pass opens a door. It doesn't open a case."  
+  - Cloakroom tickets + key register (locks 15s): "No match. Those are coats."  
 
 
 ## Field Investigator (private)
@@ -196,6 +226,7 @@ Professor Edmund Shaw, maritime historian, was found dead at the bottom of the l
 
 - **[E13] Witness: Omar, gala bartender** · 21:28  
   That professor with the monocle went up the lighthouse around 9:30 looking twitchy. Came back down five minutes later looking even twitchier.
+  *Leads once packed: ask Omar one more thing (D12)*
 - **[E14] Witness: gala guest**  
   Vivian never left the dance floor. The shrimp came out at 21:35 and she danced through that too. She did the worm at 9:45. Twice. Nobody could look away.
 - **[E24] Witness follow-up: Omar, gala bartender** · 21:40 · *hidden until unlocked by D12#1*  
@@ -206,11 +237,14 @@ Professor Edmund Shaw, maritime historian, was found dead at the bottom of the l
   Like a hawk. A hawk that dozes. The gala punch is very strong. Also my stool faced the ballroom, not the door. I watch doors with my ears, mostly.
 - **[E34] Sealed statement: the gala caterer** · 21:40 · *hidden until unlocked by visitor at the front desk*  
   Dr. Moreau was at my shrimp table from 21:40 until they stopped the music. He was explaining footnotes to the shrimp. I couldn't get to the cocktail sauce. I have never wanted a man to leave a table more.
+- **[E37] Witness follow-up: Omar, about the note** · 21:00 · *hidden until unlocked by D18#3*  
+  It turned up on my tray at nine. Still warm, like toast. It came from the staff corridor end, not from the guests. I delivered it with a shrimp on top, for class.
 
 **Scene Photos**
 
 - **[E15] Scene photos: lighthouse**  
   Body at the foot of the spiral stairs. Telescope display case unlocked, telescope's brass end cap dented. A folded note in Shaw's jacket pocket.
+  *Leads once packed: look closer at the photos (D13)*
 - **[E25] Enhanced: lighthouse top landing** · *hidden until unlocked by D13#2*  
   ENHANCED. A museum lanyard snagged on the railing at the top: 'N. OKAFOR - DIRECTOR - ALL ACCESS'.
 
@@ -218,6 +252,7 @@ Professor Edmund Shaw, maritime historian, was found dead at the bottom of the l
 
 - **[E16] Museum floor plan**  
   Ballroom, gallery (Captain's Compass display), Director's Office with the museum's only laser printer, and the lighthouse door at the end of the staff corridor. Margin note: 'Gala coat check overflow goes in the CCTV evidence locker, 914.'
+  *Leads once packed: check the walking times (D14)*
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
@@ -241,6 +276,11 @@ Professor Edmund Shaw, maritime historian, was found dead at the bottom of the l
   - Ever seen a ghost in the lighthouse? (locks 20s): "Twice. Both times it was a seagull."  
   - Which way was your stool facing? ✔ → E33: "Facing? Well now..."  
   - Did you know Edmund? (locks 20s): "Good man. Terrible at knots."  
+- **[D18] Re-interview: Omar, about the note** (reinterview, Witness Statements) · opens when Forensic Analyst pins E11  
+  _Omar is polishing a glass that is already clean._  
+  - How many shrimp are left? (locks 20s): "One. Nobody wants to be the one."  
+  - Can you do a trick with that tray? (locks 20s): "I could. Before the punch."  
+  - Who gave the professor a note? ✔ → E37: "Ah. That was me. Sort of..."  
 
 ## Interrogation Room (Lead interviews 1 of 3 suspects; observer behind the glass sees the tells)
 
@@ -340,6 +380,13 @@ Shaw discovered the museum's famous Captain's Compass was a replica. Nadia had s
 - Forensic Analyst → Intelligence Analyst: Time of death (21:40 to 21:55) clears Felix (out at 21:33) and fits the director's key (21:41 to 21:52).
 - Intelligence Analyst → Field Investigator: Shaw's email about the replica compass only lands once Field points out the Captain's Compass display on the floor plan.
 - Field Investigator → Intelligence Analyst: The CCTV evidence locker code is on Field's 'Museum floor plan'; Intel can't open the locker without it.
+
+**Evidence chains** (pinning the first item opens the task; the other department sees only the kind of task until then)
+
+- Field Investigator pins E14 (Witness: gala guest) → Forensic Analyst gets D16 (Time of death: the last hour) → E35 · reconstruct, waiting card: "The time of death"
+- Lead Investigator pins E01 (Statement: Nadia Okafor) → Intelligence Analyst gets D17 (Cross-reference: the key register) → E36 · statement, waiting card: "Two records to compare"
+- Forensic Analyst pins E11 (Lab: note signed 'F.M.') → Field Investigator gets D18 (Re-interview: Omar, about the note) → E37 · reconstruct, waiting card: "One more witness question"
+- Intelligence Analyst pins E07 (Financial records (subpoenaed)) → Lead Investigator gets D19 (Interview: Nadia Okafor, about the consulting) → E38 · motive, waiting card: "One more question for a suspect"
 
 **Every replay is dealt again** (P20-03): locker code, Archive box, CCTV decoys, suspect order and minigame options, plus:
 

@@ -32,10 +32,13 @@ Big Bertha, a 1,100 lb Atlantic Giant pumpkin and favorite to win the Millbrook 
 
 - **[E01] Statement: Gordon Pike**  
   I was home all evening. My wife will tell you. I called the fair hotline around 10:30 to complain about last year's judges, which is a normal thing to do.
+  *Leads once packed: ask the Intelligence Analyst about Gordon Pike*
 - **[E02] Statement: Wendy Hale**  
   I patrolled the grounds all night, every hour on the hour. Gates locked at 22:00. Nothing unusual. I was fully awake. Why would you ask that.
+  *Leads once packed: ask the Intelligence Analyst about Wendy Hale*
 - **[E03] Statement: Marty Bloom**  
   I closed my pie stall at 20:00 and went home. Never came back. Vendor pass V-07 is mine, yes, but it was in my apron all night. At home. With me.
+  *Leads once packed: ask the Intelligence Analyst about Marty Bloom*
 - **[E14] Interview: Marty Bloom (cracked)** · *hidden until unlocked by D1#1, interview S3*  
   Okay. I came back. For my apron. Which I was wearing. And my dolly. Which I needed for... apron reasons. The tarp was for the apron too. It's a big apron.
 - **[E23] Interview: Gordon Pike (rattled)** · *hidden until unlocked by interview S1*  
@@ -44,6 +47,8 @@ Big Bertha, a 1,100 lb Atlantic Giant pumpkin and favorite to win the Millbrook 
   I was asleep in the guard booth from about 22:50 to 00:40. When I woke up, the food court gate was propped open with a pie tin. I closed it and said nothing. I'm saying something now.
 - **[E28] Archive: vendor file V-07** · *hidden until unlocked by archive*  
   Fair Board personnel file for vendor V-07, Marty Bloom. Last year's warning letter: 'Your Blue Ribbon Blueberry Pie may not be made from the blueberries that WON the blue ribbon.' Handwritten at the bottom: 'Keep him away from the produce. And the ribbons.'
+- **[E35] Interview: Marty Bloom, about his pass** · *hidden until unlocked by D19#3*  
+  Nobody borrows my pass. The pass lives in the pocket, the pocket lives on the apron, and the apron lives on me. I sleep in it. I've showered in it.
 
 **Theory Cards** and **Accusation Form** are tools, not evidence.
 
@@ -69,6 +74,11 @@ Big Bertha, a 1,100 lb Atlantic Giant pumpkin and favorite to win the Millbrook 
   - Pike family phone bills: "Granted, but Intel already has the hotline log. The judge sighs."  
   - Millbrook Equipment Rental ✔ → E15 after 30s: "Warrant granted. The rental records reach Intel in about 30 seconds."  
   - The Fair Board's snack budget: "Denied. 'They've been through enough.'"  
+- **[D19] Interview: Marty Bloom, about his pass** (interview, Suspect Files) · opens when Intelligence Analyst pins E04  
+  _Marty keeps patting his apron pocket._  
+  - Do you ever lend out your pass? (locks 20s): "Lend it? Never. Nobody touches the apron..."  
+  - Could the scanner be wrong? (locks 20s): "Scanners hate me. They beep. Judgementally."  
+  - What are you doing on Saturday? ✔ → E35: "I'm going to LOVE Saturday. No reason."  
 
 
 ## Forensic Analyst (private)
@@ -78,7 +88,7 @@ Big Bertha, a 1,100 lb Atlantic Giant pumpkin and favorite to win the Millbrook 
 - **[E08] Print lifted from display podium rim**  
   Partial palm print in pumpkin pulp on the podium rim. Compare against the 3 suspect print cards.
   *Print Compare answer (shown to Forensic only after they pick): matches Marty Bloom.*
-- **[E16] Clean lift: dolly handle** · *hidden until unlocked by D5#1*  
+- **[E16] Clean lift: dolly handle** · *hidden until unlocked by D5#1, D20#2*  
   A clean palm print on the dolly handle, sticky with pumpkin pulp. Compare against the 3 suspect print cards.
   *Print Compare answer (shown to Forensic only after they pick): matches Marty Bloom.*
 
@@ -86,6 +96,7 @@ Big Bertha, a 1,100 lb Atlantic Giant pumpkin and favorite to win the Millbrook 
 
 - **[E09] Dolly found behind the food court**  
   Hand dolly with orange pulp and seeds on the base plate. Stenciled on the handle: 'PIE TENT - DO NOT BORROW'. Property tag on the handle: 'Original paperwork in the CCTV room evidence locker. Code 317.'
+  *Leads once packed: dust the handle for prints (D5); look closer at the dolly (D6)*
 - **[E17] Detail: tarp threads on the dolly** · *hidden until unlocked by D6#3*  
   Blue tarp threads caught in the dolly's axle. Same blue as the tarp the janitor saw.
 
@@ -97,13 +108,17 @@ Big Bertha, a 1,100 lb Atlantic Giant pumpkin and favorite to win the Millbrook 
   The oven holds 40 lbs of Atlantic Giant pulp, pre-heated to 425°F. Somebody was about to bake a champion.
 - **[E25] Lab sequence: dolly tarp** · *hidden until unlocked by forensics lab*  
   Fibres match the blue tarp stencilled 'PIE TENT'. Under UV, the pulp handprint is a right hand with flour packed into the creases. Somebody bakes for a living.
+- **[E33] Lab result: Marty's apron** · *hidden until unlocked by D17#2*  
+  The apron is covered in Atlantic Giant pulp, only hours old. Marty says it was at home all night. Then so was a very large pumpkin.
+- **[E36] Smudged lift: dolly handle** · *hidden until unlocked by D5#2*  
+  Half a palm under a thick layer of pulp. It could be anybody's. It could be the pumpkin's.
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
 - **[D5] Lift the print: dolly handle** (lift, Print Compare)  
   _Dust the handle, then pick the best of three lifts._  
   - Lift 1: a full palm, clean ridges ✔ → E16: "Clean lift! It's in Print Compare now."  
-  - Lift 2: smeared with pulp (locks 15s): "Mostly pumpkin. The card smells like autumn."  
+  - Lift 2: smeared with pulp → inconclusive, E36: "Mostly pumpkin. The card smells like autumn."  
   - Lift 3: a glove pattern: "Garden glove. Nobody's prints, just very tidy."  
 - **[D6] Examine: the dolly** (hotspot, Evidence Exam)  
   _Zoom in and click the spot that matters._  
@@ -115,6 +130,16 @@ Big Bertha, a 1,100 lb Atlantic Giant pumpkin and favorite to win the Millbrook 
   - Fibers (locks 45s): "Apron lint. So much apron lint."  
   - Blood / DNA (locks 45s): "Pumpkin DNA. Very large pumpkin DNA. The lab says this is not their department."  
   - Residue and variety ✔ → E18 after 45s: "Sample sent. The lab will print the result when it's back."  
+- **[D17] Lab test: Marty's apron** (labtest, Lab Request) · opens when Lead Investigator pins E03  
+  _Marty handed it over like a flag. Pick one test._  
+  - Flour count (locks 30s): "All of it. All of the flour."  
+  - Pulp and stains ✔ → E33 after 45s: "Sample sent. The lab will print the result when it's back."  
+  - Blood / DNA (locks 30s): "Marty's. It's Marty's apron."  
+- **[D20] Clean it up: dolly handle** (labtest, Lab Request) · opens when D5 comes back inconclusive  
+  _The lift was a mess. The lab knows three ways to rescue it._  
+  - Rinse the pulp off (locks 20s): "Rinsed, dried and dusted. A clean print is on its way."  
+  - Bake it ✔ → E16 after 30s: "It smells wonderful. It proves nothing."  
+  - Carve it (locks 20s): "That's a face now. The lab is proud of it."  
 
 
 ## Intelligence Analyst (private)
@@ -128,6 +153,7 @@ Big Bertha, a 1,100 lb Atlantic Giant pumpkin and favorite to win the Millbrook 
 
 - **[E06] Purchase records: Marty's Pie-Oneer Pies**  
   2 days ago: 40 x jumbo pie tins. 1 x vinyl banner, text: 'CHAMPION PUMPKIN PIE - MADE FROM A WINNER!'
+  *Leads once packed: find out who paid for the banner (D9)*
 - **[E15] Warrant: Millbrook Equipment Rental** · *hidden until unlocked by D4#2*  
   Pie-Oneer Pies rented 1 industrial pie oven for Saturday. Order note: 'big batch, very big, like 1,100 lbs big'.
 - **[E20] Pie-Oneer pre-sale ledger** · *hidden until unlocked by D10#2*  
@@ -143,6 +169,7 @@ Big Bertha, a 1,100 lb Atlantic Giant pumpkin and favorite to win the Millbrook 
   23:10 Vendor pass V-07 IN (food court gate)  
   23:55 Vendor pass V-07 OUT (food court gate)  
   No vehicle exits recorded after 22:00.
+  *Leads once packed: line up two of the logs (D8)*
 - **[E05] Security booth camera summary** · 22:50  
   Booth camera: guard seated, head on desk, motionless 22:50 to 00:40. Faint snoring detected by audio.
 - **[E19] MATCH: pass V-07 inside 23:10 to 23:55** · 23:10 · *hidden until unlocked by D8#2*  
@@ -176,7 +203,7 @@ Big Bertha, a 1,100 lb Atlantic Giant pumpkin and favorite to win the Millbrook 
   - Pike residence: ""This is Darlene Pike. Gordon was home all night snoring through game show reruns. I have never been so bored in my life.""  
   - Unknown caller (food court payphone): ""Is this the pie place? I'd like to pre-order one Champion Pumpkin Pie. The flyer says 'made from a winner'.""  
   - Millbrook Fair Board: ""You've reached the Fair Board. We are devastated. Also somewhat embarrassed. Press 2 for the funnel cake hotline.""  
-- **[D16] Getaway route: the three gates** (getaway, Camera and Keycard Logs)  
+- **[D16] Getaway route: the three gates** (getaway, Camera and Keycard Logs) · opens when Field Investigator pins E12  
   _Which gate did the thief leave by? Ask Field which way the wheel tracks go._  
   Decided by: E12 "toward the food court" (Field Investigator)  
   - Livestock gate (locks 15s) [No pass after 22:00 · One goat. Smug.]: "Nobody came through here except the goat, and the goat has an alibi."  
@@ -190,6 +217,7 @@ Big Bertha, a 1,100 lb Atlantic Giant pumpkin and favorite to win the Millbrook 
 
 - **[E11] Witness: Lou, night janitor** · 23:30  
   Around 11:30 I saw a guy pushing something big and round under a blue tarp toward the food stalls. Figured it was a delivery. Is that not normal?
+  *Leads once packed: ask Lou one more thing (D12)*
 - **[E21] Witness follow-up: Lou, night janitor** · 23:30 · *hidden until unlocked by D12#3*  
   Now you mention it, he had an apron on. Pie-colored. And he was humming that jingle. 'Pie-Oneer, the pie is here.'
 - **[E29] Witness: Darla, funnel cake vendor** · 22:35  
@@ -198,11 +226,14 @@ Big Bertha, a 1,100 lb Atlantic Giant pumpkin and favorite to win the Millbrook 
   My glasses? On my head, where they always are when I'm frying. Now that you say it, the 'green truck' never moved all night. It might have been the big green dumpster by the livestock gate. Does a dumpster have headlights? No. No, it does not.
 - **[E31] Sealed statement: Mrs. Pike** · 22:30 · *hidden until unlocked by visitor at the front desk*  
   Gordon was on the telephone to the fair from half past ten. Fourteen minutes. I timed it, for the divorce. About eleven he drove off 'to glare at a pumpkin' and he was back by half past, sulking. No pumpkin. I would have noticed eleven hundred pounds of pumpkin.
+- **[E34] Witness follow-up: Lou, about the dolly** · 23:30 · *hidden until unlocked by D18#1*  
+  It lives behind the pie tent, on a chain. At eight it was locked up. By half past eleven the chain was hanging open and nobody had cut it. Somebody had the key.
 
 **Scene Photos**
 
 - **[E12] Scene photo: tracks in the mud**  
   Two narrow wheel tracks lead from the empty podium toward the food court. No tire tracks toward the livestock gate.
+  *Leads once packed: look closer at the photos (D13)*
 - **[E22] Enhanced: food court stall 7** · *hidden until unlocked by D13#2*  
   ENHANCED. Stall 7's back flap is open. Inside, a huge round orange shape under a blue tarp, and a sign: 'COMING SOON: CHAMPION PIE'.
 
@@ -210,6 +241,7 @@ Big Bertha, a 1,100 lb Atlantic Giant pumpkin and favorite to win the Millbrook 
 
 - **[E13] Fairgrounds map**  
   Produce Pavilion in the center. Food court and stalls (incl. stall 7: Pie-Oneer Pies) to the east. Livestock gate to the far west. Security booth at the main gate. Scrawled in the margin: 'Vendor complaints go to the Records Archive. PERSONNEL, filed 14 Oct, box PR-27.'
+  *Leads once packed: check the walking times (D14)*
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
@@ -233,6 +265,11 @@ Big Bertha, a 1,100 lb Atlantic Giant pumpkin and favorite to win the Millbrook 
   - What was Gordon wearing? (locks 20s): "I didn't see Gordon, I saw his truck. Obviously."  
   - Where were your glasses? ✔ → E30: "Oh. Hm. Hang on..."  
   - Do you like Gordon? (locks 20s): "Love him. Hate his pumpkins."  
+- **[D18] Re-interview: Lou, about the dolly** (reinterview, Witness Statements) · opens when Forensic Analyst pins E09  
+  _Lou knows where everything on this fairground lives._  
+  - Where is that dolly kept? ✔ → E34: "That one? Oh, that one's got a chain..."  
+  - How do you get pumpkin out of a mop? (locks 20s): "You don't. You bury the mop."  
+  - Do you own a dolly? (locks 20s): "I own a mop. It's a commitment."  
 
 ## Interrogation Room (Lead interviews 1 of 3 suspects; observer behind the glass sees the tells)
 
@@ -331,6 +368,13 @@ Marty Bloom returned on his vendor pass at 23:10, wheeled Big Bertha on his pie 
 - Field Investigator → Forensic Analyst: The tarp sighting and wheel tracks point Forensic at the dolly.
 - Intelligence Analyst → Field Investigator: The banner purchase plus the food court map puts the pumpkin at stall 7.
 - Forensic Analyst → Intelligence Analyst: The CCTV evidence locker code is on Forensic's 'Dolly found behind the food court'; Intel can't open the locker without it.
+
+**Evidence chains** (pinning the first item opens the task; the other department sees only the kind of task until then)
+
+- Field Investigator pins E12 (Scene photo: tracks in the mud) → Intelligence Analyst gets D16 (Getaway route: the three gates) → E32 · identify, waiting card: "The way out"
+- Lead Investigator pins E03 (Statement: Marty Bloom) → Forensic Analyst gets D17 (Lab test: Marty's apron) → E33 · alibi, waiting card: "A second sample to test"
+- Forensic Analyst pins E09 (Dolly found behind the food court) → Field Investigator gets D18 (Re-interview: Lou, about the dolly) → E34 · reconstruct, waiting card: "One more witness question"
+- Intelligence Analyst pins E04 (Fairground pass scanner log) → Lead Investigator gets D19 (Interview: Marty Bloom, about his pass) → E35 · statement, waiting card: "One more question for a suspect"
 
 **Every replay is dealt again** (P20-03): locker code, Archive box, CCTV decoys, suspect order and minigame options, plus:
 
