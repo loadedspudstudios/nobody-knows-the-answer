@@ -3,8 +3,10 @@ extends StaticBody3D
 ## Phase 4: the Investigation Board, the signature mechanic.
 ## P4-01: the host owns one list of pinned items, strings and notes and sends small deltas; a late
 ## joiner gets the whole board in one message. Clients only ever see what is pinned (all of it was
-## printed, so it's already public). Contradiction pairs and key links stay on the host: clients only
-## learn "this string is ?!" (never which side lies), and the key-link score at the end.
+## printed, so it's already public). Contradiction pairs and key links stay on the host: nobody is told that
+## two things don't fit, and the key-link score comes at the end.
+## P29-13: every pinned thing is one object with a few big words on it (BoardPiece). No stamps, badges or name
+## tapes: the tack is in the colour of whoever pinned it, and pointing at a thing says the rest.
 ## Board space: x across (-W/2..W/2), y up (-H/2..H/2), measured on the cork's front face.
 
 signal changed
@@ -14,43 +16,35 @@ signal snapshot_ready(texture: Texture2D)
 const W: float = 10.0
 const H: float = 2.2
 const DEPTH: float = 0.08
-const ITEM_SCALE: float = 1.5
-const ITEM_SIZE: Vector2 = Vector2(0.21, 0.297) * ITEM_SCALE
-const NOTE_SIZE: Vector2 = Vector2(0.24, 0.22)
+const ITEM_SIZE: Vector2 = Vector2(0.56, 0.64)
+const NOTE_SIZE: Vector2 = Vector2(0.36, 0.34)
 const MAX_NOTE_CHARS: int = 60
 const MAX_ITEMS: int = 80
-const STRING_TYPES: Array[String] = ["supports", "contradicts", "linked"]
-const STRING_LABELS: Dictionary = {"supports": "Supports", "contradicts": "Contradicts", "linked": "Linked"}
-## P15-08: Okabe-Ito colour-blind-safe colours, and every type also has its own pattern (solid, zig-zag,
-## dashed) and a glyph on its tag, so colour is never the only cue.
+## P29-13: four balls of twine. A new string is plain white; the three colours say what it means (Rule of Three).
+const PLAIN: String = "plain"
+const STRING_TYPES: Array[String] = ["contradicts", "linked", "supports"]
+const STRING_LABELS: Dictionary = {"plain": "Not sure yet", "contradicts": "Clashes", "linked": "Linked", "supports": "Backs it up"}
+## Dark red, mid blue, light green, white: they also differ in brightness, and red is the only one pulled tight.
 const STRING_COLORS: Dictionary = {
-	"supports": Color(0.84, 0.37, 0.0), "contradicts": Color(0.0, 0.45, 0.7), "linked": Color(0.95, 0.95, 0.92),
+	"plain": Color(0.97, 0.96, 0.92), "contradicts": Color(0.76, 0.10, 0.12), "linked": Color(0.16, 0.42, 0.86), "supports": Color(0.36, 0.78, 0.36),
 }
-const STRING_GLYPH: Dictionary = {"supports": "+", "contradicts": "vs", "linked": "="}
 const STICKY: Color = Color(0.985, 0.87, 0.42)
-const DISPROVEN_GREY: Color = Color(0.45, 0.45, 0.45)
-## P15-02: evidence marks (Rule of Three). Unmarked means nobody has checked it yet.
-const MARKS: Array[String] = ["verified", "doubtful", "disproven"]
-const MARK_TEXT: Dictionary = {"verified": "✔ VERIFIED", "doubtful": "? DOUBTFUL", "disproven": "✖ DISPROVEN"}
-const MARK_COLORS: Dictionary = {"verified": Color(0.0, 0.62, 0.45), "doubtful": Color(0.9, 0.6, 0.0), "disproven": Color(0.8, 0.1, 0.1)}
 ## P15-03: the WHO / HOW / WHY theory slots along the bottom of the EVIDENCE zone (board space).
 const SLOTS: Array[String] = ["who", "how", "why"]
-const SLOT_SIZE: Vector2 = Vector2(1.06, 0.5)
-const SLOT_Y: float = -0.82
-const HISTORY_MAX: int = 8
-const STAMPS: Array[String] = ["open", "supported", "disproven"]
-const STAMP_TEXT: Dictionary = {"open": "OPEN", "supported": "SUPPORTED", "disproven": "DISPROVEN"}
+const SLOT_SIZE: Vector2 = Vector2(1.06, 0.66)
+const SLOT_Y: float = -0.76
 const TIMELINE_X: float = 1.67  # the right third of the board is the Timeline zone
 const RULER_Y: float = -0.95
+const TACK_DOWN: float = 0.018  # the tack goes through the very top edge, clear of the words
+const HEADER_Y: float = 0.87  # pinned things stay below the zone names
 const REACH: float = 9.0  # how far from the board (beyond its half-width) a player may stand and still work on it
 
 # --- replicated state (same on every peer) ---
 ## P15-01: everything also carries "nm" (the submitter's name) and "c" (their cursor colour index), stored at
-## creation so the tag survives the player leaving. P15-02: items carry "mk" (mark), "mby" + "mc" (who stamped it).
-var items: Dictionary = {}  # iid -> {"d": sheet data, "p": Vector2, "by": peer, "st": stamp, "nm", "c", "mk", "mby", "mc"}
-var strings: Dictionary = {}  # sid -> {"a": iid, "b": iid, "t": type, "flag": bool, "by", "nm", "c"}
+## creation so it survives the player leaving.
+var items: Dictionary = {}  # iid -> {"d": sheet data, "p": Vector2, "by": peer, "nm", "c"}
+var strings: Dictionary = {}  # sid -> {"a": iid, "b": iid, "t": type, "by", "nm", "c"}
 var notes: Dictionary = {}  # nid -> {"on": iid | sid | "", "p": Vector2, "text": String, "by": peer, "nm", "c"}
-var history: Array = []  # P15-07: [{"t": "Bob pinned 'Pass log'", "c": colour index}], newest last
 var cursors: Dictionary = {}  # peer -> Vector2 (only peers in close-up)
 var timeline: Dictionary = {}  # {"start": "HH:MM", "end": "HH:MM"} for the ruler, empty in the lobby
 var doodle: bool = true  # lobby mode: free notes and string, wiped when a case starts
@@ -60,7 +54,6 @@ var _next: int = 1
 var _case: Dictionary = {}
 var _undo: Dictionary = {}  # P15-07: peer -> their last undoable action
 var _drag_from: Dictionary = {}  # peer -> {"iid", "p"} where their current drag started
-var _verify_sent: Dictionary = {}  # P15-02: eid -> true once a Doubtful mark has asked for a check
 
 # --- visuals ---
 var _root: Node3D
@@ -141,7 +134,7 @@ func ray_to_board(from: Vector3, dir: Vector3) -> Variant:
 
 
 static func clamp_to_board(p: Vector2) -> Vector2:
-	return Vector2(clampf(p.x, -W / 2 + ITEM_SIZE.x / 2, W / 2 - ITEM_SIZE.x / 2), clampf(p.y, -H / 2 + ITEM_SIZE.y / 2, H / 2 - ITEM_SIZE.y / 2))
+	return Vector2(clampf(p.x, -W / 2 + ITEM_SIZE.x / 2, W / 2 - ITEM_SIZE.x / 2), clampf(p.y, -H / 2 + ITEM_SIZE.y / 2, HEADER_Y - ITEM_SIZE.y / 2))
 
 
 func item_size(iid: String) -> Vector2:
@@ -151,7 +144,7 @@ func item_size(iid: String) -> Vector2:
 
 func tack_point(iid: String) -> Vector2:
 	var it: Dictionary = items[iid]
-	return (it["p"] as Vector2) + Vector2(0, item_size(iid).y / 2 - 0.04)
+	return (it["p"] as Vector2) + Vector2(0, item_size(iid).y / 2 - TACK_DOWN)
 
 
 func item_at(p: Vector2) -> String:
@@ -192,7 +185,7 @@ func note_pos(nid: String) -> Vector2:
 	var n: Dictionary = notes[nid]
 	var on: String = n["on"]
 	if items.has(on):
-		return (items[on]["p"] as Vector2) + item_size(on) / 2 * Vector2(1, -1) + Vector2(-0.04, 0.06)
+		return (items[on]["p"] as Vector2) + item_size(on) / 2 * Vector2(1, -1) + Vector2(0.10, -0.02)
 	if strings.has(on):
 		var s: Dictionary = strings[on]
 		if items.has(s["a"]) and items.has(s["b"]):
@@ -232,10 +225,8 @@ func _reset_state() -> void:
 	items = {}
 	strings = {}
 	notes = {}
-	history = []
 	_undo = {}
 	_drag_from = {}
-	_verify_sent = {}
 	_next = 1
 
 
@@ -243,7 +234,7 @@ func _state_for(peer: int) -> Dictionary:
 	## P5-09: office ghosts see an empty board (pinned sheets are evidence).
 	var d := _director()
 	if d and d.is_ghost(peer):
-		return {"items": {}, "strings": {}, "notes": {}, "timeline": {}, "doodle": false, "history": []}
+		return {"items": {}, "strings": {}, "notes": {}, "timeline": {}, "doodle": false}
 	return _state()
 
 
@@ -258,7 +249,7 @@ func _bcast(method: StringName, args: Array) -> void:
 
 
 func _state() -> Dictionary:
-	return {"items": items, "strings": strings, "notes": notes, "timeline": timeline, "doodle": doodle, "history": history}
+	return {"items": items, "strings": strings, "notes": notes, "timeline": timeline, "doodle": doodle}
 
 
 func _id(prefix: String) -> String:
@@ -315,15 +306,13 @@ func host_pin(peer: int, sheet_name: String, p: Vector2) -> String:
 	Activity.note(self, peer, "pin")
 	var iid := _add_item(peer, d, p)
 	_remember(peer, {"k": "pin", "iid": iid})
-	_log(peer, "pinned '%s'" % _short(iid))
 	return iid
 
 
 func _add_item(peer: int, d: Dictionary, p: Vector2) -> String:
 	var iid := _id("i")
-	items[iid] = {"d": d, "p": _snap(d, clamp_to_board(p)), "by": peer, "st": "open" if str(d.get("kind", "")) == "theory" else "",
-		"nm": Net.display_name(peer), "c": Net.color_index(peer), "mk": "", "mby": "", "mc": 0}
-	_bcast(&"_c_item", [iid, items[iid], true])
+	items[iid] = {"d": d, "p": _snap(iid, d, clamp_to_board(p)), "by": peer, "nm": Net.display_name(peer), "c": Net.color_index(peer)}
+	_bcast(&"_c_item", [iid, items[iid]])
 	return iid
 
 
@@ -341,28 +330,44 @@ func host_move(peer: int, iid: String, p: Vector2, final: bool) -> bool:
 	if drag.get("iid", "") != iid:
 		drag = {"iid": iid, "p": it["p"]}
 		_drag_from[peer] = drag
-	it["p"] = _snap(it["d"], clamp_to_board(p)) if final else clamp_to_board(p)
+	it["p"] = _snap(iid, it["d"], clamp_to_board(p)) if final else clamp_to_board(p)
 	it["v"] = int(it.get("v", 0)) + 1  # version: a late unreliable move never undoes a newer one
 	if final:
 		_bcast(&"_c_move", [iid, it["p"], it["v"]])
 		Activity.note(self, peer, "arrange")
 		_drag_from.erase(peer)
 		_remember(peer, {"k": "move", "iid": iid, "from": drag["p"], "v": it["v"]})
-		var slot := slot_at(it["p"])
-		_log(peer, "moved '%s'%s" % [_short(iid), " into %s" % slot.to_upper() if slot != "" else ""])
 	else:
 		_bcast(&"_c_move_fast", [iid, it["p"], it["v"]])
 	return true
 
 
-func _snap(d: Dictionary, p: Vector2) -> Vector2:
+func _snap(iid: String, d: Dictionary, p: Vector2) -> Vector2:
+	## P29-13: the first thing in a WHO / HOW / WHY patch settles beside the word, so both can be read.
+	var slot := slot_at(p)
+	if slot != "" and str(d.get("kind", "")) != "note":
+		var r := slot_rect(slot)
+		for other: String in items:
+			if other != iid and slot_at(items[other]["p"]) == slot:
+				return p
+		return Vector2(r.end.x - ITEM_SIZE.x / 2 - 0.02, r.get_center().y)
 	## P4-06: a timestamped item dropped in the Timeline zone lines up with its time on the ruler.
 	if timeline.is_empty() or p.x < TIMELINE_X or str(d.get("stamp", "")) == "":
 		return p
 	var x: Variant = time_to_x(str(d["stamp"]))
 	if x == null:
 		return p
-	return Vector2(float(x), RULER_Y + 0.06 + ITEM_SIZE.y / 2)
+	# Two things at about the same time go one above the other.
+	var at := Vector2(float(x), RULER_Y + 0.06 + ITEM_SIZE.y / 2)
+	while at.y < HEADER_Y - ITEM_SIZE.y / 2:
+		var taken := false
+		for other: String in items:
+			var q: Vector2 = items[other]["p"]
+			taken = taken or (other != iid and absf(q.x - at.x) < ITEM_SIZE.x * 0.8 and absf(q.y - at.y) < ITEM_SIZE.y * 0.8)
+		if not taken:
+			break
+		at.y = minf(at.y + ITEM_SIZE.y + 0.02, HEADER_Y - ITEM_SIZE.y / 2)
+	return at
 
 
 func time_to_x(stamp: String) -> Variant:
@@ -410,7 +415,6 @@ func host_unpin(peer: int, iid: String) -> bool:
 		var s := Sheet.find_last(get_tree())
 		if s:
 			s.holder_id = peer
-	_log(peer, "took down '%s'" % _short(iid))
 	_remove_item(iid)
 	_undo.erase(peer)  # the sheet is in their hands now; nothing to undo
 	return true
@@ -444,39 +448,25 @@ func request_string(a: String, b: String, type: String) -> void:
 
 
 func host_string(peer: int, a: String, b: String, type: String) -> String:
-	## P4-04 + P4-07: run string between two pinned items; the host checks the hidden pairs.
-	if not _may_touch(peer) or a == b or not items.has(a) or not items.has(b) or not (type in STRING_TYPES):
+	## P4-04 + P4-07: run string between two pinned items.
+	if not _may_touch(peer) or a == b or not items.has(a) or not items.has(b) or not (type in STRING_TYPES or type == PLAIN):
 		return ""
 	for sid: String in strings:
 		var s: Dictionary = strings[sid]
 		if (s["a"] == a and s["b"] == b) or (s["a"] == b and s["b"] == a):
+			if type == PLAIN:
+				return sid  # plain twine never takes a meaning off again
 			if s["t"] != type:
 				_remember(peer, {"k": "retype", "sid": sid, "old": s["t"], "new": type})
-				_log(peer, "changed a string to %s" % STRING_LABELS[type])
 			s["t"] = type  # re-stringing the same pair just changes its type
 			_bcast(&"_c_string", [sid, s])
 			return sid
 	var sid := _id("s")
 	Activity.note(self, peer, "string")
-	strings[sid] = {"a": a, "b": b, "t": type, "flag": _is_contradiction(a, b), "by": peer, "nm": Net.display_name(peer), "c": Net.color_index(peer)}
+	strings[sid] = {"a": a, "b": b, "t": type, "by": peer, "nm": Net.display_name(peer), "c": Net.color_index(peer)}
 	_bcast(&"_c_string", [sid, strings[sid]])
 	_remember(peer, {"k": "string", "sid": sid})
-	_log(peer, "ran %s string: '%s' to '%s'" % [STRING_LABELS[type].to_lower(), _short(a), _short(b)])
 	return sid
-
-
-func _is_contradiction(a: String, b: String) -> bool:
-	if _case.is_empty() or int(_case.get("difficulty", 1)) >= 3:
-		return false  # 3-star cases make the team spot it themselves
-	var ea := str(items[a]["d"].get("eid", ""))
-	var eb := str(items[b]["d"].get("eid", ""))
-	if ea == "" or eb == "":
-		return false
-	# P15-04: Same Event, Two Views pairs flag like contradictions (still never saying which side is right).
-	for pair: Dictionary in _case.get("contradictions", []) + _case.get("two_views", []):
-		if (pair["a"] == ea and pair["b"] == eb) or (pair["a"] == eb and pair["b"] == ea):
-			return true
-	return false
 
 
 @rpc("any_peer", "call_local", "reliable")
@@ -489,7 +479,6 @@ func host_cut(peer: int, sid: String) -> bool:
 	if not _may_touch(peer) or not strings.has(sid):
 		return false
 	_remember(peer, {"k": "cut", "s": strings[sid].duplicate()})
-	_log(peer, "cut a string")
 	_remove_string(sid)
 	return true
 
@@ -509,7 +498,6 @@ func host_note(peer: int, on: String, p: Vector2, text: String) -> String:
 	if on == "":
 		var iid := _add_item(peer, {"title": "", "text": text, "kind": "note", "stamp": "", "eid": "", "role": ""}, p)
 		_remember(peer, {"k": "pin", "iid": iid})
-		_log(peer, "stuck a note: \"%s\"" % text.left(24))
 		return iid
 	if not (items.has(on) or strings.has(on)):
 		return ""
@@ -520,13 +508,11 @@ func host_note(peer: int, on: String, p: Vector2, text: String) -> String:
 			notes[nid]["nm"] = Net.display_name(peer)
 			notes[nid]["c"] = Net.color_index(peer)
 			_bcast(&"_c_note", [nid, notes[nid]])
-			_log(peer, "rewrote a note: \"%s\"" % text.left(24))
 			return nid
 	var nid := _id("n")
 	notes[nid] = {"on": on, "p": p, "text": text, "by": peer, "nm": Net.display_name(peer), "c": Net.color_index(peer)}
 	_bcast(&"_c_note", [nid, notes[nid]])
 	_remember(peer, {"k": "note", "nid": nid})
-	_log(peer, "stuck a note: \"%s\"" % text.left(24))
 	return nid
 
 
@@ -557,86 +543,9 @@ func host_remove_note(peer: int, nid: String) -> bool:
 	if not _may_touch(peer) or not notes.has(nid):
 		return false
 	_remember(peer, {"k": "unnote", "n": notes[nid].duplicate()})
-	_log(peer, "removed a note")
 	notes.erase(nid)
 	_bcast(&"_c_remove", ["note", nid])
 	return true
-
-
-@rpc("any_peer", "call_local", "reliable")
-func request_stamp(iid: String, status: String) -> void:
-	if multiplayer.is_server():
-		host_stamp(_sender(), iid, status)
-
-
-func host_stamp(peer: int, iid: String, status: String) -> bool:
-	## P4-08: only the Lead stamps theory cards.
-	if not _may_touch(peer) or not items.has(iid) or not (status in STAMPS):
-		return false
-	if str(items[iid]["d"].get("kind", "")) != "theory":
-		return false
-	var d := _director()
-	if d == null or not (Roles.LEAD in d.roles.get(peer, [])):
-		return false
-	_remember(peer, {"k": "stamp", "iid": iid, "old": items[iid]["st"], "new": status})
-	items[iid]["st"] = status
-	Activity.note(self, peer, "mark")
-	_bcast(&"_c_item", [iid, items[iid], false])
-	_log(peer, "stamped a theory %s" % STAMP_TEXT[status])
-	return true
-
-
-@rpc("any_peer", "call_local", "reliable")
-func request_mark(iid: String, mark: String) -> void:
-	if multiplayer.is_server():
-		host_mark(_sender(), iid, mark)
-
-
-func host_mark(peer: int, iid: String, mark: String) -> bool:
-	## P15-02: anyone on the case stamps evidence Verified / Doubtful / Disproven; the same stamp again (or "")
-	## takes it off. A Doubtful mark asks a role that can check the item for a verification job (once per item).
-	if not _may_touch(peer) or not items.has(iid) or not (mark in MARKS or mark == ""):
-		return false
-	var it: Dictionary = items[iid]
-	var eid := str(it["d"].get("eid", ""))
-	if eid == "" or str(it["d"].get("kind", "")) in ["theory", "note"]:
-		return false
-	if mark == str(it.get("mk", "")):
-		mark = ""
-	_remember(peer, {"k": "mark", "iid": iid, "old": [it.get("mk", ""), it.get("mby", ""), it.get("mc", 0)], "new": mark})
-	it["mk"] = mark
-	it["mby"] = Net.display_name(peer) if mark != "" else ""
-	it["mc"] = Net.color_index(peer) if mark != "" else 0
-	Activity.note(self, peer, "mark")
-	_bcast(&"_c_item", [iid, it, false])
-	_log(peer, ("marked '%s' %s" % [_short(iid), MARK_TEXT[mark].substr(2)]) if mark != "" else "took the mark off '%s'" % _short(iid))
-	if mark == "doubtful" and not _verify_sent.has(eid):
-		_verify_sent[eid] = _ask_to_verify(peer, it["d"])
-	return true
-
-
-func _ask_to_verify(marker: int, d: Dictionary) -> bool:
-	## The case's `verifies` entry names the role (and tool) that can check this item; by default its own role.
-	var eid := str(d.get("eid", ""))
-	var v: Dictionary = (_case.get("verifies", {}) as Dictionary).get(eid, {})
-	var e: Dictionary = {}
-	for x: Dictionary in _case.get("evidence", []):
-		if x["id"] == eid:
-			e = x
-	if e.is_empty():
-		return false
-	var role := str(v.get("role", e["role"]))
-	var tool := str(v.get("tool", e["tool"] if role == e["role"] else ""))
-	var text := "%s marked '%s' Doubtful. %s" % [Net.display_name(marker), str(d.get("title", "")).left(32), str(v.get("text", "Can you double-check it?"))]
-	var leads := _office().get_node_or_null("Leads") as Leads
-	var d2 := _director()
-	if leads == null or d2 == null:
-		return false
-	var sent := false
-	for peer: int in d2.roles:
-		if role in (d2.roles[peer] as Array) and not d2.is_ghost(peer):
-			sent = leads.host_add_verify_lead(peer, text, tool) or sent
-	return sent
 
 
 # --- P16: drop, resume (a rejoiner gets the board from the late-join full sync above) ------------
@@ -647,34 +556,18 @@ func host_dropped(peer: int) -> void:
 
 
 func host_snapshot(_to_pid: Dictionary) -> Dictionary:
-	return {"items": items.duplicate(true), "strings": strings.duplicate(true), "notes": notes.duplicate(true),
-		"history": history.duplicate(true), "next": _next, "verify": _verify_sent.duplicate()}
+	return {"items": items.duplicate(true), "strings": strings.duplicate(true), "notes": notes.duplicate(true), "next": _next}
 
 
 func host_restore(s: Dictionary, _to_peer: Dictionary) -> void:
 	items = s["items"]
 	strings = s["strings"]
 	notes = s["notes"]
-	history = s["history"]
 	_next = int(s["next"])
-	_verify_sent = s["verify"]
 	_bcast(&"_c_full", [_state()])
 
 
-# --- P15-07: history + undo ----------------------------------------------------------------------
-
-func _short(iid: String) -> String:
-	if not items.has(iid):
-		return "?"
-	var d: Dictionary = items[iid]["d"]
-	var t := str(d.get("text", "")) if str(d.get("kind", "")) in ["note", "theory"] else str(d.get("title", ""))
-	return t.left(22) + ("…" if t.length() > 22 else "")
-
-
-func _log(peer: int, what: String) -> void:
-	var entry := {"t": "%s %s" % [Net.display_name(peer), what], "c": Net.color_index(peer)}
-	_bcast(&"_c_hist", [entry])  # the host adds it to its own strip there too
-
+# --- P15-07: undo --------------------------------------------------------------------------------
 
 func _remember(peer: int, action: Dictionary) -> void:
 	_undo[peer] = action
@@ -749,22 +642,7 @@ func host_undo(peer: int) -> bool:
 				notes[nid] = n
 				_bcast(&"_c_note", [nid, n])
 				ok = true
-		"mark", "stamp":
-			var iid: String = a["iid"]
-			var key := "mk" if a["k"] == "mark" else "st"
-			if items.has(iid) and str(items[iid].get(key, "")) == str(a["new"]):
-				var it: Dictionary = items[iid]
-				if a["k"] == "mark":
-					it["mk"] = a["old"][0]
-					it["mby"] = a["old"][1]
-					it["mc"] = a["old"][2]
-				else:
-					it["st"] = a["old"]
-				_bcast(&"_c_item", [iid, it, false])
-				ok = true
 	_undo.erase(peer)  # an undo is never itself undone (host_unpin may have cleared it already)
-	if ok:
-		_log(peer, "undid their last move")
 	return ok
 
 
@@ -848,16 +726,15 @@ func state_hash() -> int:
 	ids.sort()
 	for iid: String in ids:
 		var p: Vector2 = items[iid]["p"]
-		parts.append("%s:%.3f,%.3f:%s:%s:%s:%s" % [iid, p.x, p.y, items[iid]["st"], items[iid].get("nm", ""), items[iid].get("mk", ""), items[iid].get("mby", "")])
+		parts.append("%s:%.3f,%.3f:%s" % [iid, p.x, p.y, items[iid].get("nm", "")])
 	ids = strings.keys()
 	ids.sort()
 	for sid: String in ids:
-		parts.append("%s:%s-%s:%s:%s:%s" % [sid, strings[sid]["a"], strings[sid]["b"], strings[sid]["t"], strings[sid]["flag"], strings[sid].get("nm", "")])
+		parts.append("%s:%s-%s:%s:%s" % [sid, strings[sid]["a"], strings[sid]["b"], strings[sid]["t"], strings[sid].get("nm", "")])
 	ids = notes.keys()
 	ids.sort()
 	for nid: String in ids:
 		parts.append("%s:%s:%s:%s" % [nid, notes[nid]["on"], notes[nid]["text"], notes[nid].get("nm", "")])
-	parts.append(str(history.size()))
 	return "|".join(parts).hash()
 
 
@@ -870,26 +747,13 @@ func _c_full(state: Dictionary) -> void:
 	notes = state["notes"]
 	timeline = state["timeline"]
 	doodle = state["doodle"]
-	history = state.get("history", [])
 	_rebuild()
 
 
 @rpc("authority", "call_local", "reliable")
-func _c_hist(entry: Dictionary) -> void:
-	history.append(entry)
-	while history.size() > HISTORY_MAX:
-		history.pop_front()
-	changed.emit()
-
-
-@rpc("authority", "call_local", "reliable")
-func _c_item(iid: String, it: Dictionary, fresh: bool) -> void:
-	var old_st := (str(items[iid].get("st", "")) + str(items[iid].get("mk", ""))) if items.has(iid) else ""
+func _c_item(iid: String, it: Dictionary) -> void:
 	items[iid] = it
-	_draw_item(iid, fresh)
-	var new_st := str(it.get("st", "")) + str(it.get("mk", ""))
-	if not fresh and new_st != old_st and new_st != "" and _visuals.has(iid):
-		Sfx.play_at(_visuals[iid] as Node3D, "stamp", -2.0, 10.0)
+	_draw_item(iid, true)
 	_redraw_strings_for(iid)
 	_redraw_notes()
 	changed.emit()
@@ -915,14 +779,11 @@ func _c_move(iid: String, p: Vector2, v: int) -> void:
 
 @rpc("authority", "call_local", "reliable")
 func _c_string(sid: String, s: Dictionary) -> void:
-	var was_flagged: bool = _visuals.has(sid) and (_visuals[sid] as Node).has_node("Flag")
 	var is_new := not strings.has(sid)
 	strings[sid] = s
 	_draw_string(sid)
 	if is_new and _visuals.has(s["a"]):
 		Sfx.play_at(_visuals[s["a"]] as Node3D, "twang", -6.0, 10.0, randf_range(0.9, 1.15))
-	if s["flag"] and not was_flagged:
-		_pop_tacks(s)
 	_redraw_notes()
 	changed.emit()
 
@@ -980,7 +841,6 @@ func _c_clear() -> void:
 	items = {}
 	strings = {}
 	notes = {}
-	history = []
 	timeline = {}
 	_build_ruler()
 	var rng := RandomNumberGenerator.new()
@@ -1043,190 +903,116 @@ func _build_ruler() -> void:
 		_ruler_labels.append(l)
 
 
+## How far a thing stands off the cork: later pins lie on top, and no two share a plane.
+static func _lift(iid: String) -> float:
+	return 0.007 + (iid.substr(1).to_int() % 90) * 0.0003
+
+
 func _draw_item(iid: String, fresh: bool) -> void:
-	var it: Dictionary = items[iid]
-	var d: Dictionary = it["d"]
-	var node: Node3D = _visuals.get(iid)
-	var is_note := str(d.get("kind", "")) == "note"
-	var size := NOTE_SIZE if is_note else ITEM_SIZE
-	if node == null:
-		node = Node3D.new()
+	if not _visuals.has(iid):
+		var it: Dictionary = items[iid]
+		var d: Dictionary = it["d"]
+		var node := Node3D.new()
 		node.name = iid
-		var quad := MeshInstance3D.new()
-		quad.name = "Paper"
-		var qm := QuadMesh.new()
-		qm.size = size
-		quad.mesh = qm
-		var mat := StandardMaterial3D.new()
-		mat.albedo_color = STICKY if is_note else PaperKit.PAPER
-		mat.roughness = 0.95
-		quad.material_override = mat
-		quad.position.z = 0.002 + iid.substr(1).to_int() * 0.0004
-		node.add_child(quad)
-		var tack := MeshInstance3D.new()
-		tack.name = "Tack"
-		var sm := SphereMesh.new()
-		sm.radius = 0.022
-		sm.height = 0.03
-		tack.mesh = sm
-		var tm := StandardMaterial3D.new()
-		tm.albedo_color = Palette.player_color(int(it.get("c", 0)))
-		tack.material_override = tm
-		tack.position = Vector3(0, size.y / 2 - 0.04, 0.02)
-		node.add_child(tack)
-		var text := Label3D.new()
-		text.name = "Text"
-		text.font = Fonts.hand()
-		text.font_size = 28
-		text.pixel_size = 0.0015
-		text.outline_size = 0
-		text.width = (size.x - 0.03) / 0.0015
-		text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		text.modulate = PaperKit.PENCIL
-		text.position.z = quad.position.z + 0.001
-		node.add_child(text)
-		var stamp := Label3D.new()
-		stamp.name = "Stamp"
-		stamp.font = Fonts.typed()
-		stamp.font_size = 30
-		stamp.pixel_size = 0.0022
-		stamp.outline_size = 0
-		stamp.rotation.z = 0.35
-		stamp.position = Vector3(0, -0.05, quad.position.z + 0.002)
-		node.add_child(stamp)
-		# P15-01: SUBMITTED BY under the paper, in the submitter's cursor colour.
-		var by := Label3D.new()
-		by.name = "By"
-		by.font = Fonts.typed()
-		by.font_size = 20
-		by.pixel_size = 0.0016
-		by.outline_size = 0
-		by.position = Vector3(0, -size.y / 2 - 0.022, quad.position.z + 0.0014)
-		node.add_child(by)
-		node.add_child(_strip("ByTape", by.position - Vector3(0, 0, 0.0007)))
-		# P15-02 + P15-08: the evidence mark, big enough to read from 3 m, with who stamped it.
-		var mark := Label3D.new()
-		mark.name = "Mark"
-		mark.font = Fonts.typed()
-		mark.font_size = 44
-		mark.pixel_size = 0.0021
-		mark.outline_size = 10
-		mark.outline_modulate = Color(1, 1, 1, 0.9)
-		mark.rotation.z = -0.22
-		mark.position = Vector3(0, 0.02, quad.position.z + 0.004)
-		node.add_child(mark)
-		var frame := Node3D.new()  # P29-09: the box around a rubber stamp
-		frame.name = "Frame"
-		frame.position = mark.position
-		frame.rotation = mark.rotation
-		node.add_child(frame)
-		var cross := Node3D.new()
-		cross.name = "Cross"
-		for sgn: float in [1.0, -1.0]:
-			var bar := MeshInstance3D.new()
-			var bm := BoxMesh.new()
-			bm.size = Vector3(size.length() * 0.92, 0.018, 0.002)
-			bar.mesh = bm
-			var bmat := StandardMaterial3D.new()
-			bmat.albedo_color = MARK_COLORS["disproven"]
-			bmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-			bar.material_override = bmat
-			bar.rotation.z = sgn * atan2(size.y, size.x)
-			bar.position.z = quad.position.z + 0.003 + (0.0005 if sgn > 0 else 0.0)
-			cross.add_child(bar)
-		node.add_child(cross)
+		if str(d.get("kind", "")) == "note":
+			node.add_child(_sticky(str(d.get("text", "")), int(it.get("c", 0)), _lift(iid)))
+		else:
+			var quad := MeshInstance3D.new()
+			quad.name = "Paper"
+			var qm := QuadMesh.new()
+			qm.size = ITEM_SIZE
+			quad.mesh = qm
+			quad.position.z = _lift(iid)
+			quad.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF  # the piece has its own drawn in
+			quad.visible = false
+			node.add_child(quad)
+			_show_piece.call_deferred(iid, quad.get_instance_id())
+		node.add_child(_tack(int(it.get("c", 0)), item_size(iid).y / 2 - TACK_DOWN))
+		node.rotation.z = [0.02, -0.025, 0.0, 0.03, -0.015][iid.substr(1).to_int() % 5]
 		_root.add_child(node)
 		_visuals[iid] = node
-		if is_note:
-			text.text = str(d.get("text", ""))
-		elif DisplayServer.get_name() != "headless":
-			_texture_item.call_deferred(iid, quad)
-			text.text = ""
-		else:
-			text.text = str(d.get("title", ""))
 		if fresh:
 			_thunk(node)
 	_place_item(iid)
-	var stamp_label := node.get_node("Stamp") as Label3D
-	var st := str(it.get("st", ""))
-	if st != "":
-		stamp_label.text = "%s\n▲%d ▼%d" % [STAMP_TEXT[st], _theory_count(iid, "supports"), _theory_count(iid, "contradicts")]
-		stamp_label.modulate = {"open": Color(0.3, 0.3, 0.35), "supported": Color(0.1, 0.55, 0.2), "disproven": Color(0.8, 0.1, 0.1)}[st]
-	else:
-		stamp_label.text = ""
-	var by_label := node.get_node("By") as Label3D
-	by_label.text = "SUBMITTED BY: %s" % str(it.get("nm", "")).to_upper() if str(it.get("nm", "")) != "" else ""
-	_stick_tape(node.get_node("ByTape") as MeshInstance3D, by_label, Palette.player_color(int(it.get("c", 0))))
-	var mk := str(it.get("mk", ""))
-	var mark_label := node.get_node("Mark") as Label3D
-	mark_label.text = "%s\n%s" % [MARK_TEXT[mk], str(it.get("mby", "")).to_upper()] if mk != "" else ""
-	mark_label.modulate = MARK_COLORS.get(mk, Color.WHITE)
-	_stamp_frame(node.get_node("Frame") as Node3D, mark_label)
-	(node.get_node("Cross") as Node3D).visible = mk == "disproven"
-	var paper_mat := (node.get_node("Paper") as MeshInstance3D).material_override as StandardMaterial3D
-	paper_mat.albedo_color = Color(0.72, 0.72, 0.72) if mk == "disproven" else (STICKY if is_note else (Color.WHITE if paper_mat.albedo_texture else PaperKit.PAPER))
 
 
-## P29-09: a strip of coloured tape with a name typed on it (who pinned it, who ran the string).
-func _strip(nm: String, at: Vector3) -> MeshInstance3D:
-	var m := MeshInstance3D.new()
-	m.name = nm
-	m.mesh = QuadMesh.new()
-	var mat := StandardMaterial3D.new()
-	mat.roughness = 0.95
-	m.material_override = mat
-	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	m.position = at
-	return m
+## A sticky in the writer's colour: the colour says who, so the note doesn't have to.
+func _sticky(text: String, color: int, z: float) -> Node3D:
+	var root := Node3D.new()
+	root.name = "Paper"
+	for part: Array in [[Color(0.12, 0.07, 0.03, 0.30), Vector3(0.006, -0.009, z - 0.0001)], [Palette.player_color(color).lerp(Color(1.0, 0.95, 0.62), 0.45), Vector3(0, 0, z)]]:
+		var quad := MeshInstance3D.new()
+		var qm := QuadMesh.new()
+		qm.size = NOTE_SIZE
+		quad.mesh = qm
+		var mat := StandardMaterial3D.new()
+		mat.albedo_color = part[0]
+		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		if (part[0] as Color).a < 1.0:
+			mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		quad.material_override = mat
+		quad.position = part[1]
+		quad.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		root.add_child(quad)
+	var l := Label3D.new()
+	l.name = "Text"
+	l.font = Fonts.hand()
+	l.pixel_size = 0.0016
+	l.outline_size = 0
+	l.width = (NOTE_SIZE.x - 0.03) / l.pixel_size
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.modulate = BoardPiece.INK
+	l.position = Vector3(0, -0.02, z + 0.0002)
+	root.add_child(l)
+	_write_on(l, text)
+	return root
 
 
-func _stick_tape(tape: MeshInstance3D, label: Label3D, color: Color) -> void:
-	var width := label.font.get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, label.font_size).x * label.pixel_size
-	(tape.mesh as QuadMesh).size = Vector2(width + 0.024, label.font_size * label.pixel_size * 1.25)
-	tape.visible = label.text != ""
-	var paint := color.lerp(Color.WHITE, 0.35)
-	(tape.material_override as StandardMaterial3D).albedo_color = paint
-	label.modulate = PaperKit.PENCIL if paint.get_luminance() > 0.45 else Color.WHITE
+## The words fill the note: a short note is a loud one.
+static func _write_on(l: Label3D, text: String) -> void:
+	l.text = text
+	var pt := 72
+	while pt > 26:
+		var need := l.font.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_CENTER, l.width, pt)
+		var widest := 0.0
+		for w: String in text.split(" ", false):
+			widest = maxf(widest, l.font.get_string_size(w, HORIZONTAL_ALIGNMENT_LEFT, -1, pt).x)
+		if need.y <= (NOTE_SIZE.y - 0.08) / l.pixel_size and widest <= l.width:
+			break
+		pt -= 2
+	l.font_size = pt
 
 
-func _stamp_frame(frame: Node3D, label: Label3D) -> void:
-	for c: Node in frame.get_children():
-		c.queue_free()
-	if label.text == "":
-		return
-	var box := label.font.get_multiline_string_size(label.text, HORIZONTAL_ALIGNMENT_CENTER, -1, label.font_size) * label.pixel_size + Vector2(0.05, 0.02)
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = label.modulate
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	var t := 0.008
-	for side: Array in [[Vector2(0, box.y / 2), Vector2(box.x + t, t)], [Vector2(0, -box.y / 2), Vector2(box.x + t, t)],
-			[Vector2(box.x / 2, 0), Vector2(t, box.y - t)], [Vector2(-box.x / 2, 0), Vector2(t, box.y - t)]]:
-		var bar := MeshInstance3D.new()
-		var q := QuadMesh.new()
-		q.size = side[1]
-		bar.mesh = q
-		bar.material_override = mat
-		bar.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		bar.position = Vector3((side[0] as Vector2).x, (side[0] as Vector2).y, 0.0)
-		frame.add_child(bar)
+func _tack(color: int, y: float) -> MeshInstance3D:
+	var tack := MeshInstance3D.new()
+	tack.name = "Tack"
+	var sm := SphereMesh.new()
+	sm.radius = 0.024
+	sm.height = 0.036
+	sm.radial_segments = 16
+	sm.rings = 8
+	tack.mesh = sm
+	var tm := StandardMaterial3D.new()
+	tm.albedo_color = Palette.player_color(color)
+	tack.material_override = tm
+	tack.position = Vector3(0, y, 0.040)
+	return tack
 
 
-func _theory_count(iid: String, type: String) -> int:
-	var n := 0
-	for s: Dictionary in strings.values():
-		if s["t"] == type and (s["a"] == iid or s["b"] == iid):
-			n += 1
-	return n
-
-
-func _texture_item(iid: String, quad: MeshInstance3D) -> void:
+func _show_piece(iid: String, quad_id: int) -> void:
 	if not items.has(iid):
 		return
-	var tex := await SheetRenderer.render(self, items[iid]["d"])
-	if tex and is_instance_valid(quad):
-		var mat := quad.material_override as StandardMaterial3D
+	var tex := await BoardPiece.render(self, items[iid]["d"])
+	var quad := instance_from_id(quad_id) as MeshInstance3D  # gone if the board was redrawn meanwhile
+	if tex and quad:
+		var mat := StandardMaterial3D.new()
 		mat.albedo_texture = tex
-		mat.albedo_color = Color(0.72, 0.72, 0.72) if str(items.get(iid, {}).get("mk", "")) == "disproven" else Color.WHITE
+		mat.albedo_color = Color(1.3, 1.3, 1.3)  # the office tone mapping would turn white paper grey
+		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_DEPTH_PRE_PASS
+		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+		quad.material_override = mat
+		quad.visible = true
 
 
 func _place_item(iid: String) -> void:
@@ -1256,15 +1042,9 @@ func _redraw_strings_for(iid: String) -> void:
 	for sid: String in strings:
 		if strings[sid]["a"] == iid or strings[sid]["b"] == iid:
 			_draw_string(sid)
-	# Theory counts change when strings change.
-	for other: String in items:
-		if str(items[other].get("st", "")) != "" and _visuals.has(other):
-			var st := str(items[other]["st"])
-			(_visuals[other].get_node("Stamp") as Label3D).text = "%s\n▲%d ▼%d" % [STAMP_TEXT[st], _theory_count(other, "supports"), _theory_count(other, "contradicts")]
 
 
 func _draw_string(sid: String) -> void:
-	## Sagging rope made of short cylinders; "contradicts" zig-zags; flagged strings get a "?!" badge.
 	if _visuals.has(sid):
 		(_visuals[sid] as Node).free()
 		_visuals.erase(sid)
@@ -1273,192 +1053,113 @@ func _draw_string(sid: String) -> void:
 		return
 	var a := tack_point(s["a"])
 	var b := tack_point(s["b"])
-	var node := Node3D.new()
+	var node := MeshInstance3D.new()
 	node.name = sid
+	node.mesh = _twine(a, b, 0.0 if s["t"] == "contradicts" else minf(0.25, a.distance_to(b) * 0.09), STRING_COLORS[s["t"]])
 	var mat := StandardMaterial3D.new()
-	var dead := str(items[s["a"]].get("mk", "")) == "disproven" or str(items[s["b"]].get("mk", "")) == "disproven"
-	mat.albedo_color = DISPROVEN_GREY if dead else STRING_COLORS[s["t"]]  # P15-02: a Disproven item greys its strings
-	mat.roughness = 0.8
-	var pts: Array[Vector3] = []
-	var segs := 14
-	var sag := minf(0.25, a.distance_to(b) * 0.08)
-	var perp := (b - a).orthogonal().normalized()
-	for i: int in segs + 1:
-		var t := float(i) / segs
-		var p := a.lerp(b, t) + Vector2(0, -sag * 4.0 * t * (1.0 - t))
-		if s["t"] == "contradicts" and i > 0 and i < segs:
-			p += perp * (0.025 if i % 2 == 0 else -0.025)
-		pts.append(Vector3(p.x, p.y, 0.03 + 0.02 * 4.0 * t * (1.0 - t)))
-	for i: int in segs:
-		if s["t"] == "linked" and i % 2 == 1:
-			continue  # P15-08: "linked" is dashed
-		var seg := MeshInstance3D.new()
-		var cm := CylinderMesh.new()
-		cm.top_radius = 0.004 if dead else 0.006
-		cm.bottom_radius = 0.004 if dead else 0.006
-		cm.radial_segments = 5
-		cm.rings = 1
-		cm.height = pts[i].distance_to(pts[i + 1])
-		seg.mesh = cm
-		seg.material_override = mat
-		var mid := (pts[i] + pts[i + 1]) / 2
-		var dir := (pts[i + 1] - pts[i]).normalized()
-		var bs := Basis()
-		bs.y = dir
-		bs.x = dir.cross(Vector3.BACK).normalized() if absf(dir.dot(Vector3.BACK)) < 0.99 else Vector3.RIGHT
-		bs.z = bs.x.cross(bs.y)
-		seg.transform = Transform3D(bs, mid)
-		node.add_child(seg)
-	# P15-01 + P15-08: a tag at the middle with the type glyph and who ran it, in their colour.
-	var tag := Label3D.new()
-	tag.name = "Tag"
-	tag.text = "%s %s" % [STRING_GLYPH[s["t"]], str(s.get("nm", "")).to_upper()]
-	tag.font = Fonts.typed()
-	tag.font_size = 20
-	tag.pixel_size = 0.0016
-	tag.outline_size = 0
-	var tmid := a.lerp(b, 0.5) + Vector2(0, -sag - 0.03)
-	tag.position = Vector3(tmid.x, tmid.y, 0.06)
-	node.add_child(tag)
-	var strip := _strip("TagTape", tag.position - Vector3(0, 0, 0.001))
-	node.add_child(strip)
-	_stick_tape(strip, tag, Palette.player_color(int(s.get("c", 0))))
-	if s.get("flag", false):
-		var badge := Label3D.new()
-		badge.name = "Flag"
-		badge.text = "?!"
-		badge.font = Fonts.hand()
-		badge.font_size = 96
-		badge.pixel_size = 0.0021
-		badge.outline_size = 12
-		badge.outline_modulate = PaperKit.PENCIL
-		badge.modulate = PaperKit.PENCIL
-		badge.rotation.z = 0.12
-		var mid := a.lerp(b, 0.5) + Vector2(0, -sag + 0.12)
-		badge.position = Vector3(mid.x, mid.y, 0.085)
-		node.add_child(badge)
-		var sticker := MeshInstance3D.new()  # P29-09: a round yellow sticker
-		var disc := CylinderMesh.new()
-		disc.top_radius = 0.105
-		disc.bottom_radius = 0.105
-		disc.height = 0.004
-		disc.radial_segments = 24
-		disc.rings = 1
-		sticker.mesh = disc
-		var dot := StandardMaterial3D.new()
-		dot.albedo_color = Color(1.0, 0.80, 0.16)
-		dot.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		sticker.material_override = dot
-		sticker.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		sticker.rotation.x = PI / 2
-		sticker.position = Vector3(mid.x, mid.y, 0.08)
-		node.add_child(sticker)
+	mat.vertex_color_use_as_albedo = true
+	mat.vertex_color_is_srgb = true
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	node.material_override = mat
+	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	for end: Vector2 in [a, b]:  # a loop of the same twine round each tack shows where it is tied
+		var knot := MeshInstance3D.new()
+		var tm := TorusMesh.new()
+		tm.inner_radius = 0.024 + 0.010 * (sid.substr(1).to_int() % 3)
+		tm.outer_radius = tm.inner_radius + 0.012
+		tm.rings = 20
+		tm.ring_segments = 6
+		knot.mesh = tm
+		var km := StandardMaterial3D.new()
+		km.albedo_color = STRING_COLORS[s["t"]]
+		km.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		knot.material_override = km
+		knot.rotation.x = PI / 2
+		knot.position = Vector3(end.x, end.y, 0.040)
+		knot.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		node.add_child(knot)
 	_root.add_child(node)
 	_visuals[sid] = node
 
 
-func _pop_tacks(s: Dictionary) -> void:
-	## P4-07: the string's tacks pop and glow yellow for everyone.
-	for iid: String in [s["a"], s["b"]]:
-		var n: Node3D = _visuals.get(iid)
-		if n == null:
-			continue
-		var tack := n.get_node("Tack") as MeshInstance3D
-		var m := (tack.material_override as StandardMaterial3D).duplicate() as StandardMaterial3D
-		m.albedo_color = Color(1.0, 0.85, 0.1)
-		m.emission_enabled = true
-		m.emission = Color(1.0, 0.8, 0.1)
-		m.emission_energy_multiplier = 2.0
-		tack.material_override = m
-		var z := tack.position.z
-		var tw := tack.create_tween()
-		tw.tween_property(tack, "position:z", z + 0.08, 0.12)
-		tw.tween_property(tack, "position:z", z, 0.2).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
+## Two-ply twine: a sagging cord whose light and dark strands wind round each other. It lies flat on the cork and
+## passes behind every pinned thing, so it never crosses anybody's words.
+static func _twine(a: Vector2, b: Vector2, sag: float, color: Color) -> ArrayMesh:
+	const SIDES: int = 6
+	const THICK: float = 0.009
+	var turns := maxi(8, int(a.distance_to(b) / 0.012))
+	var rings: Array[PackedVector3Array] = []
+	for i: int in turns + 1:
+		var t := float(i) / turns
+		var p := a.lerp(b, t) + Vector2(0, -sag * 4.0 * t * (1.0 - t))
+		var along := (b - a) + Vector2(0, -sag * 4.0 * (1.0 - 2.0 * t))
+		var side := along.orthogonal().normalized()
+		var ring := PackedVector3Array()
+		for k: int in SIDES:
+			var w := TAU * k / SIDES
+			ring.append(Vector3(p.x, p.y, 0.0045 + 0.0012 * sin(w)) + Vector3(side.x, side.y, 0) * THICK * cos(w))
+		rings.append(ring)
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i: int in turns:
+		for k: int in SIDES:
+			var n := (k + 1) % SIDES
+			st.set_color(color if (k + i) % SIDES < 4 else color.darkened(0.38))
+			for v: Vector3 in [rings[i][k], rings[i + 1][k], rings[i + 1][n], rings[i][k], rings[i + 1][n], rings[i][n]]:
+				st.add_vertex(v)
+	return st.commit()
 
 
 func _redraw_notes() -> void:
 	for nid: String in notes:
+		var n: Dictionary = notes[nid]
 		var node: Node3D = _visuals.get(nid)
+		if node and node.get_meta("c", -1) != int(n.get("c", 0)):  # somebody else rewrote it
+			node.free()
+			node = null
 		if node == null:
-			node = Node3D.new()
+			node = _sticky(str(n["text"]), int(n.get("c", 0)), 0.064)
 			node.name = nid
-			var quad := MeshInstance3D.new()
-			var qm := QuadMesh.new()
-			qm.size = NOTE_SIZE
-			quad.mesh = qm
-			var mat := StandardMaterial3D.new()
-			mat.albedo_color = STICKY
-			quad.material_override = mat
-			quad.position.z = 0.06
-			node.add_child(quad)
-			var l := Label3D.new()
-			l.name = "Text"
-			l.font = Fonts.hand()
-			l.font_size = 28
-			l.pixel_size = 0.0015
-			l.outline_size = 0
-			l.width = (NOTE_SIZE.x - 0.03) / 0.0015
-			l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			l.modulate = PaperKit.PENCIL
-			l.position.z = 0.061
-			node.add_child(l)
-			var by := Label3D.new()
-			by.name = "By"
-			by.font = Fonts.typed()
-			by.font_size = 16
-			by.pixel_size = 0.0015
-			by.outline_size = 0
-			by.position = Vector3(0, -NOTE_SIZE.y / 2 + 0.018, 0.0615)
-			node.add_child(by)
+			node.set_meta("c", int(n.get("c", 0)))
 			_root.add_child(node)
 			_visuals[nid] = node
-		(node.get_node("Text") as Label3D).text = str(notes[nid]["text"])
-		var nby := node.get_node("By") as Label3D
-		nby.text = "BY %s" % str(notes[nid].get("nm", "")).to_upper() if str(notes[nid].get("nm", "")) != "" else ""
-		nby.modulate = Palette.player_color(int(notes[nid].get("c", 0))).darkened(0.45)
+		var l := node.get_node("Text") as Label3D
+		if l.text != str(n["text"]):
+			_write_on(l, str(n["text"]))
 		var p := note_pos(nid)
 		node.position = Vector3(p.x, p.y, 0.0)
 		node.rotation.z = 0.06 if nid.substr(1).to_int() % 2 == 0 else -0.05
 
 
 func _build_slots() -> void:
-	## P15-03: three dashed-red frames along the bottom of the EVIDENCE zone, labelled WHO? HOW? WHY?.
-	## They sit just in front of the cork and behind every pinned sheet (no shared plane with either).
+	## P15-03: three darker patches of cork along the bottom of the EVIDENCE zone, labelled WHO? HOW? WHY?.
+	## They sit just in front of the cork and behind every pinned thing (no shared plane with either).
 	for slot: String in SLOTS:
 		var r := slot_rect(slot)
-		var frame := Node3D.new()
-		frame.name = "Slot_" + slot
+		var patch := MeshInstance3D.new()
+		patch.name = "Slot_" + slot
+		var qm := QuadMesh.new()
+		qm.size = r.size
+		patch.mesh = qm
 		var mat := StandardMaterial3D.new()
-		mat.albedo_color = Color(0.75, 0.12, 0.1)
+		mat.albedo_color = Color(0.28, 0.15, 0.07, 0.30)
+		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		var c := r.get_center()
-		for side: Array in [[Vector2(c.x, r.end.y), true], [Vector2(c.x, r.position.y), true], [Vector2(r.position.x, c.y), false], [Vector2(r.end.x, c.y), false]]:
-			var length: float = r.size.x if side[1] else r.size.y
-			var n := int(length / 0.08)
-			for i: int in n:
-				if i % 2 == 1:
-					continue
-				var dash := MeshInstance3D.new()
-				var bm := BoxMesh.new()
-				bm.size = Vector3(0.05, 0.012, 0.001) if side[1] else Vector3(0.012, 0.05, 0.001)
-				dash.mesh = bm
-				dash.material_override = mat
-				var off := -length / 2 + (i + 0.5) * length / n
-				var at: Vector2 = side[0] + (Vector2(off, 0) if side[1] else Vector2(0, off))
-				dash.position = Vector3(at.x, at.y, 0.0008)
-				dash.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-				frame.add_child(dash)
+		mat.render_priority = -1
+		patch.material_override = mat
+		patch.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		patch.position = Vector3(r.get_center().x, r.get_center().y, 0.0008)
 		var l := Label3D.new()
 		l.text = slot.to_upper() + "?"
-		l.font = Fonts.hand()
-		l.font_size = 56
-		l.pixel_size = 0.0024
+		l.font = Fonts.typed()
+		l.font_size = 80
+		l.pixel_size = 0.0022
 		l.outline_size = 0
-		l.modulate = Color(0.75, 0.12, 0.1)
-		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-		l.position = Vector3(r.position.x + 0.02, r.end.y + 0.05, 0.0012)
-		frame.add_child(l)
-		_root.add_child(frame)
+		l.modulate = Color(1.0, 0.95, 0.82, 0.85)
+		l.render_priority = 0
+		l.position = Vector3(-SLOT_SIZE.x / 2 + 0.235, 0, 0.0004)
+		patch.add_child(l)
+		_root.add_child(patch)
 
 
 func highlight(iid: String) -> void:

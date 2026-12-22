@@ -122,7 +122,7 @@ func _state() -> Dictionary:
 	return {
 		"roles": d.my_roles().duplicate(), "ghost": d.is_ghost(multiplayer.get_unique_id()), "evidence": ids.call(inv.evidence), "bodies": bodies,
 		"digs": ids.call(inv.digs), "dig_state": digs, "leads": ids.call(leads.my_leads), "slips": ids.call(leads.my_slips),
-		"options": inv.accusation_options.size(), "paper": inv.paper.duplicate(), "board": board.state_hash(), "items": board.items.size(), "history": board.history.map(func(h: Dictionary) -> String: return h["t"]),
+		"options": inv.accusation_options.size(), "paper": inv.paper.duplicate(), "board": board.state_hash(), "items": board.items.size(),
 		"compares": inv.compares.duplicate(true), "labs": inv.labs.keys(), "paused": d.clock_paused, "clock": d.clock_left,
 		"sheets": get_tree().get_nodes_in_group("sheets").filter(func(n: Node) -> bool: return not n.is_queued_for_deletion()).size(),
 		"wait": d.wait_note, "cases": d._cases.size() + d._current.size(), "pid_leak": JSON.stringify([Net.players, Net.away]).contains("pid"),
@@ -144,7 +144,7 @@ func _poke() -> void:
 
 @rpc("authority", "reliable")
 func _scribble(iids: Array) -> void:
-	## Everybody drags, marks, strings and writes on the same things at the same time.
+	## Everybody drags, strings and writes on the same things at the same time.
 	var board := _node("InvestigationBoard") as InvestigationBoard
 	var me := Player.find(get_tree(), multiplayer.get_unique_id())
 	if me:
@@ -158,7 +158,6 @@ func _scribble(iids: Array) -> void:
 		for k: int in 4:
 			board.request_move.rpc_id(1, iid, Vector2(rng.randf_range(-4, 4), rng.randf_range(-0.6, 0.6)), k == 3)
 			await _wait(0.03)
-		board.request_mark.rpc_id(1, iid, InvestigationBoard.MARKS[i % 3])
 		board.request_string.rpc_id(1, iid, other, InvestigationBoard.STRING_TYPES[i % 3])
 		board.request_note.rpc_id(1, "", Vector2(rng.randf_range(-4, 4), 0.3), "%s %d" % [_me, i])
 
@@ -236,7 +235,6 @@ func _dress_case() -> void:
 		var e: Dictionary = d._current["evidence"][i]
 		ids.append(board._add_item(_peer("bob") if i % 2 else 1, inv._sheet_data(e, false), Vector2(-3.0 + i * 1.5, 0.3)))
 	board.host_string(1, ids[0], ids[1], "supports")
-	board.host_mark(1, ids[2], "verified")
 	await _wait(1.0)
 
 
@@ -255,7 +253,7 @@ func _same(a: Dictionary, b: Dictionary, keys: Array) -> String:
 	return ""
 
 
-const KEPT: Array = ["roles", "ghost", "evidence", "bodies", "digs", "dig_state", "leads", "slips", "options", "paper", "history", "board", "items", "compares", "labs", "sheets"]
+const KEPT: Array = ["roles", "ghost", "evidence", "bodies", "digs", "dig_state", "leads", "slips", "options", "paper", "board", "items", "compares", "labs", "sheets"]
 
 
 func _reconnect() -> void:

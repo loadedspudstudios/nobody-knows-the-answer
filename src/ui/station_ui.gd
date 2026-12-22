@@ -290,7 +290,7 @@ func _refresh_viewer() -> void:
 	var printable: bool = _item["kind"] != "lab" or _inv().labs.get(_item["id"], {}).get("state", "") == "done"
 	var b := _btn("Print finding (1 sheet)", func() -> void: _inv().request_print.rpc_id(1, str(_item["id"])), row, true)
 	b.disabled = not printable or int(_inv().paper.get(role, 0)) <= 0
-	# P15-08: is it on the board, who put it there, how is it marked? "Find on board" points at it.
+	# P15-08: is it on the board, who put it there? "Find on board" points at it.
 	var board := get_tree().get_first_node_in_group("board") as InvestigationBoard
 	if board:
 		var iid := board.find_eid(str(_item["id"]))
@@ -302,8 +302,6 @@ func _refresh_viewer() -> void:
 				board.highlight(iid)
 				close(), row)
 			var info := "On the board, pinned by %s" % str(it.get("nm", "?"))
-			if str(it.get("mk", "")) != "":
-				info += " · %s by %s" % [str(it["mk"]).to_upper(), it["mby"]]
 			UiKit.label(info, 15, Color(0.3, 0.3, 0.35), row)
 	_text_size_row(row)
 

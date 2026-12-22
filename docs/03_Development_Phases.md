@@ -175,8 +175,8 @@ _Status 2026-12-18: P4-01 to P4-12 built in a first pass. One host-owned board l
 | P4-04 ✅ | String tool: drag item to item, 3-option radial (Supports / Contradicts / Linked), sagging rope mesh with tacks | C | L |
 | P4-05 ✅ | Sticky notes on items and strings (60-char text, replicated) | C | S |
 | P4-06 ✅ | Zones + time ruler from case `timeline`; timestamp snapping in Timeline zone | C | M |
-| P4-07 ✅ | Contradiction check on host: any string between a listed pair → "?!" glow for everyone (never reveals which side lies). Disabled for 3-star cases | C | S |
-| P4-08 ✅ | Theory cards: pin, strings count as support/contradict, Lead's rubber stamp with 3 statuses | C | M |
+| P4-07 ✅ | Contradiction check on host: any string between a listed pair → "?!" glow for everyone (never reveals which side lies). Disabled for 3-star cases _(taken off the board again in P29-13)_ | C | S |
+| P4-08 ✅ | Theory cards: pin, strings count as support/contradict, Lead's rubber stamp with 3 statuses _(taken off the board again in P29-13)_ | C | M |
 | P4-09 ✅ | Key-link scoring hook | C | S |
 | P4-10 ✅ | Board snapshot (SubViewport render) for results + Case Wall frame thumbnail | C | M |
 | P4-11 ✅ | Board clear animation on return to lobby; lobby "doodle mode" board that resets | C | S |
@@ -354,13 +354,13 @@ From research R2 and Scam Line's "you can't trust what you hear". The board alre
 
 | ID | Task | Owner | Size |
 |---|---|---|---|
-| P15-01 ✅ | Attribution: every pinned sheet, sticky and string shows `SUBMITTED BY: NAME` in the player's cursor colour; printed sheets carry "printed by" in the footer; replicated with board deltas and the late-join full sync | C | S |
-| P15-02 ✅ | Evidence marks (Rule of Three): Verified / Doubtful / Disproven rubber stamps, unmarked = not checked. Each mark shows who stamped it; Disproven adds a red cross and greys its strings; a Doubtful mark creates a verification lead (P14-02) for a role that can check it (case data `verifies`) | C | M |
+| P15-01 ✅ | Attribution: every pinned sheet, sticky and string shows `SUBMITTED BY: NAME` in the player's cursor colour; printed sheets carry "printed by" in the footer; replicated with board deltas and the late-join full sync _(taken off the board again in P29-13)_ | C | S |
+| P15-02 ✅ | Evidence marks (Rule of Three): Verified / Doubtful / Disproven rubber stamps, unmarked = not checked. Each mark shows who stamped it; Disproven adds a red cross and greys its strings; a Doubtful mark creates a verification lead (P14-02) for a role that can check it (case data `verifies`) _(taken off the board again in P29-13)_ | C | M |
 | P15-03 ✅ | Theory slots WHO / HOW / WHY under the Theories header: pin theory cards or evidence into each slot. The accusation form shows the slots' contents as a reminder only: no auto-fill, no correctness hint, options still shuffled | C | M |
 | P15-04 ✅ | Same Event, Two Views: case schema `two_views` pairs, where two roles get different accounts of one event (Field's witness: "red coat"; Intel's CCTV: "blue coat"). One is right, one is a lie or a mistake that a third item explains. Pairs are host-only like contradiction pairs. Validator: each side reaches a different role, the explaining item exists and is reachable. 2 pairs per case | C | M |
 | P15-05 ✅ | Unreliable witnesses: witness reliability tells (wasn't wearing glasses, was asleep, owes the suspect money) that a dig can uncover; at least 1 per case; content for cases 001 to 006 | C | M |
 | P15-06 ✅ | Pocket notebook (N): private notes in a small HUD notebook; "Post to board" turns a line into a sticky with attribution. Covers the research's "shared notes" without a 4th station tab | C | S |
-| P15-07 ✅ | Board history and undo: a short "who did what" strip at the board edge, undo for your own last action, host-validated | C | S |
+| P15-07 ✅ | Board history and undo: a short "who did what" strip at the board edge, undo for your own last action, host-validated _(taken off the board again in P29-13)_ | C | S |
 | P15-08 ✅ | Readability: colour-blind-safe string colours with a pattern per type, "find on board" highlight from a station, mark icons readable at 3 m | C | S |
 | P15-09 ✅ | Content pass: add `two_views`, witness tells and `verifies` to cases 001 to 006; case sheets updated; validator | C | M |
 | P15-10 ✅ | Autotest: attribution and marks stay in sync at 4 players editing at once; no client receives `two_views` pairing or the solution | C | S |
@@ -573,7 +573,7 @@ Every department's evidence goes through one chain: receive, discover, capture, 
 | P26-01 ✅ | **[J]** Q22: move the Interrogation Room from the Lead to the Field Investigator, with the Lead behind the glass. **Josh, 2026-12-21: yes (A)** | J | S |
 | P26-02 | Witness interviews: witness stand-ins (art list B29) in the Interrogation Room or by phone at the Field desk. Approach (Friendly / Professional / Aggressive), then 3 rounds of 1 of 3 questions; answers depend on the approach. Prints a signed statement with confidence and verification status | C | L |
 | P26-03 | Suspect interviews move to Field (per Q22); the Lead takes the observer side of the glass, gets the tells and taps the glass. Still one suspect interview per case | C | M |
-| P26-04 | Needs verification: Field marks a statement line, which becomes a Doubtful mark and a lead for Intelligence or Forensics | C | S |
+| P26-04 | Needs verification: Field marks a statement line, which becomes a lead for Intelligence or Forensics | C | S |
 | P26-05 | Location inspection: point-and-click scene views (3 views, 3 hotspots each) produce a location report and an annotated photo. Extends P3B-11 | C | M |
 | P26-06 | Witness and vehicle identification: compare a description against 3 profiles; prints an identification report | C | S |
 | P26-07 | Lead timeline: drag timestamped items into the TIMELINE section in order; the Lead can print a timeline sheet snapshot | C | S |
@@ -588,8 +588,8 @@ Every department's evidence goes through one chain: receive, discover, capture, 
 | ID | Task | Owner | Size |
 |---|---|---|---|
 | P27-01 | Six board sections: SUSPECTS, EVIDENCE, LOCATIONS, TIMELINE, MOTIVE, THEORIES (design 18.4). Guides only; ruler and WHO / HOW / WHY slots keep working. Header art in B27 | C | M |
-| P27-02 | Evidence quality labels: Confirmed / Strong / Uncertain / Contradictory / Disproven derived from the 3 marks, processing and contradictions (design 18.5); colour band on every label | C | S |
-| P27-03 | Reliability scoring: host-only case data `reliability` (planted lies, honest mistakes, trustworthy key items); results show each call right or wrong; new score table (design 18.5); validator | C | M |
+| P27-02 | Evidence quality labels: Confirmed / Strong / Uncertain / Contradictory / Disproven derived from the 3 marks, processing and contradictions (design 18.5); colour band on every label _(re-plan first: P29-13 removed the marks this builds on)_ | C | S |
+| P27-03 | Reliability scoring: host-only case data `reliability` (planted lies, honest mistakes, trustworthy key items); results show each call right or wrong; new score table (design 18.5); validator _(re-plan first: P29-13 removed the marks this builds on)_ | C | M |
 | P27-04 | "Nobody knows" validator rule: for every role (and combined role at 2 and 3 players), its own items cannot cover the key links for Who, How **and** Why together | C | S |
 | P27-05 | Results recap: "who found what" chain for each key item, by department and player | C | S |
 | P27-06 | Autotest: reliability grades never reach clients before results; six sections sync | C | S |
@@ -618,7 +618,7 @@ Added 2026-12-21 from Josh's playthrough notes. Five features that let players s
 | P28-05 | High five: emote it at a teammate and they have 5 s to press E to complete it. Left hanging plays a sad sound | C | S |
 | P28-06 | Comic intros: each player builds their own reveal panel from 3 entrances (hat tip, trip into frame, heroic wind), 3 backdrops (starburst, speed lines, halftone dots) and 3 stingers. The banner line is a role tagline (default), an earned title (P21-03) or their own text, up to 40 characters. A "Play my intro" button previews it. Same length and unanimous skip as now | C | M |
 | P28-07 | Custom vote stickers: voting on a case slaps your sticker on the floating folder, where everyone sees it land. Accept uses your approval text, Decline your denial text, up to 24 characters each. 3 saved texts per kind, prefilled ("LET'S GO", "FINE, I GUESS", "MY MOM SAID YES" / "ABSOLUTELY NOT", "NOT ON MY LUNCH", "ASK MY LAWYER") and all editable | C | M |
-| P28-08 | Stickers on the board: marking evidence Verified or Disproven adds your approval or denial sticker, small, beside the official mark. The mark keeps its own wording and stays readable at 3 m; Doubtful has no sticker. Removing the mark removes the sticker | C | S |
+| P28-08 | _Dropped 2026-12-22: the board has no marks to put stickers beside (P29-13)._ | - | - |
 | P28-09 | Claimed desk items: pick up to 3 from a set of 9 (art list B30). When you claim a role desk they appear on its item spots with your nameplate; when you switch desks they move with you. A player holding two roles gets them on the first desk they claimed. Works with every desk, including the spare fifth one | C+J | M |
 | P28-10 | Borrowing: anyone can pick up, throw or hide a claimed item. Looking at it shows "Property of Dana". It goes home when a case starts, and its owner can call it back from their nameplate. Items stay clear of the station, printer tray and evidence spots, and are never mistaken for evidence (checked against the C11 weapon families) | C | S |
 | P28-11 | Custom text safety: single line, length caps, no control or markup characters, rate limit on edits. A "Show custom text" setting swaps everyone's text for the defaults on your screen; muting a player (P17-03) does it for that player. The host can reset a player's text from the player list. The word filter for public lobbies is P23-10 | C | S |
@@ -647,8 +647,9 @@ Added 2026-12-22 from Josh's reference, ReStory: Chill Electronics Repairs: simp
 | P29-10 ✅ | Records Archive: a wooden counter with crank wheels, shelves and boxes, and MISFILED / FILE FOUND stamps | C | S |
 | P29-11 ✅ | Results: The Daily Clue front page with a headline, the board as its picture, the truth, pen marks on the answer and a score box | C | S |
 | P29-12 ✅ | Spiral notebook, and a pink "While you were out" slip for phone tips | C | S |
+| P29-13 ✅ | Simpler corkboard: every pinned thing is one object (mug shot, baggie, print, polaroid, clipping, slip, map, quote) with a few big words; red, blue, green and white twine; no "?!", marks, stamps, name tapes or history | C | L |
 
-Not restyled yet: the investigation board close-up, results newspaper, notebook, phone and archive screens, and real scene photos for the Enhance minigame (art list B09).
+Not restyled yet: real scene photos for the Enhance minigame (art list B09).
 
 ## Phase 7: External playtest and tuning (runs after Phases 14 to 21 and 24 to 28)
 

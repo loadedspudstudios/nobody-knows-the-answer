@@ -27,8 +27,7 @@ Any time a player chooses between things, there are **2 or 3 options, never more
 | Wardrobe categories | Hat, Outfit, Accessory |
 | Items per wardrobe category | 3 each |
 | Tools per workstation | 3 per role |
-| String types | Supports, Contradicts, Linked |
-| Theory card status | Open, Supported, Disproven |
+| String types | Clashes, Linked, Backs it up (plain white twine means "not sure yet") |
 | Board zones | People, Evidence, Timeline |
 | Accusation fields | Who, How, Why |
 | Choices per accusation field | 3 (each case has 3 suspects, 3 methods, 3 motives) |
@@ -185,7 +184,7 @@ The board is the signature mechanic and the place the whole team physically gath
 
 1. Carry a sheet to the board. Press E: the camera moves to a board close-up and your sheet hovers under your cursor.
 2. Click to place, and a thumbtack is pushed in automatically with a satisfying "thunk". (Fetching tacks separately was cut for the slice to keep the pace up; the tack jar stays as a prop.)
-3. Click and drag from one pinned item's tack to another item to run string. On release, a 3-option pick chooses the string type. (Dragging the paper itself moves it.)
+3. Click and drag from one pinned item's tack to another item to run string. On release, plain white twine goes up at once; three balls of twine then offer a meaning (red, blue, green), or click away to leave it white. (Dragging the paper itself moves it.)
 4. Press N on a string or item to attach a sticky note (short typed text, max 60 chars).
 5. Drag pinned items to rearrange. Right-click to unpin (the item drops into your hands).
 
@@ -195,25 +194,30 @@ Multiple players can work on the board at the same time. Each player's cursor is
 
 The board is painted into three soft zones: **People** (left), **Evidence** (middle), **Timeline** (right, with a printed time ruler along the bottom that spans each case's time window (set per case in the case data)). Zones are a guide only; anything can go anywhere. Items pinned in the Timeline zone snap their bottom edge to the ruler if they carry a timestamp.
 
-### String types (3)
+### Pieces, not pages (P29-13)
 
-| String | Color | Meaning |
-|---|---|---|
-| Supports | Red | "This backs that up" |
-| Contradicts | Blue, zig-zag | "These can't both be true" |
-| Linked | White | "These are connected somehow" |
+Pinning a sheet turns it into one object that carries the point by itself: a mug shot, an evidence baggie, a fingerprint card, a polaroid, a torn newspaper article, a till slip, a map with a red X, a speech bubble with somebody's words, or the Lead's pink theory note. Each has a few big words (20 characters at most) and one short fact (26 at most). R still opens the full page. The target is Keep Talking and Nobody Explodes: you can say what you see in one breath.
 
-### Contradiction detection
+Nothing else goes on the cork: no badges, no stamps, no name tapes. The tack or sticky is in the colour of whoever put it there, and pointing at a thing shows its title and their name.
 
-Each case lists its **contradiction pairs** in the case data (host-only). When any string connects two items that form a pair, the string's tacks pop and glow yellow with a "?!" badge for everyone.
+### Twine (white, plus 3 colours)
 
-**Difficulty gating:** indicators are **on** for 1-star and 2-star cases and **off** for 3-star cases. Harder cases expect the team to spot inconsistencies themselves.
+| Twine | Meaning |
+|---|---|
+| White | Not sure yet (every new string starts here) |
+| Red, pulled tight | Clashes: "these can't both be true" |
+| Blue | Linked: "these are connected somehow" |
+| Green | Backs it up |
 
-The game never says who is lying. It only says "these two things don't fit". Red herrings are written so that some honest suspects also produce contradictions (for example, someone lying about an affair, not the crime).
+Twine runs behind the pieces, so it never crosses anybody's words, and is tied round the tack at each end.
+
+### Contradictions
+
+The board never tells anyone that two things don't fit (the "?!" was removed 2026-12-22, Josh). The team says so with red twine. Each case still lists its **contradiction pairs** and **key links** in the case data (host-only): pairs are for writing and checking cases, and key links are scored at the end. Red herrings are written so that some honest suspects also contradict something (for example, someone lying about an affair, not the crime).
 
 ### Theory cards
 
-The Lead Investigator writes theory cards at the island (tool 2): a title (pick a suspect + a free-text line). The card prints for free and gets pinned like anything else. Strings into the theory card count as supporting or contradicting it. The Lead sets its status with a rubber stamp: **Open**, **Supported**, **Disproven**.
+The Lead Investigator writes theory cards at the island (tool 2): a title (pick a suspect + a free-text line). The card prints for free and gets pinned like anything else. Strings into the theory card count as supporting or contradicting it. It has no status: the twine tied to it shows how it is doing.
 
 ### Persistence
 
@@ -413,6 +417,8 @@ After the slice the corkboard grows from three zones (People, Evidence, Timeline
 **Theory cards** are the Lead's unique tool: the Lead writes and pins them and stamps them **Open / Supported / Disproven** (built in Phase 4). Anyone can string evidence into a theory to support or contradict it, so deduction is collaborative rather than the Lead giving orders.
 
 ### 18.5 Evidence quality (Rule of Three safe)
+
+> **Needs a new plan before Phase 27.** Josh took the marks, stamps and "?!" off the board on 2026-12-22 (P29-13), so nothing below can lean on Verified / Doubtful / Disproven stamps any more. Red and green twine are what the team can still say about an item.
 
 The research design asks for five quality levels: Confirmed, Strong, Uncertain, Contradictory, Disproven. Players still choose from **three** stamps (Verified, Doubtful, Disproven, from Phase 15); the other levels come from where the item came from and from the board:
 

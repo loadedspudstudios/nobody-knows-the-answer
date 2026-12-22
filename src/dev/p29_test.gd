@@ -323,7 +323,6 @@ func shots2(prefix: String, snap: Callable) -> void:
 	var a := board._add_item(1, inv._sheet_data(inv._by_id["E03"], false), Vector2(-0.5, 0.2))
 	var b := board._add_item(1, inv._sheet_data(inv._by_id["E04"], false), Vector2(0.6, 0.2))
 	board.host_string(1, a, b, "supports")
-	board.host_mark(1, b, "verified")
 	board.host_post_note(1, "who owns a blue tarp?")
 	bui.call("open", board)
 	bui.set("_pan", Vector2(0.2, 0.05))
@@ -347,6 +346,74 @@ func shots2(prefix: String, snap: Callable) -> void:
 		await _wait(1.6)
 		await snap.call("%s_paper_%s.png" % [prefix, shot[0]])
 	(ui.get("_results") as Control).visible = false
+
+
+## P29-13: every pinned piece of every case on contact sheets, then a worked board from afar and close up.
+func board_shots(prefix: String, snap: Callable) -> void:
+	var d := _scene().get_node("Director") as Director
+	var inv := _scene().get_node("Investigation") as Investigation
+	var board := inv.board_node()
+	_me().request_release.rpc_id(1, Vector3(0, 0, -1), false)
+	d._t = {"panel": 0.2, "group": 0.2, "briefing": 0.5, "swap": 0.2, "investigation": 900.0, "results": 600.0}
+	d.request_propose("case_01")
+	while Session.state != Session.State.INVESTIGATION:
+		await _wait(0.1)
+	await _wait(0.5)
+	for cid: String in d._cases if OS.get_environment("PIECES") != "" else {}:
+		var sheet := Image.create(10 * 210, 4 * 240, false, Image.FORMAT_RGBA8)
+		sheet.fill(Color(0.76, 0.58, 0.38))
+		var n := 0
+		var all: Array = (d._cases[cid]["suspects"] as Array).map(func(x: Dictionary) -> Dictionary:
+			return {"title": x["name"], "kind": "mugshot", "mug": x["mug"], "pin": {"piece": "mug", "big": x["name"], "fact": x["id_tag"]}})
+		all.append_array((d._cases[cid]["evidence"] as Array).map(func(e: Dictionary) -> Dictionary: return inv._sheet_data(e, false)))
+		for data: Dictionary in all:
+			var img := (await BoardPiece.render(board, data)).get_image()
+			img.clear_mipmaps()
+			img.resize(210, 240, Image.INTERPOLATE_LANCZOS)
+			img.convert(Image.FORMAT_RGBA8)
+			sheet.blend_rect(img, Rect2i(0, 0, 210, 240), Vector2i(n % 10 * 210, n / 10 * 240))
+			n += 1
+		sheet.save_png("%s_pieces_%s.png" % [prefix, cid])
+	for s: Node in get_tree().get_nodes_in_group("sheets"):
+		s.queue_free()
+	var put := func(eid: String, at: Vector2) -> String: return board._add_item(1, inv._sheet_data(inv._by_id[eid], false), at)
+	var ids := {}
+	for i: int in 3:
+		var x: Dictionary = d._current["suspects"][i]
+		ids[x["id"]] = board._add_item(1, {"title": "SUSPECT: %s" % x["name"], "text": "", "kind": "mugshot", "eid": "", "stamp": "", "mug": x["mug"], "pin": {"piece": "mug", "big": x["name"], "fact": x["id_tag"]}}, Vector2(-4.3 + i * 0.85, 0.5))
+	for spot: Array in [["E03", -1.35, 0.5], ["E09", -0.45, 0.5], ["E08", 0.45, 0.5], ["E20", 1.3, 0.5], ["E04", 2.6, 0.2], ["E13", -3.45, -0.5], ["E11", 3.6, 0.2]]:
+		ids[spot[0]] = put.call(spot[0], Vector2(spot[1], spot[2]))
+	ids["how"] = put.call("E12", Vector2(0.0, -0.82))
+	ids["who"] = board._add_item(1, {"title": "THEORY", "text": "Marty came back with a dolly", "kind": "theory", "stamp": "", "eid": "", "role": ""}, Vector2(-1.11, -0.82))
+	for run: Array in [["E03", "E04", "contradicts"], ["E09", "how", "supports"], ["E09", "E08", "linked"], ["S3", "E03", "plain"], ["who", "E09", "supports"], ["E11", "E09", "linked"]]:
+		board.host_string(1, ids[run[0]], ids[run[1]], run[2])
+	board.host_note(1, ids["E20"], Vector2.ZERO, "made from WHAT?")
+	board.host_note(1, "", Vector2(0.95, -0.15), "who owns a blue tarp?")
+	var k := 0
+	for iid: String in board.items.keys() + board.notes.keys():  # as if four people had been at it
+		var it: Dictionary = board.items.get(iid, board.notes.get(iid, {}))
+		it["c"] = k % 4
+		it["nm"] = ["Josh", "Bob", "Cat", "Dan"][k % 4]
+		k += 1
+	board._rebuild()
+	await _wait(2.0)
+	var bui := _scene().get_node("BoardUI")
+	bui.call("open", board)
+	for view: Array in [["all", 0.0, 0.0, 4.4], ["work", 0.0, -0.1, 2.25], ["people", -3.4, -0.1, 2.25], ["near", 0.1, 0.3, 1.3], ["time", 3.2, -0.1, 2.25]]:
+		bui.set("_pan", Vector2(view[1], view[2]))
+		bui.set("_dist", view[3])
+		bui.call("_update_camera")
+		await _wait(0.4)
+		await snap.call("%s_board_%s.png" % [prefix, view[0]])
+	(bui.get("_radial") as Control).position = get_viewport().get_visible_rect().size * Vector2(0.5, 0.45)
+	(bui.get("_radial") as Control).visible = true
+	await _wait(0.2)
+	await snap.call(prefix + "_board_twine.png")
+	bui.call("_close_overlays")
+	bui.call("close")
+	_look(Vector3(-2.0, 0.05, -2.6), board.to_world(Vector2(0, 0)))
+	await _wait(0.6)
+	await snap.call(prefix + "_board_room.png")
 
 
 ## Made-up results for every case: cracked with a gold badge, baffled, and timed out.

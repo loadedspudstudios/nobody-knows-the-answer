@@ -94,6 +94,8 @@ The Dale & Dawson point that matters most: players remember **the experience the
 
 ### R2. The Investigation Board is a real gameplay system (Phase 15)
 
+_Since 2026-12-22 (P29-13) the "?!", marks, stamps and name tags described here are off the board again: Josh found it too complicated._
+
 Already built in Phase 4: physical pinning with auto-tack, drag to rearrange, string with 3 types (Supports, Contradicts, Linked), sticky notes, zones (People, Evidence, Timeline), Lead theory stamps, host-only "?!" contradiction glow, key-link scoring, snapshot.
 
 **What we add.**

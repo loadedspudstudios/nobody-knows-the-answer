@@ -27,6 +27,7 @@ def archive_shelf(date):  # "14 Oct" -> 0 (Jan-Apr, bottom), 1 (May-Aug, middle)
     if len(parts) != 2 or not parts[0].isdigit() or not 1 <= int(parts[0]) <= 31 or parts[1] not in MONTHS: return -1
     return MONTHS.index(parts[1]) // 4
 # P14-05: who holds which roles at each party size (must match Roles.slots_for in src/case/roles.gd)
+PIECES = ["quote", "bag", "print", "photo", "news", "slip", "map"]
 PARTY_SLOTS = {2: [("lead", "field"), ("forensic", "intel")], 3: [("lead", "field"), ("forensic",), ("intel",)], 4: [("lead",), ("forensic",), ("intel",), ("field",)]}
 def ev_role(c, eid): return next((e["role"] for e in c["evidence"] if e["id"] == eid), None)
 errs = []
@@ -43,6 +44,15 @@ for f in sorted(glob.glob(os.path.join(src,"case_*.json"))):
         if x.get("action") == "hotspot":
             for i, o in enumerate(x["options"]):
                 if not (isinstance(o.get("at"), list) and len(o["at"]) == 3): errs.append(f"{cid}: {x['id']} option {i} needs at [x,y,z] on {m}")
+    # P29-13: what each item says once it is pinned: one object, a few big words and one short fact
+    for e in c["evidence"]:
+        pin = e.get("pin", {})
+        if pin.get("piece") not in PIECES: errs.append(f"{cid}: {e['id']} pin.piece must be one of {PIECES}")
+        if not 1 <= len(pin.get("big", "")) <= 20: errs.append(f"{cid}: {e['id']} pin.big must be 1-20 characters")
+        if not 1 <= len(pin.get("fact", "")) <= 26: errs.append(f"{cid}: {e['id']} pin.fact must be 1-26 characters")
+        if pin.get("piece") in ("bag", "photo") and not os.path.exists(os.path.join(MODELS, pin.get("prop", "") + ".glb")): errs.append(f"{cid}: {e['id']} pin.prop has no model {pin.get('prop')}")
+    for x in c["suspects"]:
+        if set(x.get("mug", {})) != {"skin", "hair", "hair_color", "hat", "face", "glasses", "top"}: errs.append(f"{cid}: suspect {x['id']} needs a mug (the face on their mugshot)")
     if len(ids) != len(c["evidence"]): errs.append(f"{cid}: duplicate evidence ids")
     s = c["solution"]
     if s["who"] not in {x["id"] for x in c["suspects"]}: errs.append(f"{cid}: bad who")

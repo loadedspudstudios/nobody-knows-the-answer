@@ -137,6 +137,18 @@ func _set_modal(on: bool) -> void:
 
 
 var _toast_tween: Tween
+var _clear: bool = false
+
+
+## P29-13: at the board only the clock stays, in the corner.
+func clear_view(on: bool) -> void:
+	_clear = on
+	UiKit.place(_timer, Vector2(1, 0) if on else Vector2(0.5, 0), Vector2(-416, 10) if on else Vector2(-400, 44), Vector2(400, 40) if on else Vector2(800, 80))
+	_timer.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT if on else HORIZONTAL_ALIGNMENT_CENTER
+	if on:
+		_toast.modulate.a = 0.0
+		if _toast_tween:
+			_toast_tween.kill()
 
 
 func show_toast(text: String) -> void:
@@ -497,7 +509,7 @@ func _process(_delta: float) -> void:
 			_timer.text += "\nSwap roles: look at a teammate, press [F] (%ds)" % ((_swap_end_ms - Time.get_ticks_msec()) / 1000)
 	else:
 		_timer.text = ""
-	if Session.state == Session.State.INVESTIGATION and _paper_text != "":
+	if Session.state == Session.State.INVESTIGATION and _paper_text != "" and not _clear:
 		_timer.text += "\n" + _paper_text
 	if _final_end_ms > 0:
 		var secs := maxf(0.0, (_final_end_ms - Time.get_ticks_msec()) / 1000.0)

@@ -1,20 +1,14 @@
 class_name BoardDressing
 extends Node3D
 ## P6-13: dressing around the Investigation Board, from art/reference_art/Nobody Knows_ CorkboardConcept.png.
-## Pure set dressing: nothing here is pickable or replicated, and it only ever shows public data (the case
-## number and title from the public briefing). Everything on the cork sits between the cork face and the pin
-## layer, so pinned sheets, notes and string always draw on top of it.
-##   - tilted paper header cards get a red tack each
-##   - a "CASE #___" sticky in the top-right corner that follows the current case
-##   - a pinned city map with a red X, a "MOTIVE?" sticky, a "WHO? HOW? WHY?" theory card, stray tacks
+## Pure set dressing: nothing here is pickable or replicated.
+##   - the paper header cards get a red tack each. P29-13: nothing else is on the cork, so whatever you see
+##     there was pinned by somebody on the team
 ##   - a marker tray along the bottom of the frame (markers, eraser, tack tin)
 ##   - a credenza at the board's west end: folder stack, red LED desk clock (case timer), mug, magnifier, pen cup
 
 const CORK_Z: float = InvestigationBoard.DEPTH / 2  # cork front face, in board space
-const DECOR_Z: float = CORK_Z + 0.0015  # pins start at CORK_Z + 0.004
-const TACK_COLORS: Array[String] = ["red", "blue", "mustard", "mint", "coral"]
 
-var _case_label: Label3D
 var _clock_label: Label3D
 var _clock_end_ms: int = 0
 
@@ -28,21 +22,10 @@ static func build(board: Node3D, director: Director, credenza_at: Vector3, crede
 	d._marker_tray()
 	d._credenza(board, credenza_at, credenza_yaw)
 	if director:
-		director.briefing_started.connect(func(b: Dictionary, _s: float, _w: float) -> void:
-			d.set_case(str(b.get("number", "")), str(b.get("title", ""))))
-		director.returned_to_lobby.connect(func() -> void: d.set_case("", ""))
 		director.investigation_started.connect(func(seconds: float) -> void:
 			d._clock_end_ms = Time.get_ticks_msec() + int(seconds * 1000))
 		director.results_shown.connect(func(_r: Dictionary) -> void: d._clock_end_ms = 0)
-	d.set_case("", "")
 	return d
-
-
-func set_case(number: String, title: String) -> void:
-	if number.is_empty():
-		_case_label.text = "CASE #???\npick a folder"
-	else:
-		_case_label.text = "CASE #%s\n%s" % [number, _short(title, 18)]
 
 
 func _process(_delta: float) -> void:
@@ -61,73 +44,8 @@ func _dress_cork(board: Node3D) -> void:
 		var h := board.get_node_or_null("Header%d" % i) as Node3D
 		if h:
 			var t := _tack("red")
-			t.position = h.position + Vector3(0, 0.08, 0.012)
+			t.position = h.position + Vector3(-0.69, 0.05, 0.012)
 			add_child(t)
-	var hw := InvestigationBoard.W / 2
-	var hh := InvestigationBoard.H / 2
-	# Case-number sticky, top-right corner (the Timeline zone's top, above the ruler's reach).
-	var case_note := _sticky(Vector2(0.52, 0.36), "mustard", Vector2(hw - 0.36, hh - 0.27), -0.05)
-	_case_label = _text(case_note, "", 38, Color(0.15, 0.12, 0.1))
-	# City map with a red X, top-left corner.
-	var map := Toon.model("PROP_CityMap", 0.0)
-	map.rotation.z = 0.04  # the glb already faces +Z, origin on its bottom edge
-	map.scale.z = 0.25  # paper-thin, so pinned sheets always sit in front of it
-	map.position = Vector3(-hw + 0.38, hh - 0.47, CORK_Z + 0.001)
-	add_child(map)
-	_pin(Vector3(-hw + 0.38, hh - 0.08, 0), "blue")
-	# A question sticky between the PEOPLE and EVIDENCE headers, the win rule between EVIDENCE and TIMELINE.
-	var motive := _sticky(Vector2(0.4, 0.3), "mustard", Vector2(-1.67, hh - 0.22), 0.08)
-	_text(motive, "MOTIVE?", 44, Color(0.15, 0.12, 0.1))
-	var theory := _sticky(Vector2(0.72, 0.32), "offwhite", Vector2(1.67, hh - 0.22), -0.03)
-	_text(theory, "THEORY:\nWHO? HOW? WHY?", 38, Palette.COLORS["red"])
-	# Stray tacks around the edges, as if old cases were pinned and pulled.
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 7
-	for i: int in 12:
-		var along := rng.randf_range(-hw + 0.15, hw - 0.15)
-		var y := (hh - 0.06) if i % 2 == 0 else (-hh + 0.06)
-		if i % 4 == 3:
-			y = rng.randf_range(-0.6, 0.4)
-			along = (-hw + 0.06) if i % 8 == 3 else (hw - 0.06)
-		_pin(Vector3(along, y, 0), TACK_COLORS[i % TACK_COLORS.size()])
-
-
-func _sticky(size: Vector2, color: String, at: Vector2, tilt: float) -> Node3D:
-	var root := Node3D.new()
-	root.position = Vector3(at.x, at.y, DECOR_Z)
-	root.rotation.z = tilt
-	add_child(root)
-	var m := MeshInstance3D.new()
-	var bm := BoxMesh.new()
-	bm.size = Vector3(size.x, size.y, 0.002)
-	m.mesh = bm
-	m.material_override = Palette.mat(color)
-	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	root.add_child(m)
-	var t := _tack("red")
-	t.position = Vector3(0, size.y / 2 - 0.035, 0.002)
-	root.add_child(t)
-	return root
-
-
-func _text(parent: Node3D, text: String, size: int, color: Color) -> Label3D:
-	var l := Label3D.new()
-	l.text = text
-	l.font = Fonts.hand()  # P29-09
-	l.font_size = int(size * 1.15)
-	l.pixel_size = 0.0022
-	l.modulate = color
-	l.outline_size = 0
-	l.position = Vector3(0, -0.02, 0.0025)
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	parent.add_child(l)
-	return l
-
-
-func _pin(at: Vector3, color: String) -> void:
-	var t := _tack(color)
-	t.position = Vector3(at.x, at.y, DECOR_Z + 0.002)
-	add_child(t)
 
 
 func _tack(color: String) -> Node3D:
@@ -244,7 +162,3 @@ func _credenza(board: Node3D, at: Vector3, yaw: float) -> void:
 	var pens := Toon.model("PROP_PenCup", 0.008)
 	pens.position = Vector3(0.62, top, -0.12)
 	root.add_child(pens)
-
-
-static func _short(s: String, n: int) -> String:
-	return s if s.length() <= n else s.substr(0, n - 1) + "…"
