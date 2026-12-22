@@ -3,7 +3,7 @@ extends CharacterBody3D
 ## P1-05/06/07/08/09/10: first-person office worker (Josh switched Q3 to first person on 2026-12-17).
 ## Your own body is hidden from your own camera (render layer 20) but still casts a shadow;
 ## everyone else sees your full character, with head pitch replicated.
-## Movement is owned by the player's own peer (smooth on every connection);
+## Movement is owned by the player's own peer (smooth on every connection); everyone else sees it through NetSmooth;
 ## every interaction is a request to the host, which validates and applies it.
 
 signal prompt_changed(text: String)
@@ -23,7 +23,14 @@ const SELF_LAYER: int = 1 << 19  # render layer 20: own body, hidden from own ca
 ## Replicated from the owning peer (see scenes/player/player.tscn).
 @export var anim_speed: float = 0.0
 @export var sitting: bool = false
-@export var look_pitch: float = 0.0
+## P16-09: where we are, which way we face and how far we look up or down, with our clock (NetSmooth.pack).
+@export var net_state: PackedInt32Array = PackedInt32Array():
+	set(v):
+		net_state = v
+		if v.size() == 8 and is_inside_tree() and not is_multiplayer_authority():
+			_seen.push(v, 0, v[7] / 10000.0)
+var look_pitch: float = 0.0
+var _seen: NetSmooth = NetSmooth.new()
 
 var peer_id: int = 1
 var hold_point: Marker3D
@@ -150,7 +157,7 @@ func is_local() -> bool:
 
 func is_holding() -> bool:
 	for n: Node in get_tree().get_nodes_in_group("props"):
-		if (n as Prop).holder_id == peer_id:
+		if (n as Prop).in_hand_of(peer_id):
 			return true
 	return false
 
@@ -238,14 +245,14 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact"):
 		_try_interact()
 	elif event.is_action_pressed("throw") and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		request_release.rpc_id(1, aim_direction(), true)
+		ask_release(aim_direction(), true)
 	elif event.is_action_pressed("drop"):
 		# Q puts the item down where you're looking (desk, floor, island); in mid-air it just drops.
 		var hit := _raycast(INTERACT_RANGE + 0.4)
 		if not hit.is_empty() and (hit["normal"] as Vector3).y > 0.6:
-			request_place.rpc_id(1, hit["position"], hit["normal"])
+			ask_place(hit["position"], hit["normal"])
 		else:
-			request_release.rpc_id(1, aim_direction(), false)
+			ask_release(aim_direction(), false)
 	elif event.is_action_pressed("special"):
 		if seat != null:
 			seat.request_spin.rpc_id(1)
@@ -273,7 +280,36 @@ func _try_interact() -> void:
 	elif perch != null and is_instance_valid(perch) and (_focus == null or _focus == perch.get_parent()):
 		request_interact.rpc_id(1, perch.get_parent().get_path())  # P13-04: climb down the ladder
 	elif _focus != null:
-		request_interact.rpc_id(1, _focus.get_path())
+		ask_interact(_focus)
+
+
+## P16-09: ask the host, and show the likely answer on our own screen at once instead of a round trip later.
+func ask_interact(target: Node) -> void:
+	var p := target as Prop
+	if p and not ghost and seat == null and not is_holding():
+		p.guess_grab()
+	request_interact.rpc_id(1, target.get_path())
+
+
+func ask_release(direction: Vector3, throw: bool) -> void:
+	var p := _in_hand()
+	if p:
+		p.guess_release(direction + Vector3.UP * (0.15 if throw else 0.0), THROW_STRENGTH if throw else DROP_STRENGTH)
+	request_release.rpc_id(1, direction, throw)
+
+
+func ask_place(point: Vector3, normal: Vector3) -> void:
+	var p := _in_hand()
+	if p:
+		p.guess_place(point, normal, rotation.y)
+	request_place.rpc_id(1, point, normal)
+
+
+func _in_hand() -> Prop:
+	for n: Node in get_tree().get_nodes_in_group("props"):
+		if (n as Prop).in_hand_of(peer_id):
+			return n as Prop
+	return null
 
 
 func _ghost_target() -> Node:
@@ -327,6 +363,11 @@ func _update_focus() -> void:
 
 # --- host-validated requests -------------------------------------------------
 
+## The last place we heard they were. What we draw runs a little behind it, and rules about reach shouldn't.
+func newest_position() -> Vector3:
+	return global_position if is_local() or _seen.is_empty() else _seen.newest()[NetSmooth.POS] as Vector3
+
+
 func _sender_ok() -> bool:
 	return multiplayer.is_server() and multiplayer.get_remote_sender_id() in [peer_id, 0]
 
@@ -338,7 +379,7 @@ func request_interact(target_path: NodePath) -> void:
 	var target := get_node_or_null(target_path)
 	if target == null or not target.has_method("host_interact"):
 		return
-	if (target as Node3D).global_position.distance_to(global_position) > INTERACT_RANGE + 1.0:
+	if (target as Node3D).global_position.distance_to(newest_position()) > INTERACT_RANGE + 1.0:
 		return  # too far, ignore (client lag tolerance included)
 	target.call("host_interact", self)
 
@@ -356,7 +397,7 @@ func request_release(direction: Vector3, throw: bool) -> void:
 
 @rpc("any_peer", "call_local", "reliable")
 func request_place(point: Vector3, normal: Vector3) -> void:
-	if not _sender_ok() or point.distance_to(global_position + Vector3.UP * EYE_HEIGHT) > INTERACT_RANGE + 1.2:
+	if not _sender_ok() or point.distance_to(newest_position() + Vector3.UP * EYE_HEIGHT) > INTERACT_RANGE + 1.2:
 		return
 	for n: Node in get_tree().get_nodes_in_group("props"):
 		var p := n as Prop
@@ -450,7 +491,18 @@ func _physics_process(delta: float) -> void:
 	if is_local():
 		_local_move(delta)
 		_update_focus()
+		net_state = NetSmooth.pack(position, Vector3(0, rotation.y, 0), [roundi(look_pitch * 10000.0)])
 	_animate(delta)
+
+
+func _process(_delta: float) -> void:
+	if is_local():
+		return
+	var s := _seen.sample()
+	if not s.is_empty():
+		position = s[NetSmooth.POS]
+		rotation = (s[NetSmooth.ROT] as Quaternion).get_euler()
+		look_pitch = s[NetSmooth.EXTRA]
 
 
 func _local_move(delta: float) -> void:

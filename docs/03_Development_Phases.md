@@ -387,6 +387,7 @@ From research R6 and Scam Line's Steam Deck disconnect reviews. Everything here 
 | P16-06 ✅ | Smoother joins: joining during vote, reveal or results waits in the office instead of popping in mid-animation; mid-case joiners stay office ghosts | C | S |
 | P16-07 ✅ | Network soak autotest: forced disconnect + rejoin mid-case, host crash + resume, 3 cases back to back, 150 ms + 5% loss; checks privacy (a rejoiner gets only their role's data) | C | M |
 | P16-08 | Playtest: pull a network cable mid-case on purpose | J | S |
+| P16-09 ✅ | Smooth objects over the network: other players, carried and thrown items, racing chairs, office characters and board cards move steadily on every screen; your own grabs, throws, put-downs and card drags show at once. Measured by `python3 tools/net_smooth.py` | C | M |
 
 **Built (P16-01 to P16-07).** The exit test runs as `python3 tools/net_soak.py`. Choices worth knowing:
 - The host checks a player's id, version and password during the connection handshake, so nobody receives game data before being let in. Player ids are never shown or sent to other players.
@@ -394,6 +395,12 @@ From research R6 and Scam Line's Steam Deck disconnect reviews. Everything here 
 - Pausing stops only the case clock; people can keep working. It restarts by itself when everyone is back.
 - A role can be handed over once its 3 minutes are up, or right away after a kick. If the original player turns up later, they are an office ghost until the lobby.
 - A resumed case keeps its clock stopped until the whole team is back, or until the host starts it.
+
+**Built (P16-09).** How movement travels now (`src/net/net_smooth.gd`):
+- Updates carry the sender's clock and are played back 0.07 to 0.17 s late, depending on the line, so there is always a next one to glide to.
+- Something in a hand is never sent. It follows the holder's hand on every screen.
+- Your own grab, throw or put-down shows at once as a guess, and the host's answer takes over. If somebody else was faster, the thing goes to them.
+- The host still decides everything, and checks reach against the newest position it has, not the smoothed one.
 
 ### Phase 17: Voice, comms and settings you can rely on
 

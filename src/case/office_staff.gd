@@ -26,7 +26,7 @@ const COFFEE_BOOST: float = 2.2
 const SHEET_AGE_S: float = 40.0  # paper left on the floor this long gets tidied
 const PUDDLE_AGE_S: float = 25.0
 const WANDER_GAP: Vector2 = Vector2(18.0, 40.0)
-const SEND_MS: int = 100
+const SEND_MS: int = 50
 const CELL: float = 0.25
 const ENVELOPE_AT: Vector3 = Vector3(-0.18, 1.11, 0.22)  # on the front desk's ledge
 
@@ -86,7 +86,7 @@ func _ready() -> void:
 		if multiplayer.is_server() and peer != 1:
 			for id: String in npcs:
 				var n: OfficeNpc = npcs[id]
-				_c_stand.rpc_id(peer, id, Vector3(n.target_pos.x, n.target_yaw, n.target_pos.z)))
+				_c_stand.rpc_id(peer, id, NetSmooth.pack(n.target_pos, Vector3(0, n.target_yaw, 0))))
 
 
 ## Called by the office once its furniture stands (same order on every peer).
@@ -511,7 +511,7 @@ func _hold_carried() -> void:
 		_carried = null  # a player took it off him
 		return
 	var n: OfficeNpc = npcs["janitor"]
-	_carried.global_transform = Transform3D(Basis(Vector3.UP, n.target_yaw), n.target_pos + Vector3(0, 1.15, 0) + Vector3.FORWARD.rotated(Vector3.UP, n.target_yaw) * 0.35)
+	_carried.global_transform = Transform3D(Basis(Vector3.UP, n.rotation.y), n.position + Vector3(0, 1.15, 0) + Vector3.FORWARD.rotated(Vector3.UP, n.rotation.y) * 0.35)
 
 
 func _drop_carried() -> void:
@@ -532,28 +532,27 @@ func _send(now: int) -> void:
 		if _sent.get(id, Vector3.INF) != at:
 			_sent[id] = at
 			_still[id] = false
-			_c_pose.rpc(id, at)
+			_c_pose.rpc(id, NetSmooth.pack(n.target_pos, Vector3(0, n.target_yaw, 0)))
 		elif not _still.get(id, true):
 			_still[id] = true
-			_c_stand.rpc(id, at)
+			_c_stand.rpc(id, NetSmooth.pack(n.target_pos, Vector3(0, n.target_yaw, 0)))
 
 
-## at: x, yaw, z.
+## at: NetSmooth.pack (P16-09).
 @rpc("authority", "call_remote", "unreliable_ordered")
-func _c_pose(id: String, at: Vector3) -> void:
+func _c_pose(id: String, at: PackedInt32Array) -> void:
 	_set_pose(id, at)
 
 
 ## Where a walk ended. A lost packet mustn't leave someone standing a step off, so this one is reliable.
 @rpc("authority", "call_remote", "reliable")
-func _c_stand(id: String, at: Vector3) -> void:
+func _c_stand(id: String, at: PackedInt32Array) -> void:
 	_set_pose(id, at)
 
 
-func _set_pose(id: String, at: Vector3) -> void:
+func _set_pose(id: String, at: PackedInt32Array) -> void:
 	if npcs.has(id):
-		(npcs[id] as OfficeNpc).target_pos = Vector3(at.x, 0, at.z)
-		(npcs[id] as OfficeNpc).target_yaw = at.y
+		(npcs[id] as OfficeNpc).hear(at)
 
 
 func host_sync_to(peer: int) -> void:

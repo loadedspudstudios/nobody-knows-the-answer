@@ -7,7 +7,6 @@ const PAN_Y: float = 0.45
 const ZOOM_MIN: float = 1.3
 const ZOOM_MAX: float = 4.4
 const CURSOR_HZ: float = 12.0
-const MOVE_HZ: float = 15.0
 const TACK_GRAB: float = 0.07
 
 var board: InvestigationBoard = null
@@ -19,7 +18,6 @@ var _drag_item: String = ""
 var _drag_offset: Vector2 = Vector2.ZERO
 var _drag_from_tack: String = ""
 var _send_cursor_t: float = 0.0
-var _send_move_t: float = 0.0
 var _keys: KeyStrip
 var _status: Label  # P29-09: a paper label that follows the mouse
 var _status_tag: PanelContainer
@@ -128,6 +126,9 @@ func open(b: InvestigationBoard) -> void:
 
 
 func close() -> void:
+	if board and is_instance_valid(board):
+		board.let_go()
+	_drag_item = ""
 	if not visible:
 		return
 	visible = false
@@ -278,7 +279,7 @@ func _left_down(bp: Vector2) -> void:
 
 func _left_up(bp: Vector2, screen: Vector2) -> void:
 	if _drag_item != "":
-		board.request_move.rpc_id(1, _drag_item, bp + _drag_offset, true)
+		board.drop_here(_drag_item, bp + _drag_offset)
 		_drag_item = ""
 		return
 	if _drag_from_tack != "":
@@ -372,10 +373,7 @@ func _process(delta: float) -> void:
 		_send_cursor_t = 0.0
 		_send_cursor(_hover_point != null)
 	if _drag_item != "" and _hover_point != null:
-		_send_move_t += delta
-		if _send_move_t >= 1.0 / MOVE_HZ:
-			_send_move_t = 0.0
-			board.request_move.rpc_id(1, _drag_item, (_hover_point as Vector2) + _drag_offset, false)
+		board.drag_here(_drag_item, (_hover_point as Vector2) + _drag_offset)
 	if _drag_from_tack != "" and board.items.has(_drag_from_tack):
 		_line.clear_points()
 		_line.add_point(_screen(board.tack_point(_drag_from_tack)))

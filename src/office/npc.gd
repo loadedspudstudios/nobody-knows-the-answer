@@ -9,7 +9,7 @@ const WALK_SPEED: float = 1.5  # the Walk clip's natural pace is faster; they st
 var id: String = ""
 var title: String = ""
 var carrying: bool = false
-var target_pos: Vector3 = Vector3.ZERO  # what the host said last; clients glide there
+var target_pos: Vector3 = Vector3.ZERO  # where the host has them now
 var target_yaw: float = 0.0
 var speed: float = 0.0
 var _anim: AnimationPlayer
@@ -18,6 +18,7 @@ var _bones: Dictionary = {}
 var _rest: Dictionary = {}
 var _bubble: Label3D
 var _last: Vector3 = Vector3.ZERO
+var _seen: NetSmooth = NetSmooth.new(true, OfficeStaff.SEND_MS)  # P16-09: clients play the walk back from here
 
 
 static func make(who: String, info: Dictionary) -> OfficeNpc:
@@ -107,10 +108,20 @@ func bubble_text() -> String:
 	return _bubble.text if _bubble and is_instance_valid(_bubble) else ""
 
 
+## Client: news from the host.
+func hear(state: PackedInt32Array) -> void:
+	_seen.push(state)
+	target_pos = _seen.newest()[NetSmooth.POS]
+	target_yaw = (_seen.newest()[NetSmooth.ROT] as Quaternion).get_euler().y
+
+
 func _process(delta: float) -> void:
 	# Never further behind than half a second; a long jump (joining, a reset) is taken at once.
 	var gap := position.distance_to(target_pos)
-	position = target_pos if gap > 3.0 else position.lerp(target_pos, 1.0 - exp(-12.0 * delta))
+	if _seen.is_empty():
+		position = target_pos if gap > 3.0 else position.lerp(target_pos, 1.0 - exp(-12.0 * delta))
+	else:
+		position = _seen.sample()[NetSmooth.POS]
 	rotation.y = lerp_angle(rotation.y, target_yaw, 1.0 - exp(-10.0 * delta))
 	speed = lerpf(speed, (position - _last).length() / maxf(delta, 0.001), 0.25)
 	_last = position
