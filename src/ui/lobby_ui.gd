@@ -7,9 +7,8 @@ var _toast: Label
 var _banner: PanelContainer
 var _banner_text: Label
 var _timer: Label
-var _folder: PanelContainer
-var _briefing: PanelContainer
-var _briefing_text: Label
+var _folder: CaseFile  # P29-02: the folder in the lobby, and the open case file during a case (G)
+var _briefing: CaseFile  # the same file, held at the side while everybody still walks around
 var _results: PanelContainer
 var _wardrobe: WardrobeUI
 var _reveal: RevealSequence
@@ -56,31 +55,28 @@ func _ready() -> void:
 	_banner_text = UiKit.label("", 20, UiKit.INK, _banner)
 	_banner_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
+	# P29-03: a computer fills the view, so FINAL ANSWER? sits above it (toasts turn into desktop balloons).
+	var over := CanvasLayer.new()
+	over.layer = 8
+	add_child(over)
+	var above := Control.new()
+	above.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	above.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	over.add_child(above)
 	_toast = UiKit.outlined("", 22, _root)
+	_toast.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	UiKit.place(_toast, Vector2(0.5, 1), Vector2(-420, -175), Vector2(840, 100))
 	_toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
-	_briefing = UiKit.panel()
-	_briefing.set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE)
-	_briefing.offset_left = -390
-	_briefing.offset_top = 90
-	_briefing.offset_bottom = -60
-	_briefing.offset_right = -16
+	_briefing = CaseFile.new()
 	_briefing.visible = false
-	_briefing.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.add_child(_briefing)
-	var scroll := ScrollContainer.new()
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_briefing.add_child(scroll)
-	_briefing_text = UiKit.label("", 15, UiKit.INK, scroll)
-	_briefing_text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-
-	_folder = UiKit.panel()
-	_folder.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	_folder.position = Vector2(-300, -220)
-	_folder.custom_minimum_size = Vector2(600, 0)
+	UiKit.fit(_briefing, CaseFile.DESIGN, 0.78, Vector2(0.995, 0.97))
+	_folder = CaseFile.new()
 	_folder.visible = false
 	_root.add_child(_folder)
+	UiKit.fit(_folder, CaseFile.DESIGN, 0.94)
+	_folder.closed.connect(close_folder)
 
 	_results = UiKit.panel(UiKit.PAPER, UiKit.INK, 8)
 	_results.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -99,14 +95,15 @@ func _ready() -> void:
 
 	_final_banner = UiKit.panel(Color(0.85, 0.15, 0.15), Color.BLACK, 6)
 	_final_banner.visible = false
-	_root.add_child(_final_banner)
+	_final_banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	above.add_child(_final_banner)
 	UiKit.place(_final_banner, Vector2(0.5, 0.5), Vector2(-360, -200), Vector2(720, 120))
 	_final_text = UiKit.outlined("", 40, _final_banner)
 	_final_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_printer_label = UiKit.outlined("", 18, _root)
 	UiKit.place(_printer_label, Vector2(1, 0), Vector2(-360, 44), Vector2(344, 30))
 	_printer_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	_reader = UiKit.panel()
+	_reader = UiKit.panel(PaperKit.PAPER, PaperKit.PAPER_EDGE, 2)
 	_reader.visible = false
 	_root.add_child(_reader)
 	UiKit.place(_reader, Vector2(0.5, 0.5), Vector2(-230, -330), Vector2(460, 660))
@@ -128,6 +125,7 @@ func _ready() -> void:
 	d.results_shown.connect(_on_results)
 	d.returned_to_lobby.connect(_on_lobby)
 	d.clock_synced.connect(_on_clock)
+	d.case_file_synced.connect(func(b: Dictionary) -> void: _briefing_data = b)
 	d.resume_offered.connect(_on_resume_offer)
 
 
@@ -148,6 +146,7 @@ var _toast_tween: Tween
 
 func show_toast(text: String) -> void:
 	_toast.text = text
+	get_tree().call_group("retro_screens", &"balloon", text)  # P29-03
 	_toast.modulate.a = 1.0
 	if _toast_tween:
 		_toast_tween.kill()  # an older toast's fade must not cut this one short
@@ -162,23 +161,45 @@ func open_folder(s: Dictionary) -> void:
 	if s.is_empty() or _modal:
 		return
 	_folder_case = s["id"]
-	for c: Node in _folder.get_children():
-		c.queue_free()
-	var box := UiKit.vbox(_folder, 10)
-	UiKit.label("CASE FILE #%s" % s["number"], 18, UiKit.INK, box)
-	UiKit.label(str(s["title"]), 34, UiKit.INK, box)
-	UiKit.label("%s   ·   %s   ·   about %d min" % [CaseLibrary.stars(int(s["difficulty"])), s["type"], int(s["est_minutes"])], 18, UiKit.INK, box)
-	UiKit.label("Suspects: %d" % int(s["suspects"]), 18, UiKit.INK, box)
+	var open_to_us: bool = _director().is_unlocked(s)
+	_folder.set_up("CASE #%s" % s["number"])
+	var cover := _folder.add_page(str(s["title"]), "Case file #%s" % s["number"])
+	var facts := UiKit.vbox(cover, 8)  # clear of the photo
+	facts.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	facts.custom_minimum_size.x = 268
+	PaperKit.write(CaseLibrary.stars(int(s["difficulty"])), 30, facts, false, Color(0.80, 0.55, 0.12))
+	PaperKit.field("Type", str(s["type"]), facts, 22)
+	PaperKit.field("Takes about", "%d minutes" % int(s["est_minutes"]), facts, 22)
 	if str(s["special"]) != "" and str(s["special"]) != "none":
-		UiKit.label("Special condition: %s" % s["special"], 18, UiKit.INK, box)
-	var buttons := UiKit.hbox(box, 12)
+		PaperKit.field("Special condition", str(s["special"]), facts, 22)
+	var sheet := cover.get_parent() as Control
+	PaperKit.photo(sheet, Vector2(316, 152), Vector2(158, 176), 4.0, null, "photo", "the scene")
+	PaperKit.tape(sheet, Vector2(352, 142), 84, -4)
+	if not open_to_us:
+		PaperKit.stamp(sheet, Vector2(130, 430), "LOCKED", -9)
+		PaperKit.write("The agency needs %d reputation for this one." % int(s["unlock"]), 20, cover, false, PaperKit.STAMP_RED).custom_minimum_size.x = 250
+	var people := _folder.add_page("Persons of interest", "Case file #%s" % s["number"])
+	var row := Control.new()
+	row.custom_minimum_size = Vector2(430, 230)
+	people.add_child(row)
+	var n := mini(3, int(s["suspects"]))
+	for i: int in n:
+		PaperKit.photo(row, Vector2(4 + i * 142, 22 + (i % 2) * 14), Vector2(132, 164), [-3.0, 2.0, -1.5][i], null, "mugshot", "No. %d" % (i + 1))
+		PaperKit.tape(row, Vector2(36 + i * 142, 12 + (i % 2) * 14), 66, [4, -5, 3][i])
+	PaperKit.write("%d suspects. Names are handed out when the team takes the case." % int(s["suspects"]), 24, people)
 	# Rule of Three: Propose / Close (or just Close when locked).
-	if _director().is_unlocked(s):
-		UiKit.button("Propose to the team", _propose, buttons)
-	else:
-		UiKit.label("LOCKED: the agency needs %d reputation." % int(s["unlock"]), 18, Palette.COLORS["coral"], box)
-	UiKit.button("Close", close_folder, buttons)
+	if open_to_us:
+		_folder.add_action("Propose to the team", _propose)
+	_folder.add_action("Close", close_folder, false)
+	_folder.show_page(0)
+	_open_file()
+
+
+func _open_file() -> void:
 	_folder.visible = true
+	Sfx.play_ui(get_tree(), "paper", -6.0)
+	_folder.modulate.a = 0.0
+	create_tween().tween_property(_folder, "modulate:a", 1.0, 0.12)
 	_set_modal(true)
 
 
@@ -277,27 +298,64 @@ func _on_briefing(b: Dictionary, seconds: float, swap_seconds: float) -> void:
 func _refresh_briefing() -> void:
 	if _briefing_data.is_empty() or not _briefing.visible:
 		return
+	var at := _briefing.page
+	_fill_case_file(_briefing)
+	_briefing.show_page(at)
+	_briefing.set_docked(true, "[G] turn the page")
+
+
+## P29-02: the public case file, three pages: the case, the suspects, the team. Nothing here is anyone's evidence.
+func _fill_case_file(f: CaseFile) -> void:
 	var b := _briefing_data
-	var lines: PackedStringArray = [
-		"CASE #%s: %s" % [b["number"], b["title"]], "",
-	]
-	if b.has("mood"):  # P19-02
-		lines.append_array(["TODAY'S SUPERVISOR: %s. %s" % [b["mood"]["name"], b["mood"]["blurb"]], ""])
-	lines.append_array([
-		str(b["summary"]), "",
-		"Victim: %s" % b["victim"], "Location: %s" % b["location"], "Time window: %s" % b["time_window"], "",
-		"SUSPECTS",
-	])
+	var over := "Case file #%s" % b["number"]
+	f.set_up("CASE #%s" % b["number"])
+	var p1 := f.add_page(str(b["title"]), over)
+	PaperKit.write(str(b["summary"]), 17, p1, true).custom_minimum_size.x = 430
+	PaperKit.make(PaperKit.Bit.RULE, p1, Vector2.ZERO, Vector2(434, 4))
+	PaperKit.field("Victim", str(b["victim"]), p1, 18)
+	PaperKit.field("Location", str(b["location"]), p1, 18)
+	PaperKit.field("Time window", str(b["time_window"]), p1, 18)
+	var p2 := f.add_page("Suspects", over)
+	var i := 0
 	for s: Dictionary in b["suspects"]:
-		lines.append("• %s, %s" % [s["name"], s["occupation"]])
-	lines.append("")
-	lines.append("YOUR ROLE: %s" % Roles.display(_director().my_roles()))
-	var team: PackedStringArray = []
+		var slot := Control.new()
+		slot.custom_minimum_size = Vector2(434, 132)
+		p2.add_child(slot)
+		PaperKit.photo(slot, Vector2(4, 4), Vector2(104, 122), [-3.0, 2.5, -1.5][i % 3], null, "mugshot")
+		PaperKit.tape(slot, Vector2(28, -4), 56, [5, -6, 3][i % 3])
+		var words := UiKit.vbox(slot, -1)
+		words.position = Vector2(126, 6)
+		words.size = Vector2(304, 122)
+		words.custom_minimum_size.x = 304
+		PaperKit.write(str(s["name"]), 26, words)
+		PaperKit.write(str(s["occupation"]), 16, words, true)
+		PaperKit.write(str(s["look"]), 17, words, false, PaperKit.FAINT.darkened(0.25))
+		i += 1
+	var p3 := f.add_page("On the case", over)
+	PaperKit.field("Your job", Roles.display(_director().my_roles()), p3, 22)
 	for id: int in _director().roles:
 		if id != multiplayer.get_unique_id():
-			team.append("%s: %s" % [Net.display_name(id), Roles.display(_director().roles[id])])
-	lines.append("TEAM: " + "; ".join(team))
-	_briefing_text.text = "\n".join(lines)
+			PaperKit.field(Net.display_name(id), Roles.display(_director().roles[id]), p3, 18)
+	PaperKit.make(PaperKit.Bit.RULE, p3, Vector2.ZERO, Vector2(434, 4))
+	if b.has("mood"):  # P19-02
+		PaperKit.field("Today's Supervisor", "%s. %s" % [b["mood"]["name"], b["mood"]["blurb"]], p3, 18)
+	PaperKit.write("One accusation. Who, How and Why must all be right.", 20, p3)
+
+
+func _case_file_key() -> void:
+	match Session.state:
+		Session.State.BRIEFING:
+			if _briefing.visible:
+				_briefing.flip(1, true)
+		Session.State.INVESTIGATION:
+			var p := _local_player()
+			if _folder.visible:
+				close_folder()
+			elif not _briefing_data.is_empty() and not _director().my_roles().is_empty() and p and p.input_enabled:
+				_fill_case_file(_folder)
+				_folder.show_page(0)
+				_folder.set_docked(false)
+				_open_file()
 
 
 # --- investigation stub + results (P2-11) ----------------------------------------------------
@@ -307,7 +365,7 @@ func _on_investigation(seconds: float) -> void:
 	_timer_end_ms = Time.get_ticks_msec() + int(seconds * 1000)
 	_timer_title = "CASE TIMER"
 	_refresh_paper_hud()
-	show_toast("Go to your station and press E. The briefing cards are on the island.")
+	show_toast("Go to your station and press E. The briefing cards are on the island, and [G] opens the case file.")
 
 
 func _on_clock(left: float) -> void:
@@ -356,6 +414,7 @@ func _on_results(r: Dictionary) -> void:
 	Sfx.play_ui(get_tree(), "solved" if r["solved"] else "failed", -2.0)
 	_timer_end_ms = 0
 	_briefing.visible = false
+	close_folder()
 	for c: Node in _results.get_children():
 		c.queue_free()
 	var box := UiKit.vbox(_results, 10)
@@ -413,6 +472,7 @@ func _fill_snapshot(board: InvestigationBoard, shot: TextureRect) -> void:
 
 
 func _on_lobby() -> void:
+	close_folder()
 	_results.visible = false
 	_reader.visible = false
 	_final_banner.visible = false
@@ -469,9 +529,15 @@ func toggle_reader_data(d: Dictionary) -> void:
 	if _reader.visible or d.is_empty():
 		_reader.visible = false
 		return
-	var page := SheetRenderer.build_page(d)
-	_reader.add_child(page)
+	_reader.set_meta(&"d", d)
+	_reader.add_child(SheetRenderer.build_page(d))
 	_reader.visible = true
+	var model := str(d.get("model", ""))
+	if EvidenceView.has_model(model) and EvidenceView.cached(model) == null:  # not printed here yet: take the photo now
+		if await EvidenceView.photo(self, model) and _reader.visible and _reader.get_meta(&"d", {}) == d:
+			for c: Node in _reader.get_children():
+				c.queue_free()
+			_reader.add_child(SheetRenderer.build_page(d))
 
 
 # --- per-frame + input ----------------------------------------------------------------------
@@ -496,6 +562,14 @@ func _process(_delta: float) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	var d := _director()
+	if event.is_action_pressed("case_file"):
+		_case_file_key()
+		get_viewport().set_input_as_handled()
+		return
+	if _folder.visible and Session.state == Session.State.INVESTIGATION and event.is_action_pressed("pause_menu"):
+		close_folder()
+		get_viewport().set_input_as_handled()
+		return
 	if event.is_action_pressed("inspect"):
 		var p := _local_player()
 		var held: Sheet = null

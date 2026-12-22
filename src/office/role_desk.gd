@@ -114,11 +114,11 @@ func set_crashed(on: bool) -> void:
 		_blue = null
 		return
 	_blue = Node3D.new()
-	_blue.position = Vector3(0, 0.05, 0.05)  # just in front of the role-coloured screen
+	_blue.position = Vector3(0, 0.052, 0.187)  # just in front of the CRT's desktop picture
 	add_child(_blue)
 	var quad := MeshInstance3D.new()
 	var q := QuadMesh.new()
-	q.size = Vector2(0.52, 0.3)
+	q.size = Vector2(0.4, 0.272)
 	quad.mesh = q
 	var m := StandardMaterial3D.new()
 	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
@@ -127,8 +127,9 @@ func set_crashed(on: bool) -> void:
 	_blue.add_child(quad)
 	var l := Label3D.new()
 	l.text = ":(\nA THING\nHAPPENED"
-	l.font_size = 40
-	l.pixel_size = 0.0018
+	l.font = Fonts.terminal()
+	l.font_size = 64
+	l.pixel_size = 0.0013
 	l.outline_size = 0
 	l.position.z = 0.004
 	_blue.add_child(l)

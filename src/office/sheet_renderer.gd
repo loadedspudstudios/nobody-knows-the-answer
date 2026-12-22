@@ -5,6 +5,11 @@ const COPY_SHADER: Shader = preload("res://assets/shaders/photocopy.gdshader")
 
 
 static func render(host: Node, d: Dictionary) -> Texture2D:
+	var model := str(d.get("model", ""))
+	if EvidenceView.has_model(model):  # P29-05: develop the evidence photo before the page is laid out
+		await EvidenceView.photo(host, model)
+		if not is_instance_valid(host) or not host.is_inside_tree():
+			return null
 	var vp := SubViewport.new()
 	vp.size = Sheet.TEX_SIZE
 	vp.render_target_update_mode = SubViewport.UPDATE_ONCE
@@ -31,7 +36,7 @@ static func render(host: Node, d: Dictionary) -> Texture2D:
 ## The page layout as Controls; also used by the full-screen reader.
 static func build_page(d: Dictionary) -> Control:
 	var page := ColorRect.new()
-	page.color = Color(0.98, 0.97, 0.93)
+	page.color = PaperKit.PAPER
 	page.size = Vector2(Sheet.TEX_SIZE)
 	page.custom_minimum_size = Vector2(Sheet.TEX_SIZE)
 	var box := VBoxContainer.new()
@@ -39,27 +44,45 @@ static func build_page(d: Dictionary) -> Control:
 	box.size = Vector2(Sheet.TEX_SIZE.x - 56, Sheet.TEX_SIZE.y - 48)
 	box.add_theme_constant_override("separation", 10)
 	page.add_child(box)
+	# P29-02: typed on agency paper, with the picture taped on by hand.
 	var kind := str(d.get("kind", ""))
-	UiKit.label(str(d.get("role", "")).to_upper(), 14, Color(0.45, 0.45, 0.45), box)
-	UiKit.label(str(d.get("title", "")), 26, UiKit.INK, box)
-	if kind in ["photo", "print", "mugshot", "map"]:
-		var photo := ColorRect.new()
-		photo.color = Color(0.78, 0.82, 0.86) if kind != "mugshot" else Color(0.95, 0.85, 0.55)
-		photo.custom_minimum_size = Vector2(0, 150)
-		box.add_child(photo)
-		var cap := UiKit.label({"photo": "[ PHOTO ]", "print": "[ LIFTED PRINT ]", "mugshot": "[ MUGSHOT ]", "map": "[ MAP ]"}[kind], 18, Color(0.3, 0.3, 0.35), photo)
-		cap.autowrap_mode = TextServer.AUTOWRAP_OFF
-		cap.position = Vector2(12, 60)
+	var width := Sheet.TEX_SIZE.x - 56.0
+	box.add_theme_constant_override("separation", 7)
+	var head := UiKit.hbox(box, 8)
+	PaperKit.write(str(d.get("role", "")).to_upper(), 15, head, true, Color(0.40, 0.37, 0.34))
+	var gap := Control.new()
+	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(gap)
+	PaperKit.write("THE NOBODY AGENCY", 15, head, true, Color(0.62, 0.57, 0.50))
+	PaperKit.make(PaperKit.Bit.RULE, box, Vector2.ZERO, Vector2(width, 4))
+	var title := PaperKit.write(str(d.get("title", "")), 31, box)
+	title.custom_minimum_size.x = width
+	title.add_theme_constant_override("line_spacing", -5)
+	var pic := EvidenceView.cached(str(d.get("model", "")))
+	if pic or kind in ["photo", "print", "mugshot", "map"]:
+		var slot := Control.new()
+		slot.custom_minimum_size = Vector2(width, 192)
+		box.add_child(slot)
+		PaperKit.photo(slot, Vector2(width / 2 - 122, 10), Vector2(244, 178), -1.6, pic, kind)
+		PaperKit.tape(slot, Vector2(width / 2 - 45, 0), 90, 3)
 	if kind == "selfie":
 		box.add_child(_selfie(d))
-	var body := UiKit.label(str(d.get("text", "")), 19 if kind != "theory" else 26, UiKit.INK, box)
-	body.custom_minimum_size = Vector2(Sheet.TEX_SIZE.x - 56, 0)
+	var words := str(d.get("text", ""))
+	var hand := kind == "theory"
+	var pt := 28 if hand else 20
+	var room := 300.0 if pic or kind in ["photo", "print", "mugshot", "map"] else 440.0
+	var font := Fonts.hand() if hand else Fonts.typed()
+	while pt > 14 and font.get_multiline_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, width, pt).y > room - 40.0:
+		pt -= 1
+	var body := PaperKit.write(words, pt, box, not hand)
+	body.custom_minimum_size = Vector2(width, 0)
 	if str(d.get("stamp", "")) != "":
-		var stamp := UiKit.label(str(d["stamp"]), 22, Color(0.75, 0.2, 0.2), box)
-		stamp.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		var words_px := Fonts.typed().get_string_size(str(d["stamp"]), HORIZONTAL_ALIGNMENT_LEFT, -1, 24).x + 28.0
+		PaperKit.stamp(page, Vector2(maxf(8.0, Sheet.TEX_SIZE.x - words_px - 24.0), Sheet.TEX_SIZE.y - 92.0), str(d["stamp"]), -5)
 	if str(d.get("pby", "")) != "":  # P15-01: the footer says who printed it
-		var foot := UiKit.label("PRINTED BY %s" % str(d["pby"]).to_upper(), 14, Color(0.45, 0.45, 0.45), page)
-		foot.position = Vector2(28, Sheet.TEX_SIZE.y - 34)
+		var foot := PaperKit.write("PRINTED BY %s" % str(d["pby"]).to_upper(), 14, page, true, Color(0.45, 0.42, 0.38))
+		foot.autowrap_mode = TextServer.AUTOWRAP_OFF
+		foot.position = Vector2(28, Sheet.TEX_SIZE.y - 32)
 	return page
 
 

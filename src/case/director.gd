@@ -20,6 +20,7 @@ signal investigation_started(seconds: float)
 signal results_shown(result: Dictionary)
 signal returned_to_lobby
 signal toast(text: String)
+signal case_file_synced(briefing: Dictionary)  # P29-02: a returning detective gets the public case file back
 signal clock_synced(left: float)  # P16: the case clock changed (rejoin, pause, resume); see clock_paused
 signal resume_offered(info: Dictionary)  # P16-04, host only: {number, title, left, team}
 signal wait_note_changed
@@ -252,6 +253,8 @@ func _on_player_returning(id: int, old: int) -> void:
 func _sync_case(id: int) -> void:
 	_each(&"host_sync_to", [id])
 	_c_clock.rpc_id(id, time_left(), clock_paused, _pause_left())
+	if not is_ghost(id):
+		_c_case_file.rpc_id(id, CaseLibrary.briefing(_current))
 
 
 func can_hand_over(old: int) -> bool:
@@ -823,6 +826,11 @@ func _c_skip(count: int, needed: int) -> void:
 @rpc("authority", "call_local", "reliable")
 func _c_briefing(b: Dictionary, seconds: float, swap_s: float) -> void:
 	briefing_started.emit(b, seconds, swap_s)
+
+
+@rpc("authority", "call_local", "reliable")
+func _c_case_file(b: Dictionary) -> void:
+	case_file_synced.emit(b)
 
 
 @rpc("authority", "call_local", "reliable")

@@ -7,7 +7,7 @@ const SIZE: Vector2 = Vector2(0.21, 0.297)
 const TEX_SIZE: Vector2i = Vector2i(420, 594)
 
 var data: Dictionary = {}
-var _mesh: MeshInstance3D
+var _face: MeshInstance3D
 
 
 static func make_sheet(d: Dictionary) -> Sheet:
@@ -23,6 +23,18 @@ static func make_sheet(d: Dictionary) -> Sheet:
 	mat.roughness = 0.95
 	mesh.material_override = mat
 	visual.add_child(mesh)
+	# P29-05: the page itself lies on top of the paper, whole and the right way up (a box face only fits a slice of it).
+	var face := MeshInstance3D.new()
+	var q := QuadMesh.new()
+	q.size = SIZE
+	q.orientation = PlaneMesh.FACE_Y
+	face.mesh = q
+	face.position.y = 0.0022
+	face.visible = false  # until the page is rendered
+	var ink := mat.duplicate() as StandardMaterial3D
+	ink.albedo_color = Color.WHITE
+	face.material_override = ink
+	mesh.add_child(face)
 	var s := Sheet.new()
 	# Prop.make builds collision, visual and the transform synchronizer; copy its children over.
 	var base := Prop.make(str(d["name"]), "", shape, visual, 0.05)
@@ -34,7 +46,7 @@ static func make_sheet(d: Dictionary) -> Sheet:
 	s.mass = 0.05
 	s.data = d
 	s.display_name = "sheet: %s" % str(d["title"]).left(32)
-	s._mesh = mesh
+	s._face = face
 	s.position = d["pos"]
 	s.rest_height = 0.012
 	s.linear_damp = 1.5
@@ -74,10 +86,9 @@ func _physics_process(delta: float) -> void:
 
 func _render() -> void:
 	var tex := await SheetRenderer.render(self, data)
-	if tex and is_instance_valid(_mesh):
-		var mat := _mesh.material_override as StandardMaterial3D
-		mat.albedo_texture = tex
-		mat.albedo_color = Color.WHITE
+	if tex and is_instance_valid(_face):
+		(_face.material_override as StandardMaterial3D).albedo_texture = tex
+		_face.visible = true
 
 
 func get_prompt(player: Player) -> String:

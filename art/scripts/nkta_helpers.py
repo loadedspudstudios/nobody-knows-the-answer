@@ -305,9 +305,10 @@ def rbox(name, size, loc=(0, 0, 0), swatch="beige", radius=0.01, segments=2):
     return o
 
 
-def lathe(name, profile, loc=(0, 0, 0), verts=10, swatch="beige", rot=(0, 0, 0)):
+def lathe(name, profile, loc=(0, 0, 0), verts=10, swatch="beige", rot=(0, 0, 0), caps=True):
     """Spin a side profile around the local Z axis: profile = [(radius, z), ...] from bottom to top.
-    Ends with radius > 0 get a flat cap. Good for knobs, eyepieces, bottles, lamp shades, chair bases.
+    Ends with radius > 0 get a flat cap (caps=False leaves them open: label bands, and hollow rings whose
+    profile ends where it starts). Good for knobs, eyepieces, bottles, lamp shades, chair bases.
     The local origin (0, 0, 0) of the profile ends up at loc after rotating by rot."""
     import mathutils
     bm = bmesh.new()
@@ -329,9 +330,9 @@ def lathe(name, profile, loc=(0, 0, 0), verts=10, swatch="beige", rot=(0, 0, 0))
                 bm.faces.new((a[i], b[0], a[j]))
             else:
                 bm.faces.new((a[i], a[j], b[j], b[i]))
-    if len(rings[0]) > 1:
+    if caps and len(rings[0]) > 1:
         bm.faces.new(list(reversed(rings[0])))
-    if len(rings[-1]) > 1:
+    if caps and len(rings[-1]) > 1:
         bm.faces.new(rings[-1])
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     o = _mesh_object(name, bm)
