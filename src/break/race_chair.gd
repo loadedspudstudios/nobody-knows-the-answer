@@ -14,6 +14,7 @@ var pit: Transform3D  # against the wall, out of the way of a race (global)
 
 func _ready() -> void:
 	super._ready()
+	process_priority = 10  # after the players have moved, so the chair never trails its driver
 	Net.player_added.connect(func(peer: int) -> void:
 		if multiplayer.is_server() and peer != 1:
 			_c_place.rpc_id(peer, global_transform))
@@ -61,6 +62,9 @@ func _c_place(at: Transform3D) -> void:
 
 func _physics_process(_delta: float) -> void:
 	collision_layer = 0 if occupant_id != 0 else 1
+
+
+func _process(_delta: float) -> void:
 	if occupant_id == 0:
 		return
 	var p := Player.find(get_tree(), occupant_id)

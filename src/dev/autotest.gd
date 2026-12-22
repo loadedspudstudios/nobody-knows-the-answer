@@ -40,6 +40,12 @@ func _ready() -> void:
 		add_child(soak)
 		soak.begin(args)
 		return
+	if args.has("sync_probe"):  # P16-09: tools/net_smooth.py
+		var probe := SyncProbe.new()
+		probe.name = "SyncProbe"
+		add_child(probe)
+		probe.begin(args)
+		return
 	_p18 = P18Test.new()
 	_p18.name = "P18"
 	add_child(_p18)

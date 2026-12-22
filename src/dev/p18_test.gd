@@ -322,6 +322,8 @@ func _race(out: Dictionary, them: int) -> void:
 	if them != 0:
 		var at_grid := Player.find(get_tree(), them).global_position.distance_to(g.chairs[1].home.origin)
 		out["p18_race_second_on_grid"] = g.racers.size() == 2 and at_grid < 0.4
+		if not out["p18_race_second_on_grid"]:
+			print("[p18] race: %d racers, the second is %.2f m from their grid spot, chair 3 has %d" % [g.racers.size(), at_grid, g.chairs[3].occupant_id])
 	var ball := room.get_node("Toys/HoopBall2") as Prop  # jammed on the far straight: chairs roll over it
 	ball.global_position = room.to_global(_on_track(0.5)) + Vector3.UP * 0.1
 	ball.freeze = true

@@ -72,6 +72,8 @@ Phase 2 lobby loop: change your outfit at the wardrobe mirror, claim a role at a
 
 Bad-network test (Linux, about 90 s): `python3 tools/net_soak.py` runs two 4-player offices behind a 150 ms, 5% loss line. One kills and unplugs clients; the other crashes and resumes the host, then plays 3 cases back to back. Prints `NETWORK SOAK PASS`. Pass `--ping`, `--loss` or `--only reconnect` to change it.
 
+Smoothness test (Linux, about 35 s): `python3 tools/net_smooth.py` runs a host and two players behind the same kind of line and measures, frame by frame, how steadily players, items, chairs and board cards move on each screen. Prints `SMOOTH PASS`. `--report` prints the numbers without judging them. Run it after touching anything that moves.
+
 Case checks: `python3 tools/validate_cases.py data/cases docs/case_sheets` (every case, dealt 50 ways), `python3 tools/check_variants.py` (the game and the validator deal alike) and `python3 tools/new_case.py --selftest` (the case template).
 
 Opus codec check: `godot --headless -s res://src/dev/voice_codec_check.gd` → `VOICE CODEC PASS`.
