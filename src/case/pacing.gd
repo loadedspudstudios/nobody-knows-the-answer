@@ -6,7 +6,7 @@ class_name Pacing
 ##   total: float            case length in seconds
 ##   peers: [int]            everyone with a role; leads: [int] who holds the Lead role
 ##   open: {kind: peer}      individual distractions nobody has dealt with yet
-##   team_open: bool         a Fire Drill or a power cut is running
+##   team_open: bool         a Fire Drill, a power cut or a cat chase is running
 ##   idle: {peer: seconds}   how long since they last did something
 ##   progress: float         0 to 1, see progress()
 ##   mood: String            one of MOODS
@@ -26,7 +26,7 @@ const CRUISING: float = 0.1
 const SLOWEST: float = 2.6  # gap multiplier for a team that is far behind
 const FASTEST: float = 0.62  # and for one that is far ahead
 const PARTY_GAP: Dictionary = {1: 1.7, 2: 1.35, 3: 1.15}  # fewer people, fewer interruptions
-const TEAM_KINDS: Array[String] = ["fire_drill", "power_cut"]
+const TEAM_KINDS: Array[String] = ["fire_drill", "power_cut", "cat_chase"]
 
 ## P19-02. weights: how likely each individual distraction is. teams: when team events are due (share of the case).
 ## likes / hates: the kind of status report that works on him, and the kind that ends in paperwork.
@@ -125,9 +125,8 @@ static func _team(now: float, st: Dictionary, ctx: Dictionary, rng: RandomNumber
 			st["team_i"] = i + 1  # they need the time more than they need a drill
 		return {}
 	st["team_i"] = i + 1
-	var kind: String = TEAM_KINDS[rng.randi_range(0, TEAM_KINDS.size() - 1)]
-	if kind == str(st["team_last"]):
-		kind = TEAM_KINDS[1 - TEAM_KINDS.find(kind)]
+	var kinds: Array = TEAM_KINDS.filter(func(k: String) -> bool: return k != str(st["team_last"]))  # never the same one twice running
+	var kind: String = kinds[rng.randi_range(0, kinds.size() - 1)]
 	st["team_last"] = kind
 	st["last"] = now
 	st["next"] = maxf(float(st["next"]), now + GAP_MIN)

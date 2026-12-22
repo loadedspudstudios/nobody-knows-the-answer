@@ -30,6 +30,10 @@ func _staff() -> OfficeStaff:
 	return _office().get_node("OfficeStaff") as OfficeStaff
 
 
+func _chase() -> CatChase:
+	return _office().get_node("CatChase") as CatChase
+
+
 func _d() -> Director:
 	return _office().get_node("Director") as Director
 
@@ -64,7 +68,7 @@ func _clients() -> Array:
 
 func _view() -> Array:
 	var t := _trouble()
-	return [t.crashed, t.power_out(), t.parcel_role, t.puddles.keys(), _calls().call_kind, _calls().call_target, _calls().form_target, _staff().visitor_role, _dist().mood]
+	return [t.crashed, t.power_out(), t.parcel_role, t.puddles.keys(), _calls().call_kind, _calls().call_target, _calls().form_target, _staff().visitor_role, _dist().mood, _chase().active]
 
 
 @rpc("authority", "reliable")
@@ -185,7 +189,7 @@ func pacing_checks() -> Dictionary:
 
 func host_run(target: int) -> Dictionary:
 	var d := _d()
-	d._deadline_ms += 60000
+	d._deadline_ms += 100000
 	var out := pacing_checks()
 	clear()
 	out["briefing_names_the_mood"] = CaseLibrary.briefing(d._current).get("mood", {}).get("id", "") == _dist().mood and Pacing.MOODS.has(_dist().mood)
@@ -197,6 +201,7 @@ func host_run(target: int) -> Dictionary:
 	out.merge(await _status_checks())
 	out.merge(await _form_checks(target))
 	out.merge(await _staff_checks())
+	out.merge(await _chase_checks())
 	for k: String in out:
 		if not out[k]:
 			print("[p19] FAILED ", k)
@@ -356,6 +361,69 @@ func _tray_checks() -> Dictionary:
 	var gone := before.filter(func(s: Node) -> bool: return not (s in t.tray_sheets()))
 	out["running_into_it_scatters_paper"] = t._bump_ready_ms != 0 and gone.size() >= 1 and before.all(func(s: Node) -> bool: return is_instance_valid(s) and (s as Node3D).global_position.y > -0.02)
 	me.global_position = home
+	return out
+
+
+## P19-09: the cat and the mouse, one whole chase and one cut short.
+func _chase_checks() -> Dictionary:
+	var out := {}
+	clear()
+	var c := _chase()
+	var inv := _inv()
+	var me := Player.find(get_tree(), 1)
+	var home := me.global_position
+	out["cat_sleeps_until_needed"] = not c.active and c.cat.pose_name() == "nap" and not c.mouse.visible and c.prompt(1).contains("Pet")
+	var mine: Array = []
+	for i: int in 3:
+		inv.spawn_sheet({"title": "CAT TEST %d" % i, "text": "", "kind": "theory", "stamp": "", "eid": "", "role": ""}, Vector3(-0.5 + i * 0.5, 1.0, 0.42), Vector3.ZERO)
+		mine.append(Sheet.find_last(get_tree()))
+	await _wait(0.8)
+	var before := mine.map(func(s: Sheet) -> Vector3: return s.global_position)
+	out["chase_starts"] = c.host_start() and c.active and not c.host_start()
+	out["chase_is_a_team_event"] = _dist()._context()["team_open"]
+	out["chase_crosses_the_island_and_two_desks"] = c.last_route.size() == CatChase.DESKS_PER_RUN and "CentralIsland" in c.last_route
+	# The way: on the floor never through furniture, and up on each of the three.
+	var clear_floor := true
+	var tops := 0
+	var way: PackedVector3Array = c._mouse_way["p"]
+	for i: int in range(3, way.size() - 2):
+		if way[i].y < 0.1:
+			clear_floor = clear_floor and _staff().is_free(way[i])
+		elif way[i - 1].y < 0.1:
+			tops += 1
+	out["chase_runs_around_furniture"] = clear_floor and tops == CatChase.DESKS_PER_RUN
+	out["chase_seen_by_everyone"] = await _in_step()
+	var left := 45.0
+	while c.active and left > 0.0:
+		await _wait(0.1)
+		left -= 0.1
+	print("[p19] the chase took %.1f s over %s and moved %d sheets" % [45.0 - left, c.last_route, c.last_pushed])
+	out["mouse_gets_home"] = not c.active and not c.mouse.visible
+	await _wait(0.6)
+	var moved := 0
+	var safe := true
+	for i: int in mine.size():
+		var s := mine[i] as Sheet
+		moved += 1 if s.global_position.distance_to(before[i]) > 0.25 else 0
+		safe = safe and s.global_position.y > -0.05 and absf(s.global_position.x) < Prop.bounds.x + 0.3 and absf(s.global_position.z) < Prop.bounds.y + 0.3
+	out["cat_moves_papers"] = moved >= 2 and c.last_pushed >= moved
+	out["no_paper_is_lost"] = safe
+	# Again, and this time somebody is quick.
+	c._reset()
+	c.host_start()
+	left = 12.0
+	while c._cat_i < 3 and left > 0.0:
+		await _wait(0.05)
+		left -= 0.05
+	me.global_position = Vector3(c.cat.global_position.x + 0.7, 0.05, c.cat.global_position.z + 0.7)
+	out["running_cat_can_be_grabbed"] = c.prompt(1).contains("Grab")
+	me.request_interact.rpc_id(1, c.cat.get_path())
+	await _wait(0.1)
+	out["grabbing_the_cat_ends_it"] = not c.active and not _dist()._context()["team_open"]
+	out["chase_over_for_everyone"] = await _in_step()
+	me.global_position = home
+	for s: Sheet in mine:
+		s.queue_free()
 	return out
 
 
@@ -520,6 +588,11 @@ func host_ghost_run(ghost: int) -> Dictionary:
 	_calls().host_use("FormTray", ghost)
 	out["ghost_cannot_file_forms"] = _calls().sent_log.is_empty() and not _calls().host_file(ghost, _calls()._form["answer"])
 	clear()
+	_chase().host_start()
+	await _wait(0.3)
+	_chase().host_touch(gp)
+	out["ghost_cannot_stop_the_cat"] = _chase().active and _chase().prompt(ghost).contains("not impressed")
+	_chase()._c_caught.rpc(1, _chase()._way(CatChase.BED, 0.1), _chase()._way(CatChase.HOLE, 0.1))
 	out["ghost_is_never_a_target"] = not ghost in _dist()._eligible_peers()
 	out["ghost_got_no_envelope"] = not _inv().sent_ids.has(ghost)
 	return out
@@ -534,6 +607,60 @@ func _look(p: Player, from: Vector3, at: Vector3) -> void:
 	p.set("_pitch", atan2(look.y, Vector2(look.x, look.z).length()))
 
 
+## P19-09. Run with --host --screenshot=... --p19_shots=chase: one chase over a fixed route, then a caught cat.
+func _chase_shots(prefix: String, snap: Callable) -> void:
+	var p := Player.find(get_tree(), 1)
+	var d := _d()
+	var c := _chase()
+	d.request_propose("case_01")
+	while Session.state != Session.State.INVESTIGATION:
+		d._deadline_ms = Time.get_ticks_msec() - 1
+		await _wait(0.2)
+	await _wait(6.0)
+	_look(p, Vector3(3.2, 0.05, -4.6), Vector3(3.75, 1.35, -6.5))
+	await _wait(0.6)
+	await snap.call(prefix + "_chase_nap.png")
+	_look(p, Vector3(2.1, 0.05, -5.0), Vector3(1.5, 0.2, -6.7))
+	await _wait(0.4)
+	c.host_start()
+	await _wait(0.5)
+	await snap.call(prefix + "_chase_hole.png")
+	# Let it run up to each spot, then hold the clock there while the picture is taken.
+	var way: PackedVector3Array = c._cat_way["p"]
+	var times: PackedFloat32Array = c._cat_way["t"]
+	var shot := 0
+	for i: int in range(2, way.size() - 1):
+		if way[i].y < 0.5 or way[i + 1].y < 0.5 or way[i - 1].y > 0.5 or not c.active:
+			continue
+		var from := Vector3(way[i].x, 0.05, 0.0) + (Vector3(-1.9, 0, 3.0) if absf(way[i].x) < 2.0 else Vector3(-signf(way[i].x) * 1.6, 0, way[i].z + 2.0))
+		_look(p, from, way[i].lerp(way[i + 1], 0.6) + Vector3(0, 0.1, 0))
+		while (Time.get_ticks_msec() - c._start_ms) / 1000.0 < times[i] + 0.1:
+			await get_tree().process_frame
+		var hold := lerpf(times[i], times[i + 1], 0.6)
+		for k: int in 3:
+			c._start_ms = Time.get_ticks_msec() - int(hold * 1000)
+			await get_tree().process_frame
+		c._start_ms = Time.get_ticks_msec() - int(hold * 1000)
+		await snap.call("%s_chase_desk%d.png" % [prefix, shot])
+		shot += 1
+	while c.active:
+		await _wait(0.1)
+	_look(p, Vector3(2.6, 0.05, -4.6), Vector3(1.5, 0.3, -6.5))
+	await snap.call(prefix + "_chase_stare.png")
+	_look(p, Vector3(-2.4, 0.05, 3.3), Vector3(0.0, 0.5, 0.5))
+	await _wait(1.0)
+	await snap.call(prefix + "_chase_after.png")
+	c._reset()
+	c.host_start()
+	while c._cat_i < 4 or c.cat.position.z < -4.0:
+		await get_tree().process_frame
+	_look(p, Vector3(c.cat.position.x - 0.4, 0.05, c.cat.position.z + 1.7), c.cat.position + Vector3(0, 0.2, 0))
+	c.host_touch(p)
+	await _wait(0.8)
+	await snap.call(prefix + "_chase_caught.png")
+	ResumeStore.clear()
+
+
 ## Run with --host --screenshot=... --p19_shots. Starts case 006 as the only player.
 func shots(prefix: String, snap: Callable) -> void:
 	var p := Player.find(get_tree(), 1)
@@ -543,6 +670,9 @@ func shots(prefix: String, snap: Callable) -> void:
 	_dist().auto = false
 	s._jobs.clear()
 	p.request_release.rpc_id(1, Vector3.FORWARD, false)
+	if OS.get_cmdline_user_args().has("--p19_shots=chase"):
+		await _chase_shots(prefix, snap)
+		return
 	if OS.get_cmdline_user_args().has("--p19_shots=case"):
 		await _case_shots(prefix, snap)
 		return
