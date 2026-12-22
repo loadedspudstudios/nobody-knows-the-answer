@@ -67,6 +67,49 @@ func run() -> Dictionary:
 	out["p29_a_card_for_every_item"] = cards_ok
 	out["p29_log_off_closes_the_computer"] = not station.call("is_open") and p.input_enabled
 	out["p29_highlight_leaves_no_trace"] = _highlight_is_clean()
+	out.merge(await _paper_screens())
+	return out
+
+
+## P29-10..12: the notebook writes and tears out lines, a call lands on a slip and is put away, the archive counter
+## lays out three of everything, and (host only: it knows the endings) every case's front page fits.
+func _paper_screens() -> Dictionary:
+	var out := {}
+	var nb := _scene().get_node("NotebookUI") as NotebookUI
+	var kept := nb.lines.duplicate()
+	nb.lines.clear()
+	nb.open()
+	for i: int in NotebookUI.MAX_LINES + 1:
+		nb.add_line("line %d" % i)
+	await get_tree().process_frame
+	var room := (nb.get("_edit") as Control).position.y + NotebookUI.ROW < NotebookUI.DESIGN.y - 20.0
+	out["p29_notebook_keeps_twelve_lines"] = nb.lines.size() == NotebookUI.MAX_LINES and nb.lines[0] == "line 1" and room
+	nb.close()
+	nb.lines.assign(kept)
+	var slip := _scene().get_node("PhoneSlip") as PhoneSlip
+	slip.show_call("Hello?", false)
+	var shown := slip.is_showing() and _me().input_enabled  # you can walk away while reading it
+	slip.put_away()
+	out["p29_phone_slip_comes_and_goes"] = shown and not slip.is_showing()
+	var au := _scene().get_node("ArchiveUI") as ArchiveUI
+	var was: Dictionary = au.get("_view")
+	au.set("_view", {"open": true, "aisles": Archive.AISLE_NAMES, "shelves": Archive.SHELVES, "boxes": ["A-1", "A-2", "A-3"], "open_aisle": 1, "jammed": -1})
+	au.call("_build")
+	var things := (au.get("_panel") as Node).get_children().filter(func(n: Node) -> bool: return n is ArchiveUI.Thing)
+	out["p29_archive_offers_three_of_each"] = things.size() == 9 and [0, 1, 2].all(func(k: int) -> bool: return things.filter(func(t: ArchiveUI.Thing) -> bool: return t.kind == k).size() == 3)
+	au.set("_view", was)
+	if multiplayer.is_server():
+		var ok := true
+		for e: Array in editions():
+			var n := Newspaper.new()
+			_scene().get_node("LobbyUI").add_child(n)
+			n.print_edition(e[1], null)
+			await get_tree().process_frame
+			if not n.fits():
+				ok = false
+				print("[p29] the front page overflows: ", e[0])
+			n.queue_free()
+		out["p29_every_front_page_fits"] = ok
 	return out
 
 
@@ -231,3 +274,99 @@ func shots(prefix: String, snap: Callable) -> void:
 	_look(desk.global_position * Vector3(1, 0, 1) + front * 3.2 + Vector3(0.6, 0.05, 0), desk.global_position)
 	await _wait(0.8)
 	await snap.call(prefix + "_desk_far.png")
+
+
+## P29-09..12: the board close-up, the notebook, the phone slip, the archive counter and the newspaper (local only).
+func shots2(prefix: String, snap: Callable) -> void:
+	var d := _scene().get_node("Director") as Director
+	var ar := _scene().get_node("Archive") as Archive
+	var au := _scene().get_node("ArchiveUI") as ArchiveUI
+	(_scene().get_node("Distractions") as Distractions).auto = false
+	_me().request_release.rpc_id(1, Vector3(0, 0, -1), false)
+	d._t = {"panel": 0.2, "group": 0.2, "briefing": 0.5, "swap": 0.2, "investigation": 900.0, "results": 600.0}
+	d.request_propose("case_01")
+	while Session.state != Session.State.INVESTIGATION:
+		await _wait(0.1)
+	await _wait(0.5)
+	var v := {"open": true, "aisles": Archive.AISLE_NAMES.duplicate(), "shelves": Archive.SHELVES.duplicate(), "boxes": d._current["archive"]["boxes"],
+		"open_aisle": 1, "jammed": -1, "on_ladder": false, "found": false, "lock_s": 0.0, "last": ""}
+	ar._c_view(v)
+	await _wait(0.4)
+	await snap.call(prefix + "_archive.png")
+	au._shelf = 1
+	ar._c_view(v.merged({"on_ladder": true, "lock_s": 3.0, "last": "MISFILED! Box PR-24 holds %s. Not your file." % Archive.GAGS[Archive.FAN_MAIL]}, true))
+	await _wait(0.3)
+	await snap.call(prefix + "_misfiled.png")
+	ar._c_view(v.merged({"found": true, "last": "FOUND IT. Box PR-27, filed 14 Jul 2024. The file went to the Lead Investigator's station."}, true))
+	await _wait(0.3)
+	await snap.call(prefix + "_found.png")
+	au.close()
+	ar._c_view({})
+	var slip := _scene().get_node("PhoneSlip") as PhoneSlip
+	_look(Vector3(-1.0, 0.05, 4.4), Vector3(0, 1.0, 0))
+	slip.show_call(str(d._current["phone_tips"][0]), true)
+	await _wait(0.9)
+	await snap.call(prefix + "_tip.png")
+	slip.show_call(Distractions.JOKE_CALLS[4], false)
+	await _wait(0.9)
+	await snap.call(prefix + "_joke.png")
+	slip.put_away()
+	var nb := _scene().get_node("NotebookUI") as NotebookUI
+	nb.lines = ["Darla: glasses on her head?", "Pass V-07 in 23:10, out 23:55", "Who rents an industrial pie oven??", "Ask Field about the tarp and the wheelbarrow tracks by gate 4"]
+	nb.open()
+	await _wait(0.4)
+	await snap.call(prefix + "_notebook.png")
+	nb.close()
+	var board := (_scene().get_node("Investigation") as Investigation).board_node()
+	var bui := _scene().get_node("BoardUI")
+	var inv := _scene().get_node("Investigation") as Investigation
+	var a := board._add_item(1, inv._sheet_data(inv._by_id["E03"], false), Vector2(-0.5, 0.2))
+	var b := board._add_item(1, inv._sheet_data(inv._by_id["E04"], false), Vector2(0.6, 0.2))
+	board.host_string(1, a, b, "supports")
+	board.host_mark(1, b, "verified")
+	board.host_post_note(1, "who owns a blue tarp?")
+	bui.call("open", board)
+	bui.set("_pan", Vector2(0.2, 0.05))
+	bui.set("_dist", 1.5)
+	bui.call("_update_camera")
+	await _wait(1.2)
+	await snap.call(prefix + "_board_near.png")
+	(bui.get("_radial") as Control).position = get_viewport().get_visible_rect().size * Vector2(0.62, 0.3)
+	(bui.get("_radial") as Control).visible = true
+	await _wait(0.2)
+	await snap.call(prefix + "_board_string.png")
+	bui.call("_close_overlays")
+	bui.call("_open_note", Vector2(0, -0.4))
+	(bui.get("_note_edit") as LineEdit).text = "Marty's pass, but where was Marty?"
+	await _wait(0.2)
+	await snap.call(prefix + "_board_note.png")
+	bui.call("close")
+	var ui := _scene().get_node("LobbyUI")
+	for shot: Array in editions():
+		ui.call("_on_results", shot[1])
+		await _wait(1.6)
+		await snap.call("%s_paper_%s.png" % [prefix, shot[0]])
+	(ui.get("_results") as Control).visible = false
+
+
+## Made-up results for every case: cracked with a gold badge, baffled, and timed out.
+func editions() -> Array:
+	var d := _scene().get_node("Director") as Director
+	var out: Array = []
+	var team := ["Josephine the Third", "Bob", "Cat", "Dan"]
+	for id: String in d._cases:
+		var c: Dictionary = d._cases[id]
+		var s: Dictionary = c["solution"]
+		var label := func(list: Array, key: String, want: String) -> String:
+			for x: Dictionary in list:
+				if x["id"] == want:
+					return str(x[key])
+			return want
+		var sol := {"who": label.call(c["suspects"], "name", s["who"]), "how": label.call(c["methods"], "label", s["how"]), "why": label.call(c["motives"], "label", s["why"]), "explanation": s["explanation"]}
+		var base := {"number": c["number"], "title": c["title"], "solution": sol, "team": team, "reputation": 1240, "gold": false}
+		out.append([id + "_won", base.merged({"solved": true, "reason": "Case solved. Try to look like you expected it.", "chosen": sol, "correct": {"who": true, "how": true, "why": true},
+			"parts": {"solved": 50, "links": 30, "time": 12, "paper": 5, "total": 97, "key_found": 3, "key_total": 3}, "score": 97, "rep": 97, "gold": true}, true)])
+		out.append([id + "_lost", base.merged({"solved": false, "reason": "Wrong answer. The real culprit sent a thank-you card.", "chosen": sol, "correct": {"who": true, "how": false, "why": false},
+			"parts": {"solved": 0, "links": 10, "time": 0, "paper": 5, "total": 15, "key_found": 1, "key_total": 3}, "score": 15, "rep": 5}, true)])
+		out.append([id + "_late", base.merged({"solved": false, "reason": "Time ran out before anybody accused anybody.", "chosen": {}, "correct": {}, "parts": {}, "score": 0, "rep": 0}, true)])
+	return out

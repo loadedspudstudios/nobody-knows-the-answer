@@ -6,29 +6,32 @@ extends CanvasLayer
 
 const MAX_LINES: int = 12
 
+const DESIGN: Vector2 = Vector2(470, 640)
+const ROW: float = 37.0  # one ruled line
+const FIRST: float = 128.0  # where the first written line starts
+
 var lines: Array[String] = []
-var _panel: PanelContainer
-var _list: VBoxContainer
+var _panel: Pad
+var _list: Control
 var _edit: LineEdit
 
 
 func _ready() -> void:
 	layer = 3
-	_panel = UiKit.panel(Color(0.97, 0.95, 0.86, 0.97), UiKit.INK, 3)
+	_panel = Pad.new()
 	_panel.visible = false
 	add_child(_panel)
-	UiKit.place(_panel, Vector2(0, 1), Vector2(16, -300), Vector2(470, 10))
-	var box := UiKit.vbox(_panel, 6)
-	box.custom_minimum_size = Vector2(440, 0)
-	UiKit.label("Pocket notebook (only you can see this)", 18, UiKit.INK, box)
-	UiKit.label("Enter: add a line · Post: stick it on the board with your name · N or Esc: close", 13, Color(0.4, 0.4, 0.45), box)
-	_list = UiKit.vbox(box, 4)
-	_edit = LineEdit.new()
+	UiKit.fit(_panel, DESIGN, 0.8, Vector2(0.015, 0.96))
+	PaperKit.line("Field notes", 34, _panel, Vector2(78, 60))
+	PaperKit.line("only you can see this", 17, _panel, Vector2(292, 78), false, PaperKit.FAINT)
+	_list = Control.new()
+	_list.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_panel.add_child(_list)
+	_edit = PaperKit.pen_line(_panel, 22, "write something down...")
 	_edit.max_length = InvestigationBoard.MAX_NOTE_CHARS
-	_edit.placeholder_text = "e.g. Darla's glasses? ask Field"
-	_edit.custom_minimum_size = Vector2(440, 36)
+	_edit.size = Vector2(370, ROW)
 	_edit.text_submitted.connect(add_line)
-	box.add_child(_edit)
+	PaperKit.line("Enter: next line    Post: stick it on the board    Esc: close", 15, _panel, Vector2(78, 610), false, PaperKit.FAINT.darkened(0.15))
 	Session.state_changed.connect(func(n: Session.State, _o: Session.State) -> void:
 		if n != Session.State.INVESTIGATION:
 			close()
@@ -88,6 +91,7 @@ func _set_modal(on: bool) -> void:
 func add_line(text: String) -> void:
 	text = text.strip_edges().left(InvestigationBoard.MAX_NOTE_CHARS)
 	_edit.text = ""
+	Sfx.play_ui(get_tree(), "paper", -14.0, 1.4)
 	if text == "":
 		return
 	lines.append(text)
@@ -111,21 +115,50 @@ func _refresh() -> void:
 	for c: Node in _list.get_children():
 		_list.remove_child(c)
 		c.queue_free()
-	if lines.is_empty():
-		UiKit.label("(empty)", 14, Color(0.5, 0.5, 0.5), _list)
 	for i: int in lines.size():
-		var row := UiKit.hbox(_list, 6)
-		var l := UiKit.label("• " + lines[i], 15, UiKit.INK, row)
-		l.clip_text = true
-		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		var post := UiKit.button("Post to board", post_line.bind(i), row)
-		post.custom_minimum_size = Vector2(120, 30)
-		post.add_theme_font_size_override("font_size", 15)
-		var del := UiKit.button("✕", func() -> void:
+		var y := FIRST + ROW * i
+		var pt := 22
+		while pt > 16 and Fonts.hand().get_string_size(lines[i], HORIZONTAL_ALIGNMENT_LEFT, -1, pt).x > 284.0:
+			pt -= 1
+		var l := PaperKit.line(lines[i], pt, _list, Vector2(78, y))
+		l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		l.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+		l.size = Vector2(286, ROW - 3)
+		var post := PaperKit.tab("Post", post_line.bind(i), _list, Palette.COLORS["mustard"], 17)
+		post.position = Vector2(368, y + 6)
+		post.size = Vector2(54, 27)
+		var del := PaperKit.tab("✕", func() -> void:
 			lines.remove_at(i)
-			_refresh(), row)
-		del.custom_minimum_size = Vector2(34, 30)
-		del.add_theme_font_size_override("font_size", 15)
-	# Grow upward from the bottom-left corner as lines are added.
-	var h := 120.0 + 36.0 * maxi(1, lines.size())
-	UiKit.place(_panel, Vector2(0, 1), Vector2(16, -h - 110), Vector2(470, h))
+			_refresh(), _list, Color(0.93, 0.90, 0.82), 15)
+		for st: String in ["normal", "hover", "pressed"]:
+			for b: Button in [post, del]:
+				var sb := b.get_theme_stylebox(st) as StyleBoxFlat
+				sb.content_margin_left = 6
+				sb.content_margin_right = 6
+		del.position = Vector2(426, y + 6)
+		del.size = Vector2(26, 27)
+	_edit.position = Vector2(74, FIRST + ROW * lines.size() - 1)
+
+
+## A pocket notebook: spiral on top, a coral cover peeking out, ruled paper and a pencil.
+class Pad:
+	extends Control
+
+	func _draw() -> void:
+		var paper := Rect2(22, 28, 440, 606)
+		draw_style_box(RetroScreen.box(Color(0.1, 0.07, 0.04, 0.3), Color.TRANSPARENT, 0, 12), Rect2(16, 30, 456, 614))
+		draw_style_box(RetroScreen.box(Palette.COLORS["coral"], (Palette.COLORS["coral"] as Color).darkened(0.35), 3, 12), Rect2(10, 20, 458, 618))
+		for i: int in 2:  # the pages underneath
+			draw_rect(Rect2(paper.position + Vector2(4 - i * 2, 6 - i * 3), paper.size), PaperKit.PAPER.darkened(0.12 - i * 0.05))
+		draw_rect(paper, PaperKit.PAPER)
+		draw_rect(paper, PaperKit.PAPER_EDGE, false, 1.4)
+		for i: int in 13:
+			var y := FIRST + ROW * (i + 1)
+			draw_line(Vector2(paper.position.x, y), Vector2(paper.end.x, y), Color(0.45, 0.63, 0.83, 0.5), 1.3)
+		draw_line(Vector2(66, paper.position.y), Vector2(66, paper.end.y), Color(0.85, 0.35, 0.33, 0.55), 1.6)
+		var metal := Color(0.52, 0.55, 0.60)
+		for i: int in 15:  # the spiral
+			var x := 46.0 + i * 28.0
+			draw_circle(Vector2(x, 44), 5.0, Color(0.24, 0.19, 0.17))
+			draw_arc(Vector2(x + 2, 28), 15.0, PI * 0.62, PI * 2.05, 16, metal.darkened(0.35), 5.0, true)
+			draw_arc(Vector2(x + 2, 28), 15.0, PI * 0.62, PI * 2.05, 16, metal.lightened(0.35), 2.2, true)

@@ -113,7 +113,8 @@ func _sticky(size: Vector2, color: String, at: Vector2, tilt: float) -> Node3D:
 func _text(parent: Node3D, text: String, size: int, color: Color) -> Label3D:
 	var l := Label3D.new()
 	l.text = text
-	l.font_size = size
+	l.font = Fonts.hand()  # P29-09
+	l.font_size = int(size * 1.15)
 	l.pixel_size = 0.0022
 	l.modulate = color
 	l.outline_size = 0

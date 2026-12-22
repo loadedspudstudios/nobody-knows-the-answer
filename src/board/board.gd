@@ -27,6 +27,7 @@ const STRING_COLORS: Dictionary = {
 	"supports": Color(0.84, 0.37, 0.0), "contradicts": Color(0.0, 0.45, 0.7), "linked": Color(0.95, 0.95, 0.92),
 }
 const STRING_GLYPH: Dictionary = {"supports": "+", "contradicts": "vs", "linked": "="}
+const STICKY: Color = Color(0.985, 0.87, 0.42)
 const DISPROVEN_GREY: Color = Color(0.45, 0.45, 0.45)
 ## P15-02: evidence marks (Rule of Three). Unmarked means nobody has checked it yet.
 const MARKS: Array[String] = ["verified", "doubtful", "disproven"]
@@ -1032,7 +1033,8 @@ func _build_ruler() -> void:
 		var label := "%02d:%02d" % [(m / 60) % 24, m % 60]
 		var l := Label3D.new()
 		l.text = "|\n" + label
-		l.font_size = 30
+		l.font = Fonts.typed()
+		l.font_size = 25
 		l.pixel_size = 0.004
 		l.outline_size = 0
 		l.modulate = Palette.COLORS["charcoal"]
@@ -1056,7 +1058,7 @@ func _draw_item(iid: String, fresh: bool) -> void:
 		qm.size = size
 		quad.mesh = qm
 		var mat := StandardMaterial3D.new()
-		mat.albedo_color = Color(1.0, 0.92, 0.45) if is_note else Color(0.98, 0.97, 0.93)
+		mat.albedo_color = STICKY if is_note else PaperKit.PAPER
 		mat.roughness = 0.95
 		quad.material_override = mat
 		quad.position.z = 0.002 + iid.substr(1).to_int() * 0.0004
@@ -1074,16 +1076,18 @@ func _draw_item(iid: String, fresh: bool) -> void:
 		node.add_child(tack)
 		var text := Label3D.new()
 		text.name = "Text"
-		text.font_size = 22
+		text.font = Fonts.hand()
+		text.font_size = 28
 		text.pixel_size = 0.0015
 		text.outline_size = 0
 		text.width = (size.x - 0.03) / 0.0015
 		text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		text.modulate = UiKit.INK
+		text.modulate = PaperKit.PENCIL
 		text.position.z = quad.position.z + 0.001
 		node.add_child(text)
 		var stamp := Label3D.new()
 		stamp.name = "Stamp"
+		stamp.font = Fonts.typed()
 		stamp.font_size = 30
 		stamp.pixel_size = 0.0022
 		stamp.outline_size = 0
@@ -1093,15 +1097,17 @@ func _draw_item(iid: String, fresh: bool) -> void:
 		# P15-01: SUBMITTED BY under the paper, in the submitter's cursor colour.
 		var by := Label3D.new()
 		by.name = "By"
+		by.font = Fonts.typed()
 		by.font_size = 20
 		by.pixel_size = 0.0016
-		by.outline_size = 6
-		by.outline_modulate = Color(0.1, 0.08, 0.06)
-		by.position = Vector3(0, -size.y / 2 - 0.022, quad.position.z + 0.001)
+		by.outline_size = 0
+		by.position = Vector3(0, -size.y / 2 - 0.022, quad.position.z + 0.0014)
 		node.add_child(by)
+		node.add_child(_strip("ByTape", by.position - Vector3(0, 0, 0.0007)))
 		# P15-02 + P15-08: the evidence mark, big enough to read from 3 m, with who stamped it.
 		var mark := Label3D.new()
 		mark.name = "Mark"
+		mark.font = Fonts.typed()
 		mark.font_size = 44
 		mark.pixel_size = 0.0021
 		mark.outline_size = 10
@@ -1109,6 +1115,11 @@ func _draw_item(iid: String, fresh: bool) -> void:
 		mark.rotation.z = -0.22
 		mark.position = Vector3(0, 0.02, quad.position.z + 0.004)
 		node.add_child(mark)
+		var frame := Node3D.new()  # P29-09: the box around a rubber stamp
+		frame.name = "Frame"
+		frame.position = mark.position
+		frame.rotation = mark.rotation
+		node.add_child(frame)
 		var cross := Node3D.new()
 		cross.name = "Cross"
 		for sgn: float in [1.0, -1.0]:
@@ -1145,14 +1156,59 @@ func _draw_item(iid: String, fresh: bool) -> void:
 		stamp_label.text = ""
 	var by_label := node.get_node("By") as Label3D
 	by_label.text = "SUBMITTED BY: %s" % str(it.get("nm", "")).to_upper() if str(it.get("nm", "")) != "" else ""
-	by_label.modulate = Palette.player_color(int(it.get("c", 0)))
+	_stick_tape(node.get_node("ByTape") as MeshInstance3D, by_label, Palette.player_color(int(it.get("c", 0))))
 	var mk := str(it.get("mk", ""))
 	var mark_label := node.get_node("Mark") as Label3D
 	mark_label.text = "%s\n%s" % [MARK_TEXT[mk], str(it.get("mby", "")).to_upper()] if mk != "" else ""
 	mark_label.modulate = MARK_COLORS.get(mk, Color.WHITE)
+	_stamp_frame(node.get_node("Frame") as Node3D, mark_label)
 	(node.get_node("Cross") as Node3D).visible = mk == "disproven"
 	var paper_mat := (node.get_node("Paper") as MeshInstance3D).material_override as StandardMaterial3D
-	paper_mat.albedo_color = Color(0.72, 0.72, 0.72) if mk == "disproven" else (Color(1.0, 0.92, 0.45) if is_note else (Color.WHITE if paper_mat.albedo_texture else Color(0.98, 0.97, 0.93)))
+	paper_mat.albedo_color = Color(0.72, 0.72, 0.72) if mk == "disproven" else (STICKY if is_note else (Color.WHITE if paper_mat.albedo_texture else PaperKit.PAPER))
+
+
+## P29-09: a strip of coloured tape with a name typed on it (who pinned it, who ran the string).
+func _strip(nm: String, at: Vector3) -> MeshInstance3D:
+	var m := MeshInstance3D.new()
+	m.name = nm
+	m.mesh = QuadMesh.new()
+	var mat := StandardMaterial3D.new()
+	mat.roughness = 0.95
+	m.material_override = mat
+	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	m.position = at
+	return m
+
+
+func _stick_tape(tape: MeshInstance3D, label: Label3D, color: Color) -> void:
+	var width := label.font.get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, label.font_size).x * label.pixel_size
+	(tape.mesh as QuadMesh).size = Vector2(width + 0.024, label.font_size * label.pixel_size * 1.25)
+	tape.visible = label.text != ""
+	var paint := color.lerp(Color.WHITE, 0.35)
+	(tape.material_override as StandardMaterial3D).albedo_color = paint
+	label.modulate = PaperKit.PENCIL if paint.get_luminance() > 0.45 else Color.WHITE
+
+
+func _stamp_frame(frame: Node3D, label: Label3D) -> void:
+	for c: Node in frame.get_children():
+		c.queue_free()
+	if label.text == "":
+		return
+	var box := label.font.get_multiline_string_size(label.text, HORIZONTAL_ALIGNMENT_CENTER, -1, label.font_size) * label.pixel_size + Vector2(0.05, 0.02)
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = label.modulate
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	var t := 0.008
+	for side: Array in [[Vector2(0, box.y / 2), Vector2(box.x + t, t)], [Vector2(0, -box.y / 2), Vector2(box.x + t, t)],
+			[Vector2(box.x / 2, 0), Vector2(t, box.y - t)], [Vector2(-box.x / 2, 0), Vector2(t, box.y - t)]]:
+		var bar := MeshInstance3D.new()
+		var q := QuadMesh.new()
+		q.size = side[1]
+		bar.mesh = q
+		bar.material_override = mat
+		bar.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		bar.position = Vector3((side[0] as Vector2).x, (side[0] as Vector2).y, 0.0)
+		frame.add_child(bar)
 
 
 func _theory_count(iid: String, type: String) -> int:
@@ -1257,25 +1313,46 @@ func _draw_string(sid: String) -> void:
 	var tag := Label3D.new()
 	tag.name = "Tag"
 	tag.text = "%s %s" % [STRING_GLYPH[s["t"]], str(s.get("nm", "")).to_upper()]
+	tag.font = Fonts.typed()
 	tag.font_size = 20
 	tag.pixel_size = 0.0016
-	tag.outline_size = 6
-	tag.outline_modulate = Color(0.1, 0.08, 0.06)
-	tag.modulate = Palette.player_color(int(s.get("c", 0)))
+	tag.outline_size = 0
 	var tmid := a.lerp(b, 0.5) + Vector2(0, -sag - 0.03)
 	tag.position = Vector3(tmid.x, tmid.y, 0.06)
 	node.add_child(tag)
+	var strip := _strip("TagTape", tag.position - Vector3(0, 0, 0.001))
+	node.add_child(strip)
+	_stick_tape(strip, tag, Palette.player_color(int(s.get("c", 0))))
 	if s.get("flag", false):
 		var badge := Label3D.new()
 		badge.name = "Flag"
 		badge.text = "?!"
+		badge.font = Fonts.hand()
 		badge.font_size = 96
-		badge.pixel_size = 0.004
-		badge.outline_size = 16
-		badge.modulate = Color(1.0, 0.85, 0.1)
+		badge.pixel_size = 0.0021
+		badge.outline_size = 12
+		badge.outline_modulate = PaperKit.PENCIL
+		badge.modulate = PaperKit.PENCIL
+		badge.rotation.z = 0.12
 		var mid := a.lerp(b, 0.5) + Vector2(0, -sag + 0.12)
-		badge.position = Vector3(mid.x, mid.y, 0.08)
+		badge.position = Vector3(mid.x, mid.y, 0.085)
 		node.add_child(badge)
+		var sticker := MeshInstance3D.new()  # P29-09: a round yellow sticker
+		var disc := CylinderMesh.new()
+		disc.top_radius = 0.105
+		disc.bottom_radius = 0.105
+		disc.height = 0.004
+		disc.radial_segments = 24
+		disc.rings = 1
+		sticker.mesh = disc
+		var dot := StandardMaterial3D.new()
+		dot.albedo_color = Color(1.0, 0.80, 0.16)
+		dot.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		sticker.material_override = dot
+		sticker.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		sticker.rotation.x = PI / 2
+		sticker.position = Vector3(mid.x, mid.y, 0.08)
+		node.add_child(sticker)
 	_root.add_child(node)
 	_visuals[sid] = node
 
@@ -1310,26 +1387,27 @@ func _redraw_notes() -> void:
 			qm.size = NOTE_SIZE
 			quad.mesh = qm
 			var mat := StandardMaterial3D.new()
-			mat.albedo_color = Color(1.0, 0.92, 0.45)
+			mat.albedo_color = STICKY
 			quad.material_override = mat
 			quad.position.z = 0.06
 			node.add_child(quad)
 			var l := Label3D.new()
 			l.name = "Text"
-			l.font_size = 22
+			l.font = Fonts.hand()
+			l.font_size = 28
 			l.pixel_size = 0.0015
 			l.outline_size = 0
 			l.width = (NOTE_SIZE.x - 0.03) / 0.0015
 			l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			l.modulate = UiKit.INK
+			l.modulate = PaperKit.PENCIL
 			l.position.z = 0.061
 			node.add_child(l)
 			var by := Label3D.new()
 			by.name = "By"
+			by.font = Fonts.typed()
 			by.font_size = 16
 			by.pixel_size = 0.0015
-			by.outline_size = 5
-			by.outline_modulate = Color(0.1, 0.08, 0.06)
+			by.outline_size = 0
 			by.position = Vector3(0, -NOTE_SIZE.y / 2 + 0.018, 0.0615)
 			node.add_child(by)
 			_root.add_child(node)
@@ -1337,7 +1415,7 @@ func _redraw_notes() -> void:
 		(node.get_node("Text") as Label3D).text = str(notes[nid]["text"])
 		var nby := node.get_node("By") as Label3D
 		nby.text = "BY %s" % str(notes[nid].get("nm", "")).to_upper() if str(notes[nid].get("nm", "")) != "" else ""
-		nby.modulate = Palette.player_color(int(notes[nid].get("c", 0)))
+		nby.modulate = Palette.player_color(int(notes[nid].get("c", 0))).darkened(0.45)
 		var p := note_pos(nid)
 		node.position = Vector3(p.x, p.y, 0.0)
 		node.rotation.z = 0.06 if nid.substr(1).to_int() % 2 == 0 else -0.05
@@ -1372,7 +1450,8 @@ func _build_slots() -> void:
 				frame.add_child(dash)
 		var l := Label3D.new()
 		l.text = slot.to_upper() + "?"
-		l.font_size = 48
+		l.font = Fonts.hand()
+		l.font_size = 56
 		l.pixel_size = 0.0024
 		l.outline_size = 0
 		l.modulate = Color(0.75, 0.12, 0.1)
@@ -1391,6 +1470,7 @@ func highlight(iid: String) -> void:
 		return
 	var arrow := Label3D.new()
 	arrow.text = "▼ HERE"
+	arrow.font = Fonts.hand()
 	arrow.font_size = 96
 	arrow.pixel_size = 0.003
 	arrow.outline_size = 18
@@ -1429,6 +1509,7 @@ func _redraw_cursors() -> void:
 			node.add_child(hand)
 			var name_tag := Label3D.new()
 			name_tag.text = Net.display_name(peer)
+			name_tag.font = Fonts.hand()
 			name_tag.font_size = 32
 			name_tag.pixel_size = 0.0025
 			name_tag.outline_size = 8

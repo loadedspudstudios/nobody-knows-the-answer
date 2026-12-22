@@ -23,6 +23,19 @@ Overall look: `docs/img/concept_art_v1.png` still leads. This page covers what y
 - **Stamps** (red, double weight, tilted) only for a state: LOCKED, times, verdicts.
 - Buttons are sticky tabs: blue closes, mustard turns the page, green is the one main action.
 - Pieces: `PaperKit` (sheet, tape, paperclip, photo, stamp, icon) and `CaseFile` (folder with pages).
+- Text that may run long goes through `PaperKit.paragraph()`, which shrinks it to fit its box, and `PaperKit.line()` for one line that must not wrap.
+
+### The other paper screens
+
+Each one is a single real object, never a panel with buttons on it.
+
+| Screen | Object | Code |
+|---|---|---|
+| Board close-up | The corkboard itself. Typed zone headers, name tape in the player's colour, rubber-stamp verdicts, a round yellow ?! sticker. The history is a torn notepad, a new note is written on the sticky | `InvestigationBoard`, `board_ui.gd` |
+| Results | The Daily Clue: headline, the finished board as the picture, felt-pen ticks and crosses. The only place with newspaper type | `Newspaper` |
+| Notebook | A spiral pad with 12 ruled lines, handwriting only | `NotebookUI` (`notebook_ui.gd`) |
+| Phone tip | A pink "While you were out" slip, on the side so the office stays visible | `PhoneSlip` |
+| Records Archive | A wooden counter: blue steel aisles with crank wheels, shelves, cardboard boxes. Results are stamped | `ArchiveUI` |
 
 ## 3. Computers
 
@@ -48,6 +61,7 @@ Overall look: `docs/img/concept_art_v1.png` still leads. This page covers what y
 | Handwriting | Patrick Hand | SIL OFL 1.1 |
 | Typewriter | Special Elite | Apache 2.0 |
 | Terminal | VT323 | SIL OFL 1.1 |
+| Newspaper headlines | Abril Fatface | SIL OFL 1.1 |
 
 Files and licence texts are in `assets/ui/fonts/`. Add them to the credits screen when there is one.
 
@@ -58,3 +72,5 @@ Files and licence texts are in `assets/ui/fonts/`. Add them to the credits scree
 ![Case files](img/p29_case_file.png)
 ![Computers](img/p29_computers.png)
 ![Evidence models](img/p29_models.png)
+![Board](img/p29_board.png)
+![Newspaper, archive, notebook and phone slip](img/p29_paper_screens.png)
