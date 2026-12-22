@@ -106,7 +106,7 @@ Every player can carry **one** item in hand at a time. This is deliberate: it cr
 
 ## 6. Customization (slice)
 
-Walk to the wardrobe mirror, press E, and the camera swings to face your character. Three categories, three items each, cycled with left/right.
+Walk to the wardrobe mirror (in the Break Room since 2026-12-22), press E, and the camera swings to face your character. Three categories, three items each, cycled with left/right.
 
 | Hat | Outfit | Accessory |
 |---|---|---|

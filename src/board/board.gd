@@ -59,11 +59,20 @@ var _next: int = 1
 var _case: Dictionary = {}
 var _undo: Dictionary = {}  # P15-07: peer -> their last undoable action
 var _drag_from: Dictionary = {}  # peer -> {"iid", "p"} where their current drag started
+var _drag_done: Dictionary = {}  # peer -> the last request_drag that counts for nothing any more
 
 # --- visuals ---
 var _root: Node3D
 var _visuals: Dictionary = {}  # id -> Node3D
 var _cursor_nodes: Dictionary = {}
+const MOVE_HZ: float = 20.0  # how often a dragged card tells the host where it is
+const GLIDE: float = 12.0  # P16-09: how fast a moved card or a hand catches up with the last word on it (per second)
+var _shown: Dictionary = {}  # iid -> Vector2, where a card that is on the move is drawn; items[iid]["p"] is where it belongs
+var _paths: Dictionary = {}  # iid -> NetSmooth, a drag by somebody else that we are playing back
+var _own: String = ""  # the card in our own hand
+var _drag_n: int = 0  # our clock at the last drag message
+var _drag_sent_ms: int = 0
+var _own_until_ms: int = 0  # let go; waiting for the host until then
 var _ruler_labels: Array[Label3D] = []
 var _clearing: bool = false
 var _highlight: Node3D = null  # P15-08: "find on board" marker
@@ -326,13 +335,61 @@ func _add_item(peer: int, d: Dictionary, p: Vector2) -> String:
 
 
 @rpc("any_peer", "call_local", "reliable")
-func request_move(iid: String, p: Vector2, final: bool) -> void:
+func request_move(iid: String, p: Vector2, final: bool, n: int = 0) -> void:
 	if multiplayer.is_server():
+		if final:
+			_drag_done[_sender()] = maxi(n, int(_drag_done.get(_sender(), 0)))
 		host_move(_sender(), iid, p, final)
 
 
-func host_move(peer: int, iid: String, p: Vector2, final: bool) -> bool:
+## P16-09: the card under your own mouse goes where the mouse goes. The host hears about it (request_move) and tells the rest.
+func drag_here(iid: String, p: Vector2) -> void:
+	if not _visuals.has(iid):
+		return
+	_own = iid
+	_own_until_ms = 0
+	_paths.erase(iid)
+	_shown[iid] = clamp_to_board(p)
+	_show_item(iid, true)
+	var now := Time.get_ticks_msec()
+	if now - _drag_sent_ms >= int(1000.0 / MOVE_HZ):
+		_drag_sent_ms = now
+		_drag_n = NetSmooth.clock_ms()
+		request_drag.rpc_id(1, iid, p, _drag_n)
+
+
+## On the way: sent the quick way, a lost one doesn't hold up the next. n: the sender's clock, so everyone
+## can play the drag back evenly, and a late one never undoes the final request_move.
+@rpc("any_peer", "call_local", "unreliable_ordered")
+func request_drag(iid: String, p: Vector2, n: int) -> void:
+	if multiplayer.is_server() and n > int(_drag_done.get(_sender(), 0)):
+		host_move(_sender(), iid, p, false, n)
+
+
+## Stopped looking at the board with a card in hand: it is dropped right there.
+func let_go() -> void:
+	if _own != "" and _own_until_ms == 0:
+		drop_here(_own, _shown[_own])
+
+
+## Let go: it stays put until the host says where it ended up (it may settle into a slot).
+func drop_here(iid: String, p: Vector2) -> void:
+	_own_until_ms = Time.get_ticks_msec() + 1000
+	request_move.rpc_id(1, iid, p, true, _drag_n)
+
+
+## Host: a drag that will never be finished (they left, or walked too far away). Everyone gets the same last word.
+func _abandon_drag(peer: int) -> void:
+	var iid := str((_drag_from.get(peer, {}) as Dictionary).get("iid", ""))
+	_drag_from.erase(peer)
+	if items.has(iid):
+		_bcast(&"_c_move", [iid, items[iid]["p"], int(items[iid].get("v", 0))])
+
+
+func host_move(peer: int, iid: String, p: Vector2, final: bool, n: int = 0) -> bool:
 	if not _may_touch(peer) or not items.has(iid):
+		if final:
+			_abandon_drag(peer)
 		return false
 	var it: Dictionary = items[iid]
 	var drag: Dictionary = _drag_from.get(peer, {})
@@ -349,7 +406,7 @@ func host_move(peer: int, iid: String, p: Vector2, final: bool) -> bool:
 		_drag_from.erase(peer)
 		_remember(peer, {"k": "move", "iid": iid, "from": drag["p"], "v": it["v"]})
 	else:
-		_bcast(&"_c_move_fast", [iid, it["p"], it["v"]])
+		_bcast(&"_c_move_fast", [iid, it["p"], it["v"], n])
 	return true
 
 
@@ -563,7 +620,8 @@ func host_remove_note(peer: int, nid: String) -> bool:
 
 func host_dropped(peer: int) -> void:
 	_undo.erase(peer)
-	_drag_from.erase(peer)
+	_abandon_drag(peer)
+	_drag_done.erase(peer)
 
 
 func host_snapshot(_to_pid: Dictionary) -> Dictionary:
@@ -771,11 +829,17 @@ func _c_item(iid: String, it: Dictionary) -> void:
 
 
 @rpc("authority", "call_local", "unreliable_ordered")
-func _c_move_fast(iid: String, p: Vector2, v: int) -> void:
+func _c_move_fast(iid: String, p: Vector2, v: int, ms: int) -> void:
 	if items.has(iid) and v >= int(items[iid].get("v", 0)):
 		items[iid]["p"] = p
 		items[iid]["v"] = v
-		_place_item(iid)
+		if ms > 0 and iid != _own:
+			var path: NetSmooth = _paths.get(iid)
+			if path == null or absi(ms - int(path.newest()[NetSmooth.MS])) > 500:  # a new drag, or somebody else's clock
+				path = NetSmooth.new(false, 1300.0 / MOVE_HZ)  # slack enough for one lost message
+				_paths[iid] = path
+			path.push(NetSmooth.pack_at(ms, Vector3(p.x, p.y, 0), Vector3.ZERO))
+		_glide(iid)
 
 
 @rpc("authority", "call_local", "reliable")
@@ -784,7 +848,11 @@ func _c_move(iid: String, p: Vector2, v: int) -> void:
 		return
 	items[iid]["p"] = p
 	items[iid]["v"] = v
-	_place_item(iid)
+	if iid == _own and _own_until_ms != 0:
+		_own = ""
+	if _paths.has(iid):
+		(_paths[iid] as NetSmooth).set_meta("over", true)
+	_glide(iid)
 	changed.emit()
 
 
@@ -815,6 +883,10 @@ func _c_remove(kind: String, id: String) -> void:
 	match kind:
 		"item":
 			items.erase(id)
+			_shown.erase(id)
+			_paths.erase(id)
+			if id == _own:
+				_own = ""
 		"string":
 			strings.erase(id)
 		"note":
@@ -847,6 +919,9 @@ func _c_cursor(peer: int, p: Vector2, on: bool) -> void:
 func _c_clear() -> void:
 	## P4-11: everything falls off the board, then the cork is bare again.
 	_clearing = true
+	_shown = {}
+	_paths = {}
+	_own = ""
 	var falling: Array = _visuals.values()
 	_visuals = {}
 	items = {}
@@ -877,6 +952,8 @@ func _rebuild() -> void:
 		if is_instance_valid(n):
 			n.queue_free()
 	_visuals = {}
+	_shown = {}
+	_paths = {}
 	for iid: String in items:
 		_draw_item(iid, false)
 	for sid: String in strings:
@@ -1031,9 +1108,55 @@ func _place_item(iid: String) -> void:
 	var node: Node3D = _visuals.get(iid)
 	if node == null:
 		return
-	var p: Vector2 = items[iid]["p"]
-	node.position = Vector3(p.x, p.y, 0.0)
-	_redraw_strings_for(iid)
+	if iid != _own:
+		_shown.erase(iid)
+		_paths.erase(iid)
+	_show_item(iid, false)
+
+
+## P16-09: start moving a card towards where it belongs now.
+func _glide(iid: String) -> void:
+	if iid != _own and not _shown.has(iid) and _visuals.has(iid):
+		var at := (_visuals[iid] as Node3D).position
+		_shown[iid] = Vector2(at.x, at.y)
+
+
+func _process(delta: float) -> void:
+	if _own != "" and _own_until_ms != 0 and Time.get_ticks_msec() > _own_until_ms:
+		_own = ""
+	var step := 1.0 - exp(-GLIDE * delta)
+	for iid: String in _shown.keys():
+		if iid == _own:
+			continue
+		var to: Vector2 = items[iid]["p"]
+		if _paths.has(iid):  # still being dragged: follow the way it went
+			var path := _paths[iid] as NetSmooth
+			var way: Vector3 = path.sample()[NetSmooth.POS]
+			if path.play_ms() > int(path.newest()[NetSmooth.MS]) + (0 if path.has_meta("over") else 400):
+				_paths.erase(iid)
+			_shown[iid] = (_shown[iid] as Vector2).lerp(Vector2(way.x, way.y), 1.0 - exp(-40.0 * delta))
+			_show_item(iid, true)
+			continue
+		_shown[iid] = (_shown[iid] as Vector2).lerp(to, step)
+		if (_shown[iid] as Vector2).distance_to(to) < 0.001:
+			_place_item(iid)
+		else:
+			_show_item(iid, true)
+	for peer: int in _cursor_nodes:
+		if cursors.has(peer):
+			var hand := _cursor_nodes[peer] as Node3D
+			hand.position = hand.position.lerp(Vector3(cursors[peer].x, cursors[peer].y, 0.12), step)
+
+
+## How far a card is drawn from where it belongs.
+func _drift(iid: String) -> Vector2:
+	return (_shown[iid] as Vector2) - (items[iid]["p"] as Vector2) if _shown.has(iid) and items.has(iid) else Vector2.ZERO
+
+
+func _show_item(iid: String, moving: bool) -> void:
+	var p: Vector2 = (items[iid]["p"] as Vector2) + _drift(iid)
+	(_visuals[iid] as Node3D).position = Vector3(p.x, p.y, 0.0)
+	_redraw_strings_for(iid, moving)
 	_redraw_notes()
 
 
@@ -1050,24 +1173,25 @@ func _thunk(node: Node3D) -> void:
 	tw.tween_property(tack, "position:z", z, 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 
 
-func _redraw_strings_for(iid: String) -> void:
+func _redraw_strings_for(iid: String, moving: bool = false) -> void:
 	for sid: String in strings:
 		if strings[sid]["a"] == iid or strings[sid]["b"] == iid:
-			_draw_string(sid)
+			_draw_string(sid, moving)
 
 
-func _draw_string(sid: String) -> void:
+## moving: coarser twine, cheap enough to redraw every frame.
+func _draw_string(sid: String, moving: bool = false) -> void:
 	if _visuals.has(sid):
 		(_visuals[sid] as Node).free()
 		_visuals.erase(sid)
 	var s: Dictionary = strings[sid]
 	if not (items.has(s["a"]) and items.has(s["b"])):
 		return
-	var a := tack_point(s["a"])
-	var b := tack_point(s["b"])
+	var a := tack_point(s["a"]) + _drift(s["a"])
+	var b := tack_point(s["b"]) + _drift(s["b"])
 	var node := MeshInstance3D.new()
 	node.name = sid
-	node.mesh = _twine(a, b, 0.0 if s["t"] == "contradicts" else minf(0.25, a.distance_to(b) * 0.09), STRING_COLORS[s["t"]])
+	node.mesh = _twine(a, b, 0.0 if s["t"] == "contradicts" else minf(0.25, a.distance_to(b) * 0.09), STRING_COLORS[s["t"]], 0.06 if moving else 0.012)
 	var mat := StandardMaterial3D.new()
 	mat.vertex_color_use_as_albedo = true
 	mat.vertex_color_is_srgb = true
@@ -1096,10 +1220,10 @@ func _draw_string(sid: String) -> void:
 
 ## Two-ply twine: a sagging cord whose light and dark strands wind round each other. It lies flat on the cork and
 ## passes behind every pinned thing, so it never crosses anybody's words.
-static func _twine(a: Vector2, b: Vector2, sag: float, color: Color) -> ArrayMesh:
+static func _twine(a: Vector2, b: Vector2, sag: float, color: Color, turn_m: float = 0.012) -> ArrayMesh:
 	const SIDES: int = 6
 	const THICK: float = 0.009
-	var turns := maxi(8, int(a.distance_to(b) / 0.012))
+	var turns := maxi(8, int(a.distance_to(b) / turn_m))
 	var rings: Array[PackedVector3Array] = []
 	for i: int in turns + 1:
 		var t := float(i) / turns
@@ -1139,6 +1263,11 @@ func _redraw_notes() -> void:
 		if l.text != str(n["text"]):
 			_write_on(l, str(n["text"]))
 		var p := note_pos(nid)
+		var on := str(n["on"])
+		if strings.has(on):
+			p += (_drift(strings[on]["a"]) + _drift(strings[on]["b"])) / 2
+		else:
+			p += _drift(on)
 		node.position = Vector3(p.x, p.y, 0.0)
 		node.rotation.z = 0.06 if nid.substr(1).to_int() % 2 == 0 else -0.05
 
@@ -1231,8 +1360,7 @@ func _redraw_cursors() -> void:
 			node.add_child(name_tag)
 			_root.add_child(node)
 			_cursor_nodes[peer] = node
-		var p: Vector2 = cursors[peer]
-		node.position = Vector3(p.x, p.y, 0.12)
+			node.position = Vector3(cursors[peer].x, cursors[peer].y, 0.12)  # from here on it glides (_process)
 
 
 # --- P4-10: snapshot ---------------------------------------------------------------------------

@@ -387,6 +387,7 @@ From research R6 and Scam Line's Steam Deck disconnect reviews. Everything here 
 | P16-06 ✅ | Smoother joins: joining during vote, reveal or results waits in the office instead of popping in mid-animation; mid-case joiners stay office ghosts | C | S |
 | P16-07 ✅ | Network soak autotest: forced disconnect + rejoin mid-case, host crash + resume, 3 cases back to back, 150 ms + 5% loss; checks privacy (a rejoiner gets only their role's data) | C | M |
 | P16-08 | Playtest: pull a network cable mid-case on purpose | J | S |
+| P16-09 ✅ | Smooth objects over the network: other players, carried and thrown items, racing chairs, office characters and board cards move steadily on every screen; your own grabs, throws, put-downs and card drags show at once. Measured by `python3 tools/net_smooth.py` | C | M |
 
 **Built (P16-01 to P16-07).** The exit test runs as `python3 tools/net_soak.py`. Choices worth knowing:
 - The host checks a player's id, version and password during the connection handshake, so nobody receives game data before being let in. Player ids are never shown or sent to other players.
@@ -394,6 +395,12 @@ From research R6 and Scam Line's Steam Deck disconnect reviews. Everything here 
 - Pausing stops only the case clock; people can keep working. It restarts by itself when everyone is back.
 - A role can be handed over once its 3 minutes are up, or right away after a kick. If the original player turns up later, they are an office ghost until the lobby.
 - A resumed case keeps its clock stopped until the whole team is back, or until the host starts it.
+
+**Built (P16-09).** How movement travels now (`src/net/net_smooth.gd`):
+- Updates carry the sender's clock and are played back 0.07 to 0.17 s late, depending on the line, so there is always a next one to glide to.
+- Something in a hand is never sent. It follows the holder's hand on every screen.
+- Your own grab, throw or put-down shows at once as a guess, and the host's answer takes over. If somebody else was faster, the thing goes to them.
+- The host still decides everything, and checks reach against the newest position it has, not the smoothed one.
 
 ### Phase 17: Voice, comms and settings you can rely on
 
@@ -708,6 +715,8 @@ Added and built 2026-12-22 at Josh's request: a female body, all the outfits for
 | P31-07 ✅ | Comic intro (was P28-06): 3 entrances (hat tip, the trip, heroic wind), 3 backdrops, 3 sounds, and a banner that shows your title, a joke about your job or your own words. The mirror plays it; "Play my intro" shows the full page | C | M |
 | P31-08 ✅ | Safety for typed words: one line of 40 letters, cleaned by the host; a setting to hide friends' words, muting hides them too, and the host can take them down for the session | C | S |
 | P31-09 ✅ | Autotest: every piece exists for both bodies, old profiles still load, looks and intros reach everyone, junk is cleaned | C | S |
+| P31-11 ✅ | Fix from Josh's first playtest: the wardrobe broke the second time you opened it (its tabs still pointed at the first visit's buttons) and left you stuck. The autotest now visits it three times on every machine | C | S |
+| P31-12 ✅ | The wardrobe mirror and coat rack moved to the Break Room, beside the filing cabinets, at Josh's request. The Break Room is shut during a case, so clothes change between cases, as before | C | S |
 | P31-10 | Playtest: which clothes poke through, which hat is too much, does the disco ball distract in a case? | J | S |
 
 Pictures: `img/p31_office.jpg`, `img/p31_bodies_and_skins.jpg`, `img/p31_hats.jpg`, `img/p31_wardrobe.jpg`, `img/p31_comic_intros.jpg`.
