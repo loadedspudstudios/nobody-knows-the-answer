@@ -105,7 +105,7 @@ func _picture(board: InvestigationBoard) -> void:
 	shot.position = PICTURE.position + Vector2(6, 6)
 	shot.size = PICTURE.size - Vector2(12, 12)
 	shot.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	shot.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	shot.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED  # P21-06: a bigger board still fits, edge to edge
 	_page.add_child(shot)
 	_type("The agency's board, exactly as they left it.", PICTURE.position + Vector2(0, PICTURE.size.y + 3), 14, PICTURE.size.x)
 	if board:

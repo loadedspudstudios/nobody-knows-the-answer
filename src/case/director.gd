@@ -8,6 +8,10 @@ extends Node
 
 signal catalog_changed
 signal agency_changed
+signal record_received(record: Dictionary)  # P21-02: one case out of the cabinet, as much of it as you may read
+signal record_board_received(id: int, picture: Texture2D)
+signal index_received(rows: Array)
+signal pose_changed(peer: int, pose: int)  # P21-01: the team photo
 signal claims_changed
 signal vote_started(info: Dictionary)
 signal vote_updated(votes: Dictionary)
@@ -88,7 +92,7 @@ func _ready() -> void:
 		"briefing": 2.5 if fast else 20.0,
 		"swap": 1.5 if fast else 15.0,
 		"investigation": 12.0 if fast else -1.0,  # -1 = the case file's timer_seconds
-		"results": 1.5 if fast else 10.0,
+		"results": 1.5 if fast else 45.0  # P21: two pages and a photo; [Space] from everyone ends it sooner,
 	}
 
 
@@ -108,6 +112,7 @@ func setup() -> void:
 			ResumeStore.clear()
 	_agency = Agency.load_or_new()
 	agency_public = _agency.public()
+	Net.office_rep = _agency.reputation
 	Net.player_added.connect(_on_player_added)
 	Net.player_removed.connect(_on_player_removed)
 	catalog_changed.emit()
@@ -435,7 +440,7 @@ func _sender() -> int:
 
 
 @rpc("any_peer", "call_local", "reliable")
-func request_cosmetics(c: Dictionary) -> void:
+func request_cosmetics(c: Dictionary, title: String = "") -> void:
 	if not Net.is_host():
 		return
 	var id := _sender()
@@ -443,8 +448,7 @@ func request_cosmetics(c: Dictionary) -> void:
 		_c_toast.rpc_id(id, "No changing during work hours!")
 		return
 	if Net.players.has(id):
-		Net.players[id]["cosmetics"] = Net._clean_cosmetics(c)
-		Net._broadcast_roster()
+		Net.host_dress(id, c, title)
 
 
 @rpc("any_peer", "call_local", "reliable")
@@ -628,7 +632,8 @@ func _start_case() -> void:
 		var tag_pool: Array = Roles.TAGLINES[r[0]] if not r.is_empty() else ["Unpaid Intern"]
 		panels.append({
 			"peer": p, "number": i + 1, "name": Net.display_name(p),
-			"rank": Roles.RANKS[_rng.randi_range(0, 2)], "tagline": tag_pool[_rng.randi_range(0, tag_pool.size() - 1)],
+			"rank": Roles.RANKS[_rng.randi_range(0, 2)],
+			"tagline": Titles.title_name(str(Net.players[p]["title"])) if str(Net.players[p]["title"]) != "" else tag_pool[_rng.randi_range(0, tag_pool.size() - 1)],  # P21-03
 			"pose": _rng.randi_range(0, 2), "cosmetics": Net.players[p]["cosmetics"], "role": Roles.display(r),
 		})
 		_seen_reveal[p] = true
@@ -759,18 +764,152 @@ func _finish_case(solved: bool, reason: String, correct: Dictionary, chosen: Dic
 	var score: int = parts["total"]
 	var rep: int = score / 10
 	var gold := solved and score >= 90
-	_agency.record(_current, solved, score, rep, team, gold)
-	agency_public = _agency.public()
+	var filed := _file_record(solved, reason, correct, chosen, left, parts, gold, rep, team, act)
 	var result := {
 		"number": _current["number"], "title": _current["title"], "solved": solved, "reason": reason,
 		"solution": CaseLibrary.solution_text(_current), "score": score, "rep": rep,
 		"reputation": _agency.reputation, "team": team,
 		"correct": correct, "chosen": chosen, "parts": parts, "gold": gold,
-	}
+	}.merged(filed)
 	Session.request_state(Session.State.RESULTS)
 	_continues = {}
 	_deadline_ms = Time.get_ticks_msec() + int(_t["results"] * 1000)
 	_c_results.rpc(result)
+
+
+# --- P21: the record, titles and the team photo ----------------------------------------------------
+
+var _record_id: int = 0  # host: the case on the results screen
+var _photo: Dictionary = {}  # host: peer -> index in that record's people
+
+
+func _file_record(solved: bool, reason: String, correct: Dictionary, chosen: Dictionary, left: float, parts: Dictionary, gold: bool, rep: int, team: Array, act: Activity) -> Dictionary:
+	## Files the case and hands out titles. Returns what the results page shows on top of the score.
+	var counts := act.counts() if act else {}
+	var accuser := _investigation().submitted_by
+	_count_the_ending(counts, solved, correct, gold, left, accuser)
+	var held := {}
+	var here := {}
+	for p: int in counts:
+		if Net.players.has(p):  # someone who has left can't be handed anything
+			here[p] = counts[p]
+			held[p] = Net.players[p]["titles"]
+	var won := Titles.award(here, held)
+	var sums := {}
+	for p: int in counts:
+		for k: String in counts[p]:
+			sums[k] = int(sums.get(k, 0)) + int(counts[p][k])
+	var paper_left := 0
+	for r: String in _investigation().paper:
+		paper_left += int(_investigation().paper[r])
+	var rep0 := _agency.reputation
+	Net.office_rep = rep0 + rep
+	var people: Array = []
+	var news := {}
+	_photo = {}
+	for p: int in roles:
+		var before: Array = (held.get(p, []) as Array).duplicate()
+		var rep_before := maxi(rep0, int(Net._info(p).get("rep", 0)))
+		var id := str(won.get(p, {}).get("id", ""))
+		if Net.players.has(p):
+			Net.host_reward(p, id)
+			news[p] = Closet.news(rep_before, before, maxi(Net.office_rep, rep_before), Net.players[p]["titles"])
+		_photo[p] = people.size()
+		people.append({
+			"name": Net.display_name(p), "tag": PlayerIdentity.tag(Net.pid_of(p)), "roles": roles[p], "look": Net._info(p).get("cosmetics", {}),
+			"title": id if id != "" else str(Net._info(p).get("title", "")), "earned": id, "pose": _rng.randi_range(0, 2),
+		})
+	var line := CaseRecords.worst_mistake(_current, solved, correct, chosen, left / lab_scale(), parts, sums, paper_left)
+	_record_id = _agency.record({
+		"case_id": _current["id"], "number": _current["number"], "title": _current["title"], "category": _current.get("category", ""),
+		"solved": solved, "gold": gold, "score": parts["total"], "team": team, "seconds": maxf(0.0, _case_seconds - left) / lab_scale(),
+		"reason": reason, "mistake": line, "chosen": chosen, "correct": correct, "people": people,
+	}, rep)
+	agency_public = _agency.public()
+	Net._broadcast_roster()
+	return {"record": _record_id, "mistake": line, "titles": won, "news": news,
+		"photo": people.map(func(m: Dictionary) -> Dictionary: return {"name": m["name"], "look": Closet.clean(m["look"]), "pose": m["pose"], "title": m["title"]}),
+		"photo_of": _photo}
+
+
+func _count_the_ending(counts: Dictionary, solved: bool, correct: Dictionary, gold: bool, left: float, accuser: int) -> void:
+	if counts.has(accuser):
+		counts[accuser]["wrong_who"] = 0 if correct.get("who", false) else 1
+		counts[accuser]["gold"] = 1 if gold else 0
+		counts[accuser]["last_minute"] = 1 if solved and left < 60.0 * lab_scale() else 0
+	if solved:
+		return
+	var best := 0
+	for p: int in counts:
+		if p != accuser and int(counts[p]["work"]) > int(counts.get(best, {}).get("work", 0)):
+			best = p
+	if best != 0:
+		counts[best]["blameless"] = 1
+
+
+@rpc("any_peer", "call_local", "reliable")
+func request_pose(pose: int) -> void:
+	## P21-01: everyone picks how they stand in the team photo (Rule of Three).
+	if not Net.is_host() or Session.state != Session.State.RESULTS or pose < 0 or pose > 2 or not _photo.has(_sender()):
+		return
+	_agency.find(_record_id)["people"][_photo[_sender()]]["pose"] = pose
+	_c_pose.rpc(int(_photo[_sender()]), pose)
+
+
+@rpc("authority", "call_local", "reliable")
+func _c_pose(who: int, pose: int) -> void:
+	pose_changed.emit(who, pose)
+
+
+func _file_poses() -> void:
+	_agency.save()
+	agency_public = _agency.public()
+	_photo = {}
+
+
+func host_keep_board(tex: Texture2D) -> void:
+	if Net.is_host() and Session.state == Session.State.RESULTS and _record_id > 0:
+		CaseRecords.keep_board(_record_id, tex)
+
+
+# --- P21-02: reading the cabinet (lobby only) ---
+
+@rpc("any_peer", "call_local", "reliable")
+func request_index() -> void:
+	if Net.is_host() and Session.state == Session.State.LOBBY:
+		_c_index.rpc_id(_sender(), _agency.history.slice(maxi(0, _agency.history.size() - CaseRecords.INDEX_ROWS)).map(CaseRecords.row))
+
+
+@rpc("any_peer", "call_local", "reliable")
+func request_record(id: int) -> void:
+	if not Net.is_host() or Session.state != Session.State.LOBBY:
+		return
+	var r := _agency.find(id)
+	var to := _sender()
+	if r.is_empty() or not Net.players.has(to):
+		return
+	var tag := str(Net.players[to]["tag"])
+	_c_record.rpc_id(to, CaseRecords.detail(r, tag))
+	var picture := CaseRecords.board_bytes(id) if CaseRecords.was_there(r, tag) else PackedByteArray()
+	if not picture.is_empty():
+		_c_record_board.rpc_id(to, id, picture)
+
+
+@rpc("authority", "call_local", "reliable")
+func _c_index(rows: Array) -> void:
+	index_received.emit(rows)
+
+
+@rpc("authority", "call_local", "reliable")
+func _c_record(r: Dictionary) -> void:
+	record_received.emit(r)
+
+
+@rpc("authority", "call_local", "reliable")
+func _c_record_board(id: int, jpg: PackedByteArray) -> void:
+	var img := Image.new()
+	if img.load_jpg_from_buffer(jpg) == OK:
+		record_board_received.emit(id, ImageTexture.create_from_image(img))
 
 
 func _to_lobby() -> void:
@@ -796,6 +935,7 @@ func _to_lobby() -> void:
 	var board := _investigation().board_node()
 	if board:
 		board.host_lobby()
+	_file_poses()
 	_current = {}
 	_proposal = {}
 	roles = {}
@@ -884,6 +1024,7 @@ func _c_investigation(seconds: float) -> void:
 
 @rpc("authority", "call_local", "reliable")
 func _c_results(result: Dictionary) -> void:
+	Net.keep_reward(str(result["titles"].get(multiplayer.get_unique_id(), {}).get("id", "")), int(result["reputation"]))  # P21-03
 	results_shown.emit(result)
 
 

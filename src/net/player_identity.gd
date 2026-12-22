@@ -47,6 +47,11 @@ static func _claim_slot() -> int:
 
 
 static func save_profile(profile: Dictionary) -> void:
+	## P21-03: two windows on one PC share this file, so a title the other one earned meanwhile is kept.
+	var disk: Variant = JSON.parse_string(FileAccess.get_file_as_string("user://profile.json")) if FileAccess.file_exists("user://profile.json") else null
+	if disk is Dictionary:
+		profile["titles"] = Titles.clean((profile.get("titles", []) as Array) + Titles.clean((disk as Dictionary).get("titles", [])))
+		profile["rep"] = maxi(int(profile.get("rep", 0)), int(str((disk as Dictionary).get("rep", 0))))
 	write_json("user://profile.json", profile)
 
 

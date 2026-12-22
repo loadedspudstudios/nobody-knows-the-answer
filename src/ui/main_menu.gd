@@ -153,7 +153,10 @@ func _load_profile() -> void:
 	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(PROFILE_PATH))
 	if data is Dictionary:
 		Net.local_profile["name"] = Net._clean_name(str((data as Dictionary).get("name", "Intern")))
-		Net.local_profile["cosmetics"] = Net._clean_cosmetics((data as Dictionary).get("cosmetics", {}))
+		Net.local_profile["cosmetics"] = Closet.clean((data as Dictionary).get("cosmetics", {}))
+		Net.local_profile["titles"] = Titles.clean((data as Dictionary).get("titles", []))
+		Net.local_profile["title"] = str((data as Dictionary).get("title", ""))
+		Net.local_profile["rep"] = Net.clean_rep((data as Dictionary).get("rep", 0))
 		Net.local_profile["last_address"] = str((data as Dictionary).get("last_address", "127.0.0.1"))
 		Net.local_profile["player_ids"] = (data as Dictionary).get("player_ids", [])
 	if PlayerIdentity.ensure_ids(Net.local_profile):

@@ -27,7 +27,7 @@ func _inv() -> Investigation:
 static func cosmetics_for(suspect_name: String) -> Dictionary:
 	## Deterministic "mugshot" look from the name, so every peer builds the same suspect.
 	var h := absi(suspect_name.hash())
-	return {"hat": h % 3, "outfit": (h / 3) % 3, "accessory": (h / 9) % 3, "skin": (h / 27) % 3, "hair": (h / 81) % 3}
+	return {"hat": h % 3, "outfit": (h / 3) % 3, "face": [0, 2, 1][(h / 9) % 3], "neck": [0, 1, 0][(h / 9) % 3], "skin": (h / 27) % 3, "hair": (h / 81) % 3}
 
 
 func _ready() -> void:

@@ -29,13 +29,14 @@ const SPAWN_POINTS: Array[Vector3] = [Vector3(-1.5, 0, 3.5), Vector3(1.5, 0, 3.5
 var _drawers: Array[CaseDrawer] = []
 var _desks: Array[RoleDesk] = []
 var _wall_labels: Array[Label3D] = []
+var _wall_lines: Array[Label3D] = []  # P21-02: the worst mistake under each title
+var _wall_plaques: Array[Label3D] = []  # P21-03: who was on it, and what they were called
+var growth: OfficeGrowth
 var _rep_label: Label3D
 var _wall_thumbs: Array[Sprite3D] = []
 var _wall_ribbons: Array[MeshInstance3D] = []
 var _clock_label: Label3D
 var _clock_end_ms: int = 0
-var _pending_thumb: Texture2D = null
-var _thumb_cache: Dictionary = {}  # wall index -> Texture2D
 
 
 func _ready() -> void:
@@ -119,7 +120,11 @@ func _ready() -> void:
 	add_child(sup_ui)
 	_build_environment()
 	_build_room()
+	InvestigationBoard.extra = 0.0
 	_build_board_wall()
+	growth = OfficeGrowth.new()  # P21-06
+	growth.name = "Growth"
+	add_child(growth)
 	_build_island()
 	_build_desks()
 	_build_fixtures()
@@ -141,6 +146,10 @@ func _ready() -> void:
 	director.catalog_changed.connect(_refresh_folders)
 	director.agency_changed.connect(_refresh_folders)
 	director.agency_changed.connect(_refresh_wall)
+	director.agency_changed.connect(_grow)
+	growth.grew.connect(func(names: Array) -> void:
+		await get_tree().create_timer(4.0).timeout
+		director.toast.emit("New in the office: %s." % (names[0] if names.size() == 1 else ", ".join(names.slice(0, -1)) + " and " + str(names[-1]))))
 	director.claims_changed.connect(_refresh_desks)
 	director.roles_changed.connect(_refresh_desks)
 	leads.lamps_changed.connect(func() -> void:
@@ -154,6 +163,7 @@ func _ready() -> void:
 	director.setup()
 	Audio.start_office()
 	_refresh_wall()
+	_grow()
 
 
 func _refresh_folders() -> void:
@@ -167,39 +177,36 @@ func _refresh_desks() -> void:
 
 
 func _refresh_wall() -> void:
-	## P2-12: the Case Wall shows the most recent five cases as frames.
+	## P2-12, P21-01: the last five cases: the team photo, the title, the worst mistake and who was on it.
 	var wall: Array = director.agency_public.get("wall", [])
-	if _pending_thumb and Session.state == Session.State.LOBBY and not wall.is_empty():
-		_thumb_cache[wall.size() - 1] = _pending_thumb
-		DirAccess.make_dir_recursive_absolute("user://boards")
-		_pending_thumb.get_image().save_png("user://boards/%d.png" % (wall.size() - 1))
-		_pending_thumb = null
-	var first := maxi(0, wall.size() - _wall_labels.size())
-	var recent: Array = wall.slice(first)
 	for i: int in _wall_labels.size():
-		var l := _wall_labels[i]
-		if i < recent.size():
-			var h: Dictionary = recent[i]
-			l.text = "#%s\n%s\n%s%s" % [h["number"], h["title"], "SOLVED" if h["solved"] else "UNSOLVED", "\n★ GOLD ★" if h.get("gold", false) else ""]
-			l.modulate = Palette.COLORS["charcoal"]
-			_wall_ribbons[i].visible = true
+		var h: Dictionary = wall[i] if i < wall.size() else {}
+		var there := not h.is_empty()
+		_wall_ribbons[i].visible = there
+		_wall_labels[i].text = "#%s  %s%s" % [h["number"], h["title"], "  ★" if h["gold"] else ""] if there else "(your next case)"
+		_wall_labels[i].modulate = Palette.COLORS["charcoal"] if there else Color(0.4, 0.4, 0.4)
+		_wall_lines[i].text = ("SOLVED. " if h["solved"] else "FAILED. ") + str(h["mistake"]) if there else ""
+		_wall_plaques[i].text = "\n".join((h["people"] as Array).slice(0, 4).map(func(p: Dictionary) -> String:
+			return "%s, %s" % [p["name"], Titles.title_name(p["title"]) if str(p["title"]) != "" else Roles.display(p["roles"])])) if there else "RESERVED"
+		_wall_thumbs[i].texture = null
+		if there:
 			_wall_ribbons[i].material_override = Palette.mat("plant" if h["solved"] else "red")
-			_wall_thumbs[i].texture = _thumb(first + i)
-			if _wall_thumbs[i].texture:
-				_wall_thumbs[i].pixel_size = 0.8 / float(_wall_thumbs[i].texture.get_width())
-		else:
-			_wall_ribbons[i].visible = false
-			_wall_thumbs[i].texture = null
-			l.text = "(your\nnext case)"
-			l.modulate = Color(0.4, 0.4, 0.4)
+			_hang_photo(i, h)
 	_rep_label.text = "THE NOBODY AGENCY · REPUTATION: %d" % int(director.agency_public.get("reputation", 0))
 
 
-func _thumb(index: int) -> Texture2D:
-	if not _thumb_cache.has(index):
-		var path := "user://boards/%d.png" % index
-		_thumb_cache[index] = ImageTexture.create_from_image(Image.load_from_file(path)) if FileAccess.file_exists(path) else null
-	return _thumb_cache[index]
+func _hang_photo(i: int, h: Dictionary) -> void:
+	var tex := await TeamPhoto.take(self, h["people"])
+	var now: Array = director.agency_public.get("wall", [])
+	if tex and i < now.size() and int(now[i]["id"]) == int(h["id"]):  # another case may have come in meanwhile
+		_wall_thumbs[i].texture = tex
+		_wall_thumbs[i].pixel_size = 0.72 / tex.get_width()
+
+
+## P21-06. During a case nothing changes; a player who joins or a host who resumes one gets the office as it was.
+func _grow() -> void:
+	if Session.state == Session.State.LOBBY or not growth.has_meta(&"looked"):
+		growth.refresh(self, director.agency_public)
 
 
 # --- players -----------------------------------------------------------------
@@ -452,33 +459,72 @@ func _build_room() -> void:
 		fm.position = Vector3(0, -0.31, 0.02)
 		fm.rotation.y = PI
 		frame.add_child(fm)
-		var ribbon := _mesh_box(Vector3(0.3, 0.07, 0.01), "plant", Vector3(0.3, -0.27, -0.04))
-		ribbon.rotation.z = 0.35
+		var ribbon := _mesh_box(Vector3(0.3, 0.07, 0.01), "plant", Vector3(-0.36, 0.25, -0.045))
+		ribbon.rotation.z = 0.7
 		frame.add_child(ribbon)
 		_wall_ribbons.append(ribbon)
 		var l := Label3D.new()
-		l.font_size = 24
-		l.pixel_size = 0.003
+		l.font = Fonts.bold()
+		l.font_size = 40
+		l.pixel_size = 0.0013
 		l.outline_size = 0
-		l.width = 220
+		l.width = 560
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.line_spacing = -8
 		l.rotation.y = PI
-		l.position = Vector3(0, -0.07, -0.035)
+		l.position = Vector3(0, -0.105, -0.035)
 		frame.add_child(l)
 		_wall_labels.append(l)
+		var line := Label3D.new()
+		line.font = Fonts.hand()
+		line.font_size = 34
+		line.pixel_size = 0.0012
+		line.outline_size = 0
+		line.width = 600
+		line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		line.line_spacing = -6
+		line.modulate = Palette.COLORS["red"]
+		line.rotation.y = PI
+		line.position = Vector3(0, -0.185, -0.035)
+		frame.add_child(line)
+		_wall_lines.append(line)
+		var brass := _mesh_box(Vector3(0.84, 0.17, 0.012), "gold", Vector3(0, -0.415, 0.012))
+		frame.add_child(brass)
+		var names := Label3D.new()
+		names.font = Fonts.hand()
+		names.font_size = 32
+		names.pixel_size = 0.0011
+		names.line_spacing = -8
+		names.outline_size = 0
+		names.modulate = Palette.COLORS["black"]
+		names.rotation.y = PI
+		names.position = Vector3(0, -0.415, 0.004)
+		frame.add_child(names)
+		_wall_plaques.append(names)
+		var spot := RecordSpot.make(Vector3(0, -0.06, -0.02), Vector3(0.94, 0.88, 0.07), i)  # P21-02
+		spot.name = "Read"
+		frame.add_child(spot)
 		var thumb := Sprite3D.new()  # P4-10: board snapshot thumbnail
 		thumb.rotation.y = PI
-		thumb.position = Vector3(0, 0.17, -0.034)
+		thumb.position = Vector3(0, 0.105, -0.034)
 		thumb.shaded = false
 		frame.add_child(thumb)
 		_wall_thumbs.append(thumb)
+	# P21-02: older cases are in the binder beside the wall.
+	var stand := RecordSpot.make(Vector3(-3.95, 0, D / 2 - 0.42), Vector3(0.66, 1.1, 0.46), -1)
+	stand.name = "ArchiveBinder"
+	(stand.get_child(0) as Node3D).position.y = 0.55
+	var binder := Toon.model("PROP_ArchiveBinder")
+	stand.add_child(binder)
+	stand.rotation.y = PI
+	room.add_child(stand)
 	_rep_label = Label3D.new()
 	_rep_label.font_size = 48
 	_rep_label.pixel_size = 0.005
 	_rep_label.outline_size = 0
 	_rep_label.modulate = Palette.COLORS["charcoal"]
 	_rep_label.rotation.y = PI
-	_rep_label.position = Vector3(0, 1.2, D / 2 - 0.12)
+	_rep_label.position = Vector3(0, 1.14, D / 2 - 0.12)
 	room.add_child(_rep_label)
 
 
@@ -494,9 +540,7 @@ func _build_board_wall() -> void:
 	board.add_child(col)
 	_box(board, "Cork", shape.size, Vector3.ZERO, "cork", false)
 	add_child(board)
-	board.snapshot_ready.connect(func(tex: Texture2D) -> void:
-		if Session.state == Session.State.RESULTS:
-			_pending_thumb = tex)
+	board.snapshot_ready.connect(director.host_keep_board)  # P21-01: goes into the case record
 	var zones: Array[String] = ["PEOPLE", "EVIDENCE", "TIMELINE"]
 	for i: int in 3:
 		# A07: paper header cards pinned to the cork.
@@ -509,6 +553,8 @@ func _build_board_wall() -> void:
 			[Vector3(0.12, fh, 0.1), Vector3(-fw / 2 - 0.06, 0, 0.02)], [Vector3(0.12, fh, 0.1), Vector3(fw / 2 + 0.06, 0, 0.02)]]:
 		var fr := _box(board, "Frame", f[0], f[1], "darkwood", false)
 		Toon.outline(fr as MeshInstance3D, 0.01)
+		if (f[1] as Vector3).x < 0.0:
+			fr.name = "FrameWest"  # P21-06: makes way for a bigger board
 	_box(board, "TimeRuler", Vector3(3.0, 0.06, 0.02), Vector3(3.33, -0.95, 0.05), "offwhite", false)
 	BoardDressing.build(board, director, Vector3(-8.3, 0.0, -D / 2 + 0.35), 0.0)  # P6-13
 
