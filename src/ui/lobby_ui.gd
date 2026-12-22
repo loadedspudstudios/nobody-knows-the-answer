@@ -70,6 +70,7 @@ func _ready() -> void:
 
 	_briefing = CaseFile.new()
 	_briefing.visible = false
+	_briefing.visibility_changed.connect(_place_toast)
 	_root.add_child(_briefing)
 	UiKit.fit(_briefing, CaseFile.DESIGN, 0.70, Vector2(0.985, 0.96))
 	_folder = CaseFile.new()
@@ -156,7 +157,7 @@ func clear_view(on: bool) -> void:
 
 func show_toast(text: String) -> void:
 	_toast.text = text
-	Look.hug(_toast, Vector2(0.25 if _briefing.visible else 0.5, 1), -165.0, 560.0 if _briefing.visible else 840.0)  # beside the case file, not under it
+	_place_toast()
 	get_tree().call_group("retro_screens", &"balloon", text)  # P29-03
 	_toast.modulate.a = 1.0
 	if _toast_tween:
@@ -164,6 +165,10 @@ func show_toast(text: String) -> void:
 	_toast_tween = create_tween()
 	_toast_tween.tween_interval(clampf(text.length() / 18.0, 3.0, 9.0))  # long phone tips stay readable
 	_toast_tween.tween_property(_toast, "modulate:a", 0.0, 0.8)
+
+
+func _place_toast() -> void:
+	Look.hug(_toast, Vector2(0.25 if _briefing.visible else 0.5, 1), -165.0, 560.0 if _briefing.visible else 840.0)  # beside the case file, not under it
 
 
 # --- folder (P2-05) ------------------------------------------------------------------

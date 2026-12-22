@@ -35,8 +35,8 @@ static func build(g: Dictionary, parent: Control, order: Array, usable: Callable
 
 static func _canvas(parent: Control, size_px: Vector2, how: Callable, k: float = 1.0) -> SignatureView:
 	var v := SignatureView.new()
-	v.custom_minimum_size = size_px
-	v.size = size_px
+	v.custom_minimum_size = size_px * k
+	v.size = size_px * k
 	v.clip_contents = true
 	v._draw_me = how
 	v._k = k
@@ -152,23 +152,23 @@ static func _getaway(g: Dictionary, parent: Control, usable: Callable, pick: Cal
 	for i: int in (g["options"] as Array).size():
 		var o: Dictionary = g["options"][i]
 		var col := UiKit.vbox(row, 8)
-		_canvas(col, Vector2(224, 262), func(v: Control) -> void:
-			_card(v, Rect2(0, 0, 224, 262))
+		_canvas(col, Vector2(224, 241), func(v: Control) -> void:
+			_card(v, Rect2(0, 0, 224, 241))
 			Look.gradient(v.get_canvas_item(), Rect2(0, 0, 224, 132), 10, Color(0.80, 0.84, 0.88), Color(0.64, 0.70, 0.76))
 			v.draw_rect(Rect2(0, 118, 224, 14), Color(0.50, 0.44, 0.40))
 			Look.slab(PENS[i], 4, 5, 0, 0, 3).draw(v.get_canvas_item(), Rect2(77, 30, 70, 92))
 			v.draw_style_box(RetroScreen.box(Color.TRANSPARENT, PENS[i].darkened(0.25), 2, 3), Rect2(88, 42, 48, 30))
-			v.draw_circle(Vector2(134, 82), 4.5, Look.GOLD)
+			v.draw_circle(Vector2(134, 82), 4.5, Look.PAPER)
 			v.draw_rect(Rect2(84, 8, 56, 18), Color(0.25, 0.58, 0.36))
 			_word(v, Vector2(112, 23), "EXIT", 16, Color.WHITE, Fonts.ui())
-			v.draw_rect(Rect2(14, 146, 40, 28), PENS[2])  # a keycard
-			v.draw_rect(Rect2(14, 152, 40, 6), INK)
-			v.draw_rect(Rect2(14, 206, 30, 24), INK)  # a camera
-			v.draw_colored_polygon(PackedVector2Array([Vector2(44, 218), Vector2(56, 208), Vector2(56, 230)]), INK)
-			v.draw_circle(Vector2(24, 218), 6, Color(0.85, 0.25, 0.2))
-			_fit(v, Rect2(64, 142, 154, 52), str(o["card"]))
-			_fit(v, Rect2(64, 202, 154, 52), str(o["cam"]))
-			_rim(v, Rect2(0, 0, 224, 262)), K)
+			v.draw_rect(Rect2(14, 136, 40, 28), PENS[2])  # a keycard
+			v.draw_rect(Rect2(14, 142, 40, 6), INK)
+			v.draw_rect(Rect2(14, 190, 30, 24), INK)  # a camera
+			v.draw_colored_polygon(PackedVector2Array([Vector2(44, 202), Vector2(56, 192), Vector2(56, 214)]), INK)
+			v.draw_circle(Vector2(24, 202), 6, Color(0.85, 0.25, 0.2))
+			_fit(v, Rect2(64, 134, 154, 48), str(o["card"]))
+			_fit(v, Rect2(64, 186, 154, 50), str(o["cam"]))
+			_rim(v, Rect2(0, 0, 224, 241)), K)
 		var b := RetroScreen.button(str(o["label"]), pick.bind(i), col, true)
 		b.custom_minimum_size = Vector2(224 * K, 48)
 		b.add_theme_font_size_override("font_size", 22)
@@ -192,12 +192,12 @@ static func _leak(g: Dictionary, parent: Control, usable: Callable, pick: Callab
 	for i: int in (g["options"] as Array).size():
 		var o: Dictionary = g["options"][i]
 		var col := UiKit.vbox(row, 8)
-		_canvas(col, Vector2(224, 262), func(v: Control) -> void:
-			_card(v, Rect2(0, 0, 224, 262))
+		_canvas(col, Vector2(224, 206), func(v: Control) -> void:
+			_card(v, Rect2(0, 0, 224, 206))
 			Look.gradient(v.get_canvas_item(), Rect2(0, 0, 224, 42), 9, PENS[i].lightened(0.10), PENS[i].darkened(0.08))
 			_word(v, Vector2(112, 31), "COPY %s" % "ABC"[i], 27, Look.ink_on(PENS[i]), Fonts.bold())
-			_fit(v, Rect2(16, 56, 194, 194), str(o["copy"]), 21, Fonts.typed())
-			_rim(v, Rect2(0, 0, 224, 262)), K)
+			_fit(v, Rect2(16, 56, 194, 140), str(o["copy"]), 21, Fonts.typed())
+			_rim(v, Rect2(0, 0, 224, 206)), K)
 		var b := RetroScreen.button("Sent to " + str(o["label"]), pick.bind(i), col, true)
 		b.custom_minimum_size = Vector2(224 * K, 48)
 		b.add_theme_font_size_override("font_size", 22)
