@@ -12,8 +12,8 @@ const TACK_GRAB: float = 0.07
 
 var board: InvestigationBoard = null
 var _cam: Camera3D
-var _pan: Vector2 = Vector2.ZERO
-var _dist: float = 2.6
+var _pan: Vector2 = Vector2(0, -0.1)
+var _dist: float = 2.25
 var _hover_point: Variant = null  # Vector2 on the board, or null
 var _drag_item: String = ""
 var _drag_offset: Vector2 = Vector2.ZERO
@@ -34,7 +34,6 @@ var _note_ink: Label
 var _note_target: String = ""
 var _note_point: Vector2 = Vector2.ZERO
 var _ui: Control
-var _history: Control  # P15-07: who did what, on a notepad at the board's edge
 
 
 func _ready() -> void:
@@ -42,16 +41,12 @@ func _ready() -> void:
 	_ui.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_ui)
 	_ui.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_history = Control.new()
-	_history.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_ui.add_child(_history)
-	UiKit.fit(_history, Vector2(310, 262), 0.36, Vector2(0.008, 0.34))
 	_keys = KeyStrip.new()
 	_ui.add_child(_keys)
 	UiKit.fit(_keys, KeyStrip.DESIGN, 0.94, Vector2(0.5, 0.995))
 	_line = Line2D.new()
-	_line.width = 4.0
-	_line.default_color = Color(0.9, 0.2, 0.2)
+	_line.width = 7.0
+	_line.default_color = InvestigationBoard.STRING_COLORS[InvestigationBoard.PLAIN]
 	_ui.add_child(_line)
 	_held_preview = Control.new()
 	_held_preview.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -69,30 +64,27 @@ func _ready() -> void:
 	_status = PaperKit.write("", 18, _status_tag)
 	_status.autowrap_mode = TextServer.AUTOWRAP_OFF
 	_status.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	# The three kinds of string, as paper tags with a piece of the string on them.
+	# P29-13: the string is already up, in white. These three balls of twine give it a meaning.
 	_radial = Control.new()
-	_radial.size = Vector2(230, 182)
+	_radial.size = Vector2(500, 190)
 	_ui.add_child(_radial)
 	PaperKit.make(PaperKit.Bit.SHEET, _radial, Vector2.ZERO, _radial.size, 0.0)
-	PaperKit.line("Which string?", 22, _radial, Vector2(16, 6))
 	for i: int in InvestigationBoard.STRING_TYPES.size():
 		var t := InvestigationBoard.STRING_TYPES[i]
-		var b := PaperKit.tab("%s  %s" % [InvestigationBoard.STRING_GLYPH[t], InvestigationBoard.STRING_LABELS[t]], _pick_string.bind(t), _radial, Color(0.93, 0.89, 0.79), 20)
-		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		b.position = Vector2(14, 40 + i * 44)
-		b.size = Vector2(202, 36)
+		var b := PaperKit.tab("", _pick_string.bind(t), _radial, Color(0.93, 0.89, 0.79))
+		b.position = Vector2(14 + i * 160, 14)
+		b.size = Vector2(152, 162)
 		var yarn := Yarn.new()
 		yarn.type = t
 		yarn.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		yarn.position = Vector2(142, 0)
-		yarn.size = Vector2(52, 36)
+		yarn.size = b.size
 		b.add_child(yarn)
 	# A sticky note you write straight onto. The line edit is unseen: its words are shown wrapped on the note.
 	_note_box = Control.new()
 	_ui.add_child(_note_box)
 	UiKit.fit(_note_box, Vector2(300, 290), 0.42)
 	PaperKit.make(PaperKit.Bit.STICKY, _note_box, Vector2.ZERO, Vector2(300, 270), -2.0, InvestigationBoard.STICKY)
-	_note_ink = PaperKit.write("", 31, _note_box)
+	_note_ink = PaperKit.write("", 36, _note_box)
 	_note_ink.position = Vector2(24, 50)
 	_note_ink.size = Vector2(252, 170)
 	_note_ink.custom_minimum_size.x = 252
@@ -132,11 +124,6 @@ func open(b: InvestigationBoard) -> void:
 	_close_overlays()
 	_set_modal(true)
 	_update_camera()
-	_keys.lead = _is_lead()
-	_keys.queue_redraw()
-	if not board.changed.is_connected(_refresh_history):
-		board.changed.connect(_refresh_history)
-	_refresh_history()
 
 
 func close() -> void:
@@ -163,15 +150,17 @@ func _me() -> Player:
 
 func _set_modal(on: bool) -> void:
 	Activity.report(self, "board", on)  # P14-01
+	var leads := get_parent().get_node_or_null("LeadsUI") as CanvasLayer
+	if leads:
+		leads.visible = not on  # nothing between you and the board
+	for ui: String in ["HUD", "LobbyUI"]:
+		var layer := get_parent().get_node_or_null(ui)
+		if layer:
+			layer.call("clear_view", on)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if on else Input.MOUSE_MODE_CAPTURED
 	var p := _me()
 	if p:
 		p.input_enabled = not on
-
-
-func _is_lead() -> bool:
-	var d := get_tree().current_scene.get_node_or_null("Director") as Director
-	return d != null and Roles.LEAD in d.my_roles()
 
 
 func _held_sheet() -> Sheet:
@@ -262,15 +251,6 @@ func _unhandled_input(event: InputEvent) -> void:
 					var ui := get_tree().current_scene.get_node_or_null("LobbyUI")
 					if iid != "" and ui:
 						ui.call("toggle_reader_data", board.items[iid]["d"])
-			KEY_1, KEY_2, KEY_3:
-				if bp != null:
-					var iid := board.item_at(bp)
-					if iid != "":
-						var kind := str(board.items[iid]["d"].get("kind", ""))
-						if kind == "theory":
-							board.request_stamp.rpc_id(1, iid, InvestigationBoard.STAMPS[k - KEY_1])
-						elif kind != "note" and str(board.items[iid]["d"].get("eid", "")) != "":
-							board.request_mark.rpc_id(1, iid, InvestigationBoard.MARKS[k - KEY_1])
 			KEY_U, KEY_Z:
 				if k == KEY_U or (event as InputEventKey).ctrl_pressed:
 					board.request_undo.rpc_id(1)
@@ -303,6 +283,7 @@ func _left_up(bp: Vector2, screen: Vector2) -> void:
 	if _drag_from_tack != "":
 		var target := board.item_at(bp)
 		if target != "" and target != _drag_from_tack:
+			board.request_string.rpc_id(1, _drag_from_tack, target, InvestigationBoard.PLAIN)
 			_radial.set_meta("a", _drag_from_tack)
 			_radial.set_meta("b", target)
 			_radial.visible = true
@@ -401,7 +382,7 @@ func _process(delta: float) -> void:
 	var held := _held_sheet()
 	_held_preview.visible = held != null
 	if held:
-		_held_label.text = "Click to pin:\n%s" % str(held.data.get("title", "")).left(28)
+		_held_label.text = "Click to pin:\n%s" % str(BoardPiece.describe(held.data)["big"]).left(28)
 		_held_preview.position = mouse + Vector2(16, 16)
 	if _note_box.visible:
 		_show_ink()  # the caret may have moved
@@ -422,109 +403,57 @@ func _status_hover() -> void:
 	var iid := board.item_at(_hover_point)
 	if iid != "":
 		var it: Dictionary = board.items[iid]
-		var t := str(it["d"].get("title", "")) if str(it["d"].get("kind", "")) != "note" else "Note: " + str(it["d"].get("text", ""))
-		if str(it.get("st", "")) != "":
-			t += "   [%s]" % str(it["st"]).to_upper()
-		if str(it.get("nm", "")) != "":
-			t += "   · submitted by %s" % it["nm"]
-		if str(it.get("mk", "")) != "":
-			t += "   · %s by %s" % [str(it["mk"]).to_upper(), it["mby"]]
-		var slot := InvestigationBoard.slot_at(it["p"])
-		if slot != "":
-			t += "   · in %s" % slot.to_upper()
-		_status.text = t
+		var t := "Note" if str(it["d"].get("kind", "")) == "note" else str(it["d"].get("title", ""))
+		_status.text = t + ("  (%s)" % it["nm"] if str(it.get("nm", "")) != "" else "")
 		return
 	var sid := board.string_at(_hover_point)
 	if sid != "":
 		var s: Dictionary = board.strings[sid]
-		_status.text = "String: %s%s%s" % [InvestigationBoard.STRING_LABELS[s["t"]], "   by %s" % s["nm"] if str(s.get("nm", "")) != "" else "", "   ?! these two don't fit" if s.get("flag", false) else ""]
+		_status.text = InvestigationBoard.STRING_LABELS[s["t"]] + ("  (%s)" % s["nm"] if str(s.get("nm", "")) != "" else "")
 		return
 	_status.text = ""
 
 
-func _refresh_history() -> void:
-	if not visible or board == null or not is_instance_valid(board):
-		return
-	for c: Node in _history.get_children():
-		_history.remove_child(c)
-		c.queue_free()
-	PaperKit.make(PaperKit.Bit.SHEET, _history, Vector2(5, 14), Vector2(296, 244), -1.4, PaperKit.PAPER.darkened(0.07))
-	PaperKit.make(PaperKit.Bit.SHEET, _history, Vector2(5, 12), Vector2(296, 244), 0.5)
-	PaperKit.tape(_history, Vector2(108, 0), 84, -3)
-	PaperKit.line("Who did what", 25, _history, Vector2(20, 24))
-	var recent: Array = board.history.slice(maxi(0, board.history.size() - 6))
-	if recent.is_empty():
-		PaperKit.line("Nothing yet.", 18, _history, Vector2(20, 62), false, PaperKit.FAINT)
-	var y := 60.0
-	for e: Dictionary in recent:
-		var dot := PaperKit.make(PaperKit.Bit.STICKY, _history, Vector2(18, y + 6), Vector2(11, 11), 0.0, Palette.player_color(int(e["c"])))
-		dot.text = ""
-		var l := PaperKit.line(str(e["t"]), 17, _history, Vector2(37, y))
-		l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		l.size = Vector2(252, 24)
-		y += 26.0
-	PaperKit.line("U: undo your last", 17, _history, Vector2(20, 224), false, PaperKit.FAINT.darkened(0.15))
-	for n: Node in _history.get_children():
-		(n as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE
-
-
-## A short length of one kind of string, drawn the way it looks on the board.
+## A ball of twine with what it means written under it.
 class Yarn:
 	extends Control
 	var type: String = "linked"
 
 	func _draw() -> void:
 		var c := InvestigationBoard.STRING_COLORS[type] as Color
-		if type == "linked":
-			c = c.darkened(0.45)  # white string on white paper
-		var pts := PackedVector2Array()
-		for i: int in 9:
-			pts.append(Vector2(size.x * i / 8.0, size.y / 2 + ((5.0 if i % 2 else -5.0) if type == "contradicts" else 5.0 * sin(PI * i / 8.0))))
-		if type == "linked":
-			for i: int in 4:
-				draw_line(pts[i * 2], pts[i * 2 + 1], c, 3.5, true)
-		else:
-			draw_polyline(pts, c, 3.5, true)
+		var at := Vector2(size.x / 2, 66)
+		draw_circle(at + Vector2(3, 5), 48, Color(0.12, 0.07, 0.03, 0.25))
+		draw_circle(at, 46, c)
+		for i: int in 4:
+			draw_arc(at + Vector2(-34 + i * 8, 40 - i * 4), 34 + i * 12, -1.75 + i * 0.05, -0.15 - i * 0.22, 20, c.darkened(0.38), 5.0, true)
+		draw_arc(at, 46, 0, TAU, 40, BoardPiece.INK, 4.5, true)
+		draw_string(Fonts.hand(), Vector2(0, 148), InvestigationBoard.STRING_LABELS[type], HORIZONTAL_ALIGNMENT_CENTER, size.x, 29, PaperKit.PENCIL)
 
 
-## The house rules of the board: a strip of paper along the bottom with every key drawn as a key.
+## The few keys the board needs, as one strip of paper along the bottom.
 class KeyStrip:
 	extends Control
-	const DESIGN: Vector2 = Vector2(1240, 82)
-	const ROWS: Array = [
-		[["Click", "pin what you hold"], ["Drag", "move it, or drop it in WHO / HOW / WHY"], ["Drag a tack", "run string"], ["Right-click", "unpin, cut, remove"]],
-		[["1", "verified"], ["2", "doubtful"], ["3", "disproven"], ["N", "sticky note"], ["R", "read"], ["U", "undo"], ["Wheel", "zoom"], ["WASD", "move along"], ["E", "step back"]]]
-	var lead: bool = false
+	const DESIGN: Vector2 = Vector2(1080, 50)
+	const ITEMS: Array = [["Drag", "move"], ["Drag a tack", "run twine"], ["Right-click", "take down"], ["N", "note"], ["R", "read"], ["U", "undo"], ["E", "step back"]]
 
 	func _init() -> void:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 	func _draw() -> void:
 		draw_rect(Rect2(5, 7, size.x - 6, size.y - 6), Color(0.1, 0.07, 0.04, 0.3))
-		draw_rect(Rect2(0, 0, size.x, size.y), PaperKit.PAPER)
-		draw_rect(Rect2(0, 0, size.x, size.y), PaperKit.PAPER_EDGE, false, 1.5)
+		draw_rect(Rect2(Vector2.ZERO, size), PaperKit.PAPER)
+		draw_rect(Rect2(Vector2.ZERO, size), BoardPiece.INK, false, 3.0)
 		var hand := Fonts.hand()
-		for row: int in ROWS.size():
-			var items: Array = (ROWS[row] as Array).duplicate()
-			if lead and row == 1:
-				items.append(["1 2 3", "on a theory: open, supported, disproven"])
-			var pt := 19
-			var total := 0.0
-			while true:  # shrink the row until it fits, then spread it out
-				total = 0.0
-				for it: Array in items:
-					total += hand.get_string_size(it[0], HORIZONTAL_ALIGNMENT_LEFT, -1, pt).x + hand.get_string_size(it[1], HORIZONTAL_ALIGNMENT_LEFT, -1, pt).x + 26.0
-				if total < size.x - 30.0 - 14.0 * (items.size() - 1) or pt <= 12:
-					break
-				pt -= 1
-			var gap := minf(46.0, (size.x - 30.0 - total) / maxf(1.0, items.size() - 1))
-			var x := (size.x - total - gap * (items.size() - 1)) / 2
-			var y := 24.0 + row * 36.0
-			for it: Array in items:
-				var w := hand.get_string_size(it[0], HORIZONTAL_ALIGNMENT_LEFT, -1, pt).x
-				draw_style_box(RetroScreen.box(Color(0.99, 0.98, 0.95), Color(0.45, 0.42, 0.40), 2, 5), Rect2(x, y - 15, w + 16, 27))
-				draw_rect(Rect2(x + 3, y + 8, w + 10, 3), Color(0.45, 0.42, 0.40, 0.35))
-				draw_string(hand, Vector2(x + 8, y + 5), it[0], HORIZONTAL_ALIGNMENT_LEFT, -1, pt, PaperKit.PENCIL)
-				x += w + 22
-				draw_string(hand, Vector2(x, y + 5), it[1], HORIZONTAL_ALIGNMENT_LEFT, -1, pt, PaperKit.PENCIL.lightened(0.12))
-				x += hand.get_string_size(it[1], HORIZONTAL_ALIGNMENT_LEFT, -1, pt).x + 4 + gap
+		var pt := 25
+		var total := 0.0
+		for it: Array in ITEMS:
+			total += hand.get_string_size(it[0], HORIZONTAL_ALIGNMENT_LEFT, -1, pt).x + hand.get_string_size(it[1], HORIZONTAL_ALIGNMENT_LEFT, -1, pt).x + 24.0
+		var gap := (size.x - 36.0 - total) / (ITEMS.size() - 1)
+		var x := 18.0
+		for it: Array in ITEMS:
+			var w := hand.get_string_size(it[0], HORIZONTAL_ALIGNMENT_LEFT, -1, pt).x
+			draw_style_box(RetroScreen.box(Color(0.99, 0.98, 0.95), Color(0.45, 0.42, 0.40), 2, 5), Rect2(x, 8, w + 16, 34))
+			draw_string(hand, Vector2(x + 8, 33), it[0], HORIZONTAL_ALIGNMENT_LEFT, -1, pt, PaperKit.PENCIL)
+			x += w + 22
+			draw_string(hand, Vector2(x, 33), it[1], HORIZONTAL_ALIGNMENT_LEFT, -1, pt, PaperKit.PENCIL)
+			x += hand.get_string_size(it[1], HORIZONTAL_ALIGNMENT_LEFT, -1, pt).x + 2 + gap

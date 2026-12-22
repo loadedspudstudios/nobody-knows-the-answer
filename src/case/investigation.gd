@@ -663,7 +663,7 @@ func _sheet_data(e: Dictionary, lab_result: bool) -> Dictionary:
 	return {
 		"title": e["title"], "text": e["body"], "kind": e["kind"], "stamp": e.get("timestamp", ""),
 		"eid": e["id"], "role": Roles.NAMES[e["role"]] if not lab_result else "Lab result",
-		"model": e.get("model", ""),
+		"model": e.get("model", ""), "pin": e.get("pin", {}),  # P29-13: what it looks like on the board
 	}
 
 
@@ -692,10 +692,13 @@ func spawn_sheet(data: Dictionary, pos: Vector3, impulse: Vector3) -> void:
 func _spawn_freebies() -> void:
 	## P3-09: victim card, 3 suspect mugshots and a location card wait on the island.
 	var b: Dictionary = _case["briefing"]
-	var cards: Array = [{"title": "VICTIM", "text": b["victim"], "kind": "freebie", "stamp": b["time_window"], "eid": "", "role": "Briefing"}]
+	var cards: Array = [{"title": "VICTIM", "text": b["victim"], "kind": "freebie", "stamp": b["time_window"], "eid": "", "role": "Briefing",
+		"pin": {"piece": "news", "big": str(b["victim"]).get_slice(" (", 0).get_slice(",", 0), "fact": "the victim"}}]
 	for s: Dictionary in _case["suspects"]:
-		cards.append({"title": "SUSPECT: %s" % s["name"], "text": "%s\n%s" % [s["occupation"], s["look"]], "kind": "mugshot", "stamp": s.get("id_tag", ""), "eid": "", "role": "Briefing"})
-	cards.append({"title": "LOCATION", "text": b["location"], "kind": "freebie", "stamp": "", "eid": "", "role": "Briefing"})
+		cards.append({"title": "SUSPECT: %s" % s["name"], "text": "%s\n%s" % [s["occupation"], s["look"]], "kind": "mugshot", "stamp": s.get("id_tag", ""), "eid": "", "role": "Briefing",
+			"pin": {"piece": "mug", "big": s["name"], "fact": str(s.get("id_tag", ""))}, "mug": s.get("mug", {})})
+	cards.append({"title": "LOCATION", "text": b["location"], "kind": "freebie", "stamp": "", "eid": "", "role": "Briefing",
+		"pin": {"piece": "map", "big": str(b["location"]).get_slice(",", 0).get_slice(" and ", 0), "fact": "the scene"}})
 	for i: int in cards.size():
 		spawn_sheet(cards[i], Vector3(-1.2 + i * 0.48, 1.05, 0.35), Vector3.ZERO)
 

@@ -6,7 +6,7 @@ extends Node
 ## lead points at something that can change the board, drawn from what that player already has: a request slip
 ## waiting for them, an earned item they haven't printed yet, a dig of theirs they haven't tried, or a side-room task
 ## for their role that nobody has finished. No filler. At most MAX_LEADS open per player; a lead goes away once it's
-## done or no longer possible. P15-02 adds verification jobs from Doubtful board marks (host_add_verify_lead).
+## done or no longer possible.
 ##
 ## Request slips: from any station, pick another role, 1 of 3 kinds and a subject (1 of 3 suspects, or 1 of the last
 ## 3 board items). The target station's request lamp lights (the lamp is public, the slip is not) and the slip shows
@@ -148,17 +148,6 @@ func host_give_lead(peer: int) -> bool:
 	return false
 
 
-func host_add_verify_lead(peer: int, text: String, tool: String) -> bool:
-	## P15-02 hook: a Doubtful board mark asks a role that can check it for a verification job.
-	var mine: Array = _leads.get_or_add(peer, [])
-	if mine.size() >= MAX_LEADS or _roles_of(peer).is_empty():
-		return false
-	mine.append({"id": "L%d" % _next, "key": "verify:%s" % text, "kind": "verify", "text": text, "tool": tool, "dig": ""})
-	_next += 1
-	_send_leads(peer)
-	return true
-
-
 func candidates(peer: int) -> Array:
 	## Everything this player could usefully do next, best first. Built only from data they already hold.
 	var out: Array = []
@@ -224,7 +213,7 @@ func _prune(peer: int) -> void:
 		return  # P16-02: a dropped player's leads wait with their role
 	var live := candidates(peer).map(func(c: Dictionary) -> String: return c["key"])
 	var mine: Array = _leads[peer]
-	var keep := mine.filter(func(l: Dictionary) -> bool: return l["kind"] == "verify" or l["key"] in live)
+	var keep := mine.filter(func(l: Dictionary) -> bool: return l["key"] in live)
 	if keep.size() != mine.size():
 		_leads[peer] = keep
 		_send_leads(peer)

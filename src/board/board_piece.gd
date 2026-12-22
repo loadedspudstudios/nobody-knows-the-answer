@@ -1,0 +1,499 @@
+class_name BoardPiece
+extends Control
+## P29-13: what a printed item turns into when it is pinned: one object you can name from across the room, a few big
+## words and one short fact (case data `pin`). The full page is still behind R. Everything is drawn flat with one dark
+## outline, like the Records Archive counter.
+
+const SIZE: Vector2 = Vector2(420, 480)
+const BOX: Rect2 = Rect2(14, 12, 384, 448)  # the piece itself; the rest is room for its shadow
+const INK: Color = Color(0.16, 0.15, 0.19)
+const CARD: Color = Color(0.985, 0.965, 0.90)
+const NEWSPRINT: Color = Color(0.90, 0.885, 0.83)
+const LINE: float = 5.0
+const SKIN: Array[Color] = [Color(0.96, 0.78, 0.64), Color(0.93, 0.72, 0.56), Color(0.80, 0.58, 0.42), Color(0.50, 0.33, 0.24)]
+const HAIR: Dictionary = {"brown": Color(0.42, 0.26, 0.16), "red": Color(0.75, 0.33, 0.16), "black": Color(0.15, 0.13, 0.16),
+	"grey": Color(0.66, 0.66, 0.68), "blond": Color(0.93, 0.76, 0.36)}
+const FACE_PARTS: Dictionary = {"hair": ["bald", "short", "bob", "curly", "long", "spiky", "slick", "bun"], "hair_color": ["brown", "red", "black", "grey", "blond"],
+	"hat": ["none", "none", "cap", "straw", "beanie"], "face": ["none", "none", "walrus", "goatee"], "glasses": ["none", "none", "shades", "round"],
+	"top": ["blue", "navy", "coral", "mint", "mustard", "steel"]}
+
+static var _cutouts: Dictionary = {}  # prop name -> Texture2D (null while it is being taken)
+
+var piece: String = "quote"
+var big: String = ""
+var fact: String = ""
+var who: String = ""  # quotes: whose words
+var prop: Texture2D = null
+var mug: Dictionary = {}
+
+
+## The object, words and picture for a pinned sheet's data. Sheets without `pin` data (theories, selfies, interview
+## transcripts) fall back to their title.
+static func describe(d: Dictionary) -> Dictionary:
+	var pin: Dictionary = d.get("pin", {})
+	var kind := str(d.get("kind", ""))
+	var title := str(d.get("title", ""))
+	var out := {"piece": str(pin.get("piece", "")), "big": str(pin.get("big", "")), "fact": str(pin.get("fact", "")), "prop": str(pin.get("prop", "")), "who": ""}
+	if kind == "mugshot":
+		out["piece"] = "mug"
+	elif kind == "theory":
+		out = {"piece": "theory", "big": str(d.get("text", "")), "fact": "", "prop": "", "who": ""}
+	elif out["piece"] == "":
+		out["piece"] = {"statement": "quote", "print": "print", "map": "map", "photo": "photo", "log": "slip", "email": "slip"}.get(kind, "news")
+	if out["big"] == "":
+		out["big"] = title.trim_prefix("SUSPECT: ")
+	if out["piece"] == "quote":
+		out["who"] = title.get_slice(": ", title.get_slice_count(": ") - 1).get_slice(",", 0).get_slice(" (", 0)
+	return out
+
+
+static func build(d: Dictionary) -> BoardPiece:
+	var b := BoardPiece.new()
+	b.size = SIZE
+	b.custom_minimum_size = SIZE
+	var w := describe(d)
+	b.piece = w["piece"]
+	b.big = w["big"]
+	b.fact = w["fact"]
+	b.who = w["who"]
+	b.prop = _cutouts.get(w["prop"])
+	b.mug = d.get("mug", {})
+	if b.piece == "mug" and b.mug.is_empty():
+		b.mug = random_face(b.big)
+	return b
+
+
+## Somebody's face, always the same one for the same name.
+static func random_face(seed_text: String) -> Dictionary:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_text.hash()
+	var out := {"skin": rng.randi_range(0, SKIN.size() - 1)}
+	for part: String in FACE_PARTS:
+		var list: Array = FACE_PARTS[part]
+		out[part] = list[rng.randi_range(0, list.size() - 1)]
+	return out
+
+
+## The piece as a texture with a see-through background (null when headless).
+static func render(host: Node, d: Dictionary) -> Texture2D:
+	if DisplayServer.get_name() == "headless":
+		return null
+	var want := str(describe(d)["prop"])
+	if want != "":
+		await _cut_out(host, want)
+		if not is_instance_valid(host) or not host.is_inside_tree():
+			return null
+	var vp := SubViewport.new()
+	vp.size = Vector2i(SIZE)
+	vp.transparent_bg = true
+	vp.msaa_2d = Viewport.MSAA_4X
+	vp.render_target_update_mode = SubViewport.UPDATE_ONCE
+	vp.add_child(build(d))
+	host.add_child(vp)
+	await RenderingServer.frame_post_draw
+	await RenderingServer.frame_post_draw
+	if not is_instance_valid(vp):
+		return null
+	return _keep(vp, vp)
+
+
+## A model on its own, with nothing behind it. Each one is taken once per session.
+static func _cut_out(host: Node, prop_name: String) -> void:
+	while _cutouts.has(prop_name) and _cutouts[prop_name] == null:
+		await host.get_tree().process_frame
+		if not is_instance_valid(host) or not host.is_inside_tree():
+			return
+	if _cutouts.has(prop_name) or not prop_name.begins_with("PROP_") or not prop_name.is_valid_filename() \
+			or not ResourceLoader.exists("res://assets/models/props/%s.glb" % prop_name):
+		return
+	_cutouts[prop_name] = null
+	var v := EvidenceView.make(prop_name, Vector2(240, 190), false)
+	v.visible = false
+	v._vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	host.get_tree().root.add_child(v)
+	for i: int in 3:
+		await RenderingServer.frame_post_draw
+	var tex := _keep(v._vp, v)
+	if tex:
+		_cutouts[prop_name] = tex
+	else:
+		_cutouts.erase(prop_name)
+
+
+static func _keep(vp: SubViewport, done_with: Node) -> Texture2D:
+	var img := vp.get_texture().get_image()
+	done_with.queue_free()
+	if img == null or img.is_empty():
+		return null
+	img.fix_alpha_edges()
+	img.generate_mipmaps()
+	return ImageTexture.create_from_image(img)
+
+
+# --- drawing -------------------------------------------------------------------------------------
+
+func _draw() -> void:
+	match piece:
+		"mug":
+			_mugshot()
+		"bag":
+			_bag()
+		"print":
+			_fingerprint()
+		"photo":
+			_photo()
+		"news":
+			_news()
+		"slip":
+			_slip()
+		"map":
+			_map()
+		"theory":
+			_theory()
+		_:
+			_quote()
+
+
+## A cut-out shape: soft shadow, flat colour, dark outline.
+func _shape(pts: PackedVector2Array, color: Color) -> void:
+	var under := PackedVector2Array()
+	for p: Vector2 in pts:
+		under.append(p + Vector2(8, 11))
+	draw_colored_polygon(under, Color(0.12, 0.07, 0.03, 0.30))
+	draw_colored_polygon(pts, color)
+	_outline(pts)
+
+
+func _outline(pts: PackedVector2Array, width: float = LINE) -> void:
+	var ring := pts.duplicate()
+	ring.append(pts[0])
+	ring.append(pts[1])
+	draw_polyline(ring, INK, width, true)
+
+
+static func _rect(r: Rect2) -> PackedVector2Array:
+	return PackedVector2Array([r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y)])
+
+
+static func _oval(c: Vector2, rx: float, ry: float, from: float = 0.0, to: float = TAU) -> PackedVector2Array:
+	var pts := PackedVector2Array()
+	for i: int in 28:
+		var a := lerpf(from, to, i / (28.0 if is_equal_approx(to - from, TAU) else 27.0))
+		pts.append(c + Vector2(cos(a) * rx, sin(a) * ry))
+	return pts
+
+
+## Words as big as they fit in a box, on one to `rows` lines.
+func _words(text: String, font: Font, box: Rect2, most: int, color: Color = INK, rows: int = 2) -> void:
+	if text == "":
+		return
+	var pt := most
+	var lines: PackedStringArray = []
+	while pt > 16:
+		lines = _wrap(text, font, pt, box.size.x)
+		if lines.size() <= rows and lines.size() * font.get_height(pt) * 0.86 <= box.size.y and not Array(lines).any(func(l: String) -> bool:
+				return font.get_string_size(l, HORIZONTAL_ALIGNMENT_LEFT, -1, pt).x > box.size.x):
+			break
+		pt -= 2
+	var step := font.get_height(pt) * 0.86
+	var y := box.position.y + (box.size.y - step * lines.size()) / 2 + step * 0.5 + (font.get_ascent(pt) - font.get_descent(pt)) / 2
+	for l: String in lines:
+		draw_string(font, Vector2(box.position.x, y), l, HORIZONTAL_ALIGNMENT_CENTER, box.size.x, pt, color)
+		y += step
+
+
+static func _wrap(text: String, font: Font, pt: int, width: float) -> PackedStringArray:
+	var out: PackedStringArray = []
+	var row := ""
+	for w: String in text.split(" ", false):
+		var longer := w if row == "" else row + " " + w
+		if row != "" and font.get_string_size(longer, HORIZONTAL_ALIGNMENT_LEFT, -1, pt).x > width:
+			out.append(row)
+			row = w
+		else:
+			row = longer
+	out.append(row)
+	if out.size() != 2:
+		return out
+	# Two lines: break after a comma if there is one, otherwise where the halves are most alike.
+	var words := text.split(" ", false)
+	var best := INF
+	for i: int in range(1, words.size()):
+		var a := " ".join(words.slice(0, i))
+		var b := " ".join(words.slice(i))
+		var wide := maxf(font.get_string_size(a, HORIZONTAL_ALIGNMENT_LEFT, -1, pt).x, font.get_string_size(b, HORIZONTAL_ALIGNMENT_LEFT, -1, pt).x)
+		var cost := wide - (width if a.ends_with(",") else 0.0)
+		if wide <= width and cost < best:
+			best = cost
+			out = PackedStringArray([a, b])
+	return out
+
+
+func _picture(r: Rect2) -> void:
+	if prop == null:
+		return
+	var ts := prop.get_size()
+	var k := minf(r.size.x / ts.x, r.size.y / ts.y)
+	draw_texture_rect(prop, Rect2(r.get_center() - ts * k / 2, ts * k), false)
+
+
+# --- the objects ---------------------------------------------------------------------------------
+
+## Something somebody said: a speech bubble with their name on it.
+func _quote() -> void:
+	var r := Rect2(BOX.position + Vector2(0, 14), Vector2(BOX.size.x, 372))
+	var pts := PackedVector2Array([r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(170, r.end.y), Vector2(92, 456), Vector2(96, r.end.y), Vector2(r.position.x, r.end.y)])
+	_shape(pts, CARD)
+	var band := Rect2(r.position, Vector2(r.size.x, 78))
+	draw_rect(band, Palette.COLORS["blue"].lerp(Color.WHITE, 0.25))
+	draw_line(Vector2(band.position.x, band.end.y), band.end, INK, LINE * 0.7)
+	_outline(pts)
+	_words(who.to_upper(), Fonts.typed(), band.grow_individual(-16, -20, -16, -4), 40, INK, 1)
+	_words("“%s”" % big, Fonts.hand(), Rect2(30, 110, 352, 178), 84, INK, 3)
+	_words(fact, Fonts.hand(), Rect2(30, 296, 352, 90), 42, PaperKit.STAMP_RED)
+
+
+## A sealed evidence baggie with the thing itself inside.
+func _bag() -> void:
+	var r := BOX
+	var pts := _rect(r)
+	_shape(pts, Color(0.80, 0.90, 0.95))
+	draw_rect(Rect2(r.position + Vector2(20, 66), r.size - Vector2(40, 200)), Color(0.91, 0.965, 0.985))
+	_picture(Rect2(30, 74, 352, 246))
+	draw_colored_polygon(PackedVector2Array([Vector2(40, 84), Vector2(92, 84), Vector2(56, 300), Vector2(40, 300)]), Color(1, 1, 1, 0.45))
+	draw_colored_polygon(PackedVector2Array([Vector2(106, 84), Vector2(118, 84), Vector2(82, 300), Vector2(70, 300)]), Color(1, 1, 1, 0.45))
+	draw_rect(Rect2(r.position, Vector2(r.size.x, 40)), PaperKit.STAMP_RED)  # the seal
+	_words("EVIDENCE", Fonts.typed(), Rect2(110, 15, 192, 36), 30, Color.WHITE, 1)
+	draw_line(Vector2(r.position.x, 54), Vector2(r.end.x, 54), Color(0.35, 0.55, 0.70), 4.0)
+	_outline(pts)
+	_label(Rect2(26, 322, 360, 126))
+
+
+## A white label with the big words and the fact, stuck onto a piece.
+func _label(r: Rect2) -> void:
+	draw_rect(r, CARD)
+	_outline(_rect(r), LINE * 0.7)
+	_words(big, Fonts.typed(), Rect2(r.position + Vector2(10, 6), Vector2(r.size.x - 20, r.size.y * 0.54)), 60, INK, 2 if big.length() > 15 else 1)
+	_words(fact, Fonts.hand(), Rect2(r.position + Vector2(10, r.size.y * 0.58), Vector2(r.size.x - 20, r.size.y * 0.38)), 38, PaperKit.STAMP_RED, 1)
+
+
+## A fingerprint card: one large print.
+func _fingerprint() -> void:
+	_shape(_rect(BOX), CARD)
+	var c := Vector2(206, 172)
+	draw_colored_polygon(_oval(c, 118, 146), Color(0.83, 0.87, 0.90))
+	for i: int in 8:
+		var k := (i + 0.6) / 8.0
+		var gap := 0.10 + 0.16 * fposmod(i * 0.37, 1.0)  # broken ridges, or it reads as a target
+		var a := -0.5 * PI + i * 1.9
+		var ring := PackedVector2Array()
+		for s: int in 40:
+			var t := a + gap + (TAU - gap * 2.0) * s / 39.0
+			ring.append(c + Vector2(0, 16) * (1.0 - k) + Vector2(cos(t) * 108 * k, sin(t) * 136 * k) + Vector2(sin(t * 3.0 + i) * 2.5, 0))
+		draw_polyline(ring, INK, 7.0, true)
+	_label(Rect2(26, 330, 360, 118))
+
+
+## A polaroid.
+func _photo() -> void:
+	_shape(_rect(BOX), Color(0.995, 0.99, 0.97))
+	var pic := Rect2(34, 32, 344, 270)
+	draw_rect(pic, Color(0.46, 0.60, 0.62))
+	draw_rect(Rect2(pic.position + Vector2(0, 196), Vector2(pic.size.x, 74)), Color(0.36, 0.48, 0.50))
+	_picture(pic.grow(-8))
+	_outline(_rect(pic), LINE * 0.7)
+	_words(big, Fonts.hand(), Rect2(30, 308, 352, 84), 72, INK, 2 if big.length() > 15 else 1)
+	_words(fact, Fonts.hand(), Rect2(30, 392, 352, 56), 40, PaperKit.STAMP_RED, 1)
+
+
+## An article torn out of The Daily Clue.
+func _news() -> void:
+	var pts := PackedVector2Array()
+	var rng := RandomNumberGenerator.new()
+	rng.seed = big.hash()
+	for i: int in 13:
+		pts.append(Vector2(BOX.position.x + BOX.size.x * i / 12.0, BOX.position.y + rng.randf_range(0, 12)))
+	for i: int in range(1, 13):
+		pts.append(Vector2(BOX.end.x - rng.randf_range(0, 12), BOX.position.y + BOX.size.y * i / 12.0))
+	for i: int in range(1, 13):
+		pts.append(Vector2(BOX.end.x - BOX.size.x * i / 12.0, BOX.end.y - rng.randf_range(0, 14)))
+	for i: int in range(1, 12):
+		pts.append(Vector2(BOX.position.x + rng.randf_range(0, 12), BOX.end.y - BOX.size.y * i / 12.0))
+	_shape(pts, NEWSPRINT)
+	_words("The Daily Clue", Fonts.headline(), Rect2(40, 28, 332, 40), 32, INK, 1)
+	draw_line(Vector2(36, 74), Vector2(376, 74), INK, 4.0)
+	_words(big, Fonts.headline(), Rect2(36, 80, 340, 196), 92, INK, 3)
+	draw_line(Vector2(36, 284), Vector2(376, 284), INK, 2.0)
+	_words(fact, Fonts.typed(), Rect2(36, 290, 340, 88), 40, PaperKit.STAMP_RED)
+	for i: int in 4:  # the small print nobody reads
+		for col: int in 2:
+			draw_rect(Rect2(40 + col * 174, 388 + i * 14, [158, 146, 158, 104][(i + col) % 4], 6), Color(INK, 0.28))
+
+
+## Logs, messages and bank lines: a long strip off a till printer.
+func _slip() -> void:
+	var l := 54.0
+	var r := 358.0
+	var pts := PackedVector2Array()
+	for i: int in 13:
+		pts.append(Vector2(lerpf(l, r, i / 12.0), 12.0 if i % 2 else 26.0))
+	for i: int in 13:
+		pts.append(Vector2(lerpf(r, l, i / 12.0), 460.0 if i % 2 else 446.0))
+	_shape(pts, Color(0.995, 0.995, 0.985))
+	for i: int in 3:
+		draw_rect(Rect2(l + 30, 48 + i * 18, [188, 244, 140][i], 8), Color(INK, 0.28))
+	_dashes(112)
+	_words(big, Fonts.typed(), Rect2(l + 14, 120, r - l - 28, 148), 80, INK, 3)
+	_dashes(278)
+	_words(fact, Fonts.typed(), Rect2(l + 14, 284, r - l - 28, 92), 40, PaperKit.STAMP_RED)
+	var x := l + 34
+	var i := 0
+	while x < r - 36:  # barcode
+		var w := [4.0, 9.0, 5.0, 3.0, 11.0][i % 5] as float
+		draw_rect(Rect2(x, 386, w, 46), INK)
+		x += w + [5.0, 4.0, 8.0][i % 3]
+		i += 1
+
+
+func _dashes(y: float) -> void:
+	for i: int in 15:
+		draw_rect(Rect2(70 + i * 18.6, y, 11, 4), INK)
+
+
+## A folded map with a red X.
+func _map() -> void:
+	var pts := PackedVector2Array()
+	for i: int in 5:
+		pts.append(Vector2(BOX.position.x + BOX.size.x * i / 4.0, BOX.position.y + (18.0 if i % 2 else 0.0)))
+	for i: int in 5:
+		pts.append(Vector2(BOX.end.x - BOX.size.x * i / 4.0, BOX.end.y - (0.0 if i % 2 else 18.0)))
+	_shape(pts, Color(0.72, 0.85, 0.66))
+	for i: int in 4:
+		if i % 2:
+			var x := BOX.position.x + 96 * i
+			draw_colored_polygon(PackedVector2Array([Vector2(x, 30), Vector2(x + 96, 12 if i < 3 else 12), Vector2(x + 96, 442), Vector2(x, 458)]), Color(0.1, 0.2, 0.1, 0.09))
+	draw_colored_polygon(PackedVector2Array([Vector2(16, 210), Vector2(120, 180), Vector2(150, 90), Vector2(16, 60)]), Color(0.47, 0.71, 0.85))
+	for road: Array in [[Vector2(30, 290), Vector2(200, 230), Vector2(382, 262)], [Vector2(214, 30), Vector2(200, 230), Vector2(232, 316)]]:
+		draw_polyline(PackedVector2Array(road), INK, 26.0, true)
+		draw_polyline(PackedVector2Array(road), Color(0.98, 0.95, 0.80), 17.0, true)
+	for at: Vector2 in [Vector2(52, 236), Vector2(238, 62), Vector2(326, 64), Vector2(330, 280)]:
+		var h := Rect2(at, Vector2(44, 34))
+		draw_rect(h, Palette.COLORS["coral"])
+		_outline(_rect(h), 4.0)
+	for s: float in [-1.0, 1.0]:
+		draw_line(Vector2(300 - 38, 172 - 38 * s), Vector2(300 + 38, 172 + 38 * s), INK, 24.0, true)
+		draw_line(Vector2(300 - 36, 172 - 36 * s), Vector2(300 + 36, 172 + 36 * s), PaperKit.STAMP_RED, 15.0, true)
+	_outline(pts)
+	_label(Rect2(26, 322, 360, 116))
+
+
+## The Lead's theory: a big pink sticky.
+func _theory() -> void:
+	var pts := PackedVector2Array([BOX.position, Vector2(BOX.end.x, BOX.position.y), Vector2(BOX.end.x, BOX.end.y - 54), Vector2(BOX.end.x - 54, BOX.end.y), Vector2(BOX.position.x, BOX.end.y)])
+	var pink := Color(0.98, 0.62, 0.66)
+	_shape(pts, pink)
+	draw_colored_polygon(PackedVector2Array([Vector2(BOX.end.x, BOX.end.y - 54), Vector2(BOX.end.x - 54, BOX.end.y), Vector2(BOX.end.x - 54, BOX.end.y - 54)]), pink.darkened(0.2))
+	_words("THEORY", Fonts.typed(), Rect2(34, 40, 344, 60), 54, INK, 1)
+	draw_line(Vector2(44, 104), Vector2(368, 104), INK, 4.0)
+	_words(big, Fonts.hand(), Rect2(34, 112, 344, 286), 84, INK, 5)
+
+
+## A booking photo: height lines, a face, and the name on a board.
+func _mugshot() -> void:
+	var pts := _rect(BOX)
+	_shape(pts, Color(0.70, 0.79, 0.82))
+	for i: int in 6:
+		var y := 40.0 + i * 50.0
+		draw_line(Vector2(BOX.position.x, y), Vector2(BOX.end.x, y), Color(1, 1, 1, 0.75), 6.0 if i % 2 == 0 else 3.0)
+	_face(Vector2(206, 176))
+	_outline(pts)
+	var sign := Rect2(40, 330, 332, 116)
+	draw_rect(sign, INK)
+	draw_rect(sign.grow(-7), Color(0.98, 0.98, 0.95), false, 3.0)
+	_words(big.to_upper(), Fonts.typed(), Rect2(52, 338, 308, 64), 56, Color.WHITE, 1)
+	_words(fact, Fonts.hand(), Rect2(52, 398, 308, 42), 38, Color(1.0, 0.84, 0.35), 1)
+
+
+func _face(c: Vector2) -> void:
+	var skin := SKIN[clampi(int(mug.get("skin", 0)), 0, SKIN.size() - 1)]
+	var hair_c := HAIR.get(mug.get("hair_color"), HAIR["brown"]) as Color
+	var hair := str(mug.get("hair", "short"))
+	var top := Palette.COLORS.get(mug.get("top"), Palette.COLORS["steel"]) as Color
+	var part := func(p: PackedVector2Array, col: Color) -> void:
+		draw_colored_polygon(p, col)
+		_outline(p, 5.0)
+	if hair in ["bob", "long"]:  # behind the head
+		var low := 74.0 if hair == "bob" else 150.0
+		part.call(PackedVector2Array([c + Vector2(-88, -20), c + Vector2(-66, -86), c + Vector2(0, -108), c + Vector2(66, -86), c + Vector2(88, -20), c + Vector2(92, low), c + Vector2(-92, low)]), hair_c)
+	if hair == "bun":
+		part.call(_oval(c + Vector2(0, -112), 36, 32), hair_c)
+	if hair == "curly":
+		for i: int in 9:
+			part.call(_oval(c + Vector2.from_angle(PI + PI * i / 8.0) * Vector2(80, 84) + Vector2(0, -6), 30, 30), hair_c)
+	part.call(PackedVector2Array([c + Vector2(-140, 176), c + Vector2(-122, 116), c + Vector2(-46, 88), c + Vector2(46, 88), c + Vector2(122, 116), c + Vector2(140, 176)]), top)
+	part.call(_rect(Rect2(c + Vector2(-26, 62), Vector2(52, 40))), skin.darkened(0.12))
+	for s: float in [-1.0, 1.0]:
+		part.call(_oval(c + Vector2(76 * s, 6), 14, 20), skin)
+	part.call(_oval(c, 74, 88), skin)
+	match hair:  # the fringe
+		"short", "bun":
+			part.call(_oval(c + Vector2(0, -34), 76, 58, PI, TAU), hair_c)
+		"bob", "long":
+			part.call(PackedVector2Array([c + Vector2(-76, -18), c + Vector2(-60, -76), c + Vector2(0, -94), c + Vector2(60, -76), c + Vector2(76, -18), c + Vector2(30, -46), c + Vector2(-34, -46)]), hair_c)
+		"slick":
+			part.call(PackedVector2Array([c + Vector2(-76, -14), c + Vector2(-72, -70), c + Vector2(-20, -104), c + Vector2(56, -96), c + Vector2(80, -50), c + Vector2(72, -14), c + Vector2(56, -52), c + Vector2(-40, -56)]), hair_c)
+		"spiky":
+			part.call(PackedVector2Array([c + Vector2(-76, -20), c + Vector2(-90, -78), c + Vector2(-52, -70), c + Vector2(-46, -116), c + Vector2(-12, -82), c + Vector2(10, -124), c + Vector2(30, -82), c + Vector2(66, -108), c + Vector2(62, -66), c + Vector2(90, -64), c + Vector2(76, -20), c + Vector2(30, -50), c + Vector2(-30, -50)]), hair_c)
+		"curly":
+			for i: int in 4:
+				part.call(_oval(c + Vector2(-48 + i * 32, -70), 24, 22), hair_c)
+	var brow := 14.0 if str(mug.get("face")) == "brows" else 7.0
+	for s: float in [-1.0, 1.0]:
+		draw_circle(c + Vector2(30 * s, -4), 9.0, INK)
+		draw_line(c + Vector2(14 * s, -28), c + Vector2(50 * s, -32), INK, brow, true)
+	draw_polyline(PackedVector2Array([c + Vector2(2, 2), c + Vector2(14, 28), c + Vector2(-4, 30)]), INK, 5.0, true)
+	match str(mug.get("face")):
+		"walrus":
+			part.call(PackedVector2Array([c + Vector2(0, 32), c + Vector2(34, 34), c + Vector2(60, 58), c + Vector2(24, 56), c + Vector2(0, 48), c + Vector2(-24, 56), c + Vector2(-60, 58), c + Vector2(-34, 34)]), hair_c)
+		"goatee":
+			draw_line(c + Vector2(-20, 48), c + Vector2(20, 48), INK, 6.0, true)
+			part.call(PackedVector2Array([c + Vector2(-22, 60), c + Vector2(22, 60), c + Vector2(0, 104)]), hair_c)
+		_:
+			draw_line(c + Vector2(-24, 52), c + Vector2(22, 50), INK, 6.0, true)
+	match str(mug.get("glasses")):
+		"shades":
+			for s: float in [-1.0, 1.0]:
+				draw_colored_polygon(PackedVector2Array([c + Vector2(4 * s, -22), c + Vector2(66 * s, -22), c + Vector2(58 * s, 18), c + Vector2(16 * s, 18)]), INK)
+				draw_line(c + Vector2(20 * s, -12), c + Vector2(34 * s, -12), Color(1, 1, 1, 0.7), 5.0)
+			draw_line(c + Vector2(-70, -18), c + Vector2(70, -18), INK, 7.0)
+		"round", "monocle":
+			for s: float in [1.0] if mug["glasses"] == "monocle" else [-1.0, 1.0]:
+				draw_circle(c + Vector2(31 * s, -4), 24.0, Color(0.85, 0.96, 1.0, 0.45))
+				draw_arc(c + Vector2(31 * s, -4), 24.0, 0, TAU, 28, INK, 6.0, true)
+			if mug["glasses"] == "round":
+				draw_line(c + Vector2(-8, -6), c + Vector2(8, -6), INK, 6.0)
+			else:
+				draw_line(c + Vector2(50, 12), c + Vector2(62, 92), Palette.COLORS["gold"], 4.0, true)
+	match str(mug.get("hat")):
+		"cap":
+			part.call(_oval(c + Vector2(0, -44), 80, 66, PI, TAU), top.darkened(0.15))
+			part.call(_oval(c + Vector2(0, -42), 98, 14), top.darkened(0.3))
+		"straw":
+			part.call(_oval(c + Vector2(0, -52), 62, 62, PI, TAU), Color(0.92, 0.77, 0.42))
+			part.call(_oval(c + Vector2(0, -50), 124, 20), Color(0.92, 0.77, 0.42))
+			draw_line(c + Vector2(-58, -70), c + Vector2(58, -70), PaperKit.STAMP_RED, 12.0)
+		"paper":
+			part.call(PackedVector2Array([c + Vector2(-82, -44), c + Vector2(-64, -106), c + Vector2(0, -126), c + Vector2(64, -106), c + Vector2(82, -44)]), Color.WHITE)
+			draw_line(c + Vector2(-78, -60), c + Vector2(78, -60), PaperKit.STAMP_RED, 10.0)
+		"beanie":
+			part.call(_oval(c + Vector2(0, -40), 80, 74, PI, TAU), top.lightened(0.15))
+			part.call(_rect(Rect2(c + Vector2(-84, -58), Vector2(168, 26))), top.darkened(0.1))
+		"helmet":
+			part.call(_oval(c + Vector2(0, -34), 98, 88, PI, TAU), Color(0.27, 0.62, 0.85))
+			for i: int in 3:
+				draw_line(c + Vector2(-46 + i * 46, -104 if i != 1 else -114), c + Vector2(-54 + i * 54, -56), INK, 9.0, true)
+			for s: float in [-1.0, 1.0]:
+				draw_line(c + Vector2(80 * s, -34), c + Vector2(20 * s, 86), INK, 6.0, true)
+		"visor":
+			draw_line(c + Vector2(-78, -46), c + Vector2(78, -46), Palette.COLORS["mint"], 26.0)
+			part.call(_oval(c + Vector2(0, -36), 100, 14), Palette.COLORS["plant"])

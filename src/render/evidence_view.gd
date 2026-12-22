@@ -32,7 +32,8 @@ static func has_model(model: String) -> bool:
 	return model.begins_with(PREFIX) and model.is_valid_filename() and ResourceLoader.exists("res://assets/models/props/%s.glb" % model)
 
 
-static func make(model: String, size_px: Vector2) -> EvidenceView:
+## `keep`: remember how the player left it turned (off for pictures, which always use the 3/4 view).
+static func make(model: String, size_px: Vector2, keep: bool = true) -> EvidenceView:
 	var v := EvidenceView.new()
 	v.custom_minimum_size = size_px
 	v.clip_contents = true
@@ -40,10 +41,11 @@ static func make(model: String, size_px: Vector2) -> EvidenceView:
 	v._vp.render_target_update_mode = SubViewport.UPDATE_WHEN_VISIBLE
 	v._vp.msaa_3d = Viewport.MSAA_4X
 	v._set_up(model)
-	v._model = model
-	var was: Vector3 = _left.get(model, Vector3(START.x, START.y, 1.0))
-	v._turn = Vector2(was.x, was.y)
-	v.set_zoom(was.z)
+	if keep:
+		v._model = model
+		var was: Vector3 = _left.get(model, Vector3(START.x, START.y, 1.0))
+		v._turn = Vector2(was.x, was.y)
+		v.set_zoom(was.z)
 	var tex := TextureRect.new()
 	tex.set_anchors_preset(Control.PRESET_FULL_RECT)
 	tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE

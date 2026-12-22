@@ -87,7 +87,7 @@ Answer in the thread with the question number and letter, for example `Q1 A, Q4 
 
 ## Before Phase 4 (board)
 
-**Q11. Contradiction "?!" highlighting.**
+**Q11. Contradiction "?!" highlighting.** _Superseded 2026-12-22: Josh removed the "?!" from the board (P29-13)._
 - A ★ Always on (it only says two things don't fit, never who's lying)
 - B Off for 3-star cases
 - C An agency setting the party chooses
@@ -98,7 +98,7 @@ Answer in the thread with the question number and letter, for example `Q1 A, Q4 
 - C Limited tacks in the jar per case (adds a resource to manage)
 
 **Q13. I trimmed your lists to fit the Rule of Three for the slice. OK?**
-- String types: Supports, Contradicts, Linked (from 8). Board zones: People, Evidence, Timeline (from 8). Theory statuses: Open, Supported, Disproven (from 4)
+- String types: Supports, Contradicts, Linked (from 8); since P29-13 shown as Backs it up, Clashes and Linked, with plain white twine as the start. Board zones: People, Evidence, Timeline (from 8). Theory statuses: none since P29-13 (were Open, Supported, Disproven)
 - A ★ Yes. Add more after the slice if playtests ask for it
 - B No, keep the original lists even though they break the rule
 
@@ -161,9 +161,9 @@ Phases 24 to 27 in `03_Development_Phases.md` are planned with the ★ answer be
 Phase 28 in `03_Development_Phases.md` is planned with the ★ answers below.
 
 **Q23. Where custom approval and denial stickers show up.**
-- A ★ On the case vote, and as a small extra beside Verified / Disproven marks on the board. The official marks keep their wording (P28-07, P28-08)
-- B Case vote only; the board stays clean
-- C They replace the wording of the marks on the board too (funnier, but harder to read at a glance)
+- B ★ Case vote only; the board stays clean (P28-07). The only answer left since 2026-12-22, when Josh took the marks and stamps off the board (P29-13)
+- ~~A Also beside Verified / Disproven marks on the board~~
+- ~~C They replace the wording of the marks~~
 
 **Q24. What "claimed desk items" means.**
 - A ★ Personal items you pick in your Agent File, which appear on whichever desk you claim (P28-09)

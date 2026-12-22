@@ -5,6 +5,7 @@ var _prompt: Label
 var _roster: VBoxContainer
 var _state: Label
 var _hint: Label
+var _cross: Control
 var _status: Label  # P5: fire drill countdown, caffeine, ghost cooldowns
 var _pause: PanelContainer
 var _people: PeoplePanel  # P16-05, P17-03
@@ -24,6 +25,7 @@ func _ready() -> void:
 	cross.color = Color(1, 1, 1, 0.8)
 	cross.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(cross)
+	_cross = cross
 	UiKit.place(cross, Vector2(0.5, 0.5), Vector2(-3, -3), Vector2(6, 6))
 
 	_prompt = _make_label(root, 26, Control.PRESET_CENTER)
@@ -57,6 +59,14 @@ func _ready() -> void:
 	Session.state_changed.connect(func(_n: Session.State, _o: Session.State) -> void: _refresh_state())
 	_refresh_roster()
 	_refresh_state()
+
+
+## P29-13: at the board the HUD keeps only who is here.
+func clear_view(on: bool) -> void:
+	for c: Control in [_hint, _state, _cross]:
+		c.visible = not on
+	# News from the office goes on the board's bottom frame, clear of everything pinned.
+	UiKit.place(_status, Vector2(0.5, 0.92) if on else Vector2(0.5, 0), Vector2(-420, -34) if on else Vector2(-420, 138), Vector2(840, 30 if on else 90))
 
 
 func _make_label(parent: Control, size: int, preset: Control.LayoutPreset) -> Label:

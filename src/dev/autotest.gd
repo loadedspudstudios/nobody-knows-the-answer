@@ -760,7 +760,7 @@ func _pin_test(inv: Investigation, peer: int, eid: String, stamp: String, p: Vec
 
 
 func _host_board_checks(inv: Investigation, d: Director) -> void:
-	## Phase 4 rules from the host's seat (case 006 is a 1-star case, so "?!" is on).
+	## Phase 4 rules from the host's seat (case 006 is a 1-star case, so no difficulty gate).
 	var board := inv.board_node()
 	var peers: Array = Net.players.keys()
 	peers.sort()
@@ -770,23 +770,21 @@ func _host_board_checks(inv: Investigation, d: Director) -> void:
 	var i2 := _pin_test(inv, b, "E12", "09:15", Vector2(3.5, 0.6))
 	_host_checks["pin_takes_sheet_from_hands"] = i1 != "" and i2 != "" and get_tree().get_nodes_in_group("sheets").filter(func(n: Node) -> bool: return (n as Sheet).data.get("title", "") == "TEST E01" and not n.is_queued_for_deletion()).is_empty()
 	_host_checks["timeline_snaps_to_ruler"] = is_equal_approx((board.items[i2]["p"] as Vector2).x, float(board.time_to_x("09:15")))
+	# P29-13: a second thing from the same time goes above the first, not on top of it.
+	_host_checks["p29_same_time_stacks"] = board._snap("zz", {"stamp": "09:15"}, Vector2(3.5, 0.0)).y - (board.items[i2]["p"] as Vector2).y > InvestigationBoard.ITEM_SIZE.y * 0.95
 	var s1 := board.host_string(a, i1, i2, "contradicts")
-	_host_checks["contradiction_flagged"] = s1 != "" and board.strings[s1]["flag"] == true
+	_host_checks["p29_nobody_is_told_of_a_clash"] = s1 != "" and board.strings[s1].keys().size() == 6 and not board.strings[s1].has("flag")
 	var i3 := _pin_test(inv, a, "E09", "", Vector2(-1.0, 0.0))
 	var s2 := board.host_string(a, i3, i1, "supports")
-	_host_checks["plain_string_not_flagged"] = s2 != "" and board.strings[s2]["flag"] == false
+	# P29-13: new twine is plain; a colour gives it a meaning; plain twine never takes the meaning off again.
+	var s3 := board.host_string(b, i3, i2, InvestigationBoard.PLAIN)
+	var was: String = board.strings[s3]["t"]
+	board.host_string(b, i3, i2, "supports")
+	board.host_string(a, i3, i2, InvestigationBoard.PLAIN)
+	_host_checks["p29_twine_starts_plain"] = was == "plain" and board.strings[s3]["t"] == "supports" and board.host_string(a, i1, i3, "purple") == ""
+	board.host_cut(b, s3)
 	_host_checks["key_link_counted"] = board.key_links_found() == 1
 	_host_checks["strangers_cannot_touch_board"] = board.host_note(999, "", Vector2.ZERO, "hi") == "" and board.host_string(999, i1, i3, "linked") == ""
-	var lead := -1
-	var other := -1
-	for p: int in d.roles:
-		if Roles.LEAD in d.roles[p]:
-			lead = p
-		else:
-			other = p
-	var t := board._add_item(lead, {"title": "THEORY", "text": "Kevin did it", "kind": "theory", "stamp": "", "eid": "", "role": ""}, Vector2(0, 0))
-	var refused := other == -1 or not board.host_stamp(other, t, "supported")
-	_host_checks["only_lead_stamps_theories"] = refused and board.host_stamp(lead, t, "supported") and board.items[t]["st"] == "supported"
 	var free_peer := -1
 	for p: int in peers:
 		var pl := Player.find(get_tree(), p)
@@ -817,11 +815,7 @@ func _client_board() -> void:
 		board.request_string.rpc_id(1, str(ids[0]), str(ids[1]), InvestigationBoard.STRING_TYPES[lane % 3])
 		board.request_note.rpc_id(1, str(ids[1]), Vector2.ZERO, "note from lane %d" % lane)
 	board.request_note.rpc_id(1, "", Vector2(-4.0 + lane * 1.1, -0.6), "free note %d" % lane)
-	# P15-10: everyone stamps the same sheet at once, posts a notebook line, and undoes nothing in particular.
-	for iid: String in ids:
-		if str(board.items[iid]["d"].get("eid", "")) != "" and str(board.items[iid]["d"].get("kind", "")) not in ["theory", "note"]:
-			board.request_mark.rpc_id(1, iid, InvestigationBoard.MARKS[lane % 3])
-			break
+	# P15-10: everyone posts a notebook line at once.
 	board.request_post_note.rpc_id(1, "notebook line %d" % lane)
 	await _wait(2.5)
 	_lr["board_has_items"] = board.items.size() >= 3
@@ -830,7 +824,7 @@ func _client_board() -> void:
 		attributed = attributed and str(board.items[iid].get("nm", "")) != ""
 	for sid: String in board.strings:
 		attributed = attributed and str(board.strings[sid].get("nm", "")) != ""
-	_lr["board_attribution_synced"] = attributed and not board.history.is_empty()
+	_lr["board_attribution_synced"] = attributed
 	var bj := JSON.stringify(board._state())
 	_lr["board_has_no_two_views"] = not (bj.contains("two_views") or bj.contains("explains") or bj.contains("witness_tells") or bj.contains("verifies"))
 	_board_hash.rpc_id(1, board.state_hash())
@@ -939,6 +933,8 @@ func _screenshot(prefix: String, args: Dictionary) -> void:
 		await _p29.shots(prefix, _snap)
 	if args.has("p29b_shots"):
 		await _p29.shots2(prefix, _snap)
+	if args.has("board_shots"):
+		await _p29.board_shots(prefix, _snap)
 	if args.has("p19_shots"):
 		await _p19.shots(prefix, _snap)
 	if args.has("perf_report"):
@@ -1373,7 +1369,6 @@ func _loop_shots(prefix: String) -> void:
 	board.host_string(1, cam, led, "supports")
 	board.host_note(1, k, Vector2.ZERO, "Says he delivered papers. Did he?")
 	board.host_note(1, "", Vector2(1.2, -0.6), "Who buys tuna by the case?")
-	board.host_stamp(1, th, "supported")
 	board.host_move(1, cam, Vector2(2.4, 0.0), true)
 	await _wait(0.6)
 	var bui := get_tree().current_scene.get_node("BoardUI")
@@ -1985,8 +1980,7 @@ func _host_phase14_checks(inv: Investigation, d: Director) -> void:
 
 
 func _host_phase15_checks(inv: Investigation, d: Director) -> void:
-	## Phase 15 (case 001, 1 star): attribution on everything, evidence marks with names, a Doubtful mark asks the
-	## role in `verifies` to check it, two_views pairs flag ?!, theory slots, history + undo, notebook posts,
+	## Phase 15 (case 001, 1 star): attribution on everything, theory slots, undo, notebook posts,
 	## and nothing the clients got carries the two_views pairing.
 	var board := inv.board_node()
 	var leads := get_tree().current_scene.get_node("Leads") as Leads
@@ -2001,7 +1995,6 @@ func _host_phase15_checks(inv: Investigation, d: Director) -> void:
 	var n := board.host_note(a, w, Vector2.ZERO, "glasses?")
 	_host_checks["attribution_on_items_strings_notes"] = w != "" and board.items[w]["nm"] == Net.display_name(a) and int(board.items[w]["c"]) == Net.color_index(a) \
 		and board.items[r]["nm"] == Net.display_name(b) and board.strings[s]["nm"] == Net.display_name(b) and board.notes[n]["nm"] == Net.display_name(a)
-	_host_checks["two_views_pair_flagged"] = s != "" and board.strings[s]["flag"] == true
 	# P15-01: a printed sheet's footer names the printer.
 	var printer_peer := -1
 	var eid := ""
@@ -2012,26 +2005,7 @@ func _host_phase15_checks(inv: Investigation, d: Director) -> void:
 				eid = e2
 	var printed := printer_peer != -1 and inv.host_print(printer_peer, eid, "")
 	_host_checks["printed_sheet_names_printer"] = printed and inv._queue.any(func(q: Dictionary) -> bool: return str(q.get("pby", "")) == Net.display_name(printer_peer)) or printer_peer == -1
-	# P15-02: marks. Anyone stamps evidence; the same stamp again takes it off; theory cards and strangers can't.
 	var th := board._add_item(1, {"title": "THEORY", "text": "Marty did it", "kind": "theory", "stamp": "", "eid": "", "role": ""}, Vector2(1.2, 0.3))
-	var ok: bool = board.host_mark(b, r, "verified") and board.items[r]["mk"] == "verified" and board.items[r]["mby"] == Net.display_name(b)
-	ok = ok and board.host_mark(b, r, "verified") and board.items[r]["mk"] == "" and board.items[r]["mby"] == ""
-	ok = ok and not board.host_mark(a, th, "verified") and not board.host_mark(999, r, "doubtful") and not board.host_mark(a, r, "maybe")
-	_host_checks["evidence_marks_with_names"] = ok
-	board.host_mark(a, r, "disproven")
-	_host_checks["disproven_mark_set"] = board.items[r]["mk"] == "disproven"
-	# Doubtful on Darla's statement: the Field holder gets a verification lead (case data `verifies`), once.
-	var field_holder := -1
-	for peer: int in d.roles:
-		if Roles.FIELD in d.roles[peer]:
-			field_holder = peer
-	leads._leads[field_holder] = []
-	board.host_mark(b, w, "doubtful")
-	board.host_mark(b, w, "")
-	board.host_mark(b, w, "doubtful")
-	await _wait(0.2)
-	var vl: Array = leads.host_leads(field_holder).filter(func(l: Dictionary) -> bool: return l["kind"] == "verify")
-	_host_checks["doubtful_mark_asks_verifier"] = vl.size() == 1 and str(vl[0]["tool"]) == "witness_statements" and str(vl[0]["text"]).contains("Darla")
 	# Privacy: no lead, slip or board state carries the pairing, which side is true, or the tell.
 	var secrets: Array = []
 	for v: Dictionary in d._current.get("two_views", []):
@@ -2060,10 +2034,8 @@ func _host_phase15_checks(inv: Investigation, d: Director) -> void:
 	board.host_move(a, w, Vector2(0.6, 0.4), true)
 	board.host_move(b, w, Vector2(-0.6, 0.4), true)
 	var blocked := not board.host_undo(a) and (board.items[w]["p"] as Vector2).distance_to(Vector2(-0.6, 0.4)) < 0.01
-	var mark_undo: bool = board.host_mark(a, r, "verified") and board.host_undo(a) and board.items[r]["mk"] == "disproven"
 	var string_undo := board.host_cut(b, s) and board.host_undo(b) and board._strung(w, r)
-	_host_checks["undo_own_last_action"] = undone and blocked and mark_undo and string_undo and not board.host_undo(999)
-	_host_checks["history_strip_capped"] = board.history.size() == InvestigationBoard.HISTORY_MAX and str(board.history.back()["t"]).begins_with(Net.display_name(b))
+	_host_checks["undo_own_last_action"] = undone and blocked and string_undo and not board.host_undo(999)
 	# P15-06: a notebook line posts as an attributed sticky.
 	var posted := board.host_post_note(a, "check Darla's glasses")
 	_host_checks["notebook_post_is_attributed"] = posted != "" and board.items[posted]["nm"] == Net.display_name(a) and str(board.items[posted]["d"]["text"]) == "check Darla's glasses"
@@ -2120,8 +2092,8 @@ func _p14_shots(prefix: String, p: Player) -> void:
 
 
 func _p15_shots(prefix: String, p: Player) -> void:
-	## Phase 15 look (solo host, run with --fast): a worked board (attribution tags in four colours, marks, a
-	## Disproven cross with grey strings, the WHO / HOW / WHY slots, the history strip), the marks from 3 m away,
+	## Phase 15 look (solo host, run with --fast): a worked board (attribution tags in four colours, the
+	## WHO / HOW / WHY slots), the board from 3 m away,
 	## the station's "find on board" row, the accusation reminder and the pocket notebook. Teammates are faked by
 	## rewriting names and colours locally after each host call.
 	var d := _director()
@@ -2140,7 +2112,9 @@ func _p15_shots(prefix: String, p: Player) -> void:
 		if board.items.has(id):
 			board.items[id]["nm"] = nm
 			board.items[id]["c"] = c
-			board._c_item(id, board.items[id], false)
+			(board._visuals[id] as Node).free()
+			board._visuals.erase(id)
+			board._c_item(id, board.items[id])
 		elif board.strings.has(id):
 			board.strings[id]["nm"] = nm
 			board.strings[id]["c"] = c
@@ -2170,10 +2144,6 @@ func _p15_shots(prefix: String, p: Player) -> void:
 	var s3 := board.host_string(1, m4, e12, "supports")
 	var s4 := board.host_string(1, w, m3, "linked")
 	var s5 := board.host_string(1, e06, th, "supports")
-	board.host_mark(1, r, "verified")
-	board.host_mark(1, w, "disproven")
-	board.host_mark(1, m3, "doubtful")
-	board.host_stamp(1, th, "supported")
 	var n1 := board.host_note(1, m4, Vector2.ZERO, "23:10 = Marty's pass!")
 	board.host_post_note(1, "who owns a blue tarp?")
 	await _wait(0.3)
@@ -2190,24 +2160,16 @@ func _p15_shots(prefix: String, p: Player) -> void:
 	fake.call(s4, "Dan", 3)
 	fake.call(s5, "Bob", 1)
 	fake.call(n1, "Bob", 1)
-	for id: String in [r, w, m3]:
-		var who := {r: ["Bob", 1], w: ["Cat", 2], m3: ["Dan", 3]}[id] as Array
-		board.items[id]["mby"] = who[0]
-		board.items[id]["mc"] = who[1]
-		board._c_item(id, board.items[id], false)
-	board.history = [{"t": "Dan pinned 'Witness: Darla, funnel c…'", "c": 3}, {"t": "Bob ran contradicts string", "c": 1}, {"t": "Bob marked 'Fair hotline call log' VERIFIED", "c": 1},
-		{"t": "Cat marked 'Witness: Darla, funnel c…' DISPROVEN", "c": 2}, {"t": "Josh moved 'THEORY' into WHO", "c": 0}, {"t": "Dan marked 'Statement: Marty Bloom' DOUBTFUL", "c": 3}]
 	await _wait(1.5)
 	var ui := scene.get_node("BoardUI")
 	ui.call("open", board)
 	ui.set("_pan", Vector2(0.0, -0.2))
-	ui.set("_dist", 2.9)
+	ui.set("_dist", 2.1)
 	ui.call("_update_camera")
-	ui.call("_refresh_history")
 	await _wait(0.8)
 	await _snap("%s_p15_board.png" % prefix)
 	ui.call("close")
-	# Marks from 3 m: stand back from the board and look at the evidence zone.
+	# From 3 m: stand back from the board and look at the evidence zone.
 	var target := board.to_world(Vector2(-0.4, 0.0))
 	var at := target + board.global_transform.basis.z.normalized() * 3.0
 	at.y = p.global_position.y
