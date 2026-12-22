@@ -8,7 +8,7 @@ extends SideRoom
 ##   the middle            the chair-racing track with the lounge inside it
 ##   x 8.3 to 10           paper basketball lane, then the dartboard on the far wall
 ##   +Z wall               whiteboard, coffee bar, vending machine, photocopier, water cooler
-##   -Z wall               the 3 filing cabinets
+##   -Z wall               the 3 filing cabinets, then the wardrobe mirror and the coat rack
 
 const ROOM_DEPTH: float = 10.0
 const Z_LOW: float = -11.7
@@ -28,6 +28,7 @@ const TRACK_C: Vector2 = Vector2(5.2, -5.2)
 const TRACK_HALF: float = 2.2
 const TRACK_IN: float = 1.6
 const TRACK_OUT: float = 2.9
+const WARDROBE_X: float = 7.2
 const RUNWAY_Z: float = -0.9
 const TAPE_Y: float = 0.006
 
@@ -112,6 +113,7 @@ func _build_feature() -> void:
 	_build_planes()
 	_build_darts()
 	_build_filing()
+	_build_wardrobe()
 
 
 # --- helpers ------------------------------------------------------------------------------------
@@ -489,3 +491,19 @@ func _build_filing() -> void:
 		s.add_child(l)
 	_sign("FILING CHALLENGE", Vector3(5.2, 2.1, Z_LOW + 0.012), 0.0, 80, 0.004)
 	_sign("45 seconds. 3 drawers. No talking to the sandwich.", Vector3(5.2, 1.8, Z_LOW + 0.012), 0.0, 40, 0.0028)
+
+
+# --- the wardrobe (P31-12) --------------------------------------------------------------------------------------
+
+## Josh, 2026-12-22: "The Wardrobe should be in the break room." Clear of the race track and the darts line.
+func _build_wardrobe() -> void:
+	var w := Wardrobe.new()
+	w.name = "WardrobeMirror"
+	w.position = Vector3(WARDROBE_X, 0, Z_LOW + 0.3)
+	_part(w, Vector3(1.0, 2.0, 0.3), Vector3(0, 1.0, 0), 0.0)
+	w.add_child(Toon.model("PROP_StandingMirror"))
+	dressing.add_child(w)
+	var rack := Toon.model("PROP_CoatRack")
+	rack.position = Vector3(WARDROBE_X + 0.95, 0, Z_LOW + 0.35)
+	dressing.add_child(rack)
+	_sign("WARDROBE", Vector3(WARDROBE_X, 2.3, Z_LOW + 0.012), 0.0, 80, 0.004)

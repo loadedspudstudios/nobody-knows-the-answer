@@ -777,16 +777,9 @@ func _build_fixtures() -> void:
 		Vector3(-9.4, 0.0, 6.2), Vector3(0.6, 1.3, 0.5), "charcoal", "res://assets/models/props/PROP_CoffeeMachine.glb", 1.0, PI / 2)
 	_fixture("Telephone", "telephone", "Pick up", ["Dial tone. Then distant kazoo music.", "'Is your refrigerator running?' Click.", "{name} orders 14 pizzas. To the wrong office."],
 		Vector3(-5.5, 0.78, 2.3), Vector3(0.3, 0.15, 0.3), "charcoal", "res://assets/models/props/PROP_DeskPhone.glb")
-	var wardrobe := Wardrobe.new()
-	wardrobe.name = "WardrobeMirror"
-	wardrobe.position = Vector3(-9.6, 1.0, -6.0)
-	_add_box_shape(wardrobe, Vector3(0.2, 2.0, 1.0), "mint")
-	_swap_visual(wardrobe, "PROP_StandingMirror", Vector3(0, -1.0, 0), PI / 2)
-	add_child(wardrobe)
-	var rack := Toon.model("PROP_CoatRack")
-	rack.position = Vector3(-9.45, 0, 0.0)  # P18-11: between the west posters, clear of the wider rooms' doors
-	add_child(rack)
-	_label(wardrobe, "WARDROBE", Vector3(0.12, 1.12, 0), 40, PI / 2)
+	var plant := Toon.model("PROP_PlantFloor")  # P31-12: where the wardrobe stood before it moved to the Break Room
+	plant.position = Vector3(-9.4, 0, -6.0)
+	add_child(plant)
 	var sup := SupervisorRoom.new()  # P18-16: his glass office in the north-east corner
 	sup.name = "SupervisorRoom"
 	sup.position = Vector3(W / 2 - 1.5, 0, -D / 2 + 1.5)

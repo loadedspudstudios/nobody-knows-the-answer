@@ -708,6 +708,8 @@ Added and built 2026-12-22 at Josh's request: a female body, all the outfits for
 | P31-07 ✅ | Comic intro (was P28-06): 3 entrances (hat tip, the trip, heroic wind), 3 backdrops, 3 sounds, and a banner that shows your title, a joke about your job or your own words. The mirror plays it; "Play my intro" shows the full page | C | M |
 | P31-08 ✅ | Safety for typed words: one line of 40 letters, cleaned by the host; a setting to hide friends' words, muting hides them too, and the host can take them down for the session | C | S |
 | P31-09 ✅ | Autotest: every piece exists for both bodies, old profiles still load, looks and intros reach everyone, junk is cleaned | C | S |
+| P31-11 ✅ | Fix from Josh's first playtest: the wardrobe broke the second time you opened it (its tabs still pointed at the first visit's buttons) and left you stuck. The autotest now visits it three times on every machine | C | S |
+| P31-12 ✅ | The wardrobe mirror and coat rack moved to the Break Room, beside the filing cabinets, at Josh's request. The Break Room is shut during a case, so clothes change between cases, as before | C | S |
 | P31-10 | Playtest: which clothes poke through, which hat is too much, does the disco ball distract in a case? | J | S |
 
 Pictures: `img/p31_office.jpg`, `img/p31_bodies_and_skins.jpg`, `img/p31_hats.jpg`, `img/p31_wardrobe.jpg`, `img/p31_comic_intros.jpg`.
