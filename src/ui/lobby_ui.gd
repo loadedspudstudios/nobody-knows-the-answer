@@ -385,27 +385,29 @@ func _on_clock(left: float) -> void:
 
 # --- P16-04: "Resume case 004 (11:20 left)" ------------------------------------------------------
 
-var _resume: PanelContainer
+var _resume: Desk
 
 
 func _on_resume_offer(info: Dictionary) -> void:
-	_resume = UiKit.panel()
-	_root.add_child(_resume)
-	UiKit.place(_resume, Vector2(0.5, 0.5), Vector2(-320, -150), Vector2(640, 0))
-	var box := UiKit.vbox(_resume, 12)
-	box.custom_minimum_size = Vector2(600, 0)
-	UiKit.label("UNFINISHED BUSINESS", 18, UiKit.INK, box)
-	UiKit.label("Case #%s: %s" % [info["number"], info["title"]], 30, UiKit.INK, box)
+	_resume = Desk.make(_root, Vector2(900, 470), Desk.Top.WOOD, 0.72)
+	_resume.visible = true
+	_resume.lay_out("UNFINISHED BUSINESS", "", false)
+	PaperKit.make(PaperKit.Bit.SHEET, _resume, Vector2(54, 98), Vector2(792, 196), 0.8, PaperKit.MANILA_DARK)
+	PaperKit.make(PaperKit.Bit.SHEET, _resume, Vector2(54, 98), Vector2(792, 196), -0.5, PaperKit.MANILA)
+	PaperKit.paperclip(_resume, Vector2(84, 80), 5)
+	PaperKit.paragraph("#%s  %s" % [info["number"], info["title"]], 50, _resume, Rect2(120, 112, 700, 116), false, 30)
 	var team: Array = info["team"]
-	UiKit.label("The office went dark with %s on the clock.%s" % [ResumeStore.clock(info["left"]),
-		"" if team.is_empty() else " The clock waits until %s %s back." % [" and ".join(team), "is" if team.size() == 1 else "are"]], 18, UiKit.INK, box)
-	var row := UiKit.hbox(box, 12)
-	UiKit.button("Resume case %s (%s left)" % [info["number"], ResumeStore.clock(info["left"])], func() -> void:
+	PaperKit.paragraph("%s left%s" % [ResumeStore.clock(info["left"]), "" if team.is_empty() else ". Waiting for %s." % " and ".join(team)], 32, _resume, Rect2(120, 234, 700, 50), false, 20)
+	var go := PaperKit.tab("Resume the case", func() -> void:
 		_close_resume()
-		_director().host_resume(), row)
-	UiKit.button("Shred it", func() -> void:
+		_director().host_resume(), _resume, Palette.COLORS["plant"], 38)
+	go.position = Vector2(54, 330)
+	go.size = Vector2(440, 96)
+	var no := PaperKit.tab("Shred it", func() -> void:
 		_close_resume()
-		_director().host_shred_resume(), row)
+		_director().host_shred_resume(), _resume, Palette.COLORS["coral"], 38)
+	no.position = Vector2(524, 330)
+	no.size = Vector2(322, 96)
 	_set_modal(true)
 
 
@@ -469,7 +471,7 @@ func _refresh_paper_hud() -> void:
 	var parts: PackedStringArray = []
 	for r: String in mine:
 		parts.append("%s %d/%d" % [Roles.NAMES[r].split(" ")[0], int(inv.paper.get(r, 0)), Roles.PAPER_PER_ROLE])
-	_paper_text = "Paper: " + ", ".join(parts)
+	_paper_text = "Paper: " + (", ".join(parts) if mine.size() > 1 else parts[0].get_slice(" ", 1))
 
 
 var _paper_text: String = ""

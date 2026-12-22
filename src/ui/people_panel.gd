@@ -26,25 +26,20 @@ func _comms() -> Comms:
 
 
 func _ready() -> void:
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = UiKit.PAPER
-	sb.border_color = UiKit.INK
-	sb.set_border_width_all(4)
-	sb.set_corner_radius_all(6)
-	sb.set_content_margin_all(18)
-	add_theme_stylebox_override("panel", sb)
+	add_theme_stylebox_override("panel", PaperKit.card_box())
+	theme = PaperKit.theme()
 	_box = UiKit.vbox(self, 10)
 	_box.custom_minimum_size = Vector2(560, 0)
-	UiKit.label("YOUR OFFICE", 24, UiKit.INK, _box)
+	UiKit.label("YOUR OFFICE", 34, UiKit.INK, _box)
 	_rows = UiKit.vbox(_box, 6)
 	_clock = _button("", func() -> void: _director().host_toggle_pause(), _box)
 	_box.add_child(HSeparator.new())
-	var title := UiKit.label("FRONT DOOR", 18, UiKit.INK, _box)
+	var title := UiKit.label("FRONT DOOR", 26, UiKit.INK, _box)
 	var door := UiKit.hbox(_box, 8)
 	_lock = _button("", func() -> void:
 		Net.locked = not Net.locked
 		refresh(), door)
-	UiKit.label("Players:", 16, UiKit.INK, door)
+	UiKit.label("Players:", 21, UiKit.INK, door)
 	for n: int in [2, 3, 4]:  # Rule of Three
 		var b := _button(str(n), func() -> void:
 			Net.max_players = n
@@ -52,7 +47,7 @@ func _ready() -> void:
 		b.custom_minimum_size.x = 44
 		_sizes.append(b)
 	var pw := UiKit.hbox(_box, 8)
-	UiKit.label("Password:", 16, UiKit.INK, pw)
+	UiKit.label("Password:", 21, UiKit.INK, pw)
 	_password = LineEdit.new()
 	_password.placeholder_text = "none"
 	_password.max_length = Net.MAX_PASSWORD_LEN
@@ -60,7 +55,7 @@ func _ready() -> void:
 	_password.text = Net.password
 	_password.text_changed.connect(func(t: String) -> void: Net.password = t.strip_edges())
 	pw.add_child(_password)
-	var tip := UiKit.label("Friends coming back mid-case never need the password.", 14, UiKit.INK, _box)
+	var tip := UiKit.label("Friends coming back mid-case never need the password.", 18, UiKit.INK, _box)
 	_host_only = [_clock, _box.get_child(3) as Control, title, door, pw, tip]
 	Net.roster_changed.connect(refresh)
 	visibility_changed.connect(func() -> void:
@@ -72,7 +67,7 @@ func _ready() -> void:
 func _button(text: String, cb: Callable, parent: Control) -> Button:
 	var b := UiKit.button(text, cb, parent)
 	b.custom_minimum_size = Vector2(0, 34)
-	b.add_theme_font_size_override("font_size", 16)
+	b.add_theme_font_size_override("font_size", 20)
 	b.focus_mode = Control.FOCUS_NONE
 	return b
 
@@ -120,7 +115,7 @@ func refresh() -> void:
 		_row(id, "  lost connection, desk held %s" % ResumeStore.clock(ceilf(left)) if left > 0.0 else "  hasn't come back" if not Net.away[id]["gone"] else "  was sent home")
 		if d.can_hand_over(id):
 			var give := UiKit.hbox(_rows, 8)
-			UiKit.label("    Hand their role to:", 16, UiKit.INK, give)
+			UiKit.label("    Hand their role to:", 21, UiKit.INK, give)
 			for to: int in ids:
 				if not (d.roles.get(to, []) as Array).is_empty():
 					_button("Me" if to == 1 else Net.display_name(to), func() -> void: d.host_hand_over(id, to), give)
@@ -146,7 +141,7 @@ func _voice_row(id: int) -> void:
 	s.custom_minimum_size = Vector2(170, 26)
 	s.focus_mode = Control.FOCUS_NONE
 	row.add_child(s)
-	var pct := UiKit.label("%d%%" % roundi(s.value * 100.0), 15, UiKit.INK, row)
+	var pct := UiKit.label("%d%%" % roundi(s.value * 100.0), 20, UiKit.INK, row)
 	pct.custom_minimum_size.x = 48
 	s.value_changed.connect(func(v: float) -> void:
 		pct.text = "%d%%" % roundi(v * 100.0)
@@ -169,7 +164,7 @@ func _row(id: int, note: String) -> HBoxContainer:
 	dot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(dot)
 	var held: Array = _director().roles.get(id, [])
-	var l := UiKit.label("%s%s%s" % [Net.display_name(id), note, "\n" + Roles.display(held) if not held.is_empty() else ""], 16, UiKit.INK, row)
+	var l := UiKit.label("%s%s%s" % [Net.display_name(id), note, "\n" + Roles.display(held) if not held.is_empty() else ""], 22, UiKit.INK, row)
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	return row
 

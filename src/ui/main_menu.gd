@@ -43,50 +43,77 @@ static func _args() -> Dictionary:
 
 
 func _build_ui() -> void:
+	theme = PaperKit.theme()
 	var bg := ColorRect.new()
-	bg.color = Palette.COLORS["beige"]
+	bg.color = Palette.COLORS["cork"]
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
+	# P29-14: the menu is the agency's corkboard, with a few old cases still pinned to it.
+	var wall := Control.new()
+	wall.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(wall)
+	UiKit.fit(wall, Vector2(1280, 720), 1.0)
+	for bit: Array in [[Vector2(36, 40), -4.0, {"title": "GUS TAVISH", "kind": "mugshot", "pin": {"piece": "mug", "big": "GUS TAVISH", "fact": "Does not exist"}, "mug": {"skin": 0, "hair": "bald", "hair_color": "brown", "hat": "none", "face": "walrus", "glasses": "shades", "top": "coral"}}],
+			[Vector2(214, 300), 3.0, {"title": "", "kind": "news", "pin": {"piece": "news", "big": "NOBODY SAW ANYTHING", "fact": "everybody agrees"}}],
+			[Vector2(30, 470), -2.0, {"title": "", "kind": "print", "pin": {"piece": "print", "big": "THUMB", "fact": "ours, sorry"}}],
+			[Vector2(1030, 36), 3.5, {"title": "Witness: A pigeon", "kind": "statement", "pin": {"piece": "quote", "big": "COO", "fact": "would not elaborate"}}],
+			[Vector2(890, 250), -3.0, {"title": "", "kind": "map", "pin": {"piece": "map", "big": "WE ARE HERE", "fact": "probably"}}],
+			[Vector2(1050, 400), 2.0, {"title": "", "kind": "mugshot", "pin": {"piece": "mug", "big": "NANA", "fact": "knows things"}, "mug": {"skin": 1, "hair": "bun", "hair_color": "grey", "hat": "none", "face": "none", "glasses": "round", "top": "mint"}}]]:
+		var piece := BoardPiece.build(bit[2])
+		piece.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		piece.scale = Vector2.ONE * 0.47
+		piece.position = bit[0]
+		piece.rotation_degrees = bit[1]
+		wall.add_child(piece)
+	var page := Control.new()
+	add_child(page)
+	UiKit.fit(page, Vector2(480, 690), 0.96)
+	PaperKit.make(PaperKit.Bit.SHEET, page, Vector2.ZERO, Vector2(480, 690), 0.0)
+	PaperKit.tape(page, Vector2(180, -10), 120, -2)
 	var box := VBoxContainer.new()
-	box.set_anchors_preset(Control.PRESET_CENTER)
-	box.position = Vector2(-220, -220)
-	box.custom_minimum_size = Vector2(440, 0)
-	box.add_theme_constant_override("separation", 12)
-	add_child(box)
+	box.position = Vector2(40, 26)
+	box.size = Vector2(400, 640)
+	box.add_theme_constant_override("separation", 10)
+	page.add_child(box)
 	var title := Label.new()
 	title.text = "NOBODY KNOWS\nTHE ANSWER"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 48)
-	title.add_theme_color_override("font_color", Palette.COLORS["charcoal"])
+	title.add_theme_font_override("font", Fonts.headline())
+	title.add_theme_font_size_override("font_size", 50)
+	title.add_theme_constant_override("line_spacing", -6)
+	title.add_theme_color_override("font_color", BoardPiece.INK)
 	box.add_child(title)
 	_name_edit = _field(box, "Your name", str(Net.local_profile["name"]))
 	_name_edit.max_length = Net.MAX_NAME_LEN
-	_ip_edit = _field(box, "Host address (for Join)", str(Net.local_profile.get("last_address", "127.0.0.1")))
-	_pw_edit = _field(box, "Office password (optional)", Net.password)
+	_ip_edit = _field(box, "Friend's address (to join)", str(Net.local_profile.get("last_address", "127.0.0.1")))
+	_pw_edit = _field(box, "Password (optional)", Net.password)
 	_pw_edit.max_length = Net.MAX_PASSWORD_LEN
-	for spec: Array in [["Host an office", func() -> void: _go(Net.Mode.HOST)],
-			["Rejoin the office" if Net.lost_connection else "Join an office", func() -> void: _go(Net.Mode.JOIN)],
-			["Quit", func() -> void: get_tree().quit()]]:
-		var b := Button.new()
-		b.text = spec[0]
-		b.custom_minimum_size = Vector2(0, 48)
-		b.pressed.connect(spec[1])
-		box.add_child(b)
-	_status = Label.new()
-	_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_status.add_theme_color_override("font_color", Palette.COLORS["coral"])
-	box.add_child(_status)
-	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	for spec: Array in [["Host an office", func() -> void: _go(Net.Mode.HOST), "mustard"],
+			["Rejoin the office" if Net.lost_connection else "Join an office", func() -> void: _go(Net.Mode.JOIN), "mint"]]:
+		var b := PaperKit.tab(spec[0], spec[1], box, Palette.COLORS[spec[2]], 32)
+		b.focus_mode = Control.FOCUS_ALL
+		b.custom_minimum_size = Vector2(0, 64)
 	var settings := SettingsPanel.new()  # P17-01
 	settings.visible = false
+	var last := HBoxContainer.new()
+	last.add_theme_constant_override("separation", 10)
+	box.add_child(last)
+	for spec: Array in [["Settings", func() -> void:
+				settings.visible = true
+				page.visible = false, "blue"],
+			["Quit", func() -> void: get_tree().quit(), "coral"]]:
+		var b := PaperKit.tab(spec[0], spec[1], last, Palette.COLORS[spec[2]], 32)
+		b.focus_mode = Control.FOCUS_ALL
+		b.custom_minimum_size = Vector2(0, 64)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_status = Label.new()
+	_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_status.add_theme_color_override("font_color", PaperKit.STAMP_RED)
+	box.add_child(_status)
+	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	add_child(settings)
 	UiKit.place(settings, Vector2(0.5, 0.5), Vector2(-340, -330), Vector2(680, 0))
-	var gear := UiKit.button("Settings", func() -> void:
-		settings.visible = true
-		box.visible = false, self)
-	gear.custom_minimum_size = Vector2(160, 44)
-	UiKit.place(gear, Vector2(1, 1), Vector2(-184, -68), Vector2(160, 44))
-	settings.closed.connect(func() -> void: box.visible = true)
+	settings.closed.connect(func() -> void: page.visible = true)
 	_status.text = Net.last_reason  # the reason arrives before this scene does, so it's read, not listened for
 
 
@@ -94,7 +121,8 @@ func _field(parent: Control, placeholder: String, value: String) -> LineEdit:
 	var e := LineEdit.new()
 	e.placeholder_text = placeholder
 	e.text = value
-	e.custom_minimum_size = Vector2(0, 40)
+	e.custom_minimum_size = Vector2(0, 50)
+	e.add_theme_font_size_override("font_size", 26)
 	parent.add_child(e)
 	return e
 

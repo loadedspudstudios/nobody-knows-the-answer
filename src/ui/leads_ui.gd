@@ -55,9 +55,7 @@ func refresh() -> void:
 		if not l.my_leads.is_empty():
 			lines.append(["🔎 LEADS (%d/%d)" % [l.my_leads.size(), Leads.MAX_LEADS], 18, UiKit.INK])
 			for ld: Dictionary in l.my_leads:
-				lines.append(["• " + str(ld["text"]), 15, Color(0.2, 0.2, 0.3)])
-		if not l.my_slips.is_empty() or not l.my_leads.is_empty():
-			lines.append(["Work them at your station.", 13, Color(0.35, 0.35, 0.4)])
+				lines.append(["• " + str(ld["text"]).trim_prefix("Untried: "), 17, Color(0.2, 0.2, 0.3)])
 	for ln: Array in lines:
 		var lab := PaperKit.write(ln[0], int(ln[1]) + (5 if ln[1] == 18 else 2), _box, false, ln[2])
 		lab.mouse_filter = Control.MOUSE_FILTER_IGNORE

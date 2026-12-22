@@ -648,6 +648,7 @@ Added 2026-12-22 from Josh's reference, ReStory: Chill Electronics Repairs: simp
 | P29-11 ✅ | Results: The Daily Clue front page with a headline, the board as its picture, the truth, pen marks on the answer and a score box | C | S |
 | P29-12 ✅ | Spiral notebook, and a pink "While you were out" slip for phone tips | C | S |
 | P29-13 ✅ | Simpler corkboard: every pinned thing is one object (mug shot, baggie, print, polaroid, clipping, slip, map, quote) with a few big words; red, blue, green and white twine; no "?!", marks, stamps, name tapes or history | C | L |
+| P29-14 ✅ | The other hands-on screens in the Records Archive look: coffee, planes, copier, filing, Supervisor calls and forms, interrogation, evidence locker, wardrobe, unfinished business; main menu, pause and settings on paper. Fewer, bigger words | C | L |
 
 Not restyled yet: real scene photos for the Enhance minigame (art list B09).
 

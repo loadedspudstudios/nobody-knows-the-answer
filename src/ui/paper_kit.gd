@@ -68,6 +68,80 @@ static func icon(parent: Control, what: String, size_px: Vector2) -> PaperKit:
 	return k
 
 
+static var _theme: Theme
+
+
+## P29-14: buttons, boxes, sliders and ticks for the plain menus (Esc, settings, main menu), as paper and pencil.
+static func theme() -> Theme:
+	if _theme:
+		return _theme
+	var t := Theme.new()
+	t.default_font = Fonts.hand()
+	t.default_font_size = 22
+	var card := Color(0.93, 0.88, 0.76)
+	for type: StringName in [&"Button", &"OptionButton"]:
+		for st: String in ["normal", "hover", "pressed", "disabled", "hover_pressed"]:
+			var c: Color = {"normal": card, "hover": Color(0.80, 0.92, 0.98), "disabled": card.lerp(Color.GRAY, 0.35)}.get(st, Palette.COLORS["mustard"])
+			var sb := RetroScreen.box(c, BoardPiece.INK, 3, 5, 14, 5)
+			sb.shadow_color = Color(0.1, 0.07, 0.04, 0.25)
+			sb.shadow_size = 2
+			sb.shadow_offset = Vector2(2, 3)
+			t.set_stylebox(st, type, sb)
+		t.set_stylebox("focus", type, StyleBoxEmpty.new())
+		for c: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
+			t.set_color(c, type, BoardPiece.INK)
+		t.set_color("font_disabled_color", type, Color(BoardPiece.INK, 0.5))
+	for st: String in ["normal", "focus", "read_only"]:
+		t.set_stylebox(st, &"LineEdit", RetroScreen.box(Color.WHITE, BoardPiece.INK if st != "focus" else Color(0.30, 0.55, 0.85), 3, 5, 12, 5))
+	t.set_color("font_color", &"LineEdit", PENCIL)
+	t.set_color("caret_color", &"LineEdit", STAMP_RED)
+	t.set_color("font_placeholder_color", &"LineEdit", FAINT)
+	t.set_stylebox("slider", &"HSlider", RetroScreen.box(Color(0.78, 0.73, 0.62), BoardPiece.INK, 2, 6, 0, 6))
+	for st: String in ["grabber_area", "grabber_area_highlight"]:
+		t.set_stylebox(st, &"HSlider", RetroScreen.box(Palette.COLORS["mustard"], BoardPiece.INK, 2, 6, 0, 6))
+	var knob := _dot(Palette.COLORS["coral"])
+	for st: String in ["grabber", "grabber_highlight", "grabber_disabled"]:
+		t.set_icon(st, &"HSlider", knob)
+	t.set_icon("unchecked", &"CheckBox", _tick(false))
+	t.set_icon("checked", &"CheckBox", _tick(true))
+	for st: String in ["normal", "hover", "pressed", "hover_pressed", "focus"]:
+		t.set_stylebox(st, &"CheckBox", StyleBoxEmpty.new())
+	t.set_stylebox("background", &"ProgressBar", RetroScreen.box(Color(0.78, 0.73, 0.62), BoardPiece.INK, 3, 6))
+	t.set_stylebox("fill", &"ProgressBar", RetroScreen.box(Palette.COLORS["plant"], BoardPiece.INK, 3, 6))
+	_theme = t
+	return t
+
+
+static func _dot(c: Color) -> Texture2D:
+	var img := Image.create(26, 26, false, Image.FORMAT_RGBA8)
+	for y: int in 26:
+		for x: int in 26:
+			var d := Vector2(x - 12.5, y - 12.5).length()
+			img.set_pixel(x, y, Color((c if d < 9.0 else BoardPiece.INK) as Color, clampf(12.8 - d, 0.0, 1.0)))
+	return ImageTexture.create_from_image(img)
+
+
+static func _tick(on: bool) -> Texture2D:
+	var img := Image.create(28, 28, false, Image.FORMAT_RGBA8)
+	img.fill_rect(Rect2i(2, 2, 24, 24), BoardPiece.INK)
+	img.fill_rect(Rect2i(5, 5, 18, 18), Color.WHITE)
+	if on:
+		for seg: Array in [[Vector2(8, 14), Vector2(12, 19)], [Vector2(12, 19), Vector2(20, 8)]]:
+			for i: int in 24:
+				var p := (seg[0] as Vector2).lerp(seg[1], i / 23.0)
+				img.fill_rect(Rect2i(Vector2i(p) - Vector2i(1, 1), Vector2i(3, 3)), Palette.COLORS["red"])
+	return ImageTexture.create_from_image(img)
+
+
+## The panel of a plain menu: a sheet of card with a dark outline.
+static func card_box() -> StyleBoxFlat:
+	var sb := RetroScreen.box(PAPER, BoardPiece.INK, 5, 8, 24, 20)
+	sb.shadow_color = Color(0.05, 0.04, 0.03, 0.35)
+	sb.shadow_size = 3
+	sb.shadow_offset = Vector2(7, 9)
+	return sb
+
+
 ## Handwritten or typed text on paper.
 static func write(words: String, size_pt: int, parent: Control, typed: bool = false, color: Color = PENCIL) -> Label:
 	var l := UiKit.label(words, size_pt, color, parent)

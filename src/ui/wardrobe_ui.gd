@@ -21,32 +21,27 @@ func open() -> void:
 		c.queue_free()
 	var me := multiplayer.get_unique_id()
 	_current = (Net.players.get(me, {}).get("cosmetics", Net.local_profile["cosmetics"]) as Dictionary).duplicate()
-	var panel := UiKit.panel()
-	panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	panel.position = Vector2(-470, -270)
-	panel.custom_minimum_size = Vector2(940, 540)
-	add_child(panel)
-	var row := UiKit.hbox(panel, 24)
-	var left := UiKit.vbox(row, 10)
-	left.custom_minimum_size = Vector2(560, 0)
-	UiKit.label("WARDROBE", 34, UiKit.INK, left)
-	UiKit.label("Dress for the job you want. The job you have is 'detective'.", 16, UiKit.INK, left)
-	for cat: String in CharacterLook.CATEGORIES:
-		UiKit.label(cat.capitalize(), 18, UiKit.INK, left)
-		var opts := UiKit.hbox(left, 6)
-		var group := ButtonGroup.new()
+	var desk := Desk.make(self, Vector2(1180, 690), Desk.Top.WOOD, 0.95)
+	desk.visible = true
+	desk.closed.connect(close)
+	desk.lay_out("WARDROBE", "Dress for the job you want.")
+	for r: int in CharacterLook.CATEGORIES.size():
+		var cat := CharacterLook.CATEGORIES[r]
+		var y := 98.0 + r * 112
+		PaperKit.line(cat.capitalize(), 34, desk, Vector2(54, y + 24), false, desk.ink())
 		var labels: Array = CharacterLook.LABELS[cat]
+		var cards: Array[PickCard] = []
 		for i: int in labels.size():
-			var b := Button.new()
-			b.text = labels[i]
-			b.toggle_mode = true
-			b.button_group = group
-			b.button_pressed = int(_current.get(cat, 0)) == i
-			b.custom_minimum_size = Vector2(180, 36)
-			b.pressed.connect(_pick.bind(cat, i))
-			opts.add_child(b)
-	UiKit.button("Done", close, left)
-	_stage = UiKit.stage(Vector2i(320, 460), Color(0.85, 0.92, 0.9))
+			var c := PickCard.make(desk, Rect2(202 + i * 186, y, 178, 102), labels[i], Callable())
+			if cat in ["skin", "hair"]:
+				c.art.swatch = (Palette.SKIN if cat == "skin" else Palette.HAIR)[i]
+			c.choose(int(_current.get(cat, 0)) == i)
+			c.pressed.connect(func() -> void:
+				for k: int in cards.size():
+					cards[k].choose(k == i)
+				_pick(cat, i))
+			cards.append(c)
+	_stage = UiKit.stage(Vector2i(340, 500), Color(0.85, 0.92, 0.9))
 	add_child(_stage)
 	_preview = CharacterLook.instantiate()
 	_preview.rotation.y = 0.4
@@ -60,10 +55,20 @@ func open() -> void:
 	cam.position = Vector3(0, 1.0, 3.0)
 	cam.fov = 40
 	_stage.add_child(cam)
+	var frame := Panel.new()
+	frame.add_theme_stylebox_override("panel", RetroScreen.box(Color(0.85, 0.92, 0.9), Palette.COLORS["gold"], 12, 12))
+	frame.position = Vector2(784, 94)
+	frame.size = Vector2(344, 484)
+	desk.add_child(frame)
 	var tex := TextureRect.new()
 	tex.texture = _stage.get_texture()
-	tex.custom_minimum_size = Vector2(320, 460)
-	row.add_child(tex)
+	tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	tex.position = Vector2(796, 106)
+	tex.size = Vector2(320, 460)
+	desk.add_child(tex)
+	var done := PaperKit.tab("Done", close, desk, Palette.COLORS["plant"], 36)
+	done.position = Vector2(784, 594)
+	done.size = Vector2(344, 66)
 	visible = true
 
 

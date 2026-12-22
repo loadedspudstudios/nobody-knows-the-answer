@@ -5,7 +5,7 @@ extends CanvasLayer
 
 var picks: Array[int] = [-1, -1, -1]  # the form's boxes (public for tests)
 var mode: String = ""  # "ask", "form" or ""
-var _panel: PanelContainer
+var _panel: Desk
 var _boxes: Array = []  # rows of three buttons
 var _verdict: Label
 var _file: Button
@@ -17,9 +17,8 @@ func _calls() -> SupervisorCalls:
 
 func _ready() -> void:
 	layer = 6
-	_panel = UiKit.panel()
-	_panel.visible = false
-	add_child(_panel)
+	_panel = Desk.make(self, Vector2(1000, 560), Desk.Top.WOOD, 0.85)
+	_panel.closed.connect(close)
 	var c := _calls()
 	c.asked.connect(_on_asked)
 	c.form_opened.connect(_on_form)
@@ -50,27 +49,14 @@ func _set_mode(m: String) -> void:
 		p.input_enabled = was
 
 
-func _fresh(size: Vector2) -> VBoxContainer:
-	for c: Node in _panel.get_children():
-		_panel.remove_child(c)
-		c.queue_free()
-	UiKit.place(_panel, Vector2(0.5, 0.5), -size / 2, size)
-	return UiKit.vbox(_panel, 14)
-
-
 # --- the intercom --------------------------------------------------------------------------------------
 
 func _on_asked(question: String, options: Array) -> void:
-	var root := _fresh(Vector2(900, 330))
-	UiKit.label("THE SUPERVISOR, ON THE INTERCOM", 24, Color(0.62, 0.16, 0.12), root)
-	UiKit.label("\"%s\"" % question, 26, UiKit.INK, root)
-	var row := UiKit.hbox(root, 14)
-	for i: int in options.size():
-		var b := UiKit.button("%d. %s" % [i + 1, options[i]], answer.bind(i), row)
-		b.custom_minimum_size = Vector2(276, 110)
-		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		b.focus_mode = Control.FOCUS_NONE
-	UiKit.label("Click, or press 1 to 3.   Esc: pretend you didn't hear", 15, Color(0.45, 0.42, 0.38), root)
+	_panel.resize(Vector2(1000, 560), 0.85)
+	_panel.lay_out("THE SUPERVISOR", "on the intercom")
+	PaperKit.make(PaperKit.Bit.SHEET, _panel, Vector2(54, 98), Vector2(892, 178), -0.4)
+	PaperKit.paragraph("“%s”" % question, 46, _panel, Rect2(86, 112, 828, 152), false, 24)
+	_panel.row(Rect2(54, 304, 892, 222), options, answer)
 	_set_mode("ask")
 
 
@@ -87,37 +73,30 @@ func answer(i: int) -> void:
 func _on_form(info: Dictionary) -> void:
 	picks = [-1, -1, -1]
 	_boxes = []
-	var root := _fresh(Vector2(900, 470))
-	UiKit.label(info["title"], 26, UiKit.INK, root)
-	UiKit.label("On behalf of: %s" % Net.display_name(int(info["for"])), 17, Color(0.45, 0.42, 0.38), root)
-	UiKit.label(info["line"], 22, Color(0.62, 0.16, 0.12), root)
+	_panel.resize(Vector2(1000, 690), 0.92)
+	_panel.lay_out(str(info["title"]), "for %s" % Net.display_name(int(info["for"])))
+	PaperKit.make(PaperKit.Bit.SHEET, _panel, Vector2(54, 94), Vector2(892, 470), -0.3)
+	PaperKit.paragraph(str(info["line"]), 34, _panel, Rect2(82, 104, 836, 84), false, 20).add_theme_color_override("font_color", PaperKit.STAMP_RED)
 	for r: int in 3:
 		var spec: Dictionary = Barks.FORM_ROWS[r]
-		var row := UiKit.hbox(root, 12)
-		var l := UiKit.label(spec["label"], 21, UiKit.INK, row)
-		l.custom_minimum_size.x = 130
-		l.autowrap_mode = TextServer.AUTOWRAP_OFF
-		var buttons: Array[Button] = []
+		var y := 200.0 + r * 118
+		PaperKit.line("%d. %s" % [r + 1, spec["label"]], 32, _panel, Vector2(82, y + 28))
+		var buttons: Array[PickCard] = []
 		for i: int in 3:
-			var b := UiKit.button(spec["options"][i], tick.bind(r, i), row)
-			b.custom_minimum_size = Vector2(228, 52)
-			b.focus_mode = Control.FOCUS_NONE
-			buttons.append(b)
+			buttons.append(PickCard.make(_panel, Rect2(282 + i * 214, y, 204, 104), spec["options"][i], tick.bind(r, i)))
 		_boxes.append(buttons)
-	var foot := UiKit.hbox(root, 14)
-	_file = UiKit.button("File it", file, foot)
-	_file.custom_minimum_size = Vector2(200, 48)
-	_file.focus_mode = Control.FOCUS_NONE
+	_file = PaperKit.tab("File it", file, _panel, Palette.COLORS["plant"], 36)
+	_file.position = Vector2(54, 588)
+	_file.size = Vector2(230, 68)
 	_file.disabled = true
-	_verdict = UiKit.label("Tick one in each row. Esc: come back later", 17, Color(0.45, 0.42, 0.38), foot)
-	_verdict.autowrap_mode = TextServer.AUTOWRAP_OFF
+	_verdict = PaperKit.line("Tick one in each row.", 32, _panel, Vector2(312, 600), false, _panel.ink())
 	_set_mode("form")
 
 
 func tick(row: int, i: int) -> void:
 	picks[row] = i
 	for j: int in 3:
-		UiKit.choose(_boxes[row][j], j == i)
+		(_boxes[row][j] as PickCard).choose(j == i)
 	_file.disabled = picks.has(-1)
 	Sfx.play_ui(get_tree(), "click")
 
@@ -130,8 +109,8 @@ func file() -> void:
 func _on_rejected(box: int) -> void:
 	if mode != "form":
 		return
-	_verdict.text = "REJECTED. See box %d: %s." % [box + 1, Barks.FORM_ROWS[box]["label"]]
-	_verdict.add_theme_color_override("font_color", Color(0.75, 0.12, 0.1))
+	_verdict.text = "REJECTED. Box %d: %s." % [box + 1, Barks.FORM_ROWS[box]["label"]]
+	_verdict.add_theme_color_override("font_color", Palette.COLORS["mustard"])
 	Sfx.play_ui(get_tree(), "vote_no")
 
 

@@ -7,14 +7,14 @@ const NOTE_S: float = 3.5
 
 var question: Dictionary = {}  # what is being asked (public for tests)
 var filing: Dictionary = {}  # the running filing game: {mode, partner, sheets, i, end_ms}
-var _panel: PanelContainer
-var _bar: ProgressBar
+var _panel: Desk
+var _bar: TimeBar
 var _until_ms: int = 0
 var _modal: bool = false
 var _notes: VBoxContainer
 var _big: Label
-var _file_panel: PanelContainer
-var _paper: PanelContainer
+var _file_panel: Desk
+var _paper: PaperKit
 var _paper_text: Label
 var _clock: Label
 var _tally: Label
@@ -32,10 +32,8 @@ func _filing_game() -> FilingGame:
 
 func _ready() -> void:
 	layer = 6
-	_panel = UiKit.panel()
-	_panel.visible = false
-	add_child(_panel)
-	UiKit.place(_panel, Vector2(0.5, 0.5), Vector2(-430, -190), Vector2(860, 380))
+	_panel = Desk.make(self, Vector2(1000, 570), Desk.Top.TILE, 0.8)
+	_panel.closed.connect(_back_out)
 	_notes = VBoxContainer.new()
 	_notes.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_notes.alignment = BoxContainer.ALIGNMENT_BEGIN
@@ -86,26 +84,17 @@ func close() -> void:
 
 func _on_asked(q: Dictionary) -> void:
 	question = q
-	for c: Node in _panel.get_children():
-		_panel.remove_child(c)
-		c.queue_free()
-	var root := UiKit.vbox(_panel, 14)
-	UiKit.label(q["title"], 28, UiKit.INK, root)
-	UiKit.label(q["text"], 21, Color(0.3, 0.26, 0.22), root)
-	_bar = ProgressBar.new()
-	_bar.show_percentage = false
-	_bar.custom_minimum_size.y = 12
-	_bar.max_value = 1.0
+	var words := str(q["text"]).split("\n\n")  # what is asked for, then (coffee) which step this is
+	_panel.lay_out(q["title"], str(words[1]) if words.size() > 1 else "")
+	PaperKit.make(PaperKit.Bit.SHEET, _panel, Vector2(54, 96), Vector2(892, 126), -0.4)
+	PaperKit.paragraph(words[0], 34, _panel, Rect2(82, 108, 836, 104), false, 20)
+	_bar = TimeBar.new()
+	_bar.position = Vector2(54, 234)
+	_bar.size = Vector2(892, 16)
 	_bar.visible = float(q["seconds"]) > 0.0
-	root.add_child(_bar)
+	_panel.add_child(_bar)
 	_until_ms = Time.get_ticks_msec() + int(float(q["seconds"]) * 1000)
-	var row := UiKit.hbox(root, 14)
-	for i: int in (q["options"] as Array).size():
-		var b := UiKit.button("%d. %s" % [i + 1, q["options"][i]], answer.bind(i), row)
-		b.custom_minimum_size = Vector2(262, 84)
-		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		b.focus_mode = Control.FOCUS_NONE
-	UiKit.label("Click, or press 1 to %d.   Esc: never mind" % (q["options"] as Array).size(), 15, Color(0.45, 0.42, 0.38), root)
+	_panel.row(Rect2(54, 262, 892, 276), q["options"], answer)
 	_panel.visible = true
 	_set_modal(true)
 
@@ -120,13 +109,17 @@ func answer(i: int) -> void:
 	_games().request_answer.rpc_id(1, i)
 
 
+func _back_out() -> void:
+	if not filing.is_empty():
+		_filing_game().request_quit.rpc_id(1)
+	answer(-1)
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not _modal:
 		return
 	if event.is_action_pressed("pause_menu"):
-		if not filing.is_empty():
-			_filing_game().request_quit.rpc_id(1)
-		answer(-1)
+		_back_out()
 		get_viewport().set_input_as_handled()
 		return
 	var k := event as InputEventKey
@@ -141,7 +134,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _process(delta: float) -> void:
 	if not question.is_empty() and _bar.visible:
-		_bar.value = clampf((_until_ms - Time.get_ticks_msec()) / (float(question["seconds"]) * 1000.0), 0.0, 1.0)
+		_bar.left = clampf((_until_ms - Time.get_ticks_msec()) / (float(question["seconds"]) * 1000.0), 0.0, 1.0)
+		_bar.queue_redraw()
 	if not filing.is_empty():
 		_tick_filing(delta)
 
@@ -171,30 +165,24 @@ func _on_note(text: String, big: bool) -> void:
 # --- the filing challenge -----------------------------------------------------------------------------------
 
 func _build_filing() -> void:
-	_file_panel = UiKit.panel(Color(0.93, 0.89, 0.8))
-	_file_panel.visible = false
-	add_child(_file_panel)
-	UiKit.place(_file_panel, Vector2(0.5, 0.5), Vector2(-430, -275), Vector2(860, 550))
-	var root := UiKit.vbox(_file_panel, 10)
-	var head := UiKit.hbox(root, 24)
-	UiKit.label("FILING CHALLENGE", 26, UiKit.INK, head)
-	_clock = UiKit.label("", 26, Color(0.7, 0.15, 0.12), head)
-	_tally = UiKit.label("", 22, UiKit.INK, head)
+	_file_panel = Desk.make(self, Vector2(1000, 690), Desk.Top.WOOD, 0.92)
+	_file_panel.closed.connect(_back_out)
+	_file_panel.lay_out("FILING CHALLENGE")
+	_clock = PaperKit.line("", 40, _file_panel, Vector2(430, 26), false, Palette.COLORS["mustard"])
+	_tally = PaperKit.line("", 34, _file_panel, Vector2(560, 30), false, Color.WHITE)
 	_lane = Control.new()
-	_lane.custom_minimum_size = Vector2(0, 390)
+	_lane.position = Vector2(54, 88)
+	_lane.size = Vector2(892, 380)
 	_lane.clip_contents = true
-	root.add_child(_lane)
-	_paper = UiKit.panel(Color(0.99, 0.98, 0.94), Color(0.35, 0.35, 0.4), 2)
-	_lane.add_child(_paper)
-	_paper.custom_minimum_size = Vector2(380, 110)
-	_paper_text = UiKit.label("", 24, UiKit.INK, _paper)
+	_file_panel.add_child(_lane)
+	_paper = PaperKit.make(PaperKit.Bit.SHEET, _lane, Vector2.ZERO, Vector2(430, 128))
+	_paper_text = PaperKit.write("", 38, _paper)
+	_paper_text.size = Vector2(400, 128)
+	_paper_text.position.x = 15
+	_paper_text.custom_minimum_size.x = 400
 	_paper_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_paper_text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	var row := UiKit.hbox(root, 14)
-	for i: int in 3:
-		var b := UiKit.button("%d. %s" % [i + 1, FilingGame.CABINETS[i]], file_sheet.bind(i), row)
-		b.custom_minimum_size = Vector2(262, 70)
-		b.focus_mode = Control.FOCUS_NONE
+	_file_panel.row(Rect2(54, 476, 892, 190), FilingGame.CABINETS, file_sheet)
 
 
 func _on_filing(info: Dictionary) -> void:
@@ -256,3 +244,15 @@ func _on_filing_end(text: String) -> void:
 	close()
 	if text != "":
 		_on_note(text, false)
+
+
+## How long is left, as a fuse burning down.
+class TimeBar:
+	extends Control
+	var left: float = 1.0
+
+	func _draw() -> void:
+		draw_style_box(RetroScreen.box(BoardPiece.INK, Color.TRANSPARENT, 0, 8), Rect2(Vector2.ZERO, size))
+		var w := (size.x - 8) * left
+		if w > 6.0:
+			draw_style_box(RetroScreen.box(Palette.COLORS["plant"] if left > 0.4 else Palette.COLORS["red"], Color.TRANSPARENT, 0, 5), Rect2(4, 4, w, size.y - 8))

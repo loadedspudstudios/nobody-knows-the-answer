@@ -69,7 +69,7 @@ Bad-network test (Linux, about 90 s): `python3 tools/net_soak.py` runs two 4-pla
 
 Opus codec check: `godot --headless -s res://src/dev/voice_codec_check.gd` → `VOICE CODEC PASS`.
 
-Screenshots of every Phase 2 screen: `godot -- --host --screenshot=/tmp/shot --loop_shots`. Phase 5 distractions: `--p5_shots`. Phase 6 office look: `--p6_shots` (also walks through the side rooms). Side rooms on their own: `--p12_shots` (CCTV), `--p13_shots` (Records Archive). Drops, resume and the host panel: `--p16_shots`. Settings, chat and the quick-call wheel: `--p17_shots`. The Break Room, its activities and the bigger role rooms: `--p18_shots`. The island, desks and the Supervisor's office: `--layout_shots`. The corkboard: `--board_shots`. Phase 19: `--p19_shots` (or `--p19_shots=lobby` and `--p19_shots=case` for half each, `--p19_shots=chase` for the cat and mouse).
+Screenshots of every Phase 2 screen: `godot -- --host --screenshot=/tmp/shot --loop_shots`. Phase 5 distractions: `--p5_shots`. Phase 6 office look: `--p6_shots` (also walks through the side rooms). Side rooms on their own: `--p12_shots` (CCTV), `--p13_shots` (Records Archive). Drops, resume and the host panel: `--p16_shots`. Settings, chat and the quick-call wheel: `--p17_shots`. The Break Room, its activities and the bigger role rooms: `--p18_shots`. The island, desks and the Supervisor's office: `--layout_shots`. The corkboard: `--board_shots`. Every hands-on screen (coffee, planes, copier, filing, Supervisor, interrogation, locker, wardrobe): `--desk_shots`. Phase 19: `--p19_shots` (or `--p19_shots=lobby` and `--p19_shots=case` for half each, `--p19_shots=chase` for the cat and mouse).
 
 ## Audio
 

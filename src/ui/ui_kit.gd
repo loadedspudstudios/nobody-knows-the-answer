@@ -14,6 +14,7 @@ static func panel(bg: Color = PAPER, border: Color = INK, border_w: int = 4) -> 
 	sb.set_corner_radius_all(6)
 	sb.set_content_margin_all(18)
 	p.add_theme_stylebox_override("panel", sb)
+	p.theme = PaperKit.theme()
 	return p
 
 
@@ -49,10 +50,7 @@ static func button(text: String, cb: Callable, parent: Control) -> Button:
 ## Marks one button of a "pick one" row as the current choice.
 static func choose(b: Button, chosen: bool) -> void:
 	b.disabled = chosen
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Palette.COLORS["coral"]
-	sb.set_corner_radius_all(3)
-	sb.set_content_margin_all(6)
+	var sb := RetroScreen.box(Palette.COLORS["mustard"], INK, 3, 5, 14, 5)
 	b.add_theme_stylebox_override("disabled", sb)
 	b.add_theme_color_override("font_disabled_color", INK)
 
