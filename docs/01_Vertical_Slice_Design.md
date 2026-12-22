@@ -259,7 +259,7 @@ A distraction director fires one individual distraction roughly every 90 seconds
 
 **Coffee:** making coffee at the machine (5s) gives that player "Caffeinated" for 3 minutes: their Printer Jam fixes are instant and they move 10% faster. Coffee spills arrived with Phase 19.
 
-**Since Phase 19** the director watches how the team is doing instead of using fixed times, the Supervisor has one of four moods per case, and there are more interruptions (computer crash, power cut, parcel, coffee spill, scattered sheets, status updates and forms). See Phase 19 in `03_Development_Phases.md`.
+**Since Phase 19** the director watches how the team is doing instead of using fixed times, the Supervisor has one of four moods per case, and there are more interruptions (computer crash, power cut, parcel, coffee spill, scattered sheets, a cat and mouse chase over the desks, status updates and forms). See Phase 19 in `03_Development_Phases.md`.
 
 ## 13. Results and return
 

@@ -3,7 +3,7 @@ extends Node
 ## Phase 5 and 19: the living office. The host runs a distraction Director. The rules (when, what, who) are in
 ## Pacing (P19-01: it watches how the team is doing; P19-02: the Supervisor's mood decides what he throws at them).
 ## This node asks them every frame and starts the jam, the phone and the Fire Drill itself; computer crashes, power
-## cuts, deliveries and spills are in Interruptions, status updates and forms in SupervisorCalls. Also owns the coffee buff, the Supervisor's intercom, lobby fun and the
+## cuts, deliveries and spills are in Interruptions, the cat and mouse in CatChase, status updates and forms in SupervisorCalls. Also owns the coffee buff, the Supervisor's intercom, lobby fun and the
 ## office ghosts' actions. Everything is host-decided; clients get small "this happened" messages.
 
 signal changed
@@ -95,6 +95,10 @@ func _interruptions() -> Interruptions:
 
 func _calls() -> SupervisorCalls:
 	return _office().get_node_or_null("SupervisorCalls") as SupervisorCalls
+
+
+func _chase() -> CatChase:
+	return _office().get_node_or_null("CatChase") as CatChase
 
 
 func _staff() -> OfficeStaff:
@@ -243,7 +247,7 @@ func _context() -> Dictionary:
 	return {
 		"total": _total_s / _scale(), "peers": peers, "open": open, "idle": idle, "progress": team_progress(), "mood": mood,
 		"leads": peers.filter(func(p: int) -> bool: return Roles.LEAD in _director().roles[p]),
-		"team_open": drill_until_ms > 0 or stations_locked() or (i != null and i.power_out()),
+		"team_open": drill_until_ms > 0 or stations_locked() or (i != null and i.power_out()) or (_chase() != null and _chase().active),
 	}
 
 
@@ -272,6 +276,8 @@ func host_start(kind: String, target: int) -> void:
 			_interruptions().host_crash(target)
 		"power_cut":
 			_interruptions().host_power_cut()
+		"cat_chase":
+			_chase().host_start()
 		"delivery":
 			_interruptions().host_deliver(target)
 		"coffee":
