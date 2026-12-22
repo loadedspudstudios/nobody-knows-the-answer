@@ -120,6 +120,9 @@ func _office_life_lines(me: int, now: int) -> PackedStringArray:
 	var mine: Array = d.roles.get(me, [])
 	if trouble.power_out():
 		lines.append("🔦 POWER CUT. Back on in %ds" % ceili((trouble.power_until_ms - now) / 1000.0))
+	var chase := get_parent().get_node_or_null("CatChase") as CatChase
+	if chase and chase.active:
+		lines.append("🐈 The cat is after the mouse! Grab the cat with [E], or hold on to your papers")
 	if calls.call_kind != "":
 		var left := maxi(0, ceili((calls.call_until_ms - now) / 1000.0))
 		if calls.may_answer(me):

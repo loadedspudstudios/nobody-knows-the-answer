@@ -111,6 +111,9 @@ func _ready() -> void:
 	var staff := OfficeStaff.new()
 	staff.name = "OfficeStaff"
 	add_child(staff)
+	var chase := CatChase.new()  # P19-09
+	chase.name = "CatChase"
+	add_child(chase)
 	var sup_ui := SupervisorUI.new()
 	sup_ui.name = "SupervisorUI"
 	add_child(sup_ui)
@@ -126,6 +129,7 @@ func _ready() -> void:
 	_build_props()
 	_build_phase19()
 	staff.build()
+	chase.build()
 	_wall_shadows_off(self)  # P6-12
 	PerfBudget.apply(self)  # P6-11
 	Settings._apply_video()

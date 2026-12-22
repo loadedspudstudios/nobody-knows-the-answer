@@ -227,6 +227,7 @@ def sfx():
         ticks.append(at(x, 0.022 * i + 0.006 * clicks.random(), 0.45))
     s["blinds"] = mix(*ticks)
     s.update(office_life())
+    s.update(critters())
     return s
 
 
@@ -251,6 +252,24 @@ def office_life():
                     at(lowpass(hiss(0.15), 1200) * decay(int(0.15 * SR), 30), 0.4, 0.75))
     s["mop"] = bandpass(hiss(0.4), 500, 2600) * np.abs(np.sin(2 * np.pi * 2.6 * t_axis(0.4))) * 0.7
     s["bell"] = mix(sine(2350, 1.1) * decay(int(1.1 * SR), 5), sine(4120, 1.1) * decay(int(1.1 * SR), 8) * 0.35)
+    return s
+
+
+def critters():
+    """P19-09: the office cat and mouse. Own noise source, so every older sound stays the same."""
+    r = np.random.default_rng(1909)
+    s = {}
+    n = int(0.55 * SR)
+    pitch = np.interp(np.linspace(0, 1, n), [0, 0.25, 0.6, 1], [520, 830, 760, 430])
+    wave_ = sum(np.sin(2 * np.pi * np.cumsum(pitch * k) / SR) / k ** 1.2 for k in range(1, 9))
+    # The mouth opens and shuts: bright in the middle, dull at both ends.
+    open_ = np.interp(np.linspace(0, 1, n), [0, 0.35, 0.7, 1], [0.05, 1, 0.7, 0.05])
+    s["meow"] = (lowpass(wave_, 900) * (1 - open_) + bandpass(wave_, 700, 3200) * open_ * 1.3) * adsr(n, 0.05, 0.1, 0.8, 0.18)
+    chirp = lambda f0, f1, sec: sweep(f0, f1, sec) * adsr(int(sec * SR), 0.008, 0.02, 0.7, 0.03)
+    s["squeak"] = mix(at(chirp(2500, 3700, 0.09), 0, 0.5), at(chirp(2700, 4000, 0.08), 0.13, 0.5), at(chirp(3300, 2300, 0.14), 0.26, 0.5)) * 0.7
+    t = t_axis(1.6)
+    rattle = lowpass(r.uniform(-1, 1, len(t)), 420) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 25 * t))) + 0.25 * np.sin(2 * np.pi * 50 * t)
+    s["purr"] = lowpass(rattle, 500) * (0.55 + 0.45 * np.sin(2 * np.pi * 1.25 * t - 1.2)) * adsr(len(t), 0.1, 0.1, 1.0, 0.25)
     return s
 
 

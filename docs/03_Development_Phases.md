@@ -476,6 +476,7 @@ From research R5, section 7B and Dale & Dawson's environmental comedy. Already b
 | P19-06 🟡 | NPC and Supervisor voice line sets (placeholder text-to-bark, recorded lines in Phase 22) | C+J | S |
 | P19-07 ✅ | Autotest: NPC hand-offs send nothing to ghosts or wrong roles; Director caps hold | C | S |
 | P19-08 | Playtest: one case per Supervisor mood | J | S |
+| P19-09 ✅ | Cat and mouse chase (Josh, 2026-12-22): the office's resident mouse makes a run for it and the resident cat goes after it, across the floor and over the desks, moving papers around. A team event; anyone can grab the cat to end it | C | M |
 
 **Built (P19-01 to P19-07).** Choices worth knowing:
 - The Director's rules are plain functions in `src/case/pacing.gd`, used by both the live game and the simulated cases. In a simulated 15-minute case with four players, a team that falls behind gets about 2 individual interruptions in the second half; a cruising team gets about 7 (about 1 and 5 with two players). At most 5 per player per case.
@@ -486,6 +487,9 @@ From research R5, section 7B and Dale & Dawson's environmental comedy. Already b
 - The visitor's envelope is a new hidden Field statement in each of the six cases. It clears an innocent suspect and never names the culprit.
 - Evidence spill: the printer now has an out tray. Running past it scatters what's lying there; walking doesn't.
 - The Janitor's remark about an untried minigame goes only to a player who already has that minigame.
+- The cat (Deadline) sleeps on the filing cabinets and the mouse (Crumbs) lives in a hole under the board. A chase takes 12 to 16 seconds and always crosses the island plus two random desks, never one with a parcel on it. It takes turns with the Fire Drill and the power cut, so there is still only one team event at a time.
+- The cat knocks real printed sheets (and mugs) off its path, and they never leave the office; the Janitor brings paper left on the floor back to the island. The blank sheets that fly up at each desk are only for show. Pinned and held papers are safe.
+- The host plans both routes once and every player's game plays them back, so the chase carries no case data and almost no network traffic (`src/case/cat_chase.gd`).
 - Recorded lines (Phase 22) drop in as `assets/audio/voice/<who>_<set>_<number>.ogg`; until then each character mumbles at their own pitch.
 
 ### Phase 20: Case variety and replay

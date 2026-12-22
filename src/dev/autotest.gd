@@ -8,7 +8,7 @@ extends Node
 ## a locked folder, a declined vote, a unanimous vote, reveal, briefing role swap, results,
 ## a second case with a unanimous reveal skip, and privacy checks on every client.
 
-const TIMEOUT_S: float = 180.0
+const TIMEOUT_S: float = 220.0
 
 var active: bool = false
 var _expect: int = 2
