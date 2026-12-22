@@ -30,7 +30,7 @@ const PAUSE_SECONDS: float = 120.0  # P16-03: once per case
 const SNAPSHOT_SECONDS: float = 30.0  # P16-04
 ## Everything that holds per-case state. Each may implement host_dropped(peer), host_rekey(old, new),
 ## host_sync_to(peer), host_snapshot(to_pid) and host_restore(snapshot, to_peer).
-const CASE_SYSTEMS: Array[String] = ["Investigation", "InvestigationBoard", "Interrogation", "ForensicsLab", "Cctv", "Archive", "Activity", "Leads", "Distractions", "Interruptions", "SupervisorCalls", "OfficeStaff"]
+const CASE_SYSTEMS: Array[String] = ["Investigation", "InvestigationBoard", "Interrogation", "ForensicsLab", "Cctv", "Archive", "Activity", "Leads", "Distractions", "Interruptions", "SupervisorCalls", "OfficeStaff", "CatChase"]
 const DROP_BARKS: Array[String] = [
 	"{name} has left the building. Nobody touch their desk. Nobody touch their lunch.",
 	"We've lost {name}. Not emotionally. Technically. Keep working.",

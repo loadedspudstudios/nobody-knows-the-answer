@@ -58,6 +58,7 @@ Phase 2 lobby loop: change your outfit at the wardrobe mirror, claim a role at a
 - Blue screen: hold E at the computer for 4 s, or fetch Desmond from IT (by the logo wall). He's much faster if you're caffeinated or holding a mug.
 - Parcel on your desk: pick it up and drop it anywhere else. Coffee on the floor: walk through it and you slide; press E five times to mop, or wait for Mort.
 - Power cut: 20 s of torches; stations are off. Don't run past the printer's out tray.
+- Cat and mouse: the cat runs across the island and two desks and sends papers flying. Press E on the cat to grab it and end the chase, or hold on to your sheets and pick up afterwards. When it's asleep on the filing cabinets you can pet it.
 - Dolores at the front desk takes a ringing call for you and keeps the visitor's sealed envelope for the role it's addressed to. Pip is no help at all.
 - To test one mood: `godot -- --host --mood=chaos` (or `micromanager`, `bureaucrat`, `slacker`).
 
@@ -68,7 +69,7 @@ Bad-network test (Linux, about 90 s): `python3 tools/net_soak.py` runs two 4-pla
 
 Opus codec check: `godot --headless -s res://src/dev/voice_codec_check.gd` → `VOICE CODEC PASS`.
 
-Screenshots of every Phase 2 screen: `godot -- --host --screenshot=/tmp/shot --loop_shots`. Phase 5 distractions: `--p5_shots`. Phase 6 office look: `--p6_shots` (also walks through the side rooms). Side rooms on their own: `--p12_shots` (CCTV), `--p13_shots` (Records Archive). Drops, resume and the host panel: `--p16_shots`. Settings, chat and the quick-call wheel: `--p17_shots`. The Break Room, its activities and the bigger role rooms: `--p18_shots`. The island, desks and the Supervisor's office: `--layout_shots`. Phase 19: `--p19_shots` (or `--p19_shots=lobby` and `--p19_shots=case` for half each).
+Screenshots of every Phase 2 screen: `godot -- --host --screenshot=/tmp/shot --loop_shots`. Phase 5 distractions: `--p5_shots`. Phase 6 office look: `--p6_shots` (also walks through the side rooms). Side rooms on their own: `--p12_shots` (CCTV), `--p13_shots` (Records Archive). Drops, resume and the host panel: `--p16_shots`. Settings, chat and the quick-call wheel: `--p17_shots`. The Break Room, its activities and the bigger role rooms: `--p18_shots`. The island, desks and the Supervisor's office: `--layout_shots`. Phase 19: `--p19_shots` (or `--p19_shots=lobby` and `--p19_shots=case` for half each, `--p19_shots=chase` for the cat and mouse).
 
 ## Audio
 
