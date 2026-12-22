@@ -495,7 +495,7 @@ def soften(obj, shade=True, width=0.2, ground=True):
                 if len(e.link_faces) == 2 and e.calc_face_angle(0) > math.radians(50)]
         if hard:
             res = bmesh.ops.bevel(bm, geom=hard, offset=w, offset_type="OFFSET", segments=2 if w > 0.005 else 1, profile=0.5,
-                                  affect="EDGES", clamp_overlap=True)
+                                  affect="EDGES", clamp_overlap=True, material=-1)
             for f in res["faces"]:
                 f[worn] = 1
     bmesh.ops.dissolve_degenerate(bm, edges=bm.edges, dist=0.0001)

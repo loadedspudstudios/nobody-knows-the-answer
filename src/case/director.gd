@@ -451,6 +451,13 @@ func request_cosmetics(c: Dictionary, title: String = "") -> void:
 		Net.host_dress(id, c, title)
 
 
+## P31-07: a new comic intro, from the wardrobe.
+@rpc("any_peer", "call_local", "reliable")
+func request_intro(intro: Dictionary) -> void:
+	if Net.is_host() and Session.state == Session.State.LOBBY and Net.players.has(_sender()):
+		Net.host_intro(_sender(), intro)
+
+
 @rpc("any_peer", "call_local", "reliable")
 func request_claim(role: String) -> void:
 	if Net.is_host():
@@ -630,12 +637,16 @@ func _start_case() -> void:
 		var p: int = ordered[i]
 		var r: Array = roles[p]
 		var tag_pool: Array = Roles.TAGLINES[r[0]] if not r.is_empty() else ["Unpaid Intern"]
-		panels.append({
+		var who: Dictionary = Net.players[p]
+		var intro: Dictionary = who["intro"]
+		var panel := ComicIntro.banner(intro, str(who["title"]), tag_pool[_rng.randi_range(0, tag_pool.size() - 1)])  # P21-03, P31-07
+		panel.merge({
 			"peer": p, "number": i + 1, "name": Net.display_name(p),
 			"rank": Roles.RANKS[_rng.randi_range(0, 2)],
-			"tagline": Titles.title_name(str(Net.players[p]["title"])) if str(Net.players[p]["title"]) != "" else tag_pool[_rng.randi_range(0, tag_pool.size() - 1)],  # P21-03
+			"in": intro["in"], "back": intro["back"], "sound": intro["sound"],
 			"pose": _rng.randi_range(0, 2), "cosmetics": Net.players[p]["cosmetics"], "role": Roles.display(r),
 		})
+		panels.append(panel)
 		_seen_reveal[p] = true
 	Session.request_state(Session.State.REVEAL)
 	var total: float = _t["panel"] * panels.size() + _t["group"]

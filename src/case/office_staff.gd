@@ -14,7 +14,7 @@ signal changed
 const HOMES: Dictionary = {
 	"janitor": {"person": "Mort", "title": "Janitor", "outfit": "COS_NPC_Janitor", "skin": 0, "hair": 0, "home": Vector3(-8.2, 0, -0.2), "yaw": -PI / 2,
 		"prop": "PROP_MopCart", "prop_at": Vector3(0, 0, -0.72), "carrying": true},
-	"receptionist": {"person": "Dolores", "title": "Receptionist", "outfit": "COS_NPC_Receptionist", "skin": 1, "hair": 2, "home": Vector3(4.1, 0, 6.15), "yaw": 0.0,
+	"receptionist": {"person": "Dolores", "title": "Receptionist", "outfit": "COS_NPC_Receptionist", "body": 1, "skin": 1, "hair": 2, "home": Vector3(4.1, 0, 6.15), "yaw": 0.0,
 		"extras": ["COS_Acc_Headset"]},
 	"it": {"person": "Desmond", "title": "IT Technician", "outfit": "COS_NPC_IT", "skin": 2, "hair": 0, "home": Vector3(8.4, 0, 1.2), "yaw": PI / 2,
 		"extras": ["COS_Acc_Glasses"], "prop": "PROP_Toolbag", "prop_at": Vector3(0.45, 0, -0.1)},

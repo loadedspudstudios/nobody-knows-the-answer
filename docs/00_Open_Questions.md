@@ -142,7 +142,7 @@ Phases 14 to 21 in `03_Development_Phases.md` are planned with the ★ answers b
 - B Keep 3 per category; unlocks swap which 3 you see
 - C Keep 3 per category, no more items
 
-_Phase 21 is built with A (6 per category). Changing it later is one list in `src/player/closet.gd`._
+_Phases 21 and 31 are built with A (6 to 20 per category, with a scrollbar past 6). Changing it later is one list in `src/player/closet.gd`._
 
 **Q21. Typed chat.**
 - A ★ Yes, as a fallback: global, short lines, off for ghosts during a case (P17-06)

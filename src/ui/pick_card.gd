@@ -79,6 +79,7 @@ class Art:
 	var lit: bool = false
 	var chosen: bool = false
 	var swatch: Color = Color.TRANSPARENT
+	var indent: float = 0.0  # room kept free on the left, for a picture laid on the card
 	var lock: String = ""  # P21-04: what it takes to open this one
 
 	func take_picture() -> void:
@@ -122,7 +123,7 @@ class Art:
 			_words(big, Fonts.bold(), Rect2(r.position + Vector2(10, r.size.y - foot), Vector2(r.size.x - 20, 54)), 44, INK, 1)
 			_words(fact, Fonts.hand(), Rect2(r.position + Vector2(10, r.size.y - 40), Vector2(r.size.x - 20, 32)), 25, PaperKit.STAMP_RED, 1)
 		else:
-			var room := r.grow_individual(-20, -12, -20, -12)
+			var room := r.grow_individual(-20 - indent, -12, -20, -12)
 			if swatch.a > 0.0:
 				draw_circle(Vector2(r.position.x + 34, r.get_center().y), 22, INK)
 				draw_circle(Vector2(r.position.x + 34, r.get_center().y), 18, swatch)
@@ -135,6 +136,9 @@ class Art:
 				var strip := Rect2(r.position + Vector2(8, r.size.y * 0.54), Vector2(r.size.x - 16, r.size.y * 0.40))
 				draw_style_box(RetroScreen.box(Color(INK, 0.86), INK, 0, 9), strip)
 				_words(lock, Fonts.hand(), strip.grow_individual(-10, -4, -10, -4), 25, Look.GOLD.lightened(0.25), 2)
+			elif fact != "":
+				_words(big, Fonts.hand(), room.grow_individual(0, 0, 0, -room.size.y * 0.40), 42, INK, 1)
+				_words(fact, Fonts.hand(), room.grow_individual(0, -room.size.y * 0.58, 0, 0), 26, PaperKit.STAMP_RED, 2)
 			else:
 				_words(big, Fonts.hand(), room, 40, INK, 5)
 		if number > 0:

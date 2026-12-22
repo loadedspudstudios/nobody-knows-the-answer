@@ -66,6 +66,7 @@ func show_tab(i: int) -> void:
 			_slider("Music", "music", 0.0, 1.0)
 			_slider("Sounds", "sfx", 0.0, 1.0)
 			_slider("Voices", "voice", 0.0, 1.0)
+			_check("Show the words friends write in their comic intro", "custom_text")
 			_note("One friend too loud? Turn just them down in the Esc menu.")
 		1:
 			_voice_tab()
@@ -76,6 +77,7 @@ func show_tab(i: int) -> void:
 			_check("Fullscreen", "fullscreen")
 			_check("VSync (no tearing)", "vsync")
 			_check("Rest in the background", "background_throttle")
+			_check("Party lights on hats", "hat_lights")
 			_note("Fan too loud? Try Medium and a 60 limit.")
 		3:
 			_slider("Mouse speed", "mouse_sens", 0.2, 3.0)

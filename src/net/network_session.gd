@@ -17,7 +17,7 @@ const MAX_PLAYERS: int = 4  # the slice supports 2-4
 const SPARE_CONNECTIONS: int = 4  # room to tell people "the office is full" instead of just not answering
 const MAX_NAME_LEN: int = 16
 const MAX_PASSWORD_LEN: int = 24
-const PROTOCOL: int = 22  # bump when old and new builds can't play together
+const PROTOCOL: int = 23  # bump when old and new builds can't play together
 const HOLD_SECONDS: float = 180.0  # P16-02: how long a dropped player's role is held for them
 const AUTH_TIMEOUT_S: float = 10.0
 const DROP_TIMEOUT_MS: int = 10000  # silence before a pulled cable counts as a drop (up to about 15 s on a slow line)
@@ -32,7 +32,8 @@ var password: String = ""  # joining: what we say at the door; hosting: what oth
 var last_reason: String = ""  # shown on the main menu after a session ends
 var lost_connection: bool = false  # the last session ended by itself, so the menu offers "Rejoin"
 ## peer_id -> {"name": String, "color": int, "cosmetics": Dictionary, "tag": String (PlayerIdentity.tag),
-## P21-03/04: "titles": [ids they hold], "title": the one they wear, "rep": the best agency they have worked at}
+## P21-03/04: "titles": [ids they hold], "title": the one they wear, "rep": the best agency they have worked at,
+## P31-07: "intro": their comic intro (ComicIntro)}
 var players: Dictionary = {}
 ## Players who dropped mid-case: their old peer id -> {"name", "color", "cosmetics", "until_ms", "gone"}.
 ## "gone" = kicked or banned, so not coming back. The host's copy also has "pid", which never leaves the host.
@@ -41,6 +42,7 @@ var local_profile: Dictionary = {
 	"name": "Intern",
 	"cosmetics": Closet.DEFAULT.duplicate(),
 	"titles": [], "title": "", "rep": 0,  # P21-03/04
+	"intro": ComicIntro.DEFAULT.duplicate(),  # P31-07
 }
 var office_rep: int = 0  # host: this agency's reputation, set by Director; it opens clothes for everyone working here
 
@@ -52,6 +54,7 @@ var _pids: Dictionary = {}  # peer_id -> player id
 var _hellos: Dictionary = {}  # peer_id -> hello, between the door and peer_connected
 var _known: Dictionary = {}  # player ids let in at least once this session (they skip the lock and the password)
 var _blocked_ids: Dictionary = {}  # player id -> reason (kicked or banned)
+var _hushed: Dictionary = {}  # player id -> true: the host took their banner words down, and they stay down
 var _blocked_ips: Dictionary = {}  # address -> true (banned)
 var _next_held: int = FIRST_HELD_ID
 
@@ -98,6 +101,7 @@ func _reset_host_state() -> void:
 	_known.clear()
 	_blocked_ids.clear()
 	_blocked_ips.clear()
+	_hushed.clear()
 	_next_held = FIRST_HELD_ID
 	locked = false
 	max_players = MAX_PLAYERS
@@ -146,7 +150,7 @@ func away_left(peer_id: int) -> float:
 
 func _hello() -> Dictionary:
 	return {"v": PROTOCOL, "pid": my_pid(), "pw": password, "name": local_profile["name"], "cosmetics": local_profile["cosmetics"],
-		"titles": local_profile["titles"], "title": local_profile["title"], "rep": local_profile["rep"]}
+		"titles": local_profile["titles"], "title": local_profile["title"], "rep": local_profile["rep"], "intro": local_profile["intro"]}
 
 
 func _on_peer_authenticating(id: int) -> void:
@@ -329,7 +333,7 @@ func _add_player(id: int, hello: Dictionary) -> void:
 		"color": _free_color(want),
 		"cosmetics": Closet.allowed(Closet.clean(hello.get("cosmetics", {})), maxi(rep, office_rep), titles),
 		"titles": titles, "title": str(hello.get("title", "")) if str(hello.get("title", "")) in titles else "", "rep": rep,
-		"tag": PlayerIdentity.tag(pid),
+		"tag": PlayerIdentity.tag(pid), "intro": _intro_for(pid, hello.get("intro", {})),
 	}
 	if old != 0:
 		player_returning.emit(id, old)
@@ -363,6 +367,28 @@ func host_dress(id: int, cosmetics: Dictionary, title: String) -> void:
 	p["cosmetics"] = Closet.allowed(cosmetics, maxi(int(p["rep"]), office_rep), p["titles"])
 	p["title"] = title if title in p["titles"] else ""
 	_broadcast_roster()
+
+
+func _intro_for(pid: String, v: Variant) -> Dictionary:
+	var it := ComicIntro.clean(v)
+	if _hushed.has(pid):
+		it["text"] = ""
+	return it
+
+
+func host_intro(id: int, intro: Dictionary) -> void:
+	## P31-07: a new comic intro. Only a real change is sent round.
+	var it := _intro_for(pid_of(id), intro)
+	if it != players[id]["intro"]:
+		players[id]["intro"] = it
+		_broadcast_roster()
+
+
+func host_hush(id: int) -> void:
+	## P31-08: the host takes a player's banner words down for the rest of the session.
+	if is_host() and players.has(id):
+		_hushed[pid_of(id)] = true
+		host_intro(id, players[id]["intro"])
 
 
 func host_reward(id: int, title: String) -> void:

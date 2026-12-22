@@ -97,6 +97,9 @@ static func theme() -> Theme:
 	t.set_icon("checked", &"CheckBox", _tick(true))
 	for st: String in ["normal", "hover", "pressed", "hover_pressed", "focus"]:
 		t.set_stylebox(st, &"CheckBox", StyleBoxEmpty.new())
+	t.set_stylebox("scroll", &"VScrollBar", RetroScreen.box(Color(0.80, 0.70, 0.57), Look.INK, 3, 10, 11, 0))
+	for st: String in ["grabber", "grabber_highlight", "grabber_pressed"]:
+		t.set_stylebox(st, &"VScrollBar", RetroScreen.box(Look.GOLD if st == "grabber" else Look.LIT, Look.INK, 3, 10, 11, 20))
 	t.set_stylebox("background", &"ProgressBar", RetroScreen.box(Color(0.80, 0.70, 0.57), Look.INK, 3, 9))
 	t.set_stylebox("fill", &"ProgressBar", RetroScreen.box(Look.GREEN, Look.INK, 3, 9))
 	_theme = t

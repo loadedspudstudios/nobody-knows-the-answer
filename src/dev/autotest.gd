@@ -26,6 +26,7 @@ var _p19: P19Test
 var _p20: P20Test
 var _p30: P30Test
 var _p21: P21Test
+var _p31: P31Test
 
 
 func _ready() -> void:
@@ -57,6 +58,9 @@ func _ready() -> void:
 	_p21 = P21Test.new()
 	_p21.name = "P21"
 	add_child(_p21)
+	_p31 = P31Test.new()
+	_p31.name = "P31"
+	add_child(_p31)
 	_p30 = P30Test.new()
 	_p30.name = "P30"
 	add_child(_p30)
@@ -304,6 +308,7 @@ func _run_host_loop() -> void:
 	_host_checks["results_to_lobby"] = await _await_state(Session.State.LOBBY, 5.0)
 	_host_checks["roles_cleared"] = d.roles.is_empty()
 	_host_checks.merge(_p21.rules())
+	_host_checks.merge(_p31.rules())
 	_host_checks.merge(_p21.after_case(res))
 	_host_checks.merge(_p21.growth())
 	# P4-11: the board clears on return, then works as a doodle board in the lobby.
@@ -620,6 +625,7 @@ func _tell_clients_loop() -> void:
 			var bd := get_tree().current_scene.get_node("InvestigationBoard") as InvestigationBoard
 			_lr["board_cleared_on_return"] = bd.items.is_empty() and bd.strings.is_empty()
 			_lr.merge(await _p21.client_run())
+			_lr.merge(await _p31.client_run())
 			_log("loop report: %s" % _lr)
 			_loop_report.rpc_id(1, _lr))
 
@@ -963,6 +969,8 @@ func _screenshot(prefix: String, args: Dictionary) -> void:
 		await _p20.shots(prefix, _snap)
 	if args.has("p21_shots"):
 		await _p21.shots(prefix, _snap)
+	if args.has("p31_shots"):
+		await _p31.shots(prefix, _snap, str(args["p31_shots"]))
 	if args.has("p19_shots"):
 		await _p19.shots(prefix, _snap)
 	if args.has("perf_report"):
