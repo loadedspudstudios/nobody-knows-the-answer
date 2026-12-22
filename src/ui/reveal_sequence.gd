@@ -4,11 +4,11 @@ extends Control
 ## then the group panel. Skippable by unanimous [Space] once everyone has seen it before.
 ## P6-07 final pass: turning starburst behind each agent, the name in big yellow outlined type,
 ## the tagline on a red banner, a stinger per agent and a fanfare on the group shot.
+## P31-07: entrance, backdrop, sound and banner are the player's own choice (ComicIntro).
 
 signal finished
 
 const HALFTONE: Shader = preload("res://assets/ui/halftone.gdshader")
-const STARBURST: Shader = preload("res://assets/ui/starburst.gdshader")
 const NAME_YELLOW: Color = Color(1.0, 0.86, 0.18)
 const BANNER_RED: Color = Color(0.86, 0.2, 0.2)
 const BURSTS: Array[Color] = [Color(0.98, 0.82, 0.25), Color(0.95, 0.45, 0.38), Color(0.45, 0.75, 0.95), Color(0.55, 0.85, 0.6)]
@@ -63,19 +63,12 @@ func _clear() -> void:
 	_skip_label = null
 
 
-func _burst(panel: Control, bg: Color, centre: Vector2) -> void:
+func _burst(panel: Control, bg: Color, centre: Vector2, back: int = 0) -> void:
 	var rays := ColorRect.new()
 	rays.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	rays.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var mat := ShaderMaterial.new()
-	mat.shader = STARBURST
-	mat.set_shader_parameter("ray_a", bg.lightened(0.18))
-	mat.set_shader_parameter("ray_b", bg)
-	mat.set_shader_parameter("core", bg.lightened(0.7))
-	mat.set_shader_parameter("centre", centre)
 	var size := get_viewport_rect().size
-	mat.set_shader_parameter("aspect", size.x / maxf(size.y, 1.0))
-	rays.material = mat
+	ComicIntro.paint(rays, back, bg, centre, size.x / maxf(size.y, 1.0))
 	panel.add_child(rays)
 
 
@@ -141,11 +134,14 @@ func _portrait(characters: Array, size: Vector2i, bg: Color) -> TextureRect:
 		v.position = Vector3((i - (n - 1) / 2.0) * 0.9, 0, 0)
 		v.rotation.y = 0.25 * (1 if i % 2 == 0 else -1) if n > 1 else 0.2
 		vp.add_child(v)
-		UiKit.pose(v, int(c["pose"]))
+		if n == 1:
+			ComicIntro.enter(v, int(c.get("in", 0)), int(c["pose"]))
+		else:
+			UiKit.pose(v, int(c["pose"]))
 	var cam := Camera3D.new()
-	cam.fov = 32 if n == 1 else 40
-	cam.position = Vector3(0, 1.25, 3.4 if n == 1 else 2.2 + n * 0.9)
-	cam.rotation.x = -0.08
+	cam.fov = 37 if n == 1 else 40  # room for a safety cone on top
+	cam.position = Vector3(0, 1.3, 3.4) if n == 1 else Vector3(0, 1.45, 1.9 + n * 0.62)
+	cam.rotation.x = -0.05 if n == 1 else -0.08
 	vp.add_child(cam)
 	var tex := TextureRect.new()
 	tex.texture = vp.get_texture()
@@ -160,14 +156,17 @@ func _portrait(characters: Array, size: Vector2i, bg: Color) -> TextureRect:
 func _build_agent(p: Dictionary) -> void:
 	var bg: Color = BURSTS[(int(p["number"]) - 1) % BURSTS.size()]
 	var panel := _frame(bg)
-	_burst(panel, bg, Vector2(0.26, 0.55))
-	var tex := _portrait([p], Vector2i(520, 640), Color(0, 0, 0, 0))
+	_burst(panel, bg, Vector2(0.26, 0.55), int(p.get("back", 0)))
+	var tex := _portrait([p], Vector2i(616, 672), Color(0, 0, 0, 0))
 	tex.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	tex.offset_left = 40
-	tex.offset_top = 40
-	tex.anchor_right = 0.5
-	tex.offset_bottom = -40
+	tex.anchor_right = 0.5  # flush with the left edge: that is where people come in
 	panel.add_child(tex)
+	if int(p.get("in", 0)) == ComicIntro.WIND:
+		var wind := ComicIntro.Wind.new()
+		wind.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		panel.add_child(wind)
+	elif int(p.get("in", 0)) == ComicIntro.TRIP:
+		_thud(panel)
 	var text := VBoxContainer.new()
 	text.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	text.anchor_left = 0.5
@@ -176,14 +175,30 @@ func _build_agent(p: Dictionary) -> void:
 	text.add_theme_constant_override("separation", 14)
 	panel.add_child(text)
 	UiKit.outlined("AGENT #%d" % int(p["number"]), 56, text)
-	UiKit.label(str(p["rank"]).to_upper(), 28, UiKit.INK, text)
+	UiKit.outlined(str(p["rank"]).to_upper(), 28, text)
 	var name_label := _yellow(str(p["name"]).to_upper(), 84, text)
 	name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_banner(str(p["tagline"]), text)
-	UiKit.label("ASSIGNED: %s" % p["role"], 26, UiKit.INK, text)
+	_banner(ComicIntro.words(p, _hush(int(p["peer"]))), text)
+	UiKit.outlined("ASSIGNED: %s" % p["role"], 28, text)
 	_punch(panel)
 	_punch(name_label, 0.12)
-	Sfx.play_ui(get_tree(), "stinger", -3.0, 1.0 + 0.06 * (int(p["number"]) - 1))
+	ComicIntro.sound(get_tree(), int(p.get("sound", 0)), int(p["number"]))
+
+
+## P31-08: the words a friend wrote are not shown if you switched that off, or muted them.
+func _hush(peer: int) -> bool:
+	if peer == multiplayer.get_unique_id():
+		return false
+	return not Settings.value("custom_text") or Settings.person_muted(str(Net.players.get(peer, {}).get("tag", "")))
+
+
+## The floor, meeting whoever tripped.
+func _thud(panel: Control) -> void:
+	var tw := panel.create_tween()
+	tw.tween_interval(0.58)
+	tw.tween_callback(func() -> void: Sfx.play_ui(get_tree(), "thunk", 0.0, 0.7))
+	for k: float in [10.0, -7.0, 4.0, 0.0]:
+		tw.tween_property(panel, "position:y", 24.0 + k, 0.05)
 
 
 func _build_group(panels: Array) -> void:

@@ -308,6 +308,7 @@ func _run_host_loop() -> void:
 	_host_checks["results_to_lobby"] = await _await_state(Session.State.LOBBY, 5.0)
 	_host_checks["roles_cleared"] = d.roles.is_empty()
 	_host_checks.merge(_p21.rules())
+	_host_checks.merge(_p31.rules())
 	_host_checks.merge(_p21.after_case(res))
 	_host_checks.merge(_p21.growth())
 	# P4-11: the board clears on return, then works as a doodle board in the lobby.
@@ -624,6 +625,7 @@ func _tell_clients_loop() -> void:
 			var bd := get_tree().current_scene.get_node("InvestigationBoard") as InvestigationBoard
 			_lr["board_cleared_on_return"] = bd.items.is_empty() and bd.strings.is_empty()
 			_lr.merge(await _p21.client_run())
+			_lr.merge(await _p31.client_run())
 			_log("loop report: %s" % _lr)
 			_loop_report.rpc_id(1, _lr))
 

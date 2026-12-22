@@ -19,6 +19,7 @@ var _spin: int = -1
 var _tail: int = -1
 var _rest: Array[Quaternion] = [Quaternion(), Quaternion()]
 var _lights: Node3D  # turns with the hat
+var _shafts: Array[MeshInstance3D] = []
 var _flicker: Array[OmniLight3D] = []
 var _t: float = 0.0
 
@@ -137,6 +138,7 @@ func _beam(yaw: float, pitch: float, half_angle: float, color: Color, energy: fl
 	var turn := Basis.from_euler(Vector3(pitch, yaw, 0))
 	m.transform = Transform3D(turn * Basis(Vector3.RIGHT, PI / 2) * Basis.from_scale(Vector3(wide, shaft, wide)), turn * Vector3(0, 0, -shaft / 2))
 	_lights.add_child(m)
+	_shafts.append(m)
 
 
 static func _beam_mat(color: Color) -> ShaderMaterial:
@@ -161,6 +163,10 @@ func _candle(at: Vector3) -> void:
 
 func _process(delta: float) -> void:
 	_t += delta
+	# Light in the air only adds to what is behind it: on a cut-out portrait, with nothing behind it, it would be a smear.
+	var air := not get_viewport().transparent_bg
+	for m: MeshInstance3D in _shafts:
+		m.visible = air
 	if TURN.has(hat):
 		var a := fmod(_t * float(TURN[hat]), TAU)
 		_lights.rotation.y = a

@@ -31,7 +31,7 @@ func rules() -> Dictionary:
 				locked = locked and int(Closet.allowed({cat: i}, 0, [])[cat]) == int(Closet.DEFAULT[cat]) and int(Closet.allowed({cat: i}, 9999, Titles.ALL.keys())[cat]) == i
 	out["p21_first_three_of_everything_are_free"] = plain
 	out["p21_locked_clothes_need_their_rule"] = locked
-	out["p21_old_looks_still_fit"] = Closet.clean({"hat": 1, "accessory": 1, "skin": 7}) == {"hat": 1, "outfit": 0, "face": 2, "neck": 1, "pants": 0, "shoes": 0, "skin": 2, "hair": 1} and Closet.clean("junk") == Closet.DEFAULT
+	out["p21_old_looks_still_fit"] = Closet.clean({"hat": 1, "accessory": 1, "skin": 7}) == {"hat": 1, "outfit": 0, "face": 2, "neck": 1, "pants": 0, "shoes": 0, "body": 0, "skin": 7, "style": 0, "hair": 1} and Closet.clean("junk") == Closet.DEFAULT
 	var old := CaseRecords.clean_history([{"number": "003", "title": "Old", "solved": true, "score": 71.0, "team": ["Ann"]}, 5, {"id": 9.0, "number": "004", "title": "Newer", "solved": false, "score": 3.0}, {"number": "x"}])
 	out["p21_old_case_files_get_a_number"] = old.size() == 2 and old[0]["id"] == 1 and old[1]["id"] == 9 and CaseRecords.detail(old[0], "me")["sealed"]
 	var c: Dictionary = _d()._cases["case_01"]

@@ -275,6 +275,27 @@ def critters():
 
 # --- music (seamless loops) -----------------------------------------------------------------
 
+def intros():
+    """P31-07: the two sounds a comic intro can swap the stinger for. Nothing random in here, so the rest stays as it was."""
+    s = {}
+    horn = np.zeros(int(1.3 * SR))
+    for st, du in ((0.0, 0.13), (0.19, 0.13), (0.38, 0.75)):
+        t = t_axis(du)
+        bend = 1 - 0.06 * np.exp(-t * 30) - 0.05 * np.clip((t - du + 0.12) / 0.12, 0, 1)
+        blast = sum(np.tanh(2.5 * np.sin(2 * np.pi * np.cumsum(f * bend) / SR)) for f in (466, 554, 702))
+        horn += at(lowpass(blast, 4500) * adsr(len(t), 0.008, 0.03, 0.9, 0.05), st, 1.3)
+    s["airhorn"] = horn
+    kz = np.zeros(int(1.5 * SR))
+    for m, st, du in ((67, 0.0, 0.14), (67, 0.17, 0.14), (67, 0.34, 0.14), (72, 0.52, 0.85)):  # ta ta ta daaa, through a comb
+        t = t_axis(du)
+        f = midi(m) * (1 + 0.03 * np.exp(-t * 18) * -1 + 0.014 * np.sin(2 * np.pi * 6.5 * t) * np.clip(t * 4, 0, 1))
+        ph = np.cumsum(f) / SR
+        buzz = np.sign(np.sin(2 * np.pi * ph)) * 0.4 + (2 * (ph % 1) - 1) * 0.6
+        kz += at(bandpass(buzz, 500, 3800) * (1 + 0.25 * np.sin(2 * np.pi * 95 * t)) * adsr(len(t), 0.015, 0.04, 0.85, 0.05), st, 1.5)
+    s["kazoo"] = kz
+    return s
+
+
 def loop_render(total, events):
     """events: list of (start_sec, signal). Tails past `total` wrap to the start, so the loop is seamless."""
     longest = max(st + len(x) / SR for st, x in events)
@@ -365,7 +386,7 @@ def tension_loop():
 
 
 if __name__ == "__main__":
-    for name, x in sfx().items():
+    for name, x in {**sfx(), **intros()}.items():
         write_wav(name, x)
     write_ogg("lobby_loop", lobby_loop())
     write_ogg("investigation_loop", tension_loop())
