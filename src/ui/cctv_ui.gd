@@ -8,7 +8,7 @@ extends CanvasLayer
 const PLAY_SPEED: float = 2.0  # tape minutes per second
 
 var _panel: RetroScreen
-var _pad: PanelContainer
+var _pad: Desk
 var _view: Dictionary = {}
 var _pad_view: Dictionary = {}
 var _feeds: Array[CctvFeed] = []
@@ -42,10 +42,8 @@ func _ready() -> void:
 	_panel.show_tabs(false)
 	_panel.add_chip("TapeWorm Player", _keep_chip).button_pressed = true
 	_panel.closed.connect(close)
-	_pad = UiKit.panel(Color(0.78, 0.8, 0.84))
-	_pad.visible = false
-	add_child(_pad)
-	UiKit.place(_pad, Vector2(0.5, 0.5), Vector2(-190, -270), Vector2(380, 540))
+	_pad = Desk.make(self, Vector2(500, 700), Desk.Top.STEEL, 0.94)
+	_pad.closed.connect(close)
 	_cctv().view_changed.connect(_on_view)
 	_cctv().keypad_changed.connect(_on_keypad)
 	Session.state_changed.connect(func(n: Session.State, _o: Session.State) -> void:
@@ -258,30 +256,34 @@ func _on_keypad(v: Dictionary) -> void:
 
 
 func _build_pad() -> void:
-	for c: Node in _pad.get_children():
-		c.queue_free()
 	_pad_buttons = []
-	var root := UiKit.vbox(_pad, 10)
-	UiKit.label("EVIDENCE LOCKER", 24, UiKit.INK, root)
-	UiKit.label("3-digit code. Someone else on the team has it.", 15, Color(0.3, 0.33, 0.4), root)
-	var screen := UiKit.panel(Color(0.08, 0.12, 0.1), Color(0.2, 0.3, 0.25), 3)
-	root.add_child(screen)
-	_pad_display = RetroScreen.print_line(screen, "OPEN" if _pad_view.get("unlocked", false) else "_ _ _", 48)
+	_pad.lay_out("EVIDENCE LOCKER")
+	var open: bool = _pad_view.get("unlocked", false)
+	var glass := Panel.new()
+	glass.add_theme_stylebox_override("panel", RetroScreen.box(Color(0.04, 0.10, 0.07), BoardPiece.INK, 5, 8))
+	glass.position = Vector2(54, 92)
+	glass.size = Vector2(392, 118)
+	_pad.add_child(glass)
+	_pad_display = RetroScreen.print_line(glass, "OPEN" if open else "_ _ _", 92)
+	_pad_display.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_pad_display.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var grid := GridContainer.new()
-	grid.columns = 3
-	grid.add_theme_constant_override("h_separation", 8)
-	grid.add_theme_constant_override("v_separation", 8)
-	root.add_child(grid)
-	for k: String in ["1", "2", "3", "4", "5", "6", "7", "8", "9", "CLR", "0", "OK"]:
-		var b := UiKit.button(k, func() -> void: _pad_press(k), grid)
-		b.custom_minimum_size = Vector2(108, 60)
-		b.add_theme_font_size_override("font_size", 22)
+	_pad_display.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	var keys: Array[String] = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "CLR", "0", "OK"]
+	for i: int in keys.size():
+		var k := keys[i]
+		var col: Color = {"CLR": Palette.COLORS["coral"], "OK": Palette.COLORS["plant"]}.get(k, BoardPiece.CARD)
+		var b := PaperKit.tab(k, func() -> void: _pad_press(k), _pad, col, 42 if k.length() == 1 else 32)
+		for st: String in ["normal", "hover", "pressed", "disabled"]:
+			var sb := b.get_theme_stylebox(st) as StyleBoxFlat
+			sb.set_corner_radius_all(14)
+			sb.border_color = BoardPiece.INK
+			sb.set_border_width_all(4)
+		b.position = Vector2(54 + (i % 3) * 134, 228 + (i / 3) * 90)
+		b.size = Vector2(124, 80)
 		_pad_buttons.append(b)
-	_pad_status = UiKit.label(str(_pad_view.get("last", "")), 16, Color(0.45, 0.25, 0.2), root)
-	_pad_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_pad_status.custom_minimum_size = Vector2(340, 0)
-	UiKit.button("Close [Esc]", close, root)
+	var last := str(_pad_view.get("last", ""))
+	PaperKit.make(PaperKit.Bit.STICKY, _pad, Vector2(54, 598), Vector2(392, 72), -1.0, Palette.COLORS["mustard"])
+	_pad_status = PaperKit.paragraph(last if last != "" else "Somebody on the team has the code. Ask!", 28, _pad, Rect2(70, 606, 360, 60), false, 16)
 
 
 func _pad_press(k: String) -> void:

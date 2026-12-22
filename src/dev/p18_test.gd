@@ -322,6 +322,10 @@ func _race(out: Dictionary, them: int) -> void:
 	if them != 0:
 		var at_grid := Player.find(get_tree(), them).global_position.distance_to(g.chairs[1].home.origin)
 		out["p18_race_second_on_grid"] = g.racers.size() == 2 and at_grid < 0.4
+	var ball := room.get_node("Toys/HoopBall2") as Prop  # jammed on the far straight: chairs roll over it
+	ball.global_position = room.to_global(_on_track(0.5)) + Vector3.UP * 0.1
+	ball.freeze = true
+	var rolled := false
 	var end := Time.get_ticks_msec() + 60000
 	while g.phase == RaceGame.Phase.GO and Time.get_ticks_msec() < end:
 		var at := room.to_local(_me().global_position)
@@ -331,7 +335,10 @@ func _race(out: Dictionary, them: int) -> void:
 		_me().set("_yaw", atan2(-want.x, -want.z))
 		_me().forced_input = Vector2(0, -1)
 		await get_tree().physics_frame
+		rolled = rolled or ball in _me().get_collision_exceptions()
 	_me().forced_input = Vector2.ZERO
+	ball.freeze = false
+	out["p18_race_rolls_over_paper"] = rolled
 	print("[p18] best lap ", _score("race"))
 	out["p18_race_finishes_without_quitter"] = _score("race", them) < 0.0 if them != 0 else true
 	out["p18_race_three_laps"] = _score("race") > 3.0 and g.phase == RaceGame.Phase.IDLE
@@ -356,7 +363,10 @@ func _go() -> void:
 	_stand(Vector3(4.2 + Net.color_index(multiplayer.get_unique_id()) * 0.3, 0.05, 0.9), Vector3(4.6, 1.0, 2.0))
 	await _wait(0.5)
 	var asked := 0
-	me.request_interact.rpc_id(1, bar.get_path())
+	for press: int in 3:  # the host can be a moment behind on where we stand; a person presses again
+		me.request_interact.rpc_id(1, bar.get_path())
+		if await _until(func() -> bool: return not _ui().question.is_empty(), 1.0):
+			break
 	for step: int in 3:
 		if not await _until(func() -> bool: return not _ui().question.is_empty(), 3.0):
 			break

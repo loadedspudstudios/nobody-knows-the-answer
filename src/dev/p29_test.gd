@@ -416,6 +416,79 @@ func board_shots(prefix: String, snap: Callable) -> void:
 	await snap.call(prefix + "_board_room.png")
 
 
+## P29-14: every hands-on screen (local only).
+func desk_shots(prefix: String, snap: Callable) -> void:
+	var o := _scene()
+	(o.get_node("LobbyUI") as Node).call("_close_resume")
+	var brk := o.get_node("BreakUI") as BreakUI
+	for q: Array in [["cup", 0], ["brew", 1], ["extra", 2]]:
+		brk._on_asked({"title": "COFFEE ORDER 1", "text": "\"One coffee, strong enough to interview suspects by itself, in the smallest vessel known to science, with a little cloud that has never met a cow.\"\n\n" + CoffeeGame.STEPS[q[1]], "options": CoffeeGame.OPTIONS[q[1]], "seconds": 20.0})
+		await _wait(0.5)
+		await snap.call("%s_desk_%s.png" % [prefix, q[0]])
+	brk._on_asked({"title": "FOLD A PLANE", "text": "One sheet, one chance at glory. Longest flight goes on the board.", "options": PlanesGame.NAMES, "seconds": 0.0})
+	await _wait(1.0)
+	await snap.call(prefix + "_desk_plane.png")
+	brk._on_asked({"title": "PHOTOCOPIER", "text": "The glass is warm. How should history remember you?", "options": CopierGame.POSES, "seconds": 0.0})
+	await _wait(0.5)
+	await snap.call(prefix + "_desk_copier.png")
+	brk._on_filing({"seconds": 45.0, "partner": "Bob", "mode": 1, "sheets": [["One (1) communal banana"], ["Tuna, dated last May"]].map(func(x: Array) -> String: return x[0])})
+	await _wait(2.2)
+	await snap.call(prefix + "_desk_filing.png")
+	brk.close()
+	var sup := o.get_node("SupervisorUI") as SupervisorUI
+	var ask: Dictionary = Barks.STATUS[1]
+	sup._on_asked(ask["ask"], [ask["numbers"], ask["procedure"], ask["drama"]])
+	await _wait(0.4)
+	await snap.call(prefix + "_desk_supervisor.png")
+	sup._on_form({"title": "FORM 27-B", "for": 1, "line": "Your printing is on hold until this is filled in. Correctly."})
+	sup.tick(0, 2)
+	sup._on_rejected(0)
+	await _wait(0.4)
+	await snap.call(prefix + "_desk_form.png")
+	sup.close()
+	var iv := o.get_node("Interrogation") as Interrogation
+	var case_1: Dictionary = (o.get_node("Director") as Director)._cases["case_01"]
+	var mugs: Array = (case_1["suspects"] as Array).map(func(s: Dictionary) -> Dictionary: return s["mug"])
+	var talk := {"phase": "pick", "round": 0, "rounds": 3, "name": "", "stance": "", "result": "", "open": true, "can_print": false, "mugs": mugs, "mug": {}, "log": [],
+		"choices": (case_1["suspects"] as Array).map(func(s: Dictionary) -> String: return s["name"])}
+	iv._c_lead(talk)
+	await _wait(0.4)
+	await snap.call(prefix + "_desk_who.png")
+	talk.merge({"phase": "stance", "name": "Marty Bloom", "mug": mugs[2], "choices": Interrogation.STANCES}, true)
+	iv._c_lead(talk)
+	await _wait(0.4)
+	await snap.call(prefix + "_desk_stance.png")
+	talk.merge({"phase": "question", "round": 1, "stance": "Say nothing", "choices": ["Explain the dolly tracks to the food court.", "Why was a blue tarp involved?", "Tell me about pass V-07."],
+		"log": [{"who": "LEAD", "stance": "Say nothing", "text": "Where were you after the gates locked at 22:00?"}, {"who": "SUSPECT", "text": "Home! Baking. I mean sleeping. Sleep-baking. It's a condition."}]}, true)
+	iv._c_lead(talk)
+	await _wait(0.4)
+	await snap.call(prefix + "_desk_question.png")
+	talk.merge({"phase": "done", "result": "cracked", "can_print": true, "choices": []}, true)
+	iv._c_lead(talk)
+	await _wait(0.4)
+	await snap.call(prefix + "_desk_cracked.png")
+	(o.get_node("InterviewUI") as InterviewUI).close()
+	(o.get_node("InterviewUI") as InterviewUI)._on_observer({"name": "Marty Bloom", "round": 1, "rounds": 3, "stress": 3, "lawyer_at": 7, "crack_at": 4, "tell": "He grips his apron when you say 'tarp'.", "lead": "Cat", "result": ""})
+	await _wait(0.4)
+	await snap.call(prefix + "_desk_glass.png")
+	(o.get_node("InterviewUI") as InterviewUI)._on_observer({})
+	var tv := o.get_node("CctvUI") as CctvUI
+	tv._on_keypad({"open": true, "last": "BZZT. Wrong code. The keypad sulks for a few seconds.", "lock_s": 0.0})
+	tv._pad_press("3")
+	tv._pad_press("1")
+	await _wait(0.4)
+	await snap.call(prefix + "_desk_keypad.png")
+	tv.close()
+	(o.get_node("LobbyUI") as Node).call("open_wardrobe")
+	await _wait(0.6)
+	await snap.call(prefix + "_desk_wardrobe.png")
+	((o.get_node("LobbyUI") as Node).get("_wardrobe") as WardrobeUI).close()
+	(o.get_node("LobbyUI") as Node).call("_on_resume_offer", {"number": "001", "title": "The Purloined Prize Pumpkin", "left": 748.0, "team": ["Bob", "Cat"]})
+	await _wait(0.4)
+	await snap.call(prefix + "_desk_resume.png")
+	(o.get_node("LobbyUI") as Node).call("_close_resume")
+
+
 ## Made-up results for every case: cracked with a gold badge, baffled, and timed out.
 func editions() -> Array:
 	var d := _scene().get_node("Director") as Director

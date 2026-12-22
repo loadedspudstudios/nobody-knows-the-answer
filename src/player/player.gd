@@ -526,11 +526,23 @@ func _drive(chair: RaceChair, delta: float) -> void:
 	var before := velocity
 	move_and_slide()
 	for i: int in get_slide_collision_count():
+		var toy := get_slide_collision(i).get_collider() as Prop
+		if toy:  # a paper ball on the track doesn't stop a chair: roll over it
+			add_collision_exception_with(toy)
+			velocity = before
+			get_tree().create_timer(1.0).timeout.connect(_solid_again.bind(toy.get_instance_id()))
+			continue
 		var n := get_slide_collision(i).get_normal()
 		if absf(n.y) < 0.5 and before.dot(n) < -0.5:
 			velocity = before.bounce(n) * RaceChair.BOUNCE
 			Sfx.play_at(self, "thunk", -8.0)
 			break
+
+
+func _solid_again(toy_id: int) -> void:
+	var toy := instance_from_id(toy_id) as Prop
+	if toy:
+		remove_collision_exception_with(toy)
 
 
 func _animate(delta: float) -> void:

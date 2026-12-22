@@ -34,6 +34,7 @@ func _ready() -> void:
 	layer = 15
 	_panel = UiKit.panel(Color(0.05, 0.05, 0.07, 0.62), Color(0, 0, 0, 0), 0)
 	(_panel.get_theme_stylebox("panel") as StyleBoxFlat).set_content_margin_all(10)
+	_panel.theme = null  # chat stays in the plain font
 	_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	add_child(_panel)
@@ -178,7 +179,7 @@ func _build_wheel() -> void:
 		var p := UiKit.panel()
 		p.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		(p.get_theme_stylebox("panel") as StyleBoxFlat).set_content_margin_all(12)
-		var l := UiKit.label("%d  %s" % [i + 1, Comms.QUICK[i]], 20, UiKit.INK, p)
+		var l := UiKit.label("%d  %s" % [i + 1, Comms.QUICK[i]], 28, UiKit.INK, p)
 		l.autowrap_mode = TextServer.AUTOWRAP_OFF
 		_wheel.add_child(p)
 		var at := Vector2.from_angle(deg_to_rad(WHEEL_ANGLES[i])) * Vector2(230, 130)

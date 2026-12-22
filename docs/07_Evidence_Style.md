@@ -37,6 +37,16 @@ Each one is a single real object, never a panel with buttons on it. **The Record
 | Phone tip | A pink "While you were out" slip, on the side so the office stays visible | `PhoneSlip` |
 | Records Archive | A wooden counter: blue steel aisles with crank wheels, shelves, cardboard boxes. Results are stamped | `ArchiveUI` |
 
+### Hands-on screens
+
+Everything you do with your hands (coffee, paper planes, the copier, filing, Supervisor calls and forms, interrogation, the evidence locker, the wardrobe, unfinished business) sits on one worktop, in the spirit of the Records Archive.
+
+- `Desk` is the worktop: wood for paperwork, steel for police work, mint tile for the Break Room. A brass plate says where you are and the ✕ tab leaves.
+- `PickCard` is one of the three things you can pick: a picture, its name in big letters, at most a few red words more. Put the small words in brackets at the end of the label. Add a picture in `PickCard.ART`: a `PROP_` model, or a flat drawing.
+- **The object says it, not a sentence.** If a screen needs an instruction line, change the object first.
+- Plain panels (pause, settings, people, votes) use `PaperKit.theme()`: ink on paper, mustard for the chosen one.
+- Pictures: `--desk_shots`.
+
 ## 3. Computers
 
 - **A chunky beige CRT fills the view**, with the office visible around it. `RetroScreen` draws the case, title bar, tabs, address bar, taskbar and clock.
@@ -97,3 +107,4 @@ Files and licence texts are in `assets/ui/fonts/`. Add them to the credits scree
 ![Evidence models](img/p29_models.png)
 ![Board](img/p29_board.png)
 ![Newspaper, archive, notebook and phone slip](img/p29_paper_screens.png)
+![Hands-on screens](img/p29_desks.png)

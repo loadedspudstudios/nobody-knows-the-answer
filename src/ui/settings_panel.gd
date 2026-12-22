@@ -21,13 +21,8 @@ var _own_mic: VoiceMic  # made here when no office is running
 
 
 func _ready() -> void:
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = UiKit.PAPER
-	sb.border_color = UiKit.INK
-	sb.set_border_width_all(4)
-	sb.set_corner_radius_all(6)
-	sb.set_content_margin_all(18)
-	add_theme_stylebox_override("panel", sb)
+	add_theme_stylebox_override("panel", PaperKit.card_box())
+	theme = PaperKit.theme()
 	var box := UiKit.vbox(self, 12)
 	box.custom_minimum_size = Vector2(WIDTH, 540)
 	var top := UiKit.hbox(box, 8)
@@ -71,7 +66,7 @@ func show_tab(i: int) -> void:
 			_slider("Music", "music", 0.0, 1.0)
 			_slider("Sounds", "sfx", 0.0, 1.0)
 			_slider("Voices", "voice", 0.0, 1.0)
-			_note("Music steps back by itself while someone near you is talking. One friend too loud? Turn just them down in the Esc menu.")
+			_note("One friend too loud? Turn just them down in the Esc menu.")
 		1:
 			_voice_tab()
 		2:
@@ -81,7 +76,7 @@ func show_tab(i: int) -> void:
 			_check("Fullscreen", "fullscreen")
 			_check("VSync (no tearing)", "vsync")
 			_check("Rest in the background", "background_throttle")
-			_note("Resting drops the game to %d frames a second while another window is in front. Fan too loud? Try Medium and a 60 limit first." % Settings.BACKGROUND_FPS)
+			_note("Fan too loud? Try Medium and a 60 limit.")
 		3:
 			_slider("Mouse speed", "mouse_sens", 0.2, 3.0)
 			_check("Flip up and down", "invert_y")
@@ -91,7 +86,7 @@ func show_tab(i: int) -> void:
 			_body.add_child(grid)
 			for k: Array in KEY_HELP:
 				for t: String in k:
-					var l := UiKit.label(t, 16, UiKit.INK, grid)
+					var l := UiKit.label(t, 21, UiKit.INK, grid)
 					l.autowrap_mode = TextServer.AUTOWRAP_OFF
 
 
@@ -168,13 +163,13 @@ func _process(_delta: float) -> void:
 
 func _row(text: String) -> HBoxContainer:
 	var row := UiKit.hbox(_body, 12)
-	var l := UiKit.label(text, 18, UiKit.INK, row)
+	var l := UiKit.label(text, 24, UiKit.INK, row)
 	l.custom_minimum_size.x = LABEL_W
 	return row
 
 
 func _note(text: String) -> Label:
-	var l := UiKit.label(text, 15, Color(0.3, 0.3, 0.36), _body)
+	var l := UiKit.label(text, 20, Color(0.3, 0.3, 0.36), _body)
 	l.custom_minimum_size.x = WIDTH
 	return l
 
@@ -182,7 +177,7 @@ func _note(text: String) -> Label:
 func _button(text: String, cb: Callable, parent: Control) -> Button:
 	var b := UiKit.button(text, cb, parent)
 	b.custom_minimum_size = Vector2(0, 38)
-	b.add_theme_font_size_override("font_size", 18)
+	b.add_theme_font_size_override("font_size", 23)
 	b.focus_mode = Control.FOCUS_NONE
 	return b
 
@@ -197,7 +192,7 @@ func _slider(text: String, key: String, lo: float, hi: float) -> void:
 	s.custom_minimum_size = Vector2(300, 28)
 	s.focus_mode = Control.FOCUS_NONE
 	row.add_child(s)
-	var l := UiKit.label("", 16, UiKit.INK, row)
+	var l := UiKit.label("", 21, UiKit.INK, row)
 	var show := func() -> void:
 		var v := Settings.num(key)
 		l.text = "%d dB" % roundi(v) if key == "vox_db" else ("%.1fx" % v if key == "mouse_sens" else "%d%%" % roundi(v * 100.0))
@@ -225,7 +220,7 @@ func _check(text: String, key: String) -> void:
 	b.text = text
 	b.button_pressed = Settings.on(key)
 	b.focus_mode = Control.FOCUS_NONE
-	b.add_theme_font_size_override("font_size", 18)
+	b.add_theme_font_size_override("font_size", 23)
 	for c: String in ["font_color", "font_pressed_color", "font_hover_color", "font_hover_pressed_color"]:
 		b.add_theme_color_override(c, UiKit.INK)
 	b.toggled.connect(func(now: bool) -> void: Settings.put(key, now))

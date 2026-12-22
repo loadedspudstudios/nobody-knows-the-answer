@@ -5,7 +5,7 @@ extends CanvasLayer
 ## - Behind the glass: a small non-modal card with the round's tell and the stress meter (P10-04). It only ever
 ##   shows what the host sent this client, which is nothing unless you're a teammate standing at the window.
 
-var _panel: PanelContainer
+var _panel: Desk
 var _obs: PanelContainer
 var _tap_banner: Label
 var _tap_t: float = 0.0
@@ -18,11 +18,9 @@ func _iv() -> Interrogation:
 
 func _ready() -> void:
 	layer = 6
-	_panel = UiKit.panel(Color(0.9, 0.89, 0.93))
-	_panel.visible = false
-	add_child(_panel)
-	UiKit.place(_panel, Vector2(0.5, 0.5), Vector2(-500, -310), Vector2(1000, 620))
-	_obs = UiKit.panel(Color(0.12, 0.13, 0.17, 0.92), Color(0.55, 0.53, 0.6), 3)
+	_panel = Desk.make(self, Vector2(1180, 690), Desk.Top.STEEL, 0.95)
+	_panel.closed.connect(close)
+	_obs = UiKit.panel(PaperKit.PAPER, BoardPiece.INK, 4)
 	_obs.visible = false
 	_obs.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_obs)
@@ -87,56 +85,62 @@ func _on_lead(view: Dictionary) -> void:
 
 
 func _build_lead(v: Dictionary) -> void:
-	for c: Node in _panel.get_children():
-		c.queue_free()
-	var root := UiKit.vbox(_panel, 10)
-	var head := UiKit.hbox(root, 16)
-	UiKit.label("INTERROGATION ROOM B", 26, UiKit.INK, head)
-	UiKit.label("● REC  CAM 1", 18, Color(0.8, 0.12, 0.1), head)
-	var spacer := Control.new()
-	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(spacer)
-	UiKit.button("Close [Esc]", close, head).custom_minimum_size = Vector2(150, 40)
 	var phase: String = v.get("phase", "")
-	var sub := ""
-	match phase:
-		"pick":
-			sub = "One interview per case. Who do you bring in?"
-		"stance":
-			sub = "%s · Round %d of %d · How do you play it?" % [v["name"], int(v["round"]) + 1, int(v["rounds"])]
-		"question":
-			sub = "%s · Round %d of %d · %s. Ask one question." % [v["name"], int(v["round"]) + 1, int(v["rounds"]), v["stance"]]
-		"done":
-			sub = {"cracked": "%s cracked. New evidence is in your Suspect Files.", "lawyer": "%s lawyered up. Too much pressure.",
-				"clammed": "%s didn't crack. Not enough pressure on the right spot."}.get(v["result"], "%s") % v["name"]
-	UiKit.label(sub, 20, UiKit.INK, root)
-	var log_scroll := ScrollContainer.new()
-	log_scroll.custom_minimum_size = Vector2(0, 340)
-	log_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	log_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	root.add_child(log_scroll)
-	var log_box := UiKit.vbox(log_scroll, 6)
-	log_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	if (v.get("log", []) as Array).is_empty():
-		UiKit.label("(The tape is rolling. Nobody has said anything yet. A teammate at the window outside can see their tells.)", 17, Color(0.35, 0.35, 0.4), log_box)
+	_panel.lay_out("INTERROGATION", "one interview per case" if phase == "pick" else "")
+	_rec_light(Vector2(1000, 50))
+	var choices: Array = v.get("choices", [])
+	if phase == "pick":
+		PaperKit.line("Who do you bring in?", 46, _panel, Vector2(54, 98), false, BoardPiece.INK)
+		var cards := _panel.row(Rect2(54, 172, 1072, 470), choices, _choose_from.bind(phase))
+		var mugs: Array = v.get("mugs", [])
+		for i: int in cards.size():
+			cards[i].show_face(mugs[i] if i < mugs.size() and not (mugs[i] as Dictionary).is_empty() else BoardPiece.random_face(str(choices[i])))
+		return
+	# The suspect across the table, and only the last thing said: the tape keeps the rest.
+	var face: Dictionary = v.get("mug", {})
+	var them := PickCard.make(_panel, Rect2(54, 98, 250, 330), str(v["name"]), Callable())
+	them.show_face(face if not face.is_empty() else BoardPiece.random_face(str(v["name"])))
+	them.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var said := ""
+	var asked := ""
 	for e: Dictionary in v.get("log", []):
 		if e["who"] == "LEAD":
-			UiKit.label("YOU (%s): %s" % [str(e["stance"]).to_lower(), e["text"]], 18, Color(0.2, 0.28, 0.55), log_box)
+			asked = str(e["text"])
 		else:
-			UiKit.label("%s: \"%s\"" % [str(v["name"]).to_upper(), e["text"]], 19, UiKit.INK, log_box)
-	log_scroll.call_deferred("set_v_scroll", 100000)
-	var row := UiKit.hbox(root, 12)
-	var choices: Array = v.get("choices", [])
-	for i: int in choices.size():
-		var b := UiKit.button(str(choices[i]), _choose.bind(phase, i), row)
-		b.custom_minimum_size = Vector2(310, 52)
-		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		b.add_theme_font_size_override("font_size", 17)
+			said = str(e["text"])
+	if asked != "":
+		PaperKit.paragraph("You: " + asked, 27, _panel, Rect2(350, 98, 640, 62), false, 18)
+	var bubble := Bubble.new()
+	bubble.position = Vector2(326, 166)
+	bubble.size = Vector2(800, 258)
+	bubble.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_panel.add_child(bubble)
+	PaperKit.paragraph("“%s”" % said if said != "" else "...", 40, _panel, Rect2(382, 184, 718, 220), false, 20)
 	if phase == "done":
+		var end: Array = {"cracked": ["CRACKED!", "New evidence is in your Suspect Files.", Palette.COLORS["plant"]],
+			"lawyer": ["LAWYERED UP", "Too much pressure.", PaperKit.STAMP_RED], "clammed": ["DIDN'T CRACK", "Not enough pressure on the sore spot.", PaperKit.STAMP_RED]}.get(v["result"], ["", "", PaperKit.PENCIL])
+		PaperKit.make(PaperKit.Bit.SHEET, _panel, Vector2(54, 452), Vector2(1072, 200), -0.3)
+		PaperKit.line(end[0], 64, _panel, Vector2(92, 474), true, end[2])
+		PaperKit.line(end[1], 34, _panel, Vector2(94, 566))
 		if v.get("can_print", false):
-			UiKit.button("Print transcript (1 paper)", func() -> void: _iv().request_print_transcript.rpc_id(1), row).custom_minimum_size = Vector2(320, 48)
+			var b := PaperKit.tab("Print it (1 paper)", func() -> void: _iv().request_print_transcript.rpc_id(1), _panel, PaperKit.TAB_BLUE, 34)
+			b.position = Vector2(800, 510)
+			b.size = Vector2(286, 84)
 		else:
-			UiKit.label("Transcript printed. Check the printer.", 18, UiKit.INK, row)
+			PaperKit.line("It's at the printer.", 32, _panel, Vector2(830, 530))
+		return
+	var rounds := int(v["rounds"])
+	PaperKit.line("Question %d of %d:  %s" % [int(v["round"]) + 1, rounds, "how do you play it?" if phase == "stance" else str(v["stance"])], 34, _panel, Vector2(54, 434), false, BoardPiece.INK)
+	_panel.row(Rect2(54, 484, 1072, 178), choices, _choose_from.bind(phase))
+
+
+func _rec_light(at: Vector2) -> void:
+	var dot := PaperKit.line("● REC", 28, _panel, at - Vector2(20, 18), true, PaperKit.STAMP_RED)
+	dot.create_tween().set_loops().tween_property(dot, "modulate:a", 0.25, 0.7).set_trans(Tween.TRANS_SINE)
+
+
+func _choose_from(i: int, phase: String) -> void:
+	_choose(phase, i)
 
 
 func _choose(phase: String, i: int) -> void:
@@ -167,28 +171,54 @@ func _on_observer(v: Dictionary) -> void:
 	if v.is_empty():
 		return
 	var root := UiKit.vbox(_obs, 6)
-	UiKit.label("BEHIND THE GLASS", 16, Color(0.75, 0.73, 0.82), root)
 	if str(v.get("name", "")) == "":
-		UiKit.label("%s is picking a suspect..." % v.get("lead", "The Lead"), 18, Color.WHITE, root)
+		PaperKit.write("%s is picking a suspect..." % v.get("lead", "The Lead"), 28, root)
 		return
-	UiKit.label("%s · Round %d of %d" % [v["name"], mini(int(v["round"]) + 1, int(v["rounds"])), int(v["rounds"])], 20, Color.WHITE, root)
-	var meter := ProgressBar.new()
-	meter.max_value = float(v["lawyer_at"])
-	meter.value = float(v["stress"])
-	meter.show_percentage = false
-	meter.custom_minimum_size = Vector2(360, 18)
-	var fill := StyleBoxFlat.new()
-	var s := float(v["stress"])
-	fill.bg_color = Color(0.4, 0.75, 0.45) if s < float(v["crack_at"]) else (Color(0.95, 0.75, 0.25) if s < float(v["lawyer_at"]) - 1 else Color(0.9, 0.25, 0.2))
-	meter.add_theme_stylebox_override("fill", fill)
+	PaperKit.write("%s  %d/%d" % [str(v["name"]).to_upper(), mini(int(v["round"]) + 1, int(v["rounds"])), int(v["rounds"])], 24, root, true)
+	var meter := Stress.new()
+	meter.custom_minimum_size = Vector2(360, 46)
+	meter.stress = float(v["stress"])
+	meter.crack = float(v["crack_at"])
+	meter.lawyer = float(v["lawyer_at"])
 	root.add_child(meter)
-	UiKit.label("Stress %d · cracks at %d · lawyers up at %d" % [int(v["stress"]), int(v["crack_at"]), int(v["lawyer_at"])], 14, Color(0.8, 0.8, 0.85), root)
 	if str(v.get("tell", "")) != "":
-		UiKit.label("TELL: %s" % v["tell"], 17, Color(1.0, 0.86, 0.5), root)
+		PaperKit.write("Tell: " + str(v["tell"]), 28, root, false, PaperKit.STAMP_RED)
 	if str(v.get("result", "")) != "":
-		UiKit.label({"cracked": "They cracked!", "lawyer": "They lawyered up.", "clammed": "They clammed up."}.get(v["result"], ""), 18, Color.WHITE, root)
+		PaperKit.write({"cracked": "They cracked!", "lawyer": "They lawyered up.", "clammed": "They clammed up."}.get(v["result"], ""), 32, root)
 	else:
-		UiKit.label("Tell %s which question hits the sore spot. [E] on the glass to knock." % v.get("lead", "the Lead"), 14, Color(0.8, 0.8, 0.85), root)
+		PaperKit.write("Warn %s: which question is it?  [E] knock" % v.get("lead", "the Lead"), 21, root, false, PaperKit.FAINT.darkened(0.25))
 	for c: Node in root.get_children():
 		if c is Control:
 			(c as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+
+## A speech bubble whose tail points at the booking photo.
+class Bubble:
+	extends BoardPiece
+
+	func _draw() -> void:
+		var r := Rect2(26, 4, size.x - 38, size.y - 20)
+		_shape(PackedVector2Array([r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y), Vector2(r.position.x, 118), Vector2(0, 96), Vector2(r.position.x, 74)]), CARD)
+
+
+## Pressure from calm to lawyer, with the sweet spot where they crack in between.
+class Stress:
+	extends Control
+	var stress: float = 0.0
+	var crack: float = 4.0
+	var lawyer: float = 7.0
+
+	func _init() -> void:
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	func _draw() -> void:
+		var bar := Rect2(0, 0, size.x, 22)
+		var at := bar.size.x * crack / lawyer
+		draw_rect(bar, Palette.COLORS["mint"])
+		draw_rect(Rect2(at, 0, bar.size.x - at, 22), Palette.COLORS["mustard"])
+		draw_rect(Rect2(bar.size.x - 14, 0, 14, 22), Palette.COLORS["red"])
+		draw_rect(bar, BoardPiece.INK, false, 4.0)
+		var x := clampf(bar.size.x * stress / lawyer, 8.0, bar.size.x - 8.0)
+		draw_colored_polygon(PackedVector2Array([Vector2(x, 14), Vector2(x - 11, -8), Vector2(x + 11, -8)]), BoardPiece.INK)
+		draw_string(Fonts.hand(), Vector2(at + 4, 44), "cracks", HORIZONTAL_ALIGNMENT_LEFT, -1, 20, PaperKit.PENCIL)
+		draw_string(Fonts.hand(), Vector2(0, 44), "lawyer!", HORIZONTAL_ALIGNMENT_RIGHT, bar.size.x, 20, PaperKit.STAMP_RED)

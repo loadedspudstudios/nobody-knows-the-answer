@@ -302,11 +302,13 @@ func _push_lead(open_ui: bool) -> void:
 	var view := {
 		"phase": _iv["phase"], "round": int(_iv["round"]), "rounds": ROUNDS, "name": _iv["name"],
 		"stance": STANCES[_iv["stance"]] if int(_iv["stance"]) >= 0 else "", "log": _iv["log"],
+		"mug": (_case["suspects"] as Array)[_iv["index"]].get("mug", {}) if int(_iv["index"]) >= 0 else {},
 		"result": _iv["result"], "can_print": _iv["phase"] == "done" and not _printed, "open": open_ui,
 	}
 	match str(_iv["phase"]):
 		"pick":
 			view["choices"] = (_case["suspects"] as Array).map(func(s: Dictionary) -> String: return s["name"])
+			view["mugs"] = (_case["suspects"] as Array).map(func(s: Dictionary) -> Dictionary: return s.get("mug", {}))  # the booking photos everybody has
 		"stance":
 			view["choices"] = STANCES.duplicate()
 		"question":

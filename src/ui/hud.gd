@@ -256,7 +256,8 @@ func _show_menu(on: bool, leaving: bool = false) -> void:
 		specs = [["Back to the main menu", Net.leave], ["Quit game", _quit], ["Never mind", _show_menu.bind(true)]]
 	for spec: Array in specs:
 		var b := UiKit.button(spec[0], spec[1], _menu_box)
-		b.custom_minimum_size = Vector2(240, 44)
+		b.custom_minimum_size = Vector2(240, 58)
+		b.add_theme_font_size_override("font_size", 28)
 
 
 func _open_settings() -> void:
@@ -286,9 +287,11 @@ func _build_pause(root: Control) -> void:
 	root.add_child(_people)
 	UiKit.place(_people, Vector2(0.5, 0.5), Vector2(-140, -330), Vector2(600, 0))
 	_pause = PanelContainer.new()
+	_pause.theme = PaperKit.theme()
+	_pause.add_theme_stylebox_override("panel", PaperKit.card_box())
 	_pause.visible = false
 	root.add_child(_pause)
-	UiKit.place(_pause, Vector2(0.5, 0.5), Vector2(-440, -90), Vector2(280, 180))
+	UiKit.place(_pause, Vector2(0.5, 0.5), Vector2(-460, -120), Vector2(290, 180))
 	_menu_box = UiKit.vbox(_pause, 10)
 	_settings = SettingsPanel.new()
 	_settings.visible = false
