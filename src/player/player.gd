@@ -63,6 +63,7 @@ var _camera: Camera3D
 var _name_tag: Label3D
 var _prompt: String = ""
 var _focus: Node = null
+var _highlight: Highlight = null
 
 
 static func find(tree: SceneTree, id: int) -> Player:
@@ -103,6 +104,8 @@ func _ready() -> void:
 		d.roles_changed.connect(refresh_ghost)
 	refresh_ghost.call_deferred()
 	if is_local():
+		_highlight = Highlight.new()
+		add_child(_highlight)
 		_build_camera()
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
@@ -310,6 +313,8 @@ func _update_focus() -> void:
 	elif perch != null and is_instance_valid(perch) and (found == null or found == perch.get_parent()):
 		text = "[E] Climb down"
 	_focus = found
+	if _highlight:  # P29-06: light up only what [E] would act on right now
+		_highlight.set_focus(found if text.contains("[E]") and seat == null and perch == null else null)
 	if text != _prompt:
 		_prompt = text
 		prompt_changed.emit(text)

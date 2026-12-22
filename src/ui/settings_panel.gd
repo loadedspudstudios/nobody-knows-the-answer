@@ -9,7 +9,7 @@ const WIDTH: float = 640.0
 const LABEL_W: float = 210.0
 const KEY_HELP: Array[Array] = [
 	["Move / run", "WASD / Shift"], ["Use, sit, pick up", "E"], ["Put down / throw", "Q / left click"], ["Read what you're holding", "Right click"],
-	["Ping", "Tab"], ["Quick call", "Hold C"], ["Chat", "Enter"], ["Talk (hold or toggle) / mute", "V / M"], ["Notebook (in a case)", "N"], ["Menu", "Esc"],
+	["Ping", "Tab"], ["Quick call", "Hold C"], ["Chat", "Enter"], ["Talk (hold or toggle) / mute", "V / M"], ["Notebook (in a case)", "N"], ["Case file (in a case)", "G"], ["Menu", "Esc"],
 ]
 
 var _tab: int = 0

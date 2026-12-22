@@ -26,7 +26,7 @@ static func make(i: int, visual: Node3D) -> CaseFolder:
 	f._label.modulate = Palette.COLORS["charcoal"]
 	f._label.outline_size = 0
 	f._label.rotation.x = -PI / 2
-	f._label.position = Vector3(0, 0.022, 0.0)
+	f._label.position = Vector3(0, 0.0262, 0.0)
 	f.add_child(f._label)
 	f._lock = Label3D.new()
 	f._lock.text = "LOCKED"
@@ -35,7 +35,7 @@ static func make(i: int, visual: Node3D) -> CaseFolder:
 	f._lock.modulate = Palette.COLORS["coral"]
 	f._lock.outline_size = 0
 	f._lock.rotation.x = -PI / 2
-	f._lock.position = Vector3(0, 0.023, -0.1)
+	f._lock.position = Vector3(0, 0.0268, -0.1)
 	f._lock.visible = false
 	f.add_child(f._lock)
 	return f

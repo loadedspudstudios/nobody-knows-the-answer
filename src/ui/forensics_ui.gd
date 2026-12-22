@@ -2,8 +2,9 @@ class_name ForensicsUI
 extends CanvasLayer
 ## Phase 11 lab screen (Forensic only): microscope compare, UV sweep, reagent order, then the results.
 ## Shows only what the host sent this client: option labels and UV spot positions, never which one is right.
+## P29-03: runs on the lab's old computer (RetroScreen); results print on a green terminal.
 
-var _panel: PanelContainer
+var _panel: RetroScreen
 var _view: Dictionary = {}
 var _order: Array = []
 var _lock_until: float = 0.0
@@ -17,14 +18,22 @@ func _lab() -> ForensicsLab:
 
 func _ready() -> void:
 	layer = 6
-	_panel = UiKit.panel(Color(0.9, 0.93, 0.95))
+	_panel = RetroScreen.new()
 	_panel.visible = false
 	add_child(_panel)
-	UiKit.place(_panel, Vector2(0.5, 0.5), Vector2(-500, -310), Vector2(1000, 620))
+	UiKit.fit(_panel, RetroScreen.DESIGN)
+	_panel.set_app("LabRat 98", "C:\\LABRAT\\SAMPLES\\TODAY.SMP")
+	_panel.show_tabs(false)
+	_panel.add_chip("LabRat 98", _keep_chip).button_pressed = true
+	_panel.closed.connect(close)
 	_lab().view_changed.connect(_on_view)
 	Session.state_changed.connect(func(n: Session.State, _o: Session.State) -> void:
 		if n != Session.State.INVESTIGATION:
 			close())
+
+
+func _keep_chip() -> void:
+	(_panel.chips.get_child(0) as Button).button_pressed = true
 
 
 func is_open() -> bool:
@@ -70,6 +79,7 @@ func _on_view(v: Dictionary) -> void:
 	_lock_until = Time.get_ticks_msec() / 1000.0 + float(v.get("lock_s", 0.0))
 	if v.get("open", false) and not _panel.visible:
 		_panel.visible = true
+		_panel.power_on()
 		_set_modal(true)
 	if _panel.visible:
 		_order = []
@@ -77,26 +87,27 @@ func _on_view(v: Dictionary) -> void:
 
 
 func _build() -> void:
-	for c: Node in _panel.get_children():
-		c.queue_free()
+	_panel.clear_body()
 	_buttons = []
 	var v := _view
-	var root := UiKit.vbox(_panel, 10)
-	var head := UiKit.hbox(root, 16)
-	UiKit.label("FORENSICS LAB", 26, UiKit.INK, head)
-	UiKit.label("Analyze. Identify. Connect.", 16, Color(0.35, 0.4, 0.5), head)
-	var spacer := Control.new()
-	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(spacer)
-	UiKit.button("Close [Esc]", close, head).custom_minimum_size = Vector2(150, 40)
-	UiKit.label("Sample: %s" % v["sample"], 20, UiKit.INK, root)
-	var steps := UiKit.hbox(root, 18)
+	var root := UiKit.vbox(_panel.body, 10)
+	var top := UiKit.hbox(root, 14)
+	if EvidenceView.has_model("PROP_EvSample"):
+		top.add_child(EvidenceView.make("PROP_EvSample", Vector2(190, 128)))
+	var info := UiKit.vbox(top, 6)
+	info.custom_minimum_size.x = 880
+	UiKit.label("Sample: %s" % v["sample"], 21, UiKit.INK, info)
+	var steps := UiKit.hbox(info, 6)
 	for i: int in 3:
 		var names: Array[String] = ["1  Microscope", "2  UV sweep", "3  Reagents"]
-		var col := Color(0.2, 0.55, 0.3) if int(v["index"]) > i else (UiKit.INK if int(v["index"]) == i else Color(0.6, 0.6, 0.65))
-		UiKit.label(("✔ " if int(v["index"]) > i else "") + names[i], 18, col, steps)
+		var past := int(v["index"]) > i
+		var now := int(v["index"]) == i
+		var chip := PanelContainer.new()
+		chip.add_theme_stylebox_override("panel", RetroScreen.box(RetroScreen.GREEN if past else (RetroScreen.BLUE if now else Color(0.86, 0.85, 0.80)), RetroScreen.LINE, 1, 3, 14, 5))
+		steps.add_child(chip)
+		UiKit.label(("✔ " if past else "") + names[i], 16, Color.WHITE if past or now else RetroScreen.MUTED, chip).autowrap_mode = TextServer.AUTOWRAP_OFF
 	if str(v.get("last", "")) != "":
-		UiKit.label(v["last"], 17, Color(0.45, 0.25, 0.2) if v["last"].contains("FOAM") or v["last"].begins_with("No") or v["last"].begins_with("That") else Color(0.2, 0.45, 0.3), root)
+		UiKit.label(v["last"], 17, Color(0.45, 0.25, 0.2) if v["last"].contains("FOAM") or v["last"].begins_with("No") or v["last"].begins_with("That") else Color(0.2, 0.45, 0.3), info)
 	if v.has("prompt"):
 		UiKit.label(v["prompt"], 19, UiKit.INK, root)
 	match str(v["step"]):
@@ -107,7 +118,7 @@ func _build() -> void:
 		"uv":
 			var sweep := UvSweep.new()
 			sweep.spots = v["spots"]
-			sweep.custom_minimum_size = Vector2(940, 300)
+			sweep.custom_minimum_size = Vector2(1120, 212)
 			sweep.swabbed.connect(func(i: int) -> void:
 				if Time.get_ticks_msec() / 1000.0 >= _lock_until:
 					_lab().request_uv.rpc_id(1, i))
@@ -128,24 +139,23 @@ func _build() -> void:
 						_order = [])
 				_buttons.append(b)
 			root.add_child(shown)
-			_buttons.append(UiKit.button("Clear", func() -> void:
+			_buttons.append(RetroScreen.button("Clear", func() -> void:
 				_order = []
 				shown.text = "Order: (pick 3)", root))
 		"done":
-			var screen := UiKit.panel(Color(0.1, 0.14, 0.24), Color(0.3, 0.4, 0.6), 3)
-			root.add_child(screen)
-			var sv := UiKit.vbox(screen, 6)
-			UiKit.label("FINGERPRINT ANALYSIS", 20, Color(0.75, 0.85, 1.0), sv)
-			UiKit.label("Match: %.1f%%" % float(v["match"]), 26, Color(0.45, 0.95, 0.55), sv)
-			UiKit.label("Subject: %s" % v["readout"], 20, Color.WHITE, sv)
-			UiKit.label("Status: report in your Lab Request tab. Print it to share it.", 16, Color(0.8, 0.85, 0.95), sv)
+			var sv := RetroScreen.terminal(root)
+			RetroScreen.print_line(sv, "C:\\LABRAT> COMPARE.EXE /PRINTS", 22, RetroScreen.PHOSPHOR.darkened(0.3))
+			RetroScreen.print_line(sv, "FINGERPRINT ANALYSIS", 26)
+			RetroScreen.print_line(sv, "Match: %.1f%%" % float(v["match"]), 40, Color(0.75, 1.0, 0.8))
+			RetroScreen.print_line(sv, "Subject: %s" % v["readout"], 28)
+			RetroScreen.print_line(sv, "Status: report in your Lab Request tab. Print it to share it.", 22, RetroScreen.PHOSPHOR.darkened(0.15))
 			UiKit.label("One sample per case. The rest of the team only sees 'ANALYZING...' on the monitor until you print.", 15, Color(0.35, 0.4, 0.5), root)
 	_lock_label = UiKit.label("", 18, Color(0.75, 0.2, 0.15), root)
 
 
 func _choice(parent: Control, text: String, cb: Callable) -> Button:
-	var b := UiKit.button(text, cb, parent)
-	b.custom_minimum_size = Vector2(300, 56)
+	var b := RetroScreen.button(text, cb, parent)
+	b.custom_minimum_size = Vector2(362, 60)
 	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	b.add_theme_font_size_override("font_size", 17)
 	b.pressed.connect(func() -> void: Sfx.play_ui(get_tree(), "click"))

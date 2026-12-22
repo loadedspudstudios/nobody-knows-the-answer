@@ -131,6 +131,8 @@ func _sanitize(e: Dictionary) -> Dictionary:
 	var out := {"id": e["id"], "role": e["role"], "tool": e["tool"], "kind": e["kind"], "title": e["title"], "body": e["body"]}
 	if e.has("timestamp"):
 		out["timestamp"] = e["timestamp"]
+	if e.has("model"):
+		out["model"] = e["model"]  # P29-05: which evidence model illustrates it
 	if e["kind"] == "lab" and not labs_done_host(e["id"]):
 		out["body"] = "Sample bagged and labelled. Send it to the lab to get a result."
 	return out
@@ -143,10 +145,12 @@ func _sanitize_dig(g: Dictionary) -> Dictionary:
 		var po := {"label": o["label"]}
 		if o.has("pos"):
 			po["pos"] = o["pos"]
+		if o.has("at"):
+			po["at"] = o["at"]  # P29-05: the same spot on the 3D model
 		opts.append(po)
 	return {
 		"id": g["id"], "role": g["role"], "tool": g["tool"], "action": g["action"], "title": g["title"],
-		"prompt": g.get("prompt", ""), "repeat": g.get("repeat", false), "options": opts,
+		"prompt": g.get("prompt", ""), "repeat": g.get("repeat", false), "options": opts, "model": g.get("model", ""),
 	}
 
 
@@ -659,6 +663,7 @@ func _sheet_data(e: Dictionary, lab_result: bool) -> Dictionary:
 	return {
 		"title": e["title"], "text": e["body"], "kind": e["kind"], "stamp": e.get("timestamp", ""),
 		"eid": e["id"], "role": Roles.NAMES[e["role"]] if not lab_result else "Lab result",
+		"model": e.get("model", ""),
 	}
 
 

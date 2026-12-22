@@ -1,5 +1,7 @@
 # Development Phases and Tasks
 
+Version 0.7 · 2026-12-22 · Phase 29 built: evidence, case files and computers restyled after Josh's ReStory reference
+
 Version 0.6 · 2026-12-21 · Phase 19 built: an adaptive distraction Director, four Supervisor moods, new interruptions and four office characters
 
 Version 0.5 · 2026-12-21 · Phase 18 built: the Break Room, bigger role rooms, the office rearranged (P18-12 to P18-16)
@@ -620,6 +622,25 @@ Added 2026-12-21 from Josh's playthrough notes. Five features that let players s
 | P28-13 | Playtest: 3 cases with 4 players, everyone builds an Agent File first. Are stickers funny on the third case, and do emotes help someone with no microphone? | J | S |
 
 **Suggested PR order:** P28-01 and 02, then emotes (03 to 05), intros (06), stickers (07, 08, 11) and desk items (09, 10). Custom text safety ships in the same PR as the first feature that shows typed text.
+
+## Phase 29: Evidence, paper and computer style
+
+Added 2026-12-22 from Josh's reference, ReStory: Chill Electronics Repairs: simple models, nice palettes, a small but noticeable highlight; case files like its clipboard; every computer with the feel of its shop computer. Rules and reasoning: `07_Evidence_Style.md`. Built right after Phase 19, because Phases 24 to 27 put many more evidence items and screens on top of it.
+
+**Exit test:** a new player can tell what a piece of evidence is from its picture alone, finds the pages of the case file without being told, and never asks what they can pick up.
+
+| ID | Task | Owner | Size |
+|---|---|---|---|
+| P29-01 ✅ | Style guide for evidence, paper, computers and the highlight (`07_Evidence_Style.md`) | C | S |
+| P29-02 ✅ | Case file: a manila folder on a clip with tape, paperclip, polaroids and pages that flip. Used for the lobby folder, the briefing, and any time during a case with G. Printed sheets match it | C | M |
+| P29-03 ✅ | Computers: one CRT desktop for the role stations, the forensics lab and the CCTV review, with parody programs, picture cards, terminal readouts and the case time on the taskbar | C | L |
+| P29-04 ✅ | CRT monitor and stuffed folder models in the office | C | S |
+| P29-05 ✅ | 14 evidence models, a turntable exam mat with spots pinned on the model, and photos of them on cards and printed sheets | C | L |
+| P29-06 ✅ | Highlight: a pale line on what E would use, a fainter one on loose evidence nearby | C | S |
+| P29-07 ✅ | Autotest: models only reach the evidence's own role, ghosts get no case file and no glint, pages and computers open and close | C | S |
+| P29-08 | Playtest: does it have the ReStory feel? Which models, screens or colours are off? | J | S |
+
+Not restyled yet: the investigation board close-up, results newspaper, notebook, phone and archive screens, and real scene photos for the Enhance minigame (art list B09).
 
 ## Phase 7: External playtest and tuning (runs after Phases 14 to 21 and 24 to 28)
 

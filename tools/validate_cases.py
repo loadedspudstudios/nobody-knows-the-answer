@@ -11,6 +11,7 @@ ACTIONS = {"suspect_files":["interview","warrant"],"print_compare":["lift"],"evi
            "witness_statements":["reinterview"],"scene_photos":["enhance"],"location_map":["travel"]}
 ROOMS = {"interrogation", "forensics", "cctv", "archive"}  # P9-07, must match Office.SIDE_ROOMS
 src, out = sys.argv[1], sys.argv[2]
+MODELS = os.path.join(src, "..", "..", "assets", "models", "props")
 # P12: CCTV feed vocabulary (must match src/ui/cctv_feed.gd)
 CCTV_SCENES = {"gate", "hall", "room", "lot", "stage", "garden", "dock", "street", "stalls"}
 CCTV_HATS = {"none", "cap", "paper", "hair", "glasses", "sunglasses", "tophat", "helmet"}
@@ -34,6 +35,14 @@ for f in sorted(glob.glob(os.path.join(src,"case_*.json"))):
     for k in ("suspects","methods","motives"):
         if len(c[k]) != 3: errs.append(f"{cid}: {k} must have 3")
     ids = {e["id"] for e in c["evidence"]}
+    # P29-05: evidence models must exist, and a hotspot exam on a model needs a 3D point for every spot
+    for x in c["evidence"] + c.get("digs", []):
+        m = x.get("model")
+        if m is None: continue
+        if not m.startswith("PROP_Ev") or not os.path.exists(os.path.join(MODELS, m + ".glb")): errs.append(f"{cid}: {x['id']} has no such evidence model {m}")
+        if x.get("action") == "hotspot":
+            for i, o in enumerate(x["options"]):
+                if not (isinstance(o.get("at"), list) and len(o["at"]) == 3): errs.append(f"{cid}: {x['id']} option {i} needs at [x,y,z] on {m}")
     if len(ids) != len(c["evidence"]): errs.append(f"{cid}: duplicate evidence ids")
     s = c["solution"]
     if s["who"] not in {x["id"] for x in c["suspects"]}: errs.append(f"{cid}: bad who")

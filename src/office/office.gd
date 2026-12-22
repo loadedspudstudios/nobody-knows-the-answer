@@ -572,22 +572,14 @@ func _build_desks() -> void:
 		monitor.position = Vector3(0, 1.0, -0.15)
 		var mcol := CollisionShape3D.new()
 		var msh := BoxShape3D.new()
-		msh.size = Vector3(0.6, 0.4, 0.08)
+		msh.size = Vector3(0.56, 0.46, 0.36)
 		mcol.shape = msh
+		mcol.position.y = 0.01
 		monitor.add_child(mcol)
-		var mvis := Toon.model("PROP_Monitor")
-		mvis.position = Vector3(0, -0.22, 0)
+		var mvis := Toon.model("PROP_CRTMonitor")  # P29-04: a deep old CRT, set back so its rear stays on the desk
+		mvis.position = Vector3(0, -0.22, 0.0)
 		monitor.add_child(mvis)
-		var screen := MeshInstance3D.new()  # screen glow in the role colour
-		var quad := QuadMesh.new()
-		quad.size = Vector2(0.52, 0.3)
-		screen.mesh = quad
-		var sm := StandardMaterial3D.new()
-		sm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		sm.albedo_color = (Palette.COLORS[d["color"]] as Color).lerp(Color(0.1, 0.12, 0.2), 0.45 if d["role"] != "" else 0.95)
-		screen.material_override = sm
-		screen.position = Vector3(0, -0.22 + 0.11 + 0.16, 0.046)
-		monitor.add_child(screen)
+		monitor.add_child(_desktop_picture(Palette.COLORS[d["color"]] as Color, d["role"] != ""))
 		root.add_child(monitor)
 		# Name plate on the desk (the desk model is open at the front, so the role name sits on the top).
 		var plate := _mesh_box(Vector3(0.42, 0.07, 0.03), "darkwood", Vector3(-0.3, 0.815, 0.3))
@@ -602,6 +594,35 @@ func _build_desks() -> void:
 		pl.position = Vector3(0, 0, 0.017)
 		plate.add_child(pl)
 	_build_lunch_placard()
+
+
+## P29-04: the idle picture on a station computer: a tiny desktop in the role's colour, or a dead screen.
+func _desktop_picture(color: Color, on: bool) -> MeshInstance3D:
+	var img := Image.create(56, 40, false, Image.FORMAT_RGB8)
+	img.fill(color.lerp(Color(0.16, 0.30, 0.42), 0.35) if on else Color(0.05, 0.06, 0.07))
+	if on:
+		img.fill_rect(Rect2i(0, 36, 56, 4), RetroScreen.BLUE)
+		img.fill_rect(Rect2i(0, 36, 11, 4), RetroScreen.GREEN)
+		img.fill_rect(Rect2i(49, 37, 5, 2), Color(0.8, 0.88, 1.0))
+		for i: int in 3:  # icons, then an open window with a few lines in it
+			img.fill_rect(Rect2i(3, 3 + i * 9, 5, 5), [Color(0.98, 0.85, 0.45), Color(0.93, 0.93, 0.95), Color(0.62, 0.86, 0.96)][i])
+		img.fill_rect(Rect2i(15, 6, 34, 25), RetroScreen.CREAM)
+		img.fill_rect(Rect2i(15, 6, 34, 4), RetroScreen.BLUE)
+		img.fill_rect(Rect2i(46, 7, 2, 2), Color(0.9, 0.3, 0.2))
+		for i: int in 4:
+			img.fill_rect(Rect2i(18, 13 + i * 4, [24, 17, 27, 12][i], 1), Color(0.45, 0.45, 0.5))
+	var screen := MeshInstance3D.new()
+	var quad := QuadMesh.new()
+	quad.size = Vector2(0.4, 0.272)
+	screen.mesh = quad
+	var sm := StandardMaterial3D.new()
+	sm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	sm.albedo_texture = ImageTexture.create_from_image(img)
+	sm.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	sm.albedo_color = Color(0.92, 0.92, 0.92)
+	screen.material_override = sm
+	screen.position = Vector3(0, -0.22 + 0.272, 0.184)
+	return screen
 
 
 ## P18-14: the fifth desk is kept free for a fifth player.

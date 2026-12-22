@@ -132,3 +132,30 @@ static func place(c: Control, anchor: Vector2, pos: Vector2, size: Vector2) -> v
 	c.offset_top = pos.y
 	c.offset_right = pos.x + size.x
 	c.offset_bottom = pos.y + size.y
+
+
+## P29: keep a fixed-size screen (a computer, a case file) centred and as large as the window allows. `share` is how
+## much of the window it may fill, `at` where it sits (0.5, 0.5 = the middle). Call it once after adding the control.
+static func fit(c: Control, design: Vector2, share: float = 0.97, at: Vector2 = Vector2(0.5, 0.5)) -> void:
+	c.set_meta(&"fit", [design, share, at])
+	var vp := c.get_viewport()
+	if vp and not c.has_meta(&"fit_bound"):
+		c.set_meta(&"fit_bound", true)
+		var again := func() -> void: _refit(c)
+		vp.size_changed.connect(again)
+		c.tree_exiting.connect(func() -> void: vp.size_changed.disconnect(again), CONNECT_ONE_SHOT)
+	_refit(c)
+
+
+static func _refit(c: Control) -> void:
+	if not is_instance_valid(c) or not c.is_inside_tree():
+		return
+	var f: Array = c.get_meta(&"fit")
+	var room := c.get_viewport().get_visible_rect().size
+	var design := f[0] as Vector2
+	var s := minf(room.x / design.x, room.y / design.y) * float(f[1])
+	c.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+	c.pivot_offset = Vector2.ZERO
+	c.size = design
+	c.scale = Vector2.ONE * s
+	c.position = (room - design * s) * (f[2] as Vector2)

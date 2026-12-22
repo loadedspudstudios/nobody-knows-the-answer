@@ -3,10 +3,11 @@ extends CanvasLayer
 ## Phase 12 screens (Intel only): the CCTV review console (3 feeds on one timeline, mark the frame, name the double)
 ## and the evidence locker keypad. Shows only what the host sent this client: footage, looks and candidate marks,
 ## never which mark or who is right, and never the locker code.
+## P29-03: the review console runs on an old CRT (RetroScreen); the locker keypad stays a keypad.
 
 const PLAY_SPEED: float = 2.0  # tape minutes per second
 
-var _panel: PanelContainer
+var _panel: RetroScreen
 var _pad: PanelContainer
 var _view: Dictionary = {}
 var _pad_view: Dictionary = {}
@@ -33,10 +34,14 @@ func _cctv() -> Cctv:
 
 func _ready() -> void:
 	layer = 6
-	_panel = UiKit.panel(Color(0.86, 0.88, 0.92))
+	_panel = RetroScreen.new()
 	_panel.visible = false
 	add_child(_panel)
-	UiKit.place(_panel, Vector2(0.5, 0.5), Vector2(-570, -280), Vector2(1140, 560))
+	UiKit.fit(_panel, RetroScreen.DESIGN)
+	_panel.set_app("TapeWorm Player", "D:\\TAPES\\LAST_NIGHT.VHS")
+	_panel.show_tabs(false)
+	_panel.add_chip("TapeWorm Player", _keep_chip).button_pressed = true
+	_panel.closed.connect(close)
 	_pad = UiKit.panel(Color(0.78, 0.8, 0.84))
 	_pad.visible = false
 	add_child(_pad)
@@ -46,6 +51,10 @@ func _ready() -> void:
 	Session.state_changed.connect(func(n: Session.State, _o: Session.State) -> void:
 		if n != Session.State.INVESTIGATION:
 			close())
+
+
+func _keep_chip() -> void:
+	(_panel.chips.get_child(0) as Button).button_pressed = true
 
 
 func is_open() -> bool:
@@ -122,6 +131,7 @@ func _on_view(v: Dictionary) -> void:
 	if v.get("open", false) and not _panel.visible:
 		_pad.visible = false
 		_panel.visible = true
+		_panel.power_on()
 		_set_modal(true)
 		_marked = -1
 		_build()
@@ -131,20 +141,12 @@ func _on_view(v: Dictionary) -> void:
 
 
 func _build() -> void:
-	for c: Node in _panel.get_children():
-		c.queue_free()
+	_panel.clear_body()
 	_buttons = []
 	_feeds = []
 	var v := _view
 	var cc := _cctv()
-	var root := UiKit.vbox(_panel, 8)
-	var head := UiKit.hbox(root, 16)
-	UiKit.label("CCTV REVIEW", 26, UiKit.INK, head)
-	UiKit.label("Review. Analyze. Find the truth.", 16, Color(0.35, 0.4, 0.5), head)
-	var spacer := Control.new()
-	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(spacer)
-	UiKit.button("Close [Esc]", close, head).custom_minimum_size = Vector2(150, 40)
+	var root := UiKit.vbox(_panel.body, 9)
 	UiKit.label("Somebody on this tape is in two places at once. Scrub to a ▲ mark, mark the frame, then say who.", 17, UiKit.INK, root)
 	var row := UiKit.hbox(root, 10)
 	var w0 := Cctv.minutes(v["window"][0])
@@ -159,31 +161,31 @@ func _build() -> void:
 		feed.show_feed(f, v["cast"], cc.local_time)
 		_feeds.append(feed)
 	var tl_row := UiKit.hbox(root, 10)
-	var play := UiKit.button("▶ Play", func() -> void: _playing = not _playing, tl_row)
+	var play := RetroScreen.button("▶ Play", func() -> void: _playing = not _playing, tl_row, true)
 	play.custom_minimum_size = Vector2(110, 40)
 	_timeline = Timeline.new()
 	_timeline.min_value = w0
 	_timeline.max_value = w1
 	for m: String in v["marks"]:
 		_timeline.marks.append(float(Cctv.minutes(m)))
-	_timeline.custom_minimum_size = Vector2(820, 54)
+	_timeline.custom_minimum_size = Vector2(780, 54)
 	_timeline.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	tl_row.add_child(_timeline)
-	_time_label = UiKit.label("", 22, UiKit.INK, tl_row)
+	var clock := RetroScreen.terminal(tl_row)
+	_time_label = RetroScreen.print_line(clock, "00:00", 30)
+	_time_label.autowrap_mode = TextServer.AUTOWRAP_OFF
 	_timeline.changed.connect(_on_time)
 	_timeline.grabbed.connect(func() -> void: _playing = false)
 	_timeline.set_value(cc.local_time)
 	if v.get("done", false):
-		var screen := UiKit.panel(Color(0.1, 0.14, 0.24), Color(0.3, 0.4, 0.6), 3)
-		root.add_child(screen)
-		var sv := UiKit.vbox(screen, 4)
-		UiKit.label("MATCH FOUND", 22, Color(0.45, 0.95, 0.55), sv)
-		UiKit.label(str(v.get("last", "")), 17, Color.WHITE, sv)
-		UiKit.label("Print the report to share it. Then try the evidence locker: someone else has the code.", 15, Color(0.8, 0.85, 0.95), sv)
+		var sv := RetroScreen.terminal(root)
+		RetroScreen.print_line(sv, "MATCH FOUND", 30)
+		RetroScreen.print_line(sv, str(v.get("last", "")), 23, Color(0.8, 1.0, 0.85))
+		RetroScreen.print_line(sv, "Print the report to share it. Then try the evidence locker: someone else has the code.", 21, RetroScreen.PHOSPHOR.darkened(0.15))
 		_lock_label = null
 		return
 	var act := UiKit.hbox(root, 12)
-	var mark := UiKit.button("Mark this frame", _on_mark, act)
+	var mark := RetroScreen.button("Mark this frame", _on_mark, act, true)
 	mark.custom_minimum_size = Vector2(200, 44)
 	_buttons.append(mark)
 	_status = UiKit.label(str(v.get("last", "")), 17, Color(0.45, 0.25, 0.2) if str(v.get("last", "")) != "" else UiKit.INK, act)
@@ -191,7 +193,7 @@ func _build() -> void:
 	_who_row.visible = false
 	UiKit.label("Who's in two places?", 18, UiKit.INK, _who_row)
 	for s: Dictionary in v["suspects"]:
-		var b := UiKit.button("%s\n(%s)" % [s["name"], s["look"]], func() -> void:
+		var b := RetroScreen.button("%s\n(%s)" % [s["name"], s["look"]], func() -> void:
 			Sfx.play_ui(get_tree(), "click")
 			_cctv().request_mark.rpc_id(1, _marked, str(s["id"])), _who_row)
 		b.custom_minimum_size = Vector2(270, 56)
@@ -264,7 +266,7 @@ func _build_pad() -> void:
 	UiKit.label("3-digit code. Someone else on the team has it.", 15, Color(0.3, 0.33, 0.4), root)
 	var screen := UiKit.panel(Color(0.08, 0.12, 0.1), Color(0.2, 0.3, 0.25), 3)
 	root.add_child(screen)
-	_pad_display = UiKit.label("OPEN" if _pad_view.get("unlocked", false) else "_ _ _", 34, Color(0.45, 1.0, 0.55), screen)
+	_pad_display = RetroScreen.print_line(screen, "OPEN" if _pad_view.get("unlocked", false) else "_ _ _", 48)
 	_pad_display.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var grid := GridContainer.new()
 	grid.columns = 3
@@ -352,5 +354,4 @@ class Timeline:
 			draw_string(font, Vector2(mx - 6, y + 38), "ABC"[i], HORIZONTAL_ALIGNMENT_LEFT, -1, 16, col)
 		draw_string(font, Vector2(16, size.y - 2), Cctv.clock(min_value), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(0.3, 0.33, 0.4))
 		draw_string(font, Vector2(size.x - 60, size.y - 2), Cctv.clock(max_value), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(0.3, 0.33, 0.4))
-		draw_circle(Vector2(_x(value), y), 11, Color(0.1, 0.12, 0.18))
-		draw_circle(Vector2(_x(value), y), 8, Color(0.92, 0.94, 1.0))
+		draw_style_box(RetroScreen.box(Color(0.97, 0.96, 0.93), RetroScreen.BLUE, 2, 3), Rect2(_x(value) - 7, y - 14, 14, 28))

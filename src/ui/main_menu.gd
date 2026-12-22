@@ -13,6 +13,7 @@ static var _args_used: bool = false
 
 
 func _ready() -> void:
+	Fonts.warm()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_load_profile()
 	_build_ui()

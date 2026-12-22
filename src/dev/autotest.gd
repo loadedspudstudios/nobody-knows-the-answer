@@ -21,6 +21,7 @@ var _ghost_r: Dictionary = {}
 var _p17: P17Test
 var _p18: P18Test
 var _layout: LayoutTest
+var _p29: P29Test
 var _p19: P19Test
 
 
@@ -41,6 +42,9 @@ func _ready() -> void:
 	_layout = LayoutTest.new()
 	_layout.name = "Layout"
 	add_child(_layout)
+	_p29 = P29Test.new()
+	_p29.name = "P29"
+	add_child(_p29)
 	_p19 = P19Test.new()
 	_p19.name = "P19"
 	add_child(_p19)
@@ -269,6 +273,7 @@ func _run_host_loop() -> void:
 	d._deadline_ms += 40000  # room for the Phase 5 checks (and a mid-case ghost)
 	await _host_distraction_checks(inv, d)
 	_host_checks.merge(await _p19.host_run(_phone_target()))
+	_host_checks.merge(await _p29.run())
 	if _expect_ghost:
 		await _host_ghost_checks(inv, d)
 	d._deadline_ms = Time.get_ticks_msec() + 1000
@@ -699,6 +704,7 @@ func _client_investigate() -> void:
 	_lr["minigames_only_my_roles"] = digs_ok
 	var dj := JSON.stringify(inv.digs)
 	_lr["minigames_sanitized"] = not (dj.contains("reply") or dj.contains("unlocks") or dj.contains("retry_s") or dj.contains("delay_s") or dj.contains("\"next\"") or dj.contains("\"requires\""))
+	_client_phase29()
 	_client_digs(inv, mine)
 	_client_board()
 	await _wait(0.6)
@@ -732,6 +738,10 @@ func _client_investigate() -> void:
 				_lr["lab_result_returned"] = inv.labs.get(e["id"], {}).get("state", "") == "done" and not str(inv.evidence.filter(func(x: Dictionary) -> bool: return x["id"] == e["id"])[0]["body"]).begins_with("Sample bagged")
 				_lr["lab_result_auto_printed"] = get_tree().get_nodes_in_group("sheets").any(func(n: Node) -> bool: return (n as Sheet).data.get("eid", "") == e["id"])
 				break
+
+
+func _client_phase29() -> void:
+	_lr.merge(await _p29.run())
 
 
 var _board_hashes: Dictionary = {}
@@ -907,6 +917,8 @@ func _screenshot(prefix: String, args: Dictionary) -> void:
 		await _p5_shots(prefix)
 	if args.has("p6_shots"):
 		await _p6_shots(prefix)
+	if args.has("p11_shots"):
+		await _p11_shots(prefix, p)
 	if args.has("p12_shots"):
 		await _p12_shots(prefix, p)
 	if args.has("p13_shots"):
@@ -923,6 +935,8 @@ func _screenshot(prefix: String, args: Dictionary) -> void:
 		await _p18.shots(prefix, _snap)
 	if args.has("layout_shots"):
 		await _layout.shots(prefix, _snap)
+	if args.has("p29_shots"):
+		await _p29.shots(prefix, _snap)
 	if args.has("p19_shots"):
 		await _p19.shots(prefix, _snap)
 	if args.has("perf_report"):
@@ -1832,6 +1846,7 @@ func _run_ghost() -> void:
 	r["ghost_board_empty"] = board.items.is_empty() and board.notes.is_empty() and board.strings.is_empty()
 	(scene.get_node("Voice") as VoiceChat).send_packet(PackedByteArray([6, 6, 6, 6, 6, 6, 6, 6]))
 	r.merge(await _p17.ghost_run())
+	r.merge(_p29.ghost_run())
 	var prop := scene.get_node("Props/Mug1") as Prop
 	p.global_position = prop.global_position * Vector3(1, 0, 1) + Vector3(0, 0.05, 1.0)
 	await _wait(0.5)
