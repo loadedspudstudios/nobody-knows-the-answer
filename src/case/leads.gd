@@ -352,6 +352,7 @@ func host_answer(peer: int, slip_id: String, evidence_id: String) -> bool:
 		reply = "printed '%s'" % e["title"]
 	_slips.erase(slip_id)
 	Activity.note(self, peer, "request_answered")
+	Activity.tally(self, peer, "answered")
 	Activity.note(self, int(s["from_peer"]), "request_answered")
 	if Net.players.has(int(s["from_peer"])):
 		_inv()._c_toast.rpc_id(int(s["from_peer"]), "%s answered your request slip (%s): %s." % [Net.display_name(peer), s["subject"], reply])

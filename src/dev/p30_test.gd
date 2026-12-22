@@ -16,7 +16,7 @@ func shots(prefix: String, snap: Callable) -> void:
 	get_tree().current_scene.add_child(line)
 	for i: int in 3:
 		var v := CharacterLook.instantiate()
-		CharacterLook.apply(v, {"hat": i, "outfit": [2, 1, 0][i], "accessory": i, "skin": i, "hair": i})
+		CharacterLook.apply(v, {"hat": i, "outfit": [2, 1, 0][i], "face": i, "neck": i, "pants": i, "shoes": i, "skin": i, "hair": i})
 		v.position = Vector3(1.6 + i * 1.1, 0, 3.4)
 		v.rotation.y = 0.2 - i * 0.2
 		line.add_child(v)

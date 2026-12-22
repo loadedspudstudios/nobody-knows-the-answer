@@ -527,13 +527,25 @@ From research section 7A and 7C and Dale & Dawson's customization praise. Gives 
 
 | ID | Task | Owner | Size |
 |---|---|---|---|
-| P21-01 | Case Archive records: every case (solved or failed) stores number, title, category, players and roles, time taken, score, the accusation made, a "worst mistake" line ("FAILED. Incorrectly accused the mayor's wife."), board snapshot, and a team photo taken on the results screen | C | M |
-| P21-02 | Read the wall: walk up to any Case Wall frame and open its record; an archive binder holds older cases when the wall is full; ties into the Records Archive room when it exists | C | S |
-| P21-03 | Player titles: the host computes per-case stats (prints, pins, strings, marks, digs, coffees, wrong accusations); titles like The Human Filing Cabinet, Timeline Terrorist, Chief of Misidentification are earned, shown as the reveal tagline and on the Case Wall, saved in each player's profile | C | M |
-| P21-04 | Cosmetic unlocks from agency reputation and titles; locked items show their unlock rule | C | S |
-| P21-05 | Wardrobe expansion (pulls from C4): pants, shoes, glasses, ties and lanyards; more items per category if Josh agrees (open question Q20); models in art list B06 | C+J | L |
-| P21-06 | Office growth, first 3 unlocks from C5 (kitchenette, bigger board panel, trophy shelf), visible next lobby | C+J | M |
+| P21-01 ✅ | Case Archive records: every case (solved or failed) stores number, title, category, players and roles, time taken, score, the accusation made, a "worst mistake" line ("FAILED. Incorrectly accused the mayor's wife."), board snapshot, and a team photo taken on the results screen | C | M |
+| P21-02 ✅ | Read the wall: walk up to any Case Wall frame and open its record; an archive binder holds older cases when the wall is full; ties into the Records Archive room when it exists | C | S |
+| P21-03 ✅ | Player titles: the host computes per-case stats (prints, pins, strings, marks, digs, coffees, wrong accusations); titles like The Human Filing Cabinet, Timeline Terrorist, Chief of Misidentification are earned, shown as the reveal tagline and on the Case Wall, saved in each player's profile | C | M |
+| P21-04 ✅ | Cosmetic unlocks from agency reputation and titles; locked items show their unlock rule | C | S |
+| P21-05 ✅ | Wardrobe expansion (pulls from C4): pants, shoes, glasses, ties and lanyards; more items per category if Josh agrees (open question Q20); models in art list B06 | C+J | L |
+| P21-06 ✅ | Office growth, first 3 unlocks from C5 (kitchenette, bigger board panel, trophy shelf), visible next lobby | C+J | M |
 | P21-07 | Playtest: 5 cases in one session, then look at the wall together | J | S |
+
+**How it was built (P21-01 to P21-06):**
+
+- A record is filed the moment a case ends (`Agency.record`, `src/case/case_records.gd`), solved or failed. Old `agency.json` files get record numbers and keep working; they just have no photo.
+- The results paper has two pages. Page one is the front page as before. [Space] turns to page two: the worst mistake as the headline, the team photo, titles handed out, and what they opened. Everyone picks one of three poses for the photo. A second [Space] goes back to the office.
+- The team photo is never sent. The record keeps what everyone wore and how they stood, and each machine takes the photo again (`TeamPhoto`).
+- Cases can be replayed, so the accusation and the board picture of an old case are **sealed** for anybody who wasn't on that team. The host decides this for each reader. The wall shows only the photo, titles, score and worst mistake.
+- The Case Wall shows the last five cases. The binder beside it, and a second one in the Records Archive, list the last 200. Both can be read between cases only.
+- 14 titles (`src/case/titles.gd`). A case gives a player at most one, and each title goes to one player per case, new ones first. The first case that earns somebody nothing makes them "Technically Present", so everyone has a title after one case. The newest one is worn straight away; the wardrobe changes it. Worn titles replace the role tagline in the reveal. Board marks were removed in Phase 29, so nothing counts them.
+- Clothes (`src/player/closet.gd`): 6 kinds with 6 choices each. The first three are always free; the rest need reputation (5 to 60) or a title. Your best agency counts, so clothes you unlocked come with you to a friend's office. The host checks every change.
+- Office growth (`src/office/office_growth.gd`): trophy shelf at 10 reputation (one cup per gold badge, up to 10), kitchenette at 20, bigger board at 35 (1.8 m more cork at the west end, "Loose ends"). Things only appear between cases.
+- Pictures: [archive](img/p21_archive.jpg), [clothes](img/p21_clothes.jpg), [models with their plans](img/p21_models.jpg). To take them: `-- --host --screenshot=/tmp/x --p21_shots`. Checks: `src/dev/p21_test.gd` inside the autotest.
 
 ## Phases 24 to 27: Role-based evidence (the identity of Nobody Knows)
 

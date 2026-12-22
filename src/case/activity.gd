@@ -45,6 +45,13 @@ static func note(n: Node, peer: int, kind: String) -> void:
 		a.host_action(peer, kind)
 
 
+static func tally(n: Node, peer: int, kind: String) -> void:
+	## P21-03: something that only counts towards a title. It is not work, so it never makes anyone look busy.
+	var a := of(n)
+	if a and n.multiplayer.is_server():
+		a.host_tally(peer, kind)
+
+
 static func report(n: Node, kind: String, on: bool) -> void:
 	## Client side: tell the host this player opened or closed a screen (telemetry only).
 	var a := of(n)
@@ -156,6 +163,26 @@ func host_action(peer: int, kind: String) -> void:
 	_close_gap(st, now)
 	st["last_ms"] = now
 	st["actions"][kind] = int(st["actions"].get(kind, 0)) + 1
+
+
+func host_tally(peer: int, kind: String) -> void:
+	if _running and _p.has(peer):
+		var t: Dictionary = _p[peer].get_or_add("tally", {})
+		t[kind] = int(t.get(kind, 0)) + 1
+
+
+## P21-03: peer -> {what: how often}, everything a title can count. Still there after the case has ended.
+func counts() -> Dictionary:
+	var out := {}
+	for peer: int in _p:
+		if _p[peer].get("left", false):
+			continue
+		var c: Dictionary = (_p[peer]["actions"] as Dictionary).duplicate()
+		c["work"] = _sum(c)
+		c.merge(_p[peer].get("tally", {}))
+		c["helped"] = int(c.get("assist", 0)) + int(c.get("answered", 0))
+		out[peer] = c
+	return out
 
 
 func host_focus(peer: int, kind: String, on: bool) -> void:

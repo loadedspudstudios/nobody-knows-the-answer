@@ -215,6 +215,7 @@ func _process(delta: float) -> void:
 		if now >= int(_brew_until[peer]):
 			_brew_until.erase(peer)
 			_c_caffeinated.rpc(peer, CAFFEINE_SECONDS * _brew_scale())
+			Activity.tally(self, peer, "coffee")
 	if drill_until_ms > 0 and now >= drill_until_ms:
 		_drill_check()
 	if Session.state != Session.State.INVESTIGATION or _total_s <= 0.0:

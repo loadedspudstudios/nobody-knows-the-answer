@@ -11,6 +11,9 @@ var _folder: CaseFile  # P29-02: the folder in the lobby, and the open case file
 var _briefing: CaseFile  # the same file, held at the side while everybody still walks around
 var _results: Newspaper
 var _wardrobe: WardrobeUI
+var _records: RecordUI  # P21-02
+var _team_page: TeamPage  # P21-01: the back of the results paper
+var _turn_ms: int = 0  # when the paper turns itself over
 var _reveal: RevealSequence
 var _modal: bool = false
 var _folder_case: String = ""
@@ -89,6 +92,15 @@ func _ready() -> void:
 	_wardrobe = WardrobeUI.new()
 	_wardrobe.closed.connect(func() -> void: _set_modal(false))
 	_root.add_child(_wardrobe)
+	_records = RecordUI.new()
+	_records.closed.connect(func() -> void: _set_modal(false))
+	_root.add_child(_records)
+	_team_page = TeamPage.new()
+	_team_page.visible = false
+	_team_page.posed.connect(func(i: int) -> void: _director().request_pose.rpc_id(1, i))
+	_root.add_child(_team_page)
+	UiKit.fit(_team_page, Newspaper.DESIGN, 0.96)
+	UiKit.backdrop(_team_page)
 	_reveal = RevealSequence.new()
 	_root.add_child(_reveal)
 
@@ -123,6 +135,7 @@ func _ready() -> void:
 	d.investigation_started.connect(_on_investigation)
 	d.results_shown.connect(_on_results)
 	d.returned_to_lobby.connect(_on_lobby)
+	d.pose_changed.connect(func(who: int, pose: int) -> void: _team_page.set_pose(who, pose, multiplayer.get_unique_id()))
 	d.clock_synced.connect(_on_clock)
 	d.case_file_synced.connect(func(b: Dictionary) -> void: _briefing_data = b)
 	d.resume_offered.connect(_on_resume_offer)
@@ -254,6 +267,13 @@ func open_wardrobe() -> void:
 	_wardrobe.open()
 
 
+func open_records(id: int) -> void:
+	if _modal:
+		return
+	_set_modal(true)
+	_records.open(id)
+
+
 # --- vote (P2-06) ------------------------------------------------------------------------
 
 var _last_votes: Dictionary = {}
@@ -266,6 +286,7 @@ func _on_vote_started(info: Dictionary) -> void:
 	close_folder()
 	_close_resume()
 	_wardrobe.close()
+	_records.close()
 	_timer_end_ms = Time.get_ticks_msec() + int(float(info["seconds"]) * 1000)
 	_timer_title = "VOTE"
 	_banner.visible = true
@@ -466,12 +487,32 @@ func _on_results(r: Dictionary) -> void:
 	close_folder()
 	_results.print_edition(r, get_tree().current_scene.get_node_or_null("InvestigationBoard") as InvestigationBoard)
 	_results.visible = true
+	_results.set_hint("[Space] Turn the page")
 	_results.spin_in()
+	_team_page.print_page(r, multiplayer.get_unique_id())
+	_turn_ms = Time.get_ticks_msec() + PAGE_ONE_MS
+
+
+const PAGE_ONE_MS: int = 18000
+
+
+## P21-01: over to the team photo. The mouse comes free to pick a pose; the number keys work too.
+func turn_page() -> void:
+	_turn_ms = 0
+	_results.visible = false
+	_team_page.visible = true
+	Sfx.play_ui(get_tree(), "paper", -6.0)
+	_set_modal(true)
 
 
 func _on_lobby() -> void:
 	close_folder()
 	_results.visible = false
+	_turn_ms = 0
+	_team_page.stop()
+	if _team_page.visible:
+		_team_page.visible = false
+		_set_modal(false)
 	_reader.visible = false
 	_final_banner.visible = false
 	_final_end_ms = 0
@@ -543,6 +584,8 @@ func toggle_reader_data(d: Dictionary) -> void:
 # --- per-frame + input ----------------------------------------------------------------------
 
 func _process(_delta: float) -> void:
+	if _turn_ms > 0 and Time.get_ticks_msec() > _turn_ms and _results.visible:
+		turn_page()
 	if _timer_end_ms > 0:
 		var left := maxi(0, _timer_end_ms - Time.get_ticks_msec()) / 1000
 		var paused := _director().clock_paused
@@ -585,6 +628,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			if event.is_action_pressed("pause_menu") and _modal:
 				close_folder()
 				_wardrobe.close()
+				_records.close()
 				get_viewport().set_input_as_handled()
 		Session.State.VOTE:
 			if event.is_action_pressed("vote_yes"):
@@ -604,5 +648,12 @@ func _unhandled_input(event: InputEvent) -> void:
 					show_toast("Look at the teammate you want to swap roles with.")
 		Session.State.RESULTS:
 			if event.is_action_pressed("skip"):
-				d.request_continue.rpc_id(1)
-				_results.set_hint("Waiting for the rest of the agency…")
+				if _results.visible:
+					turn_page()
+				elif _team_page.visible:
+					d.request_continue.rpc_id(1)
+					_team_page.set_hint("Waiting for the rest of the agency…")
+			elif _team_page.visible and event is InputEventKey and event.is_pressed():
+				var pick := (event as InputEventKey).physical_keycode - KEY_1
+				if pick >= 0 and pick < 3:
+					d.request_pose.rpc_id(1, pick)

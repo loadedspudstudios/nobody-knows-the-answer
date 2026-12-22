@@ -46,6 +46,7 @@ var _tokens: Dictionary = {}  # field -> {token: real id}
 var _final: Dictionary = {}  # {peer, picks, until_ms}
 var _rng := RandomNumberGenerator.new()
 var _on_submit: Callable
+var submitted_by: int = 0  # P21-01: who filed the accusation (0 = nobody did)
 var _digs_by_id: Dictionary = {}
 var _dig_host: Dictionary = {}  # dig_id -> {"used": {index: true}, "lock_ms": int, "done": bool, "solved": bool, "open": bool}
 var _unlocked: Dictionary = {}  # evidence_id -> true once a hidden item has been earned
@@ -78,6 +79,7 @@ func host_begin(case_data: Dictionary, roles: Dictionary, on_submit: Callable) -
 	_final = {}
 	printed_count = 0
 	submitted = false
+	submitted_by = 0
 	paper = {}
 	for r: String in Roles.ALL:
 		paper[r] = _director().paper_max()
@@ -534,6 +536,7 @@ func _submit(peer: int, picks: Dictionary) -> void:
 			if pair[0] == picks[field]:
 				chosen[field] = pair[1]
 	_c_final.rpc("done", Net.display_name(peer), 0.0)
+	submitted_by = peer
 	_on_submit.call(correct, chosen)
 
 

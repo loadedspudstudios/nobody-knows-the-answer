@@ -17,7 +17,7 @@ const MAX_PLAYERS: int = 4  # the slice supports 2-4
 const SPARE_CONNECTIONS: int = 4  # room to tell people "the office is full" instead of just not answering
 const MAX_NAME_LEN: int = 16
 const MAX_PASSWORD_LEN: int = 24
-const PROTOCOL: int = 21  # bump when old and new builds can't play together
+const PROTOCOL: int = 22  # bump when old and new builds can't play together
 const HOLD_SECONDS: float = 180.0  # P16-02: how long a dropped player's role is held for them
 const AUTH_TIMEOUT_S: float = 10.0
 const DROP_TIMEOUT_MS: int = 10000  # silence before a pulled cable counts as a drop (up to about 15 s on a slow line)
@@ -31,15 +31,18 @@ var port: int = DEFAULT_PORT
 var password: String = ""  # joining: what we say at the door; hosting: what others must say
 var last_reason: String = ""  # shown on the main menu after a session ends
 var lost_connection: bool = false  # the last session ended by itself, so the menu offers "Rejoin"
-## peer_id -> {"name": String, "color": int, "cosmetics": Dictionary, "tag": String (PlayerIdentity.tag)}
+## peer_id -> {"name": String, "color": int, "cosmetics": Dictionary, "tag": String (PlayerIdentity.tag),
+## P21-03/04: "titles": [ids they hold], "title": the one they wear, "rep": the best agency they have worked at}
 var players: Dictionary = {}
 ## Players who dropped mid-case: their old peer id -> {"name", "color", "cosmetics", "until_ms", "gone"}.
 ## "gone" = kicked or banned, so not coming back. The host's copy also has "pid", which never leaves the host.
 var away: Dictionary = {}
 var local_profile: Dictionary = {
 	"name": "Intern",
-	"cosmetics": {"hat": 0, "outfit": 0, "accessory": 0, "skin": 1, "hair": 1},
+	"cosmetics": Closet.DEFAULT.duplicate(),
+	"titles": [], "title": "", "rep": 0,  # P21-03/04
 }
+var office_rep: int = 0  # host: this agency's reputation, set by Director; it opens clothes for everyone working here
 
 # --- host only ---
 var locked: bool = false
@@ -83,7 +86,7 @@ func start() -> Error:
 		api.peer_authentication_failed.connect(_on_peer_auth_failed)
 	multiplayer.multiplayer_peer = peer
 	if mode == Mode.HOST:
-		_add_player(1, {"name": local_profile["name"], "cosmetics": local_profile["cosmetics"], "pid": my_pid()})
+		_add_player(1, _hello())
 	return OK
 
 
@@ -142,7 +145,8 @@ func away_left(peer_id: int) -> float:
 # --- the front door (P16-01, P16-05) -----------------------------------------------------------
 
 func _hello() -> Dictionary:
-	return {"v": PROTOCOL, "pid": my_pid(), "pw": password, "name": local_profile["name"], "cosmetics": local_profile["cosmetics"]}
+	return {"v": PROTOCOL, "pid": my_pid(), "pw": password, "name": local_profile["name"], "cosmetics": local_profile["cosmetics"],
+		"titles": local_profile["titles"], "title": local_profile["title"], "rep": local_profile["rep"]}
 
 
 func _on_peer_authenticating(id: int) -> void:
@@ -275,7 +279,7 @@ func host_hold_seat(pid: String, info: Dictionary) -> int:
 	## P16-04: a resumed case waits for this player. Returns the stand-in peer id that holds their role.
 	var id := _next_held
 	_next_held += 1
-	_hold(id, pid, {"name": _clean_name(str(info["name"])), "color": _free_color(int(info["color"])), "cosmetics": _clean_cosmetics(info["cosmetics"])})
+	_hold(id, pid, {"name": _clean_name(str(info["name"])), "color": _free_color(int(info["color"])), "cosmetics": Closet.clean(info["cosmetics"])})
 	return id
 
 
@@ -318,10 +322,13 @@ func _add_player(id: int, hello: Dictionary) -> void:
 		away.erase(old)
 	_pids[id] = pid
 	_known[pid] = true
+	var titles := Titles.clean(hello.get("titles", []))
+	var rep := clean_rep(hello.get("rep", 0))
 	players[id] = {
 		"name": _clean_name(str(hello.get("name", "Intern"))),
 		"color": _free_color(want),
-		"cosmetics": _clean_cosmetics(hello.get("cosmetics", {})),
+		"cosmetics": Closet.allowed(Closet.clean(hello.get("cosmetics", {})), maxi(rep, office_rep), titles),
+		"titles": titles, "title": str(hello.get("title", "")) if str(hello.get("title", "")) in titles else "", "rep": rep,
 		"tag": PlayerIdentity.tag(pid),
 	}
 	if old != 0:
@@ -346,12 +353,35 @@ static func _clean_name(n: String) -> String:
 	return n.substr(0, MAX_NAME_LEN)
 
 
-static func _clean_cosmetics(c: Variant) -> Dictionary:
-	var out := {"hat": 0, "outfit": 0, "accessory": 0, "skin": 1, "hair": 1}
-	if c is Dictionary:
-		for k: String in out:
-			out[k] = clampi(int((c as Dictionary).get(k, out[k])), 0, 2)  # Rule of Three
-	return out
+static func clean_rep(v: Variant) -> int:
+	return clampi(int(v), 0, 9999) if v is int or v is float else 0
+
+
+func host_dress(id: int, cosmetics: Dictionary, title: String) -> void:
+	## P21-04: only what this player has unlocked, here or in an agency they worked at before.
+	var p: Dictionary = players[id]
+	p["cosmetics"] = Closet.allowed(cosmetics, maxi(int(p["rep"]), office_rep), p["titles"])
+	p["title"] = title if title in p["titles"] else ""
+	_broadcast_roster()
+
+
+func host_reward(id: int, title: String) -> void:
+	## P21-03: a new title is worn straight away; it can be changed at the wardrobe.
+	var p: Dictionary = players[id]
+	p["rep"] = maxi(int(p["rep"]), office_rep)
+	if title != "" and not title in p["titles"]:
+		(p["titles"] as Array).append(title)
+		p["title"] = title
+
+
+func keep_reward(title: String, rep: int) -> void:
+	## The same on the player's own machine, saved in their profile so it follows them to the next agency.
+	if title != "" and not title in local_profile["titles"]:
+		(local_profile["titles"] as Array).append(title)
+		local_profile["title"] = title
+	local_profile["rep"] = maxi(int(local_profile["rep"]), rep)
+	if not OS.get_cmdline_user_args().has("--autotest"):
+		PlayerIdentity.save_profile(local_profile)
 
 
 # --- client side -----------------------------------------------------------

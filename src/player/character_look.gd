@@ -3,22 +3,8 @@ class_name CharacterLook
 ## Used by players, the wardrobe preview and the mugshot reveal so they always match.
 
 const SCENE_PATH: String = "res://assets/models/characters/CHAR_Base.glb"
-const HATS: Array[String] = ["COS_Hat_Fedora", "COS_Hat_Cap", ""]
-const OUTFITS: Array[String] = ["COS_Outfit_ShirtTie", "COS_Outfit_Hawaiian", "COS_Outfit_Trench"]
-const ACCESSORIES: Array[String] = ["COS_Acc_Glasses", "COS_Acc_Lanyard", "COS_Acc_Headset"]
 ## P19-04: the office characters' outfits, in the same glb. Never shown on a player.
 const NPC_OUTFITS: Array[String] = ["COS_NPC_Janitor", "COS_NPC_Receptionist", "COS_NPC_IT", "COS_NPC_Intern"]
-## Rule of Three labels shown in the wardrobe.
-const LABELS: Dictionary = {
-	"hat": ["Fedora", "Baseball cap", "No hat"],
-	"outfit": ["Shirt and terrible tie", "Hawaiian shirt", "Detective trench coat"],
-	"accessory": ["Oversized glasses", "Office lanyard", "Headset"],
-	"skin": ["Light", "Medium", "Dark"],
-	"hair": ["Black", "Brown", "Ginger"],
-}
-const CATEGORIES: Array[String] = ["hat", "outfit", "accessory", "skin", "hair"]
-
-
 ## P6-05 clips inside CHAR_Base.glb (keyed by art/scripts/characters/CHAR_Anims.py).
 const CLIPS: Array[String] = ["Idle", "Walk", "Run", "Sit", "Carry", "Pose_Thumbs", "Pose_Point", "Pose_Cheer"]
 const POSE_CLIPS: Array[String] = ["Pose_Thumbs", "Pose_Point", "Pose_Cheer"]
@@ -45,36 +31,41 @@ static func animator(visual: Node3D) -> AnimationPlayer:
 
 
 static func apply(visual: Node3D, c: Dictionary) -> void:
-	var show: Array[String] = [HATS[c.get("hat", 0)], OUTFITS[c.get("outfit", 0)], ACCESSORIES[c.get("accessory", 0)]]
-	for list: Array[String] in [HATS, OUTFITS, ACCESSORIES]:
-		for mesh_name: String in list:
-			if mesh_name.is_empty():
-				continue
-			var m := visual.find_child(mesh_name, true, false) as MeshInstance3D
-			if m:
-				m.visible = mesh_name in show
-	var body := visual.find_child("CHAR_Base", true, false) as MeshInstance3D
-	if body == null:
-		return
-	for i: int in body.mesh.get_surface_count():
-		var mat := body.mesh.surface_get_material(i)
+	var look := Closet.clean(c)
+	var worn: Array[String] = []
+	for cat: String in Closet.ITEMS:
+		worn.append(str(Closet.ITEMS[cat][int(look[cat])][1]))
+	_wear(visual, worn)
+	for m: MeshInstance3D in visual.find_children("*", "MeshInstance3D", true, false):
+		if m.visible:
+			_tint(m, int(look["skin"]), int(look["hair"]))
+
+
+## Shows exactly these clothes and hides every other piece in the glb.
+static func _wear(visual: Node3D, worn: Array[String]) -> void:
+	for m: MeshInstance3D in visual.find_children("COS_*", "MeshInstance3D", true, false):
+		m.visible = String(m.name) in worn
+
+
+## The body's skin and hair, and bare shins under a pair of shorts (P21-05).
+static func _tint(m: MeshInstance3D, skin: int, hair: int) -> void:
+	for i: int in m.mesh.get_surface_count():
+		var mat := m.mesh.surface_get_material(i)
 		var mname := mat.resource_name if mat else ""
 		if mname.begins_with("MAT_NKTA_Skin") or mname.begins_with("MAT_NKTA_Hair"):
 			var tint := StandardMaterial3D.new()
-			tint.albedo_color = Palette.SKIN[c.get("skin", 1)] if mname.begins_with("MAT_NKTA_Skin") else Palette.HAIR[c.get("hair", 1)]
+			tint.albedo_color = Palette.SKIN[skin] if mname.begins_with("MAT_NKTA_Skin") else Palette.HAIR[hair]
 			tint.roughness = 0.85
 			Toon.toonify(tint)
-			body.set_surface_override_material(i, tint)
+			m.set_surface_override_material(i, tint)
 
 
 ## P19-04: an office character: one outfit, plus any of the ordinary accessories.
 static func apply_npc(visual: Node3D, outfit: String, skin: int, hair: int, extras: Array[String]) -> void:
-	apply(visual, {"skin": skin, "hair": hair})
-	for list: Array[String] in [HATS, OUTFITS, ACCESSORIES, NPC_OUTFITS]:
-		for mesh_name: String in list:
-			var m := visual.find_child(mesh_name, true, false) as MeshInstance3D if mesh_name != "" else null
-			if m:
-				m.visible = mesh_name == outfit or mesh_name in extras
+	var worn: Array[String] = [outfit]
+	worn.append_array(extras)
+	_wear(visual, worn)
+	_tint(visual.find_child("CHAR_Base", true, false) as MeshInstance3D, skin, hair)
 
 
 static func bones(visual: Node3D) -> Dictionary:

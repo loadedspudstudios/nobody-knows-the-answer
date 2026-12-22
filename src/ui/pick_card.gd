@@ -69,7 +69,7 @@ func _feel() -> void:
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_DRAW and art:
-		art.modulate = Color(1, 1, 1, 0.45) if disabled else Color.WHITE
+		art.modulate = Color(1, 1, 1, 0.45) if disabled and art.lock == "" else Color.WHITE
 
 
 class Art:
@@ -79,6 +79,7 @@ class Art:
 	var lit: bool = false
 	var chosen: bool = false
 	var swatch: Color = Color.TRANSPARENT
+	var lock: String = ""  # P21-04: what it takes to open this one
 
 	func take_picture() -> void:
 		if DisplayServer.get_name() == "headless":
@@ -128,13 +129,25 @@ class Art:
 				room = room.grow_individual(-44, 0, 8, 0)
 			if number > 0:
 				room = room.grow_individual(-22, 0, -4, 0)
-			_words(big, Fonts.hand(), room, 40, INK, 5)
+			if lock != "":
+				_words(big, Fonts.hand(), room.grow_individual(-40, 0, 0, -room.size.y * 0.46), 36, Color(INK, 0.55), 1)
+				_padlock(Vector2(r.position.x + 34, r.position.y + r.size.y * 0.3))
+				var strip := Rect2(r.position + Vector2(8, r.size.y * 0.54), Vector2(r.size.x - 16, r.size.y * 0.40))
+				draw_style_box(RetroScreen.box(Color(INK, 0.86), INK, 0, 9), strip)
+				_words(lock, Fonts.hand(), strip.grow_individual(-10, -4, -10, -4), 25, Look.GOLD.lightened(0.25), 2)
+			else:
+				_words(big, Fonts.hand(), room, 40, INK, 5)
 		if number > 0:
 			draw_circle(Vector2(25, 26), 21, INK)
 			draw_circle(Vector2(25, 26), 17.5, Look.GOLD)
 			_words(str(number), Fonts.bold(), Rect2(8, 8, 34, 36), 28, INK, 1)
 		if lit or chosen:  # gold is your choice, pale blue is what you're pointing at
 			draw_style_box(RetroScreen.box(Color.TRANSPARENT, Look.LIT if lit else Look.GOLD, 6, 18), r.grow(4))
+
+	func _padlock(at: Vector2) -> void:
+		draw_arc(at + Vector2(0, -6), 9, PI, TAU, 16, INK, 5, true)
+		draw_style_box(RetroScreen.box(Look.GOLD, INK, 3, 5), Rect2(at + Vector2(-15, -7), Vector2(30, 24)))
+		draw_circle(at + Vector2(0, 4), 3.5, INK)
 
 	## Things with no model, drawn flat in a 200 x 150 space.
 	func _thing(area: Rect2) -> void:

@@ -363,7 +363,7 @@ func _process(delta: float) -> void:
 		return
 	var pan_in := Vector2(Input.get_axis("move_left", "move_right"), Input.get_axis("move_back", "move_forward")) if not _note_box.visible else Vector2.ZERO
 	if pan_in != Vector2.ZERO:
-		_pan = Vector2(clampf(_pan.x + pan_in.x * delta * 3.0, -PAN_X, PAN_X), clampf(_pan.y + pan_in.y * delta * 1.5, -PAN_Y, PAN_Y))
+		_pan = Vector2(clampf(_pan.x + pan_in.x * delta * 3.0, -PAN_X - InvestigationBoard.extra, PAN_X), clampf(_pan.y + pan_in.y * delta * 1.5, -PAN_Y, PAN_Y))
 		_update_camera()
 	var mouse := get_viewport().get_mouse_position()
 	_hover_point = _board_point(mouse)

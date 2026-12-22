@@ -984,6 +984,13 @@ func _build_archive() -> void:
 	plant.position = Vector3(5.72, 1.3, WIDTH / 2 - 0.32)
 	dressing.add_child(plant)
 	_static_prop("PROP_BoxCart", Vector3(1.6, 0, STACK_Z0 + 0.5), 0.25, Vector3(0.9, 1.0, 0.5))
+	# P21-02: a second copy of the agency's own case binder.
+	var stand := RecordSpot.make(Vector3(3.55, 0, WIDTH / 2 - 0.42), Vector3(0.66, 1.1, 0.46), -1)
+	stand.name = "ArchiveBinder"
+	(stand.get_child(0) as Node3D).position.y = 0.55
+	stand.add_child(Toon.model("PROP_ArchiveBinder", 0.006))
+	stand.rotation.y = PI
+	dressing.add_child(stand)
 	# "RECORD ARCHIVES" crest poster on the +Z wall by the door.
 	var crest := Toon.model("PROP_CrestPoster", 0.006)
 	crest.position = Vector3(1.0, 1.25, WIDTH / 2 - 0.03)

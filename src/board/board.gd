@@ -14,6 +14,7 @@ signal cursor_moved(peer: int)
 signal snapshot_ready(texture: Texture2D)
 
 const W: float = 10.0
+const EXTRA_BOTTOM: float = -0.6  # P21-06: the added piece hangs over the credenza, so it stops higher up
 const H: float = 2.2
 const DEPTH: float = 0.08
 const ITEM_SIZE: Vector2 = Vector2(0.56, 0.64)
@@ -38,6 +39,10 @@ const RULER_Y: float = -0.95
 const TACK_DOWN: float = 0.018  # the tack goes through the very top edge, clear of the words
 const HEADER_Y: float = 0.87  # pinned things stay below the zone names
 const REACH: float = 9.0  # how far from the board (beyond its half-width) a player may stand and still work on it
+
+## P21-06: how much cork the agency's reputation has added at the west end (0 = not yet). Set by OfficeGrowth on every
+## peer, only in the lobby.
+static var extra: float = 0.0
 
 # --- replicated state (same on every peer) ---
 ## P15-01: everything also carries "nm" (the submitter's name) and "c" (their cursor colour index), stored at
@@ -134,7 +139,9 @@ func ray_to_board(from: Vector3, dir: Vector3) -> Variant:
 
 
 static func clamp_to_board(p: Vector2) -> Vector2:
-	return Vector2(clampf(p.x, -W / 2 + ITEM_SIZE.x / 2, W / 2 - ITEM_SIZE.x / 2), clampf(p.y, -H / 2 + ITEM_SIZE.y / 2, HEADER_Y - ITEM_SIZE.y / 2))
+	var x := clampf(p.x, -W / 2 - extra + ITEM_SIZE.x / 2, W / 2 - ITEM_SIZE.x / 2)
+	var low := (EXTRA_BOTTOM if x < -W / 2 + ITEM_SIZE.x / 2 else -H / 2) + ITEM_SIZE.y / 2
+	return Vector2(x, clampf(p.y, low, HEADER_Y - ITEM_SIZE.y / 2))
 
 
 func item_size(iid: String) -> Vector2:
@@ -305,6 +312,8 @@ func host_pin(peer: int, sheet_name: String, p: Vector2) -> String:
 	sheet.queue_free()
 	Activity.note(self, peer, "pin")
 	var iid := _add_item(peer, d, p)
+	if (items[iid]["p"] as Vector2).x > TIMELINE_X:
+		Activity.tally(self, peer, "timeline")
 	_remember(peer, {"k": "pin", "iid": iid})
 	return iid
 
@@ -335,6 +344,8 @@ func host_move(peer: int, iid: String, p: Vector2, final: bool) -> bool:
 	if final:
 		_bcast(&"_c_move", [iid, it["p"], it["v"]])
 		Activity.note(self, peer, "arrange")
+		if (it["p"] as Vector2).x > TIMELINE_X and (drag["p"] as Vector2).x <= TIMELINE_X:
+			Activity.tally(self, peer, "timeline")
 		_drag_from.erase(peer)
 		_remember(peer, {"k": "move", "iid": iid, "from": drag["p"], "v": it["v"]})
 	else:
@@ -1231,7 +1242,7 @@ func take_snapshot() -> Texture2D:
 	if DisplayServer.get_name() == "headless":
 		return null
 	var vp := SubViewport.new()
-	vp.size = Vector2i(1000, 220)
+	vp.size = Vector2i(int((W + extra) * 100), 220)
 	vp.render_target_update_mode = SubViewport.UPDATE_ONCE
 	var cam := Camera3D.new()
 	cam.projection = Camera3D.PROJECTION_ORTHOGONAL
@@ -1239,7 +1250,7 @@ func take_snapshot() -> Texture2D:
 	cam.keep_aspect = Camera3D.KEEP_HEIGHT
 	vp.add_child(cam)
 	add_child(vp)
-	cam.global_transform = Transform3D(global_transform.basis, to_world(Vector2.ZERO, 3.0))
+	cam.global_transform = Transform3D(global_transform.basis, to_world(Vector2(-extra / 2, 0), 3.0))
 	cam.current = true
 	await RenderingServer.frame_post_draw
 	await RenderingServer.frame_post_draw
