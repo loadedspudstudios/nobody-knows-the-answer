@@ -500,14 +500,24 @@ From research R4 and both games' repetition complaints. Variety comes from **how
 
 | ID | Task | Owner | Size |
 |---|---|---|---|
-| P20-01 | Case `category` in schema and folder UI (category stamp): Murder (comedic), Missing person/pet, Theft, Corporate espionage, Blackmail, Heist, Cold case, Serial; tag cases 001 to 006; validator knows each category's required evidence mix | C | S |
-| P20-02 | Signature mechanic per category, first four: Missing (last-seen trail: order 3 sightings, pick where they went), Espionage (leak trace: 3 copies of a memo, find the tell-tale typo), Theft (getaway route: 1 of 3 exits checked against keycards and CCTV), Murder (time-of-death window: 1 of 3). Each plugs into the dig engine and unlock rules | C | L |
-| P20-03 | Per-run variation ("C6 lite"): each run re-rolls red herrings from a pool, the locker code, CCTV decoy order, suspect order and small suspect details; culprit fixed. The validator sweeps 50 seeds per case | C | M |
-| P20-04 | Cases 007 to 010, one per new mechanic (themes from C1) | C+J | L |
-| P20-05 | Case authoring kit: `tools/new_case.py` scaffold, template JSON + case sheet, authoring checklist in `docs/CASES_README.md`; target one new case per month after launch | C | M |
-| P20-06 | Special conditions, first 3 from the C1 library (one role muted, paper budget of 2, "the printer only prints in landscape"), shown on the folder | C | S |
-| P20-07 | Later categories (Blackmail, Heist, Cold case, Serial) designed on paper with their mechanics, for C1 | C | S |
+| P20-01 ✅ | Case `category` in schema and folder UI (category stamp): Murder (comedic), Missing person/pet, Theft, Corporate espionage, Blackmail, Heist, Cold case, Serial; tag cases 001 to 006; validator knows each category's required evidence mix | C | S |
+| P20-02 ✅ | Signature mechanic per category, first four: Missing (last-seen trail: order 3 sightings, pick where they went), Espionage (leak trace: 3 copies of a memo, find the tell-tale typo), Theft (getaway route: 1 of 3 exits checked against keycards and CCTV), Murder (time-of-death window: 1 of 3). Each plugs into the dig engine and unlock rules | C | L |
+| P20-03 ✅ | Per-run variation ("C6 lite"): each run re-rolls red herrings from a pool, the locker code, CCTV decoy order, suspect order and small suspect details; culprit fixed. The validator sweeps 50 seeds per case | C | M |
+| P20-04 ✅ | Cases 007 to 010, one per new mechanic (themes from C1) | C+J | L |
+| P20-05 ✅ | Case authoring kit: `tools/new_case.py` scaffold, template JSON + case sheet, authoring checklist in `docs/CASES_README.md`; target one new case per month after launch | C | M |
+| P20-06 ✅ | Special conditions, first 3 from the C1 library (one role muted, paper budget of 2, "the printer only prints in landscape"), shown on the folder | C | S |
+| P20-07 ✅ | Later categories (Blackmail, Heist, Cold case, Serial) designed on paper with their mechanics, for C1 | C | S |
 | P20-08 | Playtest: one case per new category, one replayed case | J | S |
+
+**How it was built (P20-01 to P20-07):**
+
+- New cases: 007 The Button Job (theft, a museum), 008 Twelve Minus One Penguins (missing, a zoo), 009 The Sauce Must Not Leave (espionage, food trucks), 010 Murder at the Talent Show (murder, a cruise ship). Themes and jokes are Claude's, for Josh to judge.
+- The special conditions sit on 008 (lost voice), 009 (paper shortage) and 010 (sideways printer). A lost voice never hits a solo player.
+- Each signature minigame lives on one role's computer, and the deciding fact always belongs to a teammate across the 2-player split.
+- The host deals each run from a seed (`src/case/case_variation.gd`). It remembers the last one per case, so a replay always has another false witness and another locker code. Clients never learn the seed.
+- `tools/case_variants.py` deals the same way for the validator; `tools/check_variants.py` fails if the two ever differ.
+- `python3 tools/new_case.py "Title" murder` starts a case. Drafts live in `data/case_drafts` and never load in the game.
+- The later categories are in docs/08_Later_Categories.md, with a suggested order: Blackmail, Heist, Cold case, Serial.
 
 ### Phase 21: Archive, titles and cosmetics
 

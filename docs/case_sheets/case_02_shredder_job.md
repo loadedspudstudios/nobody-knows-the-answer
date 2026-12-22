@@ -1,6 +1,6 @@
 # Case 002: The Shredder Job
 
-**Type:** Embezzlement · **Difficulty:** ★☆☆ · **Est.:** 12 min · **Timer:** 13:00 · **Special:** A suspect has an obvious motive and is lying about something else · **Unlock:** 0 rep
+**Category:** espionage · **Type:** Embezzlement · **Difficulty:** ★☆☆ · **Est.:** 12 min · **Timer:** 13:00 · **Special:** A suspect has an obvious motive and is lying about something else · **Unlock:** 0 rep
 
 ## Briefing (everyone sees this)
 
@@ -121,6 +121,9 @@ Papyrus & Sons Paper Co. is $48,000 short ahead of Friday's audit. Last night so
 
 - **[E07] Email: Linda to Doug (3 days ago)**  
   Doug, who is Gus Tavish? I can't find his HR file, his desk, or anyone who has met him. - Linda
+- **[E33] Audit memo: the office manager's copy** · 19:14 · *hidden until unlocked by D16#3*  
+  Audit memo, copy sent to Doug Pruitt. Opened 19:13, printed 19:14.  
+  Unsent reply in drafts: 'Gus Tavish can't make the audit. Gus is on holiday. Gus is allergic to audits.'
 
 **Bank and Purchase Records**
 
@@ -174,6 +177,12 @@ Papyrus & Sons Paper Co. is $48,000 short ahead of Friday's audit. Last night so
   - Elm Street post office: ""I keep delivering bank letters for a 'Gus Tavish' to the Pruitt house. Nobody named Gus lives there. There's a dog named Gus, though.""  
   - Rollin' Kitchens: ""Calling for Mr. Pruitt about the hot dog grill upgrade. Oh, wrong number? Tell him the relish dispenser is in.""  
   - Lucky Clover Casino: ""Lucky Clover. Theo? He's here right now. He just bet his tie.""  
+- **[D16] Leak trace: the audit memo** (leak, Phone and Email Logs)  
+  _Linda sent three copies, each with its own typo. One was printed beside the shredder. Ask Field what it says._  
+  Decided by: E14 "Firday" (Field Investigator)  
+  - Linda (locks 15s) [The audit is on Friday. Bring all your reciepts. The payroll binder stays on the shelf.]: "Linda's own copy. She checked it with a calculator."  
+  - Theo (locks 15s) [The audit is on Friday. Bring all your receipts. The payroll binder stays on the shlef.]: "Theo never opened it. He never opens anything."  
+  - Doug ✔ → E33 [The audit is on Firday. Bring all your receipts. The payroll binder stays on the shelf.]: "That's the one by the shredder. Print log and drafts attached."  
 
 
 ## Field Investigator (private)
@@ -196,7 +205,7 @@ Papyrus & Sons Paper Co. is $48,000 short ahead of Friday's audit. Last night so
 **Scene Photos**
 
 - **[E14] Scene photo: accounting office**  
-  Overflowing shredder, payroll binder rings empty on the floor, a green pen under the desk. A sticky note on the monitor: 'Lost and found is in the CCTV locker, code 582. STOP ASKING. - D.'
+  Overflowing shredder, payroll binder rings empty on the floor, a green pen under the desk. Beside the shredder, a printed memo: 'The audit is on Firday.' A sticky note on the monitor: 'Lost and found is in the CCTV locker, code 582. STOP ASKING. - D.'
 - **[E23] Enhanced: green pen under the desk** · *hidden until unlocked by D13#2*  
   ENHANCED. The green pen under the desk has a label-maker sticker: 'D. PRUITT - DO NOT TOUCH - THIS MEANS YOU, THEO'.
 
@@ -325,3 +334,10 @@ Doug Pruitt invented employee 'Gus Tavish', paid him $4,000 a month for a year i
 - Intelligence Analyst → Field Investigator: The Tavish account's address only matters once Field reads 14 Elm St = Pruitt residence.
 - Forensic Analyst → Field Investigator: Green ink on the approval plus the green pen in the scene photo.
 - Field Investigator → Intelligence Analyst: The CCTV evidence locker code is on Field's 'Scene photo: accounting office'; Intel can't open the locker without it.
+
+**Every replay is dealt again** (P20-03): locker code, Archive box, CCTV decoys, suspect order and minigame options, plus:
+
+- False witness, 1 of 3: Mr. Fenwick, guard next door; Marv, vending machine man ("IT WAS A COAT STAND"); Priya, bus driver ("WRONG EVENING")
+- "203" becomes one of: 203, 206, 209
+- "8812" becomes one of: 8812, 4471, 6093
+- "lucky dice keychain" becomes one of: lucky dice keychain, lucky rabbit foot, lucky poker chip

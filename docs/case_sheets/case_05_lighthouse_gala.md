@@ -1,6 +1,6 @@
 # Case 005: The Lighthouse Gala
 
-**Type:** Murder · **Difficulty:** ★★★ · **Est.:** 15 min · **Timer:** 16:00 · **Special:** Planted evidence: one clue was forged to frame a suspect · **Unlock:** 20 rep
+**Category:** murder · **Type:** Murder · **Difficulty:** ★★★ · **Est.:** 15 min · **Timer:** 16:00 · **Special:** Planted evidence: one clue was forged to frame a suspect · **Unlock:** 20 rep
 
 ## Briefing (everyone sees this)
 
@@ -86,6 +86,8 @@ Professor Edmund Shaw, maritime historian, was found dead at the bottom of the l
   A circular wound, 4 cm across, on the back of the head. Other injuries match a fall. A stair edge does not make a circle.
 - **[E20] Detail: brass flakes in the wound** · *hidden until unlocked by D6#1*  
   Tiny flakes of brass in the edge of the circular head wound. Stairs are made of stone.
+- **[E35] The professor's wristwatch** · 21:46 · *hidden until unlocked by D16#2*  
+  The missing minute hand turned up in his sleeve lining, bent at the 46. The watch stopped at 21:46, when he hit the stairs. By then only one key was inside the lighthouse.
 
 **Lab Request**
 
@@ -115,6 +117,15 @@ Professor Edmund Shaw, maritime historian, was found dead at the bottom of the l
   - Fibers (locks 45s): "Tweed. He was a historian. Of course it's tweed."  
   - Metal comparison ✔ → E21 after 45s: "Sample sent. The lab will print the result when it's back."  
   - Toxicology (locks 45s): "Champagne. No toxins. Lovely vintage, though."  
+- **[D16] Time of death: the last hour** (death_window, Evidence Exam)  
+  _Pick the window that fits all three. Ask Field when the shrimp came out._  
+  ONE DEGREE COOL (an hour, measured at 22:45)  
+  SMASHED (hour hand near ten, no minute hand)  
+  SHRIMP, BARELY CHEWED (minutes before he died)  
+  Decided by: E14 "shrimp came out at 21:35" (Field Investigator)  
+  - 21:10 to 21:30 (locks 15s): "Then whose shrimp is this? The kitchen hadn't served any."  
+  - 21:40 to 21:55 ✔ → E35: "Temperature, watch and shrimp all agree. Exam note added."  
+  - 22:00 to 22:15 (locks 15s): "Too warm for that. And he was found at 22:10, very much finished."  
 
 
 ## Intelligence Analyst (private)
@@ -186,7 +197,7 @@ Professor Edmund Shaw, maritime historian, was found dead at the bottom of the l
 - **[E13] Witness: Omar, gala bartender** · 21:28  
   That professor with the monocle went up the lighthouse around 9:30 looking twitchy. Came back down five minutes later looking even twitchier.
 - **[E14] Witness: gala guest**  
-  Vivian never left the dance floor. She did the worm at 9:45. Twice. Nobody could look away.
+  Vivian never left the dance floor. The shrimp came out at 21:35 and she danced through that too. She did the worm at 9:45. Twice. Nobody could look away.
 - **[E24] Witness follow-up: Omar, gala bartender** · 21:40 · *hidden until unlocked by D12#1*  
   After the professor came down, around 9:40, the director went up the staff corridor. She had a key ring the size of a donut. She came back without her shrimp.
 - **[E32] Witness: Captain Hal, retired keeper** · 21:40  
@@ -329,3 +340,10 @@ Shaw discovered the museum's famous Captain's Compass was a replica. Nadia had s
 - Forensic Analyst → Intelligence Analyst: Time of death (21:40 to 21:55) clears Felix (out at 21:33) and fits the director's key (21:41 to 21:52).
 - Intelligence Analyst → Field Investigator: Shaw's email about the replica compass only lands once Field points out the Captain's Compass display on the floor plan.
 - Field Investigator → Intelligence Analyst: The CCTV evidence locker code is on Field's 'Museum floor plan'; Intel can't open the locker without it.
+
+**Every replay is dealt again** (P20-03): locker code, Archive box, CCTV decoys, suspect order and minigame options, plus:
+
+- False witness, 1 of 3: Captain Hal, retired keeper; Sister Agnes, raffle seller ("WRONG DOOR"); Lord Pim, patron ("IT HAD A BLOWHOLE")
+- "F-12" becomes one of: F-12, F-19, F-27
+- "V-01" becomes one of: V-01, V-05, V-11
+- "pipe he never lights" becomes one of: pipe he never lights, cigar he never lights, candle he never lights

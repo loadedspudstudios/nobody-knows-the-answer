@@ -1,6 +1,6 @@
 # Case 001: The Purloined Prize Pumpkin
 
-**Type:** Theft · **Difficulty:** ★☆☆ · **Est.:** 10 min · **Timer:** 12:00 · **Special:** Tutorial case: every role has one obvious lead · **Unlock:** 0 rep
+**Category:** theft · **Type:** Theft · **Difficulty:** ★☆☆ · **Est.:** 10 min · **Timer:** 12:00 · **Special:** Tutorial case: every role has one obvious lead · **Unlock:** 0 rep
 
 ## Briefing (everyone sees this)
 
@@ -150,6 +150,9 @@ Big Bertha, a 1,100 lb Atlantic Giant pumpkin and favorite to win the Millbrook 
   The gates were locked at 22:00. Marty's pass spent 45 minutes inside a closed fair.
 - **[E26] CCTV: two Martys at 23:20** · 23:20 · *hidden until unlocked by cctv scrub*  
   At 23:20 Marty is standing at stall 7 on CAM 02 and wheeling a tarp-covered dolly out of the Produce Pavilion on CAM 03. The one at the stall hasn't moved in an hour: it's his life-size cardboard 'Pie-Oneer' standee. The real Marty is the one with the pumpkin.
+- **[E32] Route card: the food court gate** · 23:55 · *hidden until unlocked by D16#3*  
+  Pass V-07 OUT at 23:55, food court gate. The camera shows a man in an apron leaving with nothing but a grin.  
+  Eleven hundred pounds of pumpkin came in with nobody and left with nobody. Bertha never left the fairgrounds.
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
@@ -173,6 +176,12 @@ Big Bertha, a 1,100 lb Atlantic Giant pumpkin and favorite to win the Millbrook 
   - Pike residence: ""This is Darlene Pike. Gordon was home all night snoring through game show reruns. I have never been so bored in my life.""  
   - Unknown caller (food court payphone): ""Is this the pie place? I'd like to pre-order one Champion Pumpkin Pie. The flyer says 'made from a winner'.""  
   - Millbrook Fair Board: ""You've reached the Fair Board. We are devastated. Also somewhat embarrassed. Press 2 for the funnel cake hotline.""  
+- **[D16] Getaway route: the three gates** (getaway, Camera and Keycard Logs)  
+  _Which gate did the thief leave by? Ask Field which way the wheel tracks go._  
+  Decided by: E12 "toward the food court" (Field Investigator)  
+  - Livestock gate (locks 15s) [No pass after 22:00 · One goat. Smug.]: "Nobody came through here except the goat, and the goat has an alibi."  
+  - Main gate (locks 15s) [Badge 112 in, 22:04 · Green pickup stops 23:13, leaves]: "Gordon glared through the fence and went home. No tracks lead here."  
+  - Food court gate ✔ → E32 [Pass V-07 out, 23:55 · Apron. Empty hands.]: "Card, camera and wheel tracks agree. Route card filed."  
 
 
 ## Field Investigator (private)
@@ -322,3 +331,10 @@ Marty Bloom returned on his vendor pass at 23:10, wheeled Big Bertha on his pie 
 - Field Investigator → Forensic Analyst: The tarp sighting and wheel tracks point Forensic at the dolly.
 - Intelligence Analyst → Field Investigator: The banner purchase plus the food court map puts the pumpkin at stall 7.
 - Forensic Analyst → Intelligence Analyst: The CCTV evidence locker code is on Forensic's 'Dolly found behind the food court'; Intel can't open the locker without it.
+
+**Every replay is dealt again** (P20-03): locker code, Archive box, CCTV decoys, suspect order and minigame options, plus:
+
+- False witness, 1 of 3: Darla, funnel cake vendor; Trent, ring-toss operator ("SCARECROW No. 4"); Bev, petting zoo ("IT WAS THE RADIO")
+- "V-07" becomes one of: V-07, V-12, V-19
+- "112" becomes one of: 112, 118, 126
+- "nervous grin" becomes one of: nervous grin, nervous whistle, nervous hum

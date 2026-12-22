@@ -23,6 +23,7 @@ var _p18: P18Test
 var _layout: LayoutTest
 var _p29: P29Test
 var _p19: P19Test
+var _p20: P20Test
 
 
 func _ready() -> void:
@@ -48,6 +49,9 @@ func _ready() -> void:
 	_p19 = P19Test.new()
 	_p19.name = "P19"
 	add_child(_p19)
+	_p20 = P20Test.new()
+	_p20.name = "P20"
+	add_child(_p20)
 	if args.has("screenshot"):
 		_screenshot.call_deferred(str(args["screenshot"]), args)
 	active = args.has("autotest")
@@ -134,7 +138,7 @@ func _run_host_loop() -> void:
 	var d := _director()
 	var tie := Roles.assign([1, 2], {1: Roles.LEAD, 2: Roles.LEAD}, RandomNumberGenerator.new())
 	_host_checks["roles_tie_resolved"] = (Roles.LEAD in tie[1]) != (Roles.LEAD in tie[2])
-	_host_checks["host_has_catalog"] = d.catalog.size() == 6
+	_host_checks["host_has_catalog"] = d.catalog.size() == 10
 	_tell_clients_loop.rpc()
 	# P5-07: lobby fun. The printer prints silly cover pages (at most 4 lying around), the phone takes prank calls.
 	var dist := get_tree().current_scene.get_node("Distractions") as Distractions
@@ -274,6 +278,7 @@ func _run_host_loop() -> void:
 	await _host_distraction_checks(inv, d)
 	_host_checks.merge(await _p19.host_run(_phone_target()))
 	_host_checks.merge(await _p29.run())
+	_host_checks.merge(await _p20.host_run())
 	if _expect_ghost:
 		await _host_ghost_checks(inv, d)
 	d._deadline_ms = Time.get_ticks_msec() + 1000
@@ -521,7 +526,7 @@ func _tell_clients_loop() -> void:
 	var lane := Net.color_index(me)
 	var peers: Array = Net.players.keys()
 	peers.sort()
-	_lr["got_catalog"] = d.catalog.size() == 6
+	_lr["got_catalog"] = d.catalog.size() == 10
 	_lr["catalog_is_public_only"] = not JSON.stringify(d.catalog).contains("solution")
 	d.request_claim.rpc_id(1, [Roles.LEAD, Roles.FORENSIC, Roles.INTEL, Roles.FIELD][lane])
 	var voice := get_tree().current_scene.get_node("Voice") as VoiceChat
@@ -742,6 +747,7 @@ func _client_investigate() -> void:
 
 func _client_phase29() -> void:
 	_lr.merge(await _p29.run())
+	_lr.merge(_p20.run())
 
 
 var _board_hashes: Dictionary = {}
@@ -937,6 +943,8 @@ func _screenshot(prefix: String, args: Dictionary) -> void:
 		await _p29.desk_shots(prefix, _snap)
 	if args.has("board_shots"):
 		await _p29.board_shots(prefix, _snap)
+	if args.has("p20_shots"):
+		await _p20.shots(prefix, _snap)
 	if args.has("p19_shots"):
 		await _p19.shots(prefix, _snap)
 	if args.has("perf_report"):

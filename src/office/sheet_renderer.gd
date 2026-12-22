@@ -11,7 +11,7 @@ static func render(host: Node, d: Dictionary) -> Texture2D:
 		if not is_instance_valid(host) or not host.is_inside_tree():
 			return null
 	var vp := SubViewport.new()
-	vp.size = Sheet.TEX_SIZE
+	vp.size = Sheet.page_px(d)
 	vp.render_target_update_mode = SubViewport.UPDATE_ONCE
 	vp.transparent_bg = false
 	var root := build_page(d)
@@ -35,18 +35,20 @@ static func render(host: Node, d: Dictionary) -> Texture2D:
 
 ## The page layout as Controls; also used by the full-screen reader.
 static func build_page(d: Dictionary) -> Control:
+	var px := Sheet.page_px(d)
+	var wide: bool = d.get("wide", false)
 	var page := ColorRect.new()
 	page.color = PaperKit.PAPER
-	page.size = Vector2(Sheet.TEX_SIZE)
-	page.custom_minimum_size = Vector2(Sheet.TEX_SIZE)
+	page.size = Vector2(px)
+	page.custom_minimum_size = Vector2(px)
 	var box := VBoxContainer.new()
 	box.position = Vector2(28, 24)
-	box.size = Vector2(Sheet.TEX_SIZE.x - 56, Sheet.TEX_SIZE.y - 48)
+	box.size = Vector2(px.x - 56, px.y - 48)
 	box.add_theme_constant_override("separation", 10)
 	page.add_child(box)
 	# P29-02: typed on agency paper, with the picture taped on by hand.
 	var kind := str(d.get("kind", ""))
-	var width := Sheet.TEX_SIZE.x - 56.0
+	var width := px.x - 56.0
 	box.add_theme_constant_override("separation", 7)
 	var head := UiKit.hbox(box, 8)
 	PaperKit.write(str(d.get("role", "")).to_upper(), 15, head, true, Color(0.40, 0.37, 0.34))
@@ -61,28 +63,41 @@ static func build_page(d: Dictionary) -> Control:
 	var pic := EvidenceView.cached(str(d.get("model", "")))
 	if pic or kind in ["photo", "print", "mugshot", "map"]:
 		var slot := Control.new()
-		slot.custom_minimum_size = Vector2(width, 192)
-		box.add_child(slot)
-		PaperKit.photo(slot, Vector2(width / 2 - 122, 10), Vector2(244, 178), -1.6, pic, kind)
-		PaperKit.tape(slot, Vector2(width / 2 - 45, 0), 90, 3)
+		slot.custom_minimum_size = Vector2(250.0 if wide else width, 192)
+		if wide:  # the picture goes beside the words
+			var row := UiKit.hbox(box, 14)
+			row.add_child(slot)
+			box = VBoxContainer.new()
+			row.add_child(box)
+		else:
+			box.add_child(slot)
+		var mid := slot.custom_minimum_size.x / 2
+		PaperKit.photo(slot, Vector2(mid - 122, 10), Vector2(244, 178), -1.6, pic, kind)
+		PaperKit.tape(slot, Vector2(mid - 45, 0), 90, 3)
+		if wide:
+			width -= 264.0
 	if kind == "selfie":
 		box.add_child(_selfie(d))
 	var words := str(d.get("text", ""))
 	var hand := kind == "theory"
 	var pt := 28 if hand else 20
 	var room := 300.0 if pic or kind in ["photo", "print", "mugshot", "map"] else 440.0
+	if wide:
+		room = 235.0
 	var font := Fonts.hand() if hand else Fonts.typed()
 	while pt > 14 and font.get_multiline_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, width, pt).y > room - 40.0:
 		pt -= 1
 	var body := PaperKit.write(words, pt, box, not hand)
 	body.custom_minimum_size = Vector2(width, 0)
+	if wide and kind != "theory":
+		PaperKit.write("(the rest fell off the page)", 19, box, false, PaperKit.STAMP_RED).custom_minimum_size.x = width
 	if str(d.get("stamp", "")) != "":
 		var words_px := Fonts.typed().get_string_size(str(d["stamp"]), HORIZONTAL_ALIGNMENT_LEFT, -1, 24).x + 28.0
-		PaperKit.stamp(page, Vector2(maxf(8.0, Sheet.TEX_SIZE.x - words_px - 24.0), Sheet.TEX_SIZE.y - 92.0), str(d["stamp"]), -5)
+		PaperKit.stamp(page, Vector2(maxf(8.0, px.x - words_px - 24.0), px.y - 92.0), str(d["stamp"]), -5)
 	if str(d.get("pby", "")) != "":  # P15-01: the footer says who printed it
 		var foot := PaperKit.write("PRINTED BY %s" % str(d["pby"]).to_upper(), 14, page, true, Color(0.45, 0.42, 0.38))
 		foot.autowrap_mode = TextServer.AUTOWRAP_OFF
-		foot.position = Vector2(28, Sheet.TEX_SIZE.y - 32)
+		foot.position = Vector2(28, px.y - 32)
 	return page
 
 

@@ -1,0 +1,175 @@
+{
+  "case": {
+    "id": "case_00",
+    "number": "000",
+    "title": "TODO title",
+    "type": "TODO type",
+    "category": "",
+    "difficulty": 1,
+    "est_minutes": 13,
+    "timer_seconds": 840,
+    "special_condition": "none",
+    "unlock_reputation": 0,
+    "timeline": {"start": "19:00", "end": "23:30"},
+    "briefing": {
+      "summary": "TODO what happened, in 3 short funny sentences",
+      "victim": "TODO who or what",
+      "location": "TODO where",
+      "time_window": "TODO from when to when"
+    },
+    "suspects": [
+      {"id": "S1", "name": "TODO innocent 1", "mug": {"skin": 0, "hair": "bald", "hair_color": "brown", "hat": "cap", "face": "walrus", "glasses": "none", "top": "red"}, "occupation": "TODO job", "id_tag": "TODO card number", "look": "TODO three things you'd recognise, TODO-LOOK-A"},
+      {"id": "S2", "name": "TODO innocent 2", "mug": {"skin": 3, "hair": "bob", "hair_color": "black", "hat": "none", "face": "none", "glasses": "round", "top": "charcoal"}, "occupation": "TODO job", "id_tag": "TODO card number", "look": "TODO three things you'd recognise"},
+      {"id": "S3", "name": "TODO the culprit", "mug": {"skin": 1, "hair": "spiky", "hair_color": "red", "hat": "none", "face": "none", "glasses": "none", "top": "offwhite"}, "occupation": "TODO job", "id_tag": "TODO card number", "look": "TODO three things you'd recognise"}
+    ],
+    "methods": [
+      {"id": "M1", "label": "TODO the true method 1"},
+      {"id": "M2", "label": "TODO a false method 2"},
+      {"id": "M3", "label": "TODO a false method 3"}
+    ],
+    "motives": [
+      {"id": "W1", "label": "TODO the true motive 1"},
+      {"id": "W2", "label": "TODO a false motive 2"},
+      {"id": "W3", "label": "TODO a false motive 3"}
+    ],
+    "solution": {"who": "S3", "how": "M1", "why": "W1", "explanation": "TODO the whole story in 3 sentences, with times"},
+    "evidence": [
+      {"id": "E01", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "TODO title E01", "pin": {"piece": "quote", "big": "TODO BIG WORDS", "fact": "TODO one short fact"}, "body": "TODO innocent 1 tells a harmless lie (E05 catches it, E24 explains it)"},
+      {"id": "E02", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "TODO title E02", "pin": {"piece": "quote", "big": "TODO BIG WORDS", "fact": "TODO one short fact"}, "body": "TODO innocent 2, honest. Must also say: Records Archive, FINANCIAL, 8 Mar, box F-19"},
+      {"id": "E03", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "TODO title E03", "pin": {"piece": "quote", "big": "TODO BIG WORDS", "fact": "TODO one short fact"}, "body": "TODO the culprit's lie. KEY LINK who, with E04"},
+      {"id": "E04", "role": "intel", "tool": "access_logs", "kind": "log", "title": "TODO title E04", "pin": {"piece": "slip", "big": "TODO BIG WORDS", "fact": "TODO one short fact"}, "body": "TODO the culprit's keycard, proving the lie. KEY LINK who", "timestamp": "22:05"},
+      {"id": "E05", "role": "intel", "tool": "access_logs", "kind": "log", "title": "TODO title E05", "pin": {"piece": "slip", "big": "TODO BIG WORDS", "fact": "TODO one short fact"}, "body": "TODO a camera catches TODO-NAME-A (innocent 1) doing something silly", "timestamp": "21:20"},
+      {"id": "E06", "role": "intel", "tool": "comms_logs", "kind": "email", "title": "TODO title E06", "pin": {"piece": "slip", "big": "TODO BIG WORDS", "fact": "TODO one short fact"}, "body": "TODO a message that shows how it was done", "timestamp": "22:14"},
+      {"id": "E07", "role": "intel", "tool": "comms_logs", "kind": "post", "title": "TODO title E07", "pin": {"piece": "slip", "big": "TODO BIG WORDS", "fact": "TODO one short fact"}, "body": "TODO a dated log that proves where innocent 2 really was. TODO-FACT-A TODO-FACT-B", "timestamp": "22:00"},
+      {"id": "E08", "role": "intel", "tool": "money_records", "kind": "record", "title": "TODO title E08", "pin": {"piece": "news", "big": "TODO BIG WORDS", "fact": "TODO one short fact"}, "body": "TODO money that points at the motive. KEY LINK why, with E14"},
+      {"id": "E09", "role": "forensic", "tool": "print_compare", "kind": "print", "model": "PROP_EvPrintCard", "title": "TODO title E09", "pin": {"piece": "print", "big": "TODO BIG WORDS", "fact": "TODO one short fact"}, "matches": "S3", "body": "TODO the culprit's prints, somewhere they shouldn't be"},
+      {"id": "E10", "role": "forensic", "tool": "evidence_exam", "kind": "photo", "title": "TODO title E10", "pin": {"piece": "bag", "big": "TODO BIG WORDS", "fact": "TODO one short fact", "prop": "PROP_EvidenceBag"}, "body": "TODO the object used. KEY LINK how, with E13. Must also say: CCTV evidence locker, code 391"},
+      {"id": "E11", "role": "forensic", "tool": "lab_request", "kind": "lab", "model": "PROP_EvSample", "title": "TODO title E11", "pin": {"piece": "bag", "big": "TODO BIG WORDS", "fact": "TODO one short fact", "prop": "PROP_EvSample"}, "delay_s": 45, "body": "TODO the lab clears up what it is, or isn't"},
+      {"id": "E12", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "TODO title E12", "pin": {"piece": "quote", "big": "TODO BIG WORDS", "fact": "TODO one short fact"}, "body": "TODO a true, funny witness. TODO-FACT-A", "timestamp": "22:15"},
+      {"id": "E13", "role": "field", "tool": "scene_photos", "kind": "photo", "title": "TODO title E13", "pin": {"piece": "photo", "big": "TODO BIG WORDS", "fact": "TODO one short fact", "prop": "PROP_EvidenceBag"}, "body": "TODO a photo that matches the object. KEY LINK how, with E10. TODO-FACT-A"},
+      {"id": "E14", "role": "field", "tool": "location_map", "kind": "map", "title": "TODO title E14", "pin": {"piece": "map", "big": "TODO BIG WORDS", "fact": "TODO one short fact"}, "body": "TODO the map shows a place that explains the motive. KEY LINK why"},
+      {"id": "E15", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "TODO title E15", "pin": {"piece": "quote", "big": "TODO BIG WORDS", "fact": "TODO one short fact"}, "hidden": true, "body": "TODO the culprit cracks in an interview"},
+      {"id": "E16", "role": "intel", "tool": "money_records", "kind": "record", "title": "TODO title E16", "pin": {"piece": "news", "big": "TODO BIG WORDS", "fact": "TODO one short fact"}, "hidden": true, "body": "TODO what the warrant finds"},
+      {"id": "E17", "role": "forensic", "tool": "print_compare", "kind": "print", "model": "PROP_EvPrintCard", "title": "TODO title E17", "pin": {"piece": "print", "big": "TODO BIG WORDS", "fact": "TODO one short fact"}, "hidden": true, "matches": "S3", "body": "TODO a second print, for the culprit"},
+      {"id": "E18", "role": "forensic", "tool": "evidence_exam", "kind": "photo", "title": "TODO title E18", "pin": {"piece": "bag", "big": "TODO BIG WORDS", "fact": "TODO one short fact", "prop": "PROP_EvidenceBag"}, "hidden": true, "body": "TODO a tiny detail on the object"},
+      {"id": "E19", "role": "forensic", "tool": "lab_request", "kind": "record", "model": "PROP_EvSample", "title": "TODO title E19", "pin": {"piece": "bag", "big": "TODO BIG WORDS", "fact": "TODO one short fact", "prop": "PROP_EvSample"}, "hidden": true, "body": "TODO lab: a trace that fits the culprit's job"},
+      {"id": "E20", "role": "intel", "tool": "access_logs", "kind": "match", "title": "TODO title E20", "pin": {"piece": "slip", "big": "TODO BIG WORDS", "fact": "TODO one short fact"}, "hidden": true, "body": "TODO MATCH card: keycard and message line up", "timestamp": "22:14"},
+      {"id": "E21", "role": "intel", "tool": "money_records", "kind": "record", "title": "TODO title E21", "pin": {"piece": "news", "big": "TODO BIG WORDS", "fact": "TODO one short fact"}, "hidden": true, "body": "TODO the end of the money trail"},
+      {"id": "E22", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "TODO title E22", "pin": {"piece": "quote", "big": "TODO BIG WORDS", "fact": "TODO one short fact"}, "hidden": true, "body": "TODO the true witness remembers the culprit", "timestamp": "22:31"},
+      {"id": "E23", "role": "field", "tool": "scene_photos", "kind": "photo", "title": "TODO title E23", "pin": {"piece": "photo", "big": "TODO BIG WORDS", "fact": "TODO one short fact", "prop": "PROP_EvidenceBag"}, "hidden": true, "body": "TODO enhanced photo: part of the culprit, at the time", "timestamp": "22:13"},
+      {"id": "E24", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "TODO title E24", "pin": {"piece": "quote", "big": "TODO BIG WORDS", "fact": "TODO one short fact"}, "hidden": true, "body": "TODO innocent 1 admits the silly thing"},
+      {"id": "E25", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "TODO title E25", "pin": {"piece": "quote", "big": "TODO BIG WORDS", "fact": "TODO one short fact"}, "hidden": true, "body": "TODO innocent 2 admits something small"},
+      {"id": "E26", "role": "forensic", "tool": "lab_request", "kind": "record", "model": "PROP_EvSample", "title": "TODO title E26", "pin": {"piece": "bag", "big": "TODO BIG WORDS", "fact": "TODO one short fact", "prop": "PROP_EvSample"}, "hidden": true, "body": "TODO lab sequence: the last forensic proof"},
+      {"id": "E27", "role": "intel", "tool": "access_logs", "kind": "record", "title": "TODO title E27", "pin": {"piece": "photo", "big": "TODO BIG WORDS", "fact": "TODO one short fact", "prop": "PROP_EvidenceBag"}, "hidden": true, "body": "TODO the culprit in two places at once, and what the fake one really was", "timestamp": "22:14"},
+      {"id": "E28", "role": "intel", "tool": "money_records", "kind": "record", "title": "TODO title E28", "pin": {"piece": "bag", "big": "TODO BIG WORDS", "fact": "TODO one short fact", "prop": "PROP_EvidenceBag"}, "hidden": true, "body": "TODO what was in the locker"},
+      {"id": "E29", "role": "intel", "tool": "money_records", "kind": "record", "title": "TODO title E29", "pin": {"piece": "news", "big": "TODO BIG WORDS", "fact": "TODO one short fact"}, "hidden": true, "body": "TODO what was in the Archive box"},
+      {"id": "E30", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "TODO title E30", "pin": {"piece": "quote", "big": "TODO BIG WORDS", "fact": "TODO one short fact"}, "body": "TODO the false witness puts innocent 2 at the scene", "timestamp": "22:20"},
+      {"id": "E31", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "TODO title E31", "pin": {"piece": "quote", "big": "TODO BIG WORDS", "fact": "TODO one short fact"}, "hidden": true, "body": "TODO the false witness saw or heard something silly instead"},
+      {"id": "E32", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "TODO title E32", "pin": {"piece": "quote", "big": "TODO BIG WORDS", "fact": "TODO one short fact"}, "hidden": true, "body": "TODO somebody clears an innocent, in a sealed statement", "timestamp": "21:30"}
+    ],
+    "contradictions": [
+      {"a": "E03", "b": "E04", "kind": "lie", "note": "TODO why these two don't fit"},
+      {"a": "E01", "b": "E05", "kind": "red_herring", "note": "TODO why these two don't fit"},
+      {"a": "E10", "b": "E13", "kind": "linked_fact", "note": "TODO why these two don't fit"}
+    ],
+    "key_links": [
+      {"a": "E03", "b": "E04", "type": "contradicts", "answers": "who"},
+      {"a": "E13", "b": "E10", "type": "linked", "answers": "how"},
+      {"a": "E08", "b": "E14", "type": "supports", "answers": "why"}
+    ],
+    "handoffs": [
+      {"from": "field", "to": "intel", "clue": "TODO what one role has and the other needs"},
+      {"from": "intel", "to": "lead", "clue": "TODO what one role has and the other needs"},
+      {"from": "intel", "to": "field", "clue": "TODO what one role has and the other needs"},
+      {"from": "lead", "to": "intel", "clue": "TODO what one role has and the other needs"},
+      {"from": "forensic", "to": "intel", "clue": "TODO what one role has and the other needs"}
+    ],
+    "phone_tips": ["TODO a helpful call", "TODO a silly call"],
+    "visitor": {"role": "field", "unlocks": "E32", "at": 0.4},
+    "digs": [
+      {"id": "D1", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "TODO interview the culprit", "prompt": "TODO one line", "options": [{"label": "TODO choice A (right)", "reply": "TODO reply", "unlocks": "E15"}, {"label": "TODO choice B", "reply": "TODO reply", "retry_s": 20}, {"label": "TODO choice C", "reply": "TODO reply"}]},
+      {"id": "D2", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "TODO interview innocent 1", "prompt": "TODO one line", "options": [{"label": "TODO choice A", "reply": "TODO reply", "retry_s": 20}, {"label": "TODO choice B", "reply": "TODO reply"}, {"label": "TODO choice C", "reply": "TODO reply"}]},
+      {"id": "D3", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "TODO interview innocent 2", "prompt": "TODO one line", "options": [{"label": "TODO choice A", "reply": "TODO reply"}, {"label": "TODO choice B", "reply": "TODO reply", "retry_s": 20}, {"label": "TODO choice C", "reply": "TODO reply"}]},
+      {"id": "D4", "role": "lead", "tool": "suspect_files", "action": "warrant", "single": true, "title": "TODO three places to search, one warrant", "prompt": "TODO one line", "options": [{"label": "TODO choice A", "reply": "TODO reply"}, {"label": "TODO choice B (right)", "reply": "TODO reply", "unlocks": "E16", "delay_s": 30}, {"label": "TODO choice C", "reply": "TODO reply"}]},
+      {"id": "D5", "role": "forensic", "tool": "print_compare", "action": "lift", "model": "PROP_EvPrintCard", "title": "TODO three lifts, one clean", "prompt": "TODO one line", "options": [{"label": "TODO choice A (right)", "reply": "TODO reply", "unlocks": "E17"}, {"label": "TODO choice B", "reply": "TODO reply", "retry_s": 15}, {"label": "TODO choice C", "reply": "TODO reply"}]},
+      {"id": "D6", "role": "forensic", "tool": "evidence_exam", "action": "hotspot", "title": "TODO three spots on the object", "prompt": "TODO one line", "options": [{"label": "TODO choice A (right)", "reply": "TODO reply", "pos": [0.78, 0.3], "unlocks": "E18"}, {"label": "TODO choice B", "reply": "TODO reply", "pos": [0.35, 0.5], "retry_s": 10}, {"label": "TODO choice C", "reply": "TODO reply", "pos": [0.55, 0.78]}]},
+      {"id": "D7", "role": "forensic", "tool": "lab_request", "action": "labtest", "model": "PROP_EvSample", "title": "TODO three lab tests, one right", "prompt": "TODO one line", "options": [{"label": "TODO choice A", "reply": "TODO reply", "retry_s": 45}, {"label": "TODO choice B (right)", "reply": "TODO reply", "unlocks": "E19", "delay_s": 45}, {"label": "TODO choice C", "reply": "TODO reply", "retry_s": 45}]},
+      {"id": "D8", "role": "intel", "tool": "access_logs", "action": "crossref", "title": "TODO three pairs of log entries, one match", "prompt": "TODO one line", "options": [{"label": "TODO choice A", "reply": "TODO reply", "retry_s": 15}, {"label": "TODO choice B", "reply": "TODO reply"}, {"label": "TODO choice C (right)", "reply": "TODO reply", "unlocks": "E20", "print": true}]},
+      {"id": "D9", "role": "intel", "tool": "money_records", "action": "money", "title": "TODO follow the money, hop 1", "prompt": "TODO one line", "options": [{"label": "TODO choice A", "reply": "TODO reply", "retry_s": 15}, {"label": "TODO choice B (right)", "reply": "TODO reply", "next": true}, {"label": "TODO choice C", "reply": "TODO reply"}]},
+      {"id": "D10", "role": "intel", "tool": "money_records", "action": "money", "requires": "D9", "title": "TODO follow the money, hop 2", "prompt": "TODO one line", "options": [{"label": "TODO choice A (right)", "reply": "TODO reply", "unlocks": "E21"}, {"label": "TODO choice B", "reply": "TODO reply", "retry_s": 10}, {"label": "TODO choice C", "reply": "TODO reply"}]},
+      {"id": "D11", "role": "intel", "tool": "comms_logs", "action": "phone", "repeat": true, "title": "TODO three numbers to dial, all jokes with a hint", "prompt": "TODO one line", "options": [{"label": "TODO choice A", "reply": "TODO reply"}, {"label": "TODO choice B", "reply": "TODO reply"}, {"label": "TODO choice C", "reply": "TODO reply"}]},
+      {"id": "D12", "role": "field", "tool": "witness_statements", "action": "reinterview", "title": "TODO ask the true witness again", "prompt": "TODO one line", "options": [{"label": "TODO choice A", "reply": "TODO reply", "retry_s": 20}, {"label": "TODO choice B (right)", "reply": "TODO reply", "unlocks": "E22"}, {"label": "TODO choice C", "reply": "TODO reply"}]},
+      {"id": "D13", "role": "field", "tool": "scene_photos", "action": "enhance", "title": "TODO three regions of the photo", "prompt": "TODO one line", "options": [{"label": "TODO choice A", "reply": "TODO reply", "pos": [0.18, 0.65], "retry_s": 10}, {"label": "TODO choice B", "reply": "TODO reply", "pos": [0.8, 0.35]}, {"label": "TODO choice C (right)", "reply": "TODO reply", "pos": [0.5, 0.32], "unlocks": "E23"}]},
+      {"id": "D14", "role": "field", "tool": "location_map", "action": "travel", "repeat": true, "title": "TODO three walks, with minutes", "prompt": "TODO one line", "options": [{"label": "TODO choice A", "reply": "TODO reply"}, {"label": "TODO choice B", "reply": "TODO reply"}, {"label": "TODO choice C", "reply": "TODO reply"}]},
+      {"id": "D15", "role": "field", "tool": "witness_statements", "action": "reinterview", "title": "TODO ask the false witness again: the right question is why they got it wrong", "prompt": "TODO one line", "options": [{"label": "TODO choice A", "reply": "TODO reply", "retry_s": 20}, {"label": "TODO choice B", "reply": "TODO reply", "retry_s": 20}, {"label": "TODO choice C (right)", "reply": "TODO reply", "unlocks": "E31"}]}
+    ],
+    "two_views": [
+      {"id": "V1", "event": "TODO the question both sides answer?", "a": "E01", "b": "E05", "true": "b", "explains": "E24", "note": "TODO who is right, and why"},
+      {"id": "V2", "event": "TODO the question both sides answer?", "a": "E30", "b": "E07", "true": "b", "explains": "E31", "note": "TODO who is right, and why"}
+    ],
+    "witness_tells": [
+      {"witness": "E30", "tell": "E31", "dig": "D15", "kind": "mistaken_identity", "note": "TODO what the witness really saw"}
+    ],
+    "verifies": {
+      "E30": {"role": "field", "tool": "witness_statements", "text": "TODO which tool to check"},
+      "E07": {"role": "intel", "tool": "comms_logs", "text": "TODO which tool to check"},
+      "E01": {"role": "intel", "tool": "access_logs", "text": "TODO which tool to check"},
+      "E05": {"role": "lead", "tool": "suspect_files", "text": "TODO which tool to check"}
+    },
+    "rooms": ["interrogation", "forensics", "cctv", "archive"],
+    "interrogation": {
+      "questions": [["TODO question 1A", "TODO question 1B", "TODO question 1C"], ["TODO question 2A", "TODO question 2B", "TODO question 2C"], ["TODO question 3A", "TODO question 3B", "TODO question 3C"]],
+      "suspects": {"S1": {"crack": "E24", "crack_line": "TODO what innocent 1 blurts out", "rounds": [{"sore": 0, "tell": "TODO what the watcher behind the glass sees", "lie": "TODO answer to the sore question", "calm": "TODO answer to the other two"}, {"sore": 1, "tell": "TODO what the watcher behind the glass sees", "lie": "TODO answer to the sore question", "calm": "TODO answer to the other two"}, {"sore": 2, "tell": "TODO what the watcher behind the glass sees", "lie": "TODO answer to the sore question", "calm": "TODO answer to the other two"}]}, "S2": {"crack": "E25", "crack_line": "TODO what innocent 2 blurts out", "rounds": [{"sore": 1, "tell": "TODO what the watcher behind the glass sees", "lie": "TODO answer to the sore question", "calm": "TODO answer to the other two"}, {"sore": 2, "tell": "TODO what the watcher behind the glass sees", "lie": "TODO answer to the sore question", "calm": "TODO answer to the other two"}, {"sore": 1, "tell": "TODO what the watcher behind the glass sees", "lie": "TODO answer to the sore question", "calm": "TODO answer to the other two"}]}, "S3": {"crack": "E15", "crack_line": "TODO what the culprit blurts out", "rounds": [{"sore": 0, "tell": "TODO what the watcher behind the glass sees", "lie": "TODO answer to the sore question", "calm": "TODO answer to the other two"}, {"sore": 0, "tell": "TODO what the watcher behind the glass sees", "lie": "TODO answer to the sore question", "calm": "TODO answer to the other two"}, {"sore": 0, "tell": "TODO what the watcher behind the glass sees", "lie": "TODO answer to the sore question", "calm": "TODO answer to the other two"}]}}
+    },
+    "forensics_lab": {
+      "sample": "TODO the sample",
+      "microscope": {"prompt": "TODO what it looks like", "options": ["TODO match A (right)", "TODO B", "TODO C"], "answer": 0},
+      "uv": {"prompt": "TODO what to look for", "spots": [{"label": "TODO stain A", "pos": [0.2, 0.3]}, {"label": "TODO stain B", "pos": [0.72, 0.6]}, {"label": "TODO stain C", "pos": [0.42, 0.8]}], "answer": 1},
+      "reagents": {"prompt": "TODO a riddle for the order (dye 3rd, buffer 2nd, developer 1st)", "options": ["Dye", "Buffer", "Developer"], "order": [2, 1, 0]},
+      "readout": "TODO TWO, WORDS",
+      "unlocks": "E26"
+    },
+    "cctv": {
+      "window": ["21:50", "22:40"],
+      "cast": {"S1": {"look": "TODO how to spot them", "color": "red", "hat": "cap"}, "S2": {"look": "TODO how to spot them", "color": "charcoal", "hat": "glasses"}, "S3": {"look": "TODO how to spot them", "color": "offwhite", "hat": "none"}, "X1": {"look": "TODO how to spot them", "color": "mustard", "hat": "cap"}},
+      "feeds": [
+        {"cam": "CAM 01", "place": "TODO place", "scene": "room", "tracks": [{"who": "S3", "from": "22:06", "to": "22:30", "path": [[0.85, 0.85], [0.5, 0.55], [0.5, 0.55]]}]},
+        {"cam": "CAM 02", "place": "TODO place", "scene": "stalls", "tracks": [{"who": "S1", "from": "21:50", "to": "22:35", "path": [[0.15, 0.7], [0.15, 0.7]]}, {"who": "X1", "from": "22:16", "to": "22:26", "path": [[0.9, 0.85], [0.4, 0.75]]}]},
+        {"cam": "CAM 03", "place": "TODO place", "scene": "street", "tracks": [{"who": "S3", "from": "22:03", "to": "22:18", "path": [[0.4, 0.6], [0.4, 0.6]]}, {"who": "X1", "from": "21:50", "to": "22:02", "path": [[0.2, 0.85], [0.8, 0.85]]}, {"who": "X1", "from": "22:30", "to": "22:40", "path": [[0.8, 0.85], [0.3, 0.85]]}]}
+      ],
+      "marks": ["21:56", "22:14", "22:32"],
+      "answer": {"mark": 1, "who": "S3"},
+      "unlocks": "E27",
+      "locker": {"code": "391", "clue": "E10", "unlocks": "E28"}
+    },
+    "archive": {"aisle": "financial", "date": "8 Mar", "box": "F-19", "boxes": ["F-14", "F-19", "F-23"], "clue": "E02", "unlocks": "E29"},
+    "vary": {
+      "details": [
+        {"find": "TODO-NAME-A", "pool": ["TODO-NAME-A", "TODO-NAME-B", "TODO-NAME-C"]},
+        {"find": "TODO-LOOK-A", "pool": ["TODO-LOOK-A", "TODO-LOOK-B", "TODO-LOOK-C"]}
+      ],
+      "herrings": [
+        {"witness": {"title": "TODO false witness 2", "pin": {"piece": "quote", "big": "TODO BIG WORDS", "fact": "TODO one short fact"}, "body": "TODO false witness 2 puts innocent 2 at the scene", "timestamp": "22:10"}, "tell": {"title": "TODO false witness 2, again", "pin": {"piece": "quote", "big": "TODO BIG WORDS", "fact": "TODO one short fact"}, "body": "TODO what they really saw or heard"}, "dig": {"title": "TODO ask false witness 2 again", "prompt": "TODO one line", "options": [{"label": "TODO choice A", "reply": "TODO reply", "retry_s": 20}, {"label": "TODO choice B (right)", "reply": "TODO reply", "tells": true}, {"label": "TODO choice C", "reply": "TODO reply", "retry_s": 20}]}, "view": {"event": "TODO the question both sides answer?", "note": "TODO who is right, and why"}, "kind": "mistaken_identity", "note": "TODO what they really saw", "verify": "TODO ask false witness 2 again"},
+        {"witness": {"title": "TODO false witness 3", "pin": {"piece": "quote", "big": "TODO BIG WORDS", "fact": "TODO one short fact"}, "body": "TODO false witness 3 puts innocent 2 at the scene", "timestamp": "22:20"}, "tell": {"title": "TODO false witness 3, again", "pin": {"piece": "quote", "big": "TODO BIG WORDS", "fact": "TODO one short fact"}, "body": "TODO what they really saw or heard"}, "dig": {"title": "TODO ask false witness 3 again", "prompt": "TODO one line", "options": [{"label": "TODO choice A", "reply": "TODO reply", "retry_s": 20}, {"label": "TODO choice B (right)", "reply": "TODO reply", "tells": true}, {"label": "TODO choice C", "reply": "TODO reply", "retry_s": 20}]}, "view": {"event": "TODO the question both sides answer?", "note": "TODO who is right, and why"}, "kind": "mistaken_identity", "note": "TODO what they really saw", "verify": "TODO ask false witness 3 again"}
+      ]
+    }
+  },
+  "signatures": {
+    "murder": {
+      "evidence": {"id": "E33", "role": "forensic", "tool": "evidence_exam", "kind": "photo", "title": "TODO title E33", "pin": {"piece": "bag", "big": "TODO BIG WORDS", "fact": "TODO one short fact", "prop": "PROP_EvidenceBag"}, "hidden": true, "body": "TODO what the signature minigame proves"},
+      "dig": {"id": "D16", "role": "forensic", "tool": "evidence_exam", "action": "death_window", "title": "TODO time of death", "prompt": "TODO tell Forensic to ask Field for the deciding fact", "needs": [{"eid": "E12", "text": "TODO-FACT-A"}], "model": "PROP_EvSample", "clues": [{"icon": "temp", "big": "TODO BODY TEMPERATURE", "fact": "TODO one short fact"}, {"icon": "watch", "big": "TODO THE WATCH", "fact": "TODO one short fact"}, {"icon": "meal", "big": "TODO THE LAST MEAL", "fact": "TODO one short fact"}], "options": [{"label": "TODO A", "reply": "TODO reply", "from": "21:00", "to": "21:15", "retry_s": 15}, {"label": "TODO B (right)", "reply": "TODO reply", "from": "22:05", "to": "22:20", "unlocks": "E33"}, {"label": "TODO C", "reply": "TODO reply", "from": "23:00", "to": "23:15", "retry_s": 15}]}
+    },
+    "missing": {
+      "evidence": {"id": "E33", "role": "field", "tool": "location_map", "kind": "map", "title": "TODO title E33", "pin": {"piece": "map", "big": "TODO BIG WORDS", "fact": "TODO one short fact"}, "hidden": true, "body": "TODO what the signature minigame proves"},
+      "dig": {"id": "D16", "role": "field", "tool": "location_map", "action": "trail", "title": "TODO last seen trail", "prompt": "TODO tell Field to ask Intel for the times", "needs": [{"eid": "E07", "text": "TODO-FACT-A"}, {"eid": "E07", "text": "TODO-FACT-B"}], "stops": [{"label": "TODO place 1", "pos": [0.18, 0.26]}, {"label": "TODO place 2", "pos": [0.44, 0.6]}, {"label": "TODO place 3", "pos": [0.66, 0.34]}], "order": [1, 0, 2], "options": [{"label": "TODO A (right)", "reply": "TODO reply", "pos": [0.86, 0.8], "unlocks": "E33"}, {"label": "TODO B", "reply": "TODO reply", "pos": [0.16, 0.84], "retry_s": 15}, {"label": "TODO C", "reply": "TODO reply", "pos": [0.88, 0.12], "retry_s": 15}]}
+    },
+    "theft": {
+      "evidence": {"id": "E33", "role": "intel", "tool": "access_logs", "kind": "log", "title": "TODO title E33", "pin": {"piece": "slip", "big": "TODO BIG WORDS", "fact": "TODO one short fact"}, "hidden": true, "body": "TODO what the signature minigame proves"},
+      "dig": {"id": "D16", "role": "intel", "tool": "access_logs", "action": "getaway", "title": "TODO getaway route", "prompt": "TODO tell Intel to ask Field which way the tracks go", "needs": [{"eid": "E13", "text": "TODO-FACT-A"}], "options": [{"label": "TODO A", "reply": "TODO reply", "card": "TODO what the keycards say", "cam": "TODO what the camera shows", "retry_s": 15}, {"label": "TODO B (right)", "reply": "TODO reply", "card": "TODO what the keycards say", "cam": "TODO what the camera shows", "unlocks": "E33"}, {"label": "TODO C", "reply": "TODO reply", "card": "TODO what the keycards say", "cam": "TODO what the camera shows", "retry_s": 15}]}
+    },
+    "espionage": {
+      "evidence": {"id": "E33", "role": "intel", "tool": "comms_logs", "kind": "email", "title": "TODO title E33", "pin": {"piece": "slip", "big": "TODO BIG WORDS", "fact": "TODO one short fact"}, "hidden": true, "body": "TODO what the signature minigame proves"},
+      "dig": {"id": "D16", "role": "intel", "tool": "comms_logs", "action": "leak", "title": "TODO leak trace", "prompt": "TODO tell Intel to ask Field what the leaked copy says", "needs": [{"eid": "E13", "text": "TODO-FACT-A"}], "options": [{"label": "TODO A", "reply": "TODO reply", "copy": "TODO copy A of the memo, with its own typo", "retry_s": 15}, {"label": "TODO B", "reply": "TODO reply", "copy": "TODO copy B of the memo, with its own typo", "retry_s": 15}, {"label": "TODO C (right)", "reply": "TODO reply", "copy": "TODO copy C of the memo, with its own typo", "unlocks": "E33"}]}
+    }
+  }
+}

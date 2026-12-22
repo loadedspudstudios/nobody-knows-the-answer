@@ -1,0 +1,344 @@
+# Case 010: Murder at the Talent Show
+
+**Category:** murder · **Type:** Murder · **Difficulty:** ★★★ · **Est.:** 15 min · **Timer:** 15:00 · **Special:** The printer only prints sideways · **Unlock:** 20 rep
+
+## Briefing (everyone sees this)
+
+Ventriloquist Monty Sparkle was found under a sandbag on the stage of the cruise ship Princess Barbara, during the talent show. His dummy, Mr. Chips, is not talking. The audience clapped for ten minutes. They thought it was the act.
+
+- **Victim:** Monty Sparkle, 58, ventriloquist
+- **Location:** The Barnacle Theatre, cruise ship Princess Barbara
+- **Time window:** Interval 21:30. Monty found 22:05.
+
+### Suspects (free pre-printed mugshots)
+
+| | Name | Occupation | ID | Look |
+|---|---|---|---|---|
+| S1 | Gloria Vane | Cruise director and host of the show | Master card 01 | Gold jacket, microphone voice, smile that never moves |
+| S2 | Duke Fontaine | Lounge singer, seven-time winner | Crew card 07 | Navy tuxedo, slippers, hair like a wet seal |
+| S3 | Dr. Ingrid Holm | Ship's doctor and amateur magician | Crew card 22 | White coat, playing cards falling out of both sleeves |
+
+### Accusation options (each column is a separate pick; order is shuffled)
+
+| Who | How | Why |
+|---|---|---|
+| Dr. Ingrid Holm | Poisoned his throat spray | Revenge for a stolen magic act |
+| Duke Fontaine | Rigged the trapdoor under his stool | To win the Golden Anchor |
+| Gloria Vane | Dropped a sandbag from the fly loft | To hide that the show was fixed for bets |
+
+## Lead Investigator (private)
+
+**Suspect Files**
+
+- **[E01] Statement: Gloria Vane**  
+  Darling, I host. I was at the curtain for the whole interval, smiling. I haven't been up in the fly loft since 1998. There are spiders. The votes are counted fairly, by me, alone, in a cupboard.
+- **[E02] Statement: Duke Fontaine**  
+  I was in my cabin for the interval, resting the instrument. I mean my throat. I have won the Golden Anchor seven years running. I've never asked how. It would be rude to ask how.
+- **[E03] Statement: Dr. Ingrid Holm**  
+  Monty took my rabbit trick in 2009. I was over it by 2010. Mostly. In the interval I treated a passenger in the ship's hospital. It took eighteen minutes. The trombone was very far in.
+- **[E15] Interview: Gloria Vane (cracked)** · *hidden until unlocked by D1#1, interview S1*  
+  He was going to stop the SHOW! Do you know how many people come to see Duke win? They've got BADGES! I only cut a rope! Gravity did the rest! Gravity! Somebody interview gravity!
+- **[E24] Interview: Duke Fontaine (rattled)** · *hidden until unlocked by interview S2*  
+  All RIGHT. I was in the hot tub. In my jacket. Singers aren't meant to have chlorine, it's in my contract. I sang to a duck. It was the best audience I've had all week.
+- **[E25] Interview: Dr. Holm (rattled)** · *hidden until unlocked by interview S3*  
+  I won last year. By forty votes. I saw the slips, and then I heard her say 'Duke'. I said nothing. I did a very sad card trick about it. Nobody understood it.
+
+**Theory Cards** and **Accusation Form** are tools, not evidence.
+
+**Minigames** (one pick at a time; ✔ unlocks hidden evidence)
+
+- **[D1] Interview: Gloria Vane** (interview, Suspect Files)  
+  _Gloria is smiling. She was smiling when you came in._  
+  - How many votes did Duke get? ✔ → E15: "Two hundred and... why do you ask, darling?"  
+  - Can you stop smiling? (locks 20s): "No. It was a very expensive smile."  
+  - Who chose the ham?: "A committee. Of me."  
+- **[D2] Interview: Duke Fontaine** (interview, Suspect Files)  
+  _Duke's hair is dripping on the table._  
+  - Why is your hair wet? (locks 20s): "It's a look. It's called 'Dockside'."  
+  - How do you keep winning?: "People love me. I've never met them, but the numbers are huge."  
+  - Did you like Monty?: "I liked the dummy. The dummy was honest."  
+- **[D3] Interview: Dr. Ingrid Holm** (interview, Suspect Files)  
+  _Dr. Holm asks you to pick a card._  
+  - What time did he die?: "I took his temperature at twenty past ten. Half a degree down. I leave clocks to clock people."  
+  - Is this your card? (locks 20s): "No. It's never the card."  
+  - Where's the rabbit now?: "Retired. He has a balcony."  
+- **[D4] Warrant request (the Captain signs one)** (warrant, Suspect Files)  
+  _The Captain will sign exactly one warrant tonight. The records go to Intel._  
+  - Duke's slippers: "Granted. They're damp. That's all they are."  
+  - Gloria's cabin safe ✔ → E16 after 30s: "Warrant granted. The books reach Intel in about 30 seconds."  
+  - The rabbit's balcony: "Denied. He's a resident."  
+
+
+## Forensic Analyst (private)
+
+**Print Compare**
+
+- **[E09] Prints on the fly loft cleat**  
+  A cleat is the hook a stage rope ties to. Number 4 has one fresh handprint, with gold glitter in it. Compare against the 3 suspect print cards.
+  *Print Compare answer (shown to Forensic only after they pick): matches Gloria Vane.*
+- **[E17] Clean lift: the scissors** · *hidden until unlocked by D5#3*  
+  The big gold scissors for cutting ribbons at ceremonies. One clean thumb on the handle, and rope fluff on the blade. Compare against the 3 suspect print cards.
+  *Print Compare answer (shown to Forensic only after they pick): matches Gloria Vane.*
+
+**Evidence Exam**
+
+- **[E10] Sandbag 4 and its rope end**  
+  The rope end is flat and neat. Ropes that break look like a mop. This one looks like cheese. The bag is stencilled 'STAGE PROPERTY. Lost and found: CCTV evidence locker, code 853.'
+- **[E18] Detail: gold in the cut** · *hidden until unlocked by D6#2*  
+  Tiny flecks of gold paint are pressed into the cut. Whatever sliced this rope was gold all over. Nobody paints a real knife gold.
+- **[E33] Time of death: 21:45** · 21:45 · *hidden until unlocked by D16#2*  
+  Monty's watch stopped at 22:45, but he was found at 22:05. He never put it back, so take off an hour: 21:45. The cheese puff and the temperature agree. So does the thud.
+
+**Lab Request**
+
+- **[E11] Lab: Monty's throat spray** · lab result arrives after 45s  
+  Honey, lemon and a little gin. Not poison. The dummy has his own bottle. It's just gin.
+- **[E19] Lab result: glitter on the rope** · *hidden until unlocked by D7#1*  
+  Stage-grade gold glitter. It sheds. The lab has it now. Everybody in the lab has it. It matches one jacket on the whole ship.
+- **[E26] Lab sequence: rope fibres** · *hidden until unlocked by forensics lab*  
+  Fibres crushed from both sides: scissors, not a knife. Brass polish and gold paint in the cut. Same scissors that opened the ship's new buffet on Tuesday.
+
+**Minigames** (one pick at a time; ✔ unlocks hidden evidence)
+
+- **[D5] Lift the print: the gold scissors** (lift, Print Compare)  
+  _Dust the handle, then pick the best of three lifts._  
+  - Lift 1: a blob of buffet (locks 15s): "Prawn cocktail. Tuesday's."  
+  - Lift 2: a ribbon: "It's just a ribbon."  
+  - Lift 3: a clean thumb ✔ → E17: "Clean lift! It's in Print Compare now."  
+- **[D6] Examine: sandbag 4** (hotspot, Evidence Exam)  
+  _Click the spot that matters._  
+  - The sand (locks 10s): "It's sand."  
+  - The cut end of the rope ✔ → E18: "Something is shining in there. Detail note added."  
+  - The stencil: "'4'. Somebody added a smiley face."  
+- **[D7] Lab test: sparkles on the rope** (labtest, Lab Request)  
+  _Pick one test. The wrong test wastes the lab's 45 seconds._  
+  - Glitter analysis ✔ → E19 after 45s: "Sample sent. The lab will print the result when it's back."  
+  - Sea salt (locks 45s): "It's a ship. Everything is sea salt."  
+  - Poison (locks 45s): "It's rope. The lab is worried about you."  
+- **[D16] Time of death: Monty's last interval** (death_window, Evidence Exam)  
+  _Pick the window that fits all three. Ask Field about Monty's watch._  
+  HALF A DEGREE COOL (half an hour, measured at 22:20)  
+  STOPPED AT 22:45 (but he was found at 22:05?)  
+  INTERVAL CHEESE PUFF (served from 21:30, half eaten)  
+  Decided by: E12 "never put his watch back" (Field Investigator)  
+  - 20:45 to 21:00 (locks 15s): "He was on stage, drinking water while the dummy sang. Very much alive."  
+  - 21:40 to 21:50 ✔ → E33: "Temperature, watch and cheese puff all agree. Exam note added."  
+  - 22:40 to 22:50 (locks 15s): "He was found at 22:05. He can't die after that. It's a rule."  
+
+
+## Intelligence Analyst (private)
+
+**Phone and Email Logs**
+
+- **[E06] Texts: Monty and Gloria** · 21:02  
+  Monty 21:02: 'I found the vote box. Duke got 12. You read out 212.' Gloria: 'Lovely to hear from you darling.' Monty: 'I'm telling the Captain after the interval.' Gloria: a smiley with no eyes.
+- **[E07] Ship's hospital call log** · 21:40  
+  21:38 call from cabin 412: 'trombone, stuck'. 21:40 Dr. Holm answers and starts. She stays on the line with the bridge until 21:58. Cause: 'a bet'. Result: 'a loud pop'.
+
+**Bank and Purchase Records**
+
+- **[E08] The Princess Barbara side bets**  
+  A little gold book: bets on the talent show, $18,000 tonight, all paid if Duke wins. Banker: 'G.V.' A note on the last page: 'Last year's trouble: Records Archive, WITNESS STATEMENTS, 19 Sep, box W-26.'
+- **[E16] Warrant: Gloria's cabin safe** · *hidden until unlocked by D4#2*  
+  Seven little gold books, one a year. Every year the bets are on Duke, and every year the bank is 'G.V.' The total would buy a small boat. There's a brochure for a small boat.
+- **[E21] Payout list for tonight** · *hidden until unlocked by D10#2*  
+  Tonight's winners, with the money already in envelopes. The show started at 20:30. The Golden Anchor has 'DUKE' engraved on it, eight times. Eight.
+- **[E28] Locker: the real vote count** · *hidden until unlocked by cctv locker*  
+  Bagged in the CCTV evidence locker (stage lost and found): Monty's own tally. 'Monty 231, Dr. Holm 88, Duke 12.' On the back: 'Tell the Captain. Bring biscuits.'
+
+**Camera and Keycard Logs**
+
+- **[E04] Fly loft door log** · 21:39  
+  21:12 Crew card 15 (stagehand) OUT  
+  21:39 Master card 01 IN  
+  21:48 Master card 01 OUT  
+  No other cards all evening.
+- **[E05] Deck 9 hot tub camera** · 21:34  
+  21:34 a man in a navy tuxedo jacket and swimming trunks gets into the hot tub. He sings to a rubber duck. 22:00 he gets out, looks at the clock and runs.
+- **[E20] MATCH: loft card and the thud** · 21:45 · *hidden until unlocked by D8#3*  
+  Master card 01 in the fly loft 21:39 to 21:48.  
+  The theatre sound desk recorded a thud at 21:45.  
+  Nobody else was up there.
+- **[E27] CCTV: two Glorias at 21:45** · 21:45 · *hidden until unlocked by cctv scrub*  
+  At 21:45 Gloria is smiling at the curtain on CAM 01 and up in the fly loft on CAM 02. The one at the curtain is a life-size cardboard Gloria saying 'WIN A HAM'. It smiles more naturally.
+
+**Minigames** (one pick at a time; ✔ unlocks hidden evidence)
+
+- **[D8] Cross-reference two logs** (crossref, Camera and Keycard Logs)  
+  _Pick a pair of entries. If they line up, the station prints a MATCH card for the board._  
+  - Crew card 15 OUT 21:12 + ladder swept: "They line up: that's Barnaby, being tidy."  
+  - Hot tub 21:34 + card 01 IN 21:39 (locks 15s): "No match. The tub is on the roof and Duke stays in it."  
+  - Card 01 IN 21:39 + thud on the sound desk 21:45 ✔ → E20: "MATCH! Printing a timeline card."  
+- **[D9] Follow the money: $18,000 (hop 1)** (money, Bank and Purchase Records)  
+  _That's a lot of money for a talent show. Follow it._  
+  - The bank of 'G.V.' ✔ → next hop: "It leads to a cupboard behind the curtain. Keep going."  
+  - Duke's slipper fund (locks 15s): "Four dollars. And a button."  
+  - The ham: "The ham is paid for. It's a good ham."  
+- **[D10] Follow the money: the bank of 'G.V.' (hop 2)** (money, Bank and Purchase Records) · opens after D9 is solved  
+  _The bank is a biscuit tin with three layers._  
+  - Top layer (locks 10s): "Shortbread."  
+  - Middle layer ✔ → E21: "Envelopes. With names on. And tonight's date."  
+  - Bottom layer: "More shortbread. Older."  
+- **[D11] Phone trace: numbers from the logs** (phone, Phone and Email Logs)  
+  _Dial a number. You can call each one._  
+  - Cabin 412: ""I'm fine. The trombone's fine. Dr. Holm was marvellous. Please don't call again.""  
+  - The engraver on deck 5: ""'DUKE', yes, she ordered it on Monday. I said what if someone else wins? She laughed for ages.""  
+  - The bridge: ""Princess Barbara. We changed the clocks at noon. Back one hour. It's all anyone rings about.""  
+
+
+## Field Investigator (private)
+
+**Witness Statements**
+
+- **[E12] Witness: Barnaby, stagehand** · 21:30  
+  I tied sandbag 4 myself at half past nine, double knot, gave it a swing. It can't come down unless you cut it. Poor Monty. Clocks went back an hour at noon and he never put his watch back. Never did. Always early for lunch.
+- **[E22] Witness follow-up: Barnaby** · *hidden until unlocked by D12#1*  
+  I swept that ladder at twelve minutes past nine. When I went back up after, it was gold. Every rung. I've been sneezing sparkles. That jacket's a safety hazard.
+- **[E29] Archive: last year's complaint** · *hidden until unlocked by archive*  
+  Statement of the Amazing Keith, juggler, filed 19 Sep: 'I counted. Duke got nine. She read out two hundred and nine. I told Gloria. Next day I was juggling on a different ship. A cargo ship.'
+- **[E30] Witness: Mrs. Applegate, 80** · 21:44  
+  I saw that doctor by the stage ladder at sixteen minutes to ten. White coat, hands in her pockets, up to no good. I said good evening and she ignored me.
+- **[E31] Witness follow-up: Mrs. Applegate** · *hidden until unlocked by D15#3*  
+  I went back to give her a piece of my mind. It's a bathrobe, dear. White. On a hook. I've left it a note anyway.
+- **[E32] Sealed statement: cabin 412** · 21:40 · *hidden until unlocked by visitor at the front desk*  
+  I'd like my name left out of this. Dr. Holm was with me from twenty to ten until two minutes to. She never let go of the trombone. She counted down from three and pulled on two.
+
+**Scene Photos**
+
+- **[E13] Backstage photo: the vote cupboard**  
+  A cupboard behind the curtain. A shoebox of vote slips, two hundred of them saying 'DUKE' in the same gold pen. A mop. A framed photo of Gloria.
+- **[E23] Enhanced: up in the ropes** · 21:44 · *hidden until unlocked by D13#2*  
+  ENHANCED. High above the curtain, between two sandbags: a gold elbow, a gold cuff and a very large pair of scissors. The prompt desk clock says 21:44.
+
+**Location Map**
+
+- **[E14] Deck plan: the Barnacle Theatre**  
+  A ladder behind the curtain goes to the fly loft. One minute up. The ship's hospital is 6 decks down, 9 minutes each way. The hot tub is on the roof. The trapdoor is nailed shut and has a piano on it.
+
+**Minigames** (one pick at a time; ✔ unlocks hidden evidence)
+
+- **[D12] Re-interview: Barnaby, stagehand** (reinterview, Witness Statements)  
+  _Barnaby is holding a broom, and it's sparkling._  
+  - Why is your broom gold? ✔ → E22: "Funny you should say that..."  
+  - Are you a performer? (locks 20s): "I did a backflip in 1987. By accident."  
+  - What's in the sandbags?: "You're a detective, are you?"  
+- **[D13] Enhance: the stage during the interval** (enhance, Scene Photos)  
+  _Pick a region, then shout ENHANCE until it's clear._  
+  - Mr. Chips (locks 10s): "ENHANCE... he's looking right at you. Stop enhancing."  
+  - Up in the ropes ✔ → E23: "ENHANCE... ENHANCE... ENHANCE! That's a gold elbow!"  
+  - The piano: "ENHANCE... it's on the trapdoor. It's been there since spring."  
+- **[D14] Alibi travel check** (travel, Location Map)  
+  _Pick a route. The map shows how long it takes on foot._  
+  - Ship's hospital → fly loft: "9 min each way, up six decks. She was on the phone the whole time."  
+  - Hot tub → fly loft: "7 min, dripping. The ladder is dry."  
+  - Curtain → fly loft: "1 min, straight up the ladder."  
+- **[D15] Re-interview: Mrs. Applegate** (reinterview, Witness Statements)  
+  _Mrs. Applegate has a cardigan, a sherry and one minute._  
+  - What did the doctor say? (locks 20s): "Nothing. Very rude."  
+  - Did you see her face? (locks 20s): "I looked at the coat, dear. It was a nice coat."  
+  - Was it hanging on anything? ✔ → E31: "Well, now you mention it..."  
+
+## Interrogation Room (Lead interviews 1 of 3 suspects; observer behind the glass sees the tells)
+
+Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on another question only bad cop adds 1. Stress 7+ = lawyer, interview over. Stress 4-6 after round 3 = crack.
+
+**Gloria Vane** · cracks → E15 (Interview: Gloria Vane (cracked)): "The SHOW must go ON! That's not a motive, it's a SAYING!"  
+- Round 1: sore = "How are the votes counted?" · tell: _Her smile gets wider when the votes come up. It shouldn't be able to._  
+  lie: "Fairly! By me! In the dark! Next question, darling!" · calm: "At the curtain, darling. Ask the ham."  
+- Round 2: sore = "Have you ever been up in the fly loft?" · tell: _Glitter falls off her sleeve when anyone says 'fly loft'._  
+  lie: "Never! Not since 1998! I don't even know where the ladder is, and it's got nine rungs!" · calm: "The dummy had better timing than half my acts."  
+- Round 3: sore = "Do you ever bet on the show?" · tell: _She touches a little gold book in her pocket at the word 'bet'._  
+  lie: "Bets? On MY show? How much? I mean, how awful!" · calm: "It's an anchor. It's gold. It holds my door open."  
+
+**Duke Fontaine** · cracks → E24 (Interview: Duke Fontaine (rattled)): "Fine! I was in the TUB! In my JACKET! It's dry clean only!"  
+- Round 1: sore = "Where were you during the interval?" · tell: _He squelches when anyone mentions the interval._  
+  lie: "My cabin! It's a very humid cabin!" · calm: "Votes? They go in a box. I come out of it."  
+- Round 2: sore = "Have you ever been up in the fly loft?" · tell: _He checks his hands for wrinkles whenever the fly loft comes up._  
+  lie: "I don't do heights. Or ladders. Or bubbles. Forget bubbles." · calm: "The dummy booed me once. I cried."  
+- Round 3: sore = "What does the Golden Anchor mean to you?" · tell: _He can't look at the trophy when you say 'Golden Anchor'._  
+  lie: "I earned it! All seven! Probably!" · calm: "Mr. Chips should get his own cabin. With a window."  
+
+**Dr. Ingrid Holm** · cracks → E25 (Interview: Dr. Holm (rattled)): "I came FIRST. By FORTY. I have never told anyone that."  
+- Round 1: sore = "How are the votes counted?" · tell: _A card drops out of her sleeve when the votes come up. It's the two of clubs._  
+  lie: "I wouldn't know. I came last. I was told I came last." · calm: "In the ship's hospital, with a trombone and its owner."  
+- Round 2: sore = "What did you think of the dummy?" · tell: _She mouths the words when anyone talks about the dummy._  
+  lie: "It said something rude about my rabbit. I'm over it. I am." · calm: "I've not been up there. I get sick on a stool."  
+- Round 3: sore = "What does the Golden Anchor mean to you?" · tell: _She sits up straight at 'Golden Anchor'._  
+  lie: "It's just a paperweight. A beautiful paperweight. I've made room for it." · calm: "Bet? I'm a doctor. I only bet on bones."  
+
+## Forensics Lab (Forensic runs one sample per case; wrong pick locks 10 s, wrong reagent order foams over for 20 s)
+
+**Sample:** The cut end of rope 4 · unlocks → E26 (Lab sequence: rope fibres) · monitor: Match 87.4% · SCISSORS, BRASS POLISH  
+1. Microscope: _Under the lens: fibres squashed flat from both sides at once. Which reference matches?_ A rope that wore through / A knife, one side only / **Scissors, both sides** ✔  
+2. UV sweep: _Sweep the UV lamp over the rope. Swab the stain that came from the blade._ **Brass polish (glows bright yellow)** ✔ / Sea spray (glows pale grey) / Dove feather (glows chalk white)  
+3. Reagents: _Manual, page 1: 'Developer never goes first. Dye goes straight after buffer.'_ Order: Buffer → Dye → Developer
+
+## CCTV Room (Intel scrubs 3 feeds, marks the frame, names who is in two places; wrong guess locks 10 s)
+
+**Window:** 21:30 to 22:05 · marks: 21:34 / **21:45** ✔ / 21:59 · in two places: **Gloria Vane** · unlocks → E27 (CCTV: two Glorias at 21:45)  
+- CAM 01 Stage curtain (stage): gold jacket, enormous smile 21:30-22:05; stagehand with a broom 21:50-22:02  
+- CAM 02 Fly loft ladder (hall): gold jacket, enormous smile 21:39-21:48; stagehand with a broom 21:31-21:36  
+- CAM 03 Deck 6 corridor (hall): white coat, loose cards 21:36-21:40; white coat, loose cards 21:59-22:05; navy tuxedo, slippers 22:01-22:04  
+- Evidence locker: code **853**, printed on E10 (Sandbag 4 and its rope end, Forensic Analyst) · unlocks → E28 (Locker: the real vote count)
+
+## Records Archive (any role cranks open an aisle, picks a shelf, then a box; wrong box locks 3 s, 1 in 3 wrong boxes is a misfiled gag)
+
+**Clue:** E08 (The Princess Barbara side bets, Intelligence Analyst) · aisle **Witness** · filed 19 Sep → shelf **top (Sep to Dec, needs the ladder)** · boxes: W-20 / **W-26** ✔ / W-32 · unlocks → E29 (Archive: last year's complaint)
+
+## Phone tip-offs (whoever answers hears one)
+
+- "Hello, I'm on deck 4. Is the second half still on? I've got a ham riding on this."
+- "This is the Captain. I'm not at liberty to say where we are. Partly because I'm not sure."
+
+---
+
+## GM answer key (do not show players)
+
+**Solution:** Gloria Vane · Dropped a sandbag from the fly loft · To hide that the show was fixed for bets
+
+Gloria Vane had been fixing the talent show for years and taking bets on it. Monty counted the real votes and told her he'd tell the Captain after the interval. At 21:39 she let herself into the fly loft with master card 01, cut the rope on sandbag 4, and it landed on Monty at 21:45. His watch says 22:45 because he never put it back when the ship changed time zone.
+
+**Contradictions the board will flag**
+
+| Items | Kind | Note |
+|---|---|---|
+| E01 ↔ E04 | lie | Gloria says she never left the curtain; her master card was in the fly loft from 21:39 to 21:48. |
+| E02 ↔ E05 | red_herring | Duke says he was in his cabin; he was in the hot tub in half a tuxedo. Embarrassing, not criminal. |
+| E10 ↔ E12 | linked_fact | Barnaby tied sandbag 4 tight at 21:30; the rope end is cut clean. Somebody cut it after that. |
+
+**Same Event, Two Views (host only; strung together they flag ?!)**
+
+- **V1: Where was Duke during the interval?** E02 (Statement: Duke Fontaine, Lead Investigator) vs E05 (Deck 9 hot tub camera, Intelligence Analyst): **E05 is right**, explained by E24 (Interview: Duke Fontaine (rattled)). Duke says he was in his cabin; the hot tub camera has him in the bubbles from 21:34. His interview admits it.
+- **V2: Where was Dr. Holm at 21:44?** E30 (Witness: Mrs. Applegate, 80, Field Investigator) vs E07 (Ship's hospital call log, Intelligence Analyst): **E07 is right**, explained by E31 (Witness follow-up: Mrs. Applegate). Mrs. Applegate saw a bathrobe on a hook; Dr. Holm was on a call in the ship's hospital until 21:58.
+
+**Unreliable witnesses**
+
+- E30 (Witness: Mrs. Applegate, 80): tell E31 via D15 (mistaken_identity). The 'doctor' was a bathrobe on a hook.
+
+**Doubtful mark → verification lead**
+
+- E30 (Witness: Mrs. Applegate, 80) → Field Investigator: Re-interview Mrs. Applegate (Witness Statements).
+- E07 (Ship's hospital call log) → Intelligence Analyst: Ring cabin 412 (Phone and Email Logs).
+- E02 (Statement: Duke Fontaine) → Intelligence Analyst: Check the cameras for the interval (Camera and Keycard Logs).
+- E05 (Deck 9 hot tub camera) → Lead Investigator: Ask Duke why his hair is wet (Suspect Files).
+
+**Key links (score bonus)**
+
+- **WHO:** E01 (Statement: Gloria Vane, Lead Investigator) —contradicts→ E04 (Fly loft door log, Intelligence Analyst)
+- **HOW:** E12 (Witness: Barnaby, stagehand, Field Investigator) —linked→ E10 (Sandbag 4 and its rope end, Forensic Analyst)
+- **WHY:** E06 (Texts: Monty and Gloria, Intelligence Analyst) —supports→ E13 (Backstage photo: the vote cupboard, Field Investigator)
+
+**Designed handoffs (information that only makes sense when two roles talk)**
+
+- Field Investigator → Forensic Analyst: Barnaby knows Monty never put his watch back; the time of death is an hour out without him.
+- Intelligence Analyst → Lead Investigator: Master card 01 only means something once Lead says it's Gloria's.
+- Intelligence Analyst → Field Investigator: Monty's '212, not 12' lands once Field finds the box of vote slips.
+- Intelligence Analyst → Field Investigator: The bet book names the Archive box; last year's complaint lands with Field.
+- Forensic Analyst → Intelligence Analyst: The locker code is stencilled on sandbag 4.
+
+**Every replay is dealt again** (P20-03): locker code, Archive box, CCTV decoys, suspect order and minigame options, plus:
+
+- False witness, 1 of 3: Mrs. Applegate, 80; Kip, lifeguard ("AN INFLATABLE SWAN"); Chef Renaud ("THE ICE SCULPTOR")
+- "cabin 412" becomes one of: cabin 412, cabin 508, cabin 219
+- "trombone" becomes one of: trombone, flugelhorn, tuba
+- "$18,000" becomes one of: $18,000, $21,000, $16,500

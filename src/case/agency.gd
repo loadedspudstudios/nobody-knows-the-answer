@@ -6,6 +6,7 @@ const WALL_SIZE: int = 10
 
 var reputation: int = 0
 var scores: Dictionary = {}  # P18-01: Break Room high scores, game id -> [{tag, name, score}], best first
+var runs: Dictionary = {}  # P20-03: case id -> the seed it was last dealt with, so a replay differs
 var history: Array = []  # [{case_id, number, title, solved, score, team, when}]
 
 
@@ -16,6 +17,8 @@ static func load_or_new() -> Agency:
 		if d is Dictionary:
 			a.reputation = int((d as Dictionary).get("reputation", 0))
 			a.history = (d as Dictionary).get("history", [])
+			var raw: Variant = (d as Dictionary).get("runs", {})
+			a.runs = raw if raw is Dictionary else {}
 			a.scores = _clean_scores((d as Dictionary).get("scores", {}))
 	return a
 
@@ -23,7 +26,7 @@ static func load_or_new() -> Agency:
 func save() -> void:
 	var f := FileAccess.open(path, FileAccess.WRITE)
 	if f:
-		f.store_string(JSON.stringify({"reputation": reputation, "history": history, "scores": scores}, "  "))
+		f.store_string(JSON.stringify({"reputation": reputation, "history": history, "scores": scores, "runs": runs}, "  "))
 
 
 func record(case_data: Dictionary, solved: bool, score: int, rep: int, team: Array, gold: bool = false) -> void:

@@ -64,6 +64,7 @@ var _pause_used: bool = false
 var _snap_ms: int = 0
 var _rng := RandomNumberGenerator.new()
 var _t: Dictionary = {}
+var _case_seed: int = -1  # --case_seed=N deals every case from that seed (0 = as written)
 
 
 func _ready() -> void:
@@ -80,6 +81,7 @@ func _ready() -> void:
 		args[kv[0]] = kv[1] if kv.size() > 1 else ""
 	var fast := args.has("fast")
 	unlock_all = args.has("unlock_all")
+	_case_seed = int(args.get("case_seed", -1))
 	_t = {
 		"panel": 0.3 if fast else 2.5,
 		"group": 0.3 if fast else 3.0,
@@ -364,7 +366,7 @@ func save_snapshot() -> bool:
 		if node and node.has_method(&"host_snapshot"):
 			systems[n] = node.call(&"host_snapshot", to_pid)
 	return ResumeStore.save({
-		"case_id": _current["id"], "case_hash": ResumeStore.case_hash(_cases[_current["id"]]), "left": time_left(),
+		"case_id": _current["id"], "case_hash": ResumeStore.case_hash(_cases[_current["id"]]), "seed": _current["variant"]["seed"], "left": time_left(),
 		"seconds": _case_seconds, "pause_used": _pause_used, "host_pid": Net.pid_of(1), "roles": held, "people": people, "systems": systems,
 	})
 
@@ -394,7 +396,8 @@ func host_resume() -> bool:
 	var s := ResumeStore.load_snapshot(_cases)
 	if s.is_empty():
 		return false
-	_current = _cases[s["case_id"]].duplicate(true)
+	_current = CaseVariation.apply(_cases[s["case_id"]], int(s["seed"]))
+	case_public = CaseLibrary.briefing(_current)
 	var to_peer := {}
 	roles = {}
 	for pid: String in s["people"]:
@@ -599,7 +602,11 @@ func _end_vote(text: String, accepted: bool) -> void:
 
 
 func _start_case() -> void:
-	_current = _cases[_proposal["case_id"]].duplicate(true)
+	var id: String = _proposal["case_id"]
+	var dealt := _seed_for(id)
+	_current = CaseVariation.apply(_cases[id], dealt)  # P20-03
+	_agency.runs[id] = dealt
+	_agency.save()
 	var peers: Array = Net.players.keys()
 	peers.sort()
 	if peers.size() == 1:
@@ -645,6 +652,41 @@ func _to_briefing() -> void:
 
 
 var _case_seconds: float = 0.0
+## P20-06: the public side of the running case (the briefing), on every player's machine. Empty in the lobby.
+var case_public: Dictionary = {}
+
+
+func condition() -> String:
+	return str(case_public.get("condition", ""))
+
+
+func paper_max() -> int:
+	return Roles.PAPER_SHORTAGE if condition() == "short_paper" else Roles.PAPER_PER_ROLE
+
+
+## P20-06: whoever holds the hoarse role can't use voice or typed chat until the case is over. Never when alone.
+func has_lost_voice(peer: int) -> bool:
+	return Session.state == Session.State.INVESTIGATION and condition() == "muted" and roles.size() > 1 \
+		and str(case_public.get("muted_role", "")) in (roles.get(peer, []) as Array)
+
+
+## P20-03: a fresh deal of the case. A replay always gets a different false witness and a different locker code.
+func deal_seed(id: String) -> int:
+	var base: Dictionary = _cases[id]
+	var last := CaseVariation.apply(base, int(_agency.runs.get(id, 0)))
+	var s := 1
+	for i: int in 40:
+		s = _rng.randi_range(1, 0x3fffffff)
+		var c := CaseVariation.apply(base, s)
+		if c["variant"]["herring"] != last["variant"]["herring"] and c["cctv"]["locker"]["code"] != last["cctv"]["locker"]["code"]:
+			break
+	return s
+
+
+func _seed_for(id: String) -> int:
+	if _case_seed >= 0:
+		return _case_seed
+	return 0 if OS.get_cmdline_user_args().has("--autotest") else deal_seed(id)
 
 
 func lab_scale() -> float:
@@ -825,11 +867,13 @@ func _c_skip(count: int, needed: int) -> void:
 
 @rpc("authority", "call_local", "reliable")
 func _c_briefing(b: Dictionary, seconds: float, swap_s: float) -> void:
+	case_public = b
 	briefing_started.emit(b, seconds, swap_s)
 
 
 @rpc("authority", "call_local", "reliable")
 func _c_case_file(b: Dictionary) -> void:
+	case_public = b
 	case_file_synced.emit(b)
 
 
@@ -846,5 +890,6 @@ func _c_results(result: Dictionary) -> void:
 @rpc("authority", "call_local", "reliable")
 func _c_lobby(pub: Dictionary) -> void:
 	agency_public = pub
+	case_public = {}
 	agency_changed.emit()
 	returned_to_lobby.emit()

@@ -3,6 +3,7 @@
   "number": "003",
   "title": "The Missing Millionaire",
   "type": "Missing Person",
+  "category": "missing",
   "difficulty": 2,
   "est_minutes": 12,
   "timer_seconds": 840,
@@ -67,7 +68,8 @@
     { "id": "E30", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Archive: harbormaster's statement", "pin": {"piece": "news", "big": "PERCY TIMED IT", "fact": "asked about phone signal"}, "hidden": true, "body": "Gull Island harbormaster, filed 22 Jul: 'Young Mr. Percy brought the Golden Goose over at half past nine, timed the crossing with a stopwatch, ate one clam, and asked if the island has phone signal. It doesn't. He wrote that down and underlined it.'" },
     { "id": "E31", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness: Bunny Ashcombe, guest", "pin": {"piece": "quote", "big": "PERCY WAS HERE", "fact": "nine until midnight"}, "body": "Percy? He never left my side from nine until midnight. We talked about yachts the whole time. Well, I talked. He nodded. Very attentive young man.", "timestamp": "21:30" },
     { "id": "E32", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness follow-up: Bunny Ashcombe", "pin": {"piece": "quote", "big": "VERY... FLAT", "fact": "maybe a cardboard Percy"}, "hidden": true, "body": "I'd had a few champagnes. Six. Nine. Who counts? Now that I picture it, 'Percy' never blinked and was very... flat. It may have been the cardboard Percy from the photo booth." },
-    {"id": "E33", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Sealed statement: Mrs. Bell, party cook", "pin": {"piece": "quote", "big": "HIGGINS POLISHED", "fact": "21:20 to 22:30, 200 flutes"}, "hidden": true, "body": "Mr. Higgins stood at my elbow polishing champagne flutes from twenty past nine until half past ten. All two hundred. He holds each one up to the light and sighs. The only time he left the kitchen was before that, for the cellar.", "timestamp": "21:20"}
+    {"id": "E33", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Sealed statement: Mrs. Bell, party cook", "pin": {"piece": "quote", "big": "HIGGINS POLISHED", "fact": "21:20 to 22:30, 200 flutes"}, "hidden": true, "body": "Mr. Higgins stood at my elbow polishing champagne flutes from twenty past nine until half past ten. All two hundred. He holds each one up to the light and sighs. The only time he left the kitchen was before that, for the cellar.", "timestamp": "21:20"},
+    { "id": "E34", "role": "field", "tool": "location_map", "kind": "map", "title": "Trail map: ballroom to Gull Island", "pin": {"piece": "map", "big": "GULL ISLAND", "fact": "party hat seen, 23:10"}, "hidden": true, "body": "The trail: ballroom, boathouse, dock, then three miles of open water to Gull Island. A crab fisherman reports an old man on the beach in a party hat that says '70', shouting 'WHERE IS MY CAKE' at the sea.", "timestamp": "23:10" }
   ],
   "contradictions": [
     { "a": "E01", "b": "E14", "kind": "lie", "note": "Percy says he never left; the valet saw him come in soaked at 23:35." },
@@ -181,6 +183,12 @@
         { "label": "What did Percy say about yachts?", "reply": "'Mm.' And 'yes'. Mostly 'mm'.", "retry_s": 20 },
         { "label": "How many champagnes had you had?", "reply": "Define 'had'...", "unlocks": "E32" },
         { "label": "Did you see Reginald leave?", "reply": "Reginald who? Oh, the birthday boy! Is he still in the bathroom?", "retry_s": 20 }
+      ] },
+    { "id": "D16", "role": "field", "tool": "location_map", "action": "trail", "title": "Last seen trail: Reginald", "prompt": "Three places saw Reginald. Ask Intel what the sensors say, and when.", "needs": [{"eid": "E04", "text": "21:20 boathouse side door OPEN"}, {"eid": "E04", "text": "stationary at Gull Island"}], "stops": [{"label": "The dock", "pos": [0.55, 0.72]}, {"label": "The ballroom", "pos": [0.18, 0.2]}, {"label": "The boathouse", "pos": [0.36, 0.5]}], "order": [1, 2, 0],
+      "options": [
+        { "label": "Wine cellar", "pos": [0.14, 0.86], "reply": "Bottles, dust, and one butler's guilty footprint. No Reginald.", "retry_s": 15 },
+        { "label": "Gull Island", "pos": [0.86, 0.4], "reply": "The only thing past the dock that a yacht can reach. Trail map filed.", "unlocks": "E34" },
+        { "label": "Catering van", "pos": [0.6, 0.12], "reply": "Forty vol-au-vents. None of them Reginald.", "retry_s": 15 }
       ] }
   ],
   "two_views": [
@@ -263,5 +271,28 @@
     "unlocks": "E28",
     "locker": {"code": "746", "clue": "E10", "unlocks": "E29"}
   },
-  "archive": {"aisle": "witness", "date": "22 Jul", "box": "W-08", "boxes": ["W-05", "W-08", "W-09"], "clue": "E04", "unlocks": "E30"}
+  "archive": {"aisle": "witness", "date": "22 Jul", "box": "W-08", "boxes": ["W-05", "W-08", "W-09"], "clue": "E04", "unlocks": "E30"},
+  "vary": {
+    "details": [
+      { "find": "eyebrows of disapproval", "pool": ["eyebrows of disapproval", "sighs of disapproval", "a posture of disapproval"] },
+      { "find": "boat shoes, smug", "pool": ["boat shoes, smug", "boat shoes, very tanned", "boat shoes, yawning"] },
+      { "find": "31 years of service", "pool": ["31 years of service", "27 years of service", "44 years of service"] }
+    ],
+    "herrings": [
+      { "witness": {"title": "Witness: Otto, party pianist", "pin": {"piece": "quote", "big": "PERCY BY THE PIANO", "fact": "requests all night"}, "body": "Percy stood beside my piano from nine until midnight, requesting the same song. Forty times I played it. Forty. I see it when I close my eyes.", "timestamp": "21:30"},
+        "tell": {"title": "Witness follow-up: Otto", "pin": {"piece": "quote", "big": "A STACK OF CARDS", "fact": "all written before nine"}, "body": "I play with my eyes on the keys. The requests came on little cards in the tip jar. Now you ask, they were all in one stack. Numbered. In the same pen. He may have... prepaid."},
+        "dig": {"title": "Re-interview: Otto, party pianist", "prompt": "Otto's fingers hurt. One question.", "options": [{"label": "What was the song?", "reply": "I will not say its name.", "retry_s": 20}, {"label": "Did you see him hand you a request?", "reply": "See him? I see keys. Eighty-eight of them...", "tells": true}, {"label": "Did he tip?", "reply": "In advance. Which, now, is odd.", "retry_s": 20}]},
+        "view": {"event": "Was Percy by the piano all evening?", "note": "Percy left a stack of request cards in the tip jar before nine. His boat shoes are soaked with seawater and black sand."},
+        "kind": "never_looked",
+        "note": "Otto only ever saw the request cards.",
+        "verify": "Re-interview Otto (Witness Statements)." },
+      { "witness": {"title": "Witness: Great-Aunt Flo, guest", "pin": {"piece": "quote", "big": "DANCED WITH PERCY", "fact": "until midnight"}, "body": "Percy danced with me from half past nine until midnight. Such a light-footed boy. And so attentive with the canapes!", "timestamp": "21:30"},
+        "tell": {"title": "Witness follow-up: Great-Aunt Flo", "pin": {"piece": "quote", "big": "HE HAD A TRAY", "fact": "glasses off for dancing"}, "body": "I take my glasses off to waltz, dear. He did have a tray. Percy doesn't usually have a tray. Or a name badge. Or a different face, now I come to think of it."},
+        "dig": {"title": "Re-interview: Great-Aunt Flo, guest", "prompt": "Flo will answer one question. Loudly.", "options": [{"label": "What did you talk about?", "reply": "I said 'the weather!' He said 'shrimp?'", "retry_s": 20}, {"label": "Did you see Reginald go?", "reply": "Reginald owes me a dance and forty dollars.", "retry_s": 20}, {"label": "Were you wearing your glasses?", "reply": "To WALTZ? Certainly not...", "tells": true}]},
+        "view": {"event": "Was Percy dancing all evening?", "note": "Flo waltzed with a waiter, without her glasses. Percy's boat shoes are soaked with seawater and black sand."},
+        "kind": "eyesight",
+        "note": "Flo's 'Percy' was a waiter with a tray.",
+        "verify": "Re-interview Great-Aunt Flo (Witness Statements)." }
+    ]
+  }
 }

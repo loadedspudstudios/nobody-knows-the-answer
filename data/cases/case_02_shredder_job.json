@@ -3,6 +3,7 @@
   "number": "002",
   "title": "The Shredder Job",
   "type": "Embezzlement",
+  "category": "espionage",
   "difficulty": 1,
   "est_minutes": 12,
   "timer_seconds": 780,
@@ -48,7 +49,7 @@
     { "id": "E11", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness: Rosa, cleaning crew", "pin": {"piece": "quote", "big": "MANAGER'S CAR", "fact": "in space 3 at 19:30"}, "timestamp": "19:30", "body": "The manager's car was in the lot around 7:30. Space 3. It has a bumper sticker that says 'I'd rather be grilling'." },
     { "id": "E12", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness: Lucky Clover Casino bartender", "pin": {"piece": "quote", "big": "THEO AT CASINO", "fact": "from 6 p.m. to close"}, "timestamp": "18:00", "body": "Theo? He was here from 6 p.m. to close. Lost his car keys in a bet. Then won them back. Then lost them again." },
     { "id": "E13", "role": "field", "tool": "location_map", "kind": "map", "title": "Town map and parking chart", "pin": {"piece": "map", "big": "PARKING, SPACE 3", "fact": "Pruitt, 14 Elm Street"}, "body": "Parking: space 1 Linda Crane, space 2 Theo Marsh, space 3 Doug Pruitt. Residences: 14 Elm Street = Pruitt residence. No 'Tavish' at any town address." },
-    { "id": "E14", "role": "field", "tool": "scene_photos", "kind": "photo", "title": "Scene photo: accounting office", "pin": {"piece": "photo", "big": "FULL SHREDDER", "fact": "green pen under the desk", "prop": "PROP_WasteBin"}, "body": "Overflowing shredder, payroll binder rings empty on the floor, a green pen under the desk. A sticky note on the monitor: 'Lost and found is in the CCTV locker, code 582. STOP ASKING. - D.'" },
+    { "id": "E14", "role": "field", "tool": "scene_photos", "kind": "photo", "title": "Scene photo: accounting office", "pin": {"piece": "photo", "big": "FULL SHREDDER", "fact": "green pen under the desk", "prop": "PROP_WasteBin"}, "body": "Overflowing shredder, payroll binder rings empty on the floor, a green pen under the desk. Beside the shredder, a printed memo: 'The audit is on Firday.' A sticky note on the monitor: 'Lost and found is in the CCTV locker, code 582. STOP ASKING. - D.'" },
     { "id": "E15", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Doug Pruitt (cracked)", "pin": {"piece": "quote", "big": "I CAME BACK", "fact": "to shred, at 19:12"}, "hidden": true, "body": "Fine. I came back at 19:12. To shred. Recreationally. It's relaxing. Who is Gus? Gus is my dog. I mean Gus is an employee. A very good employee. Who is a dog." },
     { "id": "E16", "role": "intel", "tool": "money_records", "kind": "record", "title": "Warrant: Rollin' Kitchens customer file", "pin": {"piece": "news", "big": "GUS'S DOGS TO OPEN", "fact": "buyer: Douglas Pruitt"}, "hidden": true, "body": "Customer: Douglas Pruitt, 14 Elm Street. Truck name: 'GUS'S DOGS'. Paid from account #8812. Opening day: next Monday. Note: 'Customer asked us to keep this quiet from his job.'" },
     { "id": "E17", "role": "forensic", "tool": "print_compare", "kind": "print", "model": "PROP_EvBinder", "title": "Clean lift: payroll binder rings", "pin": {"piece": "print", "big": "BINDER RINGS", "fact": "green thumb. Whose?"}, "hidden": true, "body": "A clean thumb print on the empty binder rings, inked green. Compare against the 3 suspect print cards.", "matches": "S3" },
@@ -66,7 +67,8 @@
     { "id": "E29", "role": "intel", "tool": "money_records", "kind": "record", "title": "Archive: payroll setup, G. Tavish", "pin": {"piece": "news", "big": "GUS HIRED BY D.P.", "fact": "emergency contact: Doug"}, "hidden": true, "body": "Payroll setup form for 'Gus Tavish', filed 3 Feb. Direct deposit to account #8812. Emergency contact: Doug Pruitt. Relationship: 'cousin? friend. Colleague. Just put friend.' Approved: D.P., in green gel ink." },
     { "id": "E30", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness: Mr. Fenwick, guard next door", "pin": {"piece": "quote", "big": "LINDA'S CAR", "fact": "space 1 at 19:10"}, "body": "Ms. Crane's car was in your lot at ten past seven, lights on, engine running. Space 1, I'd swear to it. I watch that lot every night.", "timestamp": "19:10" },
     { "id": "E31", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness follow-up: Mr. Fenwick", "pin": {"piece": "quote", "big": "WRONG END", "fact": "his space 1 is space 3"}, "hidden": true, "body": "Space 1, counting from the street end. Oh, you count from the door end? Then my space 1 is your space 3. Also I was watching the game on my phone. Overtime. Big overtime." },
-    {"id": "E32", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Sealed statement: Linda Crane's neighbor", "pin": {"piece": "quote", "big": "LINDA WAS HOME", "fact": "car there from 17:50"}, "hidden": true, "body": "Linda's car pulled into her driveway at ten to six and stayed there all night. I know because it was blocking my bins. I left a note on it at eight and another at nine. Both notes were still there in the morning. So was the car.", "timestamp": "17:50"}
+    {"id": "E32", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Sealed statement: Linda Crane's neighbor", "pin": {"piece": "quote", "big": "LINDA WAS HOME", "fact": "car there from 17:50"}, "hidden": true, "body": "Linda's car pulled into her driveway at ten to six and stayed there all night. I know because it was blocking my bins. I left a note on it at eight and another at nine. Both notes were still there in the morning. So was the car.", "timestamp": "17:50"},
+    { "id": "E33", "role": "intel", "tool": "comms_logs", "kind": "email", "title": "Audit memo: the office manager's copy", "pin": {"piece": "slip", "big": "FIRDAY", "fact": "Doug's copy, printed 19:14"}, "hidden": true, "body": "Audit memo, copy sent to Doug Pruitt. Opened 19:13, printed 19:14.\nUnsent reply in drafts: 'Gus Tavish can't make the audit. Gus is on holiday. Gus is allergic to audits.'", "timestamp": "19:14" }
   ],
   "contradictions": [
     { "a": "E03", "b": "E04", "kind": "lie", "note": "Doug says he left at 17:00 and never came back; badge 203 re-entered at 19:12." },
@@ -180,6 +182,12 @@
         { "label": "Did you see the driver?", "reply": "Nope. Tinted windows. Very mysterious car.", "retry_s": 20 },
         { "label": "Which end do you count the spaces from?", "reply": "The street end. Everybody does. Don't they?", "unlocks": "E31" },
         { "label": "Do you like Ms. Crane?", "reply": "She brings me muffins. Bran. I don't like bran.", "retry_s": 20 }
+      ] },
+    { "id": "D16", "role": "intel", "tool": "comms_logs", "action": "leak", "title": "Leak trace: the audit memo", "prompt": "Linda sent three copies, each with its own typo. One was printed beside the shredder. Ask Field what it says.", "needs": [{"eid": "E14", "text": "Firday"}],
+      "options": [
+        { "label": "Linda", "copy": "The audit is on Friday. Bring all your reciepts. The payroll binder stays on the shelf.", "reply": "Linda's own copy. She checked it with a calculator.", "retry_s": 15 },
+        { "label": "Theo", "copy": "The audit is on Friday. Bring all your receipts. The payroll binder stays on the shlef.", "reply": "Theo never opened it. He never opens anything.", "retry_s": 15 },
+        { "label": "Doug", "copy": "The audit is on Firday. Bring all your receipts. The payroll binder stays on the shelf.", "reply": "That's the one by the shredder. Print log and drafts attached.", "unlocks": "E33" }
       ] }
   ],
   "two_views": [
@@ -259,5 +267,28 @@
     "unlocks": "E27",
     "locker": {"code": "582", "clue": "E14", "unlocks": "E28"}
   },
-  "archive": {"aisle": "financial", "date": "3 Feb", "box": "F-12", "boxes": ["F-11", "F-12", "F-15"], "clue": "E01", "unlocks": "E29"}
+  "archive": {"aisle": "financial", "date": "3 Feb", "box": "F-12", "boxes": ["F-11", "F-12", "F-15"], "clue": "E01", "unlocks": "E29"},
+  "vary": {
+    "details": [
+      { "find": "203", "pool": ["203", "206", "209"] },
+      { "find": "8812", "pool": ["8812", "4471", "6093"] },
+      { "find": "lucky dice keychain", "pool": ["lucky dice keychain", "lucky rabbit foot", "lucky poker chip"] }
+    ],
+    "herrings": [
+      { "witness": {"title": "Witness: Marv, vending machine man", "pin": {"piece": "quote", "big": "LINDA WAS UPSTAIRS", "fact": "seen at 19:15"}, "body": "I fill the machines on the second floor. Ms. Crane was in accounting at quarter past seven. Cardigan, reading glasses, the works. I waved.", "timestamp": "19:15"},
+        "tell": {"title": "Witness follow-up: Marv", "pin": {"piece": "quote", "big": "IT WAS A COAT STAND", "fact": "her spare cardigan"}, "body": "She didn't wave back. She keeps a spare cardigan on the coat stand, with her spare glasses hooked on the front. So I may have waved at a coat stand. It's happened before."},
+        "dig": {"title": "Re-interview: Marv, vending machine man", "prompt": "Marv is restocking the pretzels. One question.", "options": [{"label": "Did she buy anything?", "reply": "Never does. Brings her own bran.", "retry_s": 20}, {"label": "Did she wave back?", "reply": "No. Now that you mention it...", "tells": true}, {"label": "What sells best?", "reply": "Whatever's at the front. That's the whole business.", "retry_s": 20}]},
+        "view": {"event": "Was Linda Crane in accounting at 19:15?", "note": "Marv waved at a coat stand wearing Linda's spare cardigan. Her badge left at 17:31 and never came back."},
+        "kind": "mistaken_identity",
+        "note": "The 'accountant' was a coat stand.",
+        "verify": "Re-interview Marv (Witness Statements)." },
+      { "witness": {"title": "Witness: Priya, bus driver", "pin": {"piece": "quote", "big": "LINDA GOT OFF HERE", "fact": "the 19:10 bus"}, "body": "Linda Crane got off my bus outside your building at ten past seven. Glasses on a chain. She always says thank you. Lovely woman.", "timestamp": "19:10"},
+        "tell": {"title": "Witness follow-up: Priya", "pin": {"piece": "quote", "big": "WRONG EVENING", "fact": "Priya was off last night"}, "body": "Last night? No, love, last night I was off. My cousin drove. I'm thinking of Tuesday. Or the Tuesday before. She says thank you every Tuesday."},
+        "dig": {"title": "Re-interview: Priya, bus driver", "prompt": "Priya has ninety seconds before the lights change.", "options": [{"label": "Which evening was that?", "reply": "Which evening? Well, let me think...", "tells": true}, {"label": "Was she carrying anything?", "reply": "A binder? No. A muffin.", "retry_s": 20}, {"label": "Does she tip?", "reply": "It's a bus.", "retry_s": 20}]},
+        "view": {"event": "Did Linda Crane come back at 19:10?", "note": "Priya is thinking of another evening; she wasn't driving last night. Linda's badge left at 17:31 and never came back."},
+        "kind": "wrong_day",
+        "note": "Priya wasn't working that evening.",
+        "verify": "Re-interview Priya (Witness Statements)." }
+    ]
+  }
 }

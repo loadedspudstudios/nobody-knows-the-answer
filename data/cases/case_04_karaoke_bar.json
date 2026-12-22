@@ -3,6 +3,7 @@
   "number": "004",
   "title": "Death at the Karaoke Bar",
   "type": "Murder",
+  "category": "murder",
   "difficulty": 2,
   "est_minutes": 14,
   "timer_seconds": 900,
@@ -66,7 +67,8 @@
     { "id": "E29", "role": "lead", "tool": "suspect_files", "kind": "record", "title": "Archive: staff file, Rhonda Fiske", "pin": {"piece": "news", "big": "PLANT COURSE PASSED", "fact": "\"do not put in tea\""}, "hidden": true, "body": "The Mic Drop staff file: Rhonda Fiske, owner. Training: 'Know Your Houseplants' evening course, certificate attached. Her notes in the margin: 'Oleander: pretty, hardy, VERY toxic. Do not put in tea.' Duties she wrote for herself: 'Make Dean's honey tea. Nobody else touches the honey.'" },
     { "id": "E30", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness: Brenda, karaoke regular", "pin": {"piece": "quote", "big": "RHONDA SANG", "fact": "on stage at 21:50"}, "body": "Rhonda was on stage with me at ten to ten, singing our duet, 'Islands in the Stream'. Right next to me the whole song. I'd swear on my scarf.", "timestamp": "21:58" },
     { "id": "E31", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness follow-up: Brenda", "pin": {"piece": "quote", "big": "EYES CLOSED", "fact": "maybe the mic stand"}, "hidden": true, "body": "I sing with my eyes closed. It's about the feeling. Someone in red was beside me... it might have been the mic stand. I hang my scarf on it. Also I owe Rhonda three months' bar tab, so she's lovely, she is." },
-    {"id": "E32", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Sealed statement: Sal, pizza driver", "pin": {"piece": "quote", "big": "MEI AT THE DOOR", "fact": "paid in coins 21:58"}, "hidden": true, "body": "The bartender, Mei, paid me at the front door at 21:58. In coins. From a tip jar. It took four minutes and we both lost count twice. She was with me until gone ten. She tipped me a button.", "timestamp": "21:58"}
+    {"id": "E32", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Sealed statement: Sal, pizza driver", "pin": {"piece": "quote", "big": "MEI AT THE DOOR", "fact": "paid in coins 21:58"}, "hidden": true, "body": "The bartender, Mei, paid me at the front door at 21:58. In coins. From a tip jar. It took four minutes and we both lost count twice. She was with me until gone ten. She tipped me a button.", "timestamp": "21:58"},
+    { "id": "E33", "role": "forensic", "tool": "evidence_exam", "kind": "photo", "title": "Poison clock: Dean's last hour", "pin": {"piece": "bag", "big": "THE TEA, ABOUT 22:00", "fact": "not the 21:00 cocktail", "prop": "PROP_EvHoneyJar"}, "hidden": true, "model": "PROP_EvHoneyJar", "body": "Oleander this strong takes about fifteen minutes. The tea was still lukewarm when Dean fell. He swallowed the poison just before ten past ten, between his seat and the stage. The nine o'clock cocktail is off the hook.", "timestamp": "22:00" }
   ],
   "contradictions": [
     { "a": "E01", "b": "E04", "kind": "lie", "note": "Rhonda says she never went behind the bar; the camera shows a red cardigan at the tea station (needs DJ Lance's statement to tie the cardigan to Rhonda)." },
@@ -180,6 +182,12 @@
         { "label": "What key was the duet in?", "reply": "The key of LOVE, darling.", "retry_s": 20 },
         { "label": "Were your eyes open while you sang?", "reply": "Darling, nobody's eyes are open for a key change...", "unlocks": "E31" },
         { "label": "Did Dean sing tonight?", "reply": "He was about to. Poor lamb.", "retry_s": 20 }
+      ] },
+    { "id": "D16", "role": "forensic", "tool": "evidence_exam", "action": "death_window", "model": "PROP_EvHoneyJar", "title": "Time of death: when was the poison swallowed?", "prompt": "He fell at 22:15. Count back. Ask Field when Dean drinks his tea.", "needs": [{"eid": "E12", "text": "right before he sings"}], "clues": [{"icon": "temp", "big": "TEA: STILL LUKEWARM", "fact": "41 degrees in the pot"}, {"icon": "watch", "big": "HIS WATCH: 22:15", "fact": "cracked when he fell"}, {"icon": "meal", "big": "HONEY, NO ALCOHOL", "fact": "works in about 15 minutes"}],
+      "options": [
+        { "label": "21:00 to 21:15", "from": "21:00", "to": "21:15", "reply": "He'd have dropped before the first chorus. Of anyone.", "retry_s": 15 },
+        { "label": "21:30 to 21:45", "from": "21:30", "to": "21:45", "reply": "He was arguing about a blender, in perfect health.", "retry_s": 15 },
+        { "label": "21:58 to 22:10", "from": "21:58", "to": "22:10", "reply": "Warm tea, fifteen minutes, one song. That fits. Exam note added.", "unlocks": "E33" }
       ] }
   ],
   "two_views": [
@@ -259,5 +267,28 @@
     "unlocks": "E27",
     "locker": {"code": "205", "clue": "E13", "unlocks": "E28"}
   },
-  "archive": {"aisle": "personnel", "date": "9 Nov", "box": "P-41", "boxes": ["P-38", "P-41", "P-44"], "clue": "E13", "unlocks": "E29"}
+  "archive": {"aisle": "personnel", "date": "9 Nov", "box": "P-41", "boxes": ["P-38", "P-41", "P-44"], "clue": "E13", "unlocks": "E29"},
+  "vary": {
+    "details": [
+      { "find": "microphone-shaped necklace", "pool": ["microphone-shaped necklace", "star-shaped necklace", "headphone-shaped necklace"] },
+      { "find": "My Heart Will Go On (Extended)", "pool": ["My Heart Will Go On (Extended)", "Barbie Girl (Slow Version)", "The Chicken Dance (Acoustic)"] },
+      { "find": "permanent tired smile", "pool": ["permanent tired smile", "permanent tight smile", "permanent retail smile"] }
+    ],
+    "herrings": [
+      { "witness": {"title": "Witness: Big Tony, doorman", "pin": {"piece": "quote", "big": "RHONDA WAS OUTSIDE", "fact": "on the pavement, 21:58"}, "body": "Rhonda was out on the pavement with me at two minutes to ten, having some air. Red cardigan, right by my elbow. Good listener, Rhonda.", "timestamp": "21:58"},
+        "tell": {"title": "Witness follow-up: Big Tony", "pin": {"piece": "quote", "big": "FIRE HYDRANT", "fact": "red, good listener"}, "body": "It's dark out there. She didn't say much. She came up to about my elbow. And she was... damp. You know what's also red and by my elbow? The fire hydrant. I talk to it most nights."},
+        "dig": {"title": "Re-interview: Big Tony, doorman", "prompt": "Tony folds his arms. One question.", "options": [{"label": "What did Rhonda say?", "reply": "Nothing. She's deep.", "retry_s": 20}, {"label": "How tall was she?", "reply": "About... elbow. Huh.", "tells": true}, {"label": "Did you let anyone in?", "reply": "Only people with shoes.", "retry_s": 20}]},
+        "view": {"event": "Where was Rhonda at 21:58?", "note": "Tony was talking to a fire hydrant; the bar camera puts a red cardigan at the tea station at 21:58."},
+        "kind": "mistaken_identity",
+        "note": "The red shape at Tony's elbow was a fire hydrant.",
+        "verify": "Re-interview Big Tony (Witness Statements)." },
+      { "witness": {"title": "Witness: Carol, quiz host", "pin": {"piece": "quote", "big": "RHONDA WAS HUMMING", "fact": "in the ladies', 21:58"}, "body": "Rhonda was in the ladies' at two minutes to ten. Next cubicle. I could hear her humming. Same note she always hums.", "timestamp": "21:58"},
+        "tell": {"title": "Witness follow-up: Carol", "pin": {"piece": "quote", "big": "THE HAND DRYER", "fact": "it hums in B flat"}, "body": "One note. For a whole minute. Without breathing. And there was a warm breeze. Oh no. It was the hand dryer, wasn't it. It hums in B flat. So does she."},
+        "dig": {"title": "Re-interview: Carol, quiz host", "prompt": "Carol answers in the form of a question.", "options": [{"label": "Did you see her, or hear her?", "reply": "Did I SEE her? What is: no?", "tells": true}, {"label": "What was she humming?", "reply": "What is: a B flat?", "retry_s": 20}, {"label": "Who's winning the quiz?", "reply": "Who is: not table four?", "retry_s": 20}]},
+        "view": {"event": "Where was Rhonda at 21:58?", "note": "Carol heard the hand dryer; the bar camera puts a red cardigan at the tea station at 21:58."},
+        "kind": "overheard",
+        "note": "The humming was the hand dryer.",
+        "verify": "Re-interview Carol (Witness Statements)." }
+    ]
+  }
 }
