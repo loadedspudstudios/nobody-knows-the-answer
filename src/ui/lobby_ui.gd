@@ -187,7 +187,7 @@ func open_folder(s: Dictionary) -> void:
 		PaperKit.stamp(sheet, Vector2(322, 348), str(cat["name"]), 6, Palette.COLORS[cat["color"]])
 	_condition_sticker(sheet, str(s.get("condition", "")), Vector2(38, 440))
 	if not open_to_us:
-		PaperKit.stamp(sheet, Vector2(330, 222), "LOCKED", -9)
+		PaperKit.stamp(sheet, Vector2(130, 372 if str(s.get("condition", "")) != "" else 430), "LOCKED", -9)  # above the sticker
 		PaperKit.write("Needs %d reputation." % int(s["unlock"]), 20, cover, false, PaperKit.STAMP_RED).custom_minimum_size.x = 250
 	var people := _folder.add_page("Persons of interest", "Case file #%s" % s["number"])
 	var row := Control.new()
