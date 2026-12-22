@@ -45,6 +45,7 @@ var _icon: Sprite3D
 var _bubble: Label3D
 ## P13-04: riding the Archive's rolling ladder (the feet follow this node) and being squeezed by its cabinets.
 var perch: Node3D = null
+var grid_spot: Vector3 = Vector3.INF  # P16-09: our place on the starting grid, set by RaceGame until we stand up
 var _stuck_until_ms: int = 0
 var _stuck_exit: Vector3 = Vector3.ZERO
 const SLIP_MS: int = 900
@@ -420,6 +421,7 @@ func request_ping(point: Vector3) -> void:
 func client_set_seat(seat_path: NodePath) -> void:
 	if multiplayer.get_remote_sender_id() not in [1, 0]:
 		return
+	grid_spot = Vector3.INF
 	if seat_path.is_empty():
 		var old := seat
 		seat = null
@@ -577,6 +579,11 @@ func _drive(chair: RaceChair, delta: float) -> void:
 	var flat := Vector3(velocity.x, 0, velocity.z) * exp(-RaceChair.DRAG * delta)
 	if chair.locked():
 		flat = Vector3.ZERO
+		if grid_spot != Vector3.INF:
+			# Whoever had this spot may still seem to be here for a moment (we see them late): don't let that shove us off it.
+			global_position = grid_spot
+			velocity = Vector3.ZERO
+			return
 	else:
 		flat += (Basis(Vector3.UP, _yaw) * Vector3(input.x, 0, input.y)).normalized() * RaceChair.PUSH * speed_mult * delta
 	velocity = Vector3(flat.x, 0.0 if is_on_floor() else velocity.y - GRAVITY * delta, flat.z)
