@@ -187,6 +187,8 @@ Dean 'The Voice' Castellano, six-time karaoke champion of The Mic Drop, collapse
   Rhonda was on stage with me at ten to ten, singing our duet, 'Islands in the Stream'. Right next to me the whole song. I'd swear on my scarf.
 - **[E31] Witness follow-up: Brenda** · *hidden until unlocked by D15#2*  
   I sing with my eyes closed. It's about the feeling. Someone in red was beside me... it might have been the mic stand. I hang my scarf on it. Also I owe Rhonda three months' bar tab, so she's lovely, she is.
+- **[E32] Sealed statement: Sal, pizza driver** · 21:58 · *hidden until unlocked by visitor at the front desk*  
+  The bartender, Mei, paid me at the front door at 21:58. In coins. From a tip jar. It took four minutes and we both lost count twice. She was with me until gone ten. She tipped me a button.
 
 **Scene Photos**
 

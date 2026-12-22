@@ -67,7 +67,8 @@
     { "id": "E30", "role": "intel", "tool": "money_records", "kind": "record", "title": "Locker: courier receipt", "hidden": true, "body": "Bagged in the CCTV evidence locker (gala coat check): a courier receipt. 'From: N. Okafor. To: Meridian Antiquities. Contents: 1 compass, antique (VERY real). Insured for $220,000.'" },
     { "id": "E31", "role": "intel", "tool": "money_records", "kind": "record", "title": "Archive: Captain's Compass ledger", "hidden": true, "body": "Acquisitions ledger, Captain's Compass. Filed 5 Jan last year: 'Sent out for cleaning. Authorised: N. Okafor.' Returned six weeks later. No cleaning invoice, no conservator named. The maker's mark photo in this file doesn't match the compass in the case today." },
     { "id": "E32", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness: Captain Hal, retired keeper", "body": "Nobody went up that lighthouse after the professor came down. I watched that door from the bar like a hawk, half nine till ten.", "timestamp": "21:40" },
-    { "id": "E33", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness follow-up: Captain Hal", "hidden": true, "body": "Like a hawk. A hawk that dozes. The gala punch is very strong. Also my stool faced the ballroom, not the door. I watch doors with my ears, mostly." }
+    { "id": "E33", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness follow-up: Captain Hal", "hidden": true, "body": "Like a hawk. A hawk that dozes. The gala punch is very strong. Also my stool faced the ballroom, not the door. I watch doors with my ears, mostly." },
+    {"id": "E34", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Sealed statement: the gala caterer", "hidden": true, "body": "Dr. Moreau was at my shrimp table from 21:40 until they stopped the music. He was explaining footnotes to the shrimp. I couldn't get to the cocktail sauce. I have never wanted a man to leave a table more.", "timestamp": "21:40"}
   ],
   "contradictions": [
     { "a": "E01", "b": "E05", "kind": "lie", "note": "Nadia says she was on a long call; her phone log shows no calls." },
@@ -91,6 +92,7 @@
     "Meridian Antiquities, Geneva, returning Ms. Okafor's call about acquiring a second item from the collection. Is she available? No? We'll call back.",
     "Hello, this is the gala caterer. Someone took a whole tray of shrimp up the staff corridor at 9:40 and never brought the tray back. Not a clue, just upsetting."
   ],
+  "visitor": {"role": "field", "unlocks": "E34", "at": 0.4},
   "digs": [
     { "id": "D1", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Interview: Nadia Okafor", "prompt": "Nadia is calm. Very calm. Practiced calm.",
       "options": [

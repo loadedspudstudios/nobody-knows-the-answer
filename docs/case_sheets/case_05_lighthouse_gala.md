@@ -193,6 +193,8 @@ Professor Edmund Shaw, maritime historian, was found dead at the bottom of the l
   Nobody went up that lighthouse after the professor came down. I watched that door from the bar like a hawk, half nine till ten.
 - **[E33] Witness follow-up: Captain Hal** · *hidden until unlocked by D15#2*  
   Like a hawk. A hawk that dozes. The gala punch is very strong. Also my stool faced the ballroom, not the door. I watch doors with my ears, mostly.
+- **[E34] Sealed statement: the gala caterer** · 21:40 · *hidden until unlocked by visitor at the front desk*  
+  Dr. Moreau was at my shrimp table from 21:40 until they stopped the music. He was explaining footnotes to the shrimp. I couldn't get to the cocktail sauce. I have never wanted a man to leave a table more.
 
 **Scene Photos**
 

@@ -30,6 +30,8 @@ Five handcrafted cases for the vertical slice, plus bonus case 006 (Josh asked f
 - `two_views[]` (P15-04, host only): exactly 2 pairs `{id, event, a, b, true: "a"|"b", explains, note}`. Two roles get different accounts of one event; `true` names the right side, `explains` is a third reachable item that shows why the other side is a lie or a mistake. The two sides must reach different roles. Strung together they flag ?! like contradictions (not on 3-star cases).
 - `witness_tells[]` (P15-05, host only): at least 1 `{witness, tell, dig, kind, note}`. `witness` is a visible Field witness statement that is the wrong side of a `two_views` pair; `tell` is a hidden Field follow-up (wasn't wearing glasses, was asleep, owes the suspect money) that `dig` unlocks and that the pair names as its `explains`.
 - `verifies{}` (P15-02, host only): `eid -> {role, tool, text}`. When someone marks that item Doubtful on the board, the holder of `role` gets a verification lead with `text` (up to 80 characters; say which tool, never which side is true). Items without an entry fall back to their own role and tool. Every `two_views` side needs an entry.
+- `visitor` (P19-04): `{role, unlocks, at}`. Someone leaves a sealed statement at the front desk after `at` of the case timer (0.25 to 0.6). `unlocks` is a hidden item of that role which no minigame opens; its holder collects it from the Receptionist. It should clear an innocent, never name the culprit.
+- `mood` (P19-02, optional): pins the Supervisor's mood: `micromanager`, `bureaucrat`, `chaos` or `slacker`. Without it the game picks one.
 - `handoffs[]`: design notes for testers, not used at runtime.
 
 Validate after editing: `python3 tools/validate_cases.py cases cases` (also regenerates the `.md` sheets).

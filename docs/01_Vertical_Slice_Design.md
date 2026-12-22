@@ -257,7 +257,9 @@ A distraction director fires one individual distraction roughly every 90 seconds
 | Ringing Phone | Individual (the Supervisor names a player over the intercom) | Desk phone rings loudly and the ring muffles voice for players nearby | Answer it. 1 in 3 calls is a tip-off with a real clue that only the answerer hears. Others are wrong numbers and pizza orders |
 | Fire Drill | Team-wide | Alarm, sprinklers mist the room, everyone must walk to the assembly point by the door within 20s | Workstations lock for 25s total. Players who don't make it lose 1 sheet of paper |
 
-**Coffee:** making coffee at the machine (5s) gives that player "Caffeinated" for 3 minutes: their Printer Jam fixes are instant and they move 10% faster. Coffee spills are a post-slice distraction.
+**Coffee:** making coffee at the machine (5s) gives that player "Caffeinated" for 3 minutes: their Printer Jam fixes are instant and they move 10% faster. Coffee spills arrived with Phase 19.
+
+**Since Phase 19** the director watches how the team is doing instead of using fixed times, the Supervisor has one of four moods per case, and there are more interruptions (computer crash, power cut, parcel, coffee spill, scattered sheets, status updates and forms). See Phase 19 in `03_Development_Phases.md`.
 
 ## 13. Results and return
 

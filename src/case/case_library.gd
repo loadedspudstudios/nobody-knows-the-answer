@@ -35,12 +35,15 @@ static func briefing(c: Dictionary) -> Dictionary:
 	var suspects: Array = []
 	for s: Dictionary in c["suspects"]:
 		suspects.append({"name": s["name"], "occupation": s["occupation"], "look": s["look"]})
-	return {
+	var out := {
 		"number": c["number"], "title": c["title"], "summary": c["briefing"]["summary"],
 		"victim": c["briefing"]["victim"], "location": c["briefing"]["location"],
 		"time_window": c["briefing"]["time_window"], "suspects": suspects,
 		"timer_seconds": int(c["timer_seconds"]),
 	}
+	if c.has("mood_now"):  # P19-02
+		out["mood"] = Pacing.mood_public(c["mood_now"])
+	return out
 
 
 static func solution_text(c: Dictionary) -> Dictionary:

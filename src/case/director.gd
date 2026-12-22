@@ -29,7 +29,7 @@ const PAUSE_SECONDS: float = 120.0  # P16-03: once per case
 const SNAPSHOT_SECONDS: float = 30.0  # P16-04
 ## Everything that holds per-case state. Each may implement host_dropped(peer), host_rekey(old, new),
 ## host_sync_to(peer), host_snapshot(to_pid) and host_restore(snapshot, to_peer).
-const CASE_SYSTEMS: Array[String] = ["Investigation", "InvestigationBoard", "Interrogation", "ForensicsLab", "Cctv", "Archive", "Activity", "Leads", "Distractions"]
+const CASE_SYSTEMS: Array[String] = ["Investigation", "InvestigationBoard", "Interrogation", "ForensicsLab", "Cctv", "Archive", "Activity", "Leads", "Distractions", "Interruptions", "SupervisorCalls", "OfficeStaff"]
 const DROP_BARKS: Array[String] = [
 	"{name} has left the building. Nobody touch their desk. Nobody touch their lunch.",
 	"We've lost {name}. Not emotionally. Technically. Keep working.",
@@ -635,6 +635,9 @@ func _to_briefing() -> void:
 	_swap_requests = {}
 	_swap_until_ms = Time.get_ticks_msec() + int(_t["swap"] * 1000)
 	_deadline_ms = Time.get_ticks_msec() + int(_t["briefing"] * 1000)
+	var dist := distractions()
+	if dist:
+		_current["mood_now"] = dist.host_pick_mood(_current)  # P19-02
 	_c_briefing.rpc(CaseLibrary.briefing(_current), _t["briefing"], _t["swap"])
 
 
@@ -682,6 +685,9 @@ func _begin_systems() -> void:
 	var dist := distractions()
 	if dist:
 		dist.host_begin(_case_seconds)
+	var staff := get_parent().get_node_or_null("OfficeStaff") as OfficeStaff
+	if staff:
+		staff.host_begin(_current, _case_seconds)  # P19-04: the visitor's envelope
 
 
 func _on_accusation(correct: Dictionary, chosen: Dictionary) -> void:

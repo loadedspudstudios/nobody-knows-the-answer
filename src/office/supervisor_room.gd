@@ -93,6 +93,11 @@ func host_knock() -> void:
 	_peek_until = maxi(_peek_until, Time.get_ticks_msec() + int(KNOCK_S * 1000))
 
 
+## Host, P19-03: the blinds snap open and shut again. By the time you look, he's behind the chair.
+func host_snap(seconds: float = 1.1) -> void:
+	_hold_until = maxi(_hold_until, Time.get_ticks_msec() + int(seconds * 1000))
+
+
 @rpc("authority", "call_local", "reliable")
 func _c_blinds(state: Blinds) -> void:
 	if state == blinds:

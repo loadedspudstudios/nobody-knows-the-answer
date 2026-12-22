@@ -245,7 +245,17 @@ func _open() -> bool:
 		return false
 	var d := _distractions()
 	if d and d.stations_locked():
-		_c_toast.rpc_id(_sender(), "Stations are locked for the fire drill. Everybody out!")
+		var dark := Time.get_ticks_msec() >= d.lock_until_ms
+		_c_toast.rpc_id(_sender(), "The power's out. Give it a moment." if dark else "Stations are locked for the fire drill. Everybody out!")
+		return false
+	return true
+
+
+func _station_ok(role: String) -> bool:
+	## P19-05: nothing works at a station whose computer has crashed.
+	var i := _office().get_node_or_null("Interruptions") as Interruptions
+	if i and i.crashed.has(role):
+		_c_toast.rpc_id(_sender(), "%s has crashed. Hold [E] at the computer to reboot it, or fetch IT." % Roles.STATIONS[role])
 		return false
 	return true
 
@@ -268,6 +278,12 @@ func host_print(peer: int, evidence_id: String, note: String) -> bool:
 	var e: Dictionary = _by_id.get(evidence_id, {})
 	if e.is_empty() or not (e["role"] in _roles.get(peer, [])) or not _visible(e):
 		return false  # can't print what you can't see
+	var calls := _office().get_node_or_null("SupervisorCalls") as SupervisorCalls
+	if calls and calls.printing_held(peer):
+		_c_toast.rpc_id(peer, "Your printing is on hold until your form is filed at the front desk.")
+		return false
+	if not _station_ok(e["role"]):
+		return false
 	if e["kind"] == "lab" and labs_done_host(evidence_id) == false:
 		_c_toast.rpc_id(peer, "Nothing to print yet. Send the sample to the lab first.")
 		return false
@@ -296,7 +312,7 @@ func request_theory(text: String) -> void:
 	if not _open():
 		return
 	var peer := _sender()
-	if not (Roles.LEAD in _roles.get(peer, [])):
+	if not (Roles.LEAD in _roles.get(peer, [])) or not _station_ok(Roles.LEAD):
 		return
 	text = text.strip_edges().replace("[", "(").replace("]", ")").substr(0, MAX_THEORY_CHARS)
 	if text.is_empty():
@@ -311,7 +327,7 @@ func request_compare(evidence_id: String, suspect_index: int) -> void:
 		return
 	var peer := _sender()
 	var e: Dictionary = _by_id.get(evidence_id, {})
-	if e.is_empty() or e["tool"] != "print_compare" or not (e["role"] in _roles.get(peer, [])) or not _visible(e):
+	if e.is_empty() or e["tool"] != "print_compare" or not (e["role"] in _roles.get(peer, [])) or not _visible(e) or not _station_ok(e["role"]):
 		return
 	var list: Array = _case["suspects"]
 	if suspect_index < 0 or suspect_index >= list.size():
@@ -328,7 +344,7 @@ func request_lab(evidence_id: String) -> void:
 		return
 	var peer := _sender()
 	var e: Dictionary = _by_id.get(evidence_id, {})
-	if e.is_empty() or e["kind"] != "lab" or not (e["role"] in _roles.get(peer, [])) or not _visible(e) or _lab_due.has(evidence_id) or labs_done_host(evidence_id):
+	if e.is_empty() or e["kind"] != "lab" or not (e["role"] in _roles.get(peer, [])) or not _visible(e) or _lab_due.has(evidence_id) or labs_done_host(evidence_id) or not _station_ok(e["role"]):
 		return
 	var secs: float = float(e.get("delay_s", 45)) * _director().lab_scale()
 	_lab_due[evidence_id] = Time.get_ticks_msec() + int(secs * 1000)
@@ -353,7 +369,7 @@ func request_dig(dig_id: String, index: int) -> void:
 		return
 	var peer := _sender()
 	var g: Dictionary = _digs_by_id.get(dig_id, {})
-	if g.is_empty() or not (g["role"] in _roles.get(peer, [])):
+	if g.is_empty() or not (g["role"] in _roles.get(peer, [])) or not _station_ok(g["role"]):
 		return
 	var st: Dictionary = _dig_host[dig_id]
 	var options: Array = g["options"]
@@ -417,6 +433,24 @@ func _unlock(eid: String, auto_print: bool) -> void:
 		_enqueue(_sheet_data(e, false))  # free copy (MATCH cards, warrant returns)
 
 
+## P19-04: the minigames a player could try right now and nobody has touched, as [{id, title}] (host).
+func untried_digs(peer: int) -> Array:
+	var out: Array = []
+	for g: Dictionary in _digs_by_id.values():
+		var st: Dictionary = _dig_host[g["id"]]
+		if g["role"] in _roles.get(peer, []) and st["open"] and not st["done"] and (st["used"] as Dictionary).is_empty():
+			out.append({"id": g["id"], "title": g["title"]})
+	return out
+
+
+## P19-04: evidence handed over in person (the visitor's sealed statement). Goes to the role's holders only.
+func host_hand_over_item(eid: String) -> bool:
+	if not _by_id.has(eid) or _unlocked.has(eid):
+		return false
+	_unlock(eid, false)
+	return _unlocked.has(eid)
+
+
 func unlocked_ids() -> Array:
 	return _unlocked.keys()
 
@@ -427,7 +461,7 @@ func request_final(picks: Dictionary) -> void:
 	if not _open() or submitted:
 		return
 	var peer := _sender()
-	if not (Roles.LEAD in _roles.get(peer, [])):
+	if not (Roles.LEAD in _roles.get(peer, [])) or not _station_ok(Roles.LEAD):
 		return
 	for field: String in ["who", "how", "why"]:
 		if not (_tokens[field] as Dictionary).has(str(picks.get(field, ""))):

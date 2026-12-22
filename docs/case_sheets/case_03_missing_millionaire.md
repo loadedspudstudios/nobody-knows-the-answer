@@ -195,6 +195,8 @@ Eccentric shipping millionaire Reginald Vanderhoff vanished from his own 70th bi
   Percy? He never left my side from nine until midnight. We talked about yachts the whole time. Well, I talked. He nodded. Very attentive young man.
 - **[E32] Witness follow-up: Bunny Ashcombe** · *hidden until unlocked by D15#2*  
   I'd had a few champagnes. Six. Nine. Who counts? Now that I picture it, 'Percy' never blinked and was very... flat. It may have been the cardboard Percy from the photo booth.
+- **[E33] Sealed statement: Mrs. Bell, party cook** · 21:20 · *hidden until unlocked by visitor at the front desk*  
+  Mr. Higgins stood at my elbow polishing champagne flutes from twenty past nine until half past ten. All two hundred. He holds each one up to the light and sighs. The only time he left the kitchen was before that, for the cellar.
 
 **Scene Photos**
 

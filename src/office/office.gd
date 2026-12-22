@@ -98,6 +98,19 @@ func _ready() -> void:
 	var break_ui := BreakUI.new()
 	break_ui.name = "BreakUI"
 	add_child(break_ui)
+	# Phase 19: things that go wrong, the Supervisor's calls and forms, and the office characters.
+	var trouble := Interruptions.new()
+	trouble.name = "Interruptions"
+	add_child(trouble)
+	var calls := SupervisorCalls.new()
+	calls.name = "SupervisorCalls"
+	add_child(calls)
+	var staff := OfficeStaff.new()
+	staff.name = "OfficeStaff"
+	add_child(staff)
+	var sup_ui := SupervisorUI.new()
+	sup_ui.name = "SupervisorUI"
+	add_child(sup_ui)
 	_build_environment()
 	_build_room()
 	_build_board_wall()
@@ -108,6 +121,8 @@ func _ready() -> void:
 	_build_dressing()
 	_build_doors()
 	_build_props()
+	_build_phase19()
+	staff.build()
 	_wall_shadows_off(self)  # P6-12
 	PerfBudget.apply(self)  # P6-11
 	Settings._apply_video()
@@ -722,6 +737,7 @@ func _build_phase5() -> void:
 	add_child(exit_sign)
 	var exit_text := Label3D.new()
 	exit_text.text = "EXIT"
+	exit_text.add_to_group("glows")  # P19-05: still lit in a power cut
 	exit_text.font_size = 96
 	exit_text.pixel_size = 0.0025
 	exit_text.modulate = Color(0.3, 1.0, 0.4)
@@ -737,6 +753,42 @@ func _build_phase5() -> void:
 	speaker_root.add_child(grille)
 	add_child(speaker_root)
 	_label(speaker_root, "SUPERVISOR", Vector3(0, -0.25, 0.07), 28)
+
+
+## P19: the front desk (Dolores, the form tray, the visitor's envelope), the intercom on the island and the out tray.
+func _build_phase19() -> void:
+	var desk := _fixture("FrontDesk", "front desk", "Ring at", [], Vector3(4.1, 0, 5.35), Vector3(1.7, 1.1, 0.72), "wood", "res://assets/models/props/PROP_FrontDesk.glb", 1.0, PI)
+	var sign := Label3D.new()
+	sign.text = "R E C E P T I O N"
+	sign.font_size = 44
+	sign.pixel_size = 0.0022
+	sign.modulate = Palette.COLORS["cream"]
+	sign.outline_size = 0
+	sign.position = Vector3(0, 0.92, 0.316)  # on the coral band
+	desk.add_child(sign)
+	_fixture("FormTray", "form tray", "Rummage in", ["{name} finds a form requesting more forms.", "Form 12: 'Reason for filling in this form'. Blank since 1998.", "{name} finds a sandwich receipt. It has been approved."],
+		Vector3(3.52, 1.101, 5.13), Vector3(0.36, 0.24, 0.26), "charcoal", "res://assets/models/props/PROP_WireBasket.glb", 1.0, PI)
+	var call := _fixture("Intercom", "intercom", "Buzz the", ["INTERCOM: 'This is a recording. Beep.'", "INTERCOM: 'If you're lost, so am I.'", "INTERCOM: 'Stop pressing that.'"],
+		Vector3(-1.12, 0.951, 0.02), Vector3(0.32, 0.36, 0.24), "charcoal", "res://assets/models/props/PROP_BossIntercom.glb", 1.0, 0.25)
+	_tape(call, "BOSS LINE", Vector3(0, 0.02, 0.125), 0.0)
+	# The out tray catches what the printer throws, until somebody runs into it (Interruptions).
+	var top := Interruptions.TRAY
+	var size := Interruptions.TRAY_SIZE
+	var tray := _box(self, "OutTray", Vector3(size.x, 0.04, size.y), top - Vector3(0, 0.02, 0), "wood")
+	for side: float in [-1.0, 1.0]:
+		_box(tray, "RimX", Vector3(0.025, 0.09, size.y + 0.02), Vector3(side * (size.x / 2 + 0.0125), 0.03, 0), "charcoal")
+		tray.add_child(_mesh_box(Vector3(0.05, top.y - 0.045, 0.05), "charcoal", Vector3(side * (size.x / 2 - 0.05), -(top.y - 0.045) / 2 - 0.021, 0.27)))
+		tray.add_child(_mesh_box(Vector3(0.05, top.y - 0.045, 0.05), "charcoal", Vector3(side * (size.x / 2 - 0.05), -(top.y - 0.045) / 2 - 0.021, -0.27)))
+	_box(tray, "RimZ", Vector3(size.x, 0.09, 0.025), Vector3(0, 0.03, size.y / 2 + 0.0125), "charcoal")
+	_tape(tray, "OUT (DO NOT RUN)", Vector3(0, 0.035, size.y / 2 + 0.028), 0.0)
+	var box := BoxShape3D.new()
+	box.size = Vector3(0.46, 0.31, 0.36)
+	var art := Toon.model("PROP_Parcel")
+	art.position.y = -0.155
+	var parcel := Prop.make("Parcel", "parcel", box, art, 1.2)
+	parcel.position = Interruptions.PARCEL_HOME
+	parcel.rest_height = 0.16
+	get_node("Props").add_child(parcel)
 
 
 func _build_dressing() -> void:
