@@ -81,7 +81,8 @@ func _c_grid(at: Transform3D) -> void:
 	var me := Player.find(get_tree(), multiplayer.get_unique_id())
 	if me and me.seat is RaceChair:
 		me.velocity = Vector3.ZERO
-		me.global_position = at.origin + Vector3.UP * 0.05
+		me.grid_spot = at.origin + Vector3.UP * 0.05
+		me.global_position = me.grid_spot
 		me.set("_yaw", at.basis.get_euler().y)
 
 

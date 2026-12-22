@@ -80,6 +80,9 @@ func _run() -> void:
 			await get_tree().process_frame
 		_begin_at.rpc(Time.get_unix_time_from_system() + 1.0)
 	else:
+		# On a bad line it can take seconds before a newcomer hears from the others at all. That's joining, not smoothness.
+		while [_player("Bob"), _player("Carol"), _player("Host")].any(func(p: Player) -> bool: return p == null or (not p.is_local() and p._seen.is_empty())):
+			await get_tree().process_frame
 		_hello.rpc_id(1)
 	while _t0 == 0.0:
 		await get_tree().process_frame
