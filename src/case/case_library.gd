@@ -4,6 +4,24 @@ class_name CaseLibrary
 ## Export note: add "data/cases/*.json" to the export preset's non-resource include filter.
 
 const DIR: String = "res://data/cases"
+## P20-01: what kind of case it is: the stamp on the folder, and the minigame that comes with it. The last four are
+## designed in docs/08_Later_Categories.md and have no minigame yet.
+const CATEGORIES: Dictionary = {
+	"murder": {"name": "MURDER", "color": "red", "signature": "Time of death"},
+	"missing": {"name": "MISSING", "color": "blue", "signature": "Last seen trail"},
+	"theft": {"name": "THEFT", "color": "darkwood", "signature": "Getaway route"},
+	"espionage": {"name": "ESPIONAGE", "color": "navy", "signature": "Leak trace"},
+	"blackmail": {"name": "BLACKMAIL", "color": "charcoal", "signature": ""},
+	"heist": {"name": "HEIST", "color": "plant", "signature": ""},
+	"cold_case": {"name": "COLD CASE", "color": "slate", "signature": ""},
+	"serial": {"name": "SERIAL", "color": "coral", "signature": ""},
+}
+## P20-06: a twist on the office's own rules, printed on the folder.
+const CONDITIONS: Dictionary = {
+	"muted": {"name": "LOST VOICE", "line": "One of you can't talk. Slips, the board and quick calls still work."},
+	"short_paper": {"name": "PAPER SHORTAGE", "line": "Two sheets each. Choose well."},
+	"landscape": {"name": "SIDEWAYS PRINTER", "line": "Prints come out wide and cut off. Read the rest aloud."},
+}
 
 
 static func load_all() -> Array[Dictionary]:
@@ -26,7 +44,7 @@ static func summary(c: Dictionary) -> Dictionary:
 		"id": c["id"], "number": c["number"], "title": c["title"], "type": c["type"],
 		"difficulty": int(c["difficulty"]), "est_minutes": int(c["est_minutes"]),
 		"suspects": (c["suspects"] as Array).size(), "special": c["special_condition"],
-		"unlock": int(c["unlock_reputation"]),
+		"unlock": int(c["unlock_reputation"]), "category": c.get("category", ""), "condition": c.get("condition", ""),
 	}
 
 
@@ -41,6 +59,9 @@ static func briefing(c: Dictionary) -> Dictionary:
 		"time_window": c["briefing"]["time_window"], "suspects": suspects,
 		"timer_seconds": int(c["timer_seconds"]),
 	}
+	for k: String in ["condition", "muted_role"]:  # P20-06
+		if c.has(k):
+			out[k] = c[k]
 	if c.has("mood_now"):  # P19-02
 		out["mood"] = Pacing.mood_public(c["mood_now"])
 	return out

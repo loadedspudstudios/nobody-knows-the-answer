@@ -88,6 +88,10 @@ func host_say(peer: int, text: String) -> bool:
 	if not can_talk(peer):
 		_c_refused.rpc_id(peer, "Ghosts can listen, but the living can't hear them until the case is over.")
 		return false
+	var d := get_parent().get_node_or_null("Director") as Director
+	if d and d.has_lost_voice(peer) and not text in QUICK:  # P20-06: quick calls are pointing and waving
+		_c_refused.rpc_id(peer, "You've lost your voice. Use quick calls, request slips and the board.")
+		return false
 	var now := Time.get_ticks_msec()
 	var recent: Array = (_sent.get(peer, []) as Array).filter(func(t: int) -> bool: return now - t < BURST_MS)
 	_sent[peer] = recent
@@ -127,9 +131,10 @@ func _process(_delta: float) -> void:
 				_flag_until.erase(key)
 		_send_flags()
 	var voice := get_parent().get_node_or_null("Voice") as VoiceChat
+	var d := get_parent().get_node_or_null("Director") as Director
 	for n: Node in get_tree().get_nodes_in_group("players"):
 		var p := n as Player
-		p.show_icon("unheard" if flags.has(p.peer_id) else ("talk" if voice and voice.is_talking(p.peer_id) else ""))
+		p.show_icon("unheard" if flags.has(p.peer_id) or (d and d.has_lost_voice(p.peer_id)) else ("talk" if voice and voice.is_talking(p.peer_id) else ""))
 
 
 # --- host -> everyone ----------------------------------------------------------------------------------

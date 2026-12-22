@@ -1,15 +1,71 @@
 # Playtest case files
 
-Five handcrafted cases for the vertical slice, plus bonus case 006 (Josh asked for stupidly funny cases like a missing neighborhood cat). Each `.json` file is the source of truth the game loads; each `.md` file is generated from it for reading and paper playtests.
+Ten handcrafted cases. 001 to 006 came with the vertical slice, 007 to 010 with Phase 20. Each `.json` file in `data/cases` is the source of truth the game loads; each `.md` file in `docs/case_sheets` is generated from it for reading and paper playtests.
 
-| # | Case | Type | Difficulty | Timer | Unlock | Special |
+| # | Case | Category | Difficulty | Timer | Unlock | Special |
 |---|---|---|---|---|---|---|
 | 001 | The Purloined Prize Pumpkin | Theft | ★☆☆ | 12:00 | 0 | Tutorial |
-| 002 | The Shredder Job | Embezzlement | ★☆☆ | 13:00 | 0 | Obvious-motive suspect lies about something else |
-| 003 | The Missing Millionaire | Missing person | ★★☆ | 14:00 | 0 | Conflicting witnesses |
+| 002 | The Shredder Job | Espionage | ★☆☆ | 13:00 | 0 | Obvious-motive suspect lies about something else |
+| 003 | The Missing Millionaire | Missing | ★★☆ | 14:00 | 0 | Conflicting witnesses |
 | 004 | Death at the Karaoke Bar | Murder | ★★☆ | 15:00 | 10 rep | Scene was cleaned |
-| 005 | The Lighthouse Gala | Murder | ★★★ | 16:00 | 20 rep | Planted (forged) evidence. No "?!" indicators (3-star) |
-| 006 | Where Is Mittens? | Missing cat | ★☆☆ | 12:00 | 0 | Everyone lies, only one lie matters |
+| 005 | The Lighthouse Gala | Murder | ★★★ | 16:00 | 20 rep | Planted (forged) evidence |
+| 006 | Where Is Mittens? | Missing | ★☆☆ | 12:00 | 0 | Everyone lies, only one lie matters |
+| 007 | The Button Job | Theft | ★★☆ | 14:00 | 10 rep | None |
+| 008 | Twelve Minus One Penguins | Missing | ★☆☆ | 13:00 | 0 | **Lost voice** |
+| 009 | The Sauce Must Not Leave | Espionage | ★★☆ | 14:00 | 10 rep | **Paper shortage** |
+| 010 | Murder at the Talent Show | Murder | ★★★ | 15:00 | 20 rep | **Sideways printer** |
+
+## Write a new case in a day
+
+The target after launch is **one new case a month**.
+
+1. **Start:** `python3 tools/new_case.py "Death of a Snowman" murder` (or `missing`, `theft`, `espionage`; add `--condition landscape`, `--difficulty 2`, `--unlock 10`). It writes a complete case into `data/case_drafts` with a TODO wherever words are needed. The ids, unlocks, clocks and links already fit together, so you mostly write jokes.
+2. **Story first (1 h).** Fill in `briefing`, `suspects`, `methods`, `motives` and `solution`. Say the solution out loud in three sentences. If you can't, simplify it.
+3. **The three key links (1 h).** Who: E03 against E04. How: E10 with E13. Why: E08 with E14. Each pair must make sense only when two people talk.
+4. **The rest of the evidence (2 h).** Every `body` says what the item is for. Then its `pin`: a few big words (20 characters) and one short fact (26).
+5. **Minigames (1 h).** Three options each. The wrong ones should be the funniest lines in the case.
+6. **The signature minigame** (D16). Put the deciding fact in the item that `needs` points at, word for word.
+7. **The rooms (1 h).** Interview tells, lab, CCTV and the Archive box.
+8. **Replays (`vary`, 30 min).** Two more false witnesses and two or three small details to swap.
+9. **Check as you go:** `python3 tools/new_case.py --check` lists the TODOs left and anything that doesn't fit.
+10. **Publish:** `python3 tools/new_case.py --publish` moves finished drafts into the game, writes their case sheets and checks every case 50 ways.
+11. **Play it:** `godot -- --host --unlock_all`. Add `--case_seed=0` to get it exactly as written, or `--case_seed=7` for one particular deal.
+
+Before publishing, ask:
+
+- Is it silly, and would a ten-year-old laugh at the title?
+- Does the innocent's lie have a harmless, embarrassing reason?
+- Can you solve it with only the board and people talking? (Do the paper playtest below.)
+- Does any single screen give away the culprit?
+- Could every body be a sentence shorter?
+- Does it reuse existing models? New ones follow docs/06_Model_Pipeline.md and go on the art list.
+
+## Categories, signature minigames and conditions
+
+`category` puts the stamp on the folder, sets the least evidence a case needs, and brings exactly one signature minigame.
+
+| Category | Needs at least | Signature (`action`, tool) | Each option has | Also on the dig |
+|---|---|---|---|---|
+| `murder` | 2 lab, 1 exam, 1 bank | `death_window`, Evidence Exam | `from`, `to` | `clues`: temp, watch, meal, each `big` + `fact` |
+| `missing` | 2 witness, 1 map, 1 keycard | `trail`, Location Map | `pos` | `stops` (3 × `label`, `pos`) and `order` |
+| `theft` | 1 photo, 2 keycard, 1 bank | `getaway`, Camera and Keycard Logs | `card`, `cam` | |
+| `espionage` | 2 phone and email, 1 keycard, 1 bank | `leak`, Phone and Email Logs | `copy` | |
+
+- One option unlocks the hidden item, the other two make you wait. `needs` lists the items (`eid`, plus the exact `text` in its body) that decide it. They must belong to a player on the other side of a team of 2. `order` and `needs` never leave the host.
+- Blackmail, Heist, Cold case and Serial are designed in docs/08_Later_Categories.md and can't be used yet.
+
+`condition` (optional) puts a red sticker on the folder: `muted` (whoever holds one random role can't use voice or typed chat; quick calls, slips and the board still work), `short_paper` (2 sheets per role instead of 4, so no role may hold more than 2 key items) or `landscape` (every print loses the end of its text, so its owner has to say it).
+
+## The same case, dealt differently
+
+Every run deals a case from a random seed (`src/case/case_variation.gd`). The culprit, the method, the motive and the proof never change. These do: the false witness, the locker code, the Archive box, the CCTV decoys and camera order, the order of suspects, minigame options and lab trays, and the small details. A replay always gets another false witness and another code. Seed 0 is the case as written.
+
+`vary` holds what the seed picks from:
+
+- `details[]`: `{find, pool}`. `find` is replaced everywhere by a word from `pool`, which includes itself. Never use a detail that proves something.
+- `herrings[]`: 2 or more other false witnesses. Each has the `witness` statement, the `tell`, the `dig` (one option with `tells: true`), the `view` (event and note), `kind`, `note` and `verify`.
+
+The validator is Python and the game is GDScript, so the dealing exists twice. After changing either, run `python3 tools/check_variants.py`: it deals every case both ways and compares them.
 
 ## Design rules every case follows
 
@@ -35,15 +91,15 @@ Five handcrafted cases for the vertical slice, plus bonus case 006 (Josh asked f
 - `mood` (P19-02, optional): pins the Supervisor's mood: `micromanager`, `bureaucrat`, `chaos` or `slacker`. Without it the game picks one.
 - `handoffs[]`: design notes for testers, not used at runtime.
 
-Validate after editing: `python3 tools/validate_cases.py cases cases` (also regenerates the `.md` sheets).
+Validate after editing: `python3 tools/validate_cases.py data/cases docs/case_sheets` (checks every case as written and dealt 50 ways, and regenerates the `.md` sheets).
 
 ## Paper playtest (before any code exists)
 
-You can test the cases at a table this week, and it's the cheapest way to find broken logic.
+You can test a case at a table before anyone loads the game, and it's the cheapest way to find broken logic.
 
 1. One person is the GM and holds the answer key at the bottom of each `.md`.
 2. Print each role's private section separately (one per player). With 2 or 3 players, combine roles as in the design doc section 9.
-3. Lay the briefing and the 3 suspect cards on a table (the "board"). Give each player 4 index cards (their paper budget) to copy findings onto and pin.
+3. Lay the briefing and the 3 suspect cards on a table (the "board"). Give each player 4 index cards (2 with a paper shortage) (their paper budget) to copy findings onto and pin.
 4. Players talk only. They can't show their private sheets.
 5. Print Compare: Forensic gets the result only after they say which suspect they think matches. Lab results: GM hands them over 45 s after they're requested.
 6. Every ~90 s the GM fires a distraction (stand up and walk to another seat for 15 s; or the GM "calls" a random player and whispers a tip-off).

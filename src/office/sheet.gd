@@ -10,13 +10,19 @@ var data: Dictionary = {}
 var _face: MeshInstance3D
 
 
+## P20-06: the sideways printer turns the paper round.
+static func page_px(d: Dictionary) -> Vector2i:
+	return Vector2i(TEX_SIZE.y, TEX_SIZE.x) if d.get("wide", false) else TEX_SIZE
+
+
 static func make_sheet(d: Dictionary) -> Sheet:
+	var paper := Vector2(SIZE.y, SIZE.x) if d.get("wide", false) else SIZE
 	var shape := BoxShape3D.new()
-	shape.size = Vector3(SIZE.x, 0.02, SIZE.y)  # thicker than it looks so it can't tunnel
+	shape.size = Vector3(paper.x, 0.02, paper.y)  # thicker than it looks so it can't tunnel
 	var visual := Node3D.new()
 	var mesh := MeshInstance3D.new()
 	var bm := BoxMesh.new()
-	bm.size = Vector3(SIZE.x, 0.003, SIZE.y)
+	bm.size = Vector3(paper.x, 0.003, paper.y)
 	mesh.mesh = bm
 	var mat := StandardMaterial3D.new()
 	mat.albedo_color = Color(0.98, 0.97, 0.93)
@@ -26,7 +32,7 @@ static func make_sheet(d: Dictionary) -> Sheet:
 	# P29-05: the page itself lies on top of the paper, whole and the right way up (a box face only fits a slice of it).
 	var face := MeshInstance3D.new()
 	var q := QuadMesh.new()
-	q.size = SIZE
+	q.size = paper
 	q.orientation = PlaneMesh.FACE_Y
 	face.mesh = q
 	face.position.y = 0.0022

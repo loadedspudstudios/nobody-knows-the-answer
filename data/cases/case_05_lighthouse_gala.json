@@ -3,6 +3,7 @@
   "number": "005",
   "title": "The Lighthouse Gala",
   "type": "Murder",
+  "category": "murder",
   "difficulty": 3,
   "est_minutes": 15,
   "timer_seconds": 960,
@@ -48,7 +49,7 @@
     { "id": "E11", "role": "forensic", "tool": "lab_request", "kind": "lab", "model": "PROP_EvSample", "title": "Lab: note signed 'F.M.'", "pin": {"piece": "bag", "big": "NOTE FROM \"F.M.\"", "fact": "laser printed, 21:40", "prop": "PROP_EvSample"}, "delay_s": 45, "body": "Note reads 'Meet me at the top, 21:40. Come alone. - F.M.' The signature is a printed handwriting font, not ink. Toner matches a museum laser printer." },
     { "id": "E12", "role": "forensic", "tool": "lab_request", "kind": "lab", "model": "PROP_EvSample", "title": "Lab: time of death", "pin": {"piece": "bag", "big": "TIME OF DEATH", "fact": "21:40 to 21:55", "prop": "PROP_WallClockLED"}, "delay_s": 45, "body": "Time of death between 21:40 and 21:55. Champagne in victim's stomach: no toxins." },
     { "id": "E13", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness: Omar, gala bartender", "pin": {"piece": "quote", "big": "MONOCLE WENT UP", "fact": "21:28, back in 5 min"}, "timestamp": "21:28", "body": "That professor with the monocle went up the lighthouse around 9:30 looking twitchy. Came back down five minutes later looking even twitchier." },
-    { "id": "E14", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness: gala guest", "pin": {"piece": "quote", "big": "VIVIAN DANCED", "fact": "did the worm at 21:45"}, "body": "Vivian never left the dance floor. She did the worm at 9:45. Twice. Nobody could look away." },
+    { "id": "E14", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness: gala guest", "pin": {"piece": "quote", "big": "VIVIAN DANCED", "fact": "did the worm at 21:45"}, "body": "Vivian never left the dance floor. The shrimp came out at 21:35 and she danced through that too. She did the worm at 9:45. Twice. Nobody could look away." },
     { "id": "E15", "role": "field", "tool": "scene_photos", "kind": "photo", "title": "Scene photos: lighthouse", "pin": {"piece": "photo", "big": "DENTED TELESCOPE", "fact": "case was unlocked", "prop": "PROP_EvTelescope"}, "body": "Body at the foot of the spiral stairs. Telescope display case unlocked, telescope's brass end cap dented. A folded note in Shaw's jacket pocket." },
     { "id": "E16", "role": "field", "tool": "location_map", "kind": "map", "title": "Museum floor plan", "pin": {"piece": "map", "big": "DIRECTOR'S OFFICE", "fact": "the only laser printer"}, "body": "Ballroom, gallery (Captain's Compass display), Director's Office with the museum's only laser printer, and the lighthouse door at the end of the staff corridor. Margin note: 'Gala coat check overflow goes in the CCTV evidence locker, 914.'" },
     { "id": "E17", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Nadia Okafor (cracked)", "pin": {"piece": "quote", "big": "I STEPPED OUT", "fact": "the call was \"imaginary\""}, "hidden": true, "body": "I may have stepped out of my office. Briefly. To check on the lighthouse. Because I care about lighthouses. A normal amount. The phone call was... also brief. And imaginary." },
@@ -68,7 +69,8 @@
     { "id": "E31", "role": "intel", "tool": "money_records", "kind": "record", "title": "Archive: Captain's Compass ledger", "pin": {"piece": "news", "big": "COMPASS SENT OUT", "fact": "authorised: N. Okafor"}, "hidden": true, "body": "Acquisitions ledger, Captain's Compass. Filed 5 Jan last year: 'Sent out for cleaning. Authorised: N. Okafor.' Returned six weeks later. No cleaning invoice, no conservator named. The maker's mark photo in this file doesn't match the compass in the case today." },
     { "id": "E32", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness: Captain Hal, retired keeper", "pin": {"piece": "quote", "big": "NOBODY WENT UP", "fact": "watched 21:30 to 22:00"}, "body": "Nobody went up that lighthouse after the professor came down. I watched that door from the bar like a hawk, half nine till ten.", "timestamp": "21:40" },
     { "id": "E33", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness follow-up: Captain Hal", "pin": {"piece": "quote", "big": "I DOZED", "fact": "stool faced the ballroom"}, "hidden": true, "body": "Like a hawk. A hawk that dozes. The gala punch is very strong. Also my stool faced the ballroom, not the door. I watch doors with my ears, mostly." },
-    {"id": "E34", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Sealed statement: the gala caterer", "pin": {"piece": "quote", "big": "MOREAU, SHRIMP", "fact": "at the table from 21:40"}, "hidden": true, "body": "Dr. Moreau was at my shrimp table from 21:40 until they stopped the music. He was explaining footnotes to the shrimp. I couldn't get to the cocktail sauce. I have never wanted a man to leave a table more.", "timestamp": "21:40"}
+    {"id": "E34", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Sealed statement: the gala caterer", "pin": {"piece": "quote", "big": "MOREAU, SHRIMP", "fact": "at the table from 21:40"}, "hidden": true, "body": "Dr. Moreau was at my shrimp table from 21:40 until they stopped the music. He was explaining footnotes to the shrimp. I couldn't get to the cocktail sauce. I have never wanted a man to leave a table more.", "timestamp": "21:40"},
+    { "id": "E35", "role": "forensic", "tool": "evidence_exam", "kind": "photo", "title": "The professor's wristwatch", "pin": {"piece": "bag", "big": "STOPPED AT 21:46", "fact": "minute hand in his sleeve", "prop": "PROP_EvidenceBag"}, "hidden": true, "model": "PROP_EvSample", "body": "The missing minute hand turned up in his sleeve lining, bent at the 46. The watch stopped at 21:46, when he hit the stairs. By then only one key was inside the lighthouse.", "timestamp": "21:46" }
   ],
   "contradictions": [
     { "a": "E01", "b": "E05", "kind": "lie", "note": "Nadia says she was on a long call; her phone log shows no calls." },
@@ -183,6 +185,12 @@
         { "label": "Ever seen a ghost in the lighthouse?", "reply": "Twice. Both times it was a seagull.", "retry_s": 20 },
         { "label": "Which way was your stool facing?", "reply": "Facing? Well now...", "unlocks": "E33" },
         { "label": "Did you know Edmund?", "reply": "Good man. Terrible at knots.", "retry_s": 20 }
+      ] },
+    { "id": "D16", "role": "forensic", "tool": "evidence_exam", "action": "death_window", "model": "PROP_EvSample", "title": "Time of death: the last hour", "prompt": "Pick the window that fits all three. Ask Field when the shrimp came out.", "needs": [{"eid": "E14", "text": "shrimp came out at 21:35"}], "clues": [{"icon": "temp", "big": "ONE DEGREE COOL", "fact": "an hour, measured at 22:45"}, {"icon": "watch", "big": "SMASHED", "fact": "hour hand near ten, no minute hand"}, {"icon": "meal", "big": "SHRIMP, BARELY CHEWED", "fact": "minutes before he died"}],
+      "options": [
+        { "label": "21:10 to 21:30", "from": "21:10", "to": "21:30", "reply": "Then whose shrimp is this? The kitchen hadn't served any.", "retry_s": 15 },
+        { "label": "21:40 to 21:55", "from": "21:40", "to": "21:55", "reply": "Temperature, watch and shrimp all agree. Exam note added.", "unlocks": "E35" },
+        { "label": "22:00 to 22:15", "from": "22:00", "to": "22:15", "reply": "Too warm for that. And he was found at 22:10, very much finished.", "retry_s": 15 }
       ] }
   ],
   "two_views": [
@@ -263,5 +271,28 @@
     "unlocks": "E29",
     "locker": {"code": "914", "clue": "E16", "unlocks": "E30"}
   },
-  "archive": {"aisle": "financial", "date": "5 Jan", "box": "F-33", "boxes": ["F-30", "F-33", "F-36"], "clue": "E02", "unlocks": "E31"}
+  "archive": {"aisle": "financial", "date": "5 Jan", "box": "F-33", "boxes": ["F-30", "F-33", "F-36"], "clue": "E02", "unlocks": "E31"},
+  "vary": {
+    "details": [
+      { "find": "F-12", "pool": ["F-12", "F-19", "F-27"] },
+      { "find": "V-01", "pool": ["V-01", "V-05", "V-11"] },
+      { "find": "pipe he never lights", "pool": ["pipe he never lights", "cigar he never lights", "candle he never lights"] }
+    ],
+    "herrings": [
+      { "witness": {"title": "Witness: Sister Agnes, raffle seller", "pin": {"piece": "quote", "big": "THE DOOR STAYED SHUT", "fact": "21:30 to 22:00"}, "body": "Nobody used the lighthouse door between half past nine and ten. My raffle table was right beside it. Door with the little anchor on. Not a soul.", "timestamp": "21:40"},
+        "tell": {"title": "Witness follow-up: Sister Agnes", "pin": {"piece": "quote", "big": "WRONG DOOR", "fact": "it was the broom cupboard"}, "body": "There are two doors with an anchor on? Oh dear. Mine smelled of floor polish. I sat guarding the broom cupboard. In my defence, nobody went up that either."},
+        "dig": {"title": "Re-interview: Sister Agnes, raffle seller", "prompt": "Agnes will answer one question per raffle ticket.", "options": [{"label": "What's first prize?", "reply": "A smaller raffle.", "retry_s": 20}, {"label": "Which door had the anchor on?", "reply": "THE door. Is there... another?", "tells": true}, {"label": "Did Edmund buy a ticket?", "reply": "Three. He argued about the date on them.", "retry_s": 20}]},
+        "view": {"event": "Did anyone use the lighthouse door after Felix came down?", "note": "Sister Agnes was sitting by the broom cupboard; the door log shows the director's master key going in at 21:41."},
+        "kind": "wrong_spot",
+        "note": "Agnes guarded the wrong door.",
+        "verify": "Re-interview Sister Agnes (Witness Statements)." },
+      { "witness": {"title": "Witness: Lord Pim, patron", "pin": {"piece": "quote", "big": "I LEANED ON IT", "fact": "21:35 until ten"}, "body": "I leaned on the lighthouse door from 21:35 until ten. All my weight. Nobody could possibly have got past me, sir.", "timestamp": "21:40"},
+        "tell": {"title": "Witness follow-up: Lord Pim", "pin": {"piece": "quote", "big": "IT HAD A BLOWHOLE", "fact": "he leaned on the whale"}, "body": "Large, grey, slightly damp. It had a brass plaque. And a blowhole. I believe I may have been leaning on the whale. Splendid whale."},
+        "dig": {"title": "Re-interview: Lord Pim, patron", "prompt": "Lord Pim is looking for his other glove. One question.", "options": [{"label": "What did the door feel like?", "reply": "Curved, now that you ask...", "tells": true}, {"label": "Did you see the director?", "reply": "Wonderful girl. Gave me a shrimp. Took it back.", "retry_s": 20}, {"label": "How much did you donate?", "reply": "My presence.", "retry_s": 20}]},
+        "view": {"event": "Did anyone use the lighthouse door after Felix came down?", "note": "Lord Pim was leaning on the whale exhibit; the door log shows the director's master key going in at 21:41."},
+        "kind": "wrong_spot",
+        "note": "Lord Pim leaned on a model whale.",
+        "verify": "Re-interview Lord Pim (Witness Statements)." }
+    ]
+  }
 }

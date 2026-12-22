@@ -177,14 +177,18 @@ func open_folder(s: Dictionary) -> void:
 	PaperKit.write(CaseLibrary.stars(int(s["difficulty"])), 30, facts, false, Color(0.80, 0.55, 0.12))
 	PaperKit.field("Type", str(s["type"]), facts, 22)
 	PaperKit.field("Takes about", "%d minutes" % int(s["est_minutes"]), facts, 22)
-	if str(s["special"]) != "" and str(s["special"]) != "none":
+	if str(s["special"]) != "" and str(s["special"]) != "none" and str(s.get("condition", "")) == "":
 		PaperKit.field("Special condition", str(s["special"]), facts, 22)
 	var sheet := cover.get_parent() as Control
 	PaperKit.photo(sheet, Vector2(316, 152), Vector2(158, 176), 4.0, null, "photo", "the scene")
 	PaperKit.tape(sheet, Vector2(352, 142), 84, -4)
+	var cat: Dictionary = CaseLibrary.CATEGORIES.get(str(s.get("category", "")), {})  # P20-01
+	if not cat.is_empty():
+		PaperKit.stamp(sheet, Vector2(322, 348), str(cat["name"]), 6, Palette.COLORS[cat["color"]])
+	_condition_sticker(sheet, str(s.get("condition", "")), Vector2(38, 440))
 	if not open_to_us:
-		PaperKit.stamp(sheet, Vector2(130, 430), "LOCKED", -9)
-		PaperKit.write("The agency needs %d reputation for this one." % int(s["unlock"]), 20, cover, false, PaperKit.STAMP_RED).custom_minimum_size.x = 250
+		PaperKit.stamp(sheet, Vector2(130, 372 if str(s.get("condition", "")) != "" else 430), "LOCKED", -9)  # above the sticker
+		PaperKit.write("Needs %d reputation." % int(s["unlock"]), 20, cover, false, PaperKit.STAMP_RED).custom_minimum_size.x = 250
 	var people := _folder.add_page("Persons of interest", "Case file #%s" % s["number"])
 	var row := Control.new()
 	row.custom_minimum_size = Vector2(430, 230)
@@ -200,6 +204,17 @@ func open_folder(s: Dictionary) -> void:
 	_folder.add_action("Close", close_folder, false)
 	_folder.show_page(0)
 	_open_file()
+
+
+## P20-06: the red sticker for a case played under a special condition.
+func _condition_sticker(sheet: Control, id: String, at: Vector2) -> void:
+	var c: Dictionary = CaseLibrary.CONDITIONS.get(id, {})
+	if c.is_empty():
+		return
+	var red: Color = Palette.COLORS["red"]
+	PaperKit.make(PaperKit.Bit.SHEET, sheet, at, Vector2(434, 86), -1.2, red)
+	PaperKit.line(str(c["name"]), 34, sheet, at + Vector2(18, 2), false, Color.WHITE)
+	PaperKit.paragraph(str(c["line"]), 21, sheet, Rect2(at + Vector2(18, 41), Vector2(400, 40)), false, 15).add_theme_color_override("font_color", Color.WHITE)
 
 
 func _open_file() -> void:
@@ -340,13 +355,22 @@ func _fill_case_file(f: CaseFile) -> void:
 		i += 1
 	var p3 := f.add_page("On the case", over)
 	PaperKit.field("Your job", Roles.display(_director().my_roles()), p3, 22)
+	var team: Array[String] = []
 	for id: int in _director().roles:
 		if id != multiplayer.get_unique_id():
-			PaperKit.field(Net.display_name(id), Roles.display(_director().roles[id]), p3, 18)
+			team.append("%s: %s" % [Net.display_name(id), Roles.display(_director().roles[id])])
+	if not team.is_empty():
+		PaperKit.field("Your team", "\n".join(team), p3, 17)
 	PaperKit.make(PaperKit.Bit.RULE, p3, Vector2.ZERO, Vector2(434, 4))
 	if b.has("mood"):  # P19-02
 		PaperKit.field("Today's Supervisor", "%s. %s" % [b["mood"]["name"], b["mood"]["blurb"]], p3, 18)
-	PaperKit.write("One accusation. Who, How and Why must all be right.", 20, p3)
+	if str(b.get("condition", "")) == "":
+		PaperKit.write("One accusation. Who, How and Why must all be right.", 20, p3)
+	else:  # P20-06
+		var slot := Control.new()
+		slot.custom_minimum_size = Vector2(434, 92)
+		p3.add_child(slot)
+		_condition_sticker(slot, str(b["condition"]), Vector2(0, 2))
 
 
 func _case_file_key() -> void:
@@ -372,7 +396,8 @@ func _on_investigation(seconds: float) -> void:
 	_timer_end_ms = Time.get_ticks_msec() + int(seconds * 1000)
 	_timer_title = "CASE TIMER"
 	_refresh_paper_hud()
-	show_toast("Go to your station and press E. The briefing cards are on the island, and [G] opens the case file.")
+	show_toast("You've lost your voice! Use quick calls, request slips and the board." if _director().has_lost_voice(multiplayer.get_unique_id())
+		else "Go to your station and press E. The briefing cards are on the island, and [G] opens the case file.")
 
 
 func _on_clock(left: float) -> void:
@@ -470,7 +495,7 @@ func _refresh_paper_hud() -> void:
 		return
 	var parts: PackedStringArray = []
 	for r: String in mine:
-		parts.append("%s %d/%d" % [Roles.NAMES[r].split(" ")[0], int(inv.paper.get(r, 0)), Roles.PAPER_PER_ROLE])
+		parts.append("%s %d/%d" % [Roles.NAMES[r].split(" ")[0], int(inv.paper.get(r, 0)), _director().paper_max()])
 	_paper_text = "Paper: " + (", ".join(parts) if mine.size() > 1 else parts[0].get_slice(" ", 1))
 
 
@@ -488,6 +513,8 @@ func toggle_reader_data(d: Dictionary) -> void:
 		_reader.visible = false
 		return
 	_reader.set_meta(&"d", d)
+	var px := Vector2(Sheet.page_px(d)) + Vector2(40, 66)  # P20-06: a wide page needs a wide frame
+	UiKit.place(_reader, Vector2(0.5, 0.5), -px / 2, px)
 	_reader.add_child(SheetRenderer.build_page(d))
 	_reader.visible = true
 	var model := str(d.get("model", ""))

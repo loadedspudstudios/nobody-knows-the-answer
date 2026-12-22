@@ -1,0 +1,17 @@
+"""P20-03: the game (GDScript) and the validator (Python) must deal the same case from the same seed.
+Usage: python3 tools/check_variants.py [godot binary]"""
+import glob, json, os, subprocess, sys, tempfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import case_variants
+
+root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+seeds = [0, 1, 2, 3, 17, 99, 123456, 987654321]
+out = os.path.join(tempfile.mkdtemp(), "variants.json")
+subprocess.run([sys.argv[1] if len(sys.argv) > 1 else "godot", "--headless", "--path", root, "--script", "res://tools/dump_variants.gd", "--",
+                out, ",".join(map(str, seeds))], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+game, bad = json.load(open(out)), []
+for f in sorted(glob.glob(os.path.join(root, "data", "cases", "case_*.json"))):
+    c = json.load(open(f))
+    bad += ["%s seed %d" % (c["id"], s) for s in seeds if game["%s:%d" % (c["id"], s)] != case_variants.apply(c, s)]
+print("VARIANTS DISAGREE: " + ", ".join(bad) if bad else "VARIANTS MATCH (%d dealt)" % len(game))
+sys.exit(1 if bad else 0)

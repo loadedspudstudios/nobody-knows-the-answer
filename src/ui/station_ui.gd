@@ -30,12 +30,14 @@ var _compose: Dictionary = {}  # P14-03 slip being written: {to, kind, subject, 
 const ACTION_VERB: Dictionary = {
 	"interview": "Ask", "reinterview": "Ask", "warrant": "Request", "lift": "Use", "hotspot": "Inspect",
 	"labtest": "Run", "crossref": "Compare", "money": "Follow", "phone": "Dial", "enhance": "Enhance", "travel": "Check",
+	"trail": "Follow", "getaway": "Check", "leak": "Compare", "death_window": "Time",
 }
 
 
 const DIG_ICON: Dictionary = {  # the picture on a task card without a model
 	"interview": "statement", "reinterview": "statement", "warrant": "record", "lift": "print", "hotspot": "photo",
 	"labtest": "lab", "crossref": "match", "money": "record", "phone": "log", "enhance": "photo", "travel": "map",
+	"trail": "map", "getaway": "log", "leak": "email", "death_window": "lab",
 }
 
 
@@ -137,7 +139,8 @@ func _refresh_paper() -> void:
 	if role == "":
 		return
 	var left := int(_inv().paper.get(role, 0))
-	_panel.tray.text = "Paper %s%s %d/%d" % ["▮".repeat(left), "▯".repeat(maxi(0, Roles.PAPER_PER_ROLE - left)), left, Roles.PAPER_PER_ROLE]
+	var full: int = (get_parent().get_node("Director") as Director).paper_max()
+	_panel.tray.text = "Paper %s%s %d/%d" % ["▮".repeat(left), "▯".repeat(maxi(0, full - left)), left, full]
 
 
 func _items(tool: String) -> Array:
@@ -509,6 +512,8 @@ func _view_dig() -> void:
 			_dig_photo(g, usable)
 		"lift":
 			_dig_lift(g, usable)
+		"trail", "getaway", "leak", "death_window":  # P20-02
+			SignatureView.build(g, _viewer, st.get("order", []), usable, locked, _pick, func(order: Array) -> void: _inv().request_dig_order.rpc_id(1, str(g["id"]), order))
 		_:
 			_dig_buttons(g, usable)
 	_dig_lock_label = UiKit.label("", 18, Color(0.6, 0.35, 0.1), _viewer)

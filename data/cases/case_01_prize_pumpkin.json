@@ -3,6 +3,7 @@
   "number": "001",
   "title": "The Purloined Prize Pumpkin",
   "type": "Theft",
+  "category": "theft",
   "difficulty": 1,
   "est_minutes": 10,
   "timer_seconds": 720,
@@ -65,7 +66,8 @@
     { "id": "E28", "role": "lead", "tool": "suspect_files", "kind": "record", "title": "Archive: vendor file V-07", "pin": {"piece": "news", "big": "PIE MAN WARNED", "fact": "used the winning berries"}, "hidden": true, "body": "Fair Board personnel file for vendor V-07, Marty Bloom. Last year's warning letter: 'Your Blue Ribbon Blueberry Pie may not be made from the blueberries that WON the blue ribbon.' Handwritten at the bottom: 'Keep him away from the produce. And the ribbons.'" },
     { "id": "E29", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness: Darla, funnel cake vendor", "pin": {"piece": "quote", "big": "PIKE'S GREEN TRUCK", "fact": "livestock gate 22:35"}, "body": "At about 10:35 I saw Gordon Pike's green pickup parked by the livestock gate, plain as day. Engine running. Very suspicious. Very green.", "timestamp": "22:35" },
     { "id": "E30", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness follow-up: Darla", "pin": {"piece": "quote", "big": "MAYBE A DUMPSTER", "fact": "glasses were on her head"}, "hidden": true, "body": "My glasses? On my head, where they always are when I'm frying. Now that you say it, the 'green truck' never moved all night. It might have been the big green dumpster by the livestock gate. Does a dumpster have headlights? No. No, it does not." },
-    {"id": "E31", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Sealed statement: Mrs. Pike", "pin": {"piece": "quote", "big": "PIKE ON THE PHONE", "fact": "from 22:30, 14 minutes"}, "hidden": true, "body": "Gordon was on the telephone to the fair from half past ten. Fourteen minutes. I timed it, for the divorce. About eleven he drove off 'to glare at a pumpkin' and he was back by half past, sulking. No pumpkin. I would have noticed eleven hundred pounds of pumpkin.", "timestamp": "22:30"}
+    {"id": "E31", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Sealed statement: Mrs. Pike", "pin": {"piece": "quote", "big": "PIKE ON THE PHONE", "fact": "from 22:30, 14 minutes"}, "hidden": true, "body": "Gordon was on the telephone to the fair from half past ten. Fourteen minutes. I timed it, for the divorce. About eleven he drove off 'to glare at a pumpkin' and he was back by half past, sulking. No pumpkin. I would have noticed eleven hundred pounds of pumpkin.", "timestamp": "22:30"},
+    { "id": "E32", "role": "intel", "tool": "access_logs", "kind": "match", "title": "Route card: the food court gate", "pin": {"piece": "slip", "big": "LEFT EMPTY-HANDED", "fact": "Bertha is still inside"}, "hidden": true, "body": "Pass V-07 OUT at 23:55, food court gate. The camera shows a man in an apron leaving with nothing but a grin.\nEleven hundred pounds of pumpkin came in with nobody and left with nobody. Bertha never left the fairgrounds.", "timestamp": "23:55" }
   ],
   "contradictions": [
     { "a": "E03", "b": "E04", "kind": "lie", "note": "Marty says he never came back; his pass scanned in at 23:10." },
@@ -179,6 +181,12 @@
         { "label": "What was Gordon wearing?", "reply": "I didn't see Gordon, I saw his truck. Obviously.", "retry_s": 20 },
         { "label": "Where were your glasses?", "reply": "Oh. Hm. Hang on...", "unlocks": "E30" },
         { "label": "Do you like Gordon?", "reply": "Love him. Hate his pumpkins.", "retry_s": 20 }
+      ] },
+    { "id": "D16", "role": "intel", "tool": "access_logs", "action": "getaway", "title": "Getaway route: the three gates", "prompt": "Which gate did the thief leave by? Ask Field which way the wheel tracks go.", "needs": [{"eid": "E12", "text": "toward the food court"}],
+      "options": [
+        { "label": "Livestock gate", "card": "No pass after 22:00", "cam": "One goat. Smug.", "reply": "Nobody came through here except the goat, and the goat has an alibi.", "retry_s": 15 },
+        { "label": "Main gate", "card": "Badge 112 in, 22:04", "cam": "Green pickup stops 23:13, leaves", "reply": "Gordon glared through the fence and went home. No tracks lead here.", "retry_s": 15 },
+        { "label": "Food court gate", "card": "Pass V-07 out, 23:55", "cam": "Apron. Empty hands.", "reply": "Card, camera and wheel tracks agree. Route card filed.", "unlocks": "E32" }
       ] }
   ],
   "two_views": [
@@ -257,5 +265,28 @@
     "unlocks": "E26",
     "locker": {"code": "317", "clue": "E09", "unlocks": "E27"}
   },
-  "archive": {"aisle": "personnel", "date": "14 Oct", "box": "PR-27", "boxes": ["PR-24", "PR-27", "PR-29"], "clue": "E13", "unlocks": "E28"}
+  "archive": {"aisle": "personnel", "date": "14 Oct", "box": "PR-27", "boxes": ["PR-24", "PR-27", "PR-29"], "clue": "E13", "unlocks": "E28"},
+  "vary": {
+    "details": [
+      { "find": "V-07", "pool": ["V-07", "V-12", "V-19"] },
+      { "find": "112", "pool": ["112", "118", "126"] },
+      { "find": "nervous grin", "pool": ["nervous grin", "nervous whistle", "nervous hum"] }
+    ],
+    "herrings": [
+      { "witness": {"title": "Witness: Trent, ring-toss operator", "pin": {"piece": "quote", "big": "MUSTACHE WALKED BY", "fact": "22:40, with a wheelbarrow"}, "body": "About twenty to eleven Gordon Pike went right past my booth with a wheelbarrow. Enormous mustache. You don't forget a mustache like that.", "timestamp": "22:40"},
+        "tell": {"title": "Witness follow-up: Trent", "pin": {"piece": "quote", "big": "SCARECROW No. 4", "fact": "broom for a mustache"}, "body": "He was very still for a man in a hurry. The Harvest Display has six scarecrows, and one of them has a broom for a mustache. And a wheelbarrow. And now I think about it, straw."},
+        "dig": {"title": "Re-interview: Trent, ring-toss operator", "prompt": "Trent will answer one question if you buy three rings.", "options": [{"label": "Did he say hello?", "reply": "He did not. Rude.", "retry_s": 20}, {"label": "Did he actually move?", "reply": "Move? Well. Hm.", "tells": true}, {"label": "How's ring toss?", "reply": "It's rigged. I mean rugged. It's rugged fun.", "retry_s": 20}]},
+        "view": {"event": "Was Gordon Pike at the fair at 22:40?", "note": "Trent saw a scarecrow with a broom for a mustache. Gordon was on the phone at home from 22:30."},
+        "kind": "mistaken_identity",
+        "note": "The 'mustache' was scarecrow No. 4.",
+        "verify": "Re-interview Trent (Witness Statements)." },
+      { "witness": {"title": "Witness: Bev, petting zoo", "pin": {"piece": "quote", "big": "I HEARD GORDON", "fact": "by the goat pen, 22:30"}, "body": "Gordon Pike was grumbling by my goat pen at half past ten. Didn't see him, it was dark, but I know that voice. Last year's judges, on and on and on.", "timestamp": "22:30"},
+        "tell": {"title": "Witness follow-up: Bev", "pin": {"piece": "quote", "big": "IT WAS THE RADIO", "fact": "hotline on loudspeaker"}, "body": "The goats like company, so I leave the fair hotline playing on the pen loudspeaker. So I suppose he was... on the phone. To the fair. From his house. The goats enjoyed it."},
+        "dig": {"title": "Re-interview: Bev, petting zoo", "prompt": "Bev is bottle-feeding. One question, quietly.", "options": [{"label": "What was he wearing?", "reply": "A voice. I told you, it was dark.", "retry_s": 20}, {"label": "Do the goats like Gordon?", "reply": "They ate his hat in 2022. So yes.", "retry_s": 20}, {"label": "Was the radio on in the pen?", "reply": "The loudspeaker? It's always on...", "tells": true}]},
+        "view": {"event": "Was Gordon Pike by the goat pen at 22:30?", "note": "Bev heard Gordon's hotline call on the goat pen loudspeaker. He was on the phone at home from 22:30."},
+        "kind": "overheard",
+        "note": "The voice came out of the goat pen loudspeaker.",
+        "verify": "Re-interview Bev (Witness Statements)." }
+    ]
+  }
 }

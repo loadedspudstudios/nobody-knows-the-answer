@@ -62,14 +62,21 @@ Phase 2 lobby loop: change your outfit at the wardrobe mirror, claim a role at a
 - Dolores at the front desk takes a ringing call for you and keeps the visitor's sealed envelope for the role it's addressed to. Pip is no help at all.
 - To test one mood: `godot -- --host --mood=chaos` (or `micromanager`, `bureaucrat`, `slacker`).
 
+**Kinds of case and replays (Phase 20)**: the stamp on a folder says what kind of case it is, and each kind has one big picture minigame on someone's computer: time of death (Murder, Forensic), last seen trail (Missing, Field), getaway route (Theft, Intel), leak trace (Espionage, Intel). A red sticker means a special condition for the whole case.
+- Playing a case again deals it differently: another false witness, other codes, other camera decoys. The culprit stays the same.
+- To pick the deal: `godot -- --host --unlock_all --case_seed=7` (0 is the case as written).
+- Write your own: docs/CASES_README.md.
+
 ## Automated check
 `godot --headless --max-fps 60 -- --host --autotest --expect=4 --fast` and 3 × `godot --headless --max-fps 60 -- --join=127.0.0.1 --name=X --autotest --fast` → prints `AUTOTEST PASS`. The test covers movement, seats, props, pings, desk claims, cosmetics, a locked folder, a declined vote, two full cases (reveal, role swap, results, unanimous reveal skip) and checks that clients never receive case files or the solution before the results. `--fast` shortens the reveal, briefing, investigation and results timers. Add `--ghost` to the host and start one more client with `--ghost` after the host log prints `ghost window` to test a mid-case office ghost (2 or 3 players; the office holds 4).
 
 Bad-network test (Linux, about 90 s): `python3 tools/net_soak.py` runs two 4-player offices behind a 150 ms, 5% loss line. One kills and unplugs clients; the other crashes and resumes the host, then plays 3 cases back to back. Prints `NETWORK SOAK PASS`. Pass `--ping`, `--loss` or `--only reconnect` to change it.
 
+Case checks: `python3 tools/validate_cases.py data/cases docs/case_sheets` (every case, dealt 50 ways), `python3 tools/check_variants.py` (the game and the validator deal alike) and `python3 tools/new_case.py --selftest` (the case template).
+
 Opus codec check: `godot --headless -s res://src/dev/voice_codec_check.gd` → `VOICE CODEC PASS`.
 
-Screenshots of every Phase 2 screen: `godot -- --host --screenshot=/tmp/shot --loop_shots`. Phase 5 distractions: `--p5_shots`. Phase 6 office look: `--p6_shots` (also walks through the side rooms). Side rooms on their own: `--p12_shots` (CCTV), `--p13_shots` (Records Archive). Drops, resume and the host panel: `--p16_shots`. Settings, chat and the quick-call wheel: `--p17_shots`. The Break Room, its activities and the bigger role rooms: `--p18_shots`. The island, desks and the Supervisor's office: `--layout_shots`. The corkboard: `--board_shots`. Every hands-on screen (coffee, planes, copier, filing, Supervisor, interrogation, locker, wardrobe): `--desk_shots`. Phase 19: `--p19_shots` (or `--p19_shots=lobby` and `--p19_shots=case` for half each, `--p19_shots=chase` for the cat and mouse).
+Screenshots of every Phase 2 screen: `godot -- --host --screenshot=/tmp/shot --loop_shots`. Phase 5 distractions: `--p5_shots`. Phase 6 office look: `--p6_shots` (also walks through the side rooms). Side rooms on their own: `--p12_shots` (CCTV), `--p13_shots` (Records Archive). Drops, resume and the host panel: `--p16_shots`. Settings, chat and the quick-call wheel: `--p17_shots`. The Break Room, its activities and the bigger role rooms: `--p18_shots`. The island, desks and the Supervisor's office: `--layout_shots`. The corkboard: `--board_shots`. Every hands-on screen (coffee, planes, copier, filing, Supervisor, interrogation, locker, wardrobe): `--desk_shots`. Phase 19: `--p19_shots` (or `--p19_shots=lobby` and `--p19_shots=case` for half each, `--p19_shots=chase` for the cat and mouse). Phase 20 folders, signature minigames and sideways prints: `--p20_shots`.
 
 ## Audio
 

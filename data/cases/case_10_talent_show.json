@@ -1,0 +1,292 @@
+{
+  "id": "case_10",
+  "number": "010",
+  "title": "Murder at the Talent Show",
+  "type": "Murder",
+  "category": "murder",
+  "difficulty": 3,
+  "est_minutes": 15,
+  "timer_seconds": 900,
+  "special_condition": "The printer only prints sideways",
+  "condition": "landscape",
+  "unlock_reputation": 20,
+  "timeline": {"start": "20:30", "end": "23:00"},
+  "briefing": {
+    "summary": "Ventriloquist Monty Sparkle was found under a sandbag on the stage of the cruise ship Princess Barbara, during the talent show. His dummy, Mr. Chips, is not talking. The audience clapped for ten minutes. They thought it was the act.",
+    "victim": "Monty Sparkle, 58, ventriloquist",
+    "location": "The Barnacle Theatre, cruise ship Princess Barbara",
+    "time_window": "Interval 21:30. Monty found 22:05."
+  },
+  "suspects": [
+    { "id": "S1", "name": "Gloria Vane", "mug": {"skin": 1, "hair": "bun", "hair_color": "blond", "hat": "none", "face": "none", "glasses": "none", "top": "gold"}, "occupation": "Cruise director and host of the show", "id_tag": "Master card 01", "look": "Gold jacket, microphone voice, smile that never moves" },
+    { "id": "S2", "name": "Duke Fontaine", "mug": {"skin": 2, "hair": "slick", "hair_color": "black", "hat": "none", "face": "goatee", "glasses": "none", "top": "navy"}, "occupation": "Lounge singer, seven-time winner", "id_tag": "Crew card 07", "look": "Navy tuxedo, slippers, hair like a wet seal" },
+    { "id": "S3", "name": "Dr. Ingrid Holm", "mug": {"skin": 0, "hair": "bob", "hair_color": "blond", "hat": "none", "face": "none", "glasses": "round", "top": "offwhite"}, "occupation": "Ship's doctor and amateur magician", "id_tag": "Crew card 22", "look": "White coat, playing cards falling out of both sleeves" }
+  ],
+  "methods": [
+    { "id": "M1", "label": "Dropped a sandbag from the fly loft" },
+    { "id": "M2", "label": "Poisoned his throat spray" },
+    { "id": "M3", "label": "Rigged the trapdoor under his stool" }
+  ],
+  "motives": [
+    { "id": "W1", "label": "To hide that the show was fixed for bets" },
+    { "id": "W2", "label": "To win the Golden Anchor" },
+    { "id": "W3", "label": "Revenge for a stolen magic act" }
+  ],
+  "solution": {"who": "S1", "how": "M1", "why": "W1", "explanation": "Gloria Vane had been fixing the talent show for years and taking bets on it. Monty counted the real votes and told her he'd tell the Captain after the interval. At 21:39 she let herself into the fly loft with master card 01, cut the rope on sandbag 4, and it landed on Monty at 21:45. His watch says 22:45 because he never put it back when the ship changed time zone."},
+  "evidence": [
+    { "id": "E01", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Statement: Gloria Vane", "pin": {"piece": "quote", "big": "ON STAGE ALL NIGHT", "fact": "never left the curtain"}, "body": "Darling, I host. I was at the curtain for the whole interval, smiling. I haven't been up in the fly loft since 1998. There are spiders. The votes are counted fairly, by me, alone, in a cupboard." },
+    { "id": "E02", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Statement: Duke Fontaine", "pin": {"piece": "quote", "big": "IN MY CABIN", "fact": "resting the instrument"}, "body": "I was in my cabin for the interval, resting the instrument. I mean my throat. I have won the Golden Anchor seven years running. I've never asked how. It would be rude to ask how." },
+    { "id": "E03", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Statement: Dr. Ingrid Holm", "pin": {"piece": "quote", "big": "HE STOLE MY RABBIT", "fact": "the trick, not the rabbit"}, "body": "Monty took my rabbit trick in 2009. I was over it by 2010. Mostly. In the interval I treated a passenger in the ship's hospital. It took eighteen minutes. The trombone was very far in." },
+    { "id": "E04", "role": "intel", "tool": "access_logs", "kind": "log", "title": "Fly loft door log", "pin": {"piece": "slip", "big": "CARD 01 UP THERE", "fact": "in 21:39, out 21:48"}, "body": "21:12 Crew card 15 (stagehand) OUT\n21:39 Master card 01 IN\n21:48 Master card 01 OUT\nNo other cards all evening.", "timestamp": "21:39" },
+    { "id": "E05", "role": "intel", "tool": "access_logs", "kind": "log", "title": "Deck 9 hot tub camera", "pin": {"piece": "slip", "big": "DUKE IN THE BUBBLES", "fact": "21:34 to 22:00"}, "body": "21:34 a man in a navy tuxedo jacket and swimming trunks gets into the hot tub. He sings to a rubber duck. 22:00 he gets out, looks at the clock and runs.", "timestamp": "21:34" },
+    { "id": "E06", "role": "intel", "tool": "comms_logs", "kind": "email", "title": "Texts: Monty and Gloria", "pin": {"piece": "slip", "big": "212? NO. 12.", "fact": "Monty counted the votes"}, "body": "Monty 21:02: 'I found the vote box. Duke got 12. You read out 212.' Gloria: 'Lovely to hear from you darling.' Monty: 'I'm telling the Captain after the interval.' Gloria: a smiley with no eyes.", "timestamp": "21:02" },
+    { "id": "E07", "role": "intel", "tool": "comms_logs", "kind": "log", "title": "Ship's hospital call log", "pin": {"piece": "slip", "big": "TROMBONE EMERGENCY", "fact": "doctor in, 21:40-21:58"}, "body": "21:38 call from cabin 412: 'trombone, stuck'. 21:40 Dr. Holm answers and starts. She stays on the line with the bridge until 21:58. Cause: 'a bet'. Result: 'a loud pop'.", "timestamp": "21:40" },
+    { "id": "E08", "role": "intel", "tool": "money_records", "kind": "record", "title": "The Princess Barbara side bets", "pin": {"piece": "news", "big": "$18,000 ON DUKE", "fact": "kept by 'G.V.'"}, "body": "A little gold book: bets on the talent show, $18,000 tonight, all paid if Duke wins. Banker: 'G.V.' A note on the last page: 'Last year's trouble: Records Archive, WITNESS STATEMENTS, 19 Sep, box W-26.'" },
+    { "id": "E09", "role": "forensic", "tool": "print_compare", "kind": "print", "model": "PROP_EvPrintCard", "title": "Prints on the fly loft cleat", "pin": {"piece": "print", "big": "ONE HAND, GOLD DUST", "fact": "on the empty hook"}, "matches": "S1", "body": "A cleat is the hook a stage rope ties to. Number 4 has one fresh handprint, with gold glitter in it. Compare against the 3 suspect print cards." },
+    { "id": "E10", "role": "forensic", "tool": "evidence_exam", "kind": "photo", "title": "Sandbag 4 and its rope end", "pin": {"piece": "bag", "big": "CUT, NOT FRAYED", "fact": "one clean slice", "prop": "PROP_Toolbag"}, "body": "The rope end is flat and neat. Ropes that break look like a mop. This one looks like cheese. The bag is stencilled 'STAGE PROPERTY. Lost and found: CCTV evidence locker, code 853.'" },
+    { "id": "E11", "role": "forensic", "tool": "lab_request", "kind": "lab", "model": "PROP_EvSample", "title": "Lab: Monty's throat spray", "pin": {"piece": "bag", "big": "HONEY AND LEMON", "fact": "no poison at all", "prop": "PROP_EvSample"}, "delay_s": 45, "body": "Honey, lemon and a little gin. Not poison. The dummy has his own bottle. It's just gin." },
+    { "id": "E12", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness: Barnaby, stagehand", "pin": {"piece": "quote", "big": "TIED IT AT 21:30", "fact": "it can't fall by itself"}, "body": "I tied sandbag 4 myself at half past nine, double knot, gave it a swing. It can't come down unless you cut it. Poor Monty. Clocks went back an hour at noon and he never put his watch back. Never did. Always early for lunch.", "timestamp": "21:30" },
+    { "id": "E13", "role": "field", "tool": "scene_photos", "kind": "photo", "title": "Backstage photo: the vote cupboard", "pin": {"piece": "photo", "big": "A BOX OF VOTE SLIPS", "fact": "'DUKE' in one handwriting", "prop": "PROP_CamcorderTripod"}, "body": "A cupboard behind the curtain. A shoebox of vote slips, two hundred of them saying 'DUKE' in the same gold pen. A mop. A framed photo of Gloria." },
+    { "id": "E14", "role": "field", "tool": "location_map", "kind": "map", "title": "Deck plan: the Barnacle Theatre", "pin": {"piece": "map", "big": "ONE LADDER UP", "fact": "curtain to loft, 1 minute"}, "body": "A ladder behind the curtain goes to the fly loft. One minute up. The ship's hospital is 6 decks down, 9 minutes each way. The hot tub is on the roof. The trapdoor is nailed shut and has a piano on it." },
+    { "id": "E15", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Gloria Vane (cracked)", "pin": {"piece": "quote", "big": "THE SHOW GOES ON", "fact": "so she cut the rope"}, "hidden": true, "body": "He was going to stop the SHOW! Do you know how many people come to see Duke win? They've got BADGES! I only cut a rope! Gravity did the rest! Gravity! Somebody interview gravity!" },
+    { "id": "E16", "role": "intel", "tool": "money_records", "kind": "record", "title": "Warrant: Gloria's cabin safe", "pin": {"piece": "news", "big": "SEVEN GOLD BOOKS", "fact": "one for every anchor"}, "hidden": true, "body": "Seven little gold books, one a year. Every year the bets are on Duke, and every year the bank is 'G.V.' The total would buy a small boat. There's a brochure for a small boat." },
+    { "id": "E17", "role": "forensic", "tool": "print_compare", "kind": "print", "model": "PROP_EvPrintCard", "title": "Clean lift: the scissors", "pin": {"piece": "print", "big": "OPENING SCISSORS", "fact": "for ribbons, and rope"}, "hidden": true, "matches": "S1", "body": "The big gold scissors for cutting ribbons at ceremonies. One clean thumb on the handle, and rope fluff on the blade. Compare against the 3 suspect print cards." },
+    { "id": "E18", "role": "forensic", "tool": "evidence_exam", "kind": "photo", "title": "Detail: gold in the cut", "pin": {"piece": "bag", "big": "GOLD FLAKES", "fact": "in the end of the rope", "prop": "PROP_Toolbag"}, "hidden": true, "body": "Tiny flecks of gold paint are pressed into the cut. Whatever sliced this rope was gold all over. Nobody paints a real knife gold." },
+    { "id": "E19", "role": "forensic", "tool": "lab_request", "kind": "record", "model": "PROP_EvSample", "title": "Lab result: glitter on the rope", "pin": {"piece": "bag", "big": "JACKET GLITTER", "fact": "stage grade, extra gold", "prop": "PROP_EvSample"}, "hidden": true, "body": "Stage-grade gold glitter. It sheds. The lab has it now. Everybody in the lab has it. It matches one jacket on the whole ship." },
+    { "id": "E20", "role": "intel", "tool": "access_logs", "kind": "match", "title": "MATCH: loft card and the thud", "pin": {"piece": "slip", "big": "CARD 01 = THE THUD", "fact": "in 21:39, thud 21:45"}, "hidden": true, "body": "Master card 01 in the fly loft 21:39 to 21:48.\nThe theatre sound desk recorded a thud at 21:45.\nNobody else was up there.", "timestamp": "21:45" },
+    { "id": "E21", "role": "intel", "tool": "money_records", "kind": "record", "title": "Payout list for tonight", "pin": {"piece": "news", "big": "PAID IN ADVANCE", "fact": "'Duke wins', by 20:00"}, "hidden": true, "body": "Tonight's winners, with the money already in envelopes. The show started at 20:30. The Golden Anchor has 'DUKE' engraved on it, eight times. Eight." },
+    { "id": "E22", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness follow-up: Barnaby", "pin": {"piece": "quote", "big": "GLITTER ON LADDER", "fact": "none there at 21:12"}, "hidden": true, "body": "I swept that ladder at twelve minutes past nine. When I went back up after, it was gold. Every rung. I've been sneezing sparkles. That jacket's a safety hazard." },
+    { "id": "E23", "role": "field", "tool": "scene_photos", "kind": "photo", "title": "Enhanced: up in the ropes", "pin": {"piece": "photo", "big": "A GOLD ELBOW", "fact": "21:44 on the prompt clock", "prop": "PROP_CamcorderTripod"}, "hidden": true, "body": "ENHANCED. High above the curtain, between two sandbags: a gold elbow, a gold cuff and a very large pair of scissors. The prompt desk clock says 21:44.", "timestamp": "21:44" },
+    { "id": "E24", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Duke Fontaine (rattled)", "pin": {"piece": "quote", "big": "I WAS IN THE TUB", "fact": "in half a tuxedo"}, "hidden": true, "body": "All RIGHT. I was in the hot tub. In my jacket. Singers aren't meant to have chlorine, it's in my contract. I sang to a duck. It was the best audience I've had all week." },
+    { "id": "E25", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Dr. Holm (rattled)", "pin": {"piece": "quote", "big": "I SAW THE REAL VOTES", "fact": "she came first, once"}, "hidden": true, "body": "I won last year. By forty votes. I saw the slips, and then I heard her say 'Duke'. I said nothing. I did a very sad card trick about it. Nobody understood it." },
+    { "id": "E26", "role": "forensic", "tool": "lab_request", "kind": "record", "model": "PROP_EvSample", "title": "Lab sequence: rope fibres", "pin": {"piece": "bag", "big": "CEREMONY SCISSORS", "fact": "polish, paint, fluff", "prop": "PROP_EvSample"}, "hidden": true, "body": "Fibres crushed from both sides: scissors, not a knife. Brass polish and gold paint in the cut. Same scissors that opened the ship's new buffet on Tuesday." },
+    { "id": "E27", "role": "intel", "tool": "access_logs", "kind": "record", "title": "CCTV: two Glorias at 21:45", "pin": {"piece": "photo", "big": "ONE'S A RAFFLE SIGN", "fact": "on stage vs. ladder", "prop": "PROP_CRTMonitor"}, "hidden": true, "body": "At 21:45 Gloria is smiling at the curtain on CAM 01 and up in the fly loft on CAM 02. The one at the curtain is a life-size cardboard Gloria saying 'WIN A HAM'. It smiles more naturally.", "timestamp": "21:45" },
+    { "id": "E28", "role": "intel", "tool": "money_records", "kind": "record", "title": "Locker: the real vote count", "pin": {"piece": "bag", "big": "DUKE: 12 VOTES", "fact": "MONTY: 231", "prop": "PROP_Parcel"}, "hidden": true, "body": "Bagged in the CCTV evidence locker (stage lost and found): Monty's own tally. 'Monty 231, Dr. Holm 88, Duke 12.' On the back: 'Tell the Captain. Bring biscuits.'" },
+    { "id": "E29", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Archive: last year's complaint", "pin": {"piece": "quote", "big": "SAME TRICK LAST YEAR", "fact": "juggler counted 9 votes"}, "hidden": true, "body": "Statement of the Amazing Keith, juggler, filed 19 Sep: 'I counted. Duke got nine. She read out two hundred and nine. I told Gloria. Next day I was juggling on a different ship. A cargo ship.'" },
+    { "id": "E30", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness: Mrs. Applegate, 80", "pin": {"piece": "quote", "big": "DOCTOR ON THE LADDER", "fact": "white coat, 21:44"}, "body": "I saw that doctor by the stage ladder at sixteen minutes to ten. White coat, hands in her pockets, up to no good. I said good evening and she ignored me.", "timestamp": "21:44" },
+    { "id": "E31", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness follow-up: Mrs. Applegate", "pin": {"piece": "quote", "big": "IT WAS A BATHROBE", "fact": "on a hook"}, "hidden": true, "body": "I went back to give her a piece of my mind. It's a bathrobe, dear. White. On a hook. I've left it a note anyway." },
+    { "id": "E32", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Sealed statement: cabin 412", "pin": {"piece": "quote", "big": "18 MINUTES, 1 DOCTOR", "fact": "21:40 to 21:58"}, "hidden": true, "body": "I'd like my name left out of this. Dr. Holm was with me from twenty to ten until two minutes to. She never let go of the trombone. She counted down from three and pulled on two.", "timestamp": "21:40" },
+    { "id": "E33", "role": "forensic", "tool": "evidence_exam", "kind": "photo", "title": "Time of death: 21:45", "pin": {"piece": "bag", "big": "THE WATCH IS WRONG", "fact": "an hour fast since noon", "prop": "PROP_EvidenceBag"}, "hidden": true, "body": "Monty's watch stopped at 22:45, but he was found at 22:05. He never put it back, so take off an hour: 21:45. The cheese puff and the temperature agree. So does the thud.", "timestamp": "21:45" }
+  ],
+  "contradictions": [
+    { "a": "E01", "b": "E04", "kind": "lie", "note": "Gloria says she never left the curtain; her master card was in the fly loft from 21:39 to 21:48." },
+    { "a": "E02", "b": "E05", "kind": "red_herring", "note": "Duke says he was in his cabin; he was in the hot tub in half a tuxedo. Embarrassing, not criminal." },
+    { "a": "E10", "b": "E12", "kind": "linked_fact", "note": "Barnaby tied sandbag 4 tight at 21:30; the rope end is cut clean. Somebody cut it after that." }
+  ],
+  "key_links": [
+    { "a": "E01", "b": "E04", "type": "contradicts", "answers": "who" },
+    { "a": "E12", "b": "E10", "type": "linked", "answers": "how" },
+    { "a": "E06", "b": "E13", "type": "supports", "answers": "why" }
+  ],
+  "handoffs": [
+    { "from": "field", "to": "forensic", "clue": "Barnaby knows Monty never put his watch back; the time of death is an hour out without him." },
+    { "from": "intel", "to": "lead", "clue": "Master card 01 only means something once Lead says it's Gloria's." },
+    { "from": "intel", "to": "field", "clue": "Monty's '212, not 12' lands once Field finds the box of vote slips." },
+    { "from": "intel", "to": "field", "clue": "The bet book names the Archive box; last year's complaint lands with Field." },
+    { "from": "forensic", "to": "intel", "clue": "The locker code is stencilled on sandbag 4." }
+  ],
+  "phone_tips": [
+    "Hello, I'm on deck 4. Is the second half still on? I've got a ham riding on this.",
+    "This is the Captain. I'm not at liberty to say where we are. Partly because I'm not sure."
+  ],
+  "visitor": {"role": "field", "unlocks": "E32", "at": 0.4},
+  "digs": [
+    { "id": "D1", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Interview: Gloria Vane", "prompt": "Gloria is smiling. She was smiling when you came in.",
+      "options": [
+        { "label": "How many votes did Duke get?", "reply": "Two hundred and... why do you ask, darling?", "unlocks": "E15" },
+        { "label": "Can you stop smiling?", "reply": "No. It was a very expensive smile.", "retry_s": 20 },
+        { "label": "Who chose the ham?", "reply": "A committee. Of me." }
+      ] },
+    { "id": "D2", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Interview: Duke Fontaine", "prompt": "Duke's hair is dripping on the table.",
+      "options": [
+        { "label": "Why is your hair wet?", "reply": "It's a look. It's called 'Dockside'.", "retry_s": 20 },
+        { "label": "How do you keep winning?", "reply": "People love me. I've never met them, but the numbers are huge." },
+        { "label": "Did you like Monty?", "reply": "I liked the dummy. The dummy was honest." }
+      ] },
+    { "id": "D3", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Interview: Dr. Ingrid Holm", "prompt": "Dr. Holm asks you to pick a card.",
+      "options": [
+        { "label": "What time did he die?", "reply": "I took his temperature at twenty past ten. Half a degree down. I leave clocks to clock people." },
+        { "label": "Is this your card?", "reply": "No. It's never the card.", "retry_s": 20 },
+        { "label": "Where's the rabbit now?", "reply": "Retired. He has a balcony." }
+      ] },
+    { "id": "D4", "role": "lead", "tool": "suspect_files", "action": "warrant", "single": true, "title": "Warrant request (the Captain signs one)", "prompt": "The Captain will sign exactly one warrant tonight. The records go to Intel.",
+      "options": [
+        { "label": "Duke's slippers", "reply": "Granted. They're damp. That's all they are." },
+        { "label": "Gloria's cabin safe", "reply": "Warrant granted. The books reach Intel in about 30 seconds.", "unlocks": "E16", "delay_s": 30 },
+        { "label": "The rabbit's balcony", "reply": "Denied. He's a resident." }
+      ] },
+    { "id": "D5", "role": "forensic", "tool": "print_compare", "action": "lift", "model": "PROP_EvPrintCard", "title": "Lift the print: the gold scissors", "prompt": "Dust the handle, then pick the best of three lifts.",
+      "options": [
+        { "label": "Lift 1: a blob of buffet", "reply": "Prawn cocktail. Tuesday's.", "retry_s": 15 },
+        { "label": "Lift 2: a ribbon", "reply": "It's just a ribbon." },
+        { "label": "Lift 3: a clean thumb", "reply": "Clean lift! It's in Print Compare now.", "unlocks": "E17" }
+      ] },
+    { "id": "D6", "role": "forensic", "tool": "evidence_exam", "action": "hotspot", "title": "Examine: sandbag 4", "prompt": "Click the spot that matters.",
+      "options": [
+        { "label": "The sand", "reply": "It's sand.", "pos": [0.3, 0.75], "retry_s": 10 },
+        { "label": "The cut end of the rope", "reply": "Something is shining in there. Detail note added.", "pos": [0.62, 0.18], "unlocks": "E18" },
+        { "label": "The stencil", "reply": "'4'. Somebody added a smiley face.", "pos": [0.55, 0.55] }
+      ] },
+    { "id": "D7", "role": "forensic", "tool": "lab_request", "action": "labtest", "model": "PROP_EvSample", "title": "Lab test: sparkles on the rope", "prompt": "Pick one test. The wrong test wastes the lab's 45 seconds.",
+      "options": [
+        { "label": "Glitter analysis", "reply": "Sample sent. The lab will print the result when it's back.", "unlocks": "E19", "delay_s": 45 },
+        { "label": "Sea salt", "reply": "It's a ship. Everything is sea salt.", "retry_s": 45 },
+        { "label": "Poison", "reply": "It's rope. The lab is worried about you.", "retry_s": 45 }
+      ] },
+    { "id": "D8", "role": "intel", "tool": "access_logs", "action": "crossref", "title": "Cross-reference two logs", "prompt": "Pick a pair of entries. If they line up, the station prints a MATCH card for the board.",
+      "options": [
+        { "label": "Crew card 15 OUT 21:12 + ladder swept", "reply": "They line up: that's Barnaby, being tidy." },
+        { "label": "Hot tub 21:34 + card 01 IN 21:39", "reply": "No match. The tub is on the roof and Duke stays in it.", "retry_s": 15 },
+        { "label": "Card 01 IN 21:39 + thud on the sound desk 21:45", "reply": "MATCH! Printing a timeline card.", "unlocks": "E20", "print": true }
+      ] },
+    { "id": "D9", "role": "intel", "tool": "money_records", "action": "money", "title": "Follow the money: $18,000 (hop 1)", "prompt": "That's a lot of money for a talent show. Follow it.",
+      "options": [
+        { "label": "The bank of 'G.V.'", "reply": "It leads to a cupboard behind the curtain. Keep going.", "next": true },
+        { "label": "Duke's slipper fund", "reply": "Four dollars. And a button.", "retry_s": 15 },
+        { "label": "The ham", "reply": "The ham is paid for. It's a good ham." }
+      ] },
+    { "id": "D10", "role": "intel", "tool": "money_records", "action": "money", "requires": "D9", "title": "Follow the money: the bank of 'G.V.' (hop 2)", "prompt": "The bank is a biscuit tin with three layers.",
+      "options": [
+        { "label": "Top layer", "reply": "Shortbread.", "retry_s": 10 },
+        { "label": "Middle layer", "reply": "Envelopes. With names on. And tonight's date.", "unlocks": "E21" },
+        { "label": "Bottom layer", "reply": "More shortbread. Older." }
+      ] },
+    { "id": "D11", "role": "intel", "tool": "comms_logs", "action": "phone", "repeat": true, "title": "Phone trace: numbers from the logs", "prompt": "Dial a number. You can call each one.",
+      "options": [
+        { "label": "Cabin 412", "reply": "\"I'm fine. The trombone's fine. Dr. Holm was marvellous. Please don't call again.\"" },
+        { "label": "The engraver on deck 5", "reply": "\"'DUKE', yes, she ordered it on Monday. I said what if someone else wins? She laughed for ages.\"" },
+        { "label": "The bridge", "reply": "\"Princess Barbara. We changed the clocks at noon. Back one hour. It's all anyone rings about.\"" }
+      ] },
+    { "id": "D12", "role": "field", "tool": "witness_statements", "action": "reinterview", "title": "Re-interview: Barnaby, stagehand", "prompt": "Barnaby is holding a broom, and it's sparkling.",
+      "options": [
+        { "label": "Why is your broom gold?", "reply": "Funny you should say that...", "unlocks": "E22" },
+        { "label": "Are you a performer?", "reply": "I did a backflip in 1987. By accident.", "retry_s": 20 },
+        { "label": "What's in the sandbags?", "reply": "You're a detective, are you?" }
+      ] },
+    { "id": "D13", "role": "field", "tool": "scene_photos", "action": "enhance", "title": "Enhance: the stage during the interval", "prompt": "Pick a region, then shout ENHANCE until it's clear.",
+      "options": [
+        { "label": "Mr. Chips", "reply": "ENHANCE... he's looking right at you. Stop enhancing.", "pos": [0.3, 0.72], "retry_s": 10 },
+        { "label": "Up in the ropes", "reply": "ENHANCE... ENHANCE... ENHANCE! That's a gold elbow!", "pos": [0.62, 0.14], "unlocks": "E23" },
+        { "label": "The piano", "reply": "ENHANCE... it's on the trapdoor. It's been there since spring.", "pos": [0.82, 0.66] }
+      ] },
+    { "id": "D14", "role": "field", "tool": "location_map", "action": "travel", "repeat": true, "title": "Alibi travel check", "prompt": "Pick a route. The map shows how long it takes on foot.",
+      "options": [
+        { "label": "Ship's hospital → fly loft", "reply": "9 min each way, up six decks. She was on the phone the whole time." },
+        { "label": "Hot tub → fly loft", "reply": "7 min, dripping. The ladder is dry." },
+        { "label": "Curtain → fly loft", "reply": "1 min, straight up the ladder." }
+      ] },
+    { "id": "D15", "role": "field", "tool": "witness_statements", "action": "reinterview", "title": "Re-interview: Mrs. Applegate", "prompt": "Mrs. Applegate has a cardigan, a sherry and one minute.",
+      "options": [
+        { "label": "What did the doctor say?", "reply": "Nothing. Very rude.", "retry_s": 20 },
+        { "label": "Did you see her face?", "reply": "I looked at the coat, dear. It was a nice coat.", "retry_s": 20 },
+        { "label": "Was it hanging on anything?", "reply": "Well, now you mention it...", "unlocks": "E31" }
+      ] },
+    { "id": "D16", "role": "forensic", "tool": "evidence_exam", "action": "death_window", "model": "PROP_EvSample", "needs": [{"eid": "E12", "text": "never put his watch back"}], "clues": [{"icon": "temp", "big": "HALF A DEGREE COOL", "fact": "half an hour, measured at 22:20"}, {"icon": "watch", "big": "STOPPED AT 22:45", "fact": "but he was found at 22:05?"}, {"icon": "meal", "big": "INTERVAL CHEESE PUFF", "fact": "served from 21:30, half eaten"}], "title": "Time of death: Monty's last interval", "prompt": "Pick the window that fits all three. Ask Field about Monty's watch.",
+      "options": [
+        { "label": "20:45 to 21:00", "reply": "He was on stage, drinking water while the dummy sang. Very much alive.", "from": "20:45", "to": "21:00", "retry_s": 15 },
+        { "label": "21:40 to 21:50", "reply": "Temperature, watch and cheese puff all agree. Exam note added.", "from": "21:40", "to": "21:50", "unlocks": "E33" },
+        { "label": "22:40 to 22:50", "reply": "He was found at 22:05. He can't die after that. It's a rule.", "from": "22:40", "to": "22:50", "retry_s": 15 }
+      ] }
+  ],
+  "two_views": [
+    { "id": "V1", "event": "Where was Duke during the interval?", "a": "E02", "b": "E05", "true": "b", "explains": "E24", "note": "Duke says he was in his cabin; the hot tub camera has him in the bubbles from 21:34. His interview admits it." },
+    { "id": "V2", "event": "Where was Dr. Holm at 21:44?", "a": "E30", "b": "E07", "true": "b", "explains": "E31", "note": "Mrs. Applegate saw a bathrobe on a hook; Dr. Holm was on a call in the ship's hospital until 21:58." }
+  ],
+  "witness_tells": [
+    { "witness": "E30", "tell": "E31", "dig": "D15", "kind": "mistaken_identity", "note": "The 'doctor' was a bathrobe on a hook." }
+  ],
+  "verifies": {
+    "E30": {"role": "field", "tool": "witness_statements", "text": "Re-interview Mrs. Applegate (Witness Statements)."},
+    "E07": {"role": "intel", "tool": "comms_logs", "text": "Ring cabin 412 (Phone and Email Logs)."},
+    "E02": {"role": "intel", "tool": "access_logs", "text": "Check the cameras for the interval (Camera and Keycard Logs)."},
+    "E05": {"role": "lead", "tool": "suspect_files", "text": "Ask Duke why his hair is wet (Suspect Files)."}
+  },
+  "rooms": ["interrogation", "forensics", "cctv", "archive"],
+  "interrogation": {
+    "questions": [
+      ["Where were you during the interval?", "How are the votes counted?", "When did you last see Monty?"],
+      ["Have you ever been up in the fly loft?", "Who looks after the sandbags?", "What did you think of the dummy?"],
+      ["What does the Golden Anchor mean to you?", "Do you ever bet on the show?", "What should happen to Mr. Chips?"]
+    ],
+    "suspects": {
+      "S1": { "crack": "E15", "crack_line": "The SHOW must go ON! That's not a motive, it's a SAYING!",
+      "rounds": [
+        {"sore": 1, "tell": "Her smile gets wider when the votes come up. It shouldn't be able to.", "lie": "Fairly! By me! In the dark! Next question, darling!", "calm": "At the curtain, darling. Ask the ham."},
+        {"sore": 0, "tell": "Glitter falls off her sleeve when anyone says 'fly loft'.", "lie": "Never! Not since 1998! I don't even know where the ladder is, and it's got nine rungs!", "calm": "The dummy had better timing than half my acts."},
+        {"sore": 1, "tell": "She touches a little gold book in her pocket at the word 'bet'.", "lie": "Bets? On MY show? How much? I mean, how awful!", "calm": "It's an anchor. It's gold. It holds my door open."}
+      ] },
+      "S2": { "crack": "E24", "crack_line": "Fine! I was in the TUB! In my JACKET! It's dry clean only!",
+      "rounds": [
+        {"sore": 0, "tell": "He squelches when anyone mentions the interval.", "lie": "My cabin! It's a very humid cabin!", "calm": "Votes? They go in a box. I come out of it."},
+        {"sore": 0, "tell": "He checks his hands for wrinkles whenever the fly loft comes up.", "lie": "I don't do heights. Or ladders. Or bubbles. Forget bubbles.", "calm": "The dummy booed me once. I cried."},
+        {"sore": 0, "tell": "He can't look at the trophy when you say 'Golden Anchor'.", "lie": "I earned it! All seven! Probably!", "calm": "Mr. Chips should get his own cabin. With a window."}
+      ] },
+      "S3": { "crack": "E25", "crack_line": "I came FIRST. By FORTY. I have never told anyone that.",
+      "rounds": [
+        {"sore": 1, "tell": "A card drops out of her sleeve when the votes come up. It's the two of clubs.", "lie": "I wouldn't know. I came last. I was told I came last.", "calm": "In the ship's hospital, with a trombone and its owner."},
+        {"sore": 2, "tell": "She mouths the words when anyone talks about the dummy.", "lie": "It said something rude about my rabbit. I'm over it. I am.", "calm": "I've not been up there. I get sick on a stool."},
+        {"sore": 0, "tell": "She sits up straight at 'Golden Anchor'.", "lie": "It's just a paperweight. A beautiful paperweight. I've made room for it.", "calm": "Bet? I'm a doctor. I only bet on bones."}
+      ] }
+    }
+  },
+  "forensics_lab": {
+    "sample": "The cut end of rope 4",
+    "microscope": {"prompt": "Under the lens: fibres squashed flat from both sides at once. Which reference matches?", "options": ["A rope that wore through", "A knife, one side only", "Scissors, both sides"], "answer": 2},
+    "uv": {"prompt": "Sweep the UV lamp over the rope. Swab the stain that came from the blade.", "spots": [{"label": "Brass polish (glows bright yellow)", "pos": [0.7, 0.35]}, {"label": "Sea spray (glows pale grey)", "pos": [0.25, 0.65]}, {"label": "Dove feather (glows chalk white)", "pos": [0.45, 0.85]}], "answer": 0},
+    "reagents": {"prompt": "Manual, page 1: 'Developer never goes first. Dye goes straight after buffer.'", "options": ["Developer", "Buffer", "Dye"], "order": [1, 2, 0]},
+    "readout": "SCISSORS, BRASS POLISH",
+    "unlocks": "E26"
+  },
+  "cctv": {
+    "window": ["21:30", "22:05"],
+    "cast": {
+      "S1": {"look": "gold jacket, enormous smile", "color": "gold", "hat": "hair"},
+      "S2": {"look": "navy tuxedo, slippers", "color": "navy", "hat": "none"},
+      "S3": {"look": "white coat, loose cards", "color": "offwhite", "hat": "glasses"},
+      "X1": {"look": "stagehand with a broom", "color": "plant", "hat": "cap"}
+    },
+    "feeds": [
+      {"cam": "CAM 01", "place": "Stage curtain", "scene": "stage", "tracks": [
+        {"who": "S1", "from": "21:30", "to": "22:05", "path": [[0.25, 0.55], [0.25, 0.55]]},
+        {"who": "X1", "from": "21:50", "to": "22:02", "path": [[0.9, 0.85], [0.6, 0.85]]}
+      ]},
+      {"cam": "CAM 02", "place": "Fly loft ladder", "scene": "hall", "tracks": [
+        {"who": "S1", "from": "21:39", "to": "21:48", "path": [[0.1, 0.85], [0.6, 0.5], [0.6, 0.5]]},
+        {"who": "X1", "from": "21:31", "to": "21:36", "path": [[0.6, 0.8], [0.95, 0.85]]}
+      ]},
+      {"cam": "CAM 03", "place": "Deck 6 corridor", "scene": "hall", "tracks": [
+        {"who": "S3", "from": "21:36", "to": "21:40", "path": [[0.1, 0.8], [0.9, 0.8]]},
+        {"who": "S3", "from": "21:59", "to": "22:05", "path": [[0.9, 0.8], [0.3, 0.8]]},
+        {"who": "S2", "from": "22:01", "to": "22:04", "path": [[0.1, 0.85], [0.85, 0.85]]}
+      ]}
+    ],
+    "marks": ["21:34", "21:45", "21:59"],
+    "answer": {"mark": 1, "who": "S1"},
+    "unlocks": "E27",
+    "locker": {"code": "853", "clue": "E10", "unlocks": "E28"}
+  },
+  "archive": {"aisle": "witness", "date": "19 Sep", "box": "W-26", "boxes": ["W-20", "W-26", "W-32"], "clue": "E08", "unlocks": "E29"},
+  "vary": {
+    "details": [
+      { "find": "cabin 412", "pool": ["cabin 412", "cabin 508", "cabin 219"] },
+      { "find": "trombone", "pool": ["trombone", "flugelhorn", "tuba"] },
+      { "find": "$18,000", "pool": ["$18,000", "$21,000", "$16,500"] }
+    ],
+    "herrings": [
+      { "witness": {"title": "Witness: Kip, lifeguard", "pin": {"piece": "quote", "big": "DOCTOR WITH A SWAN", "fact": "carrying ropes, 21:44"}, "body": "Doc Holm went past the theatre at sixteen minutes to ten, all in white, long neck, dragging a rope. I gave her a wave. She sort of bobbed.", "timestamp": "21:44"},
+        "tell": {"title": "Witness follow-up: Kip", "pin": {"piece": "quote", "big": "AN INFLATABLE SWAN", "fact": "escaped from the pool"}, "body": "OK so. One of the pool swans is missing. It's white. It's got a rope. It bobs. I don't think that was the doc. I think I waved at a swan."},
+        "dig": {"title": "Re-interview: Kip, lifeguard", "prompt": "Kip is on duty. The pool is closed.", "options": [{"label": "Did she say anything?", "reply": "She squeaked.", "retry_s": 20}, {"label": "Are all your swans here?", "reply": "One, two... oh no.", "tells": true}, {"label": "Is that sunscreen or cream cheese?", "reply": "I'm not going to check.", "retry_s": 20}]},
+        "view": {"event": "Where was Dr. Holm at 21:44?", "note": "Kip waved at an inflatable swan; Dr. Holm was on a call in the ship's hospital until 21:58."},
+        "kind": "mistaken_identity",
+        "note": "The 'doctor' was a pool swan.",
+        "verify": "Re-interview Kip (Witness Statements)." },
+      { "witness": {"title": "Witness: Chef Renaud", "pin": {"piece": "quote", "big": "I HEARD HER SAWING", "fact": "behind the stage, 21:44"}, "body": "At sixteen minutes to ten I hear the doctor behind the stage, with a saw. Bzzz! I know this sound. I say to myself, Renaud, she is cutting something.", "timestamp": "21:44"},
+        "tell": {"title": "Witness follow-up: Chef Renaud", "pin": {"piece": "quote", "big": "THE ICE SCULPTOR", "fact": "it was a dolphin"}, "body": "It was not the doctor. It was Pierre. He was carving the dolphin for the midnight buffet. I ordered this dolphin. I shouted at him about this dolphin. I forgot the dolphin."},
+        "dig": {"title": "Re-interview: Chef Renaud", "prompt": "Chef Renaud is holding a ladle like a sword.", "options": [{"label": "Did you see her?", "reply": "I do not need to see. I have EARS.", "retry_s": 20}, {"label": "What's for the midnight buffet?", "reply": "Everything. And a dolphin.", "retry_s": 20}, {"label": "Who else owns a saw?", "reply": "Nobody! Only Pierre, for the... ah.", "tells": true}]},
+        "view": {"event": "Where was Dr. Holm at 21:44?", "note": "Renaud heard the ice sculptor at work; Dr. Holm was on a call in the ship's hospital until 21:58."},
+        "kind": "overheard",
+        "note": "The sawing was an ice dolphin.",
+        "verify": "Re-interview Chef Renaud (Witness Statements)." }
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 # Case 004: Death at the Karaoke Bar
 
-**Type:** Murder · **Difficulty:** ★★☆ · **Est.:** 14 min · **Timer:** 15:00 · **Special:** The scene was cleaned before police arrived · **Unlock:** 10 rep
+**Category:** murder · **Type:** Murder · **Difficulty:** ★★☆ · **Est.:** 14 min · **Timer:** 15:00 · **Special:** The scene was cleaned before police arrived · **Unlock:** 10 rep
 
 ## Briefing (everyone sees this)
 
@@ -88,6 +88,8 @@ Dean 'The Voice' Castellano, six-time karaoke champion of The Mic Drop, collapse
   Cocktail glass: washed. Microphone: swabbed at the scene, no residue, just a lot of saliva. Gross.
 - **[E18] Detail: red thread in the sink drain** · *hidden until unlocked by D6#3*  
   Caught in the bar sink drain, where every glass was washed: a red wool thread. Cardigan weight.
+- **[E33] Poison clock: Dean's last hour** · 22:00 · *hidden until unlocked by D16#3*  
+  Oleander this strong takes about fifteen minutes. The tea was still lukewarm when Dean fell. He swallowed the poison just before ten past ten, between his seat and the stage. The nine o'clock cocktail is off the hook.
 
 **Lab Request**
 
@@ -115,6 +117,15 @@ Dean 'The Voice' Castellano, six-time karaoke champion of The Mic Drop, collapse
   - Plant sap analysis ✔ → E19 after 45s: "Sample sent. The lab will print the result when it's back."  
   - Fibers (locks 45s): "Red wool. From a cardigan. The lab already guessed."  
   - Blood / DNA (locks 45s): "No blood. Just paperwork cuts. So many overdue bills."  
+- **[D16] Time of death: when was the poison swallowed?** (death_window, Evidence Exam)  
+  _He fell at 22:15. Count back. Ask Field when Dean drinks his tea._  
+  TEA: STILL LUKEWARM (41 degrees in the pot)  
+  HIS WATCH: 22:15 (cracked when he fell)  
+  HONEY, NO ALCOHOL (works in about 15 minutes)  
+  Decided by: E12 "right before he sings" (Field Investigator)  
+  - 21:00 to 21:15 (locks 15s): "He'd have dropped before the first chorus. Of anyone."  
+  - 21:30 to 21:45 (locks 15s): "He was arguing about a blender, in perfect health."  
+  - 21:58 to 22:10 ✔ → E33: "Warm tea, fifteen minutes, one song. That fits. Exam note added."  
 
 
 ## Intelligence Analyst (private)
@@ -322,3 +333,10 @@ The bar was $90,000 in debt. Three weeks ago Rhonda bought a $500,000 'key perso
 - Forensic Analyst → Field Investigator: Oleander in the honey ties to the snipped plant in Rhonda's office.
 - Intelligence Analyst → Lead Investigator: The insurance policy gives the owner a motive nobody would guess.
 - Field Investigator → Intelligence Analyst: The CCTV evidence locker code is on Field's 'Scene photo: owner's office'; Intel can't open the locker without it.
+
+**Every replay is dealt again** (P20-03): locker code, Archive box, CCTV decoys, suspect order and minigame options, plus:
+
+- False witness, 1 of 3: Brenda, karaoke regular; Big Tony, doorman ("FIRE HYDRANT"); Carol, quiz host ("THE HAND DRYER")
+- "microphone-shaped necklace" becomes one of: microphone-shaped necklace, star-shaped necklace, headphone-shaped necklace
+- "My Heart Will Go On (Extended)" becomes one of: My Heart Will Go On (Extended), Barbie Girl (Slow Version), The Chicken Dance (Acoustic)
+- "permanent tired smile" becomes one of: permanent tired smile, permanent tight smile, permanent retail smile

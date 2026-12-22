@@ -1,6 +1,6 @@
 # Case 006: Where Is Mittens?
 
-**Type:** Missing Cat · **Difficulty:** ★☆☆ · **Est.:** 10 min · **Timer:** 12:00 · **Special:** Everyone is lying about something. None of it is serious. Except one thing. · **Unlock:** 0 rep
+**Category:** missing · **Type:** Missing Cat · **Difficulty:** ★☆☆ · **Est.:** 10 min · **Timer:** 12:00 · **Special:** Everyone is lying about something. None of it is serious. Except one thing. · **Unlock:** 0 rep
 
 ## Briefing (everyone sees this)
 
@@ -208,6 +208,8 @@ Mittens, an orange tabby of considerable size and zero loyalty, has vanished fro
 
 - **[E15] Maple Court map**  
   House 1 Hendersons, house 2 Trout, house 3 Pham (backyard tree house), house 4 Kowalski. Paper route 3 starts at house 1 at 07:00.
+- **[E34] Trail map: car hood to tree house** · 07:45 · *hidden until unlocked by D16#3*  
+  The trail: Dennis's car hood, the tuna under the hedge, then a slow roll past house 2 by wagon. The dew stops at a rope ladder behind house 3. There is orange fur on every rung.
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
@@ -231,6 +233,13 @@ Mittens, an orange tabby of considerable size and zero loyalty, has vanished fro
   - How far do you jog? (locks 20s): "Four houses. Then I walk back. Then I lie down."  
   - Do you jog with your contacts in? ✔ → E32: "Contacts? While jogging? Well..."  
   - Does Barb own a cat? (locks 20s): "Not officially."  
+- **[D16] Last seen trail: Mittens** (trail, Location Map)  
+  _Three places saw Mittens. Ask Intel what the doorbell camera saw, and when._  
+  Sightings in order: The car hood → The hedge → Past house 2  
+  Decided by: E04 "07:00 orange cat asleep on silver sedan" (Intelligence Analyst); E04 "07:42 small child pulls a red wagon" (Intelligence Analyst)  
+  - Barb's kitchen (locks 15s): "Forty cans of salmon. Zero cats. One wistful look."  
+  - The car wash (locks 15s): "The car is spotless. Mittens would never allow it."  
+  - The tree house ✔ → E34: "The wagon tracks stop at a rope ladder. Trail map filed."  
 
 ## Interrogation Room (Lead interviews 1 of 3 suspects; observer behind the glass sees the tells)
 
@@ -330,3 +339,10 @@ Kev's Pet Finders has a 100% success rate because Kevin hides the pets first. At
 - Intelligence Analyst → Lead Investigator: The ledger's '$50 pending' at 07:50 only lands once Lead reads Kevin's 'Who's Mittens?'.
 - Field Investigator → Intelligence Analyst: Mrs. Ono's late paper plus the 07:38 car leaving explains the window: Dennis was at the car wash, not the cat.
 - Forensic Analyst → Intelligence Analyst: The CCTV evidence locker code is on Forensic's 'Red wagon (Pham driveway)'; Intel can't open the locker without it.
+
+**Every replay is dealt again** (P20-03): locker code, Archive box, CCTV decoys, suspect order and minigame options, plus:
+
+- False witness, 1 of 3: Mr. Delgado, house 5, jogger; Gladys, house 6 ("TRAFFIC CONE"); Ray, mail carrier ("IT WAS A RUG")
+- "clipboard, whistle" becomes one of: clipboard, whistle, clipboard, megaphone, clipboard, tape measure
+- "cat tote bag" becomes one of: cat tote bag, cat umbrella, cat slippers
+- "212 rules" becomes one of: 212 rules, 340 rules, 187 rules

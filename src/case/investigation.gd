@@ -80,7 +80,7 @@ func host_begin(case_data: Dictionary, roles: Dictionary, on_submit: Callable) -
 	submitted = false
 	paper = {}
 	for r: String in Roles.ALL:
-		paper[r] = Roles.PAPER_PER_ROLE
+		paper[r] = _director().paper_max()
 	_build_accusation()
 	_digs_by_id = {}
 	_dig_host = {}
@@ -90,7 +90,7 @@ func host_begin(case_data: Dictionary, roles: Dictionary, on_submit: Callable) -
 	_compares_host = {}
 	for g: Dictionary in case_data.get("digs", []):
 		_digs_by_id[g["id"]] = g
-		_dig_host[g["id"]] = {"used": {}, "lock_ms": 0, "done": false, "solved": false, "open": str(g.get("requires", "")) == ""}
+		_dig_host[g["id"]] = {"ordered": false, "used": {}, "lock_ms": 0, "done": false, "solved": false, "open": str(g.get("requires", "")) == ""}
 	var names: Array = (case_data["suspects"] as Array).map(func(s: Dictionary) -> String: return s["name"])
 	sent_ids = {}
 	for peer: int in Net.players:
@@ -147,11 +147,18 @@ func _sanitize_dig(g: Dictionary) -> Dictionary:
 			po["pos"] = o["pos"]
 		if o.has("at"):
 			po["at"] = o["at"]  # P29-05: the same spot on the 3D model
+		for k: String in ["card", "cam", "copy", "from", "to"]:  # P20-02: what the signature minigames draw
+			if o.has(k):
+				po[k] = o[k]
 		opts.append(po)
-	return {
+	var out := {
 		"id": g["id"], "role": g["role"], "tool": g["tool"], "action": g["action"], "title": g["title"],
 		"prompt": g.get("prompt", ""), "repeat": g.get("repeat", false), "options": opts, "model": g.get("model", ""),
 	}
+	for k: String in ["stops", "clues"]:  # P20-02: the sightings, not their order
+		if g.has(k):
+			out[k] = g[k]
+	return out
 
 
 func _visible(e: Dictionary) -> bool:
@@ -379,6 +386,8 @@ func request_dig(dig_id: String, index: int) -> void:
 	var options: Array = g["options"]
 	if not st["open"] or st["done"] or index < 0 or index >= options.size():
 		return
+	if g.has("stops") and not st["ordered"]:
+		return  # P20-02: the trail has to make sense before anyone can say where it ends
 	var repeat: bool = g.get("repeat", false)
 	if st["used"].has(index) and not repeat:
 		return
@@ -414,6 +423,32 @@ func request_dig(dig_id: String, index: int) -> void:
 		_c_dig.rpc_id(p, dig_id, index, str(o.get("reply", "")), lock_s, st["done"])
 	if st["solved"]:
 		_open_followups(dig_id)
+
+
+## P20-02: the last seen trail. Three sightings in the order they happened, then request_dig() picks where it led.
+@rpc("any_peer", "call_local", "reliable")
+func request_dig_order(dig_id: String, order: Array) -> void:
+	if not _open():
+		return
+	var peer := _sender()
+	var g: Dictionary = _digs_by_id.get(dig_id, {})
+	if g.is_empty() or not g.has("stops") or not (g["role"] in _roles.get(peer, [])) or not _station_ok(g["role"]) or order.size() != 3:
+		return
+	var st: Dictionary = _dig_host[dig_id]
+	var now := Time.get_ticks_msec()
+	if not st["open"] or st["done"] or st["ordered"] or now < int(st["lock_ms"]):
+		return
+	Activity.note(self, peer, "dig")
+	st["ordered"] = true
+	for i: int in 3:
+		if typeof(order[i]) != TYPE_INT or int(order[i]) != int(g["order"][i]):
+			st["ordered"] = false
+	var lock_s := 0.0
+	if not st["ordered"]:
+		lock_s = float(g.get("order_retry_s", 10.0)) * _director().lab_scale() * Assist.factor(self, "station:" + str(g["role"]))
+		st["lock_ms"] = now + int(lock_s * 1000)
+	for p: int in _holders(g["role"]):
+		_c_dig_order.rpc_id(p, dig_id, order if st["ordered"] else [], lock_s)
 
 
 func _open_followups(dig_id: String) -> void:
@@ -567,11 +602,11 @@ func host_sync_to(peer: int) -> void:
 		if not (g["role"] in held) or not st["open"]:
 			continue
 		my_digs.append(_sanitize_dig(g))
-		if not (st["used"] as Dictionary).is_empty():
+		if st["ordered"] or not (st["used"] as Dictionary).is_empty():
 			var replies := {}
 			for i: int in st["used"]:
 				replies[i] = str(g["options"][i].get("reply", ""))
-			states[g["id"]] = {"replies": replies, "lock_s": maxf(0.0, (int(st["lock_ms"]) - now) / 1000.0), "done": st["done"]}
+			states[g["id"]] = {"replies": replies, "lock_s": maxf(0.0, (int(st["lock_ms"]) - now) / 1000.0), "done": st["done"], "order": (g["order"] as Array).map(func(i: float) -> int: return int(i)) if st["ordered"] else []}
 	sent_ids[peer] = mine.map(func(e: Dictionary) -> String: return e["id"])
 	var names: Array = (_case["suspects"] as Array).map(func(s: Dictionary) -> String: return s["name"])
 	_c_resume.rpc_id(peer, {
@@ -650,7 +685,7 @@ func _c_resume(s: Dictionary) -> void:
 	dig_state = {}
 	for id: String in s["dig_state"]:
 		var st: Dictionary = s["dig_state"][id]
-		dig_state[id] = {"replies": st["replies"], "lock_until_ms": now + int(float(st["lock_s"]) * 1000), "done": st["done"]}
+		dig_state[id] = {"replies": st["replies"], "lock_until_ms": now + int(float(st["lock_s"]) * 1000), "done": st["done"], "order": st["order"]}
 	evidence_changed.emit()
 	digs_changed.emit()
 	paper_changed.emit()
@@ -661,13 +696,21 @@ func _c_resume(s: Dictionary) -> void:
 
 func _sheet_data(e: Dictionary, lab_result: bool) -> Dictionary:
 	return {
-		"title": e["title"], "text": e["body"], "kind": e["kind"], "stamp": e.get("timestamp", ""),
+		"title": e["title"], "text": _cut(e["body"]) if _director().condition() == "landscape" else e["body"], "kind": e["kind"], "stamp": e.get("timestamp", ""),
 		"eid": e["id"], "role": Roles.NAMES[e["role"]] if not lab_result else "Lab result",
 		"model": e.get("model", ""), "pin": e.get("pin", {}),  # P29-13: what it looks like on the board
 	}
 
 
+## P20-06: the sideways printer. The end of the text never makes it onto the paper, so its owner has to say it.
+static func _cut(text: String) -> String:
+	var at := text.find(" ", int(text.length() * 0.55))
+	return text if at < 0 else text.left(at) + " ..."
+
+
 func _enqueue(data: Dictionary) -> void:
+	if _director().condition() == "landscape":
+		data["wide"] = true
 	if str(data.get("eid", "")) != "":
 		_printed[str(data["eid"])] = true
 	_queue.append(data)
@@ -739,6 +782,14 @@ func _c_dig(dig_id: String, index: int, reply: String, lock_s: float, done: bool
 	st["lock_until_ms"] = Time.get_ticks_msec() + int(lock_s * 1000)
 	st["done"] = done
 	dig_result.emit(dig_id, index, reply)
+
+
+@rpc("authority", "call_local", "reliable")
+func _c_dig_order(dig_id: String, order: Array, lock_s: float) -> void:
+	var st: Dictionary = dig_state.get_or_add(dig_id, {"replies": {}, "lock_until_ms": 0, "done": false})
+	st["order"] = order
+	st["lock_until_ms"] = Time.get_ticks_msec() + int(lock_s * 1000)
+	dig_result.emit(dig_id, -1, "")
 
 
 @rpc("authority", "call_local", "reliable")

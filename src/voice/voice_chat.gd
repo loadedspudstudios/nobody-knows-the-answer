@@ -53,6 +53,9 @@ func _on_setting(key: String) -> void:
 
 
 func status_text() -> String:
+	var d := get_parent().get_node_or_null("Director") as Director
+	if d and multiplayer.has_multiplayer_peer() and d.has_lost_voice(multiplayer.get_unique_id()):
+		return "You've lost your voice"
 	if Settings.on("mic_muted"):
 		return "Mic muted  [M] unmute"
 	match Settings.pick("voice_mode"):
@@ -172,6 +175,8 @@ func _relay(packet: PackedByteArray, reliable: bool) -> void:
 	var director := get_parent().get_node_or_null("Director") as Director
 	if director and director.is_ghost(from):
 		return  # P5-09: ghosts hear everyone, nobody hears ghosts
+	if director and director.has_lost_voice(from):
+		return  # P20-06
 	for id: int in Net.players:
 		if id == from:
 			continue

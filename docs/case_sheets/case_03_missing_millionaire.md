@@ -1,6 +1,6 @@
 # Case 003: The Missing Millionaire
 
-**Type:** Missing Person · **Difficulty:** ★★☆ · **Est.:** 12 min · **Timer:** 14:00 · **Special:** Conflicting witnesses · **Unlock:** 0 rep
+**Category:** missing · **Type:** Missing Person · **Difficulty:** ★★☆ · **Est.:** 12 min · **Timer:** 14:00 · **Special:** Conflicting witnesses · **Unlock:** 0 rep
 
 ## Briefing (everyone sees this)
 
@@ -207,6 +207,8 @@ Eccentric shipping millionaire Reginald Vanderhoff vanished from his own 70th bi
 
 - **[E15] Harbor Point map**  
   Mansion, garden and boathouse on the shore. Gull Island 3 miles offshore; the Gull Island Marina Cafe is its only building. Catering van parked at the front gate all night (gate cam).
+- **[E34] Trail map: ballroom to Gull Island** · 23:10 · *hidden until unlocked by D16#2*  
+  The trail: ballroom, boathouse, dock, then three miles of open water to Gull Island. A crab fisherman reports an old man on the beach in a party hat that says '70', shouting 'WHERE IS MY CAKE' at the sea.
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
@@ -230,6 +232,13 @@ Eccentric shipping millionaire Reginald Vanderhoff vanished from his own 70th bi
   - What did Percy say about yachts? (locks 20s): "'Mm.' And 'yes'. Mostly 'mm'."  
   - How many champagnes had you had? ✔ → E32: "Define 'had'..."  
   - Did you see Reginald leave? (locks 20s): "Reginald who? Oh, the birthday boy! Is he still in the bathroom?"  
+- **[D16] Last seen trail: Reginald** (trail, Location Map)  
+  _Three places saw Reginald. Ask Intel what the sensors say, and when._  
+  Sightings in order: The ballroom → The boathouse → The dock  
+  Decided by: E04 "21:20 boathouse side door OPEN" (Intelligence Analyst); E04 "stationary at Gull Island" (Intelligence Analyst)  
+  - Wine cellar (locks 15s): "Bottles, dust, and one butler's guilty footprint. No Reginald."  
+  - Gull Island ✔ → E34: "The only thing past the dock that a yacht can reach. Trail map filed."  
+  - Catering van (locks 15s): "Forty vol-au-vents. None of them Reginald."  
 
 ## Interrogation Room (Lead interviews 1 of 3 suspects; observer behind the glass sees the tells)
 
@@ -328,3 +337,10 @@ Percy owed $1.8M to Lucky Seven Lending. He left a note luring Reginald to the b
 - Forensic Analyst → Intelligence Analyst: Gull Island sand on the deck matches the yacht stopping at Gull Island.
 - Intelligence Analyst → Field Investigator: Cassandra's call log resolves the conflicting witnesses.
 - Forensic Analyst → Intelligence Analyst: The CCTV evidence locker code is on Forensic's 'Coat check: Percy's boat shoes'; Intel can't open the locker without it.
+
+**Every replay is dealt again** (P20-03): locker code, Archive box, CCTV decoys, suspect order and minigame options, plus:
+
+- False witness, 1 of 3: Bunny Ashcombe, guest; Otto, party pianist ("A STACK OF CARDS"); Great-Aunt Flo, guest ("HE HAD A TRAY")
+- "eyebrows of disapproval" becomes one of: eyebrows of disapproval, sighs of disapproval, a posture of disapproval
+- "boat shoes, smug" becomes one of: boat shoes, smug, boat shoes, very tanned, boat shoes, yawning
+- "31 years of service" becomes one of: 31 years of service, 27 years of service, 44 years of service

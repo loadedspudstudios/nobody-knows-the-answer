@@ -1,4 +1,6 @@
-import json, sys, glob, os
+import json, re, sys, glob, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import case_variants
 ROLES = {"lead":"Lead Investigator","forensic":"Forensic Analyst","intel":"Intelligence Analyst","field":"Field Investigator"}
 TOOLS = {"lead":["suspect_files"],"forensic":["print_compare","evidence_exam","lab_request"],
          "intel":["comms_logs","money_records","access_logs"],"field":["witness_statements","scene_photos","location_map"]}
@@ -6,9 +8,9 @@ TN = {"suspect_files":"Suspect Files","print_compare":"Print Compare","evidence_
       "comms_logs":"Phone and Email Logs","money_records":"Bank and Purchase Records","access_logs":"Camera and Keycard Logs",
       "witness_statements":"Witness Statements","scene_photos":"Scene Photos","location_map":"Location Map"}
 # P3B: which minigame actions each tool offers
-ACTIONS = {"suspect_files":["interview","warrant"],"print_compare":["lift"],"evidence_exam":["hotspot"],"lab_request":["labtest"],
-           "comms_logs":["phone","crossref"],"money_records":["money","crossref"],"access_logs":["crossref"],
-           "witness_statements":["reinterview"],"scene_photos":["enhance"],"location_map":["travel"]}
+ACTIONS = {"suspect_files":["interview","warrant"],"print_compare":["lift"],"evidence_exam":["hotspot","death_window"],"lab_request":["labtest"],
+           "comms_logs":["phone","crossref","leak"],"money_records":["money","crossref"],"access_logs":["crossref","getaway"],
+           "witness_statements":["reinterview"],"scene_photos":["enhance"],"location_map":["travel","trail"]}
 ROOMS = {"interrogation", "forensics", "cctv", "archive"}  # P9-07, must match Office.SIDE_ROOMS
 src, out = sys.argv[1], sys.argv[2]
 MODELS = os.path.join(src, "..", "..", "assets", "models", "props")
@@ -29,10 +31,61 @@ def archive_shelf(date):  # "14 Oct" -> 0 (Jan-Apr, bottom), 1 (May-Aug, middle)
 # P14-05: who holds which roles at each party size (must match Roles.slots_for in src/case/roles.gd)
 PIECES = ["quote", "bag", "print", "photo", "news", "slip", "map"]
 PARTY_SLOTS = {2: [("lead", "field"), ("forensic", "intel")], 3: [("lead", "field"), ("forensic",), ("intel",)], 4: [("lead",), ("forensic",), ("intel",), ("field",)]}
+# P20-01: what a case of each category must hold (at least): evidence per tool, and its signature minigame.
+# The last four are designed in docs/08_Later_Categories.md; their minigames don't exist yet, so no case can use them.
+CATEGORY_MIX = {
+    "murder": ({"lab_request": 2, "evidence_exam": 1, "money_records": 1}, "death_window"),
+    "missing": ({"witness_statements": 2, "location_map": 1, "access_logs": 1}, "trail"),
+    "theft": ({"scene_photos": 1, "access_logs": 2, "money_records": 1}, "getaway"),
+    "espionage": ({"comms_logs": 2, "access_logs": 1, "money_records": 1}, "leak"),
+    "blackmail": ({"comms_logs": 2, "money_records": 2, "evidence_exam": 1}, None),
+    "heist": ({"access_logs": 2, "location_map": 1, "scene_photos": 1}, None),
+    "cold_case": ({"lab_request": 2, "witness_statements": 2, "scene_photos": 1}, None),
+    "serial": ({"scene_photos": 2, "print_compare": 1, "location_map": 1}, None),
+}
+SIGNATURES = {"trail", "getaway", "leak", "death_window"}
+CONDITIONS = {"muted", "short_paper", "landscape"}  # P20-06, must match CaseLibrary.CONDITIONS
+SWEEP = 50  # P20-03: every case is checked as written (seed 0) and as dealt by this many seeds
 def ev_role(c, eid): return next((e["role"] for e in c["evidence"] if e["id"] == eid), None)
 errs = []
-for f in sorted(glob.glob(os.path.join(src,"case_*.json"))):
-    c = json.load(open(f)); cid = c["id"]
+def dealt_cases():
+    """Every case as written, then the same case dealt from each seed of the sweep."""
+    for f in sorted(glob.glob(os.path.join(src,"case_*.json"))):
+        base = json.load(open(f))
+        before = len(errs)
+        yield f, base, case_variants.apply(base, 0), base["id"]
+        if len(errs) > before: continue  # fix the case itself first
+        if not check_vary(base): continue
+        seen = set()
+        for seed in range(1, SWEEP + 1):
+            c = case_variants.apply(base, seed)
+            seen.add((c["variant"]["herring"], c["cctv"]["locker"]["code"], tuple(c["cctv"]["marks"])))
+            yield None, base, c, f"{base['id']} (seed {seed})"
+        if len({x[0] for x in seen}) < 3 or len({x[1] for x in seen}) < 25 or len({x[2] for x in seen}) < 10:
+            errs.append(f"{base['id']}: {SWEEP} seeds barely change it (herrings {len({x[0] for x in seen})}, codes {len({x[1] for x in seen})}, decoys {len({x[2] for x in seen})})")
+def check_vary(c):
+    """P20-03: the vary block: 2+ alternative false witnesses and 2+ small details, all safe to swap in."""
+    bad = len(errs); cid = c["id"]; v = c.get("vary", {})
+    text = json.dumps({k: x for k, x in c.items() if k != "vary"}, ensure_ascii=False)
+    if len(v.get("herrings", [])) < 2: errs.append(f"{cid}: vary needs 2+ herrings besides the false witness in the case")
+    for i, h in enumerate(v.get("herrings", [])):
+        if set(h) != {"witness", "tell", "dig", "view", "kind", "note", "verify"}: errs.append(f"{cid}: vary herring {i+1} needs witness, tell, dig, view, kind, note and verify"); continue
+        if any(k not in h[p] for p, ks in (("witness", ("title", "pin", "body", "timestamp")), ("tell", ("title", "pin", "body")), ("dig", ("title", "prompt", "options")), ("view", ("event", "note"))) for k in ks):
+            errs.append(f"{cid}: vary herring {i+1} leaves part of the old false witness behind")
+        elif sum(bool(o.get("tells")) for o in h["dig"]["options"]) != 1: errs.append(f"{cid}: vary herring {i+1} needs exactly one question with tells: true")
+    if len(v.get("details", [])) < 2: errs.append(f"{cid}: vary needs 2+ details")
+    for d in v.get("details", []):
+        f, p = d.get("find", ""), d.get("pool", [])
+        if not f or text.count(f) < 1: errs.append(f"{cid}: vary detail '{f}' is not in the case")
+        if len(p) < 2 or f not in p or len(set(p)) != len(p): errs.append(f"{cid}: vary detail '{f}' needs a pool of 2+ different words that includes itself")
+        if any(x != f and x in text for x in p): errs.append(f"{cid}: vary detail '{f}' could turn into something the case already says")
+        if f.isdigit() and re.search(r"[\d:.,]%s|%s[\d:]" % (f, f), text): errs.append(f"{cid}: vary detail '{f}' is also part of a longer number")
+    lk = c["cctv"]["locker"]; clue = json.dumps(next(e for e in c["evidence"] if e["id"] == lk["clue"]))
+    if clue.count(lk["code"]) != 1: errs.append(f"{cid}: locker code {lk['code']} must appear exactly once on {lk['clue']}")
+    if text.count(lk["code"]) != 2: errs.append(f"{cid}: locker code {lk['code']} may only appear on {lk['clue']} and in the cctv block, because it is re-rolled")
+    if not re.fullmatch(r"[A-Z]+-\d\d", c["archive"]["box"]): errs.append(f"{cid}: archive box must look like PR-27")
+    return len(errs) == bad
+for f, base, c, cid in dealt_cases():
     for k in ("suspects","methods","motives"):
         if len(c[k]) != 3: errs.append(f"{cid}: {k} must have 3")
     ids = {e["id"] for e in c["evidence"]}
@@ -110,6 +163,45 @@ for f in sorted(glob.glob(os.path.join(src,"case_*.json"))):
             if u:
                 if u not in hidden: errs.append(f"{cid}: {gid} unlocks {u}, which is not a hidden item")
                 unlocked_by.setdefault(u, []).append(f"{gid}#{i+1}")
+        # P20-02: signature minigames. The deciding fact sits with somebody else, across the 2-player split.
+        if g["action"] in SIGNATURES:
+            if len(g["options"]) != 3 or sum(bool(o.get("unlocks")) for o in g["options"]) != 1: errs.append(f"{cid}: {gid} needs 3 options, exactly one of them right")
+            if not g.get("needs"): errs.append(f"{cid}: {gid} needs a 'needs' list: which of a teammate's items hold the deciding facts")
+            for nd in g.get("needs", []):
+                ne = next((e for e in c["evidence"] if e["id"] == nd.get("eid")), None)
+                if ne is None or ne.get("hidden") or not nd.get("text") or nd["text"] not in ne["body"]: errs.append(f"{cid}: {gid} needs {nd.get('eid')}, which must be a visible item whose body says '{nd.get('text')}'")
+                elif any(ne["role"] in slot and g["role"] in slot for slot in PARTY_SLOTS[2]): errs.append(f"{cid}: {gid} needs {nd['eid']}, which the same player holds in a team of 2")
+        if g["action"] == "trail":
+            st = g.get("stops", [])
+            if len(st) != 3 or any(not x.get("label") or len(x["label"]) > 16 or len(x.get("pos", [])) != 2 for x in st) or sorted(g.get("order", [])) != [0, 1, 2]:
+                errs.append(f"{cid}: {gid} needs 3 stops (label up to 16 characters, pos) and the order they really happened in")
+            spots = [x.get("pos", [0, 0]) for x in st + g["options"]]
+            if any(abs(p[0] - q[0]) < 0.2 and abs(p[1] - q[1]) < 0.14 for i, p in enumerate(spots) for q in spots[:i]): errs.append(f"{cid}: {gid} has two places on top of each other on the map")
+        want = {"trail": ("pos",), "getaway": ("card", "cam"), "leak": ("copy",), "death_window": ("from", "to")}.get(g["action"], ())
+        for i, o in enumerate(g["options"]):
+            if any(k not in o for k in want): errs.append(f"{cid}: {gid} option {i} needs {' and '.join(want)}")
+            if want and len(o["label"]) > 18: errs.append(f"{cid}: {gid} option {i} label must be 18 characters or less to fit its button")
+            if any(len(o.get(k, "")) > 34 for k in ("card", "cam")): errs.append(f"{cid}: {gid} option {i} card and cam must be 34 characters or less")
+        if g["action"] == "leak" and len({o.get("copy") for o in g["options"]}) != 3: errs.append(f"{cid}: {gid} needs three different copies")
+        if g["action"] == "death_window" and (len(g.get("clues", [])) != 3 or [x.get("icon") for x in g["clues"]] != ["temp", "watch", "meal"] or any(len(x["big"]) > 24 or len(x["fact"]) > 36 for x in g["clues"])):
+            errs.append(f"{cid}: {gid} needs clues temp, watch and meal, each with a big (24) and a fact (36)")
+    # P20-01: the category stamp decides the minimum evidence mix and the signature minigame
+    cat = c.get("category")
+    if cat not in CATEGORY_MIX: errs.append(f"{cid}: category must be one of {sorted(CATEGORY_MIX)}")
+    else:
+        mix, sig = CATEGORY_MIX[cat]
+        for t, n in mix.items():
+            have = sum(1 for e in c["evidence"] if e["tool"] == t)
+            if have < n: errs.append(f"{cid}: a {cat} case needs {n}+ {TN[t]} items (has {have})")
+        if sig is None: errs.append(f"{cid}: {cat} cases have no signature minigame yet (docs/08_Later_Categories.md)")
+        elif sum(1 for g in digs if g["action"] == sig) != 1: errs.append(f"{cid}: a {cat} case needs exactly one {sig} minigame")
+        if any(g["action"] in SIGNATURES - {sig} for g in digs): errs.append(f"{cid}: has another category's signature minigame")
+    # P20-06: special conditions
+    cond = c.get("condition", "")
+    if cond and cond not in CONDITIONS: errs.append(f"{cid}: condition must be one of {sorted(CONDITIONS)}")
+    if cond == "short_paper" and max(key_roles.count(r) for r in ROLES) > 2: errs.append(f"{cid}: one role holds more than 2 key-link items, but there are only 2 sheets each")
+    # P20-05: nothing left over from the template
+    if "TODO" in json.dumps(c): errs.append(f"{cid}: still has {json.dumps(c).count('TODO')} TODOs")
     # P10-06: the Interrogation Room script. One interview per case: the Lead picks 1 of 3 suspects, then 3 rounds
     # of stance + 1 of 3 questions. Each suspect has one sore question per round (the observer's tell points at it)
     # and cracks into a hidden Lead statement.
@@ -267,10 +359,11 @@ for f in sorted(glob.glob(os.path.join(src,"case_*.json"))):
     for v in tv:
         for k in ("a", "b"):
             if v.get(k) in ids and v[k] not in vfy: errs.append(f"{cid}: two_views {v.get('id')} side {v[k]} needs a verifies entry")
+    if f is None: continue  # a dealt variant: checked, no sheet
     # write sheets
     sus = {x["id"]:x for x in c["suspects"]}; ev = {e["id"]:e for e in c["evidence"]}
     L = [f"# Case {c['number']}: {c['title']}", "",
-         f"**Type:** {c['type']} · **Difficulty:** {'★'*c['difficulty']}{'☆'*(3-c['difficulty'])} · **Est.:** {c['est_minutes']} min · **Timer:** {c['timer_seconds']//60}:{c['timer_seconds']%60:02d} · **Special:** {c['special_condition']} · **Unlock:** {c['unlock_reputation']} rep", "",
+         f"**Category:** {c.get('category', '?').replace('_', ' ')} · **Type:** {c['type']} · **Difficulty:** {'★'*c['difficulty']}{'☆'*(3-c['difficulty'])} · **Est.:** {c['est_minutes']} min · **Timer:** {c['timer_seconds']//60}:{c['timer_seconds']%60:02d} · **Special:** {c['special_condition']} · **Unlock:** {c['unlock_reputation']} rep", "",
          "## Briefing (everyone sees this)", "", c["briefing"]["summary"], "",
          f"- **Victim:** {c['briefing']['victim']}", f"- **Location:** {c['briefing']['location']}", f"- **Time window:** {c['briefing']['time_window']}", "",
          "### Suspects (free pre-printed mugshots)", "", "| | Name | Occupation | ID | Look |", "|---|---|---|---|---|"]
@@ -303,11 +396,15 @@ for f in sorted(glob.glob(os.path.join(src,"case_*.json"))):
                 req = f" · opens after {g['requires']} is solved" if g.get("requires") else ""
                 L.append(f"- **[{g['id']}] {g['title']}** ({g['action']}, {TN[g['tool']]}){req}  ")
                 if g.get("prompt"): L.append(f"  _{g['prompt']}_  ")
+                if g.get("stops"): L.append("  Sightings in order: " + " → ".join(g["stops"][i]["label"] for i in g["order"]) + "  ")
+                for x in g.get("clues", []): L.append(f"  {x['big']} ({x['fact']})  ")
+                if g.get("needs"): L.append("  Decided by: " + "; ".join(f"{n['eid']} \"{n['text']}\" ({ROLES[ev[n['eid']]['role']]})" for n in g["needs"]) + "  ")
                 for o in g["options"]:
                     if o.get("next"): mark = " ✔ → next hop"
                     elif o.get("unlocks"): mark = f" ✔ → {o['unlocks']}" + (f" after {o['delay_s']}s" if o.get("delay_s") else "")
                     else: mark = f" (locks {o['retry_s']}s)" if o.get("retry_s") else ""
-                    L.append(f"  - {o['label']}{mark}: \"{o['reply']}\"  ")
+                    shown = " · ".join(str(o[k]) for k in ("card", "cam", "copy") if k in o)
+                    L.append(f"  - {o['label']}{mark}{' [' + shown + ']' if shown else ''}: \"{o['reply']}\"  ")
             L.append("")
     iv = c.get("interrogation")
     if iv:
@@ -357,5 +454,16 @@ for f in sorted(glob.glob(os.path.join(src,"case_*.json"))):
     L += ["", "**Doubtful mark → verification lead**", ""] + [f"- {k} ({ev[k]['title']}) → {ROLES[v['role']]}: {v['text']}" for k, v in c.get("verifies", {}).items()]
     L += ["", "**Key links (score bonus)**", ""] + [f"- **{p.get('answers', '?').upper()}:** {p['a']} ({ev[p['a']]['title']}, {ROLES[ev[p['a']]['role']]}) —{p['type']}→ {p['b']} ({ev[p['b']]['title']}, {ROLES[ev[p['b']]['role']]})" for p in c["key_links"]]
     L += ["", "**Designed handoffs (information that only makes sense when two roles talk)**", ""] + [f"- {ROLES[h['from']]} → {ROLES[h['to']]}: {h['clue']}" for h in c["handoffs"]]
+    v = base.get("vary", {})
+    L += ["", "**Every replay is dealt again** (P20-03): locker code, Archive box, CCTV decoys, suspect order and minigame options, plus:", ""]
+    L += [f"- False witness, 1 of {len(v.get('herrings', [])) + 1}: {ev[c['witness_tells'][0]['witness']]['title'].replace('Witness: ', '')}; " + "; ".join(h["witness"]["title"].replace("Witness: ", "") + f" (\"{h['tell']['pin']['big']}\")" for h in v.get("herrings", []))]
+    L += [f"- \"{d['find']}\" becomes one of: {', '.join(d['pool'])}" for d in v.get("details", [])]
     open(os.path.join(out, os.path.basename(f).replace(".json",".md")),"w").write("\n".join(L)+"\n")
-print("\n".join(errs) if errs else "ALL CASES VALID")
+# a problem in many deals of one case is one problem
+seen = {}
+for e in errs:
+    k = re.sub(r" \(seed (\d+)\)", "", e)
+    seen.setdefault(k, []).extend(re.findall(r" \(seed (\d+)\)", e))
+for k, seeds in seen.items(): print(k + (f"   [{len(seeds)} of {SWEEP} deals, first seed {seeds[0]}]" if seeds else ""))
+if not errs: print(f"ALL CASES VALID (each one as written and dealt {SWEEP} ways)")
+sys.exit(1 if errs else 0)

@@ -1,0 +1,343 @@
+# Case 008: Twelve Minus One Penguins
+
+**Category:** missing · **Type:** Missing penguin · **Difficulty:** ★☆☆ · **Est.:** 10 min · **Timer:** 13:00 · **Special:** One of you has lost their voice · **Unlock:** 0 rep
+
+## Briefing (everyone sees this)
+
+Millbrook Zoo had twelve penguins at lunchtime. It now has eleven penguins and a sardine with a bite out of it. The missing one is Sir Waddles, who bites. Closing time is five o'clock and the zoo would like him back before anyone counts.
+
+- **Victim:** Sir Waddles (penguin), 9, bites
+- **Location:** Millbrook Zoo, penguin pool
+- **Time window:** Last seen at feeding time, 14:30. Reported missing 16:00.
+
+### Suspects (free pre-printed mugshots)
+
+| | Name | Occupation | ID | Look |
+|---|---|---|---|---|
+| S1 | Nina Patel | Penguin keeper | Keeper card 5 | Wet boots, whistle, a sardine in every pocket |
+| S2 | Rex Calloway | Ice cream seller, 'Rex's Royal Ices' | Day ticket 88 | Paper hat, striped apron, sprinkles in his beard |
+| S3 | Dolly Vance | Animal influencer, 2 million followers | Press pass 7 | Giant sunglasses, ring light, never looks up from her phone |
+
+### Accusation options (each column is a separate pick; order is shuffled)
+
+| Who | How | Why |
+|---|---|---|
+| Dolly Vance | Walked him out of the gate in a child's raincoat | A star attraction for an ice cream van |
+| Rex Calloway | Hid him in an ice cream freezer on wheels | A video that gets ten million views |
+| Nina Patel | Sent him out with the zoo's laundry | To take him home as a pet |
+
+## Lead Investigator (private)
+
+**Suspect Files**
+
+- **[E01] Statement: Nina Patel**  
+  I counted the penguins at a quarter to three, like I always do. Twelve. I count them every hour. I would never skip a count. Why, did somebody say I skipped a count?
+- **[E02] Statement: Rex Calloway**  
+  I sell ice creams outside the gate. I have never been inside the zoo. I don't know any penguins, socially or otherwise. My beard has always had sprinkles in it.
+- **[E03] Statement: Dolly Vance**  
+  I was filming flamingos all afternoon. Penguins? Very last year. I wouldn't be seen dead with a penguin. Unless the light was good. Was the light good?
+- **[E14] Interview: Rex Calloway (cracked)** · *hidden until unlocked by D1#1, interview S2*  
+  Look, he walked out with me! He held my hand! Flipper. He has his own stool, he has a little hat, and he has bitten nine people and they all came BACK. You can't teach that.
+- **[E23] Interview: Nina Patel (rattled)** · *hidden until unlocked by interview S1*  
+  I didn't count at quarter to three. I went and bought an ice cream. Nobody served me! There was only that big plastic cone, in a paper hat. I waited ten minutes. I said please to it.
+- **[E24] Interview: Dolly Vance (rattled)** · *hidden until unlocked by interview S3*  
+  All right, I love penguins. I have a penguin lamp. When I fell over I saw a yellow raincoat go past with a man in a paper hat, and I thought, that child has beautiful posture.
+- **[E28] Archive: trader file, Rex Calloway** · *hidden until unlocked by archive*  
+  Trader file: Rex Calloway. Last winter's warning letter: 'Your sign said COME AND MEET A REAL SNOWMAN. It was your brother. He was very cold.' Rex's reply: 'Next time I'll use a professional.'
+
+**Theory Cards** and **Accusation Form** are tools, not evidence.
+
+**Minigames** (one pick at a time; ✔ unlocks hidden evidence)
+
+- **[D1] Interview: Rex Calloway** (interview, Suspect Files)  
+  _Rex offers you a cone. It smells slightly of fish._  
+  - What was ticket 88 for? ✔ → E14: "To visit a friend. A short friend. Oh, NUTS."  
+  - What's your best seller? (locks 20s): "Vanilla. Until today. No further questions."  
+  - Can I have sprinkles?: "Take them. Take them all. I'm nervous."  
+- **[D2] Interview: Nina Patel** (interview, Suspect Files)  
+  _Nina is wringing out a sock. Something in her pocket flaps._  
+  - Did you really count at 14:45? (locks 20s): "I counted... on them being there."  
+  - Does Sir Waddles go to strangers?: "For a sprat, he'd go to France."  
+  - What's in your pocket?: "Lunch. Not mine."  
+- **[D3] Interview: Dolly Vance** (interview, Suspect Files)  
+  _Dolly answers without looking up._  
+  - Where were you at 15:04?: "On my back, in a flamingo pond. Two million people saw it."  
+  - Would you steal a penguin for views? (locks 20s): "I'd RENT one. I have a brand."  
+  - Can you look at me, please?: "Is this live?"  
+- **[D4] Warrant request (the judge signs one)** (warrant, Suspect Files)  
+  _The judge will sign exactly one warrant today. The records go to Intel._  
+  - Harbour pitch permits ✔ → E15 after 30s: "Warrant granted. The permit reaches Intel in about 30 seconds."  
+  - Flamingo medical records: "Denied. 'They've suffered enough.'"  
+  - The zoo's laundry list: "Granted. Forty towels. No penguins. The judge is disappointed."  
+
+
+## Forensic Analyst (private)
+
+**Print Compare**
+
+- **[E08] Prints on the side gate latch**  
+  A sticky set of prints on the penguin house side gate. They smell of vanilla. Compare against the 3 suspect print cards.
+  *Print Compare answer (shown to Forensic only after they pick): matches Rex Calloway.*
+- **[E16] Clean lift: sprat bucket** · *hidden until unlocked by D5#3*  
+  A clean print on the handle of a sprat bucket left by the pool. Compare against the 3 suspect print cards.
+  *Print Compare answer (shown to Forensic only after they pick): matches Rex Calloway.*
+
+**Evidence Exam**
+
+- **[E09] A small yellow raincoat**  
+  A child's raincoat from a bin at the harbour. Wet on the INSIDE. The sleeves were never used. In the pocket, a cloakroom slip: 'Zoo lost property is in the CCTV evidence locker. Code 539.'
+- **[E17] Detail: inside the hood** · *hidden until unlocked by D6#2*  
+  Folded inside the raincoat's hood is a tiny paper hat, hand-made, with 'ROYAL ICES' on it in crayon. There is a bite out of the brim.
+
+**Lab Request**
+
+- **[E10] Lab: tiny feather from the raincoat** · lab result arrives after 45s  
+  One small black feather, penguin, male. Sir Waddles's file says he sheds when he is annoyed. There were forty more in the hood.
+- **[E18] Lab result: sticky coins** · *hidden until unlocked by D7#1*  
+  The coins from the gift shop till carry vanilla, wafer dust and sprat. The lab says only one kind of person touches all three before three o'clock.
+- **[E25] Lab sequence: the wet lining** · *hidden until unlocked by forensics lab*  
+  Pool water, sprat oil and icing sugar, all in one glove-sized patch on the left side. Somebody who sells sweets held a flipper all the way to the gate.
+
+**Minigames** (one pick at a time; ✔ unlocks hidden evidence)
+
+- **[D5] Lift the print: sprat bucket** (lift, Print Compare)  
+  _Dust the handle, then pick the best of three lifts._  
+  - Lift 1: a flipper (locks 15s): "Not on file. We should start a file."  
+  - Lift 2: a wet mitten: "Keeper's mitten. Smells of duty."  
+  - Lift 3: a sticky thumb ✔ → E16: "Clean lift! It's in Print Compare now."  
+- **[D6] Examine: the yellow raincoat** (hotspot, Evidence Exam)  
+  _Click the spot that matters._  
+  - The sleeves (locks 10s): "Never used. Whoever wore this had other ideas about arms."  
+  - The hood ✔ → E17: "Something is folded up in there. Detail note added."  
+  - The price tag: "'Ages 2 to 3'. He's nine."  
+- **[D7] Lab test: the sticky coins** (labtest, Lab Request)  
+  _Pick one test. The wrong test wastes the lab's 45 seconds._  
+  - Food traces ✔ → E18 after 45s: "Sample sent. The lab will print the result when it's back."  
+  - Counterfeit check (locks 45s): "They're real. They're just disgusting."  
+  - DNA (locks 45s): "A cone. The lab says cones don't have DNA. They checked."  
+
+
+## Intelligence Analyst (private)
+
+**Phone and Email Logs**
+
+- **[E07] Dolly's live video** · 14:40  
+  'Flamingo Yoga with Dolly', live from 14:40 to 15:31. Fifty-one minutes, one take, no cuts. She falls over at 15:04 and says a word the flamingos had not heard before.
+
+**Bank and Purchase Records**
+
+- **[E06] Orders: Rex's Royal Ices**  
+  Three days ago: 20 kg of sprats. 1 stool, extra small. 1 painted sign: 'COME AND MEET A REAL PENGUIN'. There is no fish-flavoured ice cream on the menu.
+- **[E15] Warrant: harbour pitch permit** · *hidden until unlocked by D4#1*  
+  Harbour Pitch Permit, today from 15:30. Trader: R. Calloway. Staff on van: 2. Name of second staff member: 'Mr. S. Waddles'. Box ticked: 'formal wear'.
+- **[E20] Royal Ices sales book** · *hidden until unlocked by D10#3*  
+  Monday 4 cones. Tuesday 3 cones. Wednesday 1 cone, refunded. Today from 15:40: 61 cones. Written beside it: 'HE IS A STAR' and a small drawing of a penguin in a crown.
+- **[E27] Locker: a dropped shopping list** · *hidden until unlocked by cctv locker*  
+  Bagged in the CCTV evidence locker (zoo lost property): a page from a Royal Ices order book. 'Sprats: yes. Stool: yes. Sign: yes. Penguin: PENDING.' The last word has been crossed out and replaced with 'yes'.
+
+**Camera and Keycard Logs**
+
+- **[E04] Gate and gift shop log** · 15:05  
+  14:34 day ticket 88 IN (main gate, trade discount)  
+  14:52 gift shop: sale, 1 child's raincoat, yellow  
+  15:05 main gate OUT: 1 adult, 1 child  
+  NOTE: the height sensor made the child 62 cm tall. It left wet footprints.
+- **[E05] Penguin house door log** · 14:36  
+  14:30 Keeper card 5 IN (feeding time)  
+  14:36 Keeper card 5 OUT  
+  15:50 Keeper card 5 IN  
+  No other keeper cards. The side gate was left on the latch.
+- **[E19] MATCH: raincoat, then short child** · 15:05 · *hidden until unlocked by D8#2*  
+  Gift shop sells one tiny raincoat at 14:52.  
+  Main gate counts one tiny child out at 15:05.  
+  Nobody that small ever came in.
+- **[E26] CCTV: two Rexes at 15:04** · 15:04 · *hidden until unlocked by cctv scrub*  
+  At 15:04 Rex is serving at his van on CAM 03 and leaving by the main gate on CAM 02 with a child. The one at the van is a six-foot plastic ice cream cone in his spare hat and apron. It has served two people.
+
+**Minigames** (one pick at a time; ✔ unlocks hidden evidence)
+
+- **[D8] Cross-reference two logs** (crossref, Camera and Keycard Logs)  
+  _Pick a pair of entries. If they line up, the station prints a MATCH card for the board._  
+  - Keeper card OUT 14:36 + ticket 88 IN 14:34 (locks 15s): "No match. They passed each other. He bowed."  
+  - Raincoat sale 14:52 + short child OUT 15:05 ✔ → E19: "MATCH! Printing a timeline card."  
+  - Keeper card IN 15:50 + main gate OUT 15:05: "No match. That's just a keeper having a bad day."  
+- **[D9] Follow the money: the sprats (hop 1)** (money, Bank and Purchase Records)  
+  _Twenty kilos of sprats is a lot of sprats. Follow them._  
+  - Millbrook Zoo kitchen (locks 15s): "The zoo buys herring. The penguins are quite firm about it."  
+  - Rex's Royal Ices account ✔ → next hop: "Paid by an ice cream van. Keep going."  
+  - Dolly Vance's tips jar: "$14 and a flamingo feather."  
+- **[D10] Follow the money: Royal Ices (hop 2)** (money, Bank and Purchase Records) · opens after D9 is solved  
+  _The account has been nearly empty for weeks._  
+  - Cone supplier (locks 10s): "He owes them for 400 cones. He's sold eight."  
+  - Sign painter: "Paid in full. In choc ices."  
+  - Today's takings ✔ → E20: "A sales book with a sudden, enormous jump."  
+- **[D11] Phone trace: numbers from the logs** (phone, Phone and Email Logs)  
+  _Dial a number. You can call each one._  
+  - Millbrook Zoo: ""Zoo. Yes. Twelve. I mean ELEVEN. I mean twelve. Who is this?""  
+  - The harbour office: ""There's a queue round the lighthouse. We don't know what for. We've joined it.""  
+  - Rex's Royal Ices: ""You're through to Rex's. We're busy. HONK. That was the van.""  
+
+
+## Field Investigator (private)
+
+**Witness Statements**
+
+- **[E11] Witness: Tam, gift shop** · 14:52  
+  A man bought our smallest raincoat just before three. Paid in sticky coins. He asked if it came with a longer nose. I thought, poor kid.
+- **[E21] Witness follow-up: Tam, gift shop** · 14:52 · *hidden until unlocked by D12#2*  
+  Beard, with sprinkles in. Paper hat. And he had a bucket with him that he kept shushing. No, not the bucket. Something behind the postcard stand. It shushed him back.
+- **[E29] Witness: Mr. Boggs, bench by the gate** · 15:03  
+  That phone girl with the sunglasses went right past my bench at three minutes past three, with a penguin tucked under her arm. Black and white. Didn't wriggle.
+- **[E30] Witness follow-up: Mr. Boggs** · *hidden until unlocked by D15#3*  
+  It didn't wriggle because it had a zip. And a shoulder strap. My wife had a handbag like that. I called it a penguin too. She's not my wife any more.
+- **[E31] Sealed statement: the vet** · 14:45 · *hidden until unlocked by visitor at the front desk*  
+  I saw Nina at the ice cream van from quarter to three, standing in a queue of one. She waited ten whole minutes and nobody served her. Then I needed her for the tortoise until ten to four. It's a slow tortoise.
+
+**Scene Photos**
+
+- **[E12] Scene photo: the penguin pool**  
+  Eleven penguins looking the other way. The side gate is open. Beside it: small wet footprints, big shoe prints, and a trail of sprats and rainbow sprinkles.
+- **[E22] Enhanced: the main gate** · 15:05 · *hidden until unlocked by D13#3*  
+  ENHANCED. A man in a striped apron holds hands with a very small person in a yellow raincoat. Under the hood: a beak. The man is looking at the sky and whistling.
+
+**Location Map**
+
+- **[E13] Zoo and harbour map**  
+  Penguin pool, gift shop, main gate: a straight walk, five minutes. Ice cream pitch 2 outside the gate has been empty since 15:15. Note in the margin: 'Trader complaints: Records Archive, PERSONNEL, filed 2 Aug, box PR-33.'
+- **[E32] Trail map: pool to harbour** · 15:40 · *hidden until unlocked by D16#1*  
+  The trail: penguin pool, gift shop, main gate, then a small van to the harbour. There's a queue all the way round the lighthouse. Everyone in it has a plaster on one finger.
+
+**Minigames** (one pick at a time; ✔ unlocks hidden evidence)
+
+- **[D12] Re-interview: Tam, gift shop** (reinterview, Witness Statements)  
+  _Tam is folding tiny T-shirts. One question._  
+  - Do you sell many raincoats? (locks 20s): "Only when it rains. It didn't."  
+  - What did the man look like? ✔ → E21: "Hm. He had something in his beard..."  
+  - Do you sell penguins?: "Plush. They've stopped being funny today."  
+- **[D13] Enhance: the main gate** (enhance, Scene Photos)  
+  _Pick a region, then shout ENHANCE until it's clear._  
+  - The turnstile (locks 10s): "ENHANCE... ENHANCE... somebody's scarf. Still turning."  
+  - The balloon seller: "ENHANCE... one balloon is a penguin. Only a balloon."  
+  - The short child ✔ → E22: "ENHANCE... ENHANCE... ENHANCE! Is that a beak?"  
+- **[D14] Alibi travel check** (travel, Location Map)  
+  _Pick a route. The map shows how long it takes on foot._  
+  - Penguin pool → main gate: "Walk 5 min. With a penguin: 13 min. He stops to look at things."  
+  - Flamingo pond → main gate: "Walk 9 min. She was live the whole time."  
+  - Main gate → harbour: "Van 15 min. Penguin on foot: Thursday."  
+- **[D15] Re-interview: Mr. Boggs, bench by the gate** (reinterview, Witness Statements)  
+  _Mr. Boggs has fed the pigeons and is ready for one question._  
+  - What colour was the penguin? (locks 20s): "Penguin colour."  
+  - Did it make a noise? (locks 20s): "It jingled."  
+  - Did the penguin have a zip? ✔ → E30: "A zip? Well. Yes, now you..."  
+- **[D16] Last seen trail: Sir Waddles** (trail, Location Map)  
+  _Three places saw him. Ask Intel what was logged, and when._  
+  Sightings in order: Penguin pool → Gift shop → Main gate  
+  Decided by: E04 "14:52 gift shop" (Intelligence Analyst); E04 "15:05 main gate OUT" (Intelligence Analyst)  
+  - The harbour ✔ → E32: "A van, a stool, a queue, a honk. Trail map filed."  
+  - Flamingo pond (locks 15s): "Lots of legs. None of them short enough."  
+  - The laundry van (locks 15s): "Forty towels. All of them towels."  
+
+## Interrogation Room (Lead interviews 1 of 3 suspects; observer behind the glass sees the tells)
+
+Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on another question only bad cop adds 1. Stress 7+ = lawyer, interview over. Stress 4-6 after round 3 = crack.
+
+**Nina Patel** · cracks → E23 (Interview: Nina Patel (rattled)): "I didn't count! I wanted a cone! There, I've said it."  
+- Round 1: sore = "Where were you at quarter to three?" · tell: _She blows her whistle very quietly whenever anyone says quarter to three._  
+  lie: "Counting! One, two, all the way up. It takes ages. Twelve of them." · calm: "I'm here every day. Ask the sardines."  
+- Round 2: sore = "Do you like penguins?" · tell: _She wipes her eyes with a sardine when anyone asks if she likes penguins._  
+  lie: "They're colleagues. Strictly colleagues. I don't have favourites. He's my favourite." · calm: "Sprats? We use herring. They'd write to the papers."  
+- Round 3: sore = "What happens if he isn't back by five?" · tell: _She grips her clipboard at the words 'by five'. It says 'TWELVE' in fresh ink._  
+  lie: "Nothing happens. I've already written twelve. In pen." · calm: "I wouldn't take one home. I live with them already."  
+
+**Rex Calloway** · cracks → E14 (Interview: Rex Calloway (cracked)): "Turn off the light. He doesn't like the light. I mean I don't."  
+- Round 1: sore = "Have you ever been inside the zoo?" · tell: _Sprinkles fall out of his beard when anyone says 'inside the zoo'._  
+  lie: "Inside? Me? It's an outside job. Ice cream. Outside. I'd melt." · calm: "Loads of people saw me at my van. Very tall fellow, wasn't I."  
+- Round 2: sore = "Tell me about a yellow raincoat." · tell: _He hums loudly over the word 'raincoat'._  
+  lie: "It wasn't raining. So nobody bought one. For anyone. Of any height." · calm: "I like all animals. Equally. From the van."  
+- Round 3: sore = "How's business?" · tell: _His paper hat goes damp when anyone asks about business._  
+  lie: "Booming. Always booming. Since about 15:40." · calm: "Me? With a penguin? I'd give him a stool. As an example."  
+
+**Dolly Vance** · cracks → E24 (Interview: Dolly Vance (rattled)): "Don't film this. I have a penguin lamp."  
+- Round 1: sore = "Who saw you this afternoon?" · tell: _Her thumb stops scrolling when anyone asks who saw her. That never happens._  
+  lie: "Nobody. I'm a very private person. Two million people. Very private." · calm: "I've got a press pass. I go in, I film, I leave."  
+- Round 2: sore = "Do you like penguins?" · tell: _She takes her sunglasses off at the word 'penguins'. She has kind eyes._  
+  lie: "Ew. Penguins. With their little faces. And their little walk. Ew." · calm: "I don't do yellow. It fights with the filter."  
+- Round 3: sore = "What would you do with a penguin?" · tell: _She smiles before she can stop herself when anyone says 'what would you do with a penguin'._  
+  lie: "Nothing. Certainly not knit him a jumper. I haven't got the pattern here." · calm: "Business is numbers. Mine are fine."  
+
+## Forensics Lab (Forensic runs one sample per case; wrong pick locks 10 s, wrong reagent order foams over for 20 s)
+
+**Sample:** The raincoat's wet lining · unlocks → E25 (Lab sequence: the wet lining) · monitor: Match 87.4% · SPRAT, ICING SUGAR  
+1. Microscope: _Under the lens: tiny overlapping scales, silver, still smug. Which reference matches?_ Herring (zoo kitchen) / Flamingo shrimp (pink) / **Sprat (Rex's bucket)** ✔  
+2. UV sweep: _Sweep the UV lamp over the lining. Swab the stain a person left._ **Icing sugar palm print (glows bright white)** ✔ / Pool water (glows faint green) / Beak mark (does not glow at all)  
+3. Reagents: _Manual, page 1: 'Dye first. Finish with buffer.'_ Order: Dye → Developer → Buffer
+
+## CCTV Room (Intel scrubs 3 feeds, marks the frame, names who is in two places; wrong guess locks 10 s)
+
+**Window:** 14:30 to 15:20 · marks: 14:42 / **15:04** ✔ / 15:15 · in two places: **Rex Calloway** · unlocks → E26 (CCTV: two Rexes at 15:04)  
+- CAM 01 Flamingo pond (garden): giant sunglasses, phone 14:30-15:20; family with balloons 14:36-14:47  
+- CAM 02 Main gate (gate): striped apron, paper hat 15:01-15:07; very short, yellow raincoat 15:01-15:07; family with balloons 15:12-15:20  
+- CAM 03 Ice cream pitch 2 (street): striped apron, paper hat 14:31-15:14; visor, wet boots 14:45-14:55  
+- Evidence locker: code **539**, printed on E09 (A small yellow raincoat, Forensic Analyst) · unlocks → E27 (Locker: a dropped shopping list)
+
+## Records Archive (any role cranks open an aisle, picks a shelf, then a box; wrong box locks 3 s, 1 in 3 wrong boxes is a misfiled gag)
+
+**Clue:** E13 (Zoo and harbour map, Field Investigator) · aisle **Personnel** · filed 2 Aug → shelf **middle (May to Aug)** · boxes: PR-30 / **PR-33** ✔ / PR-38 · unlocks → E28 (Archive: trader file, Rex Calloway)
+
+## Phone tip-offs (whoever answers hears one)
+
+- "Hello, is it normal for a waiter to be a penguin? I'm at the harbour. He's very good. He's bitten Alan."
+- "This is the zoo. We've counted again. It's still eleven. We tried counting faster and it was nine."
+
+---
+
+## GM answer key (do not show players)
+
+**Solution:** Rex Calloway · Walked him out of the gate in a child's raincoat · A star attraction for an ice cream van
+
+Ice cream sales were down, so Rex Calloway ordered a sign saying 'COME AND MEET A REAL PENGUIN' before he had one. At 14:48 he tempted Sir Waddles out with sprats, buttoned him into a yellow raincoat from the gift shop, took him by the flipper and walked him out of the main gate at 15:05 as a very short child. Sir Waddles was found on a stool in the van at the harbour, biting customers.
+
+**Contradictions the board will flag**
+
+| Items | Kind | Note |
+|---|---|---|
+| E02 ↔ E04 | lie | Rex says he has never been inside the zoo; day ticket 88 went in at 14:34. |
+| E01 ↔ E05 | red_herring | Nina says she counted at 14:45; her card wasn't used between 14:36 and 15:50. She went for an ice cream. |
+| E11 ↔ E04 | linked_fact | One tiny raincoat, then one tiny child who never came in. That's the penguin. |
+
+**Same Event, Two Views (host only; strung together they flag ?!)**
+
+- **V1: Did Nina count the penguins at 14:45?** E01 (Statement: Nina Patel, Lead Investigator) vs E05 (Penguin house door log, Intelligence Analyst): **E05 is right**, explained by E23 (Interview: Nina Patel (rattled)). Nina says she counted twelve; her card wasn't used between 14:36 and 15:50. Her interview admits she was queueing for ice cream.
+- **V2: Where was Dolly at 15:03?** E29 (Witness: Mr. Boggs, bench by the gate, Field Investigator) vs E07 (Dolly's live video, Intelligence Analyst): **E07 is right**, explained by E30 (Witness follow-up: Mr. Boggs). Mr. Boggs saw a black and white handbag; Dolly was live on video with the flamingos from 14:40 to 15:31.
+
+**Unreliable witnesses**
+
+- E29 (Witness: Mr. Boggs, bench by the gate): tell E30 via D15 (mistaken_identity). The 'penguin' was a handbag with a zip.
+
+**Doubtful mark → verification lead**
+
+- E29 (Witness: Mr. Boggs, bench by the gate) → Field Investigator: Re-interview Mr. Boggs (Witness Statements).
+- E07 (Dolly's live video) → Intelligence Analyst: Watch Dolly's live video again (Phone and Email Logs).
+- E01 (Statement: Nina Patel) → Intelligence Analyst: Check the penguin house door log (Camera and Keycard Logs).
+- E05 (Penguin house door log) → Lead Investigator: Ask Nina about the 14:45 count (Suspect Files).
+
+**Key links (score bonus)**
+
+- **WHO:** E02 (Statement: Rex Calloway, Lead Investigator) —contradicts→ E04 (Gate and gift shop log, Intelligence Analyst)
+- **HOW:** E11 (Witness: Tam, gift shop, Field Investigator) —linked→ E09 (A small yellow raincoat, Forensic Analyst)
+- **WHY:** E06 (Orders: Rex's Royal Ices, Intelligence Analyst) —supports→ E02 (Statement: Rex Calloway, Lead Investigator)
+
+**Designed handoffs (information that only makes sense when two roles talk)**
+
+- Intelligence Analyst → Lead Investigator: Day ticket 88 only means something once Lead says it's Rex's.
+- Field Investigator → Forensic Analyst: The gift shop raincoat explains why the one in the bin is wet on the inside.
+- Intelligence Analyst → Field Investigator: The gate and gift shop times put the last seen trail in order.
+- Field Investigator → Lead Investigator: The map's margin names an Archive box; the trader file lands with Lead.
+- Forensic Analyst → Intelligence Analyst: The locker code is in the raincoat's pocket.
+
+**Every replay is dealt again** (P20-03): locker code, Archive box, CCTV decoys, suspect order and minigame options, plus:
+
+- False witness, 1 of 3: Mr. Boggs, bench by the gate; Hettie, llama rides ("IT WAS A TRIPOD BAG"); Alfie, age 6 ("MY BABY BROTHER")
+- "icket 88" becomes one of: icket 88, icket 52, icket 71
+- "never looks up from her phone" becomes one of: never looks up from her phone, talks only to her phone, photographs her own shoes
+- "a sardine in every pocket" becomes one of: a sardine in every pocket, a sardine behind one ear, a bucket that follows her

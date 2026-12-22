@@ -4,7 +4,7 @@ class_name ResumeStore
 ## It holds progress and ids, not case text answers: the case file is read from data/cases again. It never leaves the
 ## host's machine. JSON.from_native keeps Vector2s, ints and int keys intact.
 
-const VERSION: int = 1
+const VERSION: int = 2
 
 static var path: String = "user://resume.json"  # the autotests swap in their own file
 
