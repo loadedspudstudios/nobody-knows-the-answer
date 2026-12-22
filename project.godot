@@ -14,6 +14,10 @@ config/name="Nobody Knows The Answer"
 run/main_scene="res://scenes/ui/main_menu.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 
+[audio]
+
+driver/enable_input=true
+
 [autoload]
 
 InputSetup="*res://src/net/input_setup.gd"
@@ -22,10 +26,6 @@ Session="*res://src/net/session_state.gd"
 Settings="*res://src/settings/settings.gd"
 Audio="*res://src/audio/audio_director.gd"
 DevAutotest="*res://src/dev/autotest.gd"
-
-[audio]
-
-driver/enable_input=true
 
 [display]
 
