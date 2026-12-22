@@ -78,8 +78,8 @@ class Form:
 
 	func _draw() -> void:
 		var typed := Fonts.typed()
-		draw_rect(Rect2(24, 24, size.x - 48, 48), INK)
-		draw_string(typed, Vector2(24, 57), "WHILE YOU WERE OUT", HORIZONTAL_ALIGNMENT_CENTER, size.x - 48, 27, PINK)
+		draw_style_box(RetroScreen.box(INK, INK, 0, 10), Rect2(24, 24, size.x - 48, 48))
+		draw_string(Fonts.bold(), Vector2(24, 57), "WHILE YOU WERE OUT", HORIZONTAL_ALIGNMENT_CENTER, size.x - 48, 27, PINK)
 		draw_string(typed, Vector2(34, 104), "FOR", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, INK)
 		draw_string(Fonts.hand(), Vector2(84, 105), Net.display_name(multiplayer.get_unique_id()) if multiplayer.has_multiplayer_peer() else "", HORIZONTAL_ALIGNMENT_LEFT, 200, 25, PaperKit.PENCIL)
 		draw_line(Vector2(80, 111), Vector2(290, 111), INK, 1.4)

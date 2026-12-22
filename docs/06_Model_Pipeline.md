@@ -62,8 +62,8 @@ The plan is a `PLAN` dict at the top of the prop script, so the build checks the
 | `collision` | box, none or custom (`<name>-colonly` mesh) | review |
 | `origin` | `"custom"` only when the pivot is not the base centre (a door hinge) | base centre, else fails |
 
-`validate()` also fails a model that has any material but the palette, UVs off a swatch centre (colour bleed),
-unapplied rotation or scale, or zero-area faces, and it warns about open edges (they show through the outline).
+`validate()` also fails a model that has any material but the palette, UVs outside their swatch's tile (colour bleed),
+unapplied rotation or scale, or zero-area faces, and it warns about open edges (they show as holes).
 Scripts written before v2 have no `PLAN`; they still build, get optimized, and only get warnings.
 
 ## Budgets (step 5)
@@ -75,7 +75,10 @@ Scripts written before v2 have no `PLAN`; they still build, get optimized, and o
 | Hero prop players use up close (microscope, printer, tape recorder) | 300 to 1,200 |
 | Furniture (desk, chair, cabinet, shelf) | 150 to 900 |
 | Large set piece (monitor wall, island, locker) | 500 to 2,000 |
-| Character body | 3,000 to 5,000 (see art/scripts/characters) |
+| Character body | 6,000 to 8,000 (see art/scripts/characters) |
+
+These are for the shapes you build. The final stage then rounds every edge, which may cost up to 5 times as much
+(`SOFT_COST`); the whole set of 127 props is about 135,000 triangles.
 
 ## Style rules for the Detail step
 
@@ -85,8 +88,9 @@ Scripts written before v2 have no `PLAN`; they still build, get optimized, and o
   `nk.lathe` for anything round (knobs, lenses, bottles, lamp shades).
 - Colour breakup with `nk.paint` (a dark trim under a head, a coloured top) costs no triangles.
 - Mirror symmetric parts with `nk.mirror_x` so both sides match.
-- Flat palette colours only. Real textures stay limited to cork, paper, photos and faces (02 section 4).
-- Check the in-game render, not the Blender one: the toon bands and outline change how small parts read.
+- Colour comes from palette swatches only. Grain, wear, soft edges and corner shading are added for you by the soft pass
+  (`soften()`: bevel, UVs into the swatch's painted tile, shade baked into vertex colours). Don't model them.
+- Check the in-game render, not the Blender one: the warm light changes how small parts read.
 
 ## Helper reference (art/scripts/nkta_helpers.py)
 

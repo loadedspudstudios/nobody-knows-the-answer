@@ -59,7 +59,7 @@ func _ready() -> void:
 	_held_label.add_theme_constant_override("line_spacing", -4)
 	_status_tag = PanelContainer.new()
 	_status_tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_status_tag.add_theme_stylebox_override("panel", RetroScreen.box(PaperKit.PAPER, PaperKit.PAPER_EDGE, 1, 1, 10, 3))
+	_status_tag.add_theme_stylebox_override("panel", Look.slab(Look.CARD, 3, 9, 12, 3))
 	_ui.add_child(_status_tag)
 	_status = PaperKit.write("", 18, _status_tag)
 	_status.autowrap_mode = TextServer.AUTOWRAP_OFF
@@ -71,7 +71,7 @@ func _ready() -> void:
 	PaperKit.make(PaperKit.Bit.SHEET, _radial, Vector2.ZERO, _radial.size, 0.0)
 	for i: int in InvestigationBoard.STRING_TYPES.size():
 		var t := InvestigationBoard.STRING_TYPES[i]
-		var b := PaperKit.tab("", _pick_string.bind(t), _radial, Color(0.93, 0.89, 0.79))
+		var b := PaperKit.tab("", _pick_string.bind(t), _radial, Look.CARD)
 		b.position = Vector2(14 + i * 160, 14)
 		b.size = Vector2(152, 162)
 		var yarn := Yarn.new()
@@ -85,6 +85,7 @@ func _ready() -> void:
 	UiKit.fit(_note_box, Vector2(300, 290), 0.42)
 	PaperKit.make(PaperKit.Bit.STICKY, _note_box, Vector2.ZERO, Vector2(300, 270), -2.0, InvestigationBoard.STICKY)
 	_note_ink = PaperKit.write("", 36, _note_box)
+	_note_ink.add_theme_font_override("font", Fonts.scrawl())
 	_note_ink.position = Vector2(24, 50)
 	_note_ink.size = Vector2(252, 170)
 	_note_ink.custom_minimum_size.x = 252
@@ -430,7 +431,7 @@ class Yarn:
 		draw_string(Fonts.hand(), Vector2(0, 148), InvestigationBoard.STRING_LABELS[type], HORIZONTAL_ALIGNMENT_CENTER, size.x, 29, PaperKit.PENCIL)
 
 
-## The few keys the board needs, as one strip of paper along the bottom.
+## The few keys the board needs, as one strip along the bottom.
 class KeyStrip:
 	extends Control
 	const DESIGN: Vector2 = Vector2(1080, 50)
@@ -440,9 +441,7 @@ class KeyStrip:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 	func _draw() -> void:
-		draw_rect(Rect2(5, 7, size.x - 6, size.y - 6), Color(0.1, 0.07, 0.04, 0.3))
-		draw_rect(Rect2(Vector2.ZERO, size), PaperKit.PAPER)
-		draw_rect(Rect2(Vector2.ZERO, size), BoardPiece.INK, false, 3.0)
+		Look.slab(Look.PAPER, 3, 13, 0, 0, 5).draw(get_canvas_item(), Rect2(Vector2.ZERO, size))
 		var hand := Fonts.hand()
 		var pt := 25
 		var total := 0.0
@@ -452,7 +451,7 @@ class KeyStrip:
 		var x := 18.0
 		for it: Array in ITEMS:
 			var w := hand.get_string_size(it[0], HORIZONTAL_ALIGNMENT_LEFT, -1, pt).x
-			draw_style_box(RetroScreen.box(Color(0.99, 0.98, 0.95), Color(0.45, 0.42, 0.40), 2, 5), Rect2(x, 8, w + 16, 34))
+			Look.slab(Look.CARD, 2, 7, 0, 0, 2).draw(get_canvas_item(), Rect2(x, 8, w + 16, 34))
 			draw_string(hand, Vector2(x + 8, 33), it[0], HORIZONTAL_ALIGNMENT_LEFT, -1, pt, PaperKit.PENCIL)
 			x += w + 22
 			draw_string(hand, Vector2(x, 33), it[1], HORIZONTAL_ALIGNMENT_LEFT, -1, pt, PaperKit.PENCIL)

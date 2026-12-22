@@ -41,7 +41,7 @@ func open() -> void:
 					cards[k].choose(k == i)
 				_pick(cat, i))
 			cards.append(c)
-	_stage = UiKit.stage(Vector2i(340, 500), Color(0.85, 0.92, 0.9))
+	_stage = UiKit.stage(Vector2i(340, 500), Color(0.74, 0.77, 0.80))
 	add_child(_stage)
 	_preview = CharacterLook.instantiate()
 	_preview.rotation.y = 0.4
@@ -52,11 +52,11 @@ func open() -> void:
 		ap.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_IDLE
 		ap.play("Idle")
 	var cam := Camera3D.new()
-	cam.position = Vector3(0, 1.0, 3.0)
-	cam.fov = 40
+	cam.position = Vector3(0, 0.95, 3.6)
+	cam.fov = 33
 	_stage.add_child(cam)
 	var frame := Panel.new()
-	frame.add_theme_stylebox_override("panel", RetroScreen.box(Color(0.85, 0.92, 0.9), Palette.COLORS["gold"], 12, 12))
+	frame.add_theme_stylebox_override("panel", Look.slab(Look.GOLD.darkened(0.06), 4, 16, 0, 0, 6))
 	frame.position = Vector2(784, 94)
 	frame.size = Vector2(344, 484)
 	desk.add_child(frame)
@@ -66,7 +66,7 @@ func open() -> void:
 	tex.position = Vector2(796, 106)
 	tex.size = Vector2(320, 460)
 	desk.add_child(tex)
-	var done := PaperKit.tab("Done", close, desk, Palette.COLORS["plant"], 36)
+	var done := PaperKit.tab("Done", close, desk, Look.GREEN, 36)
 	done.position = Vector2(784, 594)
 	done.size = Vector2(344, 66)
 	visible = true

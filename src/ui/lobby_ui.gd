@@ -66,21 +66,24 @@ func _ready() -> void:
 	_toast.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	UiKit.place(_toast, Vector2(0.5, 1), Vector2(-420, -175), Vector2(840, 100))
 	_toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	Look.pill(_toast)
 
 	_briefing = CaseFile.new()
 	_briefing.visible = false
 	_root.add_child(_briefing)
-	UiKit.fit(_briefing, CaseFile.DESIGN, 0.78, Vector2(0.995, 0.97))
+	UiKit.fit(_briefing, CaseFile.DESIGN, 0.70, Vector2(0.985, 0.96))
 	_folder = CaseFile.new()
 	_folder.visible = false
 	_root.add_child(_folder)
-	UiKit.fit(_folder, CaseFile.DESIGN, 0.94)
+	UiKit.fit(_folder, CaseFile.DESIGN, 0.90)
+	UiKit.backdrop(_folder)
 	_folder.closed.connect(close_folder)
 
 	_results = Newspaper.new()  # P29-11
 	_results.visible = false
 	_root.add_child(_results)
 	UiKit.fit(_results, Newspaper.DESIGN, 0.96)
+	UiKit.backdrop(_results)
 
 	_wardrobe = WardrobeUI.new()
 	_wardrobe.closed.connect(func() -> void: _set_modal(false))
@@ -88,7 +91,7 @@ func _ready() -> void:
 	_reveal = RevealSequence.new()
 	_root.add_child(_reveal)
 
-	_final_banner = UiKit.panel(Color(0.85, 0.15, 0.15), Color.BLACK, 6)
+	_final_banner = UiKit.panel(Look.RED)
 	_final_banner.visible = false
 	_final_banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	above.add_child(_final_banner)
@@ -98,7 +101,7 @@ func _ready() -> void:
 	_printer_label = UiKit.outlined("", 18, _root)
 	UiKit.place(_printer_label, Vector2(1, 0), Vector2(-360, 44), Vector2(344, 30))
 	_printer_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	_reader = UiKit.panel(PaperKit.PAPER, PaperKit.PAPER_EDGE, 2)
+	_reader = UiKit.panel(PaperKit.PAPER)
 	_reader.visible = false
 	_root.add_child(_reader)
 	UiKit.place(_reader, Vector2(0.5, 0.5), Vector2(-230, -330), Vector2(460, 660))
@@ -153,6 +156,7 @@ func clear_view(on: bool) -> void:
 
 func show_toast(text: String) -> void:
 	_toast.text = text
+	Look.hug(_toast, Vector2(0.25 if _briefing.visible else 0.5, 1), -165.0, 560.0 if _briefing.visible else 840.0)  # beside the case file, not under it
 	get_tree().call_group("retro_screens", &"balloon", text)  # P29-03
 	_toast.modulate.a = 1.0
 	if _toast_tween:
@@ -170,34 +174,32 @@ func open_folder(s: Dictionary) -> void:
 	_folder_case = s["id"]
 	var open_to_us: bool = _director().is_unlocked(s)
 	_folder.set_up("CASE #%s" % s["number"])
-	var cover := _folder.add_page(str(s["title"]), "Case file #%s" % s["number"])
-	var facts := UiKit.vbox(cover, 8)  # clear of the photo
+	var cover := _folder.add_page(str(s["title"]))
+	var facts := UiKit.vbox(cover, 10)  # clear of the photo
 	facts.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	facts.custom_minimum_size.x = 268
-	PaperKit.write(CaseLibrary.stars(int(s["difficulty"])), 30, facts, false, Color(0.80, 0.55, 0.12))
-	PaperKit.field("Type", str(s["type"]), facts, 22)
-	PaperKit.field("Takes about", "%d minutes" % int(s["est_minutes"]), facts, 22)
+	facts.custom_minimum_size.x = 400
+	PaperKit.write(CaseLibrary.stars(int(s["difficulty"])), 44, facts, false, Look.ORANGE)
+	PaperKit.field("Type", str(s["type"]), facts, 27)
+	PaperKit.field("Takes about", "%d minutes" % int(s["est_minutes"]), facts, 27)
 	if str(s["special"]) != "" and str(s["special"]) != "none" and str(s.get("condition", "")) == "":
-		PaperKit.field("Special condition", str(s["special"]), facts, 22)
+		PaperKit.field("Special condition", str(s["special"]), facts, 27)
 	var sheet := cover.get_parent() as Control
-	PaperKit.photo(sheet, Vector2(316, 152), Vector2(158, 176), 4.0, null, "photo", "the scene")
-	PaperKit.tape(sheet, Vector2(352, 142), 84, -4)
+	PaperKit.photo(sheet, Vector2(512, 100), Vector2(222, 242), 4.0, null, "scene:%s" % s["number"], "the scene")
 	var cat: Dictionary = CaseLibrary.CATEGORIES.get(str(s.get("category", "")), {})  # P20-01
 	if not cat.is_empty():
-		PaperKit.stamp(sheet, Vector2(322, 348), str(cat["name"]), 6, Palette.COLORS[cat["color"]])
-	_condition_sticker(sheet, str(s.get("condition", "")), Vector2(38, 440))
+		PaperKit.stamp(sheet, Vector2(566, 346), str(cat["name"]), 4, Palette.COLORS[cat["color"]])
+	_condition_sticker(sheet, str(s.get("condition", "")), Vector2(40, 412))
 	if not open_to_us:
-		PaperKit.stamp(sheet, Vector2(130, 372 if str(s.get("condition", "")) != "" else 430), "LOCKED", -9)  # above the sticker
-		PaperKit.write("Needs %d reputation." % int(s["unlock"]), 20, cover, false, PaperKit.STAMP_RED).custom_minimum_size.x = 250
-	var people := _folder.add_page("Persons of interest", "Case file #%s" % s["number"])
+		PaperKit.stamp(sheet, Vector2(330, 340), "LOCKED", -7)
+		PaperKit.write("Needs %d reputation." % int(s["unlock"]), 23, facts, false, PaperKit.STAMP_RED)
+	var people := _folder.add_page("Persons of interest")
 	var row := Control.new()
-	row.custom_minimum_size = Vector2(430, 230)
+	row.custom_minimum_size = Vector2(CaseFile.WIDTH, 280)
 	people.add_child(row)
 	var n := mini(3, int(s["suspects"]))
 	for i: int in n:
-		PaperKit.photo(row, Vector2(4 + i * 142, 22 + (i % 2) * 14), Vector2(132, 164), [-3.0, 2.0, -1.5][i], null, "mugshot", "No. %d" % (i + 1))
-		PaperKit.tape(row, Vector2(36 + i * 142, 12 + (i % 2) * 14), 66, [4, -5, 3][i])
-	PaperKit.write("%d suspects. Names are handed out when the team takes the case." % int(s["suspects"]), 24, people)
+		PaperKit.photo(row, Vector2(36 + i * 226, 14 + (i % 2) * 12), Vector2(188, 226), [-3.0, 2.0, -1.5][i], null, "mugshot", "No. %d" % (i + 1))
+	PaperKit.write("%d suspects. Names are handed out when the team takes the case." % int(s["suspects"]), 26, people)
 	# Rule of Three: Propose / Close (or just Close when locked).
 	if open_to_us:
 		_folder.add_action("Propose to the team", _propose)
@@ -212,9 +214,12 @@ func _condition_sticker(sheet: Control, id: String, at: Vector2) -> void:
 	if c.is_empty():
 		return
 	var red: Color = Palette.COLORS["red"]
-	PaperKit.make(PaperKit.Bit.SHEET, sheet, at, Vector2(434, 86), -1.2, red)
-	PaperKit.line(str(c["name"]), 34, sheet, at + Vector2(18, 2), false, Color.WHITE)
-	PaperKit.paragraph(str(c["line"]), 21, sheet, Rect2(at + Vector2(18, 41), Vector2(400, 40)), false, 15).add_theme_color_override("font_color", Color.WHITE)
+	var wide := CaseFile.WIDTH
+	PaperKit.make(PaperKit.Bit.SHEET, sheet, at, Vector2(wide, 92), -0.4, red)
+	for bit: Array in [[str(c["name"]).to_upper(), 33, 6, 40], [str(c["line"]), 24, 47, 38]]:
+		var l := PaperKit.paragraph(bit[0], bit[1], sheet, Rect2(at + Vector2(16, bit[2]), Vector2(wide - 32, bit[3])), false, 16)
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		l.add_theme_color_override("font_color", Color.WHITE)
 
 
 func _open_file() -> void:
@@ -329,46 +334,51 @@ func _refresh_briefing() -> void:
 ## P29-02: the public case file, three pages: the case, the suspects, the team. Nothing here is anyone's evidence.
 func _fill_case_file(f: CaseFile) -> void:
 	var b := _briefing_data
-	var over := "Case file #%s" % b["number"]
 	f.set_up("CASE #%s" % b["number"])
-	var p1 := f.add_page(str(b["title"]), over)
-	PaperKit.write(str(b["summary"]), 17, p1, true).custom_minimum_size.x = 430
-	PaperKit.make(PaperKit.Bit.RULE, p1, Vector2.ZERO, Vector2(434, 4))
-	PaperKit.field("Victim", str(b["victim"]), p1, 18)
-	PaperKit.field("Location", str(b["location"]), p1, 18)
-	PaperKit.field("Time window", str(b["time_window"]), p1, 18)
-	var p2 := f.add_page("Suspects", over)
+	var p1 := f.add_page(str(b["title"]))
+	PaperKit.write(str(b["summary"]), 23, p1, true).custom_minimum_size.x = CaseFile.WIDTH
+	PaperKit.make(PaperKit.Bit.RULE, p1, Vector2.ZERO, Vector2(CaseFile.WIDTH, 4))
+	var row := UiKit.hbox(p1, 22)
+	var facts := UiKit.vbox(row, 6)
+	facts.custom_minimum_size.x = 480
+	PaperKit.field("Victim", str(b["victim"]), facts, 23)
+	PaperKit.field("Location", str(b["location"]), facts, 23)
+	PaperKit.field("Time window", str(b["time_window"]), facts, 23)
+	var pic := Control.new()
+	row.add_child(pic)
+	PaperKit.photo(pic, Vector2(10, 6), Vector2(180, 200), 3.0, null, "scene:%s" % b["number"], "the scene")
+	var p2 := f.add_page("Suspects")
 	var i := 0
 	for s: Dictionary in b["suspects"]:
 		var slot := Control.new()
-		slot.custom_minimum_size = Vector2(434, 132)
+		slot.custom_minimum_size = Vector2(CaseFile.WIDTH, 123)
 		p2.add_child(slot)
-		PaperKit.photo(slot, Vector2(4, 4), Vector2(104, 122), [-3.0, 2.5, -1.5][i % 3], null, "mugshot")
-		PaperKit.tape(slot, Vector2(28, -4), 56, [5, -6, 3][i % 3])
-		var words := UiKit.vbox(slot, -1)
-		words.position = Vector2(126, 6)
-		words.size = Vector2(304, 122)
-		words.custom_minimum_size.x = 304
-		PaperKit.write(str(s["name"]), 26, words)
-		PaperKit.write(str(s["occupation"]), 16, words, true)
-		PaperKit.write(str(s["look"]), 17, words, false, PaperKit.FAINT.darkened(0.25))
+		PaperKit.photo(slot, Vector2(6, 2), Vector2(106, 118), [-3.0, 2.5, -1.5][i % 3], null, "mugshot")
+		var words := UiKit.vbox(slot, 0)
+		words.position = Vector2(138, 6)
+		words.size = Vector2(566, 118)
+		words.custom_minimum_size.x = 566
+		PaperKit.write(str(s["name"]), 30, words)
+		PaperKit.write(str(s["occupation"]), 22, words, true)
+		PaperKit.write(str(s["look"]), 21, words, true, PaperKit.FAINT)
 		i += 1
-	var p3 := f.add_page("On the case", over)
-	PaperKit.field("Your job", Roles.display(_director().my_roles()), p3, 22)
+	var p3 := f.add_page("On the case")
+	p3.add_theme_constant_override("separation", 4)
+	PaperKit.field("Your job", Roles.display(_director().my_roles()), p3, 26)
 	var team: Array[String] = []
 	for id: int in _director().roles:
 		if id != multiplayer.get_unique_id():
 			team.append("%s: %s" % [Net.display_name(id), Roles.display(_director().roles[id])])
 	if not team.is_empty():
-		PaperKit.field("Your team", "\n".join(team), p3, 17)
-	PaperKit.make(PaperKit.Bit.RULE, p3, Vector2.ZERO, Vector2(434, 4))
+		PaperKit.field("Your team", "\n".join(team), p3, 22)
+	PaperKit.make(PaperKit.Bit.RULE, p3, Vector2.ZERO, Vector2(CaseFile.WIDTH, 4))
 	if b.has("mood"):  # P19-02
-		PaperKit.field("Today's Supervisor", "%s. %s" % [b["mood"]["name"], b["mood"]["blurb"]], p3, 18)
+		PaperKit.field("Today's Supervisor", "%s. %s" % [b["mood"]["name"], b["mood"]["blurb"]], p3, 21)
 	if str(b.get("condition", "")) == "":
-		PaperKit.write("One accusation. Who, How and Why must all be right.", 20, p3)
+		PaperKit.write("One accusation. Who, How and Why must all be right.", 25, p3)
 	else:  # P20-06
 		var slot := Control.new()
-		slot.custom_minimum_size = Vector2(434, 92)
+		slot.custom_minimum_size = Vector2(CaseFile.WIDTH, 98)
 		p3.add_child(slot)
 		_condition_sticker(slot, str(b["condition"]), Vector2(0, 2))
 
@@ -425,12 +435,12 @@ func _on_resume_offer(info: Dictionary) -> void:
 	PaperKit.paragraph("%s left%s" % [ResumeStore.clock(info["left"]), "" if team.is_empty() else ". Waiting for %s." % " and ".join(team)], 32, _resume, Rect2(120, 234, 700, 50), false, 20)
 	var go := PaperKit.tab("Resume the case", func() -> void:
 		_close_resume()
-		_director().host_resume(), _resume, Palette.COLORS["plant"], 38)
+		_director().host_resume(), _resume, Look.GREEN, 38)
 	go.position = Vector2(54, 330)
 	go.size = Vector2(440, 96)
 	var no := PaperKit.tab("Shred it", func() -> void:
 		_close_resume()
-		_director().host_shred_resume(), _resume, Palette.COLORS["coral"], 38)
+		_director().host_shred_resume(), _resume, Look.RED, 38)
 	no.position = Vector2(524, 330)
 	no.size = Vector2(322, 96)
 	_set_modal(true)

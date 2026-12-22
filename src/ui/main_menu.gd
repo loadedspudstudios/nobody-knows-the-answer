@@ -44,8 +44,9 @@ static func _args() -> Dictionary:
 
 func _build_ui() -> void:
 	theme = PaperKit.theme()
-	var bg := ColorRect.new()
-	bg.color = Palette.COLORS["cork"]
+	var bg := TextureRect.new()
+	bg.texture = load("res://assets/textures/surf_cork.png")
+	bg.stretch_mode = TextureRect.STRETCH_TILE
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 	# P29-14: the menu is the agency's corkboard, with a few old cases still pinned to it.
@@ -53,6 +54,13 @@ func _build_ui() -> void:
 	wall.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(wall)
 	UiKit.fit(wall, Vector2(1280, 720), 1.0)
+	var rim := Panel.new()  # the board's wooden frame
+	rim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var wood := RetroScreen.box(Color.TRANSPARENT, Look.WOOD.lightened(0.10), 26, 0)
+	wood.draw_center = false
+	rim.add_theme_stylebox_override("panel", wood)
+	add_child(rim)
 	for bit: Array in [[Vector2(36, 40), -4.0, {"title": "GUS TAVISH", "kind": "mugshot", "pin": {"piece": "mug", "big": "GUS TAVISH", "fact": "Does not exist"}, "mug": {"skin": 0, "hair": "bald", "hair_color": "brown", "hat": "none", "face": "walrus", "glasses": "shades", "top": "coral"}}],
 			[Vector2(214, 300), 3.0, {"title": "", "kind": "news", "pin": {"piece": "news", "big": "NOBODY SAW ANYTHING", "fact": "everybody agrees"}}],
 			[Vector2(30, 470), -2.0, {"title": "", "kind": "print", "pin": {"piece": "print", "big": "THUMB", "fact": "ours, sorry"}}],
@@ -67,9 +75,8 @@ func _build_ui() -> void:
 		wall.add_child(piece)
 	var page := Control.new()
 	add_child(page)
-	UiKit.fit(page, Vector2(480, 690), 0.96)
-	PaperKit.make(PaperKit.Bit.SHEET, page, Vector2.ZERO, Vector2(480, 690), 0.0)
-	PaperKit.tape(page, Vector2(180, -10), 120, -2)
+	UiKit.fit(page, Vector2(480, 690), 0.94)
+	page.draw.connect(func() -> void: Look.frame(page, Rect2(Vector2.ZERO, page.size), Look.FRAME, Look.PAPER, 16, 24))
 	var box := VBoxContainer.new()
 	box.position = Vector2(40, 26)
 	box.size = Vector2(400, 640)
@@ -78,9 +85,9 @@ func _build_ui() -> void:
 	var title := Label.new()
 	title.text = "NOBODY KNOWS\nTHE ANSWER"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_override("font", Fonts.headline())
-	title.add_theme_font_size_override("font_size", 50)
-	title.add_theme_constant_override("line_spacing", -6)
+	title.add_theme_font_override("font", Fonts.bold())
+	title.add_theme_font_size_override("font_size", 58)
+	title.add_theme_constant_override("line_spacing", -14)
 	title.add_theme_color_override("font_color", BoardPiece.INK)
 	box.add_child(title)
 	_name_edit = _field(box, "Your name", str(Net.local_profile["name"]))
@@ -88,9 +95,9 @@ func _build_ui() -> void:
 	_ip_edit = _field(box, "Friend's address (to join)", str(Net.local_profile.get("last_address", "127.0.0.1")))
 	_pw_edit = _field(box, "Password (optional)", Net.password)
 	_pw_edit.max_length = Net.MAX_PASSWORD_LEN
-	for spec: Array in [["Host an office", func() -> void: _go(Net.Mode.HOST), "mustard"],
-			["Rejoin the office" if Net.lost_connection else "Join an office", func() -> void: _go(Net.Mode.JOIN), "mint"]]:
-		var b := PaperKit.tab(spec[0], spec[1], box, Palette.COLORS[spec[2]], 32)
+	for spec: Array in [["Host an office", func() -> void: _go(Net.Mode.HOST), Look.GREEN],
+			["Rejoin the office" if Net.lost_connection else "Join an office", func() -> void: _go(Net.Mode.JOIN), Look.GOLD]]:
+		var b := PaperKit.tab(spec[0], spec[1], box, spec[2], 32)
 		b.focus_mode = Control.FOCUS_ALL
 		b.custom_minimum_size = Vector2(0, 64)
 	var settings := SettingsPanel.new()  # P17-01
@@ -100,9 +107,9 @@ func _build_ui() -> void:
 	box.add_child(last)
 	for spec: Array in [["Settings", func() -> void:
 				settings.visible = true
-				page.visible = false, "blue"],
-			["Quit", func() -> void: get_tree().quit(), "coral"]]:
-		var b := PaperKit.tab(spec[0], spec[1], last, Palette.COLORS[spec[2]], 32)
+				page.visible = false, Look.CARD],
+			["Quit", func() -> void: get_tree().quit(), Look.CARD]]:
+		var b := PaperKit.tab(spec[0], spec[1], last, spec[2], 32)
 		b.focus_mode = Control.FOCUS_ALL
 		b.custom_minimum_size = Vector2(0, 64)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL

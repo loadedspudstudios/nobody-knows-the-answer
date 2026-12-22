@@ -38,6 +38,7 @@ func _ready() -> void:
 	_panel.visible = false
 	add_child(_panel)
 	UiKit.fit(_panel, RetroScreen.DESIGN)
+	UiKit.backdrop(_panel)
 	_panel.set_app("TapeWorm Player", "D:\\TAPES\\LAST_NIGHT.VHS")
 	_panel.show_tabs(false)
 	_panel.add_chip("TapeWorm Player", _keep_chip).button_pressed = true
@@ -145,7 +146,7 @@ func _build() -> void:
 	var v := _view
 	var cc := _cctv()
 	var root := UiKit.vbox(_panel.body, 9)
-	UiKit.label("Somebody on this tape is in two places at once. Scrub to a ▲ mark, mark the frame, then say who.", 17, UiKit.INK, root)
+	UiKit.label("Somebody on this tape is in two places at once. Scrub to a ▲ mark, mark the frame, then say who.", 19, UiKit.INK, root)
 	var row := UiKit.hbox(root, 10)
 	var w0 := Cctv.minutes(v["window"][0])
 	var w1 := Cctv.minutes(v["window"][1])
@@ -186,7 +187,7 @@ func _build() -> void:
 	var mark := RetroScreen.button("Mark this frame", _on_mark, act, true)
 	mark.custom_minimum_size = Vector2(200, 44)
 	_buttons.append(mark)
-	_status = UiKit.label(str(v.get("last", "")), 17, Color(0.45, 0.25, 0.2) if str(v.get("last", "")) != "" else UiKit.INK, act)
+	_status = UiKit.label(str(v.get("last", "")), 19, Color(0.45, 0.25, 0.2) if str(v.get("last", "")) != "" else UiKit.INK, act)
 	_who_row = UiKit.hbox(root, 12)
 	_who_row.visible = false
 	UiKit.label("Who's in two places?", 18, UiKit.INK, _who_row)
@@ -260,7 +261,7 @@ func _build_pad() -> void:
 	_pad.lay_out("EVIDENCE LOCKER")
 	var open: bool = _pad_view.get("unlocked", false)
 	var glass := Panel.new()
-	glass.add_theme_stylebox_override("panel", RetroScreen.box(Color(0.04, 0.10, 0.07), BoardPiece.INK, 5, 8))
+	glass.add_theme_stylebox_override("panel", Look.slab(Color(0.05, 0.10, 0.09), 5, 12, 0, 0, 0))
 	glass.position = Vector2(54, 92)
 	glass.size = Vector2(392, 118)
 	_pad.add_child(glass)
@@ -271,19 +272,16 @@ func _build_pad() -> void:
 	var keys: Array[String] = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "CLR", "0", "OK"]
 	for i: int in keys.size():
 		var k := keys[i]
-		var col: Color = {"CLR": Palette.COLORS["coral"], "OK": Palette.COLORS["plant"]}.get(k, BoardPiece.CARD)
+		var col: Color = {"CLR": Look.RED, "OK": Look.GREEN}.get(k, Look.CARD)
 		var b := PaperKit.tab(k, func() -> void: _pad_press(k), _pad, col, 42 if k.length() == 1 else 32)
-		for st: String in ["normal", "hover", "pressed", "disabled"]:
-			var sb := b.get_theme_stylebox(st) as StyleBoxFlat
-			sb.set_corner_radius_all(14)
-			sb.border_color = BoardPiece.INK
-			sb.set_border_width_all(4)
+		Look.paint(b, col, 16, 4, 0)
+		b.add_theme_font_override("font", Fonts.bold())
 		b.position = Vector2(54 + (i % 3) * 134, 228 + (i / 3) * 90)
 		b.size = Vector2(124, 80)
 		_pad_buttons.append(b)
 	var last := str(_pad_view.get("last", ""))
-	PaperKit.make(PaperKit.Bit.STICKY, _pad, Vector2(54, 598), Vector2(392, 72), -1.0, Palette.COLORS["mustard"])
-	_pad_status = PaperKit.paragraph(last if last != "" else "Somebody on the team has the code. Ask!", 28, _pad, Rect2(70, 606, 360, 60), false, 16)
+	PaperKit.make(PaperKit.Bit.SHEET, _pad, Vector2(54, 598), Vector2(392, 72), 0.0, Look.GOLD)
+	_pad_status = PaperKit.paragraph(last if last != "" else "Somebody on the team has the code. Ask!", 26, _pad, Rect2(66, 601, 368, 66), false, 18)
 
 
 func _pad_press(k: String) -> void:
@@ -346,8 +344,8 @@ class Timeline:
 
 	func _draw() -> void:
 		var y := size.y * 0.42
-		draw_rect(Rect2(Vector2(16, y - 4), Vector2(size.x - 32, 8)), Color(0.25, 0.28, 0.35))
-		draw_rect(Rect2(Vector2(16, y - 4), Vector2(_x(value) - 16, 8)), Color(0.35, 0.55, 0.85))
+		draw_rect(Rect2(Vector2(16, y - 4), Vector2(size.x - 32, 8)), Color(0.62, 0.55, 0.48))
+		draw_rect(Rect2(Vector2(16, y - 4), Vector2(_x(value) - 16, 8)), RetroScreen.BLUE)
 		var font := ThemeDB.fallback_font
 		for i: int in marks.size():
 			var mx := _x(marks[i])
@@ -356,4 +354,4 @@ class Timeline:
 			draw_string(font, Vector2(mx - 6, y + 38), "ABC"[i], HORIZONTAL_ALIGNMENT_LEFT, -1, 16, col)
 		draw_string(font, Vector2(16, size.y - 2), Cctv.clock(min_value), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(0.3, 0.33, 0.4))
 		draw_string(font, Vector2(size.x - 60, size.y - 2), Cctv.clock(max_value), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(0.3, 0.33, 0.4))
-		draw_style_box(RetroScreen.box(Color(0.97, 0.96, 0.93), RetroScreen.BLUE, 2, 3), Rect2(_x(value) - 7, y - 14, 14, 28))
+		draw_style_box(Look.slab(Look.CARD, 3, 6, 0, 0, 2), Rect2(_x(value) - 7, y - 14, 14, 28))

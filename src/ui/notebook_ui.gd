@@ -118,40 +118,36 @@ func _refresh() -> void:
 	for i: int in lines.size():
 		var y := FIRST + ROW * i
 		var pt := 22
-		while pt > 16 and Fonts.hand().get_string_size(lines[i], HORIZONTAL_ALIGNMENT_LEFT, -1, pt).x > 284.0:
+		while pt > 16 and Fonts.scrawl().get_string_size(lines[i], HORIZONTAL_ALIGNMENT_LEFT, -1, pt).x > 284.0:
 			pt -= 1
 		var l := PaperKit.line(lines[i], pt, _list, Vector2(78, y))
+		l.add_theme_font_override("font", Fonts.scrawl())
 		l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		l.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
 		l.size = Vector2(286, ROW - 3)
-		var post := PaperKit.tab("Post", post_line.bind(i), _list, Palette.COLORS["mustard"], 17)
-		post.position = Vector2(368, y + 6)
-		post.size = Vector2(54, 27)
+		var post := PaperKit.tab("Post", post_line.bind(i), _list, Look.GOLD, 16)
+		post.position = Vector2(368, y + 8)
+		post.size = Vector2(52, 24)
 		var del := PaperKit.tab("✕", func() -> void:
 			lines.remove_at(i)
-			_refresh(), _list, Color(0.93, 0.90, 0.82), 15)
-		for st: String in ["normal", "hover", "pressed"]:
-			for b: Button in [post, del]:
-				var sb := b.get_theme_stylebox(st) as StyleBoxFlat
-				sb.content_margin_left = 6
-				sb.content_margin_right = 6
-		del.position = Vector2(426, y + 6)
-		del.size = Vector2(26, 27)
+			_refresh(), _list, Look.CARD, 13)
+		Look.paint(post, Look.GOLD, 7, 6, 0)
+		Look.paint(del, Look.CARD, 7, 4, 0)
+		del.position = Vector2(426, y + 8)
+		del.size = Vector2(26, 24)
 	_edit.position = Vector2(74, FIRST + ROW * lines.size() - 1)
 
 
-## A pocket notebook: spiral on top, a coral cover peeking out, ruled paper and a pencil.
+## A pocket notebook: spiral on top, a red cover peeking out, ruled paper and a pencil.
 class Pad:
 	extends Control
 
 	func _draw() -> void:
 		var paper := Rect2(22, 28, 440, 606)
-		draw_style_box(RetroScreen.box(Color(0.1, 0.07, 0.04, 0.3), Color.TRANSPARENT, 0, 12), Rect2(16, 30, 456, 614))
-		draw_style_box(RetroScreen.box(Palette.COLORS["coral"], (Palette.COLORS["coral"] as Color).darkened(0.35), 3, 12), Rect2(10, 20, 458, 618))
+		Look.slab(Look.RED.lightened(0.12), 4, 18, 0, 0, 10).draw(get_canvas_item(), Rect2(10, 20, 458, 618))
 		for i: int in 2:  # the pages underneath
-			draw_rect(Rect2(paper.position + Vector2(4 - i * 2, 6 - i * 3), paper.size), PaperKit.PAPER.darkened(0.12 - i * 0.05))
-		draw_rect(paper, PaperKit.PAPER)
-		draw_rect(paper, PaperKit.PAPER_EDGE, false, 1.4)
+			draw_style_box(RetroScreen.box(PaperKit.PAPER.darkened(0.16 - i * 0.07), Color.TRANSPARENT, 0, 10), Rect2(paper.position + Vector2(4 - i * 2, 6 - i * 3), paper.size))
+		draw_style_box(RetroScreen.box(Look.CARD, PaperKit.PAPER_EDGE, 2, 10), paper)
 		for i: int in 13:
 			var y := FIRST + ROW * (i + 1)
 			draw_line(Vector2(paper.position.x, y), Vector2(paper.end.x, y), Color(0.45, 0.63, 0.83, 0.5), 1.3)

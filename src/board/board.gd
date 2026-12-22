@@ -895,6 +895,7 @@ func _build_ruler() -> void:
 		l.text = "|\n" + label
 		l.font = Fonts.typed()
 		l.font_size = 25
+		l.line_spacing = -7
 		l.pixel_size = 0.004
 		l.outline_size = 0
 		l.modulate = Palette.COLORS["charcoal"]
@@ -956,7 +957,7 @@ func _sticky(text: String, color: int, z: float) -> Node3D:
 		root.add_child(quad)
 	var l := Label3D.new()
 	l.name = "Text"
-	l.font = Fonts.hand()
+	l.font = Fonts.scrawl()
 	l.pixel_size = 0.0016
 	l.outline_size = 0
 	l.width = (NOTE_SIZE.x - 0.03) / l.pixel_size
@@ -1151,7 +1152,7 @@ func _build_slots() -> void:
 		patch.position = Vector3(r.get_center().x, r.get_center().y, 0.0008)
 		var l := Label3D.new()
 		l.text = slot.to_upper() + "?"
-		l.font = Fonts.typed()
+		l.font = Fonts.bold()
 		l.font_size = 80
 		l.pixel_size = 0.0022
 		l.outline_size = 0
@@ -1171,7 +1172,7 @@ func highlight(iid: String) -> void:
 		return
 	var arrow := Label3D.new()
 	arrow.text = "▼ HERE"
-	arrow.font = Fonts.hand()
+	arrow.font = Fonts.bold()
 	arrow.font_size = 96
 	arrow.pixel_size = 0.003
 	arrow.outline_size = 18

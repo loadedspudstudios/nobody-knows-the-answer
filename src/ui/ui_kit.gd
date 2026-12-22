@@ -1,8 +1,8 @@
 class_name UiKit
-## Small helpers so every lobby screen shares the same flat, paper-and-ink look.
+## Small helpers so every screen is put together the same way (colours and shapes are in Look).
 
-const INK: Color = Color(0.09, 0.09, 0.11)
-const PAPER: Color = Color(0.97, 0.95, 0.89)
+const INK: Color = Look.INK
+const PAPER: Color = Look.PAPER
 
 
 static func panel(bg: Color = PAPER, border: Color = INK, border_w: int = 4) -> PanelContainer:
@@ -11,8 +11,12 @@ static func panel(bg: Color = PAPER, border: Color = INK, border_w: int = 4) -> 
 	sb.bg_color = bg
 	sb.border_color = border
 	sb.set_border_width_all(border_w)
-	sb.set_corner_radius_all(6)
+	sb.set_corner_radius_all(14)
+	sb.corner_detail = 10
 	sb.set_content_margin_all(18)
+	sb.shadow_color = Color(0.09, 0.05, 0.03, 0.4)
+	sb.shadow_size = 6
+	sb.shadow_offset = Vector2(0, 5)
 	p.add_theme_stylebox_override("panel", sb)
 	p.theme = PaperKit.theme()
 	return p
@@ -22,6 +26,8 @@ static func label(text: String, size: int = 20, color: Color = INK, parent: Cont
 	var l := Label.new()
 	l.text = text
 	l.add_theme_font_size_override("font_size", size)
+	if size >= 24:
+		l.add_theme_font_override("font", Fonts.bold())
 	l.add_theme_color_override("font_color", color)
 	# Wrapping labels collapse to zero width inside an HBox, so only wrap in vertical layouts.
 	l.autowrap_mode = TextServer.AUTOWRAP_OFF if parent is HBoxContainer else TextServer.AUTOWRAP_WORD_SMART
@@ -32,7 +38,7 @@ static func label(text: String, size: int = 20, color: Color = INK, parent: Cont
 
 static func outlined(text: String, size: int, parent: Control) -> Label:
 	var l := label(text, size, Color.WHITE, parent)
-	l.add_theme_color_override("font_outline_color", Color.BLACK)
+	l.add_theme_color_override("font_outline_color", INK)
 	l.add_theme_constant_override("outline_size", 8)
 	return l
 
@@ -41,7 +47,7 @@ static func button(text: String, cb: Callable, parent: Control) -> Button:
 	var b := Button.new()
 	b.text = text
 	b.custom_minimum_size = Vector2(200, 44)
-	b.add_theme_font_size_override("font_size", 20)
+	b.add_theme_font_size_override("font_size", 23)
 	b.pressed.connect(cb)
 	parent.add_child(b)
 	return b
@@ -50,7 +56,7 @@ static func button(text: String, cb: Callable, parent: Control) -> Button:
 ## Marks one button of a "pick one" row as the current choice.
 static func choose(b: Button, chosen: bool) -> void:
 	b.disabled = chosen
-	var sb := RetroScreen.box(Palette.COLORS["mustard"], INK, 3, 5, 14, 5)
+	var sb := Look.slab(Look.GOLD, 3, 9, 16, 6, 1)
 	b.add_theme_stylebox_override("disabled", sb)
 	b.add_theme_color_override("font_disabled_color", INK)
 
@@ -143,6 +149,29 @@ static func fit(c: Control, design: Vector2, share: float = 0.97, at: Vector2 = 
 		vp.size_changed.connect(again)
 		c.tree_exiting.connect(func() -> void: vp.size_changed.disconnect(again), CONNECT_ONE_SHOT)
 	_refit(c)
+
+
+static var _soft: ShaderMaterial
+
+
+## P30-03: while `c` is open, everything behind it goes out of focus. Call it once, after adding the control.
+static func backdrop(c: Control) -> void:
+	var parent := c.get_parent()
+	if DisplayServer.get_name() == "headless" or parent == null:
+		return
+	if _soft == null:
+		_soft = ShaderMaterial.new()
+		_soft.shader = load("res://assets/ui/backdrop.gdshader")
+	var veil := ColorRect.new()
+	veil.name = "Backdrop"
+	veil.material = _soft
+	veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	veil.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	veil.visible = c.visible
+	parent.add_child(veil)
+	parent.move_child(veil, c.get_index())
+	c.visibility_changed.connect(func() -> void: veil.visible = c.visible)
+	c.tree_exited.connect(veil.queue_free)
 
 
 static func _refit(c: Control) -> void:

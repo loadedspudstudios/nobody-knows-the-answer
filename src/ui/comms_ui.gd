@@ -32,9 +32,8 @@ func _me() -> Player:
 
 func _ready() -> void:
 	layer = 15
-	_panel = UiKit.panel(Color(0.05, 0.05, 0.07, 0.62), Color(0, 0, 0, 0), 0)
+	_panel = UiKit.panel(Color(Look.INK, 0.72), Color(0, 0, 0, 0), 0)
 	(_panel.get_theme_stylebox("panel") as StyleBoxFlat).set_content_margin_all(10)
-	_panel.theme = null  # chat stays in the plain font
 	_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	add_child(_panel)
@@ -230,7 +229,7 @@ func _aimed_at() -> int:
 func _light_wheel() -> void:
 	var hot := _aimed_at()
 	for i: int in _options.size():
-		(_options[i].get_theme_stylebox("panel") as StyleBoxFlat).bg_color = Palette.COLORS["coral"].lightened(0.35) if i == hot else UiKit.PAPER
+		(_options[i].get_theme_stylebox("panel") as StyleBoxFlat).bg_color = Look.GOLD if i == hot else UiKit.PAPER
 
 
 func _close_wheel(send: bool) -> void:

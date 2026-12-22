@@ -662,6 +662,20 @@ Added 2026-12-22 from Josh's reference, ReStory: Chill Electronics Repairs: simp
 
 Not restyled yet: real scene photos for the Enhance minigame (art list B09).
 
+## Phase 30: New art style
+
+Added 2026-12-22 from Josh's picture (`img/style_target_v2.png`): "Adjust all of the UI, models, UVs, and textures of the game to match this new art style." Rules: `08_Art_Style.md`. Built on top of Phase 20's screens, because the picture is a repaint of them.
+
+**Exit test:** a screenshot of any screen or room could sit next to the target picture without looking like another game.
+
+| ID | Task | Owner | Size |
+|---|---|---|---|
+| P30-01 ✅ | Painted textures: a script paints the swatch atlas, the room surfaces and the poster from one list of colours | C | M |
+| P30-02 ✅ | All 127 models rebuilt with rounded edges, unwrapped UVs and baked shade; new characters; warm office with pendant lamps, beams, plants and the NOBODY AGENCY poster | C | L |
+| P30-03 ✅ | Every screen redrawn with one kit (`Look`): framed case files, dark monitors, wooden and steel boards, raised buttons, name tags, one typeface, blurred office behind; a picture of the scene on every case file | C | L |
+| P30-04 ✅ | Style guide (`08_Art_Style.md`), comparison pictures and screenshot tour (`--style_shots`) | C | S |
+| P30-05 | Playtest: which room, screen, face or colour is still off? | J | S |
+
 ## Phase 7: External playtest and tuning (runs after Phases 14 to 21 and 24 to 28)
 
 Moved 2026-12-20: the external playtest now judges the game with the research phases in, so their fixes are tested by real groups before polish and Steam. The research targets are part of the exit test.

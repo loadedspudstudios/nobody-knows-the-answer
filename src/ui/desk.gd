@@ -1,11 +1,11 @@
 class_name Desk
 extends Control
-## P29-14: the worktop every hands-on screen sits on, like the Records Archive's counter: one big flat object with a
-## name plate and a way out. What you can pick lies on it as things (PickCard), never as grey buttons.
+## P29-14, P30-03: the board every hands-on screen sits on: a thick rounded panel of wood, steel or tile with a name tag
+## and a way out. What you can pick lies on it as things (PickCard), never as grey buttons.
 
 signal closed
 
-enum Top { WOOD, STEEL, TILE }
+enum Top { WOOD, STEEL, TILE, FOLDER }  # FOLDER is a form: the same card frame as a case file
 
 var top: Top = Top.WOOD
 var plate: String = ""
@@ -19,6 +19,7 @@ static func make(parent: Node, design: Vector2, kind: Top = Top.WOOD, share: flo
 	d.visible = false
 	parent.add_child(d)
 	UiKit.fit(d, design, share)
+	UiKit.backdrop(d)
 	return d
 
 
@@ -30,7 +31,7 @@ func lay_out(title: String, beside: String = "", leave: bool = true) -> void:
 	plate = title
 	aside = beside
 	if leave:
-		PaperKit.tab("✕", func() -> void: closed.emit(), self, PaperKit.TAB_BLUE).position = Vector2(size.x - 76, 24)
+		PaperKit.tab("✕", func() -> void: closed.emit(), self, PaperKit.TAB_BLUE).position = Vector2(size.x - 84, 6 if top == Top.FOLDER else 22)
 	queue_redraw()
 
 
@@ -39,7 +40,7 @@ func resize(design: Vector2, share: float = 0.9) -> void:
 
 
 func ink() -> Color:
-	return Color(0.98, 0.93, 0.83) if top == Top.WOOD else BoardPiece.INK
+	return Color(0.98, 0.93, 0.83) if top == Top.WOOD else Look.INK
 
 
 ## Three things side by side. `at` is the row's area; returns the cards.
@@ -53,34 +54,27 @@ func row(at: Rect2, labels: Array, pressed: Callable, numbered: bool = true) -> 
 
 
 func _draw() -> void:
-	var col: Color = {Top.WOOD: (Palette.COLORS["wood"] as Color).darkened(0.26), Top.STEEL: (Palette.COLORS["steel"] as Color).lightened(0.12),
-		Top.TILE: (Palette.COLORS["mint"] as Color).lerp(Color.WHITE, 0.25)}[top]
-	draw_style_box(RetroScreen.box(Color(0.05, 0.04, 0.03, 0.4), Color.TRANSPARENT, 0, 18), Rect2(Vector2(8, 12), size))
-	draw_style_box(RetroScreen.box(col.darkened(0.20), col.darkened(0.48), 4, 16), Rect2(Vector2.ZERO, size))
-	var inner := Rect2(14, 14, size.x - 28, size.y - 28)
-	draw_style_box(RetroScreen.box(col, col.darkened(0.28), 2, 10), inner)
+	if top == Top.FOLDER:
+		Look.frame(self, Rect2(0, 18, size.x, size.y - 18), Look.FRAME, Look.PAPER, 16, 22)
+		var end := Look.tag(self, Vector2(34, 0), plate, 28)
+		if aside != "":
+			draw_string(Fonts.hand(), Vector2(end + 22, 68), aside, HORIZONTAL_ALIGNMENT_LEFT, -1, 27, PaperKit.FAINT)
+		return
+	var face: Color = {Top.WOOD: Look.WOOD, Top.STEEL: Look.STEEL, Top.TILE: Color(0.62, 0.74, 0.70)}[top]
+	Look.frame(self, Rect2(Vector2.ZERO, size), face.darkened(0.22) if top == Top.WOOD else face.lightened(0.10), face, 16, 24)
 	match top:
 		Top.WOOD:
 			for i: int in 5:
-				var y := 14 + inner.size.y * (i + 1) / 6.0
-				draw_line(Vector2(16, y), Vector2(size.x - 16, y), col.darkened(0.14), 2.0)
+				var y := 16 + (size.y - 32) * (i + 1) / 6.0
+				draw_line(Vector2(20, y), Vector2(size.x - 20, y), Color(face.darkened(0.3), 0.55), 2.0)
+				draw_line(Vector2(20, y + 2), Vector2(size.x - 20, y + 2), Color(face.lightened(0.2), 0.25), 1.5)
 		Top.TILE:
-			var s := 86.0
-			for i: int in int(inner.size.x / s) + 1:
-				for j: int in int(inner.size.y / s) + 1:
-					if (i + j) % 2:
-						draw_rect(Rect2(inner.position + Vector2(i, j) * s, Vector2(s, s)).intersection(inner.grow(-4)), col.darkened(0.06))
-		Top.STEEL:
-			for c: Vector2 in [Vector2(32, 32), Vector2(32, size.y - 32), Vector2(size.x - 32, size.y - 32)]:
-				draw_circle(c, 7, col.darkened(0.3))
-				draw_line(c - Vector2(4, 4), c + Vector2(4, 4), col.darkened(0.55), 2.5)
+			var inner := Rect2(20, 20, size.x - 40, size.y - 40)
+			for i: int in range(1, int(inner.size.x / 86.0) + 1):
+				draw_line(Vector2(20 + i * 86, 20), Vector2(20 + i * 86, inner.end.y), Color(1, 1, 1, 0.13), 3.0)
+			for j: int in range(1, int(inner.size.y / 86.0) + 1):
+				draw_line(Vector2(20, 20 + j * 86), Vector2(inner.end.x, 20 + j * 86), Color(1, 1, 1, 0.13), 3.0)
 	if plate != "":
-		var f := Fonts.typed()
-		var w := f.get_string_size(plate, HORIZONTAL_ALIGNMENT_LEFT, -1, 26).x
-		var r := Rect2(54, 28, w + 60, 46)
-		draw_style_box(RetroScreen.box(Color(0.86, 0.69, 0.33), Color(0.46, 0.33, 0.12), 3, 5), r)
-		for x: float in [r.position.x + 13, r.end.x - 13]:
-			draw_circle(Vector2(x, 51), 3.4, Color(0.45, 0.32, 0.12))
-		draw_string(f, Vector2(84, 60), plate, HORIZONTAL_ALIGNMENT_LEFT, -1, 26, Color(0.25, 0.17, 0.09))
+		var end := Look.tag(self, Vector2(44, 26), plate, 28)
 		if aside != "":
-			draw_string(Fonts.hand(), Vector2(r.end.x + 24, 61), aside, HORIZONTAL_ALIGNMENT_LEFT, -1, 27, ink())
+			draw_string(Fonts.hand(), Vector2(end + 24, 58), aside, HORIZONTAL_ALIGNMENT_LEFT, -1, 27, ink())

@@ -97,29 +97,28 @@ class Art:
 
 	func _draw() -> void:
 		var r := Rect2(Vector2(3, 3), size - Vector2(12, 14))
-		_shape(BoardPiece._rect(r), CARD if what != "face" else Color(0.70, 0.79, 0.82))
+		Look.slab(Look.CARD if what != "face" else Color(0.70, 0.79, 0.82), 4, 14, 0, 0, 7).draw(get_canvas_item(), r)
 		if what == "face":
 			for i: int in int(r.size.y / 34.0):
-				draw_line(Vector2(r.position.x, 22.0 + i * 34), Vector2(r.end.x, 22.0 + i * 34), Color(1, 1, 1, 0.7), 4.0 if i % 2 == 0 else 2.0)
+				draw_line(Vector2(r.position.x + 4, 22.0 + i * 34), Vector2(r.end.x - 4, 22.0 + i * 34), Color(1, 1, 1, 0.45), 4.0 if i % 2 == 0 else 2.0)
 			var k := (r.size.y - 84.0) / 330.0
 			draw_set_transform(Vector2(r.get_center().x, 0) - Vector2(206, 0) * k + Vector2(0, 8), 0.0, Vector2(k, k))
 			_face(Vector2(206, 150))
 			draw_set_transform(Vector2.ZERO)
 			var plate := Rect2(r.position + Vector2(0, r.size.y - 76), Vector2(r.size.x, 76))
-			draw_rect(plate, INK)
-			_words(big.to_upper(), Fonts.typed(), plate.grow_individual(-12, -6, -12, -30 if fact != "" else -6), 34, Color.WHITE, 1)
+			draw_style_box(RetroScreen.box(INK, INK, 0, 12), plate)
+			_words(big.to_upper(), Fonts.bold(), plate.grow_individual(-12, -6, -12, -30 if fact != "" else -6), 34, Color.WHITE, 1)
 			_words(fact, Fonts.hand(), Rect2(plate.position + Vector2(10, 44), Vector2(plate.size.x - 20, 28)), 22, Color(1.0, 0.84, 0.35), 1)
-			_outline(BoardPiece._rect(r))
 		elif what != "":
 			var foot := 92.0 if fact != "" else 62.0
 			var pic := Rect2(r.position + Vector2(14, 14), r.size - Vector2(28, foot + 22))
-			draw_rect(pic, Color(0.80, 0.89, 0.90))
+			Look.gradient(get_canvas_item(), pic, 9, Color(0.90, 0.92, 0.93), Color(0.68, 0.73, 0.78))
 			if what.begins_with("PROP_"):
 				_picture(pic.grow(-14))
 			else:
 				_thing(pic)
-			_outline(BoardPiece._rect(pic), 3.5)
-			_words(big, Fonts.hand(), Rect2(r.position + Vector2(10, r.size.y - foot), Vector2(r.size.x - 20, 54)), 44, INK, 1)
+			draw_style_box(RetroScreen.box(Color.TRANSPARENT, INK, 3, 9), pic)
+			_words(big, Fonts.bold(), Rect2(r.position + Vector2(10, r.size.y - foot), Vector2(r.size.x - 20, 54)), 44, INK, 1)
 			_words(fact, Fonts.hand(), Rect2(r.position + Vector2(10, r.size.y - 40), Vector2(r.size.x - 20, 32)), 25, PaperKit.STAMP_RED, 1)
 		else:
 			var room := r.grow_individual(-20, -12, -20, -12)
@@ -129,13 +128,13 @@ class Art:
 				room = room.grow_individual(-44, 0, 8, 0)
 			if number > 0:
 				room = room.grow_individual(-22, 0, -4, 0)
-			_words(big, Fonts.hand(), room, 46, INK, 5)
+			_words(big, Fonts.hand(), room, 40, INK, 5)
 		if number > 0:
 			draw_circle(Vector2(25, 26), 21, INK)
-			draw_circle(Vector2(25, 26), 17.5, Palette.COLORS["mustard"])
-			_words(str(number), Fonts.hand(), Rect2(8, 8, 34, 36), 28, INK, 1)
-		if lit or chosen:  # the same pale line the office uses for whatever you're about to touch
-			draw_style_box(RetroScreen.box(Color.TRANSPARENT, Color(0.80, 0.94, 1.0) if lit else Palette.COLORS["mustard"], 6, 6), r.grow(5))
+			draw_circle(Vector2(25, 26), 17.5, Look.GOLD)
+			_words(str(number), Fonts.bold(), Rect2(8, 8, 34, 36), 28, INK, 1)
+		if lit or chosen:  # gold is your choice, pale blue is what you're pointing at
+			draw_style_box(RetroScreen.box(Color.TRANSPARENT, Look.LIT if lit else Look.GOLD, 6, 18), r.grow(4))
 
 	## Things with no model, drawn flat in a 200 x 150 space.
 	func _thing(area: Rect2) -> void:

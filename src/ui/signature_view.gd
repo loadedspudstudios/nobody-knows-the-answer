@@ -4,13 +4,16 @@ extends Control
 ## and the time of death. Little text, big shapes. Everything drawn here is public to the role that owns the minigame;
 ## the right order and the right answer stay on the host.
 
-const W: float = 700.0
-const PENS: Array[Color] = [Color(0.91, 0.42, 0.36), Color(0.95, 0.73, 0.25), Color(0.30, 0.55, 0.80)]
-const INK: Color = Color(0.16, 0.14, 0.17)
+const W: float = 762.0
+const K: float = W / 700.0  # the pictures are drawn for 700
+const PENS: Array[Color] = [Color(0.84, 0.29, 0.26), Look.GOLD, Color(0.28, 0.50, 0.80)]
+const INK: Color = Look.INK
+const BLANK: Color = Color(0.995, 0.965, 0.905)
 
 static var _marks: Dictionary = {}  # dig id -> the sightings clicked so far, first to last
 
 var _draw_me: Callable
+var _k: float = 1.0
 
 
 static func is_signature(action: String) -> bool:
@@ -30,17 +33,19 @@ static func build(g: Dictionary, parent: Control, order: Array, usable: Callable
 			_death(g, parent, usable, pick)
 
 
-static func _canvas(parent: Control, size_px: Vector2, how: Callable) -> SignatureView:
+static func _canvas(parent: Control, size_px: Vector2, how: Callable, k: float = 1.0) -> SignatureView:
 	var v := SignatureView.new()
 	v.custom_minimum_size = size_px
 	v.size = size_px
 	v.clip_contents = true
 	v._draw_me = how
+	v._k = k
 	parent.add_child(v)
 	return v
 
 
 func _draw() -> void:
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2(_k, _k))
 	if _draw_me.is_valid():
 		_draw_me.call(self)
 
@@ -61,26 +66,14 @@ static func _trail(g: Dictionary, parent: Control, order: Array, usable: Callabl
 	var id := str(g["id"])
 	var so_far: Array = order if not order.is_empty() else _marks.get_or_add(id, [])  # the live list, shared with the buttons
 	var map := _canvas(parent, size_px, func(v: Control) -> void:
-		v.draw_rect(Rect2(Vector2.ZERO, size_px), Color(0.80, 0.87, 0.72))
-		var road := Color(0.95, 0.92, 0.82)
 		var seed_v := absi(id.hash() + stops[0]["label"].hash())
-		for i: int in 3:
-			var y := size_px.y * (0.2 + 0.3 * i) + float((seed_v >> i) % 24)
-			v.draw_line(Vector2(0, y), Vector2(size_px.x, y + 14 - (seed_v >> (i + 3)) % 28), road, 22)
-			var x := size_px.x * (0.2 + 0.3 * i) + float((seed_v >> (i + 6)) % 40)
-			v.draw_line(Vector2(x, 0), Vector2(x + 18 - (seed_v >> (i + 9)) % 36, size_px.y), road, 18)
-		for i: int in 14:  # rooftops and trees
-			var p := Vector2(float((seed_v / (i + 1)) % 680), float((seed_v / (i + 3)) % 262)) + Vector2(10, 14)
-			if i % 3 == 0:
-				v.draw_rect(Rect2(p, Vector2(34, 24)), Color(0.80, 0.62, 0.50))
-			else:
-				v.draw_circle(p, 9, Color(0.55, 0.70, 0.48))
+		_town(v, size_px, seed_v)
 		for i: int in range(1, so_far.size()):
 			v.draw_line(at.call(stops[so_far[i - 1]]), at.call(stops[so_far[i]]), PENS[0], 6, true)
 		if not order.is_empty():
 			for o: Dictionary in g["options"]:
 				v.draw_dashed_line(at.call(stops[order[2]]), at.call(o), PENS[0], 5, 12, true, true)
-		v.draw_rect(Rect2(Vector2.ZERO, size_px), INK, false, 4))
+		_rim(v, Rect2(Vector2.ZERO, size_px)))
 	for i: int in stops.size():
 		var b := RetroScreen.button("", func() -> void:
 			if so_far.has(i):
@@ -95,7 +88,7 @@ static func _trail(g: Dictionary, parent: Control, order: Array, usable: Callabl
 				send.call(done), map)
 		b.name = "Stop%d" % i
 		b.disabled = locked or not order.is_empty()
-		b.add_theme_font_size_override("font_size", 17)
+		b.add_theme_font_size_override("font_size", 20)
 		b.position = (at.call(stops[i]) as Vector2) - Vector2(70, 20)
 		b.size = Vector2(140, 40)
 	_label_stops(map, stops, so_far)
@@ -105,9 +98,45 @@ static func _trail(g: Dictionary, parent: Control, order: Array, usable: Callabl
 		var o: Dictionary = g["options"][i]
 		var b := RetroScreen.button("⚑ " + str(o["label"]), pick.bind(i), map, true)
 		b.disabled = not usable.call(i)
-		b.add_theme_font_size_override("font_size", 17)
+		b.add_theme_font_size_override("font_size", 20)
 		b.size = Vector2(176, 40)
 		b.position = ((at.call(o) as Vector2) - Vector2(88, 20)).clamp(Vector2(6, 6), size_px - Vector2(182, 46))
+
+
+## A sheet of town map: beige streets round green blocks, with rooftops and trees.
+static func _town(v: Control, px: Vector2, seed_v: int) -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_v
+	v.draw_rect(Rect2(Vector2.ZERO, px), Color(0.900, 0.820, 0.680))
+	var x := -rng.randf_range(10, 60)
+	while x < px.x:
+		var w := rng.randf_range(76, 138)
+		var y := -rng.randf_range(10, 40)
+		while y < px.y:
+			var h := rng.randf_range(54, 92)
+			var r := Rect2(x, y, w, h).intersection(Rect2(Vector2(5, 5), px - Vector2(10, 10)))
+			if r.size.x > 12 and r.size.y > 12:
+				var c := Color(0.655, 0.725, 0.440).lerp(Color(0.760, 0.780, 0.540), rng.randf())
+				Look.gradient(v.get_canvas_item(), r, 7, c.lightened(0.08), c.darkened(0.06))
+				for i: int in rng.randi_range(0, 3):
+					var p := r.position + Vector2(rng.randf_range(14, maxf(15, r.size.x - 14)), rng.randf_range(14, maxf(15, r.size.y - 14)))
+					if rng.randf() < 0.35:
+						Look.gradient(v.get_canvas_item(), Rect2(p - Vector2(13, 9), Vector2(26, 18)).intersection(r), 3, Color(0.86, 0.58, 0.40), Color(0.72, 0.42, 0.28))
+					else:
+						v.draw_circle(p + Vector2(1.5, 2.5), 8.5, Color(0.25, 0.30, 0.10, 0.3))
+						v.draw_circle(p, 8.5, Color(0.330, 0.520, 0.230))
+						v.draw_circle(p - Vector2(2, 2.5), 5, Color(0.460, 0.640, 0.310))
+			y += h + 15
+		x += w + 19
+
+
+static func _rim(v: Control, r: Rect2) -> void:
+	v.draw_style_box(RetroScreen.box(Color.TRANSPARENT, INK, 4, 10), r)
+
+
+## A blank card with rounded corners; `_rim` goes on last.
+static func _card(v: Control, r: Rect2, color: Color = BLANK) -> void:
+	Look.gradient(v.get_canvas_item(), r, 10, color.lightened(0.05), color.darkened(0.03))
 
 
 static func _label_stops(map: Control, stops: Array, so_far: Array) -> void:
@@ -124,12 +153,12 @@ static func _getaway(g: Dictionary, parent: Control, usable: Callable, pick: Cal
 		var o: Dictionary = g["options"][i]
 		var col := UiKit.vbox(row, 8)
 		_canvas(col, Vector2(224, 262), func(v: Control) -> void:
-			v.draw_rect(Rect2(0, 0, 224, 262), Color(0.99, 0.97, 0.90))
-			v.draw_rect(Rect2(0, 0, 224, 132), Color(0.72, 0.79, 0.84))
+			_card(v, Rect2(0, 0, 224, 262))
+			Look.gradient(v.get_canvas_item(), Rect2(0, 0, 224, 132), 10, Color(0.80, 0.84, 0.88), Color(0.64, 0.70, 0.76))
 			v.draw_rect(Rect2(0, 118, 224, 14), Color(0.50, 0.44, 0.40))
-			v.draw_rect(Rect2(77, 30, 70, 90), INK)
-			v.draw_rect(Rect2(82, 35, 60, 85), PENS[i])
-			v.draw_circle(Vector2(133, 80), 4, INK)
+			Look.slab(PENS[i], 4, 5, 0, 0, 3).draw(v.get_canvas_item(), Rect2(77, 30, 70, 92))
+			v.draw_style_box(RetroScreen.box(Color.TRANSPARENT, PENS[i].darkened(0.25), 2, 3), Rect2(88, 42, 48, 30))
+			v.draw_circle(Vector2(134, 82), 4.5, Look.GOLD)
 			v.draw_rect(Rect2(84, 8, 56, 18), Color(0.25, 0.58, 0.36))
 			_word(v, Vector2(112, 23), "EXIT", 16, Color.WHITE, Fonts.ui())
 			v.draw_rect(Rect2(14, 146, 40, 28), PENS[2])  # a keycard
@@ -139,10 +168,10 @@ static func _getaway(g: Dictionary, parent: Control, usable: Callable, pick: Cal
 			v.draw_circle(Vector2(24, 218), 6, Color(0.85, 0.25, 0.2))
 			_fit(v, Rect2(64, 142, 154, 52), str(o["card"]))
 			_fit(v, Rect2(64, 202, 154, 52), str(o["cam"]))
-			v.draw_rect(Rect2(0, 0, 224, 262), INK, false, 4))
+			_rim(v, Rect2(0, 0, 224, 262)), K)
 		var b := RetroScreen.button(str(o["label"]), pick.bind(i), col, true)
-		b.custom_minimum_size = Vector2(224, 46)
-		b.add_theme_font_size_override("font_size", 18)
+		b.custom_minimum_size = Vector2(224 * K, 48)
+		b.add_theme_font_size_override("font_size", 22)
 		b.clip_text = true
 		b.disabled = not usable.call(i)
 
@@ -164,14 +193,14 @@ static func _leak(g: Dictionary, parent: Control, usable: Callable, pick: Callab
 		var o: Dictionary = g["options"][i]
 		var col := UiKit.vbox(row, 8)
 		_canvas(col, Vector2(224, 262), func(v: Control) -> void:
-			v.draw_rect(Rect2(0, 0, 224, 262), Color(0.995, 0.985, 0.94))
-			v.draw_rect(Rect2(0, 0, 224, 42), PENS[i])
-			_word(v, Vector2(112, 30), "COPY %s" % "ABC"[i], 26, INK)
+			_card(v, Rect2(0, 0, 224, 262))
+			Look.gradient(v.get_canvas_item(), Rect2(0, 0, 224, 42), 9, PENS[i].lightened(0.10), PENS[i].darkened(0.08))
+			_word(v, Vector2(112, 31), "COPY %s" % "ABC"[i], 27, Look.ink_on(PENS[i]), Fonts.bold())
 			_fit(v, Rect2(16, 56, 194, 194), str(o["copy"]), 21, Fonts.typed())
-			v.draw_rect(Rect2(0, 0, 224, 262), INK, false, 4))
+			_rim(v, Rect2(0, 0, 224, 262)), K)
 		var b := RetroScreen.button("Sent to " + str(o["label"]), pick.bind(i), col, true)
-		b.custom_minimum_size = Vector2(224, 46)
-		b.add_theme_font_size_override("font_size", 18)
+		b.custom_minimum_size = Vector2(224 * K, 48)
+		b.add_theme_font_size_override("font_size", 22)
 		b.clip_text = true
 		b.disabled = not usable.call(i)
 
@@ -202,23 +231,22 @@ static func _death(g: Dictionary, parent: Control, usable: Callable, pick: Calla
 			v.draw_line(c + d * 110, c + d * 118, INK, 4)
 		for h: int in [12, 3, 6, 9]:
 			_word(v, c + Vector2.from_angle(TAU * h / 12.0 - PI / 2) * 101 + Vector2(0, 8), str(h), 24)
-		v.draw_circle(c, 9, INK))
+		v.draw_circle(c, 9, INK), K)
 	var col := UiKit.vbox(row, 9)
 	for cl: Dictionary in g["clues"]:
 		_canvas(col, Vector2(424, 79), func(v: Control) -> void:
-			v.draw_rect(Rect2(0, 0, 424, 79), Color(0.99, 0.97, 0.90))
+			_card(v, Rect2(0, 0, 424, 79))
 			_clue_icon(v, str(cl["icon"]), Vector2(44, 40))
 			_fit(v, Rect2(92, 6, 310, 40), str(cl["big"]), 32)
 			_fit(v, Rect2(92, 44, 310, 32), str(cl["fact"]), 21)
-			v.draw_rect(Rect2(0, 0, 424, 79), INK, false, 4))
+			_rim(v, Rect2(0, 0, 424, 79)), K)
 	var picks := UiKit.hbox(parent, 14)
 	for i: int in opts.size():
 		var b := RetroScreen.button("", pick.bind(i), picks)
 		b.text = str(opts[i]["label"])
-		b.custom_minimum_size = Vector2(224, 50)
+		b.custom_minimum_size = Vector2(224 * K, 52)
 		b.add_theme_font_size_override("font_size", 22)
-		b.add_theme_stylebox_override("normal", RetroScreen.box(PENS[i], INK, 3, 6))
-		b.add_theme_stylebox_override("hover", RetroScreen.box(PENS[i].lightened(0.25), INK, 3, 6))
+		Look.paint(b, PENS[i])
 		b.disabled = not usable.call(i)
 
 

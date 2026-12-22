@@ -1,6 +1,6 @@
 # Art guide and Blender re-model list
 
-**Visual target:** `docs/img/concept_art_v1.png` (Josh, 2026-12-18). Use it as the guide for all model, material and UI work. Our own designs: match the mood and proportions, don't copy anything from other games.
+**Visual target:** `docs/img/style_target_v2.png` (Josh, 2026-12-22, rules in `08_Art_Style.md`). The first concept, `docs/img/concept_art_v1.png` (Josh, 2026-12-18), still shows the office layout and mood. Use it as the guide for all model, material and UI work. Our own designs: match the mood and proportions, don't copy anything from other games.
 
 ![concept](img/concept_art_v1.png)
 

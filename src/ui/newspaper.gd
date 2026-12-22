@@ -88,7 +88,7 @@ func _text(words: String, font: Font, pt: int, color: Color, at: Vector2, area: 
 
 
 func _type(words: String, at: Vector2, pt: int, width: float = 330.0, align: HorizontalAlignment = HORIZONTAL_ALIGNMENT_LEFT) -> Label:
-	var l := _text(words, Fonts.typed(), pt, PaperKit.PENCIL, at, Vector2(width, 20))
+	var l := _text(words, Fonts.press(), pt, PaperKit.PENCIL, at, Vector2(width, 20))
 	l.horizontal_alignment = align
 	return l
 
@@ -182,8 +182,8 @@ class Front:
 		draw_string(Fonts.headline(), Vector2(a, 84), "The Daily Clue", HORIZONTAL_ALIGNMENT_CENTER, b - a, 72, ink)
 		for x: float in [a, b - 176]:
 			draw_rect(Rect2(x, 30, 176, 58), ink, false, 1.6)
-		draw_multiline_string(Fonts.typed(), Vector2(a + 6, 52), "WEATHER\nSuspicious", HORIZONTAL_ALIGNMENT_CENTER, 164, 17, -1, ink)
-		draw_multiline_string(Fonts.typed(), Vector2(b - 170, 52), "PRICE\nOne doughnut", HORIZONTAL_ALIGNMENT_CENTER, 164, 17, -1, ink)
+		draw_multiline_string(Fonts.press(), Vector2(a + 6, 52), "WEATHER\nSuspicious", HORIZONTAL_ALIGNMENT_CENTER, 164, 17, -1, ink)
+		draw_multiline_string(Fonts.press(), Vector2(b - 170, 52), "PRICE\nOne doughnut", HORIZONTAL_ALIGNMENT_CENTER, 164, 17, -1, ink)
 		draw_line(Vector2(a, 102), Vector2(b, 102), ink, 3.0)
 		draw_line(Vector2(a, 107), Vector2(b, 107), ink, 1.0)
 		draw_line(Vector2(a, 135), Vector2(b, 135), ink, 1.0)

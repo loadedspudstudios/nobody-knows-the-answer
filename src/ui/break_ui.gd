@@ -252,7 +252,7 @@ class TimeBar:
 	var left: float = 1.0
 
 	func _draw() -> void:
-		draw_style_box(RetroScreen.box(BoardPiece.INK, Color.TRANSPARENT, 0, 8), Rect2(Vector2.ZERO, size))
+		draw_style_box(RetroScreen.box(Look.INK, Color.TRANSPARENT, 0, 9), Rect2(Vector2.ZERO, size))
 		var w := (size.x - 8) * left
 		if w > 6.0:
-			draw_style_box(RetroScreen.box(Palette.COLORS["plant"] if left > 0.4 else Palette.COLORS["red"], Color.TRANSPARENT, 0, 5), Rect2(4, 4, w, size.y - 8))
+			draw_style_box(RetroScreen.box(Look.GREEN if left > 0.4 else Look.RED, Color.TRANSPARENT, 0, 5), Rect2(4, 4, w, size.y - 8))

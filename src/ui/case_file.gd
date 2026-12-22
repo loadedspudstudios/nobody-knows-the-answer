@@ -1,12 +1,14 @@
 class_name CaseFile
 extends Control
-## P29-02: a case file: a stuffed manila folder on a clipboard. Pages are held by the clip at the top, so turning
-## one flips it up and over. Used for the folder in the lobby, and for the open case during briefing and play.
+## P29-02, P30-03: a case file: a thick card folder with its number on a tag. Pages are held at the top, so turning one
+## flips it up and over. Used for the folder in the lobby, and for the open case during briefing and play.
 
 signal closed
 
-const DESIGN: Vector2 = Vector2(620, 706)
-const PAGE: Rect2 = Rect2(54, 66, 510, 580)
+const DESIGN: Vector2 = Vector2(840, 664)
+const PAGE: Rect2 = Rect2(24, 44, 792, 596)
+const WIDTH: float = 712.0  # of a page's column
+const FOOT: float = 92.0  # kept clear for the buttons
 const FLIP_S: float = 0.32
 
 var page: int = 0
@@ -37,40 +39,38 @@ func set_up(tab_text: String) -> void:
 	for c: Node in get_children():
 		remove_child(c)
 		c.queue_free()
-	# Loose sheets under the pages, each at its own angle.
-	PaperKit.make(PaperKit.Bit.SHEET, self, PAGE.position + Vector2(-14, 8), PAGE.size, -1.6, Color(0.90, 0.80, 0.70))
-	PaperKit.make(PaperKit.Bit.SHEET, self, PAGE.position + Vector2(13, 5), PAGE.size, 1.3, Color(0.86, 0.90, 0.92))
-	PaperKit.make(PaperKit.Bit.SHEET, self, PAGE.position + Vector2(3, 6), PAGE.size, -0.5, Color(0.93, 0.90, 0.80))
 	_holder = Control.new()
 	_holder.position = PAGE.position
 	_holder.size = PAGE.size
 	_holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_holder)
-	PaperKit.make(PaperKit.Bit.BOARD_CLIP, self, Vector2(PAGE.get_center().x - 95, 18), Vector2(190, 62), 0.0, Color(0.80, 0.64, 0.30))
-	PaperKit.paperclip(self, Vector2(PAGE.position.x - 12, 404), -14)
-	_close = _sticky("✕", Rect2(PAGE.end.x - 22, 38, 48, 44), PaperKit.TAB_BLUE)
+	_close = _sticky("✕", Rect2(DESIGN.x - 82, 14, 54, 52), Look.BLUE)
 	_close.pressed.connect(func() -> void: closed.emit())
-	_prev = _sticky("◀", Rect2(PAGE.position.x - 34, PAGE.end.y - 66, 44, 44), Palette.COLORS["mustard"])
-	_prev.pressed.connect(flip.bind(-1))
-	_next = _sticky("▶", Rect2(PAGE.end.x - 10, PAGE.end.y - 66, 44, 44), Palette.COLORS["mustard"])
-	_next.pressed.connect(flip.bind(1))
-	_count = PaperKit.write("", 16, self, false, Color(0.36, 0.28, 0.18))
-	_count.autowrap_mode = TextServer.AUTOWRAP_OFF
-	_count.position = Vector2(PAGE.position.x, PAGE.end.y + 16)
+	var foot := PAGE.end.y - 72.0
+	var turn := UiKit.hbox(self, 10)
+	turn.position = Vector2(PAGE.position.x + 40, foot)
+	turn.size.y = 50
+	_prev = _turner("◀", -1, turn)
+	_next = _turner("▶", 1, turn)
+	_count = PaperKit.write("", 21, turn, false, PaperKit.FAINT)
 	_actions = HBoxContainer.new()
 	_actions.alignment = BoxContainer.ALIGNMENT_END
-	_actions.add_theme_constant_override("separation", 12)
-	_actions.position = Vector2(PAGE.position.x + 120, PAGE.end.y + 8)
-	_actions.size = Vector2(PAGE.size.x - 120, 42)
+	_actions.add_theme_constant_override("separation", 14)
+	_actions.position = Vector2(PAGE.position.x + 290, foot)
+	_actions.size = Vector2(PAGE.size.x - 314, 50)
 	add_child(_actions)
+	var tag := Control.new()  # above the pages
+	tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tag.draw.connect(func() -> void: Look.tag(tag, Vector2(34, 8), _tab_text))
+	add_child(tag)
 	queue_redraw()
 
 
-## Add one page and return the column its content goes in (width PAGE.size.x - 76).
-func add_page(title: String, over: String = "") -> VBoxContainer:
+## Add one page and return the column its content goes in (WIDTH wide).
+func add_page(title: String) -> VBoxContainer:
 	var p := Control.new()
 	p.size = PAGE.size
-	p.pivot_offset = Vector2(PAGE.size.x / 2, -6)  # the clip
+	p.pivot_offset = Vector2(PAGE.size.x / 2, 0)
 	p.mouse_filter = Control.MOUSE_FILTER_STOP
 	p.gui_input.connect(func(ev: InputEvent) -> void:
 		var mb := ev as InputEventMouseButton
@@ -82,15 +82,13 @@ func add_page(title: String, over: String = "") -> VBoxContainer:
 			flip(-1))
 	PaperKit.make(PaperKit.Bit.SHEET, p, Vector2.ZERO, PAGE.size)
 	var col := VBoxContainer.new()
-	col.position = Vector2(38, 30)
-	col.size = Vector2(PAGE.size.x - 76, PAGE.size.y - 54)
-	col.custom_minimum_size.x = PAGE.size.x - 76
+	col.position = Vector2(40, 34)
+	col.size = Vector2(WIDTH, PAGE.size.y - 54)
+	col.custom_minimum_size.x = WIDTH
 	col.add_theme_constant_override("separation", 8)
 	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	p.add_child(col)
-	if over != "":
-		PaperKit.write(over, 16, col, false, PaperKit.FAINT)
-	PaperKit.write(title, 34, col).add_theme_constant_override("line_spacing", -6)
+	PaperKit.paragraph(title, 44, col, Rect2(0, 0, WIDTH, 60), false, 30)
 	PaperKit.make(PaperKit.Bit.RULE, col, Vector2.ZERO, Vector2(col.size.x, 4))
 	_holder.add_child(p)
 	_holder.move_child(p, 0)  # later pages lie under earlier ones
@@ -98,14 +96,14 @@ func add_page(title: String, over: String = "") -> VBoxContainer:
 	return col
 
 
-## A button along the foot of the folder.
+## A button in the bottom right corner.
 func add_action(text: String, cb: Callable, main: bool = true) -> Button:
 	var b := Button.new()
 	b.text = text
-	b.custom_minimum_size = Vector2(0, 42)
+	b.custom_minimum_size = Vector2(120, 50)
 	b.add_theme_font_override("font", Fonts.hand())
-	b.add_theme_font_size_override("font_size", 22)
-	_flat(b, Palette.COLORS["plant"] if main else Color(0.96, 0.92, 0.82), Color.WHITE if main else PaperKit.PENCIL)
+	b.add_theme_font_size_override("font_size", 25)
+	Look.paint(b, Look.GREEN if main else Look.CARD, 9, 22)
 	b.pressed.connect(cb)
 	_actions.add_child(b)
 	return b
@@ -178,6 +176,14 @@ func set_docked(on: bool, hint: String = "") -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE if on else Control.MOUSE_FILTER_STOP
 
 
+func _turner(glyph: String, step: int, parent: Control) -> Button:
+	var b := _sticky(glyph, Rect2(0, 0, 50, 50), Look.GOLD)
+	b.custom_minimum_size = b.size
+	b.pressed.connect(flip.bind(step))
+	b.reparent(parent, false)
+	return b
+
+
 func _sticky(glyph: String, r: Rect2, color: Color) -> Button:
 	var b := Button.new()
 	b.text = glyph
@@ -185,40 +191,14 @@ func _sticky(glyph: String, r: Rect2, color: Color) -> Button:
 	b.size = r.size
 	b.focus_mode = Control.FOCUS_NONE
 	b.add_theme_font_size_override("font_size", 22)
-	_flat(b, color, Color.WHITE if color == PaperKit.TAB_BLUE else PaperKit.PENCIL)
+	Look.paint(b, color, 9, 0, 0)
 	add_child(b)
 	return b
 
 
-static func _flat(b: Button, color: Color, ink: Color) -> void:
-	for st: String in ["normal", "hover", "pressed", "disabled"]:
-		var sb := StyleBoxFlat.new()
-		sb.bg_color = {"normal": color, "hover": color.lightened(0.16), "pressed": color.darkened(0.12), "disabled": color.lerp(Color.GRAY, 0.5)}[st]
-		sb.set_corner_radius_all(2)
-		sb.content_margin_left = 16
-		sb.content_margin_right = 16
-		sb.shadow_color = Color(0.1, 0.07, 0.04, 0.3)
-		sb.shadow_size = 3 if st != "pressed" else 1
-		sb.shadow_offset = Vector2(2, 3)
-		b.add_theme_stylebox_override(st, sb)
-	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
-	for c: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
-		b.add_theme_color_override(c, ink)
-
-
-## The manila folder itself, open flat behind the pages, with its name on the tab.
 func _draw() -> void:
-	var top := 34.0
-	var body := PackedVector2Array([Vector2(16, top + 6), Vector2(30, top), Vector2(44, 6), Vector2(236, 6), Vector2(252, top), Vector2(590, top), Vector2(606, top + 8),
-		Vector2(604, 690), Vector2(594, 700), Vector2(24, 702), Vector2(14, 692)])
-	var under := PackedVector2Array()
-	for p: Vector2 in body:
-		under.append(p + Vector2(7, 9))
-	draw_colored_polygon(under, Color(0.08, 0.05, 0.03, 0.35))
-	draw_colored_polygon(body, PaperKit.MANILA)
-	draw_colored_polygon(PackedVector2Array([Vector2(26, top + 14), Vector2(596, top + 14), Vector2(594, 690), Vector2(26, 692)]), PaperKit.MANILA.darkened(0.06))
-	body.append(body[0])
-	draw_polyline(body, PaperKit.MANILA_DARK, 2.5, true)
-	draw_line(Vector2(26, 692), Vector2(594, 690), PaperKit.MANILA_DARK.lightened(0.15), 1.5)
-	draw_rect(Rect2(62, 11, 160, 22), PaperKit.PAPER)
-	draw_string(Fonts.typed(), Vector2(70, 28), _tab_text.left(18), HORIZONTAL_ALIGNMENT_LEFT, 148, 15, PaperKit.PENCIL)
+	# The back cover peeks out behind, a little askew, as if somebody just dropped the file on the desk.
+	draw_set_transform(Vector2(12, 6), 0.008)
+	Look.frame(self, Rect2(10, 32, 820, 620), Look.FRAME.darkened(0.22), Look.FRAME.darkened(0.3), 16, 22)
+	draw_set_transform(Vector2.ZERO)
+	Look.frame(self, Rect2(8, 28, 824, 628), Look.FRAME, Look.FRAME.darkened(0.2), 16, 22)
