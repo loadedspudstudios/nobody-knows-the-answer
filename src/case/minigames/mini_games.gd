@@ -14,14 +14,14 @@ signal strikes_changed
 
 const KIND_OF: Dictionary = {"lift": "lift", "crossref": "fake", "faces": "faces", "labtest": "mix"}  # dig action -> mini game
 const SECOND_LAB: Array[String] = ["D17", "D18"]  # the labtest a teammate asks for: Run the right test
-const STEP_KIND: Dictionary = {"compare": "match", "uv": "uv", "ripped": "ripped"}  # job step -> mini game
+const STEP_KIND: Dictionary = {"compare": "match", "uv": "uv", "ripped": "ripped", "money": "money", "camera": "camera", "record": "record"}  # job step -> mini game
 const WRONG_LOCK_S: float = 8.0
 const MAX_STRIKES: int = 3
 const CLOCK_RATE: Array[float] = [1.0, 1.1, 1.2, 1.3]  # how fast the case clock runs after each strike
 
 # --- this peer (never anybody else's half) ---
 var games: Array = []  # views, see _view()
-var manual: Array = []  # chapters: [{kind, title, pages}]
+var manual: Array = []  # chapters: [{kind, role, title, pages}]
 # --- everybody ---
 var strikes: int = 0
 
@@ -227,7 +227,8 @@ func _send(peer: int, id: String) -> void:
 func _send_manual(peer: int) -> void:
 	var out: Array = []
 	for k: String in _pages:
-		out.append({"kind": k, "title": MiniGame.of(k).title(), "pages": (_pages[k] as Array).duplicate(true)})
+		var role: String = _games.values().filter(func(g: Dictionary) -> bool: return g["kind"] == k)[0]["role"]
+		out.append({"kind": k, "role": role, "title": MiniGame.of(k).title(), "pages": (_pages[k] as Array).duplicate(true)})
 	views_sent.append({"peer": peer, "what": "manual", "role": Roles.LEAD, "data": out})
 	_c_manual.rpc_id(peer, out)
 

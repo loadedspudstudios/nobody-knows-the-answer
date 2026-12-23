@@ -13,8 +13,8 @@ ACTIONS = {"suspect_files":["interview","warrant"],"print_compare":["lift"],"evi
            "witness_statements":["reinterview","faces"],"scene_photos":[],"location_map":["travel","trail"]}
 ROOMS = {"interrogation", "forensics", "cctv", "archive"}  # P9-07, must match Office.SIDE_ROOMS
 # P25, P26: the longer jobs (must match src/case/casework.gd and src/ui/pattern_view.gd). kind -> role, the steps it takes
-JOBS = {"exam": ("forensic", ["uv", "photo", "compare"]), "compare": ("forensic", ["ripped", "compare"]), "finance": ("intel", ["pick", "pick", "pick"]),
-        "cctv": ("intel", ["pick", "pick", "still", "who"]), "search": ("intel", ["pick", "pick"]),
+JOBS = {"exam": ("forensic", ["uv", "photo", "compare"]), "compare": ("forensic", ["ripped", "compare"]), "finance": ("intel", ["pick", "money", "pick"]),
+        "cctv": ("intel", ["pick", "camera", "still", "who"]), "search": ("intel", ["record", "pick"]),
         "witness": ("field", ["approach", "ask", "ask", "ask"]), "scene": ("field", ["spot", "spot", "spot"]), "identify": ("field", ["profile"])}
 JOB_MIX = sorted([*JOBS, "witness"])  # one of each, and two witnesses: one who saw it and one who thinks so
 LOOK_SIZE = {"print": (4, 4), "casing": (3, 3), "shoe": (3, 3), "fabric": (3, 3), "hair": (4, 4), "toolmark": (2, 6), "blood": (3, 3), "dna": (3, 8)}

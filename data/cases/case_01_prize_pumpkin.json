@@ -222,7 +222,7 @@
         { "label": "Pie-Oneer Pies", "sub": "business", "reply": "Paid two days before the theft. Look inside." },
         { "label": "Gordon Pike", "sub": "credit card", "reply": "He bought one mustache comb." }
       ] },
-      { "type": "pick", "head": "TRANSACTION", "prompt": "Which entry looks odd?", "answer": 1, "options": [
+      { "type": "money", "head": "TRANSACTION", "prompt": "Which entry looks odd?", "answer": 1, "options": [
         { "label": "Pie tins refund", "sub": "$0", "reply": "No refund. He kept all 40." },
         { "label": "Online pre-sales", "sub": "+ $1,908", "reply": "For a pie nobody has baked yet." },
         { "label": "Apron subscription", "sub": "- $12", "reply": "He loves aprons." }
@@ -239,7 +239,7 @@
         { "label": "Food court", "icon": "map", "reply": "That's the one." },
         { "label": "Car park", "icon": "map", "reply": "A green dumpster. Very still." }
       ] },
-      { "type": "pick", "head": "CAMERA", "prompt": "Which camera?", "answer": 0, "options": [
+      { "type": "camera", "head": "CAMERA", "prompt": "Which camera?", "answer": 0, "options": [
         { "label": "Side gate", "icon": "photo", "reply": "That's the one." },
         { "label": "Ring toss", "icon": "photo", "reply": "A scarecrow. It's winning." },
         { "label": "Pie stall", "icon": "photo", "reply": "A cardboard man. He hasn't blinked." }
@@ -252,7 +252,7 @@
       ] }
     ] },
     { "id": "J5", "kind": "search", "role": "intel", "tool": "access_logs", "title": "Where was Gordon's pickup?", "unlocks": "E40", "steps": [
-      { "type": "pick", "head": "GPS", "prompt": "Which tracker?", "answer": 0, "options": [
+      { "type": "record", "head": "GPS", "prompt": "Which tracker?", "answer": 0, "options": [
         { "label": "Gordon's green pickup", "icon": "map", "reply": "Found it. It went for a drive." },
         { "label": "Pie delivery van", "icon": "map", "reply": "Parked. It has a flat tyre." },
         { "label": "Livestock trailer", "icon": "map", "reply": "It's full of sheep. They're asleep." }

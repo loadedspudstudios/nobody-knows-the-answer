@@ -41,6 +41,12 @@ static func of(kind: String) -> MiniGame:
 			return TestGame.new()
 		"ripped":
 			return RippedGame.new()
+		"money":
+			return MoneyGame.new()
+		"camera":
+			return CameraGame.new()
+		"record":
+			return RecordGame.new()
 	return null
 
 

@@ -223,7 +223,7 @@
         { "label": "The Mic Drop LLC", "sub": "$500,000", "reply": "The bar gets everything. Look inside." },
         { "label": "Dean's bar tab", "sub": "$0", "reply": "Dean drank free. Dean was 'family'." }
       ] },
-      { "type": "pick", "head": "TRANSACTION", "prompt": "Which entry looks odd?", "answer": 0, "options": [
+      { "type": "money", "head": "TRANSACTION", "prompt": "Which entry looks odd?", "answer": 0, "options": [
         { "label": "Office safe: notebook", "sub": "$410,000", "reply": "It has plans in it. And palm trees." },
         { "label": "The tip jar", "sub": "+ $14", "reply": "And a guitar pick." },
         { "label": "The jukebox", "sub": "+ $3", "reply": "It only takes coins from 1987." }
@@ -240,7 +240,7 @@
         { "label": "The Mic Drop", "icon": "map", "reply": "That's the one." },
         { "label": "Bus station", "icon": "map", "reply": "Nobody. It's a karaoke night." }
       ] },
-      { "type": "pick", "head": "CAMERA", "prompt": "Which camera?", "answer": 0, "options": [
+      { "type": "camera", "head": "CAMERA", "prompt": "Which camera?", "answer": 0, "options": [
         { "label": "DJ booth", "icon": "photo", "reply": "That's the one." },
         { "label": "Kitchen", "icon": "photo", "reply": "A blender, sitting alone." },
         { "label": "Ice machine", "icon": "photo", "reply": "It's making ice." }
@@ -253,7 +253,7 @@
       ] }
     ] },
     { "id": "J5", "kind": "search", "role": "intel", "tool": "money_records", "title": "What did Kyle ask for?", "unlocks": "E41", "steps": [
-      { "type": "pick", "head": "PERSONNEL", "prompt": "Whose file?", "answer": 1, "options": [
+      { "type": "record", "head": "PERSONNEL", "prompt": "Whose file?", "answer": 1, "options": [
         { "label": "Rhonda Fiske", "icon": "mugshot", "reply": "It just says 'BOSS'." },
         { "label": "Kyle Brennan", "icon": "mugshot", "reply": "Eleven entry forms. All with glitter." },
         { "label": "Mei Lin", "icon": "mugshot", "reply": "Two forms. Both are about a blender." }

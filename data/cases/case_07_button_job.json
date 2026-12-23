@@ -219,7 +219,7 @@
         { "label": "Zipper Museum", "sub": "petty cash", "reply": "A fridge magnet fund. Curious." },
         { "label": "Plum Knitwear", "sub": "business", "reply": "Every penny went on wool. Look inside." }
       ] },
-      { "type": "pick", "head": "TRANSACTION", "prompt": "Three things are pending. Which is odd?", "answer": 1, "options": [
+      { "type": "money", "head": "TRANSACTION", "prompt": "Three things are pending. Which is odd?", "answer": 1, "options": [
         { "label": "Smaller button", "sub": "refund", "reply": "Refused. 'Not big enough.'" },
         { "label": "World record entry", "sub": "- $75", "reply": "'Button: arranged.' Underlined very hard." },
         { "label": "Tea, 40 boxes", "sub": "- $160", "reply": "It has been a long winter." }
@@ -236,7 +236,7 @@
         { "label": "Planetarium", "icon": "map", "reply": "It's dark. It's meant to be." },
         { "label": "Bus stop", "icon": "map", "reply": "A pensioner. No button." }
       ] },
-      { "type": "pick", "head": "CAMERA", "prompt": "Which camera?", "answer": 2, "options": [
+      { "type": "camera", "head": "CAMERA", "prompt": "Which camera?", "answer": 2, "options": [
         { "label": "Ticket desk", "icon": "photo", "reply": "A very long queue." },
         { "label": "Recycling bins", "icon": "photo", "reply": "Three hundred paper cups." },
         { "label": "Terrace ramp", "icon": "photo", "reply": "That's the one." }
@@ -249,7 +249,7 @@
       ] }
     ] },
     { "id": "J5", "kind": "search", "role": "intel", "tool": "access_logs", "title": "Where did the van go?", "unlocks": "E40", "steps": [
-      { "type": "pick", "head": "GPS", "prompt": "Which tracker?", "answer": 1, "options": [
+      { "type": "record", "head": "GPS", "prompt": "Which tracker?", "answer": 1, "options": [
         { "label": "Finch's scooter", "icon": "map", "reply": "Zip Street, all evening." },
         { "label": "Hired van", "icon": "map", "reply": "It left early. Slowly." },
         { "label": "Scouts' minibus", "icon": "map", "reply": "It smells of marshmallows." }

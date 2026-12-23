@@ -94,6 +94,12 @@ func _build() -> void:
 			_canvas = Rig.new()
 		"ripped":
 			_canvas = Ripped.new()
+		"money":
+			_canvas = Ledger.new()
+		"camera":
+			_canvas = Wall.new()
+		"record":
+			_canvas = Drawer.new()
 	var key := "%s/%d" % [id, _v["try"]]
 	if not _kept.has(key):
 		_kept[key] = {}
@@ -576,3 +582,172 @@ class Ripped:
 				draw_string(Fonts.bold(), c + Vector2(-20, 8), str(at + 1), HORIZONTAL_ALIGNMENT_CENTER, 40, 22, Look.INK)
 			if i == _over:
 				RetroScreen.box(Color.TRANSPARENT, Look.LIT, 4, 10).draw(get_canvas_item(), spots[i].grow(3))
+
+
+## I2: one statement after the other. Picking a payment turns to the next one.
+class Ledger:
+	extends Table
+	var _picks: Array = []
+	var _stop: int = 0
+	var _rows: int = 0
+
+	func verb() -> String:
+		return "Follow it"
+
+	func lay_out() -> void:
+		custom_minimum_size = Vector2(WIDE, 378)
+		_rows = (seen["stops"][0] as Array).size()
+		var stops := (seen["stops"] as Array).size()
+		_picks = kept.get_or_add("picks", range(stops).map(func(_i: int) -> int: return -1))
+		_stop = int(kept.get("stop", 0))
+		var tall := 272.0 / _rows
+		for i: int in _rows:
+			spots.append(Rect2(26, 92 + i * tall, WIDE - 52, tall - 5))
+		for i: int in stops if stops > 1 else 0:
+			spots.append(Rect2(WIDE - 24 - (stops - i) * 62, 14, 54, 38))
+		_count()
+
+	func press(i: int) -> void:
+		if i >= _rows:
+			_stop = i - _rows
+		else:
+			_picks[_stop] = i
+			if _stop + 1 < _picks.size() and _picks[_stop + 1] < 0:
+				_stop += 1
+		kept["stop"] = _stop
+		Sfx.play_ui(get_tree(), "paper", -8.0)
+		_count()
+
+	func _count() -> void:
+		pick = -1 if -1 in _picks else MoneyGame.number_of(_picks, _rows)
+
+	func _draw() -> void:
+		Look.slab(Look.PAPER, 3, 10, 0, 0, 3).draw(get_canvas_item(), Rect2(Vector2.ZERO, size))
+		draw_string(Fonts.bold(), Vector2(26, 44), "%s: statement %d of %d" % [seen["page"], _stop + 1, _picks.size()], HORIZONTAL_ALIGNMENT_LEFT, -1, 28, Look.INK)
+		for i: int in range(_rows, spots.size()):
+			var on := i - _rows == _stop
+			Look.slab(Look.GOLD if on else Look.CARD, 3, 6, 0, 0, 2).draw(get_canvas_item(), spots[i])
+			draw_string(Fonts.bold(), spots[i].position + Vector2(0, 28), "%d%s" % [i - _rows + 1, "" if _picks[i - _rows] < 0 else " ✓"], HORIZONTAL_ALIGNMENT_CENTER, spots[i].size.x, 22, Look.INK)
+		var cols: Array = [[44.0, "DAY"], [170.0, "PAID TO"], [350.0, "FOR"], [560.0, "AMOUNT"]]
+		for c: Array in cols:
+			draw_string(Fonts.bold(), Vector2(c[0], 82), c[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 18, RetroScreen.MUTED)
+		for i: int in _rows:
+			var r := spots[i]
+			var p: Dictionary = seen["stops"][_stop][i]
+			draw_style_box(RetroScreen.box(Color(0.99, 0.86, 0.55) if _picks[_stop] == i else (Color(1, 1, 1, 0.55) if i % 2 == 0 else Color(0.90, 0.86, 0.78, 0.6)), Look.INK, 2, 5), r)
+			var y := r.get_center().y + 9
+			for c: Array in [[44.0, p["day"]], [170.0, p["code"]], [350.0, p["for"]], [560.0, p["amount"]]]:
+				draw_string(Fonts.bold(), Vector2(c[0], y), str(c[1]), HORIZONTAL_ALIGNMENT_LEFT, -1, 26, Look.INK)
+			if i == _over:
+				RetroScreen.box(Color.TRANSPARENT, Look.LIT, 4, 6).draw(get_canvas_item(), r.grow(3))
+
+
+## I3: three screens and a few moments. Only the last moment can be answered.
+class Wall:
+	extends Table
+	const WIDTH: float = 246.0
+	var _t: float = 0.0
+	var _now: int = 0
+	var _people: int = 0
+
+	func verb() -> String:
+		return "That's them"
+
+	func lay_out() -> void:
+		custom_minimum_size = Vector2(WIDE, 378)
+		var crowd := (seen["moments"][0][0] as Array).size()
+		_people = crowd * 3
+		_now = int(kept.get("now", 0))
+		pick = int(kept.get("pick", -1))
+		for i: int in _people:
+			var w := (WIDTH - 12.0) / crowd
+			spots.append(Rect2(10 + (i / crowd) * (WIDTH + 9.0) + 6 + (i % crowd) * w, 78, w, 200))
+		var n := (seen["moments"] as Array).size()
+		for i: int in n:
+			spots.append(Rect2(WIDE / 2 - n * 95 + i * 190 + 5, 318, 180, 46))
+
+	func usable(i: int) -> bool:
+		return i >= _people or _now == (seen["moments"] as Array).size() - 1
+
+	func press(i: int) -> void:
+		if i >= _people:
+			_now = i - _people
+			kept["now"] = _now
+			Sfx.play_ui(get_tree(), "click", -6.0)
+		else:
+			super(i)
+			kept["pick"] = pick
+
+	func _process(delta: float) -> void:
+		_t += delta
+		queue_redraw()
+
+	func _draw() -> void:
+		Look.slab(Color(0.30, 0.34, 0.42), 3, 12, 0, 0, 3).draw(get_canvas_item(), Rect2(Vector2.ZERO, size))
+		draw_string(Fonts.bold(), Vector2(16, 32), str(seen["page"]), HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Color.WHITE)
+		var last := (seen["moments"] as Array).size() - 1
+		draw_string(Fonts.bold(), Vector2(size.x - 416, 32), "WHERE DID THEY END UP? CLICK THEM." if _now == last else "WATCH WHICH WAY THEY WALK OFF.", HORIZONTAL_ALIGNMENT_RIGHT, 400, 20, Look.GOLD)
+		var crowd := _people / 3
+		for cam: int in 3:
+			var r := Rect2(10 + cam * (WIDTH + 9.0), 44, WIDTH, 260)
+			draw_style_box(RetroScreen.box(Color(0.62, 0.68, 0.70), Look.INK, 4, 10), r)
+			draw_rect(Rect2(r.position + Vector2(5, 196), Vector2(WIDTH - 10, 58)), Color(0.48, 0.53, 0.56))
+			draw_style_box(RetroScreen.box(Color(0.40, 0.46, 0.50), Look.INK, 3, 4), Rect2(r.position + Vector2(100, 60), Vector2(46, 136)))
+			draw_string(Fonts.bold(), r.position + Vector2(12, 28), "CAM %d" % (cam + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Color.WHITE)
+		for i: int in _people:
+			var who: Dictionary = seen["moments"][_now][i / crowd][i % crowd]
+			var way := 1.0 if int(who["right"]) == 1 else -1.0
+			var at := Vector2(spots[i].get_center().x + way * (fmod(_t * 9.0 + i * 5.0, 16.0) - 8.0), 262)
+			MiniArt.walker(self, at, 160, int(who["top"]), int(who["hat"]), way > 0, _t + i)
+			var tip := Vector2(spots[i].get_center().x + way * 20, 284)
+			draw_line(tip - Vector2(way * 36, 0), tip, Color.WHITE, 5.0, true)
+			draw_colored_polygon(PackedVector2Array([tip + Vector2(way * 12, 0), tip + Vector2(0, -9), tip + Vector2(0, 9)]), Color.WHITE)
+			if _now == last:
+				_ring(i)
+		if seen["fuzzy"]:
+			var rng := RandomNumberGenerator.new()
+			rng.seed = int(_t * 12.0)
+			for i: int in 150:
+				draw_rect(Rect2(rng.randf_range(16, size.x - 40), rng.randf_range(50, 296), rng.randf_range(6, 26), 3), Color(1, 1, 1, rng.randf_range(0.1, 0.5)))
+		for i: int in last + 1:
+			var b := spots[_people + i]
+			Look.slab(Look.GOLD if i == _now else Look.CARD, 3, 8, 0, 0, 3).draw(get_canvas_item(), b)
+			draw_string(Fonts.bold(), b.position + Vector2(0, 32), "PICTURE %d" % (i + 1), HORIZONTAL_ALIGNMENT_CENTER, b.size.x, 24, Look.INK)
+			if _over == _people + i:
+				RetroScreen.box(Color.TRANSPARENT, Look.LIT, 4, 8).draw(get_canvas_item(), b.grow(3))
+
+
+## I5: a request slip, and a drawer of files that only have codes.
+class Drawer:
+	extends Table
+
+	func verb() -> String:
+		return "Open this file"
+
+	func lay_out() -> void:
+		custom_minimum_size = Vector2(WIDE, 378)
+		var n := (seen["files"] as Array).size()
+		var across := 2 if n == 4 else 3
+		var rows := n / across
+		var big := Vector2(512.0 / across - 10.0, 350.0 / rows - 10.0)
+		for i: int in n:
+			spots.append(Rect2(Vector2(254 + (i % across) * (big.x + 10.0), 18 + (i / across) * (big.y + 10.0)), big))
+		pick = int(kept.get("pick", -1))
+
+	func press(i: int) -> void:
+		super(i)
+		kept["pick"] = pick
+
+	func _draw() -> void:
+		Look.slab(MiniArt.WOOD, 3, 12, 0, 0, 3).draw(get_canvas_item(), Rect2(Vector2.ZERO, size))
+		var slip := Rect2(14, 18, 224, 340)
+		draw_style_box(RetroScreen.box(Look.PAPER, Look.INK, 3, 4), slip)
+		draw_string(Fonts.bold(), Vector2(14, 52), str(seen["page"]), HORIZONTAL_ALIGNMENT_CENTER, 224, 24, Look.RED)
+		var lines: Array = [["FIND", seen["name"]], ["FROM", RecordGame.TOWNS[int(seen["town"])]], ["BORN IN", RecordGame.DECADES[int(seen["born"])]], ["JOB", RecordGame.WORK[int(seen["work"])]]]
+		for i: int in lines.size():
+			draw_string(Fonts.bold(), Vector2(32, 92 + i * 68), lines[i][0], HORIZONTAL_ALIGNMENT_LEFT, -1, 17, RetroScreen.MUTED)
+			draw_string(Fonts.hand(), Vector2(32, 122 + i * 68), str(lines[i][1]), HORIZONTAL_ALIGNMENT_LEFT, 196, 30, Look.INK)
+		for i: int in spots.size():
+			var f: Dictionary = seen["files"][i]
+			MiniArt.record(self, spots[i], RecordGame.LETTERS[level][int(f["letter"])], f, RecordGame.STICKERS[level][int(f["sticker"])] if level > 0 else "")
+			_ring(i)
