@@ -146,6 +146,7 @@ Big Bertha, a 1,100 lb Atlantic Giant pumpkin and favorite to win the Millbrook 
   - Whose print is it? Gordon Pike ("Look at the middle. It turns the wrong way.") / Wendy Hale ("The ridges don't meet.") / **Marty Bloom** ✔ ("Ridge for ridge. It's a match.")  
 
 - **[J2] Footprint by the podium** (compare, Lab Request) → E38 (Lab: footprint by the podium)  
+  - Somebody shredded the note that came with it. Put it back together (mini game)  
   - Which shoe left this in the mud? Gordon's work boots ("Those are bars. This is all dots.") / Wendy's patrol boots ("Diamonds. Close, but no pumpkin.") / **Marty's baking clogs** ✔ ("Every dot lines up. There's flour in the holes.")  
 
 

@@ -275,7 +275,7 @@ func shots(prefix: String, snap: Callable) -> void:
 				cv._line.set_value((Cctv.minutes(s["moment"][0]) + Cctv.minutes(s["moment"][1])) / 2.0)
 			await _wait(0.3)
 			await snap.call("%s_%s_%d.png" % [prefix, kind, i])
-			if s["type"] == "compare":
+			if MiniGames.STEP_KIND.has(s["type"]):
 				work.host_game_won(j["id"], i, [])
 				continue
 			work.host_step(1, j["id"], i, cv._line.value if s["type"] == "still" else int(s["answer"]))
@@ -290,7 +290,7 @@ func shots(prefix: String, snap: Callable) -> void:
 	for cid: String in d._cases:
 		for j: Dictionary in d._cases[cid]["jobs"]:
 			if j["kind"] == "compare":
-				var s: Dictionary = j["steps"][0]
+				var s: Dictionary = (j["steps"] as Array).back()
 				for k: int in 4:
 					var pv := PatternView.make(s["test"], s["options"][int(s["answer"]) if k == 0 else k - 1]["look"], Vector2(140, 130), k == 0)
 					if k == 0:

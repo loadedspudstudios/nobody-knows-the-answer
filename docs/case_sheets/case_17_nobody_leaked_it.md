@@ -147,6 +147,7 @@ This one is embarrassing. The Nobody Agency keeps a secret list called 'Things W
   - Whose print is it? Rhoda Moss ("Look at the middle. It turns the wrong way.") / **Buck Pane** ✔ ("Ridge for ridge. It's a match.") / Vince Crisp ("Not even close. Different hand.")  
 
 - **[J2] What's in the puddle?** (compare, Lab Request) → E39 (Lab: the puddle on the desk)  
+  - Somebody shredded the note that came with it. Put it back together (mini game)  
   - Match the drops from the Supervisor's desk. His coffee ("Too brown. Not sad enough.") / **Tomato feed and gin** ✔ ("That's a very happy plant. It's a plastic one.") / Window soap ("Bubbles. This has no bubbles.")  
 
 

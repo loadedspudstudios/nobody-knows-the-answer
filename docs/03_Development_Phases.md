@@ -869,10 +869,12 @@ _Status 2026-12-23: step 1 built (P33-01 to P33-06), P33-07 is Josh's playtest. 
 
 _P33-08:_ a mini game can also stand in for one step of a lab job (`MiniGames.STEP_KIND`, id `J1/0`). `uv` is the UV lamp search, `compare` is Match the pattern (so the exam's print and the lab job), and every `labtest` dig is Mix the chemicals until F5 takes its share. No reference is a perfect twin any more: what the sample was found on spoils one part of it, and the manual says which part. Easy lamps show 3 marks, not 1, or there would be nothing to ask the Lead.
 
+_P33-09:_ the lab test a teammate asks for (`D17` or `D18`) is Run the right test; the others stay Mix the chemicals. Put it back together is a new first step (`ripped`) of the lab's compare job in every case: somebody shredded the note that came with the sample. That is a stand-in until the dealer (P33-18) hands mini games out. An answer can now be any whole number, so an order of 13 pieces fits (`MiniGame.count`).
+
 | ID | Task | Owner | Size |
 |---|---|---|---|
 | P33-08 ✅ | Forensics, upgraded: Match the pattern (F2), UV lamp search (F3), Mix the chemicals (F4) | C | L |
-| P33-09 | Forensics, new: Run the right test (F5), Put it back together (F6) | C | L |
+| P33-09 ✅ | Forensics, new: Run the right test (F5), Put it back together (F6) | C | L |
 | P33-10 | Intelligence, upgraded: Follow the money (I2), Camera wall (I3), Find the right record (I5) | C | L |
 | P33-11 | Intelligence, new: Trace the call on the oscilloscope (I4), Crack the message (I6) | C | L |
 | P33-12 | Field, calls and tapes: Phone a witness (D1), Search the scene on VHS (D2) | C | L |

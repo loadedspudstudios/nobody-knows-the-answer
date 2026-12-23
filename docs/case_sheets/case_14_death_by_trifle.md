@@ -151,6 +151,7 @@ Sir Quentin Bunn, judge of The Nation's Nicest Bake, has been found face down in
   - Whose print is it? Marigold Pudd ("Look at the middle. It turns the wrong way.") / Bruno Flambini ("Not even close. Different hand.") / **Toby Whisk** ✔ ("Ridge for ridge. It's a match.")  
 
 - **[J2] What made this bump?** (compare, Lab Request) → E39 (Lab: the shape of the bump)  
+  - Somebody shredded the note that came with it. Put it back together (mini game)  
   - Which shape fits the bump? A rolling pin ("Too smooth. And too short.") / A cake stand ("He'd have a round one. With a frill.") / **Something long and crusty** ✔ ("Diamond cuts, all the way along. That's... no. Is it?")  
 
 

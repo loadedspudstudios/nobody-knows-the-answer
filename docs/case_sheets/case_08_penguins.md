@@ -147,6 +147,7 @@ Millbrook Zoo had twelve penguins at lunchtime. It now has eleven penguins and a
   - Whose print is it? Nina Patel ("Look at the middle. It turns the wrong way.") / **Rex Calloway** ✔ ("Ridge for ridge. It's a match.") / Dolly Vance ("Not even close. Different hand.")  
 
 - **[J2] Thread on the side gate** (compare, Lab Request) → E38 (Lab: thread on the side gate)  
+  - Somebody shredded the note that came with it. Put it back together (mini game)  
   - Whose clothes got caught? Nina's uniform ("Checks. This thread has stripes.") / Dolly's scarf ("Too fluffy, and far too fashionable.") / **Rex's apron** ✔ ("Red and white stripes, with vanilla on.")  
 
 

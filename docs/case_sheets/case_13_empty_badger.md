@@ -145,6 +145,7 @@ Barry the Badger, mascot of Mudchester Rovers, came out for the second half and 
   - Whose print is it? **Ron Stubbs** ✔ ("Ridge for ridge. It's a match.") / Fiona Fang ("Look at the middle. It turns the wrong way.") / Walt Mossop ("Not even close. Different hand.")  
 
 - **[J2] What rolled down the lane?** (compare, Lab Request) → E39 (Lab: the lane wheel marks)  
+  - Somebody shredded the note that came with it. Put it back together (mini game)  
   - What left these four marks? The team bus ("Bigger. Much bigger. With a horn.") / **A laundry basket, loaded** ✔ ("Small hard wheels, sunk right in.") / The pitch roller ("One wide flat stripe. No.")  
 
 

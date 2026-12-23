@@ -208,6 +208,7 @@
       ] }
     ] },
     { "id": "J2", "kind": "compare", "role": "forensic", "tool": "lab_request", "title": "Marks on the cut rope", "unlocks": "E39", "steps": [
+      { "type": "ripped", "prompt": "Somebody shredded the note that came with it.", "done": "Note taped up", "reply": "It says: do not shred this note." },
       { "type": "compare", "test": "toolmark", "prompt": "What cut rope 4?", "answer": 2, "options": [
         { "label": "Dr. Holm's trick saw", "look": [12, 12, 12, 12, 12], "reply": "Far too many teeth. And it's rubber." },
         { "label": "Cheese knife", "look": [40, 40], "reply": "Smooth cut. The cheese is innocent." },

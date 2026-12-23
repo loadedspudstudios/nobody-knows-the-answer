@@ -151,6 +151,7 @@ Dean 'The Voice' Castellano, six-time karaoke champion of The Mic Drop, collapse
   - Whose print is it? Rhonda Fiske ("Look at the middle. It turns the wrong way.") / **Kyle Brennan** ✔ ("Ridge for ridge. It's a match.") / Mei Lin ("Not even close. Different hand.")  
 
 - **[J2] Hair in the honey lid** (compare, Lab Request) → E39 (Lab: hair in the honey lid)  
+  - Somebody shredded the note that came with it. Put it back together (mini game)  
   - Whose hair is stuck in the honey? Kyle's frosted tips ("Too blond, and far too much gel.") / Mandy the mannequin ("That's plastic. Mandy is innocent.") / **Rhonda's curls** ✔ ("Same curl, same red. It's real.")  
 
 

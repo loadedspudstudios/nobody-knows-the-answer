@@ -149,6 +149,7 @@ Ventriloquist Monty Sparkle was found under a sandbag on the stage of the cruise
   - Whose print is it? Gloria Vane ("Look at the middle. It turns the wrong way.") / **Duke Fontaine** ✔ ("Ridge for ridge. It's a match.") / Dr. Ingrid Holm ("Not even close. Different hand.")  
 
 - **[J2] Marks on the cut rope** (compare, Lab Request) → E39 (Lab: marks on the rope)  
+  - Somebody shredded the note that came with it. Put it back together (mini game)  
   - What cut rope 4? Dr. Holm's trick saw ("Far too many teeth. And it's rubber.") / Cheese knife ("Smooth cut. The cheese is innocent.") / **Gold ribbon scissors** ✔ ("Two blades, meeting in the middle.")  
 
 

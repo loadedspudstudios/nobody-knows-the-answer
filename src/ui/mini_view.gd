@@ -54,6 +54,7 @@ func _process(_delta: float) -> void:
 		_note.add_theme_color_override("font_color", RetroScreen.MUTED)
 	_locked = left > 0.0
 	_go.disabled = _locked or _canvas.pick < 0
+	_canvas.shut = _locked
 
 
 func _build() -> void:
@@ -89,6 +90,10 @@ func _build() -> void:
 			_canvas = Match.new()
 		"mix":
 			_canvas = Mix.new()
+		"test":
+			_canvas = Rig.new()
+		"ripped":
+			_canvas = Ripped.new()
 	var key := "%s/%d" % [id, _v["try"]]
 	if not _kept.has(key):
 		_kept[key] = {}
@@ -97,13 +102,18 @@ func _build() -> void:
 	_canvas.level = int(_v["level"])
 	add_child(_canvas)
 	_canvas.lay_out()
-	_go = RetroScreen.button(_canvas.verb(), func() -> void:
-		if _canvas.pick >= 0 and _left() <= 0.0:
-			Sfx.play_ui(get_tree(), "click")
-			_games().request_answer.rpc_id(1, id, int(_v["try"]), _canvas.pick), top, true)
+	_go = RetroScreen.button(_canvas.verb(), _send, top, true)
+	_go.visible = _canvas.verb() != ""  # the machine has buttons of its own
+	_canvas.let_go.connect(_send)
 	_go.custom_minimum_size = Vector2(230, 46)
 	_go.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_locked = true
+
+
+func _send() -> void:
+	if _canvas.pick >= 0 and _left() <= 0.0:
+		Sfx.play_ui(get_tree(), "click")
+		_games().request_answer.rpc_id(1, id, int(_v["try"]), _canvas.pick)
 
 
 ## Forget everything (a new case).
@@ -111,10 +121,12 @@ static func forget() -> void:
 	_kept = {}
 
 
-# --- the three tables ----------------------------------------------------------------------
+# --- the tables ----------------------------------------------------------------------
 
 class Table:
 	extends Control
+	signal let_go  # answer without the button at the top
+	var shut: bool = false  # after a wrong answer
 	var seen: Dictionary = {}
 	var kept: Dictionary = {}
 	var level: int = 0
@@ -419,3 +431,148 @@ class Mix:
 		MiniArt.flask(self, Rect2(548, 70, 190, 262), str(seen["page"]), _order.size() / float(spots.size()), mix)
 		draw_string(Fonts.bold(), Vector2(530, 44), str(seen["page"]), HORIZONTAL_ALIGNMENT_CENTER, 226, 26, Color.WHITE)
 		draw_string(Fonts.bold(), Vector2(20, 44), "CLICK A BOTTLE TO POUR IT", HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Color.WHITE)
+
+
+## F5: a dish with something odd in it, and a machine. Hold a button down and let go at the right number.
+class Rig:
+	extends Table
+	const TURN_S: float = 5.0  # how long the dish stays the way it is, in Brutal
+	var _down: int = -1
+	var _since: int = 0
+	var _t: float = 0.0
+	var _shown: int = 0
+
+	func lay_out() -> void:
+		custom_minimum_size = Vector2(WIDE, 378)
+		for i: int in 3:
+			spots.append(Rect2(Vector2(414 + i * 114.0, 236), Vector2(100, 100)))
+
+	func lamp() -> int:
+		return int(_t / TURN_S) % 2 if seen["changes"] else 1
+
+	func held() -> int:
+		return mini(int((Time.get_ticks_msec() - _since) / 1000.0), TestGame.TICKS - 1) if seen["holds"] else 0
+
+	func _process(delta: float) -> void:
+		_t += delta
+		if _down >= 0 and held() != _shown:
+			_shown = held()
+			Sfx.play_ui(get_tree(), "click", -8.0, 1.0 + _shown * 0.08)
+		queue_redraw()
+
+	func press(i: int) -> void:
+		_down = i
+		_shown = 0
+		_since = Time.get_ticks_msec()
+		Sfx.play_ui(get_tree(), "click", -6.0)
+
+	func usable(_i: int) -> bool:
+		return not shut
+
+	func _gui_input(ev: InputEvent) -> void:
+		super(ev)
+		var b := ev as InputEventMouseButton
+		if b and not b.pressed and b.button_index == MOUSE_BUTTON_LEFT and _down >= 0:
+			pick = TestGame.number_of(str(seen["buttons"][_down]), held())
+			_down = -1
+			let_go.emit()
+
+	func _draw() -> void:
+		Look.slab(Color(0.80, 0.84, 0.86), 3, 12, 0, 0, 3).draw(get_canvas_item(), Rect2(Vector2.ZERO, size))
+		var d: Dictionary = seen["dish"][lamp()]
+		MiniArt.dish(self, Vector2(196, 208), 150, int(d["color"]), int(d["skin"]), _t)
+		var tag := Rect2(56, 316, 280, 42)
+		draw_style_box(RetroScreen.box(Look.PAPER, Look.INK, 3, 5), tag)
+		draw_string(Fonts.bold(), tag.position + Vector2(0, 29), "SMELLS OF: %s" % TestGame.SMELLS[int(d["smell"])], HORIZONTAL_ALIGNMENT_CENTER, tag.size.x, 23, Look.INK)
+		# the machine
+		Look.slab(Color(0.46, 0.55, 0.62), 4, 16, 0, 0, 4).draw(get_canvas_item(), Rect2(396, 20, 364, 338))
+		draw_string(Fonts.bold(), Vector2(396, 60), str(seen["page"]), HORIZONTAL_ALIGNMENT_CENTER, 364, 30, Color.WHITE)
+		var screen := Rect2(424, 80, 214, 130)
+		draw_style_box(RetroScreen.box(Color(0.10, 0.16, 0.12), Look.INK, 4, 8), screen)
+		var glow := Color(0.70, 1.0, 0.75)
+		if _down >= 0 and seen["holds"]:
+			draw_string(Fonts.bold(), screen.position + Vector2(0, 100), str(_shown), HORIZONTAL_ALIGNMENT_CENTER, screen.size.x, 100, glow)
+		else:
+			var words: Array = ["COOLING", "DOWN"] if shut else (["HOLD A", "BUTTON"] if seen["holds"] else ["PRESS A", "BUTTON"])
+			for i: int in 2:
+				draw_string(Fonts.bold(), screen.position + Vector2(0, 56 + i * 40), words[i], HORIZONTAL_ALIGNMENT_CENTER, screen.size.x, 34, glow)
+		var on := lamp() == 1
+		var at := Vector2(698, 130)
+		if seen["changes"]:
+			if on:
+				draw_circle(at, 44, Color(1.0, 0.90, 0.45, 0.35))
+			draw_circle(at, 30, Look.INK)
+			draw_circle(at, 26, Color(1.0, 0.86, 0.35) if on else Color(0.30, 0.33, 0.36))
+			draw_string(Fonts.bold(), at + Vector2(-50, 66), "LAMP %s" % ("ON" if on else "OFF"), HORIZONTAL_ALIGNMENT_CENTER, 100, 20, Color.WHITE)
+		for i: int in 3:
+			var r := spots[i]
+			if i == _down:
+				r.position.y += 7
+			Look.slab(Look.RED if not shut else Color(0.55, 0.50, 0.50), 4, 14, 0, 0, 2 if i == _down else 7).draw(get_canvas_item(), r)
+			draw_string(Fonts.bold(), r.position + Vector2(0, 60), str(seen["buttons"][i]), HORIZONTAL_ALIGNMENT_CENTER, r.size.x, 28, Color.WHITE)
+			if i == _over and _down < 0 and not shut:
+				RetroScreen.box(Color.TRANSPARENT, Look.LIT, 4, 14).draw(get_canvas_item(), r.grow(5))
+
+
+## F6: pieces on the table. Click them in reading order, turn the ones that lie upside down.
+class Ripped:
+	extends Table
+	var _order: Array = []
+	var _turned: Array = []
+
+	func verb() -> String:
+		return "Tape it"
+
+	func lay_out() -> void:
+		custom_minimum_size = Vector2(WIDE, 378)
+		var n := (seen["pieces"] as Array).size()
+		var across := mini(n, 8) if n > 8 else 4
+		var rows := ceili(n / float(across))
+		var big := Vector2((WIDE - 20.0) / across - 10.0, 156.0 if rows == 2 else 250.0)
+		for i: int in n:
+			spots.append(Rect2(Vector2(15 + (i % across) * (big.x + 10.0), (46.0 if rows == 2 else 72.0) + (i / across) * (big.y + 10.0)), big))
+		_order = kept.get_or_add("order", [])
+		_turned = kept.get_or_add("turned", (seen["pieces"] as Array).map(func(p: Dictionary) -> bool: return p["turned"]))
+		_count()
+
+	func press(i: int) -> void:
+		if i in _order:
+			_order.resize(_order.find(i))  # peel it off again, down to that one
+		elif _order.size() < int(seen["need"]):
+			_order.append(i)
+		Sfx.play_ui(get_tree(), "paper", -6.0)
+		_count()
+
+	func turn(i: int) -> void:
+		_turned[i] = not _turned[i]
+		Sfx.play_ui(get_tree(), "paper", -10.0, 1.2)
+		queue_redraw()
+
+	func _gui_input(ev: InputEvent) -> void:
+		super(ev)
+		var b := ev as InputEventMouseButton
+		if b and b.pressed and b.button_index == MOUSE_BUTTON_RIGHT and _at(b.position) >= 0:
+			turn(_at(b.position))
+
+	func _count() -> void:
+		pick = RippedGame.number_of(_order, spots.size()) if _order.size() == int(seen["need"]) else -1
+
+	func _draw() -> void:
+		Look.slab(MiniArt.WOOD, 3, 12, 0, 0, 3).draw(get_canvas_item(), Rect2(Vector2.ZERO, size))
+		var n := (seen["pieces"] as Array).size()
+		var words := "%s: CLICK THE PIECES IN ORDER. RIGHT-CLICK TURNS ONE." % seen["page"]
+		draw_string(Fonts.bold(), Vector2(18, 32), words, HORIZONTAL_ALIGNMENT_LEFT, -1, 21, Color.WHITE)
+		draw_string(Fonts.bold(), Vector2(size.x - 118, 32), "%d of %d" % [_order.size(), seen["need"]], HORIZONTAL_ALIGNMENT_RIGHT, 100, 21, Look.GOLD)
+		for i: int in n:
+			var c := spots[i].get_center()
+			draw_set_transform(c, PI if _turned[i] else 0.0)
+			MiniArt.ripped(self, Rect2(-spots[i].size / 2, spots[i].size), str(seen["page"]), seen["pieces"][i])
+			draw_set_transform(Vector2.ZERO)
+			var at := _order.find(i)
+			if at >= 0:
+				c.y += spots[i].size.y * 0.33
+				draw_circle(c, 18, Look.GOLD)
+				draw_arc(c, 18, 0, TAU, 28, Look.INK, 3.0, true)
+				draw_string(Fonts.bold(), c + Vector2(-20, 8), str(at + 1), HORIZONTAL_ALIGNMENT_CENTER, 40, 22, Look.INK)
+			if i == _over:
+				RetroScreen.box(Color.TRANSPARENT, Look.LIT, 4, 10).draw(get_canvas_item(), spots[i].grow(3))

@@ -145,6 +145,7 @@ Auntie Mo's Mystery Sauce has been a secret for forty years. This morning at the
   - Whose print is it? Bruno Falk ("Look at the middle. It turns the wrong way.") / Tilly Rooke ("The ridges don't meet.") / **Jasper Quill** ✔ ("Ridge for ridge. It's a match.")  
 
 - **[J2] A little brass tube** (compare, Lab Request) → E39 (Lab: casing from the office)  
+  - Somebody shredded the note that came with it. Put it back together (mini game)  
   - It was on the office floor. What fired it? **BigBun party popper** ✔ ("A star-shaped pin. It's a party popper.") / Bruno's mustard gun ("Round pin. And it would smell of mustard.") / Starting pistol ("Square pin. Nobody was racing.")  
 
 

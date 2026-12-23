@@ -147,6 +147,7 @@ Eccentric shipping millionaire Reginald Vanderhoff vanished from his own 70th bi
   - Whose print is it? **Percy Vanderhoff** ✔ ("Ridge for ridge. It's a match.") / Cassandra Vanderhoff ("The ridges don't meet.") / Mr. Higgins ("Not even close. Different hand.")  
 
 - **[J2] Threads on the boathouse latch** (compare, Lab Request) → E40 (Lab: threads on the latch)  
+  - Somebody shredded the note that came with it. Put it back together (mini game)  
   - Whose clothes got caught? **Percy's sweater** ✔ ("Same knit, same pink. Cashmere.") / Higgins's tailcoat ("Too dark, and far too well ironed.") / Cassandra's gown ("No sparkle. Cassandra's gown leaves sparkle.")  
 
 

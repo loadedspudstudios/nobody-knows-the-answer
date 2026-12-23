@@ -811,6 +811,7 @@
       "title": "What's in the puddle?",
       "unlocks": "E39",
       "steps": [
+        { "type": "ripped", "prompt": "Somebody shredded the note that came with it.", "done": "Note taped up", "reply": "It says: do not shred this note." },
         {
           "type": "compare",
           "test": "blood",

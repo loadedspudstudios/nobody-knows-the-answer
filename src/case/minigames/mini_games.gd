@@ -13,7 +13,8 @@ signal manual_changed
 signal strikes_changed
 
 const KIND_OF: Dictionary = {"lift": "lift", "crossref": "fake", "faces": "faces", "labtest": "mix"}  # dig action -> mini game
-const STEP_KIND: Dictionary = {"compare": "match", "uv": "uv"}  # job step -> mini game
+const SECOND_LAB: Array[String] = ["D17", "D18"]  # the labtest a teammate asks for: Run the right test
+const STEP_KIND: Dictionary = {"compare": "match", "uv": "uv", "ripped": "ripped"}  # job step -> mini game
 const WRONG_LOCK_S: float = 8.0
 const MAX_STRIKES: int = 3
 const CLOCK_RATE: Array[float] = [1.0, 1.1, 1.2, 1.3]  # how fast the case clock runs after each strike
@@ -76,7 +77,7 @@ func host_begin(case_data: Dictionary) -> void:
 	var kinds: Array = []
 	for g: Dictionary in case_data["digs"]:
 		if KIND_OF.has(g["action"]):
-			var kind: String = KIND_OF[g["action"]]
+			var kind: String = "test" if g["action"] == "labtest" and g["id"] in SECOND_LAB else KIND_OF[g["action"]]
 			if not kind in kinds:
 				kinds.append(kind)
 			_games[g["id"]] = {"kind": kind, "role": g["role"], "tool": g["tool"], "title": g["title"], "try": 0, "lock_ms": 0, "last": "", "done": false}
@@ -88,7 +89,7 @@ func host_begin(case_data: Dictionary) -> void:
 				if not kind in kinds:
 					kinds.append(kind)
 				_games["%s/%d" % [j["id"], i]] = {"kind": kind, "role": j["role"], "tool": j["tool"], "title": j["title"], "try": 0, "lock_ms": 0, "last": "", "done": false,
-					"job": j["id"], "step": i, "test": str(s.get("test", "")), "at": (s["options"] as Array).map(func(o: Dictionary) -> Array: return o.get("at", []))}
+					"job": j["id"], "step": i, "test": str(s.get("test", "")), "at": (s.get("options", []) as Array).map(func(o: Dictionary) -> Array: return o.get("at", []))}
 	host_deal(levels_for(kinds, int(case_data["difficulty"]), _rng("levels")))
 	_c_strikes.rpc(0, "")
 
@@ -159,7 +160,7 @@ func host_answer(peer: int, id: String, attempt: int, index: int) -> bool:
 		return false
 	var game := MiniGame.of(g["kind"])
 	var half: Dictionary = g["half"]
-	if g["done"] or attempt != int(g["try"]) or Time.get_ticks_msec() < int(g["lock_ms"]) or index < 0 or index >= game.things_in(half["seen"]).size():
+	if g["done"] or attempt != int(g["try"]) or Time.get_ticks_msec() < int(g["lock_ms"]) or index < 0 or index >= game.count(half["seen"]):
 		return false
 	Activity.note(self, peer, "dig")
 	if index == int(half["answer"]):

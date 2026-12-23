@@ -209,6 +209,7 @@
       ] }
     ] },
     { "id": "J2", "kind": "compare", "role": "forensic", "tool": "lab_request", "title": "Footprint by the podium", "unlocks": "E38", "steps": [
+      { "type": "ripped", "prompt": "Somebody shredded the note that came with it.", "done": "Note taped up", "reply": "It says: do not shred this note." },
       { "type": "compare", "test": "shoe", "prompt": "Which shoe left this in the mud?", "answer": 2, "options": [
         { "label": "Gordon's work boots", "look": [0, 1, 2], "reply": "Those are bars. This is all dots." },
         { "label": "Wendy's patrol boots", "look": [3, 1, 1], "reply": "Diamonds. Close, but no pumpkin." },

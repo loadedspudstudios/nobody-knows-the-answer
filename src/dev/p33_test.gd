@@ -4,7 +4,7 @@ extends Node
 ## speeds the clock up, and two players really can solve one by telling each other what they see. --p33_shots takes the
 ## pictures. This node exists on every peer, so the clients can talk to whoever is the Lead.
 
-const KINDS: Array[String] = ["lift", "fake", "faces", "match", "uv", "mix"]
+const KINDS: Array[String] = ["lift", "fake", "faces", "match", "uv", "mix", "test", "ripped"]
 const SEEDS: int = 120  # per kind and level
 
 var _told: Dictionary = {}  # "dig/try" -> the index the Lead said
@@ -239,7 +239,13 @@ func play(mine: Array) -> Dictionary:
 		out["p33_the_lead_has_no_evidence"] = mg.games.is_empty()
 		return out
 	var solved := true
-	for g: Dictionary in mg.games.filter(func(x: Dictionary) -> bool: return x["tool"] != "evidence_exam" and not x["done"]):  # the exam table is a walk away
+	var tried: Array = []
+	while true:  # solving one can open the next
+		var todo := mg.games.filter(func(x: Dictionary) -> bool: return x["tool"] != "evidence_exam" and not x["done"] and not x["id"] in tried)  # the exam table is a walk away
+		if todo.is_empty():
+			break
+		var g: Dictionary = todo[0]
+		tried.append(g["id"])
 		var key := "%s/%d" % [g["id"], g["try"]]
 		_i_see.rpc_id(_lead(), g["id"], g["try"], g["kind"], g["seen"])
 		var t := 0.0
@@ -275,7 +281,7 @@ func shots(prefix: String, snap: Callable) -> void:
 	var exam := _scene().get_node("ExamUI") as ExamUI
 	var only: PackedStringArray = OS.get_environment("KINDS").split(",", false)
 	for level: int in 3:
-		mg.host_deal({"lift": level, "fake": level, "faces": level, "match": level, "uv": level, "mix": level})
+		mg.host_deal({"lift": level, "fake": level, "faces": level, "match": level, "uv": level, "mix": level, "test": level, "ripped": level})
 		for kind: String in KINDS:
 			if not only.is_empty() and not kind in only:
 				continue
@@ -292,12 +298,18 @@ func shots(prefix: String, snap: Callable) -> void:
 					await snap.call("%s_uv_%d_%d.png" % [prefix, level, i])
 				exam.close()
 				continue
+			if kind in ["ripped", "match"]:
+				(_scene().get_node("Casework") as Casework)._st["J2"]["step"] = int(kind == "match")
+				mg.host_sync_to(1)
+				(_scene().get_node("Casework") as Casework).host_sync_to(1)
 			var id := _of_kind(kind)
+			if not mg.is_on(id):  # a teammate usually asks for this one
+				_inv()._open_dig(_inv()._digs_by_id[id])
 			var g := mg.mine(id)
 			station.call("open", g["role"])
 			station.call("_show_tool", g["tool"], id.get_slice("/", 0))
 			await _wait(0.4)
-			if kind in ["match", "mix"]:
+			if kind in ["match", "mix", "ripped"]:
 				for c: Node in station.find_children("*", "Control", true, false):
 					if c is MiniView.Table:
 						(c as MiniView.Table).press(0)

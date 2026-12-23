@@ -144,6 +144,7 @@ Mittens, an orange tabby of considerable size and zero loyalty, has vanished fro
   - Whose print is it? Kevin Pham ("Look at the middle. It turns the wrong way.") / Dennis Trout ("The ridges don't meet.") / **Barb Kowalski** ✔ ("Ridge for ridge. It's a match.")  
 
 - **[J2] The half-licked lollipop** (compare, Lab Request) → E40 (Lab: lollipop from the hedge)  
+  - Somebody shredded the note that came with it. Put it back together (mini game)  
   - Who licked it? **Kevin Pham** ✔ ("Every band. He's nine and he left it in the hedge.") / Dennis Trout ("Two bands off. Dennis thinks sugar is a violation.") / Mittens ("That's a cat. Cats don't lick strawberry.")  
 
 

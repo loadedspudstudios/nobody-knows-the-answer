@@ -1,6 +1,6 @@
 # Role mini games and the Lead's manual
 
-Approved by Josh 2026-12-23. The tasks are Phase 33 in `03_Development_Phases.md`. Step 1 is built: the manual (L1), strikes, Lift the print (F1), Find the fake (I1) and Follow the details (D6). Step 2 so far: Match the pattern (F2), UV lamp search (F3) and Mix the chemicals (F4). Where this file and an older doc differ, this one wins.
+Approved by Josh 2026-12-23. The tasks are Phase 33 in `03_Development_Phases.md`. Step 1 is built: the manual (L1), strikes, Lift the print (F1), Find the fake (I1) and Follow the details (D6). Step 2 so far: Match the pattern (F2), UV lamp search (F3), Mix the chemicals (F4), Run the right test (F5) and Put it back together (F6). Where this file and an older doc differ, this one wins.
 
 The Lead holds the case manual. The other roles have the evidence in front of them, but not the rules for solving it. They describe what they see, the Lead finds the right page and talks them through it, and a right answer earns the clue. The models are Keep Talking and Nobody Explodes (one player sees the bomb, the others read the manual) and Don't Panic! It is Just Turbulence (a pilot in a failing cockpit, guided by a controller with a cryptic manual).
 
@@ -60,8 +60,8 @@ Every object that goes on the corkboard carries a big WHO, HOW or WHY label and 
 | F2 | Match the pattern | In the game | A sample and a tray of prints, shoes or fibres | What to count or compare first | Whole sample, 2 very different choices | Part missing, 3 choices | Half a sample, turned the wrong way, 3 near twins |
 | F3 | UV lamp search | In the game | Glowing marks as the object turns under the lamp | What each glow means. "Green and round is milk. Of the others, photograph the one that fades, unless it rained that night." | 3 marks, 2 rules | 4 marks, 3 rules | 6 similar marks, 3 rules, the lamp flickers |
 | F4 | Mix the chemicals | In the game | Bottles with odd symbols and no names. The mix turns a colour that names what was on the sample (paint, poison, pie) | The pouring order. "If the case number is even, pour the moon before the fish." | 2 bottles, 1 rule | 3 bottles, 2 rules | 5 bottles with lookalike symbols, rules that cancel each other |
-| F5 | Run the right test | Rework of "Pick the right test" | A sample that fizzes, smells or changes colour, and a machine with 3 buttons | A yes-or-no chart that ends at one button and how long to hold it | 1 question, then press | 3 questions, then hold and let go in time | 5 questions, and the sample changes while you talk |
-| F6 | Put it back together | New | Something ripped or shredded: a letter, a receipt, clothing with a logo or name. Pieces match along their edges and carry a mark near the rip | Which marks belong side by side. "A star always touches a square. If there are two squares, use the one with the logo." | 4 big pieces | 8 pieces, some upside down | 14 pieces, 1 missing, scraps from another note mixed in |
+| F5 | Run the right test | In the game | A sample that fizzes, smells or changes colour, and a machine with 3 buttons | A yes-or-no chart that ends at one button and how long to hold it | 1 question, then press | 3 questions, then hold and let go in time | 5 questions, and the sample changes while you talk |
+| F6 | Put it back together | In the game | Something ripped or shredded: a letter, a receipt, clothing with a logo or name. Pieces match along their edges and carry a mark near the rip | Which marks belong side by side. "A star always touches a square. If there are two squares, use the one with the logo." | 4 big pieces | 8 pieces, some upside down | 14 pieces, 1 missing, scraps from another note mixed in |
 
 ### Intelligence Analyst
 

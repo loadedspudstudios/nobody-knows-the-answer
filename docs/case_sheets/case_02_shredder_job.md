@@ -145,6 +145,7 @@ Papyrus & Sons Paper Co. is $48,000 short ahead of Friday's audit. Last night so
   - Whose print is it? Linda Crane ("Look at the middle. It turns the wrong way.") / Theo Marsh ("The ridges don't meet.") / **Doug Pruitt** ✔ ("Ridge for ridge. It's a match.")  
 
 - **[J2] Scratches on the payroll cabinet** (compare, Lab Request) → E39 (Lab: scratches on the cabinet)  
+  - Somebody shredded the note that came with it. Put it back together (mini game)  
   - What opened this drawer? Linda's calculator holster ("Too close together. It's innocent, and so is the holster.") / **Grill tongs, deluxe** ✔ ("Two teeth, a gap, two teeth. Tongs.") / Theo's lucky dice ("Even gaps. These scratches limp.")  
 
 

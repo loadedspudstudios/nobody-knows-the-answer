@@ -207,6 +207,7 @@
       ] }
     ] },
     { "id": "J2", "kind": "compare", "role": "forensic", "tool": "lab_request", "title": "Thread on the side gate", "unlocks": "E38", "steps": [
+      { "type": "ripped", "prompt": "Somebody shredded the note that came with it.", "done": "Note taped up", "reply": "It says: do not shred this note." },
       { "type": "compare", "test": "fabric", "prompt": "Whose clothes got caught?", "answer": 2, "options": [
         { "label": "Nina's uniform", "look": [2, 2, 4], "reply": "Checks. This thread has stripes." },
         { "label": "Dolly's scarf", "look": [0, 3, 6], "reply": "Too fluffy, and far too fashionable." },

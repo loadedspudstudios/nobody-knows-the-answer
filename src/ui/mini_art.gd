@@ -52,7 +52,8 @@ static func pic(on: CanvasItem, r: Rect2, what: Array) -> void:
 			var n := what.size() - 1
 			var wide := minf(r.size.x / n, r.size.y * 1.25)
 			for i: int in n:
-				symbol(on, Vector2(r.position.x + wide * (i + 0.5), c.y), minf(wide, r.size.y) * 0.44, str(what[i + 1]))
+				if str(what[i + 1]) != "":  # room between two pairs
+					symbol(on, Vector2(r.position.x + wide * (i + 0.5), c.y), minf(wide, r.size.y) * 0.44, str(what[i + 1]))
 		_:  # part of a face
 			var f := {"hat": "none", "glasses": "none", "beard": "none", "hair": "short", "top": "plain", "tall": true, "look": 1}
 			if str(what[0]) == "hat":
@@ -402,6 +403,62 @@ static func symbol(on: CanvasItem, c: Vector2, r: float, what: String) -> void:
 					on.draw_line(c + Vector2(r * x, 0), c + Vector2(r * x, r * 0.36), INK, w, true)
 			else:
 				on.draw_colored_polygon(_oval(top, r * 0.48, r * 0.32), INK)
+
+
+const SKIN: Array[Color] = [Color(0.93, 0.55, 0.70), Color(0.95, 0.82, 0.35), Color(0.42, 0.68, 0.90)]  # TestGame.COLORS
+
+
+## A dish with something in it. `t`: seconds, for the bubbles and the smoke. `skin`: 0 still, 1 bubbles, 2 smoke.
+static func dish(on: CanvasItem, c: Vector2, r: float, color: int, skin: int, t: float) -> void:
+	on.draw_colored_polygon(_oval(c + Vector2(0, r * 0.10), r * 1.06, r * 0.52), INK)
+	on.draw_colored_polygon(_oval(c, r, r * 0.46), Color(0.90, 0.95, 0.97))
+	on.draw_colored_polygon(_oval(c, r * 0.80, r * 0.33), SKIN[color].darkened(0.25))
+	on.draw_colored_polygon(_oval(c + Vector2(0, -r * 0.04), r * 0.76, r * 0.29), SKIN[color])
+	for i: int in 7 if skin > 0 else 0:
+		var at := fmod(t * 0.55 + i * 0.37, 1.0)
+		var x := sin(i * 2.4) * r * 0.55
+		if skin == 1:
+			var b := Vector2(c.x + x, c.y - r * 0.02 - at * r * 0.42)
+			on.draw_circle(b, r * (0.06 + 0.06 * at), SKIN[color].lightened(0.35))
+			on.draw_arc(b, r * (0.06 + 0.06 * at), 0, TAU, 18, INK, 2.0, true)
+		else:
+			on.draw_circle(Vector2(c.x + x * 0.7 + sin(t * 2.0 + i) * 6.0, c.y - at * r * 1.15), r * (0.09 + 0.15 * at), Color(0.35, 0.35, 0.38, 0.55 * (1.0 - at)))
+
+
+## One piece of something that went through the shredder, the right way up. Every rip looks the same on purpose.
+static func ripped(on: CanvasItem, r: Rect2, thing: String, p: Dictionary) -> void:
+	var base: Color = {"LETTER": Look.PAPER, "RECEIPT": Color(0.95, 0.96, 0.97), "T-SHIRT": Color(0.66, 0.82, 0.86)}[thing]
+	var pts := PackedVector2Array()
+	var teeth := 7
+	for i: int in teeth + 1:
+		pts.append(Vector2(r.position.x + (0.0 if i % 2 == 0 else 6.0), lerpf(r.position.y, r.end.y, i / float(teeth))))
+	for i: int in range(teeth, -1, -1):
+		pts.append(Vector2(r.end.x - (6.0 if i % 2 == 0 else 0.0), lerpf(r.position.y, r.end.y, i / float(teeth))))
+	on.draw_colored_polygon(pts, base)
+	var faint := base.darkened(0.16)
+	var inside := r.grow_individual(-8, -4, -8, -4)
+	match int(p["paper"]):
+		1:
+			for x: int in int(inside.size.x / 13.0):
+				on.draw_rect(Rect2(inside.position.x + x * 13.0, inside.position.y, 6, inside.size.y), faint)
+		2:
+			for y: int in int(inside.size.y / 13.0):
+				for x: int in int(inside.size.x / 13.0):
+					on.draw_circle(inside.position + Vector2(x * 13.0 + 7, y * 13.0 + 7), 2.8, faint)
+	if p["ring"]:
+		on.draw_arc(r.position + Vector2(r.size.x * 0.52, r.size.y * 0.76), minf(r.size.x, r.size.y) * 0.19, 0, TAU, 32, Color(0.45, 0.26, 0.12, 0.85), 5.0, true)
+	var size := int(clampf(r.size.x * 0.17, 15, 26))
+	for y: float in [0.26, 0.92]:  # says nothing, but shows which way is up
+		on.draw_string(Fonts.hand(), Vector2(r.position.x + 8, r.position.y + r.size.y * y), {"LETTER": "blah blah", "RECEIPT": "9.99 7.77", "T-SHIRT": "GO TEAM"}[thing], HORIZONTAL_ALIGNMENT_CENTER, r.size.x - 16, size, INK)
+	var s := minf(r.size.x * 0.20, r.size.y * 0.17)
+	symbol(on, Vector2(r.position.x + s + 8, r.position.y + r.size.y * 0.50), s, str(p["left"]))
+	symbol(on, Vector2(r.end.x - s - 8, r.position.y + r.size.y * 0.50), s, str(p["right"]))
+	if p["clip"]:
+		var c := Vector2(r.position.x + r.size.x * 0.5, r.position.y + 4)
+		on.draw_style_box(RetroScreen.box(Color.TRANSPARENT, INK, 3, 7), Rect2(c - Vector2(9, 12), Vector2(18, 38)))
+		on.draw_style_box(RetroScreen.box(Color.TRANSPARENT, Look.RED, 3, 5), Rect2(c - Vector2(5, 7), Vector2(10, 26)))
+	pts.append(pts[0])
+	on.draw_polyline(pts, INK, 3.0, true)
 
 
 ## A bottle off the shelf, its symbol on the label. `gone`: already poured.

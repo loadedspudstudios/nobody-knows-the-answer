@@ -353,16 +353,16 @@ func _run_host_loop() -> void:
 	d.request_continue()
 	_host_checks["results_to_lobby"] = await _await_state(Session.State.LOBBY, 5.0)
 	_host_checks["roles_cleared"] = d.roles.is_empty()
-	if _part == "case":
-		_send_loop_report.rpc()
-		await _collect_loop_reports()
-		return
 	_host_checks.merge(_p21.rules())
 	_host_checks.merge(_p31.rules())
 	_host_checks.merge(_p32.rules())
 	_host_checks.merge(_p33.rules())
 	_host_checks.merge(await _p31.gear())
 	_host_checks.merge(_p28.rules())
+	if _part == "case":
+		_send_loop_report.rpc()
+		await _collect_loop_reports()
+		return
 	_host_checks.merge(_p21.after_case(res))
 	_host_checks.merge(_p21.growth())
 	# P4-11: the board clears on return, then works as a doodle board in the lobby.
