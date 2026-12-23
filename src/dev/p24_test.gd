@@ -294,6 +294,7 @@ func shots(prefix: String, snap: Callable) -> void:
 		await _wait(0.1)
 	await _wait(0.8)
 	# every kind of page, side by side
+	inv._numbers = {}
 	var looks := ["E03", "E04", "E06", "E07", "E08", "E09", "E10", "E12", "E13", "E19", "E26", "E36"]
 	inv._compares_host["E08"] = {0: false}
 	var page := Image.create(6 * 330, 2 * 440, false, Image.FORMAT_RGBA8)
@@ -302,10 +303,7 @@ func shots(prefix: String, snap: Callable) -> void:
 		var data := inv._sheet_data(inv._by_id[looks[i]], false)
 		data["no"] = i + 1
 		data["label"]["by"] = "Josh"
-		inv.spawn_sheet(data, Vector3(-3.0 + i * 0.5, 1.2, 6.0), Vector3.ZERO)
-		var s := Sheet.find_last(get_tree())
-		await _wait(0.4)
-		var tex := _texture_of(s)
+		var tex: Texture2D = await SheetRenderer.render(_scene(), data)
 		if tex:
 			var img := tex.get_image()
 			if img.is_compressed():
@@ -315,7 +313,6 @@ func shots(prefix: String, snap: Callable) -> void:
 			img.resize(int(h * img.get_width() / img.get_height()), int(h), Image.INTERPOLATE_LANCZOS)
 			img.convert(Image.FORMAT_RGBA8)
 			page.blend_rect(img, Rect2i(Vector2i.ZERO, img.get_size()), Vector2i(i % 6 * 330 + 10, i / 6 * 440 + 10))
-		s.queue_free()
 	page.save_png(prefix + "_pages.png")
 	if OS.get_environment("PAGES") != "":
 		return
@@ -345,7 +342,7 @@ func shots(prefix: String, snap: Callable) -> void:
 		var data := inv._sheet_data(inv._by_id[eid], false)
 		data["no"] = inv._numbers.get_or_add(eid, inv._numbers.size() + 1)
 		return board._add_item(1, data, at)
-	for spot: Array in [["E03", -1.6, 0.5], ["E09", -0.6, 0.5], ["E08", 0.4, 0.5], ["E10", 1.4, 0.5], ["E33", -1.6, -0.55], ["E12", -0.6, -0.55], ["E36", 0.4, -0.55], ["E34", 1.4, -0.55]]:
+	for spot: Array in [["E03", -1.7, 0.55], ["E09", -0.8, 0.55], ["E08", 0.1, 0.55], ["E10", 1.0, 0.55], ["E33", -1.7, -0.3], ["E26", -0.8, -0.3], ["E36", 0.1, -0.3], ["E34", 1.0, -0.3]]:
 		put.call(spot[0], Vector2(spot[1], spot[2]))
 	var under: String = put.call("E06", Vector2(2.4, 0.0))
 	var over: String = put.call("E11", Vector2(2.4, 0.0))
@@ -355,7 +352,7 @@ func shots(prefix: String, snap: Callable) -> void:
 	await _wait(1.5)
 	var bui := _scene().get_node("BoardUI")
 	bui.call("open", board)
-	for view: Array in [["all", 0.3, 0.0, 2.7], ["near", 1.6, 0.1, 1.5]]:
+	for view: Array in [["all", 0.3, 0.1, 2.3], ["near", 2.0, 0.0, 1.3]]:
 		bui.set("_pan", Vector2(view[1], view[2]))
 		bui.set("_dist", view[3])
 		bui.call("_update_camera")
@@ -370,13 +367,3 @@ func shots(prefix: String, snap: Callable) -> void:
 			_look(n.to_global(Vector3(0.0, 0, 1.25)) * Vector3(1, 0, 1) + Vector3(0, 0.05, 0), n.global_position + Vector3(0, 0.85, 0))
 			await _wait(0.6)
 			await snap.call("%s_%s.png" % [prefix, desk])
-
-
-func _texture_of(s: Sheet) -> Texture2D:
-	for n: Node in s.find_children("*", "SubViewport", true, false):
-		return (n as SubViewport).get_texture()
-	for n: Node in s.find_children("*", "MeshInstance3D", true, false):
-		var m := (n as MeshInstance3D).material_override as BaseMaterial3D
-		if m and m.albedo_texture:
-			return m.albedo_texture
-	return null
