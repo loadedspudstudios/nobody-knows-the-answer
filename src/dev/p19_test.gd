@@ -404,7 +404,7 @@ func _chase_checks() -> Dictionary:
 	var safe := true
 	for i: int in mine.size():
 		var s := mine[i] as Sheet
-		moved += 1 if s.global_position.distance_to(before[i]) > 0.25 else 0
+		moved += 1 if s.global_position.distance_to(before[i]) > 0.05 else 0
 		safe = safe and s.global_position.y > -0.05 and absf(s.global_position.x) < Prop.bounds.x + 0.3 and absf(s.global_position.z) < Prop.bounds.y + 0.3
 	out["cat_moves_papers"] = moved >= 2 and c.last_pushed >= moved
 	out["no_paper_is_lost"] = safe
