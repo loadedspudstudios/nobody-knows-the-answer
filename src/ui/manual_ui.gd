@@ -26,11 +26,12 @@ const WORDS: Dictionary = {
 	"fits": ["They have photos. You have what the witness said, in their own words.", "What are the photos of?", "Rule them out one by one."],
 	"route": ["They have a map without a single time on it.", "How did they get there?", "Have them read out the streets."],
 	"nerves": ["You have the glass by the Interrogation door. They can't see a nervous suspect from where they sit.", "What did the suspect get to drink?", "Look at the glass first, then look it up here."],
+	"judge": ["This one is yours: the letter is in your Suspect Files. Only the team knows this judge.", "What is on the judge's head?", "It's on the last page of their case file [G]."],
 	"mix": ["They have bottles with symbols, and a flask.", "What shape is the flask?", "Order matters. So do eyebrows."],
 }
 const TAB: Array[Color] = [Color(0.93, 0.56, 0.42), Color(0.55, 0.75, 0.86), Color(0.95, 0.77, 0.36), Color(0.62, 0.78, 0.52), Color(0.80, 0.66, 0.86), Color(0.90, 0.68, 0.72), Color(0.72, 0.72, 0.70), Color(0.86, 0.72, 0.54)]
 
-const ROLE_CHIP: Dictionary = {Roles.FORENSIC: "Forensics", Roles.INTEL: "Intel", Roles.FIELD: "Field"}
+const ROLE_CHIP: Dictionary = {Roles.LEAD: "You", Roles.FORENSIC: "Forensics", Roles.INTEL: "Intel", Roles.FIELD: "Field"}
 
 var _book: Book
 var _chapter: int = 0
@@ -62,6 +63,9 @@ func _ready() -> void:
 				close()
 			else:
 				_fill())
+	_games().spoiled_changed.connect(func() -> void:
+		if _book.visible:
+			_fill())
 	Session.state_changed.connect(func(n: Session.State, _o: Session.State) -> void:
 		if n != Session.State.INVESTIGATION:
 			close())
@@ -176,9 +180,89 @@ func _fill() -> void:
 	PaperKit.line("[T] close", 19, _book, Vector2(LEFT.position.x, LEFT.end.y - 18), false, PaperKit.FAINT)
 	# right: the rules
 	var p: Dictionary = pages[_page]
-	y = RIGHT.position.y
+	var bad := _games().spoiled
+	if str(bad.get("kind", "")) != str(ch["kind"]):
+		_rules(_book, p)
+		return
+	match int(bad["way"]):
+		0:
+			_rules(_book, p)
+			var mess := Coffee.new()
+			mess.position = RIGHT.position - Vector2(14, 14)
+			mess.size = RIGHT.size + Vector2(28, 28)
+			mess.gone.connect(_mend)
+			_book.add_child(mess)
+		1:
+			_pieces(p)
+		_:
+			_strip(p, 0, 0, 2)
+			PaperKit.paragraph("Torn! The other half left on somebody's shoe. Shout until they bring it back.", 32, _book, Rect2(RIGHT.position + Vector2(20, 380), Vector2(RIGHT.size.x - 40, 160)), false, 20)
+
+
+func _mend() -> void:
+	_games().request_mended.rpc_id(1)
+
+
+## P33-15: the page fell out in three pieces. Click two to swap them.
+var _order: Array = []
+var _held: int = -1
+
+
+func _pieces(p: Dictionary) -> void:
+	if _order.is_empty():
+		_order = [[1, 2, 0], [2, 0, 1], [2, 1, 0]][randi_range(0, 2)]
+		_held = -1
+	for slot: int in 3:
+		_strip(p, _order[slot], slot, 3)
+		var b := Button.new()
+		b.flat = true
+		b.focus_mode = Control.FOCUS_NONE
+		b.position = RIGHT.position + Vector2(-8, slot * RIGHT.size.y / 3)
+		b.size = Vector2(RIGHT.size.x + 16, RIGHT.size.y / 3 - 8)
+		b.pressed.connect(_swap.bind(slot))
+		var ring := RetroScreen.box(Color.TRANSPARENT, Look.GOLD, 5, 6)
+		b.add_theme_stylebox_override("hover", ring)
+		b.add_theme_stylebox_override("normal", ring if slot == _held else StyleBoxEmpty.new())
+		_book.add_child(b)
+
+
+func _swap(slot: int) -> void:
+	Sfx.play_ui(get_tree(), "paper", -6.0, randf_range(0.95, 1.1))
+	if _held < 0 or _held == slot:
+		_held = slot if _held < 0 else -1
+	else:
+		var was: int = _order[slot]
+		_order[slot] = _order[_held]
+		_order[_held] = was
+		_held = -1
+		if _order == [0, 1, 2]:
+			_order = []
+			_mend()
+			return
+	_fill()
+
+
+## One piece of the rules, out of `of`, lying at `slot`.
+func _strip(p: Dictionary, piece: int, slot: int, of: int) -> void:
+	var tall := RIGHT.size.y / of
+	var paper := Panel.new()
+	paper.add_theme_stylebox_override("panel", Look.slab(Look.PAPER, 2, 2, 0, 0, 4))
+	paper.position = RIGHT.position + Vector2(-8, slot * tall)
+	paper.size = Vector2(RIGHT.size.x + 16, tall - 8)
+	paper.clip_contents = true
+	paper.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_book.add_child(paper)
+	var page := Control.new()
+	page.position = -RIGHT.position + Vector2(8, -piece * tall)
+	page.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	paper.add_child(page)
+	_rules(page, p)
+
+
+func _rules(on: Control, p: Dictionary) -> void:
+	var y := RIGHT.position.y
 	if str(p["tab"]) != "":
-		PaperKit.paragraph(str(p["tab"]), 36, _book, Rect2(RIGHT.position, Vector2(RIGHT.size.x, 48)), false, 24)
+		PaperKit.paragraph(str(p["tab"]), 36, on, Rect2(RIGHT.position, Vector2(RIGHT.size.x, 48)), false, 24)
 		y += 54
 	var heads := (p["steps"] as Array).filter(func(s: Dictionary) -> bool: return s["head"] != "").size()
 	var rows := 0
@@ -189,7 +273,7 @@ func _fill() -> void:
 	var n := 1
 	for s: Dictionary in p["steps"]:
 		if s["head"] != "":
-			PaperKit.paragraph("%d. %s" % [n, s["head"]] if heads > 1 else str(s["head"]), 25, _book, Rect2(RIGHT.position.x, y, RIGHT.size.x, 34), false, 18)
+			PaperKit.paragraph("%d. %s" % [n, s["head"]] if heads > 1 else str(s["head"]), 25, on, Rect2(RIGHT.position.x, y, RIGHT.size.x, 34), false, 18)
 			n += 1
 			y += 36
 		for r: Dictionary in s["rows"]:
@@ -200,7 +284,7 @@ func _fill() -> void:
 				line.position = Vector2(at, y + 2)
 				line.size = Vector2(RIGHT.size.x - 16, tall - 6)
 				line.mouse_filter = Control.MOUSE_FILTER_IGNORE
-				_book.add_child(line)
+				on.add_child(line)
 				y += tall
 				continue
 			if not (r["pic"] as Array).is_empty():
@@ -209,12 +293,12 @@ func _fill() -> void:
 				pic.position = Vector2(at, y + 2)
 				pic.size = Vector2(84, tall - 6)
 				pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
-				_book.add_child(pic)
-			var l := PaperKit.paragraph(str(r["text"]), 24, _book, Rect2(at + 96, y, RIGHT.size.x - 104, tall - 2), true, 15)
+				on.add_child(pic)
+			var l := PaperKit.paragraph(str(r["text"]), 24, on, Rect2(at + 96, y, RIGHT.size.x - 104, tall - 2), true, 15)
 			l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 			y += tall
 		y += 8
-	PaperKit.paragraph(str(p["foot"]), 21, _book, Rect2(RIGHT.position.x, RIGHT.end.y - 36, RIGHT.size.x, 36), false, 15).add_theme_color_override("font_color", PaperKit.STAMP_RED)
+	PaperKit.paragraph(str(p["foot"]), 21, on, Rect2(RIGHT.position.x, RIGHT.end.y - 36, RIGHT.size.x, 36), false, 15).add_theme_color_override("font_color", PaperKit.STAMP_RED)
 
 
 func _sticky(words: String, r: Rect2, color: Color, pt: int) -> Button:
@@ -315,6 +399,8 @@ class PageArt:
 				for i: int in 2:
 					draw_line(o + Vector2(0, i * u), o + Vector2(2 * u, i * u), Look.INK, u * 0.12)
 				draw_polyline(PackedVector2Array([o, o + Vector2(u, 0), o + Vector2(u, u), o + Vector2(2 * u, u)]), Look.RED, u * 0.10)
+			"judge":
+				MiniArt.judge(self, Rect2(size.x / 2 - 90, 0, 180, 215) if big else Rect2(size.x - 76, 5, 60, size.y - 12), which[0])
 			"nerves":
 				MiniArt.cup(self, Rect2(size.x / 2 - 90, 20, 180, 170) if big else Rect2(size.x - 84, 8, 70, size.y - 20), which[0])
 			"match":
@@ -342,3 +428,40 @@ class Book:
 			draw_rect(Rect2(570 + i * 2.4, 32, 2.4, 636), Color(0.45, 0.32, 0.22, 0.20 * (1.0 - i / 16.0)))
 		var ring := Vector2(486, 586)  # somebody put a mug down
 		draw_arc(ring, 44, 0.3, TAU - 0.2, 48, Color(0.45, 0.28, 0.14, 0.16), 7.0, true)
+
+
+## P33-15: coffee all over the page. Hold the button and wipe.
+class Coffee:
+	extends Control
+	signal gone
+	var _spots: Array = []  # [place, radius, seed, wipes left]
+
+	func _ready() -> void:
+		var rng := RandomNumberGenerator.new()
+		rng.seed = 5
+		for y: int in 7:
+			for x: int in 5:
+				_spots.append([Vector2((x + 0.5) * size.x / 5 + rng.randf_range(-14, 14), (y + 0.5) * size.y / 7 + rng.randf_range(-12, 12)), rng.randf_range(58, 72), rng.randi() % 1000, 2])
+
+	func _gui_input(ev: InputEvent) -> void:
+		var m := ev as InputEventMouseMotion
+		if m and m.button_mask & MOUSE_BUTTON_MASK_LEFT:
+			wipe(m.position)
+
+	func wipe(at: Vector2) -> void:
+		for s: Array in _spots:
+			if s[3] > 0 and (s[0] as Vector2).distance_to(at) < 62.0 and Time.get_ticks_msec() - int(s[4] if s.size() > 4 else 0) > 130:
+				s[3] = int(s[3]) - 1
+				if s.size() < 5:
+					s.append(0)
+				s[4] = Time.get_ticks_msec()
+		queue_redraw()
+		if not _spots.any(func(s: Array) -> bool: return s[3] > 0):
+			gone.emit()
+
+	func _draw() -> void:
+		for s: Array in _spots:
+			if s[3] > 0:
+				draw_colored_polygon(MiniArt._oval(s[0], s[1], s[1] * 0.86), Color(0.45, 0.27, 0.14, 1.0 if s[3] == 2 else 0.5))
+		if _spots.all(func(s: Array) -> bool: return s[3] == 2):
+			draw_string(Fonts.hand(), Vector2(0, size.y / 2), "Hold the mouse and wipe!", HORIZONTAL_ALIGNMENT_CENTER, size.x, 38, Color(1, 0.95, 0.85))

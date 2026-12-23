@@ -5,6 +5,7 @@ extends VBoxContainer
 
 const WIDE: float = 776.0
 const TELL: String = "Tell the Lead what you see. They have the manual."
+const ASK_THEM: String = "Somebody knows this judge. Look in your manual [T] for who to ask."
 
 ## What this player has already brushed off or turned down, so a page that is drawn again looks the way they left it.
 static var _kept: Dictionary = {}
@@ -50,7 +51,7 @@ func _process(_delta: float) -> void:
 		_note.text = "%s  %ds" % [_v["last"], ceili(left)]
 		_note.add_theme_color_override("font_color", Color(0.62, 0.20, 0.16))
 	elif _locked:
-		_note.text = TELL
+		_note.text = TELL if str(_v["kind"]) != "judge" else ASK_THEM
 		_note.add_theme_color_override("font_color", RetroScreen.MUTED)
 	_locked = left > 0.0
 	_go.disabled = _locked or _canvas.pick < 0
@@ -78,7 +79,7 @@ func _build() -> void:
 	words.add_theme_constant_override("separation", 0)
 	top.add_child(words)
 	UiKit.label(str(_v["title"]), 26, UiKit.INK, words)
-	_note = UiKit.label(TELL, 20, RetroScreen.MUTED, words)
+	_note = UiKit.label(TELL if str(_v["kind"]) != "judge" else ASK_THEM, 20, RetroScreen.MUTED, words)
 	match str(_v["kind"]):
 		"lift":
 			_canvas = Dirty.new()
@@ -112,6 +113,8 @@ func _build() -> void:
 			_canvas = Photos.new()
 		"route":
 			_canvas = Streets.new()
+		"judge":
+			_canvas = Court.new()
 	var key := "%s/%d" % [id, _v["try"]]
 	if not _kept.has(key):
 		_kept[key] = {}
@@ -1210,3 +1213,48 @@ class Streets:
 			Look.slab(Look.GREEN if i == int(seen["from"]) else Look.RED if i == int(seen["to"]) else Look.BLUE, 3, 6, 0, 0, 2).draw(get_canvas_item(), r)
 			draw_string(Fonts.bold(), r.position + Vector2(0, 22), tag, HORIZONTAL_ALIGNMENT_CENTER, wide, 19, Color.WHITE)
 		draw_string(Fonts.bold(), Vector2(14, 368), "They went %s." % str(seen["page"]).to_lower(), HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Look.INK)
+
+
+## L4: the judge, and a letter with a choice of three on every line.
+class Court:
+	extends Table
+
+	func verb() -> String:
+		return "Hand it over"
+
+	func lay_out() -> void:
+		custom_minimum_size = Vector2(WIDE, 378)
+		var n := int(seen["lines"])
+		if not kept.has("says"):
+			var none: Array = []
+			none.resize(n)
+			none.fill(-1)
+			kept["says"] = none
+		for i: int in n:
+			for k: int in 3:
+				spots.append(Rect2(Vector2(268 + k * 164.0, 189 - n * 52 + i * 104.0 + 32), Vector2(156, 58)))
+		_count()
+
+	func press(i: int) -> void:
+		kept["says"][i / 3] = i % 3
+		Sfx.play_ui(get_tree(), "click", -6.0)
+		_count()
+
+	func _count() -> void:
+		pick = -1 if -1 in (kept["says"] as Array) else JudgeGame.number_of(kept["says"])
+
+	func _draw() -> void:
+		Look.slab(MiniArt.WOOD, 3, 12, 0, 0, 3).draw(get_canvas_item(), Rect2(Vector2.ZERO, size))
+		MiniArt.judge(self, Rect2(14, 20, 226, 344), str(seen["page"]))
+		Look.slab(Look.CARD, 3, 4, 0, 0, 4).draw(get_canvas_item(), Rect2(252, 14, 512, 350))
+		for i: int in spots.size():
+			var r := spots[i]
+			if i % 3 == 0:
+				draw_string(Fonts.hand(), r.position + Vector2(2, -8), "Line %d" % (i / 3 + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 24, PaperKit.PENCIL)
+			var on: bool = kept["says"][i / 3] == i % 3
+			Look.slab(Look.GOLD if on else Look.LIT if i == _over and not shut else Color.WHITE, 3, 8, 0, 0, 2).draw(get_canvas_item(), r)
+			var words: String = JudgeGame.LINES[i / 3][i % 3]
+			var pt := 21
+			while Fonts.bold().get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, pt).x > r.size.x - 14 and pt > 12:
+				pt -= 1
+			draw_string(Fonts.bold(), r.position + Vector2(0, r.size.y / 2 + pt * 0.36), words, HORIZONTAL_ALIGNMENT_CENTER, r.size.x, pt, Look.INK)

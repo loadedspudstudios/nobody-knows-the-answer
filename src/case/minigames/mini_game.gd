@@ -59,6 +59,8 @@ static func of(kind: String) -> MiniGame:
 			return FitsGame.new()
 		"route":
 			return RouteGame.new()
+		"judge":
+			return JudgeGame.new()
 		"nerves":
 			return NervesGame.new()
 	return null
@@ -75,6 +77,11 @@ func praise() -> String:
 
 func blunder() -> String:
 	return ""
+
+
+## How much longer than usual a wrong answer takes to get over.
+func patience(_level: int) -> float:
+	return 1.0
 
 
 func pages(_level: int, _rng: RandomNumberGenerator) -> Array:

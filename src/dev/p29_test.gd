@@ -45,7 +45,7 @@ func run() -> Dictionary:
 	var p := _me()
 	p.input_enabled = true
 	_key("case_file")
-	var opened := file.visible and file.page_count() == 3 and not p.input_enabled
+	var opened := file.visible and file.page_count() == (3 if MiniGames.of(self).gossip.is_empty() else 4) and not p.input_enabled
 	file.flip(1)
 	await _wait(CaseFile.FLIP_S + 0.15)
 	out["p29_case_file_turns_pages"] = opened and file.page == 1
