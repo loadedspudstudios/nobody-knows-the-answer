@@ -261,7 +261,7 @@
         { "label": "Kev's Pet Finders", "icon": "post", "reply": "One post is waiting to go out." },
         { "label": "HOA Fans", "icon": "post", "reply": "One member. It's Dennis." }
       ] },
-      { "type": "pick", "head": "POST", "prompt": "Which post is odd?", "answer": 2, "options": [
+      { "type": "message", "head": "POST", "prompt": "Which post is odd?", "answer": 2, "options": [
         { "label": "'100% success rate'", "icon": "post", "reply": "Three pets. All on his paper route." },
         { "label": "'I found a parrot'", "icon": "post", "reply": "The parrot looks annoyed." },
         { "label": "'WE FOUND HER!'", "icon": "post", "reply": "It was written before she was lost." }

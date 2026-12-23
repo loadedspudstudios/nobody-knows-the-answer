@@ -259,7 +259,7 @@
         { "label": "Uncle Reggie", "icon": "text", "reply": "Last text: a clam emoji." },
         { "label": "Yacht Bros", "icon": "text", "reply": "It's all sunsets." }
       ] },
-      { "type": "pick", "head": "MESSAGE", "prompt": "Which text matters?", "answer": 1, "options": [
+      { "type": "message", "head": "MESSAGE", "prompt": "Which text matters?", "answer": 1, "options": [
         { "label": "'we know where u sleep'", "icon": "text", "reply": "They say that to everybody." },
         { "label": "'u will have it tonight'", "icon": "text", "reply": "Sent during the party." },
         { "label": "'nice sweater'", "icon": "text", "reply": "It is a nice sweater." }

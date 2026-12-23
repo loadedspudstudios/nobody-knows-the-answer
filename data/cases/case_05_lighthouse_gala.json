@@ -261,7 +261,7 @@
         { "label": "Shrimp guy", "icon": "text", "reply": "'How many shrimp is too many?'" },
         { "label": "Waxworks Direct", "icon": "text", "reply": "Very busy tonight." }
       ] },
-      { "type": "pick", "head": "MESSAGE", "prompt": "Which text matters?", "answer": 0, "options": [
+      { "type": "message", "head": "MESSAGE", "prompt": "Which text matters?", "answer": 0, "options": [
         { "label": "'by the Compass, 21:38'", "icon": "text", "reply": "A very exact time for a wax figure." },
         { "label": "'make me taller'", "icon": "text", "reply": "They did." },
         { "label": "'does it melt?'", "icon": "text", "reply": "Only near candles." }

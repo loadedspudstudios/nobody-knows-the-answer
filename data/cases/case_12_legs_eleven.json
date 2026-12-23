@@ -943,7 +943,7 @@
           ]
         },
         {
-          "type": "pick",
+          "type": "message",
           "head": "CALL",
           "prompt": "Which one is odd?",
           "answer": 1,

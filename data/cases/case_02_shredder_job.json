@@ -258,7 +258,7 @@
         { "label": "Dice Friends", "icon": "post", "reply": "Theo. Theo. Theo again." },
         { "label": "GrillTalk forum", "icon": "post", "reply": "Somebody new and very excited." }
       ] },
-      { "type": "pick", "head": "POST", "prompt": "Which post is odd?", "answer": 0, "options": [
+      { "type": "message", "head": "POST", "prompt": "Which post is odd?", "answer": 0, "options": [
         { "label": "'Is it a crime if he's a dog?'", "icon": "post", "reply": "Posted from the office. Green pen in the photo." },
         { "label": "'Best tongs?'", "icon": "post", "reply": "Three hundred replies. All angry." },
         { "label": "'Onions: yes or no'", "icon": "post", "reply": "Yes." }

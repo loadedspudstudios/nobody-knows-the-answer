@@ -599,6 +599,10 @@ func request_dig(dig_id: String, index: int) -> void:
 ## P33: a mini game was won, or ended with a result that proves nothing (false if this dig has none of those).
 func host_game_over(dig_id: String, won: bool) -> bool:
 	var g: Dictionary = _digs_by_id[dig_id]
+	if won and g["action"] == "phone":  # the line is open: hear them all
+		for i: int in (g["options"] as Array).size():
+			_dig(0, g, i)
+		return true
 	for i: int in (g["options"] as Array).size():
 		var o: Dictionary = g["options"][i]
 		if (won and (o.has("unlocks") or o.get("next", false))) or (not won and o.has("inconclusive")):
@@ -619,7 +623,7 @@ func _dig(peer: int, g: Dictionary, index: int) -> void:
 		return
 	if g.has("stops") and not st["ordered"]:
 		return  # P20-02: the trail has to make sense before anyone can say where it ends
-	var repeat: bool = g.get("repeat", false)
+	var repeat: bool = g.get("repeat", false) and not MiniGames.KIND_OF.has(g["action"])
 	if st["used"].has(index) and not repeat:
 		return
 	var now := Time.get_ticks_msec()

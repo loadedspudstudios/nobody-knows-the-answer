@@ -254,7 +254,7 @@
         { "label": "Hired van", "icon": "map", "reply": "It left early. Slowly." },
         { "label": "Scouts' minibus", "icon": "map", "reply": "It smells of marshmallows." }
       ] },
-      { "type": "pick", "head": "ROUTE", "prompt": "Which part is odd?", "answer": 0, "options": [
+      { "type": "message", "head": "ROUTE", "prompt": "Which part is odd?", "answer": 0, "options": [
         { "label": "21:22, six miles an hour", "icon": "map", "reply": "That's a very careful driver." },
         { "label": "21:50, wool shop", "icon": "map", "reply": "It was closed. She waited a bit." },
         { "label": "22:10, parked at home", "icon": "map", "reply": "Lights on all night. Knitting." }

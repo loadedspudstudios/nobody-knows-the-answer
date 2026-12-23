@@ -154,7 +154,7 @@ def add_jobs(c):
                    {"type": "who", "head": "NAME", "prompt": "Who is it?", "answer": culprit, "options": suspects(lambda i, sid: {"icon": "mugshot"})}]},
         {"id": "J5", "kind": "search", "role": "intel", "tool": "comms_logs", "title": "TODO phone records, GPS or social",
          "unlocks": item("intel", "comms_logs", "record", "slip", "TODO what the search found", type="phone"),
-         "steps": [{**pick("RECORD", "TODO which record?", "text"), "type": "record"}, pick("ENTRY", "TODO which line matters?", "text")]},
+         "steps": [{**pick("RECORD", "TODO which record?", "text"), "type": "record"}, {**pick("ENTRY", "TODO which line matters?", "text"), "type": "message"}]},
         {**witness("J6", "TODO interview the true witness", "E12", "E22"), "after": "D21"},
         witness("J7", "TODO interview the false witness. Questions 1 and 2 must suit the other false witnesses too", "E30", "E31"),
         {"id": "J8", "kind": "scene", "role": "field", "tool": "scene_photos", "title": "TODO scene visit: three places", "unlocks": "E23",

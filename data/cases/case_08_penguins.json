@@ -255,7 +255,7 @@
         { "label": "Tam, gift shop", "icon": "mugshot", "reply": "One complaint. About postcards." },
         { "label": "Sir Waddles", "icon": "mugshot", "reply": "'Bites.' That's the whole file." }
       ] },
-      { "type": "pick", "head": "LETTER", "prompt": "Which letter matters?", "answer": 1, "options": [
+      { "type": "message", "head": "LETTER", "prompt": "Which letter matters?", "answer": 1, "options": [
         { "label": "'More herring'", "icon": "record", "reply": "Approved." },
         { "label": "'Can he come home with me?'", "icon": "record", "reply": "Refused. All five times." },
         { "label": "'New whistle'", "icon": "record", "reply": "Refused. Too loud." }

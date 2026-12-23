@@ -257,7 +257,7 @@
         { "label": "Pie delivery van", "icon": "map", "reply": "Parked. It has a flat tyre." },
         { "label": "Livestock trailer", "icon": "map", "reply": "It's full of sheep. They're asleep." }
       ] },
-      { "type": "pick", "head": "ROUTE", "prompt": "Which stop is near the fair?", "answer": 1, "options": [
+      { "type": "message", "head": "ROUTE", "prompt": "Which stop is near the fair?", "answer": 1, "options": [
         { "label": "22:30, home", "icon": "map", "reply": "That's his own drive." },
         { "label": "23:14, the fair fence", "icon": "map", "reply": "Three minutes. Engine on." },
         { "label": "23:25, home again", "icon": "map", "reply": "Back in bed by half past." }
