@@ -31,7 +31,9 @@ Numbers are starting guesses to tune in playtests.
 | F Unsolvable | 5 | 2 | All Brutal | 3 |
 
 - The set is random, but a mini game that holds a clue the team must have is always dealt.
-- Clues from tasks that aren't dealt are handed to the team at the start.
+- Clues from tasks that aren't dealt are handed to the team at the start, each to the role it belongs to.
+- A task is one dig or one job of the case file, so a task can hold two mini games from Tricky up. In A and B it's always one.
+- The four side rooms aren't dealt. They are extra, for anybody with time left.
 - A replay deals another set and moves the prints, dirt and lookalikes.
 
 **Team size.** The Lead only leads, because a Lead who is also Field would read their own manual. This replaces the old Lead + Field pair.

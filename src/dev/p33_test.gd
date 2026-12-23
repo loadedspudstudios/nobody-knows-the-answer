@@ -116,6 +116,44 @@ func private() -> Dictionary:
 	return {"p33_each_half_only_goes_to_its_role": ok, "p33_one_player_has_the_manual": manuals.size() == 1}
 
 
+## P33-18: a dealt case. Every player has a set of the right size, everything they do is in it, the clues of the rest are
+## already in the files of the roles they belong to, and the same team would get the same again.
+func dealt() -> Dictionary:
+	await _wait(0.8)
+	var out := {}
+	var d := _d()
+	var inv := _inv()
+	var c := d._current
+	var tier := CaseTiers.of(int(c["difficulty"]))
+	var all := CaseDealer.tasks_of(d._cases[c["id"]])
+	var sizes := true
+	var ids := {}
+	for slot: Array in c["dealt"]:
+		var lead: bool = all[slot[0]]["role"] == Roles.LEAD
+		sizes = sizes and (slot.size() == int(tier["lead"]) if lead else slot.size() >= int(tier["tasks"][0]) and slot.size() <= int(tier["tasks"][1]))
+		for id: String in slot:
+			for part: String in all[id]["parts"]:
+				ids[part] = true
+	out["p33_everybody_gets_a_set_of_the_right_size"] = sizes and (c["dealt"] as Array).size() == clampi(d.roles.size(), 2, 4)
+	out["p33_only_dealt_tasks_are_in_the_case"] = _mg()._games.keys().all(func(id: String) -> bool: return ids.has(id.get_slice("/", 0))) \
+		and inv._digs_by_id.keys().all(func(id: String) -> bool: return ids.has(id)) and Casework.of(self)._jobs.keys().all(func(id: String) -> bool: return ids.has(id)) \
+		and inv.my_tasks().size() == (c["dealt"] as Array).filter(func(slot: Array) -> bool: return all[slot[0]]["role"] in d.my_roles()).front().size()
+	var handed := (c["evidence"] as Array).filter(func(e: Dictionary) -> bool: return e.get("handed", false))
+	var fine := handed.size() > 0
+	for e: Dictionary in handed:
+		for peer: int in d.roles:
+			fine = fine and ((e["id"] in inv.sent_ids[peer]) == (e["role"] in d.roles[peer]))
+	out["p33_undealt_clues_are_handed_to_their_role"] = fine
+	for id: String in all:
+		var gives: String = all[id]["gives"]
+		if gives != "" and not ids.has(id):
+			fine = fine and handed.any(func(e: Dictionary) -> bool: return e["id"] == gives)
+	out["p33_no_clue_is_lost"] = fine
+	var again := CaseVariation.apply(d._cases[c["id"]], int(c["variant"]["seed"]))
+	out["p33_the_same_team_gets_the_same_set"] = JSON.stringify(CaseDealer.deal(again, d.roles.size())["dealt"]) == JSON.stringify(c["dealt"])
+	return out
+
+
 ## Put a mini game and its dig back to the start.
 func _fresh(id: String) -> void:
 	var inv := _inv()

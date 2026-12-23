@@ -373,6 +373,7 @@ func _run_host_loop() -> void:
 	_host_checks["lobby_doodle_works"] = board.host_note(1, "", Vector2(0, 0), "doodle: is the printer haunted?") != ""
 	# Second case: everyone has seen the reveal, so a unanimous skip works.
 	await _wait(0.5)
+	d.deal_all = false  # P33-18: this one is dealt like a real case
 	d.request_propose("case_01")
 	await _await_state(Session.State.REVEAL, 3.0)
 	_host_checks["second_reveal_skippable"] = d._current.get("skippable", false) == true
@@ -380,6 +381,7 @@ func _run_host_loop() -> void:
 	_host_checks["unanimous_skip_to_briefing"] = await _await_state(Session.State.BRIEFING, 0.25 * Net.players.size() + 0.25)
 	await _await_state(Session.State.INVESTIGATION, 6.0)
 	_host_checks["case_start_wipes_doodles"] = board.items.is_empty() and not board.doodle
+	_host_checks.merge(await _p33.dealt())
 	await _host_interrogation_checks(inv, d)
 	await _host_forensics_checks(inv, d)
 	await _host_cctv_checks(inv, d)

@@ -1,8 +1,8 @@
 [
-  {"tier": 1, "letter": "A", "name": "EASY", "note": "mint", "solve_target": 85, "paper": 4, "wait": 0.75, "gap": 1.3, "mercy": true, "strike": ["how", "why"], "rep": 1.0, "truth": "all", "timer": [720, 780], "mini": [0, 0]},
-  {"tier": 2, "letter": "B", "name": "MEDIUM", "note": "sky", "solve_target": 70, "paper": 4, "wait": 1.0, "gap": 1.0, "mercy": true, "strike": ["how"], "rep": 1.0, "truth": "all", "timer": [780, 840], "mini": [0, 1]},
-  {"tier": 3, "letter": "C", "name": "TRICKY", "note": "mustard", "solve_target": 55, "paper": 4, "wait": 1.1, "gap": 0.95, "mercy": true, "strike": [], "rep": 1.25, "truth": "all", "timer": [840, 960], "mini": [1, 0]},
-  {"tier": 4, "letter": "D", "name": "HARD", "note": "khaki", "solve_target": 35, "paper": 3, "wait": 1.25, "gap": 0.9, "mercy": true, "strike": [], "rep": 1.5, "truth": "all", "timer": [840, 900], "mini": [1, 1]},
-  {"tier": 5, "letter": "E", "name": "BRUTAL", "note": "coral", "solve_target": 15, "paper": 3, "wait": 1.5, "gap": 0.8, "mercy": false, "strike": [], "rep": 2.0, "truth": "count", "timer": [720, 780], "mini": [2, 0]},
-  {"tier": 6, "letter": "F", "name": "UNSOLVABLE", "note": "red", "solve_target": 5, "paper": 2, "wait": 2.0, "gap": 0.7, "mercy": false, "strike": [], "rep": 4.0, "truth": "none", "timer": [600, 660], "mini": [2, 0]}
+  {"tier": 1, "letter": "A", "name": "EASY", "note": "mint", "solve_target": 85, "paper": 4, "wait": 0.75, "gap": 1.3, "mercy": true, "strike": ["how", "why"], "rep": 1.0, "truth": "all", "timer": [720, 780], "mini": [0, 0], "tasks": [1, 3], "lead": 1, "short": true},
+  {"tier": 2, "letter": "B", "name": "MEDIUM", "note": "sky", "solve_target": 70, "paper": 4, "wait": 1.0, "gap": 1.0, "mercy": true, "strike": ["how"], "rep": 1.0, "truth": "all", "timer": [780, 840], "mini": [0, 1], "tasks": [2, 3], "lead": 1, "short": true},
+  {"tier": 3, "letter": "C", "name": "TRICKY", "note": "mustard", "solve_target": 55, "paper": 4, "wait": 1.1, "gap": 0.95, "mercy": true, "strike": [], "rep": 1.25, "truth": "all", "timer": [840, 960], "mini": [1, 0], "tasks": [3, 3], "lead": 1, "short": false},
+  {"tier": 4, "letter": "D", "name": "HARD", "note": "khaki", "solve_target": 35, "paper": 3, "wait": 1.25, "gap": 0.9, "mercy": true, "strike": [], "rep": 1.5, "truth": "all", "timer": [840, 900], "mini": [1, 1], "tasks": [3, 4], "lead": 2, "short": false},
+  {"tier": 5, "letter": "E", "name": "BRUTAL", "note": "coral", "solve_target": 15, "paper": 3, "wait": 1.5, "gap": 0.8, "mercy": false, "strike": [], "rep": 2.0, "truth": "count", "timer": [720, 780], "mini": [2, 0], "tasks": [4, 4], "lead": 2, "short": false},
+  {"tier": 6, "letter": "F", "name": "UNSOLVABLE", "note": "red", "solve_target": 5, "paper": 2, "wait": 2.0, "gap": 0.7, "mercy": false, "strike": [], "rep": 4.0, "truth": "none", "timer": [600, 660], "mini": [2, 0], "tasks": [5, 5], "lead": 2, "short": false}
 ]

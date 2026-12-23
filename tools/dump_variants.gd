@@ -8,6 +8,9 @@ func _init() -> void:
 	var out := {}
 	for c: Dictionary in CaseLibrary.load_all():
 		for s: String in args[1].split(","):
-			out["%s:%s" % [c["id"], s]] = CaseVariation.apply(c, int(s))
+			var v := CaseVariation.apply(c, int(s))
+			out["%s:%s" % [c["id"], s]] = v
+			for team: int in [2, 3, 4]:  # P33-18
+				out["%s:%s:%d" % [c["id"], s, team]] = CaseDealer.deal(v, team)
 	FileAccess.open(args[0], FileAccess.WRITE).store_string(JSON.stringify(out))
 	quit()
