@@ -1,0 +1,1409 @@
+{
+  "id": "case_17",
+  "number": "017",
+  "title": "Nobody Leaked It",
+  "type": "Corporate espionage",
+  "category": "espionage",
+  "difficulty": 6,
+  "est_minutes": 10,
+  "timer_seconds": 600,
+  "special_condition": "none",
+  "unlock_reputation": 60,
+  "timeline": {"start": "16:00", "end": "20:00"},
+  "briefing": {
+    "summary": "This one is embarrassing. The Nobody Agency keeps a secret list called 'Things We Don't Know'. It's very long. Tonight it's on the front page of The Daily Clue, under the headline NOBODY KNOWS ANYTHING. It was taken from this building. By somebody we say hello to.",
+    "victim": "The Nobody Agency (that's us)",
+    "location": "This office. Yes, this one. Behind you.",
+    "time_window": "List typed 16:30. On the front page by 19:00."
+  },
+  "suspects": [
+    {
+      "id": "S1",
+      "name": "Rhoda Moss",
+      "mug": {"skin": 2, "hair": "bob", "hair_color": "grey", "hat": "straw", "face": "none", "glasses": "round", "top": "plant"},
+      "occupation": "Waters the office plants",
+      "id_tag": "Visitor badge 31",
+      "look": "Green pinafore, watering can, talks to ferns"
+    },
+    {
+      "id": "S2",
+      "name": "Buck Pane",
+      "mug": {"skin": 0, "hair": "short", "hair_color": "brown", "hat": "cap", "face": "goatee", "glasses": "none", "top": "blue"},
+      "occupation": "Window cleaner",
+      "id_tag": "Visitor badge 32",
+      "look": "Blue overalls, bucket, very clean left hand"
+    },
+    {
+      "id": "S3",
+      "name": "Vince Crisp",
+      "mug": {"skin": 1, "hair": "curly", "hair_color": "black", "hat": "none", "face": "brows", "glasses": "none", "top": "gold"},
+      "occupation": "Fills the vending machine",
+      "id_tag": "Visitor badge 33",
+      "look": "Orange jacket, forty keys, always has a snack"
+    }
+  ],
+  "methods": [
+    {"id": "M1", "label": "Inside a tube of crisps"},
+    {"id": "M2", "label": "Held up to a window for a camera"},
+    {"id": "M3", "label": "Read out loud to a plant with a microphone"}
+  ],
+  "motives": [
+    {"id": "W1", "label": "To get an old case looked at again"},
+    {"id": "W2", "label": "For the newspaper's money"},
+    {"id": "W3", "label": "To get the Supervisor fired"}
+  ],
+  "solution": {
+    "who": "S1",
+    "how": "M1",
+    "why": "W1",
+    "explanation": "Case number 1 has been on that list for nineteen years: 'Who took Rhoda Moss's gnome?' She took this job to be near the file. At 16:41 she went into the Supervisor's office to water a fern she knew was plastic, picked up the list, rolled it into an empty crisp tube and put it back in slot B7. A reporter bought it at 17:52. She never wanted money. She wanted somebody to read number 1. The Daily Clue printed the list from number 2."
+  },
+  "evidence": [
+    {
+      "id": "E01",
+      "role": "lead",
+      "tool": "suspect_files",
+      "kind": "statement",
+      "title": "Statement: Rhoda Moss",
+      "pin": {"piece": "quote", "big": "FLOOR 1 FERNS ONLY", "fact": "'the boss's is plastic'"},
+      "body": "I did the ferns on floor one, love. I don't go in the Supervisor's office. That one's plastic. It's been plastic since I started. You don't water plastic. You just feel sorry for it.",
+      "leads_from": [{"ask": "intel", "kind": 0, "who": "S1"}]
+    },
+    {
+      "id": "E02",
+      "role": "lead",
+      "tool": "suspect_files",
+      "kind": "statement",
+      "title": "Statement: Buck Pane",
+      "pin": {"piece": "quote", "big": "I NEVER LOOK IN", "fact": "well, hardly"},
+      "body": "I clean 'em, I don't look through 'em. If I did look, which I don't, I'd say your Supervisor does a lot of sighing. I did the ground floor today. And yesterday. I like the ground floor.",
+      "leads_from": [{"ask": "intel", "kind": 0, "who": "S2"}]
+    },
+    {
+      "id": "E03",
+      "role": "lead",
+      "tool": "suspect_files",
+      "kind": "statement",
+      "title": "Statement: Vince Crisp",
+      "pin": {"piece": "quote", "big": "IN AND OUT BY FIVE", "fact": "a very quick refill"},
+      "body": "In at half four, filled her up, gone by five. I didn't see any list. I don't read. I mean I CAN read. I read a crossword. Why's everybody looking at my jacket?",
+      "leads_from": [{"ask": "intel", "kind": 0, "who": "S3"}]
+    },
+    {
+      "id": "E04",
+      "role": "intel",
+      "tool": "access_logs",
+      "kind": "log",
+      "title": "Front desk badge log",
+      "pin": {"piece": "slip", "big": "BADGE 33 STAYED LATE", "fact": "in 16:28, out 17:50"},
+      "body": "16:10 Badge 32 IN\n16:28 Badge 33 IN\n16:35 Badge 31 IN\n17:02 Badge 31 OUT\n17:50 Badge 33 OUT\n17:51 visitor, 'just here for crisps'",
+      "timestamp": "17:50",
+      "leads_from": [{"dig": "D8", "text": "line up two of the logs"}]
+    },
+    {
+      "id": "E05",
+      "role": "intel",
+      "tool": "access_logs",
+      "kind": "log",
+      "title": "Lobby camera",
+      "pin": {"piece": "slip", "big": "TWO LEGS, NO TOP", "fact": "17:05 to 17:48"},
+      "body": "17:05 a pair of orange-trimmed legs is sticking out of the vending machine. They're kicking. 17:30 they've stopped kicking. 17:48 they climb out with a sandwich. 17:51 a man in a big hat buys one tube of crisps.",
+      "timestamp": "17:05"
+    },
+    {
+      "id": "E06",
+      "role": "intel",
+      "tool": "comms_logs",
+      "kind": "email",
+      "title": "Email to The Daily Clue",
+      "pin": {"piece": "slip", "big": "'HOW MUCH FOR IT'", "fact": "from 'vince'"},
+      "body": "To the news desk, 16:52: 'i have got a list. how much for it. put the money in my account. yours truly, vince, from the vending machine.' It was sent from a visitor tablet in the lobby."
+    },
+    {
+      "id": "E07",
+      "role": "intel",
+      "tool": "comms_logs",
+      "kind": "log",
+      "title": "Vending helpline log",
+      "pin": {"piece": "slip", "big": "STUCK. PLEASE HOLD.", "fact": "17:12 to 17:41"},
+      "body": "17:12 a call from inside a machine, number not given. The helpline asked the caller to turn themselves off and on again. 17:41 the caller got an arm out. The log says: 'refused to let go of sandwich'.",
+      "timestamp": "17:12"
+    },
+    {
+      "id": "E08",
+      "role": "intel",
+      "tool": "money_records",
+      "kind": "record",
+      "title": "Bank slip: The Daily Clue",
+      "pin": {"piece": "news", "big": "$900 TO V. CRISP", "fact": "this afternoon"},
+      "body": "Paid by The Daily Clue to V. Crisp, 17:15: $900. No reason given. A note from the bank: 'For who works at the Agency, and why, see the Records Archive, PERSONNEL, 2 Nov, box P-58.'",
+      "leads_from": [{"job": "J3", "text": "follow that money properly"}]
+    },
+    {
+      "id": "E09",
+      "role": "forensic",
+      "tool": "print_compare",
+      "kind": "print",
+      "model": "PROP_EvPrintCard",
+      "title": "Print on the crisp tube",
+      "pin": {"piece": "print", "big": "VINCE'S HAND", "fact": "he touches every tube"},
+      "matches": "S3",
+      "body": "One big salty hand, right round a tube of Beefy Nobodies. It would be odd if it wasn't there. It's on all the others too. Compare against the 3 suspect print cards.",
+      "leads_from": [{"dig": "D5", "text": "dust the Supervisor's drawer"}]
+    },
+    {
+      "id": "E10",
+      "role": "forensic",
+      "tool": "evidence_exam",
+      "kind": "photo",
+      "title": "A crisp tube from the bin",
+      "pin": {"piece": "bag", "big": "NO CRUMBS IN IT", "fact": "and a curl of paper", "prop": "PROP_EvidenceBag"},
+      "body": "An empty tube of Beefy Nobodies from the bin outside. There's not one crumb in it. There's a torn curl of typing paper. The bin man has marked it 'CCTV evidence locker, code 946'.",
+      "leads_from": [{"dig": "D6", "text": "look closer at the tube"}]
+    },
+    {
+      "id": "E11",
+      "role": "forensic",
+      "tool": "lab_request",
+      "kind": "lab",
+      "model": "PROP_EvSample",
+      "title": "Lab: the Supervisor's coffee",
+      "pin": {"piece": "bag", "big": "COFFEE. COLD. SAD.", "fact": "nobody drugged him", "prop": "PROP_EvSample"},
+      "delay_s": 45,
+      "body": "We checked. He just does that. He sits there and looks at the list and lets it go cold. The lab has sent him a biscuit."
+    },
+    {
+      "id": "E12",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Witness: Sunil, the cleaner",
+      "pin": {"piece": "quote", "big": "SOMEBODY WATERED IT", "fact": "the plastic one"},
+      "body": "There was a puddle on the Supervisor's desk. All round the fern. It's PLASTIC! I've been dusting it for six years! Who waters a plastic plant? Everybody knows. Rhoda told us.",
+      "timestamp": "17:20",
+      "leads_from": [{"job": "J6", "text": "ask Sunil what else was wet"}]
+    },
+    {
+      "id": "E13",
+      "role": "field",
+      "tool": "scene_photos",
+      "kind": "photo",
+      "title": "Photo: the front page",
+      "pin": {"piece": "photo", "big": "A TYPO ON PAGE 1", "fact": "they printed ours", "prop": "PROP_CamcorderTripod"},
+      "body": "The Daily Clue, evening edition. They've printed a photo of the real page. At the top it says 'UNSOVLED'. Their list starts at number 2. Nobody has asked what number 1 is.",
+      "timestamp": "19:00",
+      "leads_from": [{"job": "J8", "text": "go and look round your own office"}]
+    },
+    {
+      "id": "E14",
+      "role": "field",
+      "tool": "location_map",
+      "kind": "map",
+      "title": "Floor plan of this office",
+      "pin": {"piece": "map", "big": "DESK TO MACHINE", "fact": "40 steps, past the ferns"},
+      "body": "The Supervisor's office is 40 steps from the vending machine. The visitors' tablet is halfway. So are the ferns. The windows up here don't open, and haven't been cleaned on the outside for some time.",
+      "leads_from": [{"dig": "D14", "text": "check the walking times"}]
+    },
+    {
+      "id": "E15",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Interview: Rhoda Moss (rattled)",
+      "pin": {"piece": "quote", "big": "YOU SOLVED A PUMPKIN", "fact": "'and it was a PIE'"},
+      "hidden": true,
+      "body": "You lot found a PUMPKIN. You found a cat. You found a man's BUTTONS. Nineteen years I've been watering this place and I've never said a word, and I'm not saying one now."
+    },
+    {
+      "id": "E16",
+      "role": "intel",
+      "tool": "money_records",
+      "kind": "record",
+      "title": "Warrant: the plant cupboard",
+      "pin": {"piece": "news", "big": "19 YEARS OF LETTERS", "fact": "all the same letter"},
+      "hidden": true,
+      "body": "Tomato feed, string, a photo of a garden with a gap in it. And 228 copies of one letter, one a month: 'Dear Sirs, any news?' Every one of them has our stamp on: 'NO'."
+    },
+    {
+      "id": "E17",
+      "role": "forensic",
+      "tool": "print_compare",
+      "kind": "print",
+      "model": "PROP_EvPrintCard",
+      "title": "Clean lift: the drawer",
+      "pin": {"piece": "print", "big": "A DAMP THUMB", "fact": "he keeps biscuits there"},
+      "hidden": true,
+      "matches": "S1",
+      "body": "A clean wet thumb on the Supervisor's drawer. It's hers. It could be from today. It could be from any day she wanted a biscuit. The drawer isn't where the list was. Compare against the 3 suspect cards."
+    },
+    {
+      "id": "E18",
+      "role": "forensic",
+      "tool": "evidence_exam",
+      "kind": "photo",
+      "title": "Detail: inside the tube",
+      "pin": {"piece": "bag", "big": "ONE GREEN THREAD", "fact": "and a smell of compost", "prop": "PROP_EvidenceBag"},
+      "hidden": true,
+      "body": "A thread of green cotton is caught under the lid. The vending jacket is orange. The window overalls are blue. The ferns are green, but ferns don't have thread."
+    },
+    {
+      "id": "E19",
+      "role": "forensic",
+      "tool": "lab_request",
+      "kind": "record",
+      "model": "PROP_EvSample",
+      "title": "Lab result: that curl of paper",
+      "pin": {"piece": "bag", "big": "SAME TYPEWRITER", "fact": "the desk copy", "prop": "PROP_EvSample"},
+      "hidden": true,
+      "body": "The curl is from the bottom of the list. The letter E is wonky. It came out of our own typewriter, and it's been damp. Crisps aren't damp. That's the whole point of crisps."
+    },
+    {
+      "id": "E20",
+      "role": "intel",
+      "tool": "access_logs",
+      "kind": "match",
+      "title": "MATCH: 16:52 and badge 31",
+      "pin": {"piece": "slip", "big": "THE TABLET WAS WET", "fact": "the lobby, 16:52"},
+      "hidden": true,
+      "body": "The 'vince' email left the lobby tablet at 16:52.\nThe tablet's own log: 'moisture detected, 16:52'.\nBadge 33 was across the lobby, opening a machine.",
+      "timestamp": "16:52"
+    },
+    {
+      "id": "E21",
+      "role": "intel",
+      "tool": "money_records",
+      "kind": "record",
+      "title": "Receipt: $900 explained",
+      "pin": {"piece": "news", "big": "FOR A CROSSWORD", "fact": "first prize, week 40"},
+      "hidden": true,
+      "body": "The Daily Clue Giant Crossword, first prize: $900, to V. Crisp. He'd put 17 down as 'NOBODY'. It was right. It's the only thing he has ever won. It landed today by pure bad luck."
+    },
+    {
+      "id": "E22",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Signed statement: Sunil",
+      "pin": {"piece": "quote", "big": "THE CAN WAS OUT", "fact": "and the hat was in"},
+      "hidden": true,
+      "body": "Her watering can was by the machine at five to five. I moved it, I thought somebody'd trip. And her hat was on the big fern in the hall. I said good evening to it. It was a very good likeness."
+    },
+    {
+      "id": "E23",
+      "role": "field",
+      "tool": "scene_photos",
+      "kind": "photo",
+      "title": "Close-up: the vending machine",
+      "pin": {"piece": "photo", "big": "SLOT B7 IS FIXED", "fact": "it had been empty", "prop": "PROP_CamcorderTripod"},
+      "hidden": true,
+      "body": "Slot B7 has said SOLD OUT for a year. In this photo from 17:01 there's one tube in it, upside down. Vince was round the back, looking for his sandwich. He didn't put it there.",
+      "timestamp": "17:01"
+    },
+    {
+      "id": "E24",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Interview: Buck Pane (rattled)",
+      "pin": {"piece": "quote", "big": "HE HATES HEIGHTS", "fact": "only ever does ground"},
+      "hidden": true,
+      "body": "I can't go up! I get to the third rung and I go all cold! I've been doing the ground floor for eleven years! Twice a day! Have you SEEN how clean it is?"
+    },
+    {
+      "id": "E25",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Interview: Vince Crisp (rattled)",
+      "pin": {"piece": "quote", "big": "HE GOT STUCK AGAIN", "fact": "'it was my sandwich'"},
+      "hidden": true,
+      "body": "I was IN the machine! All right? From five till ten to six! My sandwich dropped down the back! It's the fourth time this year! They've told me if it happens again it's SALADS!"
+    },
+    {
+      "id": "E26",
+      "role": "forensic",
+      "tool": "lab_request",
+      "kind": "record",
+      "model": "PROP_EvSample",
+      "title": "Lab sequence: the damp corner",
+      "pin": {"piece": "bag", "big": "WATER AND TOMATOES", "fact": "not coffee, not tears", "prop": "PROP_EvSample"},
+      "hidden": true,
+      "body": "The list got wet before it got salty. Water, tomato feed and a tiny drop of gin. The lab knows somebody who swears by a drop of gin. The lab is sworn to secrecy."
+    },
+    {
+      "id": "E27",
+      "role": "intel",
+      "tool": "access_logs",
+      "kind": "record",
+      "title": "CCTV: two Rhodas at 16:41",
+      "pin": {"piece": "photo", "big": "ONE'S A FERN", "fact": "hall vs. office door", "prop": "PROP_CRTMonitor"},
+      "hidden": true,
+      "body": "At 16:41 Rhoda is in the hall on CAM 02 and going into the Supervisor's office on CAM 01. The one in the hall is a big fern in a straw hat and a pinafore. It's standing up straighter.",
+      "timestamp": "16:41"
+    },
+    {
+      "id": "E28",
+      "role": "intel",
+      "tool": "money_records",
+      "kind": "record",
+      "title": "Locker: a press pass",
+      "pin": {"piece": "bag", "big": "'ASK FOR B7'", "fact": "on the back, in pencil", "prop": "PROP_Parcel"},
+      "hidden": true,
+      "body": "Bagged in the CCTV evidence locker: a Daily Clue press pass, dropped by the bin. On the back: 'Agency lobby. Ten to six. Ask for B7. Bring change. SHE says start at number one.'"
+    },
+    {
+      "id": "E29",
+      "role": "lead",
+      "tool": "suspect_files",
+      "kind": "record",
+      "title": "Archive: a job form, 2 Nov",
+      "pin": {"piece": "slip", "big": "'TO BE NEAR IT'", "fact": "'near what?' Not asked."},
+      "hidden": true,
+      "body": "Staff form, 2 Nov, nineteen years ago. Name: smudged by water. Job: plants. 'Why do you want to work here?' 'To be near it.' Nobody asked. Nobody ever asks."
+    },
+    {
+      "id": "E30",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Witness: Hal, the security man",
+      "pin": {"piece": "quote", "big": "VINCE SOLD IT", "fact": "to a man, 17:20"},
+      "body": "I saw Vince in the car park at twenty past five, passing a long roll of paper to a man in a coat. Orange jacket. Envelope came back the other way. I see everything. I'm security.",
+      "timestamp": "17:20"
+    },
+    {
+      "id": "E31",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Signed statement: Hal",
+      "pin": {"piece": "quote", "big": "A TRAFFIC CONE MAN", "fact": "selling posters"},
+      "hidden": true,
+      "body": "Orange jacket, yes. But he had a ladder and a glue pot. He was putting up a poster. It says 'HAVE YOU SEEN THIS MAN?' and it's a picture of me. I've been asleep a lot lately."
+    },
+    {
+      "id": "E32",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Sealed statement: the reporter",
+      "pin": {"piece": "quote", "big": "A NOTE UNDER MY DOOR", "fact": "damp, no name"},
+      "hidden": true,
+      "body": "I got a note. 'B7, ten to six. Start at number one.' I never saw anybody. I bought a tube of crisps and there was a scoop in it. We cut number one. It was about a gnome. We're a serious newspaper."
+    },
+    {
+      "id": "E33",
+      "role": "intel",
+      "tool": "comms_logs",
+      "kind": "email",
+      "title": "Leak trace: the desk copy",
+      "pin": {"piece": "slip", "big": "'UNSOVLED' IS OURS", "fact": "on the desk 16:30-16:50"},
+      "hidden": true,
+      "body": "Three copies, three typos. 'UNSOVLED' is the one that sat on the Supervisor's desk for twenty minutes, next to the plastic fern, while he was out looking for a biscuit. The other two never moved."
+    },
+    {
+      "id": "E34",
+      "role": "lead",
+      "tool": "suspect_files",
+      "kind": "statement",
+      "title": "Interview: Vince Crisp, about email",
+      "pin": {"piece": "quote", "big": "'I DO NUMBERS'", "fact": "'B7. C4. That's it.'"},
+      "hidden": true,
+      "body": "Email? I do B7 and C4 and A1. That's my whole keyboard. And I'd never call myself 'vince from the vending machine'. I'm not FROM it. I'm just in it a lot."
+    },
+    {
+      "id": "E35",
+      "role": "forensic",
+      "tool": "lab_request",
+      "kind": "record",
+      "title": "Lab result: Sunil's sponge",
+      "pin": {"piece": "bag", "big": "OUR LIST, IN MIRROR", "fact": "number one's circled", "prop": "PROP_EvSample"},
+      "hidden": true,
+      "body": "The sponge soaked up some ink off that desk. Held up to a mirror, it's the top of the list. Somebody has drawn round number one, in green, again and again and again."
+    },
+    {
+      "id": "E36",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Witness follow-up: Sunil, on number 1",
+      "pin": {"piece": "quote", "big": "SHE ALWAYS ASKS", "fact": "'any news?' 'No.'"},
+      "hidden": true,
+      "body": "Every month somebody posts a letter in our own letterbox and I bring it up. It's always damp. The Supervisor stamps it and I take it down again. I never looked who from. Should I have looked?"
+    },
+    {
+      "id": "E37",
+      "role": "forensic",
+      "tool": "lab_request",
+      "kind": "record",
+      "inconclusive": true,
+      "title": "Smudged lift: the drawer",
+      "pin": {"piece": "print", "big": "INCONCLUSIVE", "fact": "biscuit, mostly"},
+      "hidden": true,
+      "body": "It's a thumb or it's a custard cream. There are ridges on both."
+    },
+    {
+      "id": "E38",
+      "role": "forensic",
+      "tool": "print_compare",
+      "kind": "print",
+      "model": "PROP_EvMug",
+      "title": "Print on the bucket mug",
+      "pin": {"piece": "print", "big": "BUCK, BOTH FEET DOWN", "fact": "ground floor, 16:50"},
+      "hidden": true,
+      "matches": "S2",
+      "confidence": 95,
+      "body": "A mug balanced on a window cleaner's bucket. One very clean print. There's a dust line on the ladder at rung three. Nobody has ever gone past it."
+    },
+    {
+      "id": "E39",
+      "role": "forensic",
+      "tool": "lab_request",
+      "kind": "record",
+      "model": "PROP_EvSample",
+      "title": "Lab: the puddle on the desk",
+      "pin": {"piece": "bag", "big": "HER OWN MIXTURE", "fact": "tomato feed, drop of gin", "prop": "PROP_EvSample"},
+      "hidden": true,
+      "body": "It isn't tap water. It's tomato feed with a drop of gin, and there's only one can like that in the building. Anybody can pick up a can. But they'd have to know which plant to feel sorry for."
+    },
+    {
+      "id": "E40",
+      "role": "intel",
+      "tool": "access_logs",
+      "kind": "photo",
+      "title": "Still: the ground floor window",
+      "pin": {"piece": "photo", "big": "BUCK, WITH A PAGE", "fact": "it's a crossword", "prop": "PROP_CRTMonitor"},
+      "hidden": true,
+      "body": "A frame at 16:48. Buck Pane is holding a page up to the glass and squinting. If you turn it round it's a crossword. He's stuck on 17 down. It's 'NOBODY'.",
+      "timestamp": "16:48"
+    },
+    {
+      "id": "E41",
+      "role": "intel",
+      "tool": "comms_logs",
+      "kind": "log",
+      "type": "message",
+      "title": "Search: case number 1",
+      "pin": {"piece": "slip", "big": "OPENED 228 TIMES", "fact": "from the plant cupboard"},
+      "hidden": true,
+      "body": "The oldest file on the list has been opened once a month for nineteen years, always from the old computer behind the ferns. The file has one page. Under 'progress' it says 'none'. Under 'missing' it says 'gnome'."
+    },
+    {
+      "id": "E42",
+      "role": "field",
+      "tool": "scene_photos",
+      "kind": "record",
+      "type": "ident",
+      "title": "ID report: what was in B7",
+      "pin": {"piece": "slip", "big": "A TUBE, REFILLED", "fact": "put back by hand"},
+      "hidden": true,
+      "body": "It rattled like paper, it was upside down, and it weighed nothing. It didn't come off Vince's van. Somebody emptied a tube, filled it and slid it back up the slot. You'd need a very thin arm, or a very long spout."
+    }
+  ],
+  "contradictions": [
+    {
+      "a": "E03",
+      "b": "E05",
+      "kind": "red_herring",
+      "note": "Vince says he was gone by five. At 17:05 his legs are sticking out of his own machine, and they're there till 17:48."
+    },
+    {"a": "E01", "b": "E27", "kind": "lie", "note": "Rhoda doesn't go in the Supervisor's office. At 16:41 she does, and a fern is covering for her."},
+    {"a": "E06", "b": "E34", "kind": "forgery", "note": "The email is signed 'vince'. Vince can only type B7, C4 and A1."},
+    {
+      "a": "E08",
+      "b": "E09",
+      "kind": "linked_fact",
+      "note": "His hand's on the tube and there's $900 in his account. One's his job. The other's a crossword."
+    }
+  ],
+  "key_links": [
+    {"a": "E12", "b": "E39", "type": "linked", "answers": "who"},
+    {"a": "E10", "b": "E42", "type": "supports", "answers": "how"},
+    {"a": "E01", "b": "E41", "type": "linked", "answers": "why"}
+  ],
+  "handoffs": [
+    {"from": "intel", "to": "lead", "clue": "Badge 33 only means something once Lead reads out that it's Vince's. It's meant to."},
+    {"from": "field", "to": "forensic", "clue": "A wet plastic plant is just a mess until Forensics tastes the puddle."},
+    {"from": "forensic", "to": "field", "clue": "A tube without a crumb is rubbish until Field looks at slot B7."},
+    {"from": "forensic", "to": "intel", "clue": "The locker code is on the bin man's label."},
+    {"from": "intel", "to": "lead", "clue": "The bank's note names the Archive box; the old job form lands with Lead."}
+  ],
+  "phone_tips": [
+    "Hi, I'm calling about number 41 on your list. It was me. I ate it. Sorry.",
+    "Is this the place that doesn't know anything? Great. What's the capital of Peru?"
+  ],
+  "visitor": {"role": "field", "unlocks": "E32", "at": 0.55},
+  "digs": [
+    {
+      "id": "D1",
+      "role": "lead",
+      "tool": "suspect_files",
+      "action": "interview",
+      "title": "Quick word: Rhoda Moss",
+      "prompt": "She's wiping a leaf. It's one of the real ones.",
+      "options": [
+        {"label": "How long have you worked here?", "reply": "Nineteen years, love. The big fern was a twig."},
+        {"label": "What do you think of the list?", "reply": "I shouldn't think anybody reads it properly. From the top.", "retry_s": 20},
+        {"label": "Which plant's your favourite?", "reply": "The one nobody looks at."}
+      ]
+    },
+    {
+      "id": "D2",
+      "role": "lead",
+      "tool": "suspect_files",
+      "action": "interview",
+      "title": "Quick word: Buck Pane",
+      "prompt": "He's standing on the bottom rung. He's holding on.",
+      "options": [
+        {"label": "When do you do the top windows?", "reply": "Soon. When it's less windy. Inside."},
+        {"label": "What's your view like?", "reply": "Shoes. I know everybody's shoes.", "retry_s": 20},
+        {"label": "Can you hold a page up?", "reply": "I can. I've got no idea what it'd be for. Seventeen down?"}
+      ]
+    },
+    {
+      "id": "D3",
+      "role": "lead",
+      "tool": "suspect_files",
+      "action": "interview",
+      "title": "Quick word: Vince Crisp",
+      "prompt": "Something in his jacket goes 'crunch'.",
+      "options": [
+        {"label": "Come into any money lately?", "reply": "How do you KNOW about that? I haven't told my MUM!"},
+        {"label": "Why's there mustard on your ear?", "reply": "It's a big machine.", "retry_s": 20},
+        {"label": "What's in slot B7?", "reply": "Nothing. She's been broken a year. I say goodnight to her."}
+      ]
+    },
+    {
+      "id": "D4",
+      "role": "lead",
+      "tool": "suspect_files",
+      "action": "warrant",
+      "single": true,
+      "title": "Warrant request (the Supervisor signs one)",
+      "prompt": "It's his own office. He sighs, and signs exactly one.",
+      "options": [
+        {"label": "Vince's snack van", "reply": "Granted. He's got nine hundred bags of crisps and a trophy."},
+        {"label": "Buck's ladder", "reply": "Granted. It's as good as new. Above rung three it IS new."},
+        {"label": "The plant cupboard", "reply": "Warrant granted. The list reaches Intel in about 30 seconds.", "unlocks": "E16", "delay_s": 30}
+      ]
+    },
+    {
+      "id": "D5",
+      "role": "forensic",
+      "tool": "print_compare",
+      "action": "lift",
+      "model": "PROP_EvPrintCard",
+      "title": "Lift the print: the Supervisor's drawer",
+      "prompt": "Dust it quickly, he's coming back. Pick the best of three lifts.",
+      "options": [
+        {"label": "Lift 1: a clean wet thumb", "reply": "Clean lift! It's in Print Compare now.", "unlocks": "E17"},
+        {"label": "Lift 2: a custard cream", "reply": "It might be a print. It's got ridges.", "inconclusive": "E37"},
+        {"label": "Lift 3: a sigh", "reply": "He leaned on it. You can tell."}
+      ]
+    },
+    {
+      "id": "D6",
+      "role": "forensic",
+      "tool": "evidence_exam",
+      "action": "hotspot",
+      "title": "Examine: the crisp tube",
+      "prompt": "Click the spot that matters.",
+      "options": [
+        {"label": "The picture of a cow", "reply": "It looks as surprised as we were.", "retry_s": 10, "pos": [0.3, 0.72]},
+        {"label": "Under the lid", "reply": "Something thin is caught in there. Detail note added.", "unlocks": "E18", "pos": [0.62, 0.24]},
+        {"label": "'Best before'", "reply": "Tomorrow. It had a good life.", "retry_s": 10, "pos": [0.75, 0.62]}
+      ]
+    },
+    {
+      "id": "D7",
+      "role": "forensic",
+      "tool": "lab_request",
+      "action": "labtest",
+      "model": "PROP_EvSample",
+      "title": "Lab test: that curl of paper",
+      "prompt": "Pick one test. The wrong test wastes the lab's time.",
+      "options": [
+        {"label": "Flavour", "reply": "Beefy. That's the tube.", "retry_s": 45},
+        {"label": "Which typewriter?", "reply": "Sample sent. The lab will print the result when it's back.", "unlocks": "E19", "delay_s": 45},
+        {"label": "Is it secret?", "reply": "It says SECRET on it. So does the lunch menu.", "retry_s": 45}
+      ]
+    },
+    {
+      "id": "D8",
+      "role": "intel",
+      "tool": "access_logs",
+      "action": "crossref",
+      "title": "Cross-reference two logs",
+      "prompt": "Pick a pair of entries. If they line up, the station prints a MATCH card.",
+      "options": [
+        {"label": "Helpline 17:12 + legs on camera 17:05", "reply": "They line up. The caller and the legs are the same man."},
+        {"label": "Badge 32 at 16:10 + front page 19:00", "reply": "No match. He was doing a window. It's still wet.", "retry_s": 15},
+        {"label": "'vince' email 16:52 + the tablet's log", "reply": "MATCH! Printing a timeline card.", "unlocks": "E20", "print": true}
+      ]
+    },
+    {
+      "id": "D11",
+      "role": "intel",
+      "tool": "comms_logs",
+      "action": "phone",
+      "repeat": true,
+      "title": "Phone trace: numbers from the logs",
+      "prompt": "Dial a number. You can call each one.",
+      "options": [
+        {"label": "The Daily Clue", "reply": "\"We never reveal a source. We don't know who it is, either. It's very annoying.\""},
+        {"label": "The vending helpline", "reply": "\"Is it stuck? Is it a person? Is it VINCE?\""},
+        {"label": "Our own front desk", "reply": "You can hear it ringing. You can see it ringing. Nobody answers."}
+      ]
+    },
+    {
+      "id": "D14",
+      "role": "field",
+      "tool": "location_map",
+      "action": "travel",
+      "repeat": true,
+      "title": "Alibi travel check",
+      "prompt": "Pick a route. The map shows how long it takes on foot.",
+      "options": [
+        {"label": "Supervisor's office → vending machine", "reply": "1 min, past the ferns. You'd hardly be noticed if you had a can."},
+        {"label": "Vending machine → car park", "reply": "3 min. Longer with a machine on you."},
+        {"label": "Ground floor → top floor", "reply": "2 min by stairs. Eleven years by ladder, so far."}
+      ]
+    },
+    {
+      "id": "D16",
+      "role": "intel",
+      "tool": "comms_logs",
+      "action": "leak",
+      "title": "Leak trace: the three typed copies",
+      "prompt": "The Supervisor typed three copies and spelled each one wrong. Ask Field what the front page says.",
+      "needs": [{"eid": "E13", "text": "UNSOVLED"}],
+      "options": [
+        {
+          "label": "The safe copy",
+          "reply": "It's still in the safe. So is his lunch.",
+          "copy": "THINGS WE DON'T KNOW: UNSOLVED CASSES. Not for the public.",
+          "retry_s": 15
+        },
+        {
+          "label": "The desk copy",
+          "reply": "That's the front page. Copy history attached.",
+          "copy": "THINGS WE DON'T KNOW: UNSOVLED CASES. Not for the public.",
+          "unlocks": "E33"
+        },
+        {
+          "label": "The fridge copy",
+          "reply": "It's under a magnet. Someone's written 'milk' on it.",
+          "copy": "THINGS WE DON'T KNOW: UNSOLVED CASES. Not for the publik.",
+          "retry_s": 15
+        }
+      ]
+    },
+    {
+      "id": "D17",
+      "role": "lead",
+      "tool": "suspect_files",
+      "action": "interview",
+      "title": "Quick word: Vince Crisp, about an email",
+      "prompt": "You show him the email. He holds it at arm's length.",
+      "options": [
+        {"label": "Did you want more than $900?", "reply": "For a CROSSWORD? No! That's loads!", "retry_s": 20},
+        {"label": "Is this how you type?", "reply": "Where are the numbers? I can't do it without numbers.", "unlocks": "E34"},
+        {"label": "What are Beefy Nobodies made of?", "reply": "We're not allowed to know. It's on your list. Number 17.", "retry_s": 20}
+      ]
+    },
+    {
+      "id": "D18",
+      "role": "forensic",
+      "tool": "lab_request",
+      "action": "labtest",
+      "model": "PROP_EvSample",
+      "title": "Lab test: Sunil's sponge",
+      "prompt": "Field borrowed the sponge from that desk. One test.",
+      "options": [
+        {"label": "Is it clean?", "reply": "It's a sponge. It's a philosophical question.", "retry_s": 30},
+        {"label": "What does it smell of?", "reply": "Tomatoes and disappointment.", "retry_s": 30},
+        {"label": "Is there ink in it?", "reply": "There's a whole list in it. Backwards. Sample sent.", "unlocks": "E35", "delay_s": 45}
+      ]
+    },
+    {
+      "id": "D19",
+      "role": "field",
+      "tool": "witness_statements",
+      "action": "reinterview",
+      "title": "Re-interview: Sunil, about number 1",
+      "prompt": "Sunil has stopped mopping. He leans on the mop. It's serious.",
+      "options": [
+        {"label": "Do you read the list?", "reply": "I start at the bottom. I'm on there. Number 340.", "retry_s": 20},
+        {"label": "What's number one?", "reply": "I don't know. But funny thing, about the post...", "unlocks": "E36"},
+        {"label": "Who's your best friend here?", "reply": "The fern in the hall. It's a good listener.", "retry_s": 20}
+      ]
+    },
+    {
+      "id": "D20",
+      "role": "forensic",
+      "tool": "lab_request",
+      "action": "labtest",
+      "model": "PROP_EvPrintCard",
+      "title": "Clean it up: the Supervisor's drawer",
+      "prompt": "The lift was mostly biscuit. The lab knows three ways to rescue it.",
+      "options": [
+        {"label": "Dunk it", "reply": "It's fallen in.", "retry_s": 20},
+        {"label": "Brush off the crumbs one at a time", "reply": "It took a while. A clean print is on its way.", "unlocks": "E17", "delay_s": 30},
+        {"label": "Open the drawer", "reply": "More biscuits. We've been here an hour.", "retry_s": 20}
+      ],
+      "after_inconclusive": "D5"
+    }
+  ],
+  "jobs": [
+    {
+      "id": "J1",
+      "kind": "exam",
+      "role": "forensic",
+      "tool": "evidence_exam",
+      "title": "Mug on the window cleaner's bucket",
+      "unlocks": "E38",
+      "model": "PROP_EvMug",
+      "steps": [
+        {
+          "type": "uv",
+          "prompt": "Turn the mug. Shine the lamp. Click the print.",
+          "answer": 2,
+          "options": [
+            {"label": "Smear A", "at": [-0.086, 0.07, 0.0], "reply": "Soap."},
+            {"label": "Smear B", "at": [-0.028, 0.045, 0.058], "reply": "Better soap."},
+            {"label": "Fingerprint", "at": [-0.028, 0.085, -0.058], "reply": "Ridges! That's a fingerprint. The cleanest one ever."}
+          ]
+        },
+        {"type": "photo", "prompt": "Put the print in the middle, then click."},
+        {
+          "type": "compare",
+          "test": "print",
+          "prompt": "Whose print is it?",
+          "answer": 1,
+          "options": [
+            {"label": "Rhoda Moss", "look": [0, -16, 2, 30], "reply": "Look at the middle. It turns the wrong way.", "who": "S1"},
+            {"label": "Buck Pane", "look": [2, -6, 0, 0], "reply": "Ridge for ridge. It's a match.", "who": "S2"},
+            {"label": "Vince Crisp", "look": [1, 11, 1, 0], "reply": "Not even close. Different hand.", "who": "S3"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J2",
+      "kind": "compare",
+      "role": "forensic",
+      "tool": "lab_request",
+      "title": "What's in the puddle?",
+      "unlocks": "E39",
+      "steps": [
+        {
+          "type": "compare",
+          "test": "blood",
+          "prompt": "Match the drops from the Supervisor's desk.",
+          "answer": 1,
+          "options": [
+            {"label": "His coffee", "look": [1, 2, 0], "reply": "Too brown. Not sad enough."},
+            {"label": "Tomato feed and gin", "look": [2, 0, 1], "reply": "That's a very happy plant. It's a plastic one."},
+            {"label": "Window soap", "look": [0, 1, 2], "reply": "Bubbles. This has no bubbles."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J3",
+      "kind": "finance",
+      "role": "intel",
+      "tool": "money_records",
+      "title": "What was the $900 for?",
+      "unlocks": "E21",
+      "steps": [
+        {
+          "type": "pick",
+          "head": "ACCOUNT",
+          "prompt": "Follow the newspaper's money.",
+          "answer": 0,
+          "options": [
+            {"label": "Daily Clue, prize fund", "sub": "- $900", "reply": "Prize fund? Look closer."},
+            {"label": "Daily Clue, reporters", "sub": "- $2", "reply": "One tube of crisps. He kept the receipt."},
+            {"label": "Daily Clue, hats", "sub": "- $60", "reply": "Big ones."}
+          ]
+        },
+        {
+          "type": "pick",
+          "head": "TRANSACTION",
+          "prompt": "Which entry looks odd?",
+          "answer": 2,
+          "options": [
+            {"label": "Week 38, no winner", "sub": "$0", "reply": "It was a hard one."},
+            {"label": "Week 39, no winner", "sub": "$0", "reply": "It was a really hard one."},
+            {"label": "Week 40, V. Crisp", "sub": "- $900", "reply": "A winner? Of what?"}
+          ]
+        },
+        {
+          "type": "pick",
+          "head": "OWNER",
+          "prompt": "What did he win it for?",
+          "answer": 1,
+          "options": [
+            {"label": "Selling secrets", "icon": "mugshot", "reply": "They'd have paid more. And less neatly."},
+            {"label": "A giant crossword", "icon": "mugshot", "reply": "17 down: 'NOBODY'. Six letters. He cried."},
+            {"label": "Beefy Nobodies", "icon": "mugshot", "reply": "Nobody has ever won anything for those."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J4",
+      "kind": "cctv",
+      "role": "intel",
+      "tool": "access_logs",
+      "title": "Who's holding a page to the glass?",
+      "unlocks": "E40",
+      "steps": [
+        {
+          "type": "pick",
+          "head": "BUILDING",
+          "prompt": "Where do we look?",
+          "answer": 1,
+          "options": [
+            {"label": "The Daily Clue", "icon": "map", "reply": "Hats. So many hats."},
+            {"label": "This office", "icon": "map", "reply": "That's the one. Wave."},
+            {"label": "The snack depot", "icon": "map", "reply": "It's a man, eating the evidence. Different evidence."}
+          ]
+        },
+        {
+          "type": "pick",
+          "head": "CAMERA",
+          "prompt": "Which camera?",
+          "answer": 0,
+          "options": [
+            {"label": "Ground floor window", "icon": "photo", "reply": "That's the one."},
+            {"label": "The ferns", "icon": "photo", "reply": "One of them has a hat on. You look away. You look back."},
+            {"label": "Supervisor's desk", "icon": "photo", "reply": "A cup of coffee, going cold in real time."}
+          ]
+        },
+        {
+          "type": "still",
+          "head": "TAPE",
+          "prompt": "Scrub the tape. Capture somebody.",
+          "window": ["16:40", "17:00"],
+          "moment": ["16:47", "16:50"],
+          "miss": "A window. It's spotless.",
+          "feed": {
+            "cam": "CAM 08",
+            "place": "Ground floor window",
+            "scene": "street",
+            "tracks": [
+              {"who": "S2", "from": "16:47", "to": "16:50", "path": [[0.2, 0.6], [0.7, 0.6]]},
+              {"who": "X1", "from": "16:53", "to": "16:58", "path": [[0.9, 0.7], [0.1, 0.7]]}
+            ]
+          }
+        },
+        {
+          "type": "who",
+          "head": "NAME",
+          "prompt": "Who is it?",
+          "answer": 1,
+          "options": [
+            {"label": "Rhoda Moss", "icon": "mugshot", "reply": "No. Look at the clothes."},
+            {"label": "Buck Pane", "icon": "mugshot", "reply": "That's them. Print it."},
+            {"label": "Vince Crisp", "icon": "mugshot", "reply": "No. Wrong shape entirely."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J5",
+      "kind": "search",
+      "role": "intel",
+      "tool": "comms_logs",
+      "title": "Who's been in the old files?",
+      "unlocks": "E41",
+      "steps": [
+        {
+          "type": "pick",
+          "head": "PHONE",
+          "prompt": "Which file?",
+          "answer": 2,
+          "options": [
+            {"label": "Case 88: the hum", "icon": "log", "reply": "The fridge. We've known for years."},
+            {"label": "Case 340: Sunil", "icon": "log", "reply": "We don't know where he goes at weekends."},
+            {"label": "Case 1: no title", "icon": "log", "reply": "The oldest. It's got a very worn corner."}
+          ]
+        },
+        {
+          "type": "pick",
+          "head": "CALL",
+          "prompt": "Which line is odd?",
+          "answer": 1,
+          "options": [
+            {"label": "Created", "icon": "log", "reply": "Nineteen years ago. By somebody who has left."},
+            {"label": "Opened", "icon": "log", "reply": "228 times. By WHO?"},
+            {"label": "Solved", "icon": "log", "reply": "No. There's a coffee ring on it."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J6",
+      "kind": "witness",
+      "role": "field",
+      "tool": "witness_statements",
+      "title": "Interview: Sunil, the cleaner",
+      "unlocks": "E22",
+      "witness": "E12",
+      "steps": [
+        {
+          "type": "approach",
+          "prompt": "Sunil has a mop, a bucket and a bad feeling.",
+          "say": [
+            "Hello! Mind the wet. And that wet. It's all wet.",
+            "Sunil. I do floors two to four. I see what you leave.",
+            "I didn't take your LIST! I took your RUBBISH!"
+          ]
+        },
+        {
+          "type": "ask",
+          "answer": 1,
+          "options": [
+            {"label": "What's in our bins?", "reply": "Mostly the word 'NO'."},
+            {
+              "label": "Did you see a watering can?",
+              "replies": ["I might have. I move a lot of things.", "Yes. In the wrong place. That's not like her.", "YES! In my WAY! By the MACHINE!"]
+            },
+            {"label": "Who waters the plants?", "reply": "You don't KNOW? You say hello to her!"}
+          ]
+        },
+        {
+          "type": "ask",
+          "answer": 0,
+          "options": [
+            {"label": "When was that?", "reply": "Five to five. I'd just done the stairs."},
+            {"label": "Is there a man in the machine?", "reply": "Again?"},
+            {"label": "Do you like your job?", "reply": "I like the quiet. And then you lot come in."}
+          ]
+        },
+        {
+          "type": "ask",
+          "answer": 1,
+          "options": [
+            {"label": "What's that on the ceiling?", "reply": "That's how good Vince is at opening cola."},
+            {"label": "Did you see her as well?", "reply": "I saw her hat. I said good evening. It didn't... it was very green, now I think."},
+            {"label": "Can we borrow your mop?", "reply": "You wouldn't know what to do with it."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J7",
+      "kind": "witness",
+      "role": "field",
+      "tool": "witness_statements",
+      "title": "Interview: Hal, the security man",
+      "unlocks": "E31",
+      "witness": "E30",
+      "steps": [
+        {
+          "type": "approach",
+          "prompt": "Hal wakes up and pretends he was already awake.",
+          "say": ["I wasn't asleep! Hello! Who's there? Good!", "Hal. Head of security. Also all of security.", "I'll call SECURITY! ...Oh. That's me."]
+        },
+        {
+          "type": "ask",
+          "answer": 0,
+          "options": [
+            {
+              "label": "Where were you watching from?",
+              "replies": ["My chair. It's a very good chair.", "From my hut. With my eyes. Mostly.", "I was IN my CHAIR! It's got a CUSHION!"]
+            },
+            {"label": "What's in the hut?", "reply": "A cushion. And a photo of a better cushion."},
+            {"label": "How many people came in today?", "reply": "Yes."}
+          ]
+        },
+        {
+          "type": "ask",
+          "answer": 1,
+          "options": [
+            {"label": "Did you try to stop them?", "reply": "I tutted."},
+            {"label": "What else was he carrying?", "reply": "The paper. The ladder. The glue. Just normal snack things."},
+            {"label": "Do you like crisps?", "reply": "Is that a bribe?"}
+          ]
+        },
+        {
+          "type": "ask",
+          "answer": 2,
+          "options": [
+            {"label": "Did you know the other man?", "reply": "He had a big nose and he was very flat. Like a wall."},
+            {"label": "What was in the envelope?", "reply": "Glue brushes. It said so on it."},
+            {"label": "What did the paper say?", "reply": "It was a face. I thought, 'he looks tired'. It was... it was me."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J8",
+      "kind": "scene",
+      "role": "field",
+      "tool": "scene_photos",
+      "title": "Scene visit: your own office",
+      "unlocks": "E23",
+      "steps": [
+        {
+          "type": "spot",
+          "place": "The Supervisor's desk",
+          "scene": "room",
+          "prompt": "What stands out?",
+          "answer": 0,
+          "options": [
+            {"label": "A wet plastic fern", "reply": "It's having the best day of its life.", "pos": [0.2, 0.62]},
+            {"label": "A cold coffee", "reply": "There are eleven of them. They go back to spring.", "pos": [0.52, 0.34]},
+            {"label": "Your own coat", "reply": "You've been looking for that.", "pos": [0.8, 0.66]}
+          ]
+        },
+        {
+          "type": "spot",
+          "place": "The hall",
+          "scene": "hall",
+          "prompt": "What stands out?",
+          "answer": 2,
+          "options": [
+            {"label": "A real fern", "reply": "Healthy. Loved. Slightly drunk.", "pos": [0.22, 0.36]},
+            {"label": "'WORLD'S BEST AGENCY'", "reply": "He bought it himself.", "pos": [0.5, 0.7]},
+            {"label": "A straw hat on the big fern", "reply": "And a pinafore. From the back, you'd say good evening.", "pos": [0.78, 0.4]}
+          ]
+        },
+        {
+          "type": "spot",
+          "place": "The vending machine",
+          "scene": "stalls",
+          "prompt": "What stands out?",
+          "answer": 1,
+          "options": [
+            {"label": "Slot C4", "reply": "Prawn. It's looking at you.", "pos": [0.3, 0.72]},
+            {"label": "A photo on the board", "reply": "A party snap from 17:01. Look behind the cake!", "pos": [0.6, 0.2]},
+            {"label": "Vince's shoe", "reply": "He'll want that.", "pos": [0.82, 0.64]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J9",
+      "kind": "identify",
+      "role": "field",
+      "tool": "scene_photos",
+      "title": "What was in slot B7?",
+      "unlocks": "E42",
+      "steps": [
+        {
+          "type": "profile",
+          "prompt": "People noticed three things about it.",
+          "wanted": ["Upside down", "Weighs nothing", "Rattles like paper"],
+          "answer": 1,
+          "options": [
+            {"label": "A normal tube of crisps", "facts": ["Right way up", "Heavy", "Rattles like crisps"], "reply": "They fall in the right way up."},
+            {"label": "A refilled tube", "facts": ["Upside down", "Weighs nothing", "Rattles like paper"], "reply": "Somebody put it in from the front."},
+            {"label": "A trapped mouse", "facts": ["Upside down", "Weighs nothing", "Bites"], "reply": "There's a different slot for that."}
+          ]
+        }
+      ]
+    }
+  ],
+  "chains": [
+    {
+      "id": "C1",
+      "kind": "identify",
+      "from": {"role": "field", "item": "E12"},
+      "to": {"role": "forensic", "dig": "D18"},
+      "ask": "Test what was wiped off a desk",
+      "result": "E35"
+    },
+    {
+      "id": "C2",
+      "kind": "motive",
+      "from": {"role": "intel", "item": "E08"},
+      "to": {"role": "lead", "dig": "D17"},
+      "ask": "Ask a suspect about an email",
+      "result": "E34"
+    },
+    {
+      "id": "C3",
+      "kind": "statement",
+      "from": {"role": "lead", "item": "E01"},
+      "to": {"role": "intel", "dig": "D16"},
+      "ask": "Check who had which copy",
+      "result": "E33"
+    },
+    {
+      "id": "C4",
+      "kind": "statement",
+      "from": {"role": "forensic", "item": "E11"},
+      "to": {"role": "field", "dig": "D19"},
+      "ask": "Ask who sends the damp letters",
+      "result": "E36"
+    }
+  ],
+  "two_views": [
+    {
+      "id": "V1",
+      "event": "Where was Vince after five?",
+      "a": "E03",
+      "b": "E05",
+      "true": "b",
+      "explains": "E25",
+      "note": "Vince says he was gone by five; the lobby camera has his legs until 17:48. His interview admits it."
+    },
+    {
+      "id": "V2",
+      "event": "Who was in the car park at 17:20?",
+      "a": "E30",
+      "b": "E07",
+      "true": "b",
+      "explains": "E31",
+      "note": "Hal watched a man putting up posters; somebody was stuck in the machine and on to the helpline from 17:12 to 17:41."
+    }
+  ],
+  "witness_tells": [{"witness": "E30", "tell": "E31", "job": "J7", "kind": "mistaken_identity", "note": "The man in the orange jacket was putting up a poster of Hal."}],
+  "verifies": {
+    "E30": {"role": "field", "tool": "witness_statements", "text": "Wake Hal up (Witness Statements)."},
+    "E07": {"role": "intel", "tool": "comms_logs", "text": "Ring the vending helpline (Comms)."},
+    "E03": {"role": "intel", "tool": "access_logs", "text": "Check the lobby camera (Surveillance)."},
+    "E05": {"role": "lead", "tool": "suspect_files", "text": "Ask Vince whose legs those are (Suspect Files)."},
+    "E06": {"role": "lead", "tool": "suspect_files", "text": "Ask Vince to type something (Suspect Files)."}
+  },
+  "reliability": {
+    "untrue": [
+      {"item": "E01", "kind": "lie", "truth": "She fed the plastic fern today", "by": "E39"},
+      {"item": "E03", "kind": "lie", "truth": "Stuck in his own machine until 17:48", "by": "E05"},
+      {"item": "E06", "kind": "forgery", "truth": "Vince can't type. He does numbers", "by": "E34"},
+      {"item": "E08", "kind": "mistake", "truth": "He was only ever paid for a crossword", "by": "E25"},
+      {"item": "E30", "kind": "mistake", "truth": "It was a man putting up a poster of Hal", "by": "E31"}
+    ],
+    "half": ["E17", "E32"]
+  },
+  "frame": {
+    "who": "S3",
+    "how": "M1",
+    "why": "W2",
+    "items": ["E03", "E04", "E06", "E08", "E09", "E30"],
+    "cleared_by": ["E20", "E21", "E31", "E34"],
+    "note": "Vince fills the machine it went out in, his hand is on the tube, he lied about when he left, he emailed the paper and the paper paid him $900. It did go out in his machine. He was stuck in the back of it at the time, with a sandwich, and the money was for a crossword."
+  },
+  "rooms": ["interrogation", "forensics", "cctv", "archive"],
+  "interrogation": {
+    "questions": [
+      ["Where were you at twenty to five?", "What do you know about slot B7?", "Have you seen the list?"],
+      ["Does the Agency do a good job?", "Has anybody paid you today?", "Who waters the plastic fern?"],
+      ["What would you want a newspaper to print?", "How do you spell 'unsolved'?", "Who would you ring if you lost something?"]
+    ],
+    "suspects": {
+      "S1": {
+        "crack": "E15",
+        "crack_line": "You lot found a PUMPKIN! And it was a PIE!",
+        "rounds": [
+          {
+            "sore": 0,
+            "tell": "A drip falls off the can at 'twenty to five'.",
+            "lie": "Floor one, love. With the ferns. Ask the ferns.",
+            "calm": "I don't use the machine. I bring a tomato."
+          },
+          {
+            "sore": 0,
+            "tell": "She turns a pot round so it's facing the wall.",
+            "lie": "I'm sure you do your best. With the big ones. The famous ones.",
+            "calm": "Paid? For plants? They pay me in leaves."
+          },
+          {
+            "sore": 2,
+            "tell": "She looks at you for a long time.",
+            "lie": "Who would I ring? Who would I RING?",
+            "calm": "It's a newspaper, love. They'll print what they like."
+          }
+        ]
+      },
+      "S2": {
+        "crack": "E24",
+        "crack_line": "I can't go UP! I get to rung THREE and I go all COLD!",
+        "rounds": [
+          {
+            "sore": 0,
+            "tell": "He looks at the ceiling at 'twenty to five', then quickly at the floor.",
+            "lie": "Up a ladder! High up! Really, really high!",
+            "calm": "I like C4. I don't know what B7 is."
+          },
+          {
+            "sore": 0,
+            "tell": "He's cleaning the table. It was clean.",
+            "lie": "Good job? You could do with a cleaner window. Upstairs. I mean, I DID it.",
+            "calm": "I get paid Fridays."
+          },
+          {
+            "sore": 1,
+            "tell": "He counts on his fingers. Six letters.",
+            "lie": "How do you spell... is it seventeen down? Is it NOBODY?",
+            "calm": "I'd like them to print the answers. The day before."
+          }
+        ]
+      },
+      "S3": {
+        "crack": "E25",
+        "crack_line": "I was IN the machine! With my SANDWICH!",
+        "rounds": [
+          {
+            "sore": 1,
+            "tell": "Something in his jacket goes 'crunch' at 'B7'.",
+            "lie": "She's empty! She's broken! She's got nothing to do with my sandwich!",
+            "calm": "Twenty to five? Doing the colas. They're heavy, colas."
+          },
+          {
+            "sore": 1,
+            "tell": "His hand goes to his wallet.",
+            "lie": "Paid? No! Yes! It's not what it looks like! It's CLEVERER than that!",
+            "calm": "It's plastic. Even I know that, and I lick things."
+          },
+          {
+            "sore": 2,
+            "tell": "He looks at the machine as if it might tell.",
+            "lie": "If I LOST something? I'd just reach in and... no. I'd ring somebody. I'd be on hold.",
+            "calm": "A photo of me. Holding a big cheque. No reason."
+          }
+        ]
+      }
+    }
+  },
+  "forensics_lab": {
+    "sample": "The curl of paper from the tube",
+    "microscope": {
+      "prompt": "Under the lens: a wonky letter E. Which reference matches?",
+      "options": ["The Daily Clue's printer", "Beefy Nobodies packet", "The Agency typewriter"],
+      "answer": 2
+    },
+    "uv": {
+      "prompt": "Sweep the UV lamp over the curl. Swab the stain that matters.",
+      "spots": [
+        {"label": "Salt (glows white)", "pos": [0.7, 0.35]},
+        {"label": "Tomato feed (glows orange)", "pos": [0.25, 0.65]},
+        {"label": "Coffee (glows, but it's sad)", "pos": [0.45, 0.85]}
+      ],
+      "answer": 1
+    },
+    "reagents": {
+      "prompt": "Manual, page 33: 'Developer never goes first. Dye goes straight after buffer.'",
+      "options": ["Dye", "Buffer", "Developer"],
+      "order": [1, 0, 2]
+    },
+    "readout": "INK, SALT, TOMATO",
+    "unlocks": "E26"
+  },
+  "cctv": {
+    "window": ["16:30", "17:10"],
+    "cast": {
+      "S1": {"look": "green pinafore, watering can", "color": "plant", "hat": "paper"},
+      "S2": {"look": "blue overalls, bucket", "color": "blue", "hat": "cap"},
+      "S3": {"look": "orange jacket, forty keys", "color": "gold", "hat": "none"},
+      "X1": {"look": "intern with a tower of boxes", "color": "coral", "hat": "none"}
+    },
+    "feeds": [
+      {
+        "cam": "CAM 01",
+        "place": "Supervisor's door",
+        "scene": "hall",
+        "tracks": [
+          {"who": "S1", "from": "16:40", "to": "16:46", "path": [[0.1, 0.7], [0.6, 0.5], [0.6, 0.5]]},
+          {"who": "X1", "from": "16:31", "to": "16:38", "path": [[0.9, 0.8], [0.2, 0.8]]}
+        ]
+      },
+      {
+        "cam": "CAM 02",
+        "place": "The big fern",
+        "scene": "garden",
+        "tracks": [
+          {"who": "S1", "from": "16:37", "to": "16:52", "path": [[0.5, 0.6], [0.5, 0.6]]},
+          {"who": "X1", "from": "16:54", "to": "17:00", "path": [[0.1, 0.8], [0.8, 0.8]]}
+        ]
+      },
+      {
+        "cam": "CAM 03",
+        "place": "The lobby",
+        "scene": "stalls",
+        "tracks": [
+          {"who": "S3", "from": "16:30", "to": "17:04", "path": [[0.3, 0.6], [0.6, 0.6]]},
+          {"who": "S2", "from": "16:32", "to": "16:36", "path": [[0.9, 0.7], [0.4, 0.8]]}
+        ]
+      }
+    ],
+    "marks": ["16:34", "16:41", "16:57"],
+    "answer": {"mark": 1, "who": "S1"},
+    "unlocks": "E27",
+    "locker": {"code": "946", "clue": "E10", "unlocks": "E28"}
+  },
+  "archive": {"aisle": "personnel", "date": "2 Nov", "box": "P-58", "boxes": ["P-58", "P-85", "P-53"], "clue": "E08", "unlocks": "E29"},
+  "vary": {
+    "details": [
+      {"find": "$900", "pool": ["$900", "$750", "$1,100"]},
+      {"find": "The Daily Clue", "pool": ["The Daily Clue", "The Evening Hint", "The Morning Guess"]},
+      {"find": "Sunil", "pool": ["Sunil", "Rafael", "Bernard"]}
+    ],
+    "herrings": [
+      {
+        "witness": {
+          "title": "Witness: Lou, taxi driver",
+          "pin": {"piece": "quote", "big": "VINCE GOT IN", "fact": "with a list, 17:20"},
+          "body": "Fella in an orange jacket got in my cab at twenty past five with a long piece of paper. Kept reading bits out and laughing. 'Nobody knows,' he says. 'Nobody knows!' Big tip.",
+          "timestamp": "17:20"
+        },
+        "tell": {
+          "title": "Signed statement: Lou",
+          "pin": {"piece": "quote", "big": "A WEDDING SPEECH", "fact": "he was the best man"},
+          "body": "I found it on the back seat. It's a speech. 'Nobody knows Steve like I do.' It wasn't an orange jacket either. It was peach. It was a peach suit. It was a lovely wedding."
+        },
+        "interview": {
+          "title": "Interview: Lou, taxi driver",
+          "prompt": "Lou has the meter running.",
+          "options": [
+            {"label": "Where did he go?", "reply": "Church. That's a drop-off point, is it? For spies?", "retry_s": 20},
+            {"label": "Did he have a flower on?", "reply": "He did. In his buttonhole. And he was crying. Happy crying.", "tells": true},
+            {"label": "Is the meter running?", "reply": "It's always running.", "retry_s": 20}
+          ]
+        },
+        "view": {
+          "event": "Who was in the car park at 17:20?",
+          "note": "Lou drove a best man to a wedding; somebody was stuck in the machine and on to the helpline from 17:12 to 17:41."
+        },
+        "kind": "mistaken_identity",
+        "note": "The man with the 'list' was a best man with a speech.",
+        "verify": "Call Lou (Witness Statements).",
+        "truth": "He was a best man with a wedding speech"
+      },
+      {
+        "witness": {
+          "title": "Witness: Peg, wool shop",
+          "pin": {"piece": "quote", "big": "VINCE ON A BENCH", "fact": "counting cash, 17:20"},
+          "body": "Through my window, twenty past five, there's the snack man on the bench with piles of money. Piles! Counting it out in the open air. I thought, 'that's secrets, that is'.",
+          "timestamp": "17:20"
+        },
+        "tell": {
+          "title": "Signed statement: Peg",
+          "pin": {"piece": "quote", "big": "CHOCOLATE COINS", "fact": "and it was last Friday"},
+          "body": "He gave one to a pigeon. I saw it unwrap it. They're chocolate. And I've looked at my knitting, and I was on the sleeve, so it was Friday. Last Friday."
+        },
+        "interview": {
+          "title": "Interview: Peg, wool shop",
+          "prompt": "Peg is measuring you for something.",
+          "options": [
+            {"label": "What are you making?", "reply": "You'll see. Arms up.", "retry_s": 20},
+            {"label": "Can you see our office?", "reply": "I can see your Supervisor. He sighs.", "retry_s": 20},
+            {"label": "Were they gold coins?", "reply": "All of them. Gold and round and he was... he was eating them.", "tells": true}
+          ]
+        },
+        "view": {
+          "event": "Who was in the car park at 17:20?",
+          "note": "Peg saw chocolate coins, last Friday; somebody was stuck in the machine and on to the helpline from 17:12 to 17:41."
+        },
+        "kind": "wrong_hour",
+        "note": "The 'money' was chocolate coins, and it was last Friday.",
+        "verify": "Call Peg (Witness Statements).",
+        "truth": "They were chocolate coins, last Friday"
+      }
+    ]
+  }
+}

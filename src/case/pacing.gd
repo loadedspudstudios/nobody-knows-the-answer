@@ -10,6 +10,7 @@ class_name Pacing
 ##   idle: {peer: seconds}   how long since they last did something
 ##   progress: float         0 to 1, see progress()
 ##   mood: String            one of MOODS
+##   gap: float, mercy: bool (optional, P32-01) the drawer's rules: shorter gaps, and no easing off for a slow team
 
 const QUIET_S: float = 180.0  # nothing happens in the first 3 minutes...
 const QUIET_SHARE: float = 0.25  # ...or the first quarter of a very short case
@@ -100,6 +101,8 @@ static func tick(now: float, st: Dictionary, ctx: Dictionary, rng: RandomNumberG
 	var total: float = ctx["total"]
 	if now < quiet_until(total) or now > total - minf(LAST_S, total * 0.1) or now < float(st["hush"]) or ctx["team_open"]:
 		return {}
+	if not ctx.get("mercy", true):
+		ctx["progress"] = maxf(ctx["progress"], expected(now / total))
 	var team := _team(now, st, ctx, rng)
 	if not team.is_empty():
 		return team
@@ -110,7 +113,7 @@ static func tick(now: float, st: Dictionary, ctx: Dictionary, rng: RandomNumberG
 		st["next"] = now + 5.0  # everyone is busy or just had one
 		return {}
 	st["last"] = now
-	st["next"] = now + gap(now, total, (ctx["peers"] as Array).size(), ctx["progress"], ctx["mood"], rng)
+	st["next"] = now + gap(now, total, (ctx["peers"] as Array).size(), ctx["progress"], ctx["mood"], rng) * float(ctx.get("gap", 1.0))
 	return pick
 
 

@@ -1,6 +1,6 @@
 # Case 009: The Sauce Must Not Leave
 
-**Category:** espionage · **Type:** Corporate espionage · **Difficulty:** ★★☆ · **Est.:** 13 min · **Timer:** 14:00 · **Special:** Two sheets of paper each · **Unlock:** 10 rep
+**Category:** espionage · **Type:** Corporate espionage · **Difficulty:** ★★☆☆☆☆ (B, medium) · **Est.:** 13 min · **Timer:** 14:00 · **Special:** Two sheets of paper each · **Unlock:** 10 rep
 
 ## Briefing (everyone sees this)
 

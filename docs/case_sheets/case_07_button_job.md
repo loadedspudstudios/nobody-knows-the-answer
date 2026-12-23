@@ -1,6 +1,6 @@
 # Case 007: The Button Job
 
-**Category:** theft · **Type:** Museum theft · **Difficulty:** ★★☆ · **Est.:** 12 min · **Timer:** 14:00 · **Special:** none · **Unlock:** 10 rep
+**Category:** theft · **Type:** Museum theft · **Difficulty:** ★★☆☆☆☆ (B, medium) · **Est.:** 12 min · **Timer:** 14:00 · **Special:** none · **Unlock:** 10 rep
 
 ## Briefing (everyone sees this)
 

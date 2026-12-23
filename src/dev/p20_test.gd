@@ -49,6 +49,13 @@ func host_run() -> Dictionary:
 	return out
 
 
+## The solution without its closing paragraph: that text may name something a replay renames (case 011's cheese).
+func _answer(c: Dictionary) -> Dictionary:
+	var out := (c["solution"] as Dictionary).duplicate()
+	out.erase("explanation")
+	return out
+
+
 func _deals() -> Dictionary:
 	var d := _d()
 	var fixed := true
@@ -62,7 +69,7 @@ func _deals() -> Dictionary:
 		for i: int in 3:  # three replays in a row
 			var s := d.deal_seed(id)
 			var c := CaseVariation.apply(base, s)
-			fixed = fixed and c["solution"] == base["solution"] and not c.has("vary")
+			fixed = fixed and _answer(c) == _answer(base) and not c.has("vary")
 			fresh = fresh and c["variant"]["herring"] != before["variant"]["herring"] and c["cctv"]["locker"]["code"] != before["cctv"]["locker"]["code"]
 			d._agency.runs[id] = s
 			before = c
@@ -141,7 +148,7 @@ func shots(prefix: String, snap: Callable) -> void:
 	var by_id := {}
 	for s: Dictionary in d.catalog:
 		by_id[s["id"]] = s
-	for id: String in ["case_01", "case_07", "case_08", "case_09", "case_10"]:
+	for id: String in ["case_01", "case_07"] + range(8, 19).map(func(n: int) -> String: return "case_%02d" % n):
 		ui.call("open_folder", by_id[id])
 		await _wait(0.5)
 		await snap.call("%s_folder_%s.png" % [prefix, id])
@@ -162,7 +169,7 @@ func shots(prefix: String, snap: Callable) -> void:
 	await _wait(0.8)
 	var inv := _inv()
 	var station := _scene().get_node("StationUI")
-	for id: String in ["case_03", "case_06", "case_07", "case_08", "case_09", "case_10", "case_01", "case_02", "case_04", "case_05"]:
+	for id: String in ["case_03", "case_06"] + range(7, 19).map(func(n: int) -> String: return "case_%02d" % n) + ["case_01", "case_02", "case_04", "case_05"]:
 		var g := inv._sanitize_dig(signature_of(d._cases[id]))
 		g["id"] = "SHOT_" + id
 		inv.digs.append(g)

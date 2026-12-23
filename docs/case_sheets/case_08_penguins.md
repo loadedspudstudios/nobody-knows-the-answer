@@ -1,6 +1,6 @@
 # Case 008: Twelve Minus One Penguins
 
-**Category:** missing · **Type:** Missing penguin · **Difficulty:** ★☆☆ · **Est.:** 10 min · **Timer:** 13:00 · **Special:** One of you has lost their voice · **Unlock:** 0 rep
+**Category:** missing · **Type:** Missing penguin · **Difficulty:** ★☆☆☆☆☆ (A, easy) · **Est.:** 10 min · **Timer:** 13:00 · **Special:** One of you has lost their voice · **Unlock:** 0 rep
 
 ## Briefing (everyone sees this)
 

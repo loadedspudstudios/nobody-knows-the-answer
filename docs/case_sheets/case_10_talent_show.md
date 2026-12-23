@@ -1,6 +1,6 @@
 # Case 010: Murder at the Talent Show
 
-**Category:** murder · **Type:** Murder · **Difficulty:** ★★★ · **Est.:** 15 min · **Timer:** 15:00 · **Special:** The printer only prints sideways · **Unlock:** 20 rep
+**Category:** murder · **Type:** Murder · **Difficulty:** ★★★★☆☆ (D, hard) · **Est.:** 15 min · **Timer:** 15:00 · **Special:** The printer only prints sideways · **Unlock:** 20 rep
 
 ## Briefing (everyone sees this)
 
@@ -402,7 +402,7 @@ Gloria Vane had been fixing the talent show for years and taking bets on it. Mon
 **Key links (score bonus)**
 
 - **WHO:** E01 (Statement: Gloria Vane, Lead Investigator) —contradicts→ E04 (Fly loft door log, Intelligence Analyst)
-- **HOW:** E12 (Witness: Barnaby, stagehand, Field Investigator) —linked→ E10 (Sandbag 4 and its rope end, Forensics Specialist)
+- **HOW:** E10 (Sandbag 4 and its rope end, Forensics Specialist) —linked→ E23 (Close-up: up in the ropes, Field Investigator)
 - **WHY:** E06 (Texts: Monty and Gloria, Intelligence Analyst) —supports→ E13 (Backstage photo: the vote cupboard, Field Investigator)
 
 **Designed handoffs (information that only makes sense when two roles talk)**

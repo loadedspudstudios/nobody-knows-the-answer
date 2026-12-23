@@ -4,7 +4,7 @@
   "title": "The Missing Millionaire",
   "type": "Missing Person",
   "category": "missing",
-  "difficulty": 2,
+  "difficulty": 3,
   "est_minutes": 12,
   "timer_seconds": 840,
   "special_condition": "Conflicting witnesses",

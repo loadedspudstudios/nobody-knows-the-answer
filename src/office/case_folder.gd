@@ -50,7 +50,7 @@ func summary() -> Dictionary:
 	if d == null or drawer == null:
 		return {}
 	var mine: Array = d.catalog.filter(func(c: Dictionary) -> bool:
-		return clampi(int(c["difficulty"]), 1, CaseDrawer.TIERS.size()) == drawer.tier + 1)
+		return int(CaseTiers.of(int(c["difficulty"]))["tier"]) == drawer.tier + 1)
 	return mine[index] if index < mine.size() else {}
 
 

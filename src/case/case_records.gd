@@ -70,6 +70,7 @@ static func detail(r: Dictionary, tag: String) -> Dictionary:
 	if not out["sealed"]:
 		out["chosen"] = r.get("chosen", {})
 		out["correct"] = r.get("correct", {})
+		out["kept"] = str(r.get("sealed", "")) != ""  # P32-05: nobody marked this one
 	return out
 
 

@@ -1,6 +1,6 @@
 # Case 006: Where Is Mittens?
 
-**Category:** missing · **Type:** Missing Cat · **Difficulty:** ★☆☆ · **Est.:** 10 min · **Timer:** 12:00 · **Special:** Everyone is lying about something. None of it is serious. Except one thing. · **Unlock:** 0 rep
+**Category:** missing · **Type:** Missing Cat · **Difficulty:** ★☆☆☆☆☆ (A, easy) · **Est.:** 10 min · **Timer:** 12:00 · **Special:** Everyone is lying about something. None of it is serious. Except one thing. · **Unlock:** 0 rep
 
 ## Briefing (everyone sees this)
 

@@ -1,6 +1,6 @@
 # Case 004: Death at the Karaoke Bar
 
-**Category:** murder · **Type:** Murder · **Difficulty:** ★★☆ · **Est.:** 14 min · **Timer:** 15:00 · **Special:** The scene was cleaned before police arrived · **Unlock:** 10 rep
+**Category:** murder · **Type:** Murder · **Difficulty:** ★★★☆☆☆ (C, tricky) · **Est.:** 14 min · **Timer:** 15:00 · **Special:** The scene was cleaned before police arrived · **Unlock:** 10 rep
 
 ## Briefing (everyone sees this)
 

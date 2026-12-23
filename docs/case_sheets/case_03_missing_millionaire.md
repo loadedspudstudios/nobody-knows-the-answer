@@ -1,6 +1,6 @@
 # Case 003: The Missing Millionaire
 
-**Category:** missing · **Type:** Missing Person · **Difficulty:** ★★☆ · **Est.:** 12 min · **Timer:** 14:00 · **Special:** Conflicting witnesses · **Unlock:** 0 rep
+**Category:** missing · **Type:** Missing Person · **Difficulty:** ★★★☆☆☆ (C, tricky) · **Est.:** 12 min · **Timer:** 14:00 · **Special:** Conflicting witnesses · **Unlock:** 0 rep
 
 ## Briefing (everyone sees this)
 

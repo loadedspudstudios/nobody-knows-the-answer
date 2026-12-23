@@ -4,7 +4,7 @@
   "title": "Murder at the Talent Show",
   "type": "Murder",
   "category": "murder",
-  "difficulty": 3,
+  "difficulty": 4,
   "est_minutes": 15,
   "timer_seconds": 900,
   "special_condition": "The printer only prints sideways",
@@ -85,7 +85,7 @@
   ],
   "key_links": [
     { "a": "E01", "b": "E04", "type": "contradicts", "answers": "who" },
-    { "a": "E12", "b": "E10", "type": "linked", "answers": "how" },
+    { "a": "E10", "b": "E23", "type": "linked", "answers": "how" },
     { "a": "E06", "b": "E13", "type": "supports", "answers": "why" }
   ],
   "handoffs": [

@@ -200,9 +200,9 @@ func _accusation(r: Dictionary) -> void:
 		PaperKit.paragraph("Nothing. The clock beat them to it.", 26, _desk, Rect2(658, 404, 450, 60))
 	var y := 398.0
 	for f: String in (["who", "how", "why"] if not chosen.is_empty() else []):
-		var ok: bool = r["correct"].get(f, false)
 		var pen := Newspaper.Pen.new()
-		pen.ok = ok
+		pen.ok = r["correct"].get(f, false)
+		pen.unknown = r.get("kept", false)
 		pen.position = Vector2(652, y)
 		pen.size = Vector2(32, 32)
 		_desk.add_child(pen)

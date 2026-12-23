@@ -1,6 +1,6 @@
 # Case 002: The Shredder Job
 
-**Category:** espionage · **Type:** Embezzlement · **Difficulty:** ★☆☆ · **Est.:** 12 min · **Timer:** 13:00 · **Special:** A suspect has an obvious motive and is lying about something else · **Unlock:** 0 rep
+**Category:** espionage · **Type:** Embezzlement · **Difficulty:** ★★☆☆☆☆ (B, medium) · **Est.:** 12 min · **Timer:** 13:00 · **Special:** A suspect has an obvious motive and is lying about something else · **Unlock:** 0 rep
 
 ## Briefing (everyone sees this)
 

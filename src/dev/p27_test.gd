@@ -25,12 +25,14 @@ func keeps_quiet(ghost: bool = false) -> Dictionary:
 	var leads := _scene().get_node("Leads") as Leads
 	var got := JSON.stringify([_inv().evidence, _inv().digs, _inv().waiting, _inv().board_node()._state(), leads.my_leads, leads.my_slips,
 		Casework.of(self).jobs, _scene().get_node("LobbyUI").get("last_briefing")])
-	var ok := (ghost or got.length() > 2000) and not got.contains("reliability") and not got.contains("\"truth\"")
+	var ok := (ghost or got.length() > 2000) and not got.contains("reliability") and not got.contains("\"truth\"") and not got.contains("cleared_by")
 	for f: String in DirAccess.get_files_at("res://data/cases"):
 		if f.ends_with(".json"):
 			var c: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/cases/" + f))
 			for u: Dictionary in ((c.get("case", c) as Dictionary).get("reliability", {}) as Dictionary).get("untrue", []):
 				ok = ok and not got.contains(JSON.stringify(u["truth"]).trim_prefix("\"").trim_suffix("\""))
+			var frame: Dictionary = (c.get("case", c) as Dictionary).get("frame", {})  # P32-04: the obvious answer that is wrong
+			ok = ok and (frame.is_empty() or not got.contains(JSON.stringify(frame["note"]).trim_prefix("\"").trim_suffix("\"").left(60)))
 	return {"p27_answers_stay_with_the_host": ok}
 
 

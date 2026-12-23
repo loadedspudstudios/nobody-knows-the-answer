@@ -73,7 +73,7 @@ One open-plan office, 20 m × 14 m (widened 2026-12-18 so four players can move 
 
 | Object | Lobby behavior | Investigation behavior |
 |---|---|---|
-| Central island | 3 drawers of case folders by difficulty (Cases A, B, C), read, propose; claim the Lead role | Drawers shut; Lead tools, accusation |
+| Central island | 6 half-height drawers of case folders by difficulty (Cases A, B, C on top, D, E, F below; Phase 32), read, propose; claim the Lead role | Drawers shut; Lead tools, accusation |
 | Investigation Board (whole wall) | Free doodling with pins and string (resets) | Persistent case board |
 | Free fifth desk | Sit, spin chair, "Out for lunch" placard | Same; kept for a fifth player |
 | Forensic workstation | Sit, toy microscope | Forensic tools |
@@ -118,7 +118,7 @@ One base body (stylized, chunky) with 3 skin tones and 3 hair colors (hair shape
 
 ## 7. Starting a case: island, folder, vote
 
-1. Any player pulls out a drawer in the island (Cases A easy, B harder, C hardest) and opens a folder (E). The folder opens in their hands and shows: case name, difficulty (1 to 3 stars), estimated time, number of suspects (always 3 in the slice), case type, and one special condition.
+1. Any player pulls out a drawer in the island (Phase 32: Cases A easy, B medium, C tricky on top; D hard, E brutal, F unsolvable below) and opens a folder (E). The folder opens in their hands and shows: case name, difficulty (1 to 6 stars), the drawer and its rules, estimated time, number of suspects (always 3 in the slice), case type, and one special condition.
 2. Press E again to **Propose**. A big rubber-stamp "PROPOSED" lands on the folder, the folder floats above the island, and every player gets a vote prompt.
 3. Each player votes **Accept** or **Decline** from anywhere in the office. Not voting = waiting. Since Phase 28 the proposed folder floats in view and every vote slaps that player's own sticker on it: always a green tick or a red cross, with their own words.
 4. Unanimous Accept starts the case. Any Decline cancels it with a sad trombone. A proposal times out after 30 seconds.

@@ -37,7 +37,7 @@ func open(info: Dictionary) -> void:
 	no.name = "No"
 	var title := PaperKit.paragraph(str(s["title"]), 54, _paper, Rect2(44, 66, 780, 70), false, 30)
 	title.add_theme_color_override("font_color", Look.INK)
-	PaperKit.line(CaseLibrary.stars(int(s["difficulty"])), 40, _paper, Vector2(850, 72), false, Look.RED)
+	PaperKit.line(CaseLibrary.stars(int(s["difficulty"])), 34, _paper, Vector2(850, 78), false, Look.RED)
 	PaperKit.line("%s wants to take this case." % info["proposer_name"], 32, _paper, Vector2(46, 130), false, Look.INK)
 	_hint = PaperKit.paragraph("", 34, _paper, Rect2(44, 352, DESIGN.x - 88, 48), false, 24)
 	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

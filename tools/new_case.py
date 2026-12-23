@@ -29,6 +29,8 @@ def build(t, number, title, category, condition="", difficulty=1, unlock=0):
     c = json.loads(json.dumps(t["case"]))
     sig = t["signatures"][category]
     c.update(id=f"case_{number:02d}", number=f"{number:03d}", title=title, type=TYPES[category], category=category, difficulty=difficulty, unlock_reputation=unlock)
+    with open(os.path.join(ROOT, "data", "case_tiers.json"), encoding="utf-8") as f:
+        c["timer_seconds"] = json.load(f)[difficulty - 1]["timer"][1]  # P32: each drawer has its own clock
     if condition:
         c["special_condition"] = CONDITIONS[condition]
         c["condition"] = condition
@@ -228,7 +230,7 @@ def main():
     p.add_argument("title", nargs="?")
     p.add_argument("category", nargs="?", choices=sorted(TYPES))
     p.add_argument("--condition", default="", choices=["", *CONDITIONS])
-    p.add_argument("--difficulty", type=int, default=1, choices=[1, 2, 3])
+    p.add_argument("--difficulty", type=int, default=1, choices=range(1, 7), help="the drawer: 1 easy (A) to 6 unsolvable (F)")
     p.add_argument("--unlock", type=int, default=0, help="reputation needed (0, 10 or 20)")
     p.add_argument("--check", action="store_true")
     p.add_argument("--publish", action="store_true")

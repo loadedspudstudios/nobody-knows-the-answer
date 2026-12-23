@@ -29,7 +29,7 @@ var evidence: Array = []  # this peer's sanitized items
 var paper: Dictionary = {}  # role -> sheets left (public)
 var labs: Dictionary = {}  # evidence_id -> {"state": "idle"|"running"|"done", "until_ms": int}
 var compares: Dictionary = {}  # evidence_id -> {suspect_index: bool}
-var accusation_options: Dictionary = {}  # "who"|"how"|"why" -> [[token, label] x3] (Lead only)
+var accusation_options: Dictionary = {}  # "who"|"how"|"why" -> [[token, label] x3, or x2 where the drawer strikes one out] (Lead only)
 var submitted: bool = false
 var suspects: Array = []  # public suspect names, in briefing order
 var digs: Array = []  # P3B: this peer's open minigames, sanitized (labels only, never replies or unlocks)
@@ -229,6 +229,8 @@ func _build_accusation() -> void:
 	for field: String in sources:
 		var list: Array = (sources[field][0] as Array).duplicate()
 		Roles._shuffle(list, _rng)
+		if field in _director().tier()["strike"]:  # P32-02: the easy drawers come with a wrong answer already gone
+			list.erase(list.filter(func(x: Dictionary) -> bool: return x["id"] != _case["solution"][field])[0])
 		_tokens[field] = {}
 		labels[field] = []
 		for item: Dictionary in list:
@@ -566,7 +568,7 @@ func request_lab(evidence_id: String) -> void:
 	var e: Dictionary = _by_id.get(evidence_id, {})
 	if e.is_empty() or e["kind"] != "lab" or not (e["role"] in _roles.get(peer, [])) or not _visible(e) or _lab_due.has(evidence_id) or labs_done_host(evidence_id) or not _station_ok(e["role"]):
 		return
-	var secs: float = float(e.get("delay_s", 45)) * _director().lab_scale()
+	var secs: float = float(e.get("delay_s", 45)) * _director().wait_scale()
 	_lab_due[evidence_id] = Time.get_ticks_msec() + int(secs * 1000)
 	_lab_started_host[evidence_id] = true
 	Activity.note(self, peer, "lab")
@@ -607,7 +609,7 @@ func request_dig(dig_id: String, index: int) -> void:
 	st["used"][index] = true
 	Activity.note(self, peer, "dig")
 	var o: Dictionary = options[index]
-	var scale := _director().lab_scale() * Assist.factor(self, "station:" + str(g["role"]))  # P14-04: a helper halves the waits
+	var scale := _director().wait_scale() * Assist.factor(self, "station:" + str(g["role"]))  # P14-04: a helper halves the waits
 	var lock_s := 0.0
 	var unlocks: String = str(o.get("unlocks", ""))
 	if unlocks != "" and _by_id.has(unlocks) and not _unlocked.has(unlocks) and not _unlock_due.has(unlocks):
@@ -666,7 +668,7 @@ func request_dig_order(dig_id: String, order: Array) -> void:
 			st["ordered"] = false
 	var lock_s := 0.0
 	if not st["ordered"]:
-		lock_s = float(g.get("order_retry_s", 10.0)) * _director().lab_scale() * Assist.factor(self, "station:" + str(g["role"]))
+		lock_s = float(g.get("order_retry_s", 10.0)) * _director().wait_scale() * Assist.factor(self, "station:" + str(g["role"]))
 		st["lock_ms"] = now + int(lock_s * 1000)
 	for p: int in _holders(g["role"]):
 		_c_dig_order.rpc_id(p, dig_id, order if st["ordered"] else [], lock_s)

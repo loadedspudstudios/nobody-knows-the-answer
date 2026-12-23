@@ -1,5 +1,7 @@
 # Development Phases and Tasks
 
+Version 0.9 · 2026-12-23 · Phase 32 built: six case drawers from easy to unsolvable, and eight new cases
+
 Version 0.8 · 2026-12-22 · Phase 31 built: a female body, more clothes, hair and skin tones, ridiculous hats, and a comic intro you make yourself
 
 Version 0.7 · 2026-12-22 · Phase 29 built: evidence, case files and computers restyled after Josh's ReStory reference
@@ -28,6 +30,7 @@ Order rationale: networking and the session state machine come first because eve
 | 4 | **24 to 27: role-based evidence** (design section 18: the evidence chain, the four departments, the six-section board) | Not started |
 | 5 | **31: character expansion** (female body, skin tones, hats, comic intros) | Built out of order at Josh's request; Josh's playtest open |
 | 6 | **28: social behavior** (emotes, custom stickers, claimed desk items) | Built; Josh's playtest open |
+| 6b | **32: six case drawers** (18 cases, easy to unsolvable) | Built at Josh's request; Josh's playtest open |
 | 7 | 7: external playtest of the full game | Not started |
 | 8 | 22: final polish | Not started |
 | 9 | 23: Steam (was Phase 8) | Not started |
@@ -792,6 +795,31 @@ Pictures: `img/p31_office.jpg`, `img/p31_bodies_and_skins.jpg`, `img/p31_hats.jp
 - Hat lamps are decoration. They cast no shadows and work in a power cut, where they are a little useful on purpose.
 - Six of the hats and the evening gown are unlocked by reputation (8 to 50); every hat Josh named is free from the start.
 - Typed words need the word filter (P23-10) before public lobbies.
+
+## Phase 32: Six case drawers, easy to unsolvable
+
+Added and built 2026-12-23 at Josh's request: the island has room for two drawers per section, one on top and one below, so three drawers become six. Each holds 3 to 5 cases, from easy to unsolvable (95% of teams fail).
+
+**Exit test:** a new group solves most of drawer A. A group that knows the game loses in drawer F, and wants to go straight back in.
+
+| ID | Task | Owner | Size |
+|---|---|---|---|
+| P32-01 ✅ | Six difficulty tiers in one file, `data/case_tiers.json`: sheets of paper, waits, interruptions, reputation, and what a lost case tells you | C | M |
+| P32-02 ✅ | Six half-height drawers in the island (A, B, C on top, D, E, F below). Opening one shuts the one above or below it. Six stars and the drawer's rules on the folder. Easy accusation forms come with one wrong How and Why already crossed off (Medium: How) | C | M |
+| P32-03 ✅ | The validator knows what belongs in each drawer: how many key links have an end that must be earned, how many things aren't true, timer range, paper | C | M |
+| P32-04 ✅ | Eight new cases, 011 to 018: two Hard, three Brutal, three Unsolvable. The last two drawers have a `frame`: an obvious answer that is wrong, and evidence that takes it apart | C | L |
+| P32-05 ✅ | Sealed answers: a lost Brutal case only says how many of the three were right, a lost Unsolvable case says nothing. The solution never leaves the host, so the case can be tried again | C | M |
+| P32-06 ✅ | `tools/case_odds.py` estimates how often a team solves each case; `tools/busy_report.py` prints the real win rate per drawer from the playtest log | C | S |
+| P32-07 ✅ | Cover pictures for the eight new cases; autotest checks for all of the above; `--p32_shots` | C | S |
+| P32-08 | Playtest: does each drawer feel harder than the one before, and is Unsolvable near 95% on the first try? Then tune `data/case_tiers.json` | J | M |
+
+Pictures: `img/p32_island.jpg`, `img/p32_folders.jpg`, `img/p32_lost_cases.jpg`.
+
+**How it is built**
+- `CaseTiers` reads the tier file. The Director asks it for paper, waits (`wait_scale`), interruptions (`gap`, `mercy`) and reputation; nothing else in the game compares difficulty numbers.
+- Case 010 moved to Hard and one of its key links now needs an earned photo. Cases 003 and 004 moved to Tricky and 002 to Medium; their text is unchanged.
+- The estimate is a model with guessed constants, set so that the drawers land near their targets (about 74, 68, 50, 36, 18 and 7% solved). It is good for comparing cases, and it is not a measurement.
+- Known limit: knowing that the obvious suspect in E and F is innocent helps a regular group a little. `frame` varies which How and Why are right, but the Who is always wrong.
 
 ## Phase 7: External playtest and tuning (runs after Phases 14 to 21 and 24 to 28)
 

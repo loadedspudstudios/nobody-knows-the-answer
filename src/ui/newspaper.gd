@@ -44,9 +44,12 @@ func print_edition(r: Dictionary, board: InvestigationBoard) -> void:
 	_head.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	var why := _type(str(r["reason"]), Vector2(44, 206), 18, 1092, HORIZONTAL_ALIGNMENT_CENTER)
 	why.add_theme_color_override("font_color", PaperKit.PENCIL.lightened(0.12))
-	_story(r["solution"])
+	if str(r.get("sealed", "")) == "":
+		_story(r["solution"])
+	else:
+		_no_story(int(r.get("right", -1)), str(CaseTiers.of(int(r["difficulty"]))["letter"]))
 	_picture(board)
-	_verdict(r.get("chosen", {}), r.get("correct", {}))
+	_verdict(r.get("chosen", {}), r.get("correct", {}), str(r.get("sealed", "")) != "")
 	_score(r)
 	_type("On the case: %s" % ", ".join(r["team"]), Vector2(48, 670), 15, 800)
 	_hint = PaperKit.write("[Space] Back to the office", 22, _page, false, PaperKit.STAMP_RED)
@@ -100,6 +103,18 @@ func _story(sol: Dictionary) -> void:
 	PaperKit.paragraph(words, 19, _page, Rect2(LEFT_COL.position + Vector2(0, 36), LEFT_COL.size - Vector2(0, 38)), true, 11)
 
 
+## P32-05: a lost case from the last drawers. The answer stays in the file, so the team can come back for it.
+func _no_story(right: int, letter: String) -> void:
+	_text("The truth", Fonts.headline(), 30, PaperKit.PENCIL, LEFT_COL.position + Vector2(0, -6), Vector2(LEFT_COL.size.x, 36))
+	_text("NOBODY KNOWS THE ANSWER", Fonts.headline(), 38, PaperKit.STAMP_RED, LEFT_COL.position + Vector2(0, 44), Vector2(LEFT_COL.size.x, 100))
+	var words := "The case stays open. It's back in drawer %s, exactly as it was, apart from the coffee ring." % letter
+	if right >= 0:
+		words += "\n\nThe court will say only this: of Who, How and Why, the agency got %s right." % ["none", "one", "two"][mini(right, 2)]
+	else:
+		words += "\n\nThe court was asked how close the agency came. The court laughed."
+	PaperKit.paragraph(words, 21, _page, Rect2(LEFT_COL.position + Vector2(0, 156), LEFT_COL.size - Vector2(0, 160)), true, 14)
+
+
 func _picture(board: InvestigationBoard) -> void:
 	var shot := TextureRect.new()
 	shot.position = PICTURE.position + Vector2(6, 6)
@@ -119,7 +134,7 @@ func _develop(board: InvestigationBoard, shot: TextureRect) -> void:
 
 
 ## Middle column: the agency's answer, marked in pen.
-func _verdict(chosen: Dictionary, correct: Dictionary) -> void:
+func _verdict(chosen: Dictionary, correct: Dictionary, kept: bool = false) -> void:
 	_text("What the agency said", Fonts.headline(), 24, PaperKit.PENCIL, Vector2(414, FOOT_Y), Vector2(400, 30))
 	if chosen.is_empty():
 		_type("Nothing. The clock ran out while they were still pointing at things.", Vector2(414, FOOT_Y + 42), 17, 380)
@@ -132,6 +147,7 @@ func _verdict(chosen: Dictionary, correct: Dictionary) -> void:
 		PaperKit.paragraph(said, 18, _page, Rect2(500, y - 2, 306, 48), true)
 		var pen := Pen.new()
 		pen.ok = ok
+		pen.unknown = kept
 		pen.position = Vector2(412, y - 6)
 		pen.size = Vector2(36, 36)
 		_page.add_child(pen)
@@ -149,6 +165,9 @@ func _score(r: Dictionary) -> void:
 	if not parts.is_empty():
 		rows = [["Solved", parts["solved"]], ["Board links", "%s  (%d of %d key)" % [parts["links"], int(parts.get("key_found", 0)), int(parts.get("key_total", 3))]],
 			["Not true", _calls(parts)], ["Time", parts["time"]], ["Paper left", parts["paper"]]]
+		if str(r.get("sealed", "")) == "none":
+			rows[1][1] = "nobody's saying"
+			rows[2][1] = "nobody's saying"
 	rows.append(["Reputation", "+%d  (total %d)" % [int(r["rep"]), int(r["reputation"])]])
 	var y := FOOT_Y + 52.0
 	for row: Array in rows:
@@ -201,13 +220,16 @@ class Front:
 		draw_rect(PICTURE, ink, false, 2.0)
 
 
-## A tick or a cross in felt pen.
+## A tick, a cross or a question mark in felt pen.
 class Pen:
 	extends Control
 	var ok: bool = false
+	var unknown: bool = false  # P32-05: nobody is telling
 
 	func _draw() -> void:
-		if ok:
+		if unknown:
+			draw_string(Fonts.headline(), Vector2(0, 30), "?", HORIZONTAL_ALIGNMENT_CENTER, 36, 36, PaperKit.STAMP_RED)
+		elif ok:
 			draw_polyline(PackedVector2Array([Vector2(6, 18), Vector2(14, 28), Vector2(33, 3)]), RIGHT_PEN, 5.0, true)
 		else:
 			draw_line(Vector2(6, 5), Vector2(29, 29), PaperKit.STAMP_RED, 5.0, true)

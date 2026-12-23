@@ -1,25 +1,54 @@
 # Playtest case files
 
-Ten handcrafted cases. 001 to 006 came with the vertical slice, 007 to 010 with Phase 20. Each `.json` file in `data/cases` is the source of truth the game loads; each `.md` file in `docs/case_sheets` is generated from it for reading and paper playtests.
+Eighteen handcrafted cases, three in each of the island's six drawers. 001 to 006 came with the vertical slice, 007 to 010 with Phase 20, 011 to 018 with Phase 32. A drawer holds 3 to 5. Each `.json` file in `data/cases` is the source of truth the game loads; each `.md` file in `docs/case_sheets` is generated from it for reading and paper playtests.
 
-| # | Case | Category | Difficulty | Timer | Unlock | Special |
+| Drawer | # | Case | Category | Timer | Unlock (rep) | Special |
 |---|---|---|---|---|---|---|
-| 001 | The Purloined Prize Pumpkin | Theft | ★☆☆ | 12:00 | 0 | Tutorial |
-| 002 | The Shredder Job | Espionage | ★☆☆ | 13:00 | 0 | Obvious-motive suspect lies about something else |
-| 003 | The Missing Millionaire | Missing | ★★☆ | 14:00 | 0 | Conflicting witnesses |
-| 004 | Death at the Karaoke Bar | Murder | ★★☆ | 15:00 | 10 rep | Scene was cleaned |
-| 005 | The Lighthouse Gala | Murder | ★★★ | 16:00 | 20 rep | Planted (forged) evidence |
-| 006 | Where Is Mittens? | Missing | ★☆☆ | 12:00 | 0 | Everyone lies, only one lie matters |
-| 007 | The Button Job | Theft | ★★☆ | 14:00 | 10 rep | None |
-| 008 | Twelve Minus One Penguins | Missing | ★☆☆ | 13:00 | 0 | **Lost voice** |
-| 009 | The Sauce Must Not Leave | Espionage | ★★☆ | 14:00 | 10 rep | **Paper shortage** |
-| 010 | Murder at the Talent Show | Murder | ★★★ | 15:00 | 20 rep | **Sideways printer** |
+| A Easy | 001 | The Purloined Prize Pumpkin | Theft | 12:00 | 0 |  |
+| A Easy | 006 | Where Is Mittens? | Missing | 12:00 | 0 |  |
+| A Easy | 008 | Twelve Minus One Penguins | Missing | 13:00 | 0 | **Lost voice** |
+| B Medium | 002 | The Shredder Job | Espionage | 13:00 | 0 |  |
+| B Medium | 007 | The Button Job | Theft | 14:00 | 10 |  |
+| B Medium | 009 | The Sauce Must Not Leave | Espionage | 14:00 | 10 | **Paper shortage** |
+| C Tricky | 003 | The Missing Millionaire | Missing | 14:00 | 0 |  |
+| C Tricky | 004 | Death at the Karaoke Bar | Murder | 15:00 | 10 |  |
+| C Tricky | 005 | The Lighthouse Gala | Murder | 16:00 | 20 |  |
+| D Hard | 010 | Murder at the Talent Show | Murder | 15:00 | 20 | **Sideways printer** |
+| D Hard | 011 | The Big Cheese Has Rolled | Theft | 14:00 | 25 |  |
+| D Hard | 012 | Legs Eleven Has Leaked | Espionage | 14:00 | 30 |  |
+| E Brutal | 013 | Nobody Is In The Badger | Missing | 12:30 | 40 |  |
+| E Brutal | 014 | Death by Trifle | Murder | 12:30 | 40 |  |
+| E Brutal | 015 | The Number 12 Is Late | Theft | 12:45 | 40 |  |
+| F Unsolvable | 016 | Murder on the Miniature Express | Murder | 10:00 | 60 |  |
+| F Unsolvable | 017 | Nobody Leaked It | Espionage | 10:00 | 60 |  |
+| F Unsolvable | 018 | Where Is Everybody? | Missing | 10:00 | 60 | **Lost voice** |
+
+## The six drawers
+
+`difficulty` (1 to 6) is the drawer. The rules live in `data/case_tiers.json`; the game, the validator and the odds model all read that file.
+
+| | A Easy | B Medium | C Tricky | D Hard | E Brutal | F Unsolvable |
+|---|---|---|---|---|---|---|
+| Meant to be solved, first try | 85% | 70% | 55% | 35% | 15% | 5% |
+| Sheets of paper each | 4 | 4 | 4 | 3 | 3 | 2 |
+| Lab, warrant and wrong-pick waits | × 0.75 | × 1 | × 1.1 | × 1.25 | × 1.5 | × 2 |
+| Time between interruptions | × 1.3 | × 1 | × 0.95 | × 0.9 | × 0.8 | × 0.7 |
+| Interruptions ease off for a slow team | yes | yes | yes | yes | no | no |
+| Wrong answers already crossed off the form | How, Why | How | | | | |
+| Key links with an end you have to earn | 0 | 0 | 0 | 1 | 2 | 3 |
+| Things that aren't true, at least | 3 | 3 | 3 | 3 | 4 | 5 |
+| An obvious answer that is wrong (`frame`) | | | | | yes | yes |
+| A lost case tells you | everything | everything | everything | everything | how many were right | nothing |
+| Reputation for solving it | × 1 | × 1 | × 1.25 | × 1.5 | × 2 | × 4 |
+
+- **Unsolvable is a promise, not a trick.** Every F case has one right answer that the evidence supports, and the validator checks that it can be reached. It is a lot to do in ten minutes.
+- **How hard is it really?** `python3 tools/case_odds.py` plays every case thousands of times with made-up teams. Its constants about people are guesses, so use it to compare cases, not as proof. After playtests, `python3 tools/busy_report.py` prints the real win rate per drawer.
 
 ## Write a new case in a day
 
 The target after launch is **one new case a month**.
 
-1. **Start:** `python3 tools/new_case.py "Death of a Snowman" murder` (or `missing`, `theft`, `espionage`; add `--condition landscape`, `--difficulty 2`, `--unlock 10`). It writes a complete case into `data/case_drafts` with a TODO wherever words are needed. The ids, unlocks, clocks and links already fit together, so you mostly write jokes.
+1. **Start:** `python3 tools/new_case.py "Death of a Snowman" murder` (or `missing`, `theft`, `espionage`; add `--condition landscape`, `--difficulty 1` to `6` for the drawer, `--unlock 10`). It writes a complete case into `data/case_drafts` with a TODO wherever words are needed. The ids, unlocks, clocks and links already fit together, so you mostly write jokes.
 2. **Story first (1 h).** Fill in `briefing`, `suspects`, `methods`, `motives` and `solution`. Say the solution out loud in three sentences. If you can't, simplify it.
 3. **The three key links (1 h).** Who: E03 against E04. How: E10 with E13. Why: E08 with E14. Each pair must make sense only when two people talk.
 4. **The rest of the evidence (2 h).** Every `body` says what the item is for. Then its `pin`: a few big words (20 characters) and one short fact (26).
@@ -87,11 +116,12 @@ The validator is Python and the game is GDScript, so the dealing exists twice. A
 - `solution`: `who`, `how`, `why` ids plus a plain-language explanation.
 - `evidence[]`: `id`, `role` (`lead|forensic|intel|field`), `tool` (role's tool id), `kind`, `title`, `body`, optional `timestamp`, `matches` (Print Compare only, the suspect id), `delay_s` (Lab Request only).
 - `model` (P29-05, optional, on evidence and `digs[]`): the 3D evidence model that illustrates it, `PROP_Ev*` from `assets/models/props`. A `hotspot` minigame with a model needs `at: [x, y, z]` (metres, in the model's space) on every option.
-- `jobs[]` (P25, host only): exactly one of each kind: `exam` and `compare` (Forensics), `finance`, `cctv` and `search` (Intel), `scene` and `identify` (Field), plus two `witness` calls (Field). `{id, kind, role, tool, title, unlocks, steps[]}`. `unlocks` is a hidden item of the same department that nothing else needs for a key link. Step types: `uv` (3 spots with `at: [x, y, z]`), `photo`, `compare` (`test` and a `look` per option), `pick` (3 options with an optional `icon` and `sub`), `still` (a `window`, the `moment` when only the right person is in view, a `miss` line and a CCTV `feed`, where a track can have its own `look`) and `who` (the 3 suspects). Every step with options has an `answer` (0 to 2) and a `reply` per option.
+- `jobs[]` (P25, host only): exactly one of each kind: `exam` and `compare` (Forensics), `finance`, `cctv` and `search` (Intel), `scene` and `identify` (Field), plus two `witness` calls (Field). `{id, kind, role, tool, title, unlocks, steps[]}`. `unlocks` is a hidden item of the same department. In drawers A to C no key link may need it; from D up it can be the hidden end of one. Step types: `uv` (3 spots with `at: [x, y, z]`), `photo`, `compare` (`test` and a `look` per option), `pick` (3 options with an optional `icon` and `sub`), `still` (a `window`, the `moment` when only the right person is in view, a `miss` line and a CCTV `feed`, where a track can have its own `look`) and `who` (the 3 suspects). Every step with options has an `answer` (0 to 2) and a `reply` per option.
   - `witness` (P26): `witness` is the statement being followed up, `unlocks` what they sign. Steps: one `approach` (`prompt`, and `say`: how they pick up, for Friendly, Professional, Aggressive), then three `ask` steps. Exactly one useful question per step (`answer`). An option has a `reply`, or `replies` with one per approach. The last question must be the one that leads to the statement; its reply is hardly seen, because they sign.
   - `scene` (P26): three `spot` steps with a `place`, a `scene` (one of the CCTV scenes) and three options with a `reply` and a `pos` (share of the picture, 0 to 1). `unlocks` is a photo; the host adds the "Also on site" lines and the red ring.
   - `identify` (P26): one `profile` step with three `wanted` facts and three options with three `facts` each. Only the right one matches all three. `unlocks` is an item of type `ident`; the host adds the ticks.
   - `witness_tells` names the `job` where the truth comes out, and a dealt herring brings its own `interview` for J7.
+- `frame{}` (P32-04, drawers E and F only, host only): `{who, how, why, items, cleared_by, note}`, the answer everything points at in the first minute. `who` must be innocent; in E at least 1 of the three is wrong, in F at least 2. `items` are what everybody starts with (E 3+, F 4+, from three departments). `cleared_by` is at least two earned items from two departments that take it apart. Change which parts are right from case to case, so "the obvious answer" never becomes a rule.
 - `look` (P25-04): the numbers that draw a pattern in `PatternView`. The sample is drawn from the right option, damaged, so two options may never be the same. Lengths: print 4, casing 3, shoe 3, fabric 3, hair 4, toolmark 2 to 6, blood 3, dna 3 to 8.
 - `confidence` (P25-03, on the print that the exam earns): 80 to 99, shown as `MATCH: NAME · 94%`.
 - `type` (P25-07, optional, on evidence): the report type when the kind alone doesn't say it: `record`, `log`, `map`, `message`, `phone` or `bank`.
@@ -103,7 +133,7 @@ The validator is Python and the game is GDScript, so the dealing exists twice. A
 - `reliability{}` (P27-03, host only): what belongs in the NOT TRUE patch on the board.
   - `untrue[]`: 3 to 6 of `{item, kind: "lie"|"mistake"|"forgery", truth, by}`. `truth` is what really happened (42 characters at most) and is printed on the results paper. `by` is the item that shows it; it has to come from another department, unless it is the witness's own tell. Every false side of a `two_views` pair and every false witness must be listed.
   - `half[]`: items that are partly true (a cracked interview that still dodges something). They count neither way.
-- `two_views[]` (P15-04, host only): exactly 2 pairs `{id, event, a, b, true: "a"|"b", explains, note}`. Two roles get different accounts of one event; `true` names the right side, `explains` is a third reachable item that shows why the other side is a lie or a mistake. The two sides must reach different roles. Strung together they flag ?! like contradictions (not on 3-star cases).
+- `two_views[]` (P15-04, host only): exactly 2 pairs `{id, event, a, b, true: "a"|"b", explains, note}`. Two roles get different accounts of one event; `true` names the right side, `explains` is a third reachable item that shows why the other side is a lie or a mistake. The two sides must reach different roles. Strung together they flag ?! like contradictions (the board stopped showing this in P29-13).
 - `witness_tells[]` (P15-05, host only): at least 1 `{witness, tell, dig, kind, note}`. `witness` is a visible Field witness statement that is the wrong side of a `two_views` pair; `tell` is a hidden Field follow-up (wasn't wearing glasses, was asleep, owes the suspect money) that `dig` unlocks and that the pair names as its `explains`.
 - `verifies{}` (P15-02, host only): `eid -> {role, tool, text}`. When someone marks that item Doubtful on the board, the holder of `role` gets a verification lead with `text` (up to 80 characters; say which tool, never which side is true). Items without an entry fall back to their own role and tool. Every `two_views` side needs an entry.
 - `visitor` (P19-04): `{role, unlocks, at}`. Someone leaves a sealed statement at the front desk after `at` of the case timer (0.25 to 0.6). `unlocks` is a hidden item of that role which no minigame opens; its holder collects it from the Receptionist. It should clear an innocent, never name the culprit.
@@ -123,4 +153,4 @@ You can test a case at a table before anyone loads the game, and it's the cheape
 5. Print Compare: Forensic gets the result only after they say which suspect they think matches. Lab results: GM hands them over 45 s after they're requested.
 6. Every ~90 s the GM fires a distraction (stand up and walk to another seat for 15 s; or the GM "calls" a random player and whispers a tip-off).
 7. Lead fills in Who/How/Why. All three must be right to win (one attempt). Track time, score, and where people got stuck.
-8. For 3-star cases the GM does not confirm contradictions; for 1 and 2-star cases the GM says "those don't fit" when players link a listed pair.
+8. From drawer C up the GM does not confirm contradictions; for drawers A and B the GM says "those don't fit" when players link a listed pair.

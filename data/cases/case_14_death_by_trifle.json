@@ -1,0 +1,1387 @@
+{
+  "id": "case_14",
+  "number": "014",
+  "title": "Death by Trifle",
+  "type": "Murder",
+  "category": "murder",
+  "difficulty": 5,
+  "est_minutes": 12,
+  "timer_seconds": 750,
+  "special_condition": "none",
+  "unlock_reputation": 40,
+  "timeline": {"start": "15:30", "end": "18:00"},
+  "briefing": {
+    "summary": "Sir Quentin Bunn, judge of The Nation's Nicest Bake, has been found face down in a trifle. He'd been about to say something unkind about a sponge. The trifle is ruined. The crew have asked, quietly, whether the layers further down are all right.",
+    "victim": "Sir Quentin Bunn, 66, judge, moustache, four cookbooks",
+    "location": "The big white tent, The Nation's Nicest Bake",
+    "time_window": "Last seen eating 16:30. Found in the trifle 17:10."
+  },
+  "suspects": [
+    {
+      "id": "S1",
+      "name": "Marigold Pudd",
+      "mug": {"skin": 0, "hair": "bun", "hair_color": "grey", "hat": "none", "face": "none", "glasses": "round", "top": "coral"},
+      "occupation": "Finalist, 71, everybody's favourite",
+      "id_tag": "Baker's pass 03",
+      "look": "Flowery apron, pearls, calls everyone 'petal'"
+    },
+    {
+      "id": "S2",
+      "name": "Bruno Flambini",
+      "mug": {"skin": 1, "hair": "slick", "hair_color": "black", "hat": "none", "face": "walrus", "glasses": "none", "top": "offwhite"},
+      "occupation": "The other judge. Shouts at pastry.",
+      "id_tag": "Baker's pass 06",
+      "look": "White jacket, red neckerchief, moustache drawn on"
+    },
+    {
+      "id": "S3",
+      "name": "Toby Whisk",
+      "mug": {"skin": 2, "hair": "curly", "hair_color": "brown", "hat": "cap", "face": "none", "glasses": "none", "top": "plant"},
+      "occupation": "Runner. Holds things. Eats things.",
+      "id_tag": "Baker's pass 09",
+      "look": "Headset, green T-shirt, cream on his chin"
+    }
+  ],
+  "methods": [
+    {"id": "M1", "label": "Hit him with a frozen baguette"},
+    {"id": "M2", "label": "Poisoned the trifle"},
+    {"id": "M3", "label": "Pushed him off the cake stand"}
+  ],
+  "motives": [
+    {"id": "W1", "label": "He stole a family recipe"},
+    {"id": "W2", "label": "To get his job on the telly"},
+    {"id": "W3", "label": "He called somebody's sponge 'damp'"}
+  ],
+  "solution": {
+    "who": "S1",
+    "how": "M1",
+    "why": "W1",
+    "explanation": "Page 61 of Sir Quentin's new book was the lemon drizzle Marigold's nana made up in 1931. Marigold asked him nicely. He said 'who?'. At 16:39 she took a baguette out of the deep freeze, where it had been since Monday, and hit him with it once. Then she warmed it through, sliced it, and served it as bread and butter pudding. The crew had seconds. So did two police officers. It got a nine."
+  },
+  "evidence": [
+    {
+      "id": "E01",
+      "role": "lead",
+      "tool": "suspect_files",
+      "kind": "statement",
+      "title": "Statement: Marigold Pudd",
+      "pin": {"piece": "quote", "big": "ICING MY BUNS", "fact": "at my bench, all along"},
+      "body": "I was at my bench, petal, icing my buns, from quarter past four until the scream. Poor Sir Quentin. He said my crumb was 'fine'. Have you eaten? You look thin. There's some pudding left.",
+      "leads_from": [{"ask": "intel", "kind": 0, "who": "S1"}]
+    },
+    {
+      "id": "E02",
+      "role": "lead",
+      "tool": "suspect_files",
+      "kind": "statement",
+      "title": "Statement: Bruno Flambini",
+      "pin": {"piece": "quote", "big": "I MADE THE TRIFLE", "fact": "'I am not ashamed'"},
+      "body": "Mamma mia! I make the trifle, yes! I shout at Quentin, yes! Everybody shout at Quentin! At twenty to five I am on the telephone. With who? With nobody! Is private! Is ITALIAN!",
+      "leads_from": [{"ask": "intel", "kind": 0, "who": "S2"}]
+    },
+    {
+      "id": "E03",
+      "role": "lead",
+      "tool": "suspect_files",
+      "kind": "statement",
+      "title": "Statement: Toby Whisk",
+      "pin": {"piece": "quote", "big": "FETCHING THE TEA", "fact": "eleven cups, one go"},
+      "body": "I was fetching tea. All that time. Eleven cups. There was a queue. I didn't see anything and I definitely didn't eat anything. What's on my chin? Nothing's on my chin.",
+      "leads_from": [{"ask": "intel", "kind": 0, "who": "S3"}]
+    },
+    {
+      "id": "E04",
+      "role": "intel",
+      "tool": "access_logs",
+      "kind": "log",
+      "title": "Tent pass log",
+      "pin": {"piece": "slip", "big": "PASS 06, COLD STORE", "fact": "in 16:12, out 16:14"},
+      "body": "16:12 Pass 06 cold store IN\n16:14 Pass 06 cold store OUT\n16:33 cold store door held open by a bun\n16:46 Oven 3 switched on, no pass\n17:10 a scream, all doors",
+      "timestamp": "16:12",
+      "leads_from": [{"dig": "D8", "text": "line up two of the logs"}]
+    },
+    {
+      "id": "E05",
+      "role": "intel",
+      "tool": "access_logs",
+      "kind": "log",
+      "title": "Backstage camera",
+      "pin": {"piece": "slip", "big": "MAN MEETS CREAM", "fact": "16:25 to 16:55"},
+      "body": "16:25 a headset sits down behind the big fake cake. 16:27 he puts a piping bag straight into his mouth. 16:55 he stands up slowly. Eleven empty cups are next to him, still empty.",
+      "timestamp": "16:25"
+    },
+    {
+      "id": "E06",
+      "role": "intel",
+      "tool": "comms_logs",
+      "kind": "email",
+      "title": "Email from 'Chef Bruno'",
+      "pin": {"piece": "slip", "big": "YOU STOLE MY RECIPE", "fact": "'you will be sorry'"},
+      "body": "To Sir Quentin, today, 11:06: 'YOU STOLE MY RECIPE. PAGE 61. YOU WILL BE SORRY. Yours sincerely, Chef Bruno.' Attached is a very nice photo of some buns."
+    },
+    {
+      "id": "E07",
+      "role": "intel",
+      "tool": "comms_logs",
+      "kind": "log",
+      "title": "Wardrobe phone log",
+      "pin": {"piece": "slip", "big": "A CALL TO ROTHERHAM", "fact": "16:30 to 16:52"},
+      "body": "16:30 the wardrobe phone calls a number in Rotherham. The line is open 22 minutes. The operator's note says: 'Man being told off by his mum. No accent.'",
+      "timestamp": "16:30"
+    },
+    {
+      "id": "E08",
+      "role": "intel",
+      "tool": "money_records",
+      "kind": "record",
+      "title": "Publisher: page 61",
+      "pin": {"piece": "news", "big": "$40,000 FOR A CAKE", "fact": "lemon drizzle, page 61"},
+      "body": "The page everybody buys the book for. Sir Quentin was paid $40,000 for that recipe alone. A note: 'We've had one complaint about it. See the Records Archive, PERSONNEL, 7 Feb, box P-23.'",
+      "leads_from": [{"job": "J3", "text": "see who has been spending money"}]
+    },
+    {
+      "id": "E09",
+      "role": "forensic",
+      "tool": "print_compare",
+      "kind": "print",
+      "model": "PROP_EvPrintCard",
+      "title": "Print on the trifle bowl",
+      "pin": {"piece": "print", "big": "FLAMBINI'S HAND", "fact": "sticky, both sides"},
+      "matches": "S2",
+      "body": "Two big handprints, one on each side of the trifle bowl, in custard. He carried it in himself, on camera, singing. Compare against the 3 suspect print cards.",
+      "leads_from": [{"dig": "D5", "text": "dust the freezer lid"}]
+    },
+    {
+      "id": "E10",
+      "role": "forensic",
+      "tool": "evidence_exam",
+      "kind": "photo",
+      "title": "Sir Quentin's head",
+      "pin": {"piece": "bag", "big": "A LONG THIN BUMP", "fact": "and crumbs. Dry ones.", "prop": "PROP_EvidenceBag"},
+      "body": "One long bump, right across the back. The collar is wet, but there's no trifle on it. There are dry breadcrumbs in his hair. His hat went to the 'CCTV evidence locker, code 419'.",
+      "leads_from": [{"dig": "D6", "text": "look closer at his collar"}]
+    },
+    {
+      "id": "E11",
+      "role": "forensic",
+      "tool": "lab_request",
+      "kind": "lab",
+      "model": "PROP_EvSample",
+      "title": "Lab: the trifle",
+      "pin": {"piece": "bag", "big": "SMELLS OF ALMONDS", "fact": "the lab has stepped back", "prop": "PROP_EvSample"},
+      "delay_s": 45,
+      "body": "There's a strong smell of almonds coming off layer three. In books, that means poison. The full test takes a while. Nobody is to lick anything. Toby."
+    },
+    {
+      "id": "E12",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Witness: Pam, camera 2",
+      "pin": {"piece": "quote", "big": "HE HATED THE SCONE", "fact": "ate it all, though"},
+      "body": "The last scone went out at 16:30 and he ate the whole thing, saying 'no'. After that I went for more tape. When I came back there was a lovely smell of toast. In a tent. With no toast.",
+      "timestamp": "16:30",
+      "leads_from": [{"job": "J6", "text": "ask Pam about that smell"}]
+    },
+    {
+      "id": "E13",
+      "role": "field",
+      "tool": "scene_photos",
+      "kind": "photo",
+      "title": "Photo: a torn recipe card",
+      "pin": {"piece": "photo", "big": "NANA'S DRIZZLE, 1931", "fact": "the corner's gone", "prop": "PROP_CamcorderTripod"},
+      "body": "An old card, found in Sir Quentin's top pocket. 'Nana's Lemon Drizzle, 1931. Do NOT let a man have this.' The corner with the surname has been torn off. Word for word, it's a page out of his book.",
+      "timestamp": "17:20",
+      "leads_from": [{"job": "J8", "text": "go and look round the tent"}]
+    },
+    {
+      "id": "E14",
+      "role": "field",
+      "tool": "location_map",
+      "kind": "map",
+      "title": "Map of the tent",
+      "pin": {"piece": "map", "big": "FREEZER TO TRIFLE", "fact": "11 steps, behind a curtain"},
+      "body": "The trifle table is 11 steps from the cold store, behind a curtain. The benches are 40 steps away. Wardrobe is on the other side of a field with a goat in it.",
+      "leads_from": [{"dig": "D14", "text": "check the walking times"}]
+    },
+    {
+      "id": "E15",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Interview: Marigold Pudd (cracked)",
+      "pin": {"piece": "quote", "big": "HE SAID 'WHO?'", "fact": "she isn't smiling now"},
+      "hidden": true,
+      "body": "I told him her name. Ivy Pudd. I said it nicely, petal. I said it three times. And he looked at me with my nana's drizzle in his moustache and he said, 'WHO?'"
+    },
+    {
+      "id": "E16",
+      "role": "intel",
+      "tool": "money_records",
+      "kind": "record",
+      "title": "Warrant: Marigold's cake tin",
+      "pin": {"piece": "news", "big": "FOUR COPIES, PAGE 61", "fact": "every one underlined"},
+      "hidden": true,
+      "body": "Four copies of the cookbook, all open at page 61, all underlined in red. Under those, a photo of an old lady with a rolling pin. She looks like she's waiting for something."
+    },
+    {
+      "id": "E17",
+      "role": "forensic",
+      "tool": "print_compare",
+      "kind": "print",
+      "model": "PROP_EvPrintCard",
+      "title": "Clean lift: the freezer lid",
+      "pin": {"piece": "print", "big": "A SMALL ICED HAND", "fact": "pink icing, frozen on"},
+      "hidden": true,
+      "matches": "S1",
+      "body": "A small neat hand in pink icing, frozen to the lid like a stamp. Compare against the 3 suspect print cards."
+    },
+    {
+      "id": "E18",
+      "role": "forensic",
+      "tool": "evidence_exam",
+      "kind": "photo",
+      "title": "Detail: the wet collar",
+      "pin": {"piece": "bag", "big": "MELTED ICE", "fact": "plain water, very cold", "prop": "PROP_EvidenceBag"},
+      "hidden": true,
+      "body": "It isn't custard. It's melted ice, with a few flakes of crust in it. Something frozen solid was here, for about one second."
+    },
+    {
+      "id": "E19",
+      "role": "forensic",
+      "tool": "lab_request",
+      "kind": "record",
+      "model": "PROP_EvSample",
+      "title": "Lab result: layer three",
+      "pin": {"piece": "bag", "big": "ALMOND ESSENCE", "fact": "from the cake aisle", "prop": "PROP_EvSample"},
+      "hidden": true,
+      "body": "It smells of almonds because there are almonds in it. Nobody poisoned this trifle. The lab has now had two bowls and would like to say it's excellent."
+    },
+    {
+      "id": "E20",
+      "role": "intel",
+      "tool": "access_logs",
+      "kind": "match",
+      "title": "MATCH: pass 06 and the butter",
+      "pin": {"piece": "slip", "big": "PASS 06 = BUTTER", "fact": "two minutes, one pat"},
+      "hidden": true,
+      "body": "Pass 06 in the cold store at 16:12.\nStock sheet, 16:14: 'butter, one, signed Bruno, with a flourish'.\nThe bun in the door came nineteen minutes later.",
+      "timestamp": "16:14"
+    },
+    {
+      "id": "E21",
+      "role": "intel",
+      "tool": "money_records",
+      "kind": "record",
+      "title": "Receipt: a solicitor's letter",
+      "pin": {"piece": "news", "big": "'IS IT TOO LATE?'", "fact": "asked, and answered: yes"},
+      "hidden": true,
+      "body": "A small-town solicitor, last month: 'Re: a drizzle. $15 for advice. Sadly a nana can't own a cake.' Paid in cash. The receipt smells of lavender."
+    },
+    {
+      "id": "E22",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Signed statement: Pam",
+      "pin": {"piece": "quote", "big": "TOAST AT 16:50", "fact": "from oven 3"},
+      "hidden": true,
+      "body": "It was coming from oven 3, about ten to five. Nobody was baking bread this week. It's Pudding Week. I thought somebody was being kind. And then there was pudding, and I had two."
+    },
+    {
+      "id": "E23",
+      "role": "field",
+      "tool": "scene_photos",
+      "kind": "photo",
+      "title": "Close-up: the crew's pudding",
+      "pin": {"piece": "photo", "big": "BREAD AND BUTTER", "fact": "with a nine on it", "prop": "PROP_CamcorderTripod"},
+      "hidden": true,
+      "body": "One empty dish, eleven spoons, and a card with '9' on it. There's one slice left. It has a dent in it, the shape of the back of somebody's head.",
+      "timestamp": "17:40"
+    },
+    {
+      "id": "E24",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Interview: Bruno Flambini (rattled)",
+      "pin": {"piece": "quote", "big": "HE'S FROM ROTHERHAM", "fact": "real name: Brian"},
+      "hidden": true,
+      "body": "All right! ALL RIGHT! It's Brian. Brian Flamm. I've never been to Italy, I burn. I was ringing me mum. She says I've got to tell the truth and wear a vest."
+    },
+    {
+      "id": "E25",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Interview: Toby Whisk (rattled)",
+      "pin": {"piece": "quote", "big": "ATE THE SHOWSTOPPER", "fact": "all of the inside"},
+      "hidden": true,
+      "body": "There's nothing in it! The big cake! It's just a shell now! I went in at the back like a mouse! I've been doing it since Biscuit Week!"
+    },
+    {
+      "id": "E26",
+      "role": "forensic",
+      "tool": "lab_request",
+      "kind": "record",
+      "model": "PROP_EvSample",
+      "title": "Lab sequence: crumbs in his hair",
+      "pin": {"piece": "bag", "big": "BREAD, NOT CAKE", "fact": "frozen, then snapped", "prop": "PROP_EvSample"},
+      "hidden": true,
+      "body": "These crumbs are bread, frozen hard and broken off by a knock. There's no bread in a trifle. There's no bread in the whole of Pudding Week. Or there shouldn't be."
+    },
+    {
+      "id": "E27",
+      "role": "intel",
+      "tool": "access_logs",
+      "kind": "record",
+      "title": "CCTV: two Marigolds at 16:39",
+      "pin": {"piece": "photo", "big": "ONE IS CARDBOARD", "fact": "bench vs. curtain", "prop": "PROP_CRTMonitor"},
+      "hidden": true,
+      "body": "At 16:39 Marigold is at her bench on CAM 01 and going behind the curtain on CAM 02. The one at the bench is the cardboard one from the car park. She's smiling. So is the other one.",
+      "timestamp": "16:39"
+    },
+    {
+      "id": "E28",
+      "role": "intel",
+      "tool": "money_records",
+      "kind": "record",
+      "title": "Locker: Sir Quentin's hat",
+      "pin": {"piece": "bag", "big": "FLAT AT THE BACK", "fact": "one long crease", "prop": "PROP_Parcel"},
+      "hidden": true,
+      "body": "Bagged in the CCTV evidence locker: a tall straw hat with one crease straight across it. It's as wide as a rolling pin, but it's longer, and it has little diamond marks."
+    },
+    {
+      "id": "E29",
+      "role": "lead",
+      "tool": "suspect_files",
+      "kind": "record",
+      "title": "Archive: the complaint",
+      "pin": {"piece": "slip", "big": "'WHO IS IVY?'", "fact": "stamped: ignored"},
+      "hidden": true,
+      "body": "Personnel file, 7 Feb: 'Finalist asked Sir Q. to thank a lady called Ivy in his book. Sir Q. asked who Ivy was. Finalist said she would bring something round.'"
+    },
+    {
+      "id": "E30",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Witness: Desmond, sound man",
+      "pin": {"piece": "quote", "big": "BRUNO KILLED HIM", "fact": "heard it, 16:39"},
+      "body": "I had my headphones on. Twenty-one minutes to five, clear as day, Bruno's voice: 'I will KILL you, you soggy bottom!' Then a big wet thump. I've got it on tape.",
+      "timestamp": "16:39"
+    },
+    {
+      "id": "E31",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Signed statement: Desmond",
+      "pin": {"piece": "quote", "big": "IT WAS LAST WEEK", "fact": "the wrong tape"},
+      "hidden": true,
+      "body": "It says 'Pastry Week' on it. He was shouting at a tart. The thump is the tart. I've been listening to last week all day. I did wonder why everyone was so cheerful."
+    },
+    {
+      "id": "E32",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Sealed statement: Bruno's mum",
+      "pin": {"piece": "quote", "big": "OUR BRIAN RANG ME", "fact": "for 22 minutes"},
+      "hidden": true,
+      "body": "He rang at half past four and he was on till nearly ten to five, moaning about a trifle. I told him to put a vest on. Tell him the cat's fine. Tell him he's not Italian."
+    },
+    {
+      "id": "E33",
+      "role": "forensic",
+      "tool": "evidence_exam",
+      "kind": "photo",
+      "title": "Time of death: 16:40",
+      "pin": {"piece": "bag", "big": "AFTER THE SCONE", "fact": "before the custard set", "prop": "PROP_EvSample"},
+      "hidden": true,
+      "body": "Scone eaten at 16:30, barely started on. Custard still wet enough to take a whole face. He went in at about 16:40, and he was already past caring when he got there.",
+      "timestamp": "16:40"
+    },
+    {
+      "id": "E34",
+      "role": "intel",
+      "tool": "access_logs",
+      "kind": "match",
+      "title": "MATCH: the 11:06 email",
+      "pin": {"piece": "slip", "big": "SENT FROM BENCH 3", "fact": "he was on live telly"},
+      "hidden": true,
+      "body": "The email left the baker's tablet at bench 3 at 11:06.\nBruno was on live television at 11:06, shouting at a flan.\nHis name is spelled right. He never manages that.",
+      "timestamp": "11:06"
+    },
+    {
+      "id": "E35",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Witness follow-up: Pam, about the bread",
+      "pin": {"piece": "quote", "big": "SHE BROUGHT IT IN", "fact": "'for the birds, petal'"},
+      "hidden": true,
+      "body": "There WAS a baguette! On Monday! Marigold brought one in and put it in the deep freeze. I said what's that for, and she said 'the birds, petal'. We don't have birds. We have a goat."
+    },
+    {
+      "id": "E36",
+      "role": "lead",
+      "tool": "suspect_files",
+      "kind": "statement",
+      "title": "Interview: Bruno Flambini, on email",
+      "pin": {"piece": "quote", "big": "HE CAN'T SEND EMAIL", "fact": "he waves at the phone"},
+      "hidden": true,
+      "body": "Email? I never send the email! I have a man for this! The man, he leave in March! Since March I think everybody is very quiet!"
+    },
+    {
+      "id": "E37",
+      "role": "forensic",
+      "tool": "lab_request",
+      "kind": "record",
+      "inconclusive": true,
+      "title": "Smudged lift: the freezer lid",
+      "pin": {"piece": "print", "big": "INCONCLUSIVE", "fact": "frost, and a pea"},
+      "hidden": true,
+      "body": "Mostly frost. There's a pea in the middle of it. The lab has labelled the pea."
+    },
+    {
+      "id": "E38",
+      "role": "forensic",
+      "tool": "print_compare",
+      "kind": "print",
+      "model": "PROP_EvMug",
+      "title": "Print on the empty mug",
+      "pin": {"piece": "print", "big": "TOBY'S MUG: CREAM", "fact": "no tea was ever in it"},
+      "hidden": true,
+      "matches": "S3",
+      "confidence": 96,
+      "body": "One of eleven mugs from behind the big cake. No tea. Just cream, and one clean print where somebody held on tight."
+    },
+    {
+      "id": "E39",
+      "role": "forensic",
+      "tool": "lab_request",
+      "kind": "record",
+      "model": "PROP_EvSample",
+      "title": "Lab: the shape of the bump",
+      "pin": {"piece": "bag", "big": "LONG, HARD, CRUSTY", "fact": "diamond pattern", "prop": "PROP_EvSample"},
+      "hidden": true,
+      "body": "It isn't a rolling pin and it isn't a cake stand. It's long and round with little diamond cuts along it. Somebody in the lab said 'like a baguette' and everybody laughed. Then they stopped."
+    },
+    {
+      "id": "E40",
+      "role": "intel",
+      "tool": "access_logs",
+      "kind": "photo",
+      "title": "Still: the curtain",
+      "pin": {"piece": "photo", "big": "MARIGOLD, 16:41", "fact": "not icing any buns", "prop": "PROP_CRTMonitor"},
+      "hidden": true,
+      "body": "A frame from the curtain by the trifle table at 16:41. Marigold Pudd is coming out with something long and floury over her shoulder. She's humming. You can tell from her eyebrows.",
+      "timestamp": "16:41"
+    },
+    {
+      "id": "E41",
+      "role": "intel",
+      "tool": "comms_logs",
+      "kind": "log",
+      "type": "message",
+      "title": "Texts: Marigold and her sister",
+      "pin": {"piece": "slip", "big": "'HE SAID WHO'", "fact": "Marigold, 16:14"},
+      "hidden": true,
+      "body": "16:14 Marigold: 'he said WHO, Joyce' 16:15 Joyce: 'he never' 16:16 Marigold: 'nice as pie i asked him' 16:17 Joyce: 'what will you do pet' 16:20 Marigold: 'pudding'"
+    },
+    {
+      "id": "E42",
+      "role": "field",
+      "tool": "scene_photos",
+      "kind": "record",
+      "type": "ident",
+      "title": "ID report: Monday's shopping",
+      "pin": {"piece": "slip", "big": "ONE BAGUETTE", "fact": "gone by Thursday"},
+      "hidden": true,
+      "body": "Long, crusty, and stiff as a fence post after three days in the freezer. It's on Monday's list and it isn't in Thursday's freezer. Nobody has seen it. Eleven people have eaten it."
+    }
+  ],
+  "contradictions": [
+    {
+      "a": "E01",
+      "b": "E40",
+      "kind": "lie",
+      "note": "Marigold was icing buns at her bench. At 16:41 she's coming out from behind the trifle curtain with something over her shoulder."
+    },
+    {
+      "a": "E03",
+      "b": "E05",
+      "kind": "red_herring",
+      "note": "Toby says he was fetching tea; the camera has him behind the big cake with a piping bag in his mouth."
+    },
+    {"a": "E06", "b": "E08", "kind": "linked_fact", "note": "The angry email is about page 61. So is the $40,000. The question is whose drizzle it was."},
+    {"a": "E06", "b": "E36", "kind": "forgery", "note": "Bruno is supposed to have sent an email. Bruno thinks email is a man who left in March."}
+  ],
+  "key_links": [
+    {"a": "E01", "b": "E40", "type": "contradicts", "answers": "who"},
+    {"a": "E10", "b": "E42", "type": "linked", "answers": "how"},
+    {"a": "E08", "b": "E13", "type": "linked", "answers": "why"}
+  ],
+  "handoffs": [
+    {"from": "intel", "to": "lead", "clue": "Pass 06 only means something once Lead reads out that it's Bruno's."},
+    {"from": "field", "to": "forensic", "clue": "A smell of toast is just a smell until Forensics finds crumbs in his hair."},
+    {"from": "intel", "to": "field", "clue": "Page 61 is just a cake until Field finds an old card with the same words on it."},
+    {"from": "forensic", "to": "intel", "clue": "The locker code is written on the report about Sir Quentin's head."},
+    {"from": "intel", "to": "lead", "clue": "The publisher's note names the Archive box; the complaint lands with Lead."}
+  ],
+  "phone_tips": [
+    "Is that the baking police? I had the pudding. I want you to know I didn't KNOW.",
+    "This is a goat farmer. My goat saw something, but he'll only speak to a vet."
+  ],
+  "visitor": {"role": "field", "unlocks": "E32", "at": 0.5},
+  "digs": [
+    {
+      "id": "D1",
+      "role": "lead",
+      "tool": "suspect_files",
+      "action": "interview",
+      "title": "Quick word: Marigold Pudd",
+      "prompt": "She has put a plate in your hand. You don't know when.",
+      "options": [
+        {"label": "What do you think of Bruno?", "reply": "A lovely loud boy, petal. He'd never plan anything."},
+        {"label": "Who taught you to bake?", "reply": "My nana. She'd have had something to say about today.", "retry_s": 20},
+        {"label": "Is this the evidence?", "reply": "No, it's pudding. Eat up. All of it."}
+      ]
+    },
+    {
+      "id": "D2",
+      "role": "lead",
+      "tool": "suspect_files",
+      "action": "interview",
+      "title": "Quick word: Bruno Flambini",
+      "prompt": "His moustache has smudged. He pretends it hasn't.",
+      "options": [
+        {"label": "Did you threaten him?", "reply": "I threaten the pastry! I threaten the SKY!"},
+        {"label": "What part of Italy?", "reply": "The... boot part.", "retry_s": 20},
+        {"label": "Why almonds?", "reply": "Because is TASTY! Is not a crime to be tasty!"}
+      ]
+    },
+    {
+      "id": "D3",
+      "role": "lead",
+      "tool": "suspect_files",
+      "action": "interview",
+      "title": "Quick word: Toby Whisk",
+      "prompt": "He's holding in a burp.",
+      "options": [
+        {"label": "Where's the tea?", "reply": "What tea?"},
+        {"label": "How is the big cake?", "reply": "Beautiful! From the front! Don't touch it!", "retry_s": 20},
+        {"label": "Did you see Marigold?", "reply": "She gave me pudding. I didn't need it. I had it."}
+      ]
+    },
+    {
+      "id": "D4",
+      "role": "lead",
+      "tool": "suspect_files",
+      "action": "warrant",
+      "single": true,
+      "title": "Warrant request (the judge signs one)",
+      "prompt": "A real judge this time. She'll sign exactly one.",
+      "options": [
+        {"label": "Bruno's spice rack", "reply": "Granted. It's all paprika. Even the salt."},
+        {"label": "Marigold's cake tin", "reply": "Warrant granted. The list reaches Intel in about 30 seconds.", "unlocks": "E16", "delay_s": 30},
+        {"label": "Toby's stomach", "reply": "Denied. That's a medical matter."}
+      ]
+    },
+    {
+      "id": "D5",
+      "role": "forensic",
+      "tool": "print_compare",
+      "action": "lift",
+      "model": "PROP_EvPrintCard",
+      "title": "Lift the print: the freezer lid",
+      "prompt": "Breathe on it, then pick the best of three lifts.",
+      "options": [
+        {"label": "Lift 1: a patch of frost", "reply": "It might be a print. It has a pea in it.", "inconclusive": "E37"},
+        {"label": "Lift 2: a fish finger", "reply": "It's a finger. It's not the kind we need."},
+        {"label": "Lift 3: a small pink hand", "reply": "Clean lift! It's in Print Compare now.", "unlocks": "E17"}
+      ]
+    },
+    {
+      "id": "D6",
+      "role": "forensic",
+      "tool": "evidence_exam",
+      "action": "hotspot",
+      "title": "Examine: Sir Quentin",
+      "prompt": "Click the spot that matters.",
+      "options": [
+        {"label": "The moustache", "reply": "Lemon drizzle. Old lemon drizzle.", "retry_s": 10, "pos": [0.3, 0.72]},
+        {"label": "The back of his collar", "reply": "It's wet, and it's freezing. Detail note added.", "unlocks": "E18", "pos": [0.62, 0.24]},
+        {"label": "The top button", "reply": "Undone. Pudding Week does that.", "retry_s": 10, "pos": [0.75, 0.62]}
+      ]
+    },
+    {
+      "id": "D7",
+      "role": "forensic",
+      "tool": "lab_request",
+      "action": "labtest",
+      "model": "PROP_EvSample",
+      "title": "Lab test: the third layer",
+      "prompt": "Pick one test. The wrong test wastes the lab's time.",
+      "options": [
+        {"label": "Taste", "reply": "The lab says nine out of ten. That's not a test.", "retry_s": 45},
+        {"label": "Depth", "reply": "Eleven centimetres. He got to about nine.", "retry_s": 45},
+        {"label": "What makes it smell of almonds?", "reply": "Sample sent. The lab will print the result when it's back.", "unlocks": "E19", "delay_s": 45}
+      ]
+    },
+    {
+      "id": "D8",
+      "role": "intel",
+      "tool": "access_logs",
+      "action": "crossref",
+      "title": "Cross-reference two logs",
+      "prompt": "Pick a pair of entries. If they line up, the station prints a MATCH card.",
+      "options": [
+        {"label": "Rotherham call 16:30 + the scream 17:10", "reply": "He'd hung up long before that. It lines up with a sulk."},
+        {"label": "Pass 06 cold store 16:12 + stock sheet", "reply": "MATCH! Printing a timeline card.", "unlocks": "E20", "print": true},
+        {"label": "Bun in the door 16:33 + pass 06 16:14", "reply": "No match. Nineteen minutes apart. It's somebody else's bun.", "retry_s": 15}
+      ]
+    },
+    {
+      "id": "D11",
+      "role": "intel",
+      "tool": "comms_logs",
+      "action": "phone",
+      "repeat": true,
+      "title": "Phone trace: numbers from the logs",
+      "prompt": "Dial a number. You can call each one.",
+      "options": [
+        {"label": "The Rotherham number", "reply": "\"Is that the police? Has he got his vest on?\""},
+        {"label": "The publisher", "reply": "\"Page 61? He said he made it up in the bath.\""},
+        {"label": "Joyce", "reply": "\"She's a good girl, our Marigold. She always finishes what she starts.\""}
+      ]
+    },
+    {
+      "id": "D14",
+      "role": "field",
+      "tool": "location_map",
+      "action": "travel",
+      "repeat": true,
+      "title": "Alibi travel check",
+      "prompt": "Pick a route. The map shows how long it takes on foot.",
+      "options": [
+        {"label": "Wardrobe → trifle table", "reply": "7 min. 12 if the goat is awake."},
+        {"label": "Bench 3 → cold store → trifle table", "reply": "1 min, with the curtain the whole way."},
+        {"label": "Big cake → trifle table", "reply": "2 min. He'd have needed a sit down."}
+      ]
+    },
+    {
+      "id": "D16",
+      "role": "forensic",
+      "tool": "evidence_exam",
+      "action": "death_window",
+      "model": "PROP_EvSample",
+      "title": "Time of death: Sir Quentin's last bite",
+      "prompt": "Pick the window that fits all three. Ask Field when he last ate.",
+      "needs": [{"eid": "E12", "text": "last scone went out at 16:30"}],
+      "clues": [
+        {"icon": "temp", "big": "HALF A DEGREE COOL", "fact": "half an hour, measured at 17:15"},
+        {"icon": "watch", "big": "FULL OF CUSTARD", "fact": "stopped, but it was always slow"},
+        {"icon": "meal", "big": "SCONE, HARDLY STARTED ON", "fact": "about ten minutes after eating"}
+      ],
+      "options": [
+        {"label": "16:10 to 16:20", "reply": "Then who ate the scone? And said 'no' eleven times?", "from": "16:10", "to": "16:20", "retry_s": 15},
+        {"label": "16:35 to 16:45", "reply": "Temperature, custard and scone all agree. Exam note added.", "from": "16:35", "to": "16:45", "unlocks": "E33"},
+        {"label": "17:00 to 17:10", "reply": "Too warm for that, and the custard had set. He'd have bounced.", "from": "17:00", "to": "17:10", "retry_s": 15}
+      ]
+    },
+    {
+      "id": "D17",
+      "role": "intel",
+      "tool": "access_logs",
+      "action": "crossref",
+      "title": "Trace it: the angry email",
+      "prompt": "'Chef Bruno' wrote at 11:06. Line it up with another log.",
+      "options": [
+        {"label": "Bruno's phone, 11:06", "reply": "No match. It's a banana. He's been talking to a banana.", "retry_s": 15},
+        {"label": "11:06 email + live TV times", "reply": "They line up, and he was on air! Printing a card.", "unlocks": "E34", "print": true},
+        {"label": "Pass 06, 16:12", "reply": "No match. He was buying time. And butter.", "retry_s": 15}
+      ]
+    },
+    {
+      "id": "D18",
+      "role": "field",
+      "tool": "witness_statements",
+      "action": "reinterview",
+      "title": "Re-interview: Pam, about the bread",
+      "prompt": "Pam is filming you. It's a habit.",
+      "options": [
+        {"label": "Can you stop filming?", "reply": "This IS stopped. That light's just friendly.", "retry_s": 20},
+        {"label": "Has there been any bread at all?", "reply": "In Pudding Week? No. Well, there was that one on Monday...", "unlocks": "E35"},
+        {"label": "Is the goat a witness?", "reply": "He ate my notes.", "retry_s": 20}
+      ]
+    },
+    {
+      "id": "D19",
+      "role": "lead",
+      "tool": "suspect_files",
+      "action": "interview",
+      "title": "Quick word: Bruno, about an email",
+      "prompt": "You show him the email. He looks behind the paper for the rest of it.",
+      "options": [
+        {"label": "Is this your spelling?", "reply": "Is my NAME. I think. Somebody has done it very neat.", "retry_s": 20},
+        {"label": "What's on page 61?", "reply": "The good one! The only good one! He never baked that!", "retry_s": 20},
+        {"label": "Show me how you sent it", "reply": "I press the... I say to the... How does it go IN?", "unlocks": "E36"}
+      ]
+    },
+    {
+      "id": "D20",
+      "role": "forensic",
+      "tool": "lab_request",
+      "action": "labtest",
+      "model": "PROP_EvPrintCard",
+      "title": "Clean it up: the freezer lid",
+      "prompt": "The lift was mostly frost. The lab knows three ways to rescue it.",
+      "options": [
+        {"label": "Microwave the freezer", "reply": "You can't put the freezer in the microwave. We measured.", "retry_s": 20},
+        {"label": "Let the frost melt slowly", "reply": "Drip, drip, hand. A clean print is on its way.", "unlocks": "E17", "delay_s": 30},
+        {"label": "Eat the pea", "reply": "That was evidence. It was labelled.", "retry_s": 20}
+      ],
+      "after_inconclusive": "D5"
+    }
+  ],
+  "jobs": [
+    {
+      "id": "J1",
+      "kind": "exam",
+      "role": "forensic",
+      "tool": "evidence_exam",
+      "title": "One of eleven empty tea mugs",
+      "unlocks": "E38",
+      "model": "PROP_EvMug",
+      "steps": [
+        {
+          "type": "uv",
+          "prompt": "Turn the mug. Shine the lamp. Click the print.",
+          "answer": 1,
+          "options": [
+            {"label": "Smear A", "at": [-0.086, 0.07, 0.0], "reply": "Cream."},
+            {"label": "Fingerprint", "at": [-0.028, 0.085, -0.058], "reply": "Ridges! That's a fingerprint."},
+            {"label": "Smear B", "at": [-0.028, 0.045, 0.058], "reply": "Cream, but from Biscuit Week."}
+          ]
+        },
+        {"type": "photo", "prompt": "Put the print in the middle, then click."},
+        {
+          "type": "compare",
+          "test": "print",
+          "prompt": "Whose print is it?",
+          "answer": 2,
+          "options": [
+            {"label": "Marigold Pudd", "look": [0, -11, 2, 30], "reply": "Look at the middle. It turns the wrong way.", "who": "S1"},
+            {"label": "Bruno Flambini", "look": [1, 11, 1, 0], "reply": "Not even close. Different hand.", "who": "S2"},
+            {"label": "Toby Whisk", "look": [2, -6, 0, 0], "reply": "Ridge for ridge. It's a match.", "who": "S3"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J2",
+      "kind": "compare",
+      "role": "forensic",
+      "tool": "lab_request",
+      "title": "What made this bump?",
+      "unlocks": "E39",
+      "steps": [
+        {
+          "type": "compare",
+          "test": "toolmark",
+          "prompt": "Which shape fits the bump?",
+          "answer": 2,
+          "options": [
+            {"label": "A rolling pin", "look": [12, 12, 12, 12, 12], "reply": "Too smooth. And too short."},
+            {"label": "A cake stand", "look": [40, 40], "reply": "He'd have a round one. With a frill."},
+            {"label": "Something long and crusty", "look": [18, 46, 18], "reply": "Diamond cuts, all the way along. That's... no. Is it?"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J3",
+      "kind": "finance",
+      "role": "intel",
+      "tool": "money_records",
+      "title": "Who paid for legal advice about cake?",
+      "unlocks": "E21",
+      "steps": [
+        {
+          "type": "pick",
+          "head": "ACCOUNT",
+          "prompt": "Somebody took a cake very seriously. Follow it.",
+          "answer": 1,
+          "options": [
+            {"label": "Bruno's account", "sub": "$212", "reply": "Neckerchiefs. In bulk."},
+            {"label": "Bakers' accounts", "sub": "- $37", "reply": "Flour, eggs and one odd one. Look closer."},
+            {"label": "Toby's account", "sub": "$4", "reply": "He doesn't need to buy food."}
+          ]
+        },
+        {
+          "type": "pick",
+          "head": "TRANSACTION",
+          "prompt": "Which entry looks odd?",
+          "answer": 2,
+          "options": [
+            {"label": "Icing sugar, pink", "sub": "- $6", "reply": "It gets everywhere."},
+            {"label": "Baguette, 1", "sub": "- $2", "reply": "For the birds. It says so here."},
+            {"label": "Solicitor, 'Re: a drizzle'", "sub": "- $15", "reply": "A lawyer? For a cake?"}
+          ]
+        },
+        {
+          "type": "pick",
+          "head": "OWNER",
+          "prompt": "Who asked?",
+          "answer": 1,
+          "options": [
+            {"label": "Sir Quentin", "icon": "mugshot", "reply": "He never asked anybody anything."},
+            {"label": "Somebody who smells of lavender", "icon": "mugshot", "reply": "She paid cash and left a scone."},
+            {"label": "The goat", "icon": "mugshot", "reply": "He'd have gone straight to court."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J4",
+      "kind": "cctv",
+      "role": "intel",
+      "tool": "access_logs",
+      "title": "Who was behind the curtain?",
+      "unlocks": "E40",
+      "steps": [
+        {
+          "type": "pick",
+          "head": "BUILDING",
+          "prompt": "Where do we look?",
+          "answer": 0,
+          "options": [
+            {"label": "The big white tent", "icon": "map", "reply": "That's the one."},
+            {"label": "The goat's field", "icon": "map", "reply": "He looks straight at the camera. He knows."},
+            {"label": "Wardrobe", "icon": "map", "reply": "Forty aprons and a phone off its hook."}
+          ]
+        },
+        {
+          "type": "pick",
+          "head": "CAMERA",
+          "prompt": "Which camera?",
+          "answer": 2,
+          "options": [
+            {"label": "Benches", "icon": "photo", "reply": "Pearls, apron, big smile. She isn't blinking."},
+            {"label": "Cake stand", "icon": "photo", "reply": "It's very tall. It's very still."},
+            {"label": "Trifle curtain", "icon": "photo", "reply": "That's the one."}
+          ]
+        },
+        {
+          "type": "still",
+          "head": "TAPE",
+          "prompt": "Scrub the tape. Capture somebody.",
+          "window": ["16:33", "16:53"],
+          "moment": ["16:40", "16:43"],
+          "miss": "A curtain. It twitches.",
+          "feed": {
+            "cam": "CAM 04",
+            "place": "Trifle curtain",
+            "scene": "stage",
+            "tracks": [
+              {"who": "S1", "from": "16:40", "to": "16:43", "path": [[0.2, 0.6], [0.9, 0.7]]},
+              {"who": "X1", "from": "16:47", "to": "16:51", "path": [[0.8, 0.6], [0.1, 0.6]]}
+            ]
+          }
+        },
+        {
+          "type": "who",
+          "head": "NAME",
+          "prompt": "Who is it?",
+          "answer": 0,
+          "options": [
+            {"label": "Marigold Pudd", "icon": "mugshot", "reply": "That's them. Print it."},
+            {"label": "Bruno Flambini", "icon": "mugshot", "reply": "No. Look at the clothes."},
+            {"label": "Toby Whisk", "icon": "mugshot", "reply": "No. Wrong shape entirely."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J5",
+      "kind": "search",
+      "role": "intel",
+      "tool": "comms_logs",
+      "title": "Who's been texting Joyce?",
+      "unlocks": "E41",
+      "steps": [
+        {
+          "type": "pick",
+          "head": "PHONE",
+          "prompt": "Whose messages?",
+          "answer": 1,
+          "options": [
+            {"label": "Toby Whisk", "icon": "log", "reply": "'do we have more cream'. Forty times."},
+            {"label": "Marigold Pudd", "icon": "log", "reply": "To Joyce. They text all day."},
+            {"label": "Bruno Flambini", "icon": "log", "reply": "It's a banana."}
+          ]
+        },
+        {
+          "type": "pick",
+          "head": "CALL",
+          "prompt": "Which one is odd?",
+          "answer": 2,
+          "options": [
+            {"label": "09:02, Joyce", "icon": "log", "reply": "'morning pet, big day'"},
+            {"label": "12:30, Joyce", "icon": "log", "reply": "'have you eaten'"},
+            {"label": "16:14, Joyce", "icon": "log", "reply": "'he said WHO, Joyce'"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J6",
+      "kind": "witness",
+      "role": "field",
+      "tool": "witness_statements",
+      "title": "Interview: Pam, camera 2",
+      "unlocks": "E22",
+      "witness": "E12",
+      "steps": [
+        {
+          "type": "approach",
+          "prompt": "Pam has a camera on her shoulder and a spoon in her pocket.",
+          "say": ["Hiya! Mind the cable. And that one. And that one.", "Pam Okoro, camera 2. I film hands, mostly.", "I had TWO HELPINGS! Is that what this is ABOUT?"]
+        },
+        {
+          "type": "ask",
+          "answer": 1,
+          "options": [
+            {"label": "Who's going to win?", "reply": "Marigold. She was always going to win."},
+            {
+              "label": "What could you smell?",
+              "replies": ["Something nice. It's a baking show, love.", "Toast. In Pudding Week. Odd, isn't it?", "TOAST! It was TOAST! I'm not PROUD!"]
+            },
+            {"label": "Did he like the scone?", "reply": "He said 'no' with his mouth full."}
+          ]
+        },
+        {
+          "type": "ask",
+          "answer": 1,
+          "options": [
+            {"label": "Where's your tape?", "reply": "Desmond's got it. He's always got the wrong one."},
+            {"label": "Which oven was it?", "reply": "Three. It's nobody's. It just sits there."},
+            {"label": "Can you see the goat?", "reply": "Everybody can see the goat."}
+          ]
+        },
+        {
+          "type": "ask",
+          "answer": 0,
+          "options": [
+            {"label": "When was that?", "reply": "About ten to five. Then at ten past, screaming. Then pudding."},
+            {"label": "Who screamed?", "reply": "The goat, first."},
+            {"label": "What's on camera 2?", "reply": "Buns. Eleven hours of buns."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J7",
+      "kind": "witness",
+      "role": "field",
+      "tool": "witness_statements",
+      "title": "Interview: Desmond, sound man",
+      "unlocks": "E31",
+      "witness": "E30",
+      "steps": [
+        {
+          "type": "approach",
+          "prompt": "Desmond lifts one headphone. Only one.",
+          "say": ["Hello. HELLO. Sorry. Hello.", "Desmond. Sound. I hear everything. It's a burden.", "Ow! Not into the MICROPHONE!"]
+        },
+        {
+          "type": "ask",
+          "answer": 1,
+          "options": [
+            {"label": "What did the thump sound like?", "reply": "Wet. Then flaky."},
+            {
+              "label": "Where were you standing?",
+              "replies": ["In my van. It's quiet. I like it.", "In the van, with the tape on.", "In the VAN! With the DOOR SHUT! So what?"]
+            },
+            {"label": "Do you like Bruno?", "reply": "He's very loud in both ears."}
+          ]
+        },
+        {
+          "type": "ask",
+          "answer": 0,
+          "options": [
+            {"label": "Was that live, or a tape?", "reply": "Tape. It's always tape. Live is frightening."},
+            {"label": "Can you hear me now?", "reply": "I could always hear you."},
+            {"label": "What's a boom?", "reply": "It's a stick with a cat on it."}
+          ]
+        },
+        {
+          "type": "ask",
+          "answer": 2,
+          "options": [
+            {"label": "What did he call him?", "reply": "'You soggy bottom.' It's strong stuff."},
+            {"label": "Did you help?", "reply": "I turned it down a bit."},
+            {"label": "What does the label say?", "reply": "It says 'Past...' oh. It says 'Pastry Week'."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J8",
+      "kind": "scene",
+      "role": "field",
+      "tool": "scene_photos",
+      "title": "Scene visit: table, oven, bins",
+      "unlocks": "E23",
+      "steps": [
+        {
+          "type": "spot",
+          "place": "The trifle table",
+          "scene": "stage",
+          "prompt": "What stands out?",
+          "answer": 0,
+          "options": [
+            {"label": "A bun in a doorway", "reply": "Holding the freezer open. Iced. Pink.", "pos": [0.2, 0.62]},
+            {"label": "A trifle, with a face in it", "reply": "You can see the moustache. It's perfect.", "pos": [0.52, 0.34]},
+            {"label": "Eleven spoons", "reply": "Waiting. Shame on them.", "pos": [0.8, 0.66]}
+          ]
+        },
+        {
+          "type": "spot",
+          "place": "The benches",
+          "scene": "room",
+          "prompt": "What stands out?",
+          "answer": 1,
+          "options": [
+            {"label": "A mixing bowl", "reply": "It's been licked. By a professional.", "pos": [0.22, 0.36]},
+            {"label": "A cardboard Marigold", "reply": "Life size. It normally lives in the car park.", "pos": [0.5, 0.7]},
+            {"label": "A row of buns", "reply": "All iced. By yesterday, going by the crust.", "pos": [0.78, 0.4]}
+          ]
+        },
+        {
+          "type": "spot",
+          "place": "The crew table",
+          "scene": "stalls",
+          "prompt": "What stands out?",
+          "answer": 2,
+          "options": [
+            {"label": "A tea urn", "reply": "Full. Nobody ever came for it.", "pos": [0.3, 0.72]},
+            {"label": "A headset", "reply": "Sticky.", "pos": [0.6, 0.2]},
+            {"label": "One slice of pudding", "reply": "With a dent in it. You put your spoon down.", "pos": [0.82, 0.64]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J9",
+      "kind": "identify",
+      "role": "field",
+      "tool": "scene_photos",
+      "title": "What's missing from the freezer?",
+      "unlocks": "E42",
+      "steps": [
+        {
+          "type": "profile",
+          "prompt": "Monday's kitchen list has three clues.",
+          "wanted": ["Long", "Crusty", "Hard when frozen"],
+          "answer": 1,
+          "options": [
+            {"label": "A frozen turkey", "facts": ["Round", "Has legs", "Hard when frozen"], "reply": "It's still in there. It's fine."},
+            {"label": "A baguette", "facts": ["Long", "Crusty", "Hard when frozen"], "reply": "One, on Monday. None, by Thursday."},
+            {"label": "A wizard's staff", "facts": ["Long", "Knobbly", "Glows"], "reply": "That's a different show."}
+          ]
+        }
+      ]
+    }
+  ],
+  "chains": [
+    {
+      "id": "C1",
+      "kind": "weapon",
+      "from": {"role": "field", "item": "E12"},
+      "to": {"role": "forensic", "dig": "D16"},
+      "ask": "Work out when he had his last bite",
+      "result": "E33"
+    },
+    {
+      "id": "C2",
+      "kind": "alibi",
+      "from": {"role": "lead", "item": "E02"},
+      "to": {"role": "intel", "dig": "D17"},
+      "ask": "Trace an angry email",
+      "result": "E34"
+    },
+    {
+      "id": "C3",
+      "kind": "weapon",
+      "from": {"role": "forensic", "item": "E10"},
+      "to": {"role": "field", "dig": "D18"},
+      "ask": "One more witness question",
+      "result": "E35"
+    },
+    {
+      "id": "C4",
+      "kind": "motive",
+      "from": {"role": "intel", "item": "E06"},
+      "to": {"role": "lead", "dig": "D19"},
+      "ask": "A question about an email",
+      "result": "E36"
+    }
+  ],
+  "two_views": [
+    {
+      "id": "V1",
+      "event": "Where was Toby at twenty to five?",
+      "a": "E03",
+      "b": "E05",
+      "true": "b",
+      "explains": "E25",
+      "note": "Toby says he was fetching tea; the camera has him behind the big cake until 16:55. His interview admits it."
+    },
+    {
+      "id": "V2",
+      "event": "What was Bruno doing at 16:39?",
+      "a": "E30",
+      "b": "E07",
+      "true": "b",
+      "explains": "E31",
+      "note": "Desmond had last week's tape on; the wardrobe phone was busy with a telling-off until 16:52."
+    }
+  ],
+  "witness_tells": [{"witness": "E30", "tell": "E31", "job": "J7", "kind": "overheard", "note": "Desmond was listening to last week's tape. Bruno was killing a tart."}],
+  "verifies": {
+    "E30": {"role": "field", "tool": "witness_statements", "text": "Call Desmond (Witness Statements)."},
+    "E07": {"role": "intel", "tool": "comms_logs", "text": "Ring the Rotherham number (Comms)."},
+    "E03": {"role": "intel", "tool": "access_logs", "text": "Check the backstage camera (Surveillance)."},
+    "E05": {"role": "lead", "tool": "suspect_files", "text": "Ask Toby what's on his chin (Suspect Files)."},
+    "E06": {"role": "lead", "tool": "suspect_files", "text": "Ask Bruno to show you how he sent it (Suspect Files)."}
+  },
+  "reliability": {
+    "untrue": [
+      {"item": "E01", "kind": "lie", "truth": "Behind the trifle curtain at 16:41", "by": "E40"},
+      {"item": "E03", "kind": "lie", "truth": "Eating a cake from the inside", "by": "E05"},
+      {"item": "E06", "kind": "forgery", "truth": "Bruno can't send email. Somebody else can", "by": "E36"},
+      {"item": "E30", "kind": "mistake", "truth": "Last week's tape, and a tart", "by": "E31"}
+    ],
+    "half": ["E11", "E16"]
+  },
+  "frame": {
+    "who": "S2",
+    "how": "M2",
+    "why": "W1",
+    "items": ["E06", "E09", "E11", "E30"],
+    "cleared_by": ["E19", "E31", "E40"],
+    "note": "Bruno made the trifle, the trifle smells of poison, Bruno wrote a threat and Bruno was heard doing it. The threat is a fake, the poison is almond essence, and it was last week's tape. The motive on the fake email is real. It just isn't his."
+  },
+  "rooms": ["interrogation", "forensics", "cctv", "archive"],
+  "interrogation": {
+    "questions": [
+      ["Where were you at twenty to five?", "What did you think of his new book?", "Who puts bread in a freezer?"],
+      ["Did you like Sir Quentin?", "Whose recipe is on page 61?", "Has anybody eaten the pudding?"],
+      ["What do you know about almonds?", "Who's going to be judge now?", "What does 'fine' mean, about a sponge?"]
+    ],
+    "suspects": {
+      "S1": {
+        "crack": "E15",
+        "crack_line": "He said 'WHO?' My NANA! He said 'WHO?'",
+        "rounds": [
+          {
+            "sore": 2,
+            "tell": "Her smile stays exactly where it is at 'freezer'.",
+            "lie": "Bread, petal? In a freezer? Whoever would do that to bread?",
+            "calm": "I've not read it, petal. Is it nice?"
+          },
+          {
+            "sore": 1,
+            "tell": "She folds a napkin into a very small, very hard square.",
+            "lie": "I couldn't say. Somebody's nana's, I expect. Nobody important.",
+            "calm": "Oh, everyone's had some. You must have some."
+          },
+          {
+            "sore": 0,
+            "tell": "She answers a different question.",
+            "lie": "Almonds? You'd want to ask that nice loud boy about almonds.",
+            "calm": "'Fine' means fine, petal. I sleep very well."
+          }
+        ]
+      },
+      "S2": {
+        "crack": "E24",
+        "crack_line": "It's BRIAN! Me name's BRIAN! I'm from ROTHERHAM!",
+        "rounds": [
+          {
+            "sore": 0,
+            "tell": "The accent goes on holiday at 'twenty to five'.",
+            "lie": "On the telephone! With my agent! My agent, she is my MAMMA!",
+            "calm": "The book? One good page. I say it to his face."
+          },
+          {
+            "sore": 0,
+            "tell": "His moustache slides when you say 'like'.",
+            "lie": "I LOVE him! I HATE him! Is the same! In Italia is the same!",
+            "calm": "Page 61, I do not know. Is too good to be Quentin."
+          },
+          {
+            "sore": 2,
+            "tell": "He tugs his collar. There's no vest.",
+            "lie": "'Fine' is... in my country, in the boot part, is a compliment!",
+            "calm": "Almonds are for the trifle! For joy!"
+          }
+        ]
+      },
+      "S3": {
+        "crack": "E25",
+        "crack_line": "There's nothing IN it! The big cake! I ate the MIDDLE!",
+        "rounds": [
+          {
+            "sore": 0,
+            "tell": "He covers his chin at 'twenty to five'.",
+            "lie": "Tea! Tea tea tea! Who told you about the cake?",
+            "calm": "Marigold said it was for the birds. I'd have eaten it."
+          },
+          {
+            "sore": 2,
+            "tell": "His stomach answers before he does.",
+            "lie": "Pudding? I couldn't. I'm full. I mean I'm not hungry. I mean I'm sad.",
+            "calm": "He called me 'boy'. He called everyone 'boy'."
+          },
+          {
+            "sore": 0,
+            "tell": "He leans in front of the big cake.",
+            "lie": "Nuts? There were some on the... on the front. Only the front.",
+            "calm": "Not me. You have to say 'no' to cake. Out loud."
+          }
+        ]
+      }
+    }
+  },
+  "forensics_lab": {
+    "sample": "Crumbs from his hair",
+    "microscope": {
+      "prompt": "Under the lens: big airy holes and a bit of ice. Which reference matches?",
+      "options": ["Trifle sponge", "Moustache", "White bread"],
+      "answer": 2
+    },
+    "uv": {
+      "prompt": "Sweep the UV lamp over the collar. Swab the stain that matters.",
+      "spots": [
+        {"label": "Meltwater (glows pale blue)", "pos": [0.7, 0.35]},
+        {"label": "Custard (glows bright yellow)", "pos": [0.25, 0.65]},
+        {"label": "Drizzle (glows lemon)", "pos": [0.45, 0.85]}
+      ],
+      "answer": 0
+    },
+    "reagents": {
+      "prompt": "Manual, page 17: 'Developer never goes first. Dye goes straight after buffer.'",
+      "options": ["Developer", "Buffer", "Dye"],
+      "order": [1, 2, 0]
+    },
+    "readout": "BREAD, FROZEN HARD",
+    "unlocks": "E26"
+  },
+  "cctv": {
+    "window": ["16:25", "16:55"],
+    "cast": {
+      "S1": {"look": "flowery apron, pearls", "color": "coral", "hat": "hair"},
+      "S2": {"look": "white jacket, red neckerchief", "color": "offwhite", "hat": "none"},
+      "S3": {"look": "green T-shirt, headset", "color": "plant", "hat": "cap"},
+      "X1": {"look": "camera lady with a big cable", "color": "navy", "hat": "cap"}
+    },
+    "feeds": [
+      {
+        "cam": "CAM 01",
+        "place": "Bench 3",
+        "scene": "room",
+        "tracks": [
+          {"who": "S1", "from": "16:34", "to": "16:52", "path": [[0.5, 0.6], [0.5, 0.6]]},
+          {"who": "X1", "from": "16:26", "to": "16:31", "path": [[0.1, 0.8], [0.9, 0.8]]}
+        ]
+      },
+      {
+        "cam": "CAM 02",
+        "place": "Trifle curtain",
+        "scene": "stage",
+        "tracks": [
+          {"who": "S1", "from": "16:38", "to": "16:42", "path": [[0.9, 0.7], [0.4, 0.6], [0.8, 0.7]]},
+          {"who": "X1", "from": "16:47", "to": "16:51", "path": [[0.8, 0.6], [0.1, 0.6]]}
+        ]
+      },
+      {
+        "cam": "CAM 03",
+        "place": "Behind the big cake",
+        "scene": "hall",
+        "tracks": [{"who": "S3", "from": "16:25", "to": "16:55", "path": [[0.4, 0.7], [0.5, 0.7]]}]
+      }
+    ],
+    "marks": ["16:28", "16:39", "16:49"],
+    "answer": {"mark": 1, "who": "S1"},
+    "unlocks": "E27",
+    "locker": {"code": "419", "clue": "E10", "unlocks": "E28"}
+  },
+  "archive": {"aisle": "personnel", "date": "7 Feb", "box": "P-23", "boxes": ["P-23", "P-32", "P-29"], "clue": "E08", "unlocks": "E29"},
+  "vary": {
+    "details": [
+      {"find": "Ivy", "pool": ["Ivy", "Edith", "Olive"]},
+      {"find": "$40,000", "pool": ["$40,000", "$55,000", "$38,000"]},
+      {"find": "goat", "pool": ["goat", "donkey", "llama"]}
+    ],
+    "herrings": [
+      {
+        "witness": {
+          "title": "Witness: Jan, make-up",
+          "pin": {"piece": "quote", "big": "BRUNO HAD POISON", "fact": "a skull on it, 16:39"},
+          "body": "I saw Bruno at twenty-one minutes to five with a little black bottle. It had a skull on it. He put three drops on his lip and laughed. Then he sneezed.",
+          "timestamp": "16:39"
+        },
+        "tell": {
+          "title": "Signed statement: Jan",
+          "pin": {"piece": "quote", "big": "MOUSTACHE GLUE", "fact": "I gave it to him"},
+          "body": "It's moustache glue. The skull's because it stings. And that was at nine in the morning, now I look at my book. At 16:39 I was doing the goat."
+        },
+        "interview": {
+          "title": "Interview: Jan, make-up",
+          "prompt": "Jan is powdering your nose while you ask.",
+          "options": [
+            {"label": "What was the bottle for?", "reply": "His top lip. It won't stay on by itself, will it. ...Oh!", "tells": true},
+            {"label": "Do I look tired?", "reply": "I wasn't going to say anything.", "retry_s": 20},
+            {"label": "Who does the goat's make-up?", "reply": "He's a natural.", "retry_s": 20}
+          ]
+        },
+        "view": {"event": "What was Bruno doing at 16:39?", "note": "Jan saw moustache glue going on, that morning; the wardrobe phone was busy until 16:52."},
+        "kind": "wrong_hour",
+        "note": "The 'poison' was moustache glue, and it was 9 in the morning.",
+        "verify": "Call Jan (Witness Statements).",
+        "truth": "It was moustache glue, at breakfast time"
+      },
+      {
+        "witness": {
+          "title": "Witness: Mr. Pettle, audience",
+          "pin": {"piece": "quote", "big": "BRUNO SHOVED HIM", "fact": "face first, 16:39"},
+          "body": "I saw it on the big screen. Twenty-one minutes to five. Bruno takes him by the back of the head and pushes him into a cake. The whole crowd cheered. I cheered. I feel terrible.",
+          "timestamp": "16:39"
+        },
+        "tell": {
+          "title": "Signed statement: Mr. Pettle",
+          "pin": {"piece": "quote", "big": "IT WAS A REPEAT", "fact": "the 2019 Christmas one"},
+          "body": "My wife says that's the Christmas special from 2019. They do it every year. He gets a medal for it. I've got the mug."
+        },
+        "interview": {
+          "title": "Interview: Mr. Pettle, audience",
+          "prompt": "Mr. Pettle has a flag with a bun on it.",
+          "options": [
+            {"label": "Did you enjoy the show?", "reply": "I like it when they cry.", "retry_s": 20},
+            {"label": "Where were you sitting?", "reply": "Behind a tall man. In front of a taller man.", "retry_s": 20},
+            {"label": "Were they wearing paper hats?", "reply": "Yes! And there was a tree with... oh. Oh, that's Christmas.", "tells": true}
+          ]
+        },
+        "view": {"event": "What was Bruno doing at 16:39?", "note": "Mr. Pettle saw a repeat on the big screen; the wardrobe phone was busy until 16:52."},
+        "kind": "wrong_hour",
+        "note": "The big screen was showing the 2019 Christmas special.",
+        "verify": "Call Mr. Pettle (Witness Statements).",
+        "truth": "It was the 2019 Christmas repeat"
+      }
+    ]
+  }
+}

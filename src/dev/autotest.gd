@@ -31,6 +31,7 @@ var _p27: P27Test
 var _p30: P30Test
 var _p21: P21Test
 var _p31: P31Test
+var _p32: P32Test
 var _p28: P28Test
 
 
@@ -84,6 +85,9 @@ func _ready() -> void:
 	_p31 = P31Test.new()
 	_p31.name = "P31"
 	add_child(_p31)
+	_p32 = P32Test.new()
+	_p32.name = "P32"
+	add_child(_p32)
 	_p28 = P28Test.new()
 	_p28.name = "P28"
 	add_child(_p28)
@@ -176,7 +180,7 @@ func _run_host_loop() -> void:
 	var d := _director()
 	var tie := Roles.assign([1, 2], {1: Roles.LEAD, 2: Roles.LEAD}, RandomNumberGenerator.new())
 	_host_checks["roles_tie_resolved"] = (Roles.LEAD in tie[1]) != (Roles.LEAD in tie[2])
-	_host_checks["host_has_catalog"] = d.catalog.size() == 10
+	_host_checks["host_has_catalog"] = d.catalog.size() == 18
 	_tell_clients_loop.rpc()
 	# P5-07: lobby fun. The printer prints silly cover pages (at most 4 lying around), the phone takes prank calls.
 	var dist := get_tree().current_scene.get_node("Distractions") as Distractions
@@ -340,6 +344,7 @@ func _run_host_loop() -> void:
 	_host_checks["roles_cleared"] = d.roles.is_empty()
 	_host_checks.merge(_p21.rules())
 	_host_checks.merge(_p31.rules())
+	_host_checks.merge(_p32.rules())
 	_host_checks.merge(await _p31.gear())
 	_host_checks.merge(_p28.rules())
 	_host_checks.merge(_p21.after_case(res))
@@ -577,7 +582,7 @@ func _tell_clients_loop() -> void:
 	var lane := Net.color_index(me)
 	var peers: Array = Net.players.keys()
 	peers.sort()
-	_lr["got_catalog"] = d.catalog.size() == 10
+	_lr["got_catalog"] = d.catalog.size() == 18
 	_lr["catalog_is_public_only"] = not JSON.stringify(d.catalog).contains("solution")
 	d.request_claim.rpc_id(1, [Roles.LEAD, Roles.FORENSIC, Roles.INTEL, Roles.FIELD][lane])
 	var voice := get_tree().current_scene.get_node("Voice") as VoiceChat
@@ -1012,6 +1017,8 @@ func _screenshot(prefix: String, args: Dictionary) -> void:
 		await _p20.shots(prefix, _snap)
 	if args.has("p21_shots"):
 		await _p21.shots(prefix, _snap)
+	if args.has("p32_shots"):
+		await _p32.shots(prefix, _snap)
 	if args.has("p31_shots"):
 		await _p31.shots(prefix, _snap, str(args["p31_shots"]))
 	if args.has("p28_shots"):

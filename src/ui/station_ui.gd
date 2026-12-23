@@ -715,6 +715,8 @@ func _view_accusation() -> void:
 			ml.custom_minimum_size = Vector2(600, 0)
 		var row := UiKit.hbox(_viewer, 8)
 		var group := ButtonGroup.new()
+		if (inv.accusation_options[field] as Array).size() < 3:  # P32-02
+			row.add_child(_struck_note())
 		for pair: Array in inv.accusation_options[field]:
 			var b := Button.new()
 			b.text = pair[1]
@@ -735,6 +737,14 @@ func _view_accusation() -> void:
 	_hold_btn.button_up.connect(_release_hold)
 	_viewer.add_child(_hold_btn)
 	_update_hold()
+
+
+func _struck_note() -> Label:
+	var l := UiKit.label("The Supervisor crossed one off.", 17, Color(0.4, 0.4, 0.45))
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size = Vector2(248, 56)
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	return l
 
 
 func _update_hold() -> void:

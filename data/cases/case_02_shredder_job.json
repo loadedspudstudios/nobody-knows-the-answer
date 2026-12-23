@@ -4,7 +4,7 @@
   "title": "The Shredder Job",
   "type": "Embezzlement",
   "category": "espionage",
-  "difficulty": 1,
+  "difficulty": 2,
   "est_minutes": 12,
   "timer_seconds": 780,
   "special_condition": "A suspect has an obvious motive and is lying about something else",

@@ -1,54 +1,67 @@
 class_name CaseDrawer
 extends StaticBody3D
-## P18-13: a pull-out drawer in the central island. One per difficulty ("CASES A" easy, B harder, C hardest);
-## the case folders of that difficulty lie inside. The host opens and closes it for everyone; it only opens in
-## the lobby and shuts by itself once a case starts.
+## P18-13, P32-02: a pull-out drawer in the central island. One per difficulty tier (CaseTiers): A, B and C along the
+## top, D, E and F under them; the case folders of that tier lie inside. The host opens and closes it for everyone.
+## It only opens in the lobby and shuts by itself once a case starts. A drawer in front of another one hides it, so
+## opening either shuts its partner.
 
-const TIERS: Array[Array] = [  # letter, sticky note, sticky colour (one per difficulty 1 to 3)
-	["A", "EASY", "mint"],
-	["B", "HARDER", "mustard"],
-	["C", "HARDEST", "coral"],
-]
 const SLOTS: int = 6  # folders that fit in one drawer: a front row of 3, then a back row tucked under it
+const COLUMNS: int = 3
+const BAY_X: float = 0.95
+const TOP_Y: float = 0.465  # the feet of the two rows, on the island's own scale
+const BOTTOM_Y: float = 0.13
+const HEIGHT: float = 0.325
 const PULL: float = 0.62
 const SLIDE_S: float = 0.4
 
 var tier: int = 0
 var open: bool = false
+var partner: CaseDrawer  # the one above or below
 var folders: Array[CaseFolder] = []
 var _home_z: float = 0.0
 var _tween: Tween
 
 
-## `at` is the base centre of the closed drawer in the island's frame; it slides out along +Z.
+static func letter(t: int) -> String:
+	return str(CaseTiers.of(t + 1)["letter"])
+
+
+## Base centre of a closed drawer in the island's frame (whose origin is `half` above the floor); it slides out along +Z.
+static func place(t: int, half: float) -> Vector3:
+	return Vector3((t % COLUMNS - 1) * BAY_X, (TOP_Y if t < COLUMNS else BOTTOM_Y) - half, 0.3925)
+
+
 static func make(t: int, at: Vector3) -> CaseDrawer:
 	var d := CaseDrawer.new()
+	var rules := CaseTiers.of(t + 1)
 	d.tier = t
-	d.name = "Drawer%s" % TIERS[t][0]
+	d.name = "Drawer%s" % letter(t)
 	d.position = at
 	d._home_z = at.z
 	d.add_child(Toon.model("PROP_CaseDrawer"))
 	# The box stops at the folder shelf, so folders lying on it can be aimed at from above.
-	d._solid(Vector3(0.8, 0.55, 0.6), Vector3(0, 0.275, -0.02))
-	d._solid(Vector3(0.86, 0.66, 0.04), Vector3(0, 0.33, 0.29))
-	d._text("CASES %s" % TIERS[t][0], Vector3(-0.12, 0.485, 0.334), 60, 0.0014)
+	d._solid(Vector3(0.8, 0.215, 0.6), Vector3(0, 0.1075, -0.02))
+	d._solid(Vector3(0.86, HEIGHT, 0.04), Vector3(0, HEIGHT / 2, 0.29))
+	d._text("CASES %s" % letter(t), Vector3(-0.12, 0.22, 0.340), 60, 0.0014)
 	var note := Node3D.new()
 	note.name = "Sticky"
-	note.position = Vector3(0.25, 0.46, 0.318)
-	note.rotation.z = [-0.1, 0.07, -0.05][t]
+	note.position = Vector3(0.265, 0.205, 0.318)
+	note.rotation.z = [-0.1, 0.07, -0.05, 0.06, -0.08, 0.1][t % 6]
 	d.add_child(note)
 	var paper := MeshInstance3D.new()
 	var bm := BoxMesh.new()
-	bm.size = Vector3(0.2, 0.2, 0.004)
+	bm.size = Vector3(0.18, 0.18, 0.004)
 	paper.mesh = bm
-	paper.material_override = Palette.mat(TIERS[t][2])
+	paper.material_override = Palette.mat(str(rules["note"]))
 	note.add_child(paper)
-	d._text(TIERS[t][1], Vector3(0, 0, 0.004), 44, 0.0011 if t == 0 else 0.0009, note)
+	var word := str(rules["name"]).replace("UNSOLV", "UN-\nSOLV")
+	var longest := word.get_slice("\n", word.count("\n")).length()
+	d._text(word, Vector3(0, 0, 0.004), 60, minf(0.001, 0.0046 / longest), note, "white" if rules["note"] == "red" else "charcoal")
 	var scene := load("res://assets/models/props/PROP_CaseFolder.glb") as PackedScene
 	for i: int in SLOTS:
 		var f := CaseFolder.make(i, scene.instantiate() as Node3D)
 		f.drawer = d
-		f.position = Vector3(-0.25 + 0.25 * (i % 3), 0.59 if i < 3 else 0.566, 0.11 if i < 3 else -0.135)
+		f.position = Vector3(-0.25 + 0.25 * (i % 3), 0.255 if i < 3 else 0.231, 0.11 if i < 3 else -0.135)
 		f.rotation.y = [0.03, -0.02, 0.02, -0.03, 0.03, -0.02][i]
 		d.add_child(f)
 		d.folders.append(f)
@@ -64,12 +77,12 @@ func _solid(size: Vector3, pos: Vector3) -> void:
 	add_child(c)
 
 
-func _text(text: String, pos: Vector3, size: int, pixel: float, parent: Node3D = self) -> void:
+func _text(text: String, pos: Vector3, size: int, pixel: float, parent: Node3D = self, ink: String = "charcoal") -> void:
 	var l := Label3D.new()
 	l.text = text
 	l.font_size = size
 	l.pixel_size = pixel
-	l.modulate = Palette.COLORS["charcoal"]
+	l.modulate = Palette.COLORS[ink]
 	l.outline_size = 0
 	l.position = pos
 	parent.add_child(l)
@@ -87,10 +100,10 @@ func _ready() -> void:
 
 func get_prompt(_player: Player) -> String:
 	if open:
-		return "[E] Close the Cases %s drawer" % TIERS[tier][0]
+		return "[E] Close the Cases %s drawer" % letter(tier)
 	if Session.state != Session.State.LOBBY:
-		return "Cases %s (one case at a time)" % TIERS[tier][0]
-	return "[E] Open Cases %s (%s)" % [TIERS[tier][0], str(TIERS[tier][1]).to_lower()]
+		return "Cases %s (one case at a time)" % letter(tier)
+	return "[E] Open Cases %s (%s)" % [letter(tier), str(CaseTiers.of(tier + 1)["name"]).to_lower()]
 
 
 func host_interact(player: Player) -> void:
@@ -102,8 +115,11 @@ func host_interact(player: Player) -> void:
 
 
 func host_set_open(value: bool) -> void:
-	if multiplayer.is_server() and value != open:
-		_c_set_open.rpc(value)
+	if not multiplayer.is_server() or value == open:
+		return
+	if value and partner and partner.open:
+		partner._c_set_open.rpc(false)
+	_c_set_open.rpc(value)
 
 
 func refresh() -> void:
