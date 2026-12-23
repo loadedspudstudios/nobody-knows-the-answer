@@ -27,7 +27,7 @@ Order rationale: networking and the session state machine come first because eve
 | 3 | **14 to 21: player research phases** (`docs/05_Player_Research_Steam_Reviews.md`) | 14 to 19 built; 20 and 21 not started; Josh's playtests open |
 | 4 | **24 to 27: role-based evidence** (design section 18: the evidence chain, the four departments, the six-section board) | Not started |
 | 5 | **31: character expansion** (female body, skin tones, hats, comic intros) | Built out of order at Josh's request; Josh's playtest open |
-| 6 | **28: social behavior** (emotes, custom stickers, claimed desk items) | Not started |
+| 6 | **28: social behavior** (emotes, custom stickers, claimed desk items) | Built; Josh's playtest open |
 | 7 | 7: external playtest of the full game | Not started |
 | 8 | 22: final polish | Not started |
 | 9 | 23: Steam (was Phase 8) | Not started |
@@ -696,21 +696,32 @@ Added 2026-12-21 from Josh's playthrough notes. Five features that let players s
 
 | ID | Task | Owner | Size |
 |---|---|---|---|
-| P28-01 | Agent File data (the intro part exists since P31-07, add to it): equipped emotes, sticker texts and desk items saved in `user://profile.json`, sent with the join hello, cleaned by the host, replicated in the roster, kept through a reconnect (P16-02). Old profiles get defaults | C | M |
-| P28-02 | More sections in the wardrobe, beside Clothes, You and Comic intro (P31-06): Emotes, Stickers and Desk. Live preview of each; locks during a case like the wardrobe | C | M |
-| P28-03 | Emote system: hold B for a 3-slot wheel (same feel as the quick calls on C). Everyone nearby sees the body animation and a small icon over the head; you see your own hands. Moving or interacting cancels it. Works seated and with a sheet in hand, never drops the sheet, has a short cooldown | C | M |
-| P28-04 | First 9 emotes, pick 3 to equip: wave, slow clap, facepalm, finger guns, dramatic point, shrug, salute, shocked gasp, victory dance. New clips on `CHAR_Rig` with upper-body versions for seated and carrying | C+J | L |
-| P28-05 | High five: emote it at a teammate and they have 5 s to press E to complete it. Left hanging plays a sad sound | C | S |
+| P28-01 ✅ | Agent File data (the intro part exists since P31-07, add to it): equipped emotes, sticker texts and desk items saved in `user://profile.json`, sent with the join hello, cleaned by the host, replicated in the roster, kept through a reconnect (P16-02). Old profiles get defaults | C | M |
+| P28-02 ✅ | More sections in the wardrobe, beside Clothes, You and Comic intro (P31-06): Emotes, Stickers and Desk. Live preview of each; locks during a case like the wardrobe | C | M |
+| P28-03 ✅ | Emote system: hold B for a 3-slot wheel (same feel as the quick calls on C). Everyone nearby sees the body animation and a small icon over the head; you see your own hands. Moving or interacting cancels it. Works seated and with a sheet in hand, never drops the sheet, has a short cooldown | C | M |
+| P28-04 ✅ | First 9 emotes, pick 3 to equip: wave, slow clap, facepalm, finger guns, dramatic point, shrug, salute, shocked gasp, victory dance. New clips on `CHAR_Rig` with upper-body versions for seated and carrying | C+J | L |
+| P28-05 ✅ | High five: emote it at a teammate and they have 5 s to press E to complete it. Left hanging plays a sad sound | C | S |
 | P28-06 ✅ | _Built early, in Phase 31 (P31-07, P31-08), because Josh asked for it with the new characters._ Comic intros: entrance, backdrop, sound and banner line, with a preview | - | - |
-| P28-07 | Custom vote stickers: voting on a case slaps your sticker on the floating folder, where everyone sees it land. Accept uses your approval text, Decline your denial text, up to 24 characters each. 3 saved texts per kind, prefilled ("LET'S GO", "FINE, I GUESS", "MY MOM SAID YES" / "ABSOLUTELY NOT", "NOT ON MY LUNCH", "ASK MY LAWYER") and all editable | C | M |
+| P28-07 ✅ | Custom vote stickers: voting on a case slaps your sticker on the floating folder, where everyone sees it land. Accept uses your approval text, Decline your denial text, up to 24 characters each. 3 saved texts per kind, prefilled ("LET'S GO", "FINE, I GUESS", "MY MOM SAID YES" / "ABSOLUTELY NOT", "NOT ON MY LUNCH", "ASK MY LAWYER") and all editable | C | M |
 | P28-08 | _Dropped 2026-12-22: the board has no marks to put stickers beside (P29-13)._ | - | - |
-| P28-09 | Claimed desk items: pick up to 3 from a set of 9 (art list B30). When you claim a role desk they appear on its item spots with your nameplate; when you switch desks they move with you. A player holding two roles gets them on the first desk they claimed. Works with every desk, including the spare fifth one | C+J | M |
-| P28-10 | Borrowing: anyone can pick up, throw or hide a claimed item. Looking at it shows "Property of Dana". It goes home when a case starts, and its owner can call it back from their nameplate. Items stay clear of the station, printer tray and evidence spots, and are never mistaken for evidence (checked against the C11 weapon families) | C | S |
-| P28-11 | Custom text safety (built for the intro banner in P31-08; stickers use the same rules): single line, length caps, no control or markup characters, rate limit on edits. A "Show custom text" setting swaps everyone's text for the defaults on your screen; muting a player (P17-03) does it for that player. The host can reset a player's text from the player list. The word filter for public lobbies is P23-10 | C | S |
-| P28-12 | Autotest: replication to late joiners and after a reconnect, oversized and markup text cleaned by the host, emotes never move a player or drop a sheet, items go home at case start, ghosts can't emote or show custom text to the living during a case (same rule as chat) | C | S |
+| P28-09 ✅ | Claimed desk items: pick up to 3 from a set of 9 (art list B30). When you claim a role desk they appear on its item spots with your nameplate; when you switch desks they move with you. A player holding two roles gets them on the first desk they claimed. Works with every desk, including the spare fifth one | C+J | M |
+| P28-10 ✅ | Borrowing: anyone can pick up, throw or hide a claimed item. Looking at it shows "Property of Dana". It goes home when a case starts, and its owner can call it back from their nameplate. Items stay clear of the station, printer tray and evidence spots, and are never mistaken for evidence (checked against the C11 weapon families) | C | S |
+| P28-11 ✅ | Custom text safety (built for the intro banner in P31-08; stickers use the same rules): single line, length caps, no control or markup characters, rate limit on edits. A "Show custom text" setting swaps everyone's text for the defaults on your screen; muting a player (P17-03) does it for that player. The host can reset a player's text from the player list. The word filter for public lobbies is P23-10 | C | S |
+| P28-12 ✅ | Autotest: replication to late joiners and after a reconnect, oversized and markup text cleaned by the host, emotes never move a player or drop a sheet, items go home at case start, ghosts can't emote or show custom text to the living during a case (same rule as chat) | C | S |
 | P28-13 | Playtest: 3 cases with 4 players, everyone builds an Agent File first. Are stickers funny on the third case, and do emotes help someone with no microphone? | J | S |
 
 **Suggested PR order:** P28-01 and 02, then emotes (03 to 05), stickers (07, 08, 11) and desk items (09, 10). Custom text safety ships in the same PR as the first feature that shows typed text.
+
+**How it was built (P28-01 to P28-12):**
+
+- **Agent File** (`AgentFile`): one small dictionary, `file`, beside `cosmetics` and `intro` in the profile, the hello and the roster. The host runs `AgentFile.clean()` on everything; an old profile, a missing part or a double pick turns into the defaults. It is kept while a dropped player is away and in the resume save.
+- **Emotes** (`Emotes`, B): the wheel is the quick-call wheel with your three emotes on it. The clip is laid over whatever the body is doing: all of it when you stand still, chest, head and arms when you sit. When your right hand holds something, that arm stays put and the left one does its part. Walking, using something, throwing or sitting down ends it. 1.5 s cooldown. You see your own hands through a second, headless copy of you that only your camera draws. A player who lost their voice can still emote; that is the point.
+- **High five:** a quick tap on B while looking at a teammate next to you, so the wheel stays at three. They press E, or tap B back. After 5 s nobody came: a sad little sound and a hanging head.
+- **Vote stickers** (`VoteFolder`, `VoteSticker`): the text banner is now a floating folder with a place for everybody. The tick, the cross and the colour are drawn by the game. After the last yes the reveal waits 1.4 s so that sticker is seen too.
+- **Desk items** (`DeskItems`, `DeskToy`, `NamePlate`): twelve pooled props dealt out by the host. One spot beside the lamp and two on top of the monitor, the same on all five desks, away from where evidence and parcels land. Your nameplate takes the place of the plain role plate; E on it calls your things back. If two people claim the same desk, the first one has it. Going home happens at the briefing and again when the clock starts.
+- **Text safety:** 24 characters, one line, no control characters and no `[ ] < >`. Edits go round at most four times a second per player, and the newest one is never lost. "Show the words friends write", Mute and the host's "Clear their words" now cover banners and stickers together.
+- **Spare fifth desk:** it has its spots and a nameplate, but nobody can claim it until it gets a role.
+- Pictures: [emotes](img/p28_emotes.jpg), [wheel](img/p28_wheel.jpg), [high five](img/p28_five.jpg), [vote](img/p28_vote.jpg), [desks](img/p28_desks.jpg), [wardrobe](img/p28_wardrobe.jpg), [the ten models](img/p28_models.jpg). To take them: `-- --host --screenshot=/tmp/x --p28_shots` (or one part: `=clips`, `=icons`, `=desks`, `=ui`, `=vote`, `=room`, `=hands`). Checks: `src/dev/p28_test.gd` inside the autotest, and desk and file in `tools/net_soak.py`.
 
 ## Phase 29: Evidence, paper and computer style
 

@@ -56,6 +56,14 @@ func show_face(face: Dictionary, sub: String = "") -> PickCard:
 	return self
 
 
+## P28-02: a drawn sign instead of a model.
+func show_icon(tex: Texture2D) -> PickCard:
+	art.what = "icon"
+	art.prop = tex
+	art.queue_redraw()
+	return self
+
+
 func choose(on: bool) -> void:
 	art.chosen = on
 	art.queue_redraw()
@@ -112,15 +120,17 @@ class Art:
 			_words(big.to_upper(), Fonts.bold(), plate.grow_individual(-12, -6, -12, -30 if fact != "" else -6), 34, Color.WHITE, 1)
 			_words(fact, Fonts.hand(), Rect2(plate.position + Vector2(10, 44), Vector2(plate.size.x - 20, 28)), 22, Color(1.0, 0.84, 0.35), 1)
 		elif what != "":
-			var foot := 92.0 if fact != "" else 62.0
-			var pic := Rect2(r.position + Vector2(14, 14), r.size - Vector2(28, foot + 22))
+			var tight := size.y < 170.0  # P28-02: nine on a page
+			var foot := 92.0 if fact != "" else (44.0 if tight else 62.0)
+			var rim := 9.0 if tight else 14.0
+			var pic := Rect2(r.position + Vector2(rim, rim), r.size - Vector2(rim * 2, foot + rim + (2.0 if tight else 8.0)))
 			Look.gradient(get_canvas_item(), pic, 9, Color(0.90, 0.92, 0.93), Color(0.68, 0.73, 0.78))
-			if what.begins_with("PROP_"):
-				_picture(pic.grow(-14))
+			if what.begins_with("PROP_") or what == "icon":
+				_picture(pic.grow(-5 if tight else -14))
 			else:
 				_thing(pic)
 			draw_style_box(RetroScreen.box(Color.TRANSPARENT, INK, 3, 9), pic)
-			_words(big, Fonts.bold(), Rect2(r.position + Vector2(10, r.size.y - foot), Vector2(r.size.x - 20, 54)), 44, INK, 1)
+			_words(big, Fonts.bold(), Rect2(r.position + Vector2(10, r.size.y - foot), Vector2(r.size.x - 20, minf(foot, 54))), 34 if tight else 44, INK, 1)
 			_words(fact, Fonts.hand(), Rect2(r.position + Vector2(10, r.size.y - 40), Vector2(r.size.x - 20, 32)), 25, PaperKit.STAMP_RED, 1)
 		else:
 			var room := r.grow_individual(-20 - indent, -12, -20, -12)

@@ -109,6 +109,12 @@ func _ready() -> void:
 	var comms_ui := CommsUI.new()
 	comms_ui.name = "CommsUI"
 	add_child(comms_ui)
+	var emotes := Emotes.new()  # P28-03
+	emotes.name = "Emotes"
+	add_child(emotes)
+	var desk_items := DeskItems.new()  # P28-09
+	desk_items.name = "DeskItems"
+	add_child(desk_items)
 	var games := BreakGames.new()  # P18: the Break Room's activities (host logic, same names on every peer)
 	games.name = "BreakGames"
 	add_child(games)
@@ -145,6 +151,7 @@ func _ready() -> void:
 	_build_dressing()
 	_build_doors()
 	_build_props()
+	desk_items.build(self)
 	_build_phase19()
 	staff.build()
 	chase.build()
@@ -672,6 +679,7 @@ func _build_desks() -> void:
 		root.add_child(monitor)
 		# Name plate on the desk (the desk model is open at the front, so the role name sits on the top).
 		var plate := _mesh_box(Vector3(0.42, 0.07, 0.03), "darkwood", Vector3(-0.3, 0.815, 0.3))
+		plate.name = "RolePlate"  # P28-09: makes way for the nameplate of whoever claims the desk
 		plate.rotation.x = -0.4
 		root.add_child(plate)
 		var pl := Label3D.new()

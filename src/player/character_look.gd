@@ -9,7 +9,8 @@ const FEMALE_PATH: String = "res://assets/models/characters/CHAR_Female.glb"
 ## P19-04: the office characters' outfits, in the same glb. Never shown on a player.
 const NPC_OUTFITS: Array[String] = ["COS_NPC_Janitor", "COS_NPC_Receptionist", "COS_NPC_IT", "COS_NPC_Intern"]
 ## P6-05 clips inside CHAR_Base.glb (keyed by art/scripts/characters/CHAR_Anims.py).
-const CLIPS: Array[String] = ["Idle", "Walk", "Run", "Sit", "Carry", "Pose_Thumbs", "Pose_Point", "Pose_Cheer", "Intro_Tip", "Intro_Trip", "Intro_Wind"]
+const CLIPS: Array[String] = ["Idle", "Walk", "Run", "Sit", "Carry", "Pose_Thumbs", "Pose_Point", "Pose_Cheer", "Intro_Tip", "Intro_Trip", "Intro_Wind",
+	"Emote_Wave", "Emote_Clap", "Emote_Facepalm", "Emote_Guns", "Emote_Point", "Emote_Shrug", "Emote_Salute", "Emote_Gasp", "Emote_Dance", "Emote_Five", "Emote_Slap", "Emote_Hanging"]
 const POSE_CLIPS: Array[String] = ["Pose_Thumbs", "Pose_Point", "Pose_Cheer"]
 
 static var _female: Dictionary = {}  # mesh name -> Mesh
@@ -24,7 +25,7 @@ static func instantiate() -> Node3D:
 	var ap := animator(n)
 	if ap:
 		for clip: StringName in ap.get_animation_list():
-			ap.get_animation(clip).loop_mode = Animation.LOOP_NONE if clip.begins_with("Intro_") else Animation.LOOP_LINEAR
+			ap.get_animation(clip).loop_mode = Animation.LOOP_NONE if clip.begins_with("Intro_") or clip.begins_with("Emote_") else Animation.LOOP_LINEAR
 	return n
 
 

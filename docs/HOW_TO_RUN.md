@@ -19,6 +19,9 @@ Or just press F5 with one instance and use the menu: **Host an office**, then ru
 - No microphone: Enter to type to everyone, or hold C for a quick call (need help here, found something, check the board).
 - One friend too loud: Esc, then drag their slider or press Mute. The game remembers it. "I can't hear them" tells that player to check their mic.
 
+## Being yourself
+The mirror in the Break Room has six sections: Clothes, You, Comic intro, **Emotes** (three for the wheel on B), **Stickers** (what your yes and your no say on the folder) and **Desk** (three things that stand on whichever desk you claim). Press E on your nameplate to call your things back when somebody has walked off with them.
+
 ## When the connection drops
 - **You dropped:** click **Rejoin the office** on the menu within 3 minutes. Your role, evidence, leads and the board come back, and whatever you carried is on your desk. A dead line can take 10 to 15 s to be noticed.
 - **A teammate dropped (host):** press **P** to stop the case clock for up to 2 minutes, once per case. After 3 minutes, Esc lets you hand their role to someone.
@@ -28,7 +31,7 @@ Or just press F5 with one instance and use the menu: **Host an office**, then ru
 To try it with several windows on one PC, close a client window mid-case and start it again. Each window claims its own player id in the order they start, so restart only one at a time, or give each window its own with `--pid=bob`.
 
 ## Controls
-WASD move · Shift run · Mouse look · E interact (sit, pick up, use) · LMB throw · Q place on the desk/floor you aim at (or drop) · Tab ping · C quick call (hold) · Enter chat · V talk (push-to-talk or toggle mode) · M mute · Esc menu (Resume, Settings, Leave, plus the player list and the host panel) · P pause the case clock (host, while someone is missing)
+WASD move · Shift run · Mouse look · E interact (sit, pick up, use) · LMB throw · Q place on the desk/floor you aim at (or drop) · Tab ping · C quick call (hold) · B emote (hold; tap it at a teammate next to you for a high five, E to answer one) · Enter chat · V talk (push-to-talk or toggle mode) · M mute · Esc menu (Resume, Settings, Leave, plus the player list and the host panel) · P pause the case clock (host, while someone is missing)
 Y / N vote on a proposed case · F offer a role swap (look at a teammate during the briefing) · G turn the page of the case file (during a case: open or close it) · Space skip the reveal (everyone must press it) and leave the results screen
 R spin your chair while seated · Office ghosts (joined mid-case): E possess a prop, R rattle the furniture you look at, F flicker the nearest lamp
 
@@ -78,7 +81,7 @@ Case checks: `python3 tools/validate_cases.py data/cases docs/case_sheets` (ever
 
 Opus codec check: `godot --headless -s res://src/dev/voice_codec_check.gd` → `VOICE CODEC PASS`.
 
-Screenshots of every Phase 2 screen: `godot -- --host --screenshot=/tmp/shot --loop_shots`. Phase 5 distractions: `--p5_shots`. Phase 6 office look: `--p6_shots` (also walks through the side rooms). Side rooms on their own: `--p12_shots` (CCTV), `--p13_shots` (Records Archive). Drops, resume and the host panel: `--p16_shots`. Settings, chat and the quick-call wheel: `--p17_shots`. The Break Room, its activities and the bigger role rooms: `--p18_shots`. The island, desks and the Supervisor's office: `--layout_shots`. The corkboard: `--board_shots`. Every hands-on screen (coffee, planes, copier, filing, Supervisor, interrogation, locker, wardrobe): `--desk_shots`. Phase 19: `--p19_shots` (or `--p19_shots=lobby` and `--p19_shots=case` for half each, `--p19_shots=chase` for the cat and mouse). Phase 20 folders, signature minigames and sideways prints: `--p20_shots`. Phase 24 pages, packing, waiting cards and board tags: `--p24_shots` (`PAGES=1` in the environment for the pages only). Phase 31 characters, hats, wardrobe and intros: `--p31_shots` (or one part: `=clothes`, `=styles`, `=hats`, `=moves`, `=skins`, `=intros`, `=ui`, `=reveal`, `=room`, `=break`).
+Screenshots of every Phase 2 screen: `godot -- --host --screenshot=/tmp/shot --loop_shots`. Phase 5 distractions: `--p5_shots`. Phase 6 office look: `--p6_shots` (also walks through the side rooms). Side rooms on their own: `--p12_shots` (CCTV), `--p13_shots` (Records Archive). Drops, resume and the host panel: `--p16_shots`. Settings, chat and the quick-call wheel: `--p17_shots`. The Break Room, its activities and the bigger role rooms: `--p18_shots`. The island, desks and the Supervisor's office: `--layout_shots`. The corkboard: `--board_shots`. Every hands-on screen (coffee, planes, copier, filing, Supervisor, interrogation, locker, wardrobe): `--desk_shots`. Phase 19: `--p19_shots` (or `--p19_shots=lobby` and `--p19_shots=case` for half each, `--p19_shots=chase` for the cat and mouse). Phase 20 folders, signature minigames and sideways prints: `--p20_shots`. Phase 24 pages, packing, waiting cards and board tags: `--p24_shots` (`PAGES=1` in the environment for the pages only). Phase 28 emotes, stickers and desk items: `--p28_shots` (or one part: `=clips`, `=icons`, `=desks`, `=ui`, `=vote`, `=room`, `=hands`). Phase 31 characters, hats, wardrobe and intros: `--p31_shots` (or one part: `=clothes`, `=styles`, `=hats`, `=moves`, `=skins`, `=intros`, `=ui`, `=reveal`, `=room`, `=break`).
 
 ## Audio
 

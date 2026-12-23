@@ -3,6 +3,7 @@ extends CanvasLayer
 ## P17-05/06: the fading chat log and its text box (Enter), and the quick-call wheel (hold C, flick the mouse, let go;
 ## or press 1, 2 or 3). The log sits above the station screens, and Enter works from them too, so someone without a
 ## microphone can keep talking while they work.
+## P28-03: hold B for the same wheel with your three emotes on it. A quick tap at a teammate next to you is a high five.
 
 const SHOW_S: float = 9.0
 const FADE_S: float = 1.5
@@ -10,6 +11,7 @@ const KEEP: int = 40
 const LINES_IDLE: int = 6
 const LINES_OPEN: int = 10
 const FLICK_PX: float = 40.0
+const TAP_MS: int = 300  # shorter than this, and without a flick, B is a high five
 const WHEEL_ANGLES: Array[float] = [-150.0, -90.0, -30.0]  # degrees: left, up, right
 
 var _log: Array = []  # [{who, color, text, ms}]
@@ -19,6 +21,8 @@ var _edit: LineEdit
 var _wheel: Control
 var _options: Array[PanelContainer] = []
 var _aim: Vector2 = Vector2.ZERO
+var _wheel_key: String = "quick_call"  # the key that holds it open: "quick_call" or "emote"
+var _wheel_ms: int = 0
 var _took_input: bool = false  # this screen switched the player's controls off, so it switches them back on
 
 
@@ -178,7 +182,17 @@ func _build_wheel() -> void:
 		var p := UiKit.panel()
 		p.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		(p.get_theme_stylebox("panel") as StyleBoxFlat).set_content_margin_all(12)
-		var l := UiKit.label("%d  %s" % [i + 1, Comms.QUICK[i]], 28, UiKit.INK, p)
+		var row := UiKit.hbox(p, 8)
+		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var pic := TextureRect.new()
+		pic.name = "Pic"
+		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		pic.custom_minimum_size = Vector2(52, 52)
+		pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.add_child(pic)
+		var l := UiKit.label("", 28, UiKit.INK, row)
+		l.name = "Words"
 		l.autowrap_mode = TextServer.AUTOWRAP_OFF
 		_wheel.add_child(p)
 		var at := Vector2.from_angle(deg_to_rad(WHEEL_ANGLES[i])) * Vector2(230, 130)
@@ -187,10 +201,29 @@ func _build_wheel() -> void:
 		_options.append(p)
 
 
+func _fill_wheel() -> void:
+	var mine: Array = AgentFile.of(multiplayer.get_unique_id())["emotes"]
+	for i: int in _options.size():
+		var emote := _wheel_key == "emote"
+		var pic := _options[i].find_child("Pic", true, false) as TextureRect
+		pic.visible = emote
+		pic.texture = Icons.emote(Emotes.ICONS[mine[i]]) if emote else null
+		(_options[i].find_child("Words", true, false) as Label).text = "%d  %s" % [i + 1, Emotes.LIST[mine[i]][0] if emote else Comms.QUICK[i]]
+		_options[i].size = Vector2.ZERO
+
+
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("quick_call") and not event.is_echo():
+	for key: String in ["quick_call", "emote"]:
+		if not event.is_action_pressed(key) or event.is_echo():
+			continue
 		var p := _me()
 		if p and p.input_enabled and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+			if key == "emote" and p.ghost:
+				_add("", 0, "Ghosts can't emote until the case is over. Rattle something.")
+				return
+			_wheel_key = key
+			_wheel_ms = Time.get_ticks_msec()
+			_fill_wheel()
 			_wheel.visible = true
 			_aim = Vector2.ZERO
 			p.look_locked = true
@@ -202,14 +235,14 @@ func _wheel_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		_aim = (_aim + (event as InputEventMouseMotion).relative).limit_length(120.0)
 		_light_wheel()
-	elif event.is_action_released("quick_call"):
+	elif event.is_action_released(_wheel_key):
 		_close_wheel(true)
 	elif event.is_action_pressed("pause_menu"):
 		_close_wheel(false)
 	elif event is InputEventKey and event.is_pressed() and (event as InputEventKey).keycode in [KEY_1, KEY_2, KEY_3]:
 		_aim = Vector2.from_angle(deg_to_rad(WHEEL_ANGLES[(event as InputEventKey).keycode - KEY_1])) * 100.0
 		_close_wheel(true)
-	elif event is InputEventKey and not (event.is_action("quick_call") or event.is_action("push_to_talk")):
+	elif event is InputEventKey and not (event.is_action(_wheel_key) or event.is_action("push_to_talk")):
 		return  # walking keys still work
 	else:
 		return
@@ -241,6 +274,14 @@ func _close_wheel(send: bool) -> void:
 		return
 	p.look_locked = false
 	var which := _aimed_at()
+	if _wheel_key == "emote":
+		if send and which >= 0:
+			Emotes.of(self).request_emote.rpc_id(1, which)
+		elif send and Time.get_ticks_msec() - _wheel_ms < TAP_MS:
+			var friend := p.looked_at_player()
+			if friend and Emotes.of(self).near(p.peer_id, friend.peer_id):
+				Emotes.of(self).request_five.rpc_id(1, friend.peer_id)
+		return
 	if send and which >= 0:
 		var hit := p._raycast(30.0)
 		_comms().request_quick.rpc_id(1, which, hit.get("position", p.global_position))

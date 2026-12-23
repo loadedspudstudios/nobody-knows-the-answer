@@ -72,6 +72,10 @@ var _name_tag: Label3D
 var _over: float = 0.0  # how much taller than usual the hat makes you
 var _prompt: String = ""
 var _tug_at: int = 0  # P24-07: whose paper [E] would tug at
+var _five_from: int = 0  # P28-05: whose raised hand [E] would slap
+var _emote: Emote = Emote.new()  # P28-03: the clip laid over the body
+var _own_hands: Node3D = null  # a headless copy of us that only our own camera sees, and only during an emote
+var _emote_icon: Sprite3D
 var _focus: Node = null
 var _highlight: Highlight = null
 
@@ -247,8 +251,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact"):
 		_try_interact()
 	elif event.is_action_pressed("throw") and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		stop_emote()
 		ask_release(aim_direction(), true)
 	elif event.is_action_pressed("drop"):
+		stop_emote()
 		# Q puts the item down where you're looking (desk, floor, island); in mid-air it just drops.
 		var hit := _raycast(INTERACT_RANGE + 0.4)
 		if not hit.is_empty() and (hit["normal"] as Vector3).y > 0.6:
@@ -277,6 +283,10 @@ func aim_direction() -> Vector3:
 
 
 func _try_interact() -> void:
+	if _five_from != 0:
+		Emotes.of(self).request_five.rpc_id(1, _five_from)
+		return
+	stop_emote()
 	if _tug().mine(peer_id) or _tug_at != 0:  # P24-07: mash
 		_tug().request_pull.rpc_id(1, _tug_at)
 	elif seat != null:
@@ -370,12 +380,29 @@ func _update_focus() -> void:
 		if _tug().allowed(peer_id, other.peer_id):
 			_tug_at = other.peer_id
 			text = "[E] Grab the other end of their paper"
+		elif Session.state == Session.State.LOBBY and hit["position"].distance_to(global_position) < Emotes.FIVE_RANGE + 0.6:
+			text = "[B] High five %s" % Net.display_name(other.peer_id)
+	_five_from = _hand_up_for_me(hit.get("collider") as Player, text.contains("[E]"))
+	if _five_from != 0:
+		text = "[E] High five %s!" % Net.display_name(_five_from)
+		found = null
 	_focus = found
 	if _highlight:  # P29-06: light up only what [E] would act on right now
 		_highlight.set_focus(found if text.contains("[E]") and seat == null and perch == null else null)
 	if text != _prompt:
 		_prompt = text
 		prompt_changed.emit(text)
+
+
+## P28-05: somebody nearby is holding a hand up for us. It only takes [E] over if we look at them or [E] has nothing to do.
+func _hand_up_for_me(looked_at: Player, busy: bool) -> int:
+	var em := Emotes.of(self)
+	if em == null or ghost or _tug().mine(peer_id):
+		return 0
+	for from: int in em.fives:
+		if em.fives[from] == peer_id and em.near(from, peer_id) and (not busy or (looked_at != null and looked_at.peer_id == from)):
+			return from
+	return 0
 
 
 # --- host-validated requests -------------------------------------------------
@@ -507,7 +534,10 @@ func is_stuck() -> bool:
 
 func _physics_process(delta: float) -> void:
 	if is_local():
+		var sat := seat
 		_local_move(delta)
+		if is_emoting() and (anim_speed > 0.4 or sat != _emote.seat or is_slipping() or is_stuck()):
+			stop_emote()
 		_update_focus()
 		net_state = NetSmooth.pack(position, Vector3(0, rotation.y, 0), [roundi(look_pitch * 10000.0)])
 	_animate(delta)
@@ -650,6 +680,7 @@ func _animate(delta: float) -> void:
 			for bone: String in CARRY_POSE:
 				_set_bone(bone, CARRY_POSE[bone])
 		_visual.position.y = -0.45 if sitting else 0.0
+		_lay_emote(delta, holding)
 	else:
 		_animate_fallback(delta, holding)
 	# Head follows the (replicated) look direction.
@@ -657,7 +688,157 @@ func _animate(delta: float) -> void:
 	_head.position.y = lerpf(_head.position.y, SIT_EYE_HEIGHT if sitting else EYE_HEIGHT, 0.2)
 	if _bones.has("head"):
 		var hi: int = _bones["head"]
-		_skeleton.set_bone_pose_rotation(hi, _rest["head"] * Quaternion(Vector3.RIGHT, clampf(-look_pitch, -0.6, 0.6)))
+		_skeleton.set_bone_pose_rotation(hi, _rest["head"] * _emote.head * Quaternion(Vector3.RIGHT, clampf(-look_pitch, -0.6, 0.6)))
+	if _own_hands and _own_hands.visible:
+		_copy_pose()
+
+
+# --- emotes (P28-03) -------------------------------------------------------------------------------------
+
+const UPPER: Array[String] = ["chest", "upper_arm.L", "forearm.L", "hand.L", "upper_arm.R", "forearm.R", "hand.R"]
+const HELD_ARM: Array[String] = ["upper_arm.R", "forearm.R", "hand.R"]  # keeps the paper where it is
+const EMOTE_BLEND_S: float = 0.16
+const OWN_HANDS_AT: Vector3 = Vector3(0, -0.12, -0.45)  # held out in front, or a wave happens beside your ears
+
+
+class Emote:
+	var clip: String = ""
+	var t: float = 0.0
+	var seconds: float = 0.0
+	var loops: bool = false
+	var weight: float = 0.0
+	var sounds: Array = []
+	var head: Quaternion = Quaternion.IDENTITY
+	var seat: Seat = null
+	var ending: bool = false
+
+
+func is_emoting() -> bool:
+	return _emote.clip != "" and not _emote.ending
+
+
+## Ours only: something else needs doing. Shows at once here; the host tells the rest.
+func stop_emote() -> void:
+	if is_local() and is_emoting():
+		end_emote()
+		Emotes.of(self).request_stop.rpc_id(1)
+
+
+func end_emote() -> void:
+	_emote.ending = true
+	_emote.sounds = []
+	if _emote_icon:
+		_emote_icon.visible = false
+
+
+func play_emote(clip: String, seconds: float, icon: String, sounds: Array, loops: bool = false) -> void:
+	if _anim == null or not _anim.has_animation(clip):
+		return
+	var from := _emote.weight
+	_emote = Emote.new()
+	_emote.clip = clip
+	_emote.weight = from * 0.5
+	_emote.seconds = seconds
+	_emote.loops = loops
+	_emote.sounds = sounds.duplicate()
+	_emote.seat = seat
+	_show_emote_icon(icon)
+	if is_local():
+		_show_own_hands()
+
+
+func _show_emote_icon(icon: String) -> void:
+	if is_local():
+		return
+	if _emote_icon == null:
+		_emote_icon = Sprite3D.new()
+		_emote_icon.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		_emote_icon.pixel_size = 0.0034
+		add_child(_emote_icon)
+	_emote_icon.texture = Icons.emote(icon)
+	_emote_icon.position = Vector3(0, 2.36 + _over, 0)
+	_emote_icon.visible = true
+	_emote_icon.scale = Vector3.ONE * 0.2
+	create_tween().tween_property(_emote_icon, "scale", Vector3.ONE, 0.28).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+## Lays the clip over the pose the body already has: all of it when we stand still, chest, head and arms when seated.
+## A hand that holds something stays put, and the other one does its part.
+func _lay_emote(delta: float, holding: bool) -> void:
+	var e := _emote
+	e.head = Quaternion.IDENTITY
+	if e.clip == "":
+		return
+	e.t += delta
+	for s: Array in e.sounds.filter(func(x: Array) -> bool: return float(x[0]) <= e.t):
+		e.sounds.erase(s)
+		Sfx.play_at(self, s[1], s[2], 14.0, s[3])
+	if e.t >= e.seconds - EMOTE_BLEND_S:
+		e.ending = true
+	e.weight = move_toward(e.weight, 0.0 if e.ending else 1.0, delta / EMOTE_BLEND_S)
+	if e.ending and e.weight <= 0.0:
+		_emote = Emote.new()
+		if _emote_icon:
+			_emote_icon.visible = false
+		if _own_hands:
+			_own_hands.visible = false
+		return
+	var a := _anim.get_animation(e.clip)
+	var at := fmod(e.t, a.length) if e.loops else minf(e.t, a.length)
+	var stand := not sitting and anim_speed < 0.4
+	var moved := {}  # bone -> turn away from rest
+	for i: int in a.get_track_count():
+		var bone := String(a.track_get_path(i).get_concatenated_subnames())
+		if not _bones.has(bone):
+			continue
+		if a.track_get_type(i) == Animation.TYPE_ROTATION_3D:
+			moved[bone] = (_rest[bone] as Quaternion).inverse() * a.rotation_track_interpolate(i, at)
+		elif a.track_get_type(i) == Animation.TYPE_POSITION_3D and stand and bone in ["root", "hips"]:
+			var b: int = _bones[bone]
+			_skeleton.set_bone_pose_position(b, _skeleton.get_bone_pose_position(b).lerp(a.position_track_interpolate(i, at), e.weight))
+	if holding:
+		_free_hand_only(moved)
+	for bone: String in moved:
+		if bone == "head":
+			e.head = Quaternion.IDENTITY.slerp(moved[bone], e.weight)
+		elif stand or bone in UPPER:
+			var b: int = _bones[bone]
+			_skeleton.set_bone_pose_rotation(b, _skeleton.get_bone_pose_rotation(b).slerp((_rest[bone] as Quaternion) * (moved[bone] as Quaternion), e.weight))
+
+
+## The right hand is full. In a two-armed emote the left arm keeps its own part; otherwise it borrows the right arm's.
+func _free_hand_only(moved: Dictionary) -> void:
+	var idle := (moved.get("upper_arm.L", Quaternion.IDENTITY) as Quaternion).get_angle() < 0.9
+	for bone: String in HELD_ARM:
+		if moved.has(bone):
+			var q: Quaternion = moved[bone]
+			if idle:
+				moved[bone.replace(".R", ".L")] = Quaternion(q.x, -q.y, -q.z, q.w)
+			moved.erase(bone)
+
+
+## You see your own hands do it: a copy without a head, in your clothes, that only your own camera gets to see.
+func _show_own_hands() -> void:
+	if _own_hands == null:
+		_own_hands = CharacterLook.instantiate()
+		_own_hands.name = "OwnHands"
+		_own_hands.rotation.y = PI
+		add_child(_own_hands)
+	var look: Dictionary = Net.players.get(peer_id, {}).get("cosmetics", {})
+	CharacterLook.apply(_own_hands, look.merged({"hat": 2, "face": 2, "neck": 2, "style": 6}, true))
+	for m: Node in _own_hands.find_children("*", "GeometryInstance3D", true, false):
+		(m as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_own_hands.visible = true
+	_copy_pose()
+
+
+func _copy_pose() -> void:
+	var sk := _own_hands.find_child("Skeleton3D", true, false) as Skeleton3D
+	_own_hands.position = _visual.position + OWN_HANDS_AT
+	for i: int in sk.get_bone_count():
+		sk.set_bone_pose_rotation(i, _skeleton.get_bone_pose_rotation(i))
+		sk.set_bone_pose_position(i, _skeleton.get_bone_pose_position(i))
+	sk.set_bone_pose_scale(_bones["head"], Vector3.ONE * 0.001)
 
 
 func _animate_fallback(delta: float, holding: bool) -> void:

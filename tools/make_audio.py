@@ -296,6 +296,39 @@ def intros():
     return s
 
 
+def social():
+    """P28: what emotes and the high five sound like, and a sticker landing. Own noise source, like the others."""
+    r = np.random.default_rng(28)
+    hiss = lambda sec: r.uniform(-1, 1, int(sec * SR))
+    n = lambda sec: int(sec * SR)
+    s = {}
+    s["clap"] = mix(bandpass(hiss(0.16), 700, 3200) * decay(n(0.16), 45), at(bandpass(hiss(0.12), 900, 2600) * decay(n(0.12), 60) * 0.5, 0.012, 0.16))
+    s["facepalm"] = mix(bandpass(hiss(0.2), 400, 2200) * decay(n(0.2), 40), sine(130, 0.2) * decay(n(0.2), 35) * 0.6)
+    s["pew"] = sweep(1500, 260, 0.22) * decay(n(0.22), 13) + 0.25 * lowpass(hiss(0.22), 5000) * decay(n(0.22), 60)
+    s["tada"] = mix(*[at((saw(midi(m), d, 8) * 0.5 + tri(midi(m), d)) * adsr(n(d), 0.01, 0.06, 0.7, 0.12), t0, 0.95)
+                      for t0, d, notes in ((0.0, 0.13, (60, 64, 67)), (0.18, 0.75, (65, 69, 72, 77))) for m in notes])
+    breath = np.linspace(0, 1, n(0.45)) ** 1.6 * np.minimum(1, np.linspace(1, 0, n(0.45)) * 9)
+    s["gasp"] = (bandpass(hiss(0.45), 900, 3000) + 0.6 * bandpass(saw(330, 0.45, 12), 700, 1700)) * breath
+    s["huh"] = mix(at(bandpass(saw(170, 0.16, 16), 300, 1100) * adsr(n(0.16), 0.03, 0.04, 0.7, 0.05), 0, 0.5),
+                   at(bandpass(saw(215, 0.24, 16), 350, 1300) * adsr(n(0.24), 0.03, 0.04, 0.8, 0.12), 0.2, 0.5))
+    s["heel"] = mix(sine(95, 0.14) * decay(n(0.14), 40), at(lowpass(hiss(0.05), 3500) * decay(n(0.05), 90), 0, 0.14))
+    groove = []
+    for i, m in enumerate((72, 76, 79, 76, 81, 79, 76, 72, 74, 77, 81, 77, 84, 84, 84, 84)):  # 3.2 s, one note a half beat
+        groove.append(at(square(midi(m), 0.16, 5) * adsr(n(0.16), 0.005, 0.05, 0.4, 0.06) * 0.35, i * 0.2, 3.3))
+        if i % 2 == 0:
+            groove.append(at(sweep(150, 50, 0.12) * decay(n(0.12), 22), i * 0.2, 3.3))
+        else:
+            groove.append(at(highpass(hiss(0.05), 5000) * decay(n(0.05), 70) * 0.4, i * 0.2, 3.3))
+    s["groove"] = mix(*groove)
+    s["highfive"] = mix(bandpass(hiss(0.3), 600, 5200) * decay(n(0.3), 38), sweep(320, 120, 0.3) * decay(n(0.3), 30) * 0.7,
+                        at(sine(1568, 0.25) * decay(n(0.25), 14) * 0.22, 0.03, 0.3))
+    slump = np.interp(np.linspace(0, 1, n(1.5)), [0, 0.18, 0.2, 0.42, 0.44, 1], [midi(62), midi(62), midi(60), midi(60), midi(57), midi(54)])
+    ph = np.cumsum(slump * (1 + 0.012 * np.sin(2 * np.pi * 5.5 * t_axis(1.5)))) / SR
+    s["lonely"] = lowpass((2 * (ph % 1) - 1) + 0.4 * np.sin(2 * np.pi * ph), 1400) * adsr(n(1.5), 0.03, 0.1, 0.8, 0.45)
+    s["sticker"] = mix(bandpass(hiss(0.14), 1200, 6000) * decay(n(0.14), 34) * 0.7, sine(190, 0.14) * decay(n(0.14), 45))
+    return s
+
+
 def loop_render(total, events):
     """events: list of (start_sec, signal). Tails past `total` wrap to the start, so the loop is seamless."""
     longest = max(st + len(x) / SR for st, x in events)
@@ -386,7 +419,7 @@ def tension_loop():
 
 
 if __name__ == "__main__":
-    for name, x in {**sfx(), **intros()}.items():
+    for name, x in {**sfx(), **intros(), **social()}.items():
         write_wav(name, x)
     write_ogg("lobby_loop", lobby_loop())
     write_ogg("investigation_loop", tension_loop())

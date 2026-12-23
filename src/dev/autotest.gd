@@ -31,6 +31,7 @@ var _p27: P27Test
 var _p30: P30Test
 var _p21: P21Test
 var _p31: P31Test
+var _p28: P28Test
 
 
 func _ready() -> void:
@@ -83,6 +84,9 @@ func _ready() -> void:
 	_p31 = P31Test.new()
 	_p31.name = "P31"
 	add_child(_p31)
+	_p28 = P28Test.new()
+	_p28.name = "P28"
+	add_child(_p28)
 	_p30 = P30Test.new()
 	_p30.name = "P30"
 	add_child(_p30)
@@ -317,6 +321,7 @@ func _run_host_loop() -> void:
 	_host_checks.merge(await _p26.host_run())
 	_host_checks.merge(await _p27.host_run())
 	_host_checks.merge(await _p20.host_run())
+	_host_checks.merge(await _p28.host_run())
 	if _expect_ghost:
 		await _host_ghost_checks(inv, d)
 	d._deadline_ms = Time.get_ticks_msec() + 1000
@@ -336,6 +341,7 @@ func _run_host_loop() -> void:
 	_host_checks.merge(_p21.rules())
 	_host_checks.merge(_p31.rules())
 	_host_checks.merge(await _p31.gear())
+	_host_checks.merge(_p28.rules())
 	_host_checks.merge(_p21.after_case(res))
 	_host_checks.merge(_p21.growth())
 	# P4-11: the board clears on return, then works as a doodle board in the lobby.
@@ -659,6 +665,7 @@ func _tell_clients_loop() -> void:
 			_lr.merge(_p24.client_run())
 			_lr.merge(await _p31.client_run())
 			_lr.merge(await _p31.gear())
+			_lr.merge(await _p28.client_run())
 			_log("loop report: %s" % _lr)
 			_loop_report.rpc_id(1, _lr))
 
@@ -1007,6 +1014,8 @@ func _screenshot(prefix: String, args: Dictionary) -> void:
 		await _p21.shots(prefix, _snap)
 	if args.has("p31_shots"):
 		await _p31.shots(prefix, _snap, str(args["p31_shots"]))
+	if args.has("p28_shots"):
+		await _p28.shots(prefix, _snap, str(args["p28_shots"]))
 	if args.has("p19_shots"):
 		await _p19.shots(prefix, _snap)
 	if args.has("perf_report"):
@@ -1926,6 +1935,7 @@ func _run_ghost() -> void:
 	r.merge(_p24.ghost_run())
 	r.merge(_p25.ghost_run())
 	r.merge(_p27.keeps_quiet(true))
+	r.merge(await _p28.ghost_run())
 	var prop := scene.get_node("Props/Mug1") as Prop
 	p.global_position = prop.global_position * Vector3(1, 0, 1) + Vector3(0, 0.05, 1.0)
 	await _wait(0.5)

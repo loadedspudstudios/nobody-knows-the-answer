@@ -57,6 +57,7 @@ var _cases: Dictionary = {}
 var _agency: Agency
 var _proposal: Dictionary = {}
 var _votes: Dictionary = {}
+var _taken: bool = false  # P28-07: everyone said yes, and the last sticker is landing
 var _deadline_ms: int = 0
 var _current: Dictionary = {}
 var _seen_reveal: Dictionary = {}
@@ -87,6 +88,7 @@ func _ready() -> void:
 	unlock_all = args.has("unlock_all")
 	_case_seed = int(args.get("case_seed", -1))
 	_t = {
+		"stickers": 0.3 if fast else 1.4,
 		"panel": 0.3 if fast else 2.5,
 		"group": 0.3 if fast else 3.0,
 		"briefing": 2.5 if fast else 20.0,
@@ -364,7 +366,7 @@ func save_snapshot() -> bool:
 			continue
 		to_pid[peer] = pid
 		held[pid] = roles[peer]
-		people[pid] = {"name": Net.display_name(peer), "color": Net.color_index(peer), "cosmetics": Net._info(peer).get("cosmetics", {})}
+		people[pid] = {"name": Net.display_name(peer), "color": Net.color_index(peer), "cosmetics": Net._info(peer).get("cosmetics", {}), "file": Net._info(peer).get("file", {})}
 	var systems := {}
 	for n: String in CASE_SYSTEMS:
 		var node := get_parent().get_node_or_null(n)
@@ -454,8 +456,40 @@ func request_cosmetics(c: Dictionary, title: String = "") -> void:
 ## P31-07: a new comic intro, from the wardrobe.
 @rpc("any_peer", "call_local", "reliable")
 func request_intro(intro: Dictionary) -> void:
-	if Net.is_host() and Session.state == Session.State.LOBBY and Net.players.has(_sender()):
-		Net.host_intro(_sender(), intro)
+	_edit(_sender(), "intro", intro)
+
+
+## P28-01: new emotes, sticker words or desk items, from the wardrobe.
+@rpc("any_peer", "call_local", "reliable")
+func request_file(file: Dictionary) -> void:
+	_edit(_sender(), "file", file)
+
+
+const EDIT_MS: int = 250  # P28-11: how often one player's changes go round. The newest one waits its turn, so none is lost
+var _edit_ms: Dictionary = {}  # host: "peer kind" -> when the next change may go round
+var _edits: Dictionary = {}  # host: "peer kind" -> [peer, kind, change] waiting
+
+
+func _edit(id: int, kind: String, change: Dictionary) -> void:
+	if Net.is_host() and Session.state == Session.State.LOBBY and Net.players.has(id):
+		_edits["%d %s" % [id, kind]] = [id, kind, change]
+		_send_edits()
+
+
+func _send_edits() -> void:
+	var now := Time.get_ticks_msec()
+	for key: String in _edits.keys():
+		if now < int(_edit_ms.get(key, 0)):
+			continue
+		var e: Array = _edits[key]
+		_edits.erase(key)
+		_edit_ms[key] = now + EDIT_MS
+		if not Net.players.has(e[0]):
+			continue
+		if e[1] == "intro":
+			Net.host_intro(e[0], e[2])
+		else:
+			Net.host_file(e[0], e[2])
 
 
 @rpc("any_peer", "call_local", "reliable")
@@ -471,6 +505,7 @@ func host_claim(id: int, role: String) -> void:
 	if claims.get(id, "") == role:
 		claims.erase(id)  # pressing again un-claims
 	else:
+		claims.erase(id)  # P28-09: to the end of the line, so whoever claimed a desk first keeps it
 		claims[id] = role
 	_c_claims.rpc(claims)
 
@@ -508,6 +543,7 @@ func request_vote(yes: bool) -> void:
 	_votes[id] = yes
 	_c_vote_update.rpc(_votes)
 	if not yes:
+		_votes = {}  # nobody can vote any more
 		_end_vote("%s declined. *sad trombone*" % Net.display_name(id), false)
 	else:
 		_check_votes()
@@ -573,6 +609,8 @@ func _check_continues() -> void:
 # --- host flow -------------------------------------------------------------------------
 
 func _process(_delta: float) -> void:
+	if not _edits.is_empty() and Net.is_host():
+		_send_edits()
 	if Net.is_host() and Session.state == Session.State.INVESTIGATION:
 		if Time.get_ticks_msec() >= _snap_ms:
 			save_snapshot()
@@ -584,7 +622,10 @@ func _process(_delta: float) -> void:
 		return
 	match Session.state:
 		Session.State.VOTE:
-			_end_vote("Nobody answered in time. The folder goes back on the pile.", false)
+			if _taken:
+				_end_vote("Unanimous! The agency takes the case.", true)
+			else:
+				_end_vote("Nobody answered in time. The folder goes back on the pile.", false)
 		Session.State.REVEAL:
 			_to_briefing()
 		Session.State.BRIEFING:
@@ -596,14 +637,18 @@ func _process(_delta: float) -> void:
 
 
 func _check_votes() -> void:
+	if _taken:
+		return
 	for v: Variant in _votes.values():
 		if v != true:
 			return
-	_end_vote("Unanimous! The agency takes the case.", true)
+	_taken = true
+	_deadline_ms = Time.get_ticks_msec() + int(float(_t["stickers"]) * 1000)  # P28-07: everyone gets to see the last sticker land
 
 
 func _end_vote(text: String, accepted: bool) -> void:
 	_deadline_ms = 0
+	_taken = false
 	_c_vote_end.rpc(text)
 	if accepted:
 		_start_case()

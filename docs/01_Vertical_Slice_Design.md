@@ -106,7 +106,7 @@ Every player can carry **one** item in hand at a time. This is deliberate: it cr
 
 ## 6. Customization (slice)
 
-Walk to the wardrobe mirror (in the Break Room since 2026-12-22), press E, and the camera swings to face your character. Three categories, three items each, cycled with left/right.
+Walk to the wardrobe mirror (in the Break Room since 2026-12-22), press E, and the camera swings to face your character. Three categories, three items each, cycled with left/right. Since Phase 28 the same screen also holds your three emotes, your vote stickers and the three things on your desk.
 
 | Hat | Outfit | Accessory |
 |---|---|---|
@@ -120,7 +120,7 @@ One base body (stylized, chunky) with 3 skin tones and 3 hair colors (hair shape
 
 1. Any player pulls out a drawer in the island (Cases A easy, B harder, C hardest) and opens a folder (E). The folder opens in their hands and shows: case name, difficulty (1 to 3 stars), estimated time, number of suspects (always 3 in the slice), case type, and one special condition.
 2. Press E again to **Propose**. A big rubber-stamp "PROPOSED" lands on the folder, the folder floats above the island, and every player gets a vote prompt.
-3. Each player votes **Accept** or **Decline** from anywhere in the office. Not voting = waiting.
+3. Each player votes **Accept** or **Decline** from anywhere in the office. Not voting = waiting. Since Phase 28 the proposed folder floats in view and every vote slaps that player's own sticker on it: always a green tick or a red cross, with their own words.
 4. Unanimous Accept starts the case. Any Decline cancels it with a sad trombone. A proposal times out after 30 seconds.
 
 Locked folders (cases 4 and 5) show a padlock and the reputation needed. For playtests there is a dev toggle to unlock all.

@@ -107,8 +107,8 @@ func refresh() -> void:
 		var row := _row(id, " (you)" if id == me else "")
 		if id != me:
 			_voice_row(id)
-		if host and id != 1 and str(Net.players[id]["intro"]["text"]) != "" and int(Net.players[id]["intro"]["line"]) == ComicIntro.OWN:
-			_armed_button("Clear intro text", "hush:%d" % id, func() -> void: Net.host_hush(id), row)
+		if host and id != 1 and Net.wrote_something(id):
+			_armed_button("Clear their words", "hush:%d" % id, func() -> void: Net.host_hush(id), row)
 		if host and id != 1:
 			_armed_button("Kick", "kick:%d" % id, func() -> void: Net.host_kick(id, false), row)
 			_armed_button("Ban", "ban:%d" % id, func() -> void: Net.host_kick(id, true), row)

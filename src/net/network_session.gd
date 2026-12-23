@@ -17,7 +17,7 @@ const MAX_PLAYERS: int = 4  # the slice supports 2-4
 const SPARE_CONNECTIONS: int = 4  # room to tell people "the office is full" instead of just not answering
 const MAX_NAME_LEN: int = 16
 const MAX_PASSWORD_LEN: int = 24
-const PROTOCOL: int = 25  # bump when old and new builds can't play together
+const PROTOCOL: int = 26  # bump when old and new builds can't play together
 const HOLD_SECONDS: float = 180.0  # P16-02: how long a dropped player's role is held for them
 const AUTH_TIMEOUT_S: float = 10.0
 const DROP_TIMEOUT_MS: int = 10000  # silence before a pulled cable counts as a drop (up to about 15 s on a slow line)
@@ -33,9 +33,9 @@ var last_reason: String = ""  # shown on the main menu after a session ends
 var lost_connection: bool = false  # the last session ended by itself, so the menu offers "Rejoin"
 ## peer_id -> {"name": String, "color": int, "cosmetics": Dictionary, "tag": String (PlayerIdentity.tag),
 ## P21-03/04: "titles": [ids they hold], "title": the one they wear, "rep": the best agency they have worked at,
-## P31-07: "intro": their comic intro (ComicIntro)}
+## P31-07: "intro": their comic intro (ComicIntro), P28-01: "file": their emotes, vote stickers and desk items (AgentFile)}
 var players: Dictionary = {}
-## Players who dropped mid-case: their old peer id -> {"name", "color", "cosmetics", "until_ms", "gone"}.
+## Players who dropped mid-case: their old peer id -> {"name", "color", "cosmetics", "file", "until_ms", "gone"}.
 ## "gone" = kicked or banned, so not coming back. The host's copy also has "pid", which never leaves the host.
 var away: Dictionary = {}
 var local_profile: Dictionary = {
@@ -43,6 +43,7 @@ var local_profile: Dictionary = {
 	"cosmetics": Closet.DEFAULT.duplicate(),
 	"titles": [], "title": "", "rep": 0,  # P21-03/04
 	"intro": ComicIntro.DEFAULT.duplicate(),  # P31-07
+	"file": AgentFile.DEFAULT.duplicate(true),  # P28-01
 }
 var office_rep: int = 0  # host: this agency's reputation, set by Director; it opens clothes for everyone working here
 
@@ -54,7 +55,7 @@ var _pids: Dictionary = {}  # peer_id -> player id
 var _hellos: Dictionary = {}  # peer_id -> hello, between the door and peer_connected
 var _known: Dictionary = {}  # player ids let in at least once this session (they skip the lock and the password)
 var _blocked_ids: Dictionary = {}  # player id -> reason (kicked or banned)
-var _hushed: Dictionary = {}  # player id -> true: the host took their banner words down, and they stay down
+var _hushed: Dictionary = {}  # player id -> true: the host took their own words down (banner and stickers), and they stay down
 var _blocked_ips: Dictionary = {}  # address -> true (banned)
 var _next_held: int = FIRST_HELD_ID
 
@@ -150,7 +151,7 @@ func away_left(peer_id: int) -> float:
 
 func _hello() -> Dictionary:
 	return {"v": PROTOCOL, "pid": my_pid(), "pw": password, "name": local_profile["name"], "cosmetics": local_profile["cosmetics"],
-		"titles": local_profile["titles"], "title": local_profile["title"], "rep": local_profile["rep"], "intro": local_profile["intro"]}
+		"titles": local_profile["titles"], "title": local_profile["title"], "rep": local_profile["rep"], "intro": local_profile["intro"], "file": local_profile["file"]}
 
 
 func _on_peer_authenticating(id: int) -> void:
@@ -274,7 +275,7 @@ func _drop(id: int) -> void:
 
 func _hold(id: int, pid: String, info: Dictionary) -> void:
 	away[id] = {
-		"name": info["name"], "color": info["color"], "cosmetics": info["cosmetics"], "pid": pid,
+		"name": info["name"], "color": info["color"], "cosmetics": info["cosmetics"], "file": info["file"], "pid": pid,
 		"until_ms": Time.get_ticks_msec() + int(HOLD_SECONDS * 1000), "gone": _blocked_ids.has(pid),
 	}
 
@@ -283,7 +284,7 @@ func host_hold_seat(pid: String, info: Dictionary) -> int:
 	## P16-04: a resumed case waits for this player. Returns the stand-in peer id that holds their role.
 	var id := _next_held
 	_next_held += 1
-	_hold(id, pid, {"name": _clean_name(str(info["name"])), "color": _free_color(int(info["color"])), "cosmetics": Closet.clean(info["cosmetics"])})
+	_hold(id, pid, {"name": _clean_name(str(info["name"])), "color": _free_color(int(info["color"])), "cosmetics": Closet.clean(info["cosmetics"]), "file": _file_for(pid, info.get("file", {}))})
 	return id
 
 
@@ -333,7 +334,7 @@ func _add_player(id: int, hello: Dictionary) -> void:
 		"color": _free_color(want),
 		"cosmetics": Closet.allowed(Closet.clean(hello.get("cosmetics", {})), maxi(rep, office_rep), titles),
 		"titles": titles, "title": str(hello.get("title", "")) if str(hello.get("title", "")) in titles else "", "rep": rep,
-		"tag": PlayerIdentity.tag(pid), "intro": _intro_for(pid, hello.get("intro", {})),
+		"tag": PlayerIdentity.tag(pid), "intro": _intro_for(pid, hello.get("intro", {})), "file": _file_for(pid, hello.get("file", {})),
 	}
 	if old != 0:
 		player_returning.emit(id, old)
@@ -345,7 +346,7 @@ func _broadcast_roster() -> void:
 	var held := {}
 	for id: int in away:
 		var a: Dictionary = away[id]
-		held[id] = {"name": a["name"], "color": a["color"], "cosmetics": a["cosmetics"], "gone": a["gone"], "left_s": away_left(id)}
+		held[id] = {"name": a["name"], "color": a["color"], "cosmetics": a["cosmetics"], "file": a["file"], "gone": a["gone"], "left_s": away_left(id)}
 	_receive_roster.rpc(players, held)
 	roster_changed.emit()
 
@@ -384,11 +385,30 @@ func host_intro(id: int, intro: Dictionary) -> void:
 		_broadcast_roster()
 
 
+func _file_for(pid: String, v: Variant) -> Dictionary:
+	return AgentFile.wordless(AgentFile.clean(v)) if _hushed.has(pid) else AgentFile.clean(v)
+
+
+func host_file(id: int, file: Dictionary) -> void:
+	## P28-01: new emotes, sticker words or desk items.
+	var it := _file_for(pid_of(id), file)
+	if it != players[id]["file"]:
+		players[id]["file"] = it
+		_broadcast_roster()
+
+
 func host_hush(id: int) -> void:
-	## P31-08: the host takes a player's banner words down for the rest of the session.
+	## P31-08, P28-11: the host takes everything a player wrote down for the rest of the session.
 	if is_host() and players.has(id):
 		_hushed[pid_of(id)] = true
 		host_intro(id, players[id]["intro"])
+		host_file(id, players[id]["file"])
+
+
+func wrote_something(id: int) -> bool:
+	## Is there anything of their own for the host to take down?
+	var p: Dictionary = players.get(id, {})
+	return not p.is_empty() and ((str(p["intro"]["text"]) != "" and int(p["intro"]["line"]) == ComicIntro.OWN) or AgentFile.has_own_words(p["file"]))
 
 
 func host_reward(id: int, title: String) -> void:

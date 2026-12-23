@@ -78,7 +78,7 @@ func gear() -> Dictionary:
 				w.show_tab(tab)
 				var shown: Array = w._tabs.values().filter(func(b: Variant) -> bool: return is_instance_valid(b) and (b as Node).is_inside_tree())
 				whole = whole and w.visible and shown.size() == (section[1] as Array).size() and w._grid.find_children("*", "PickCard", true, false).size() == \
-					(3 if Closet.ITEMS.get(tab) == null else (Closet.ITEMS[tab] as Array).size())
+					(3 if ComicIntro.PARTS.has(tab) or AgentFile.WORDS.has(tab) else 9 if Closet.ITEMS.get(tab) == null else (Closet.ITEMS[tab] as Array).size())
 		w.show_tab("outfit")
 		w._pick("outfit", visit % 3)
 		w._pick("body", visit % 2)
