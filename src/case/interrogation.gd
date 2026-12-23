@@ -2,15 +2,16 @@ class_name Interrogation
 extends Node
 ## Phase 10: the Interrogation Room interview (docs/03_Development_Phases.md, P10-02 to P10-05).
 ##
-## One interview per case. Field (P26-03) sits down in Interrogation Room B, picks 1 of 3 suspects, then plays 3 rounds:
-## a stance (good cop / bad cop / say nothing), then 1 of 3 questions. Each suspect has one sore question per round.
-## Hitting it raises stress (how much depends on the stance); too much stress and they lawyer up, just enough after
-## round 3 and they crack, which unlocks a hidden Field statement through the normal Investigation unlock path.
+## One interview per case. Field (P26-03) sits down in Interrogation Room B, picks 1 of 3 suspects, then plays 2 or 3
+## rounds: 1 of 3 questions, then a stance (good cop / bad cop / say nothing). Each suspect has one sore question per round.
+## P33-14: pointing at a question is enough to make them nervous. A teammate behind the glass sees how, and the chart in
+## the manual says whether it means anything and how to ask it (NervesGame). Ask enough of them right and they crack,
+## which unlocks a hidden Field statement through the normal Investigation unlock path. Some have a short fuse.
 ##
 ## Host-authoritative and private (CLAUDE.md): the script (sore questions, tells, cracks) never leaves the host.
-## - Field gets only question labels and the suspect's replies.
-## - A teammate behind the one-way glass (office side), usually the Lead, gets the tell for the round and the stress meter, on their
-##   client only, and can tap the glass to warn the interviewer.
+## - Field gets only question labels, what the suspect is drinking and their replies.
+## - A teammate behind the one-way glass (office side), usually the Lead, gets what the suspect does about the question
+##   Field points at (never which question that is), on their client only, and can tap the glass to say "that one".
 ## - Ghosts get nothing. Everyone sees only which suspect is in the chair (suspect names are public anyway).
 
 signal talk_view_changed(view: Dictionary)
@@ -19,11 +20,9 @@ signal public_changed
 signal glass_tapped(from_name: String)
 
 const STANCES: Array[String] = ["Good cop", "Bad cop", "Say nothing"]
-const SORE_STRESS: Array[int] = [1, 3, 2]  # by stance, when the question hits the sore spot
-const OTHER_STRESS: Array[int] = [0, 1, 0]  # by stance, any other question
-const LAWYER_AT: int = 7
-const CRACK_AT: int = 4
-const ROUNDS: int = 3
+const ROUNDS: Array[int] = [2, 3, 3]  # these three by the level of the mini game
+const NEED: Array[int] = [1, 2, 2]  # rounds asked right before they crack
+const FUSE: Array[int] = [9, 9, 2]  # mistakes before they want a lawyer
 const TAP_COOLDOWN_MS: int = 2500
 ## The one-way window in the office's west wall, next to the Interrogation door (world space).
 const GLASS_X: float = -10.0
@@ -48,7 +47,7 @@ var talk_views_sent: Dictionary = {}  # peer -> count (autotest privacy check)
 var _case: Dictionary = {}
 var _script: Dictionary = {}
 var _roles: Dictionary = {}
-var _iv: Dictionary = {}  # {peer, sid, index, name, round, stance, stress, log, phase, result}
+var _iv: Dictionary = {}  # {peer, sid, index, name, round, asked, near, hits, slips, note, log, phase, result}
 var _observers: Dictionary = {}  # peer -> true while fed
 var _tap_ms: int = 0
 var _printed: bool = false
@@ -130,7 +129,7 @@ func host_open(peer: int) -> void:
 		_inv()._c_toast.rpc_id(peer, "Someone else is already running this interview.")
 		return
 	if _iv.is_empty():
-		_iv = {"peer": peer, "phase": "pick", "round": 0, "stance": -1, "stress": 0, "log": [], "result": "", "sid": "", "index": -1, "name": ""}
+		_iv = {"peer": peer, "phase": "pick", "round": 0, "asked": -1, "near": -1, "hits": 0, "slips": 0, "note": "", "log": [], "result": "", "sid": "", "index": -1, "name": ""}
 	_push_talk(true)
 
 
@@ -149,11 +148,33 @@ func request_pick(index: int) -> void:
 	_iv["sid"] = s["id"]
 	_iv["index"] = index
 	_iv["name"] = s["name"]
-	_iv["phase"] = "stance"
+	_iv["phase"] = "question"
 	_c_public.rpc(index, true, talk_seq)
 	for lead: int in _inv()._holders(Roles.LEAD):  # P26-03: the Lead's half of it is behind the glass
 		if lead != peer and not _observers.has(lead):
 			_inv()._c_toast.rpc_id(lead, "%s is in the chair. Watch through the glass beside the Interrogation door." % s["name"])
+	_push()
+
+
+## P33-14: Field holds a question up without asking it yet (-1 = none), and the suspect gets nervous, or not.
+@rpc("any_peer", "call_local", "reliable")
+func request_point(index: int) -> void:
+	if not _mine(_sender(), "question") or index < -1 or index > 2 or index == int(_iv["near"]):
+		return
+	_iv["near"] = index
+	for peer: int in _observers:
+		_send_observer(peer)
+
+
+@rpc("any_peer", "call_local", "reliable")
+func request_question(index: int) -> void:
+	var peer := _sender()
+	if not _mine(peer, "question") or index < 0 or index > 2:
+		return
+	Activity.note(self, peer, "room")
+	_iv["asked"] = index
+	_iv["near"] = index
+	_iv["phase"] = "stance"
 	_push()
 
 
@@ -163,38 +184,29 @@ func request_stance(index: int) -> void:
 	if not _mine(peer, "stance") or index < 0 or index >= STANCES.size():
 		return
 	Activity.note(self, peer, "room")
-	_iv["stance"] = index
-	_iv["phase"] = "question"
-	_push()
-
-
-@rpc("any_peer", "call_local", "reliable")
-func request_question(index: int) -> void:
-	var peer := _sender()
-	if not _mine(peer, "question") or index < 0 or index > 2:
-		return
-	Activity.note(self, peer, "room")
-	var rnd: int = _iv["round"]
-	var r: Dictionary = _round_script()
-	var stance: int = _iv["stance"]
-	var sore: bool = int(r["sore"]) == index
-	_iv["stress"] = int(_iv["stress"]) + (SORE_STRESS[stance] if sore else OTHER_STRESS[stance])
-	var q: String = (_script["questions"] as Array)[rnd][index]
-	(_iv["log"] as Array).append({"who": "FIELD", "stance": STANCES[stance], "text": q})
+	var rnd := int(_iv["round"])
+	var r := _round_script()
+	var sore: bool = int(r["sore"]) == int(_iv["asked"])
+	var hit: bool = sore and index == int(_nerves()["way"])
+	_iv["note"] = "hit" if hit else "way" if sore else "miss"
+	_iv["hits"] = int(_iv["hits"]) + (1 if hit else 0)
+	_iv["slips"] = int(_iv["slips"]) + (0 if hit else 1)
+	(_iv["log"] as Array).append({"who": "FIELD", "stance": STANCES[index], "text": _asked()})
 	(_iv["log"] as Array).append({"who": "SUSPECT", "text": r["lie"] if sore else r["calm"]})
-	if int(_iv["stress"]) >= LAWYER_AT:
+	var level := int(_nerves()["level"])
+	if int(_iv["hits"]) >= NEED[level]:
+		var sc: Dictionary = _script["suspects"][_iv["sid"]]
+		_finish("cracked", sc["crack_line"])
+		_inv()._unlock(str(sc["crack"]), false)
+	elif int(_iv["slips"]) >= FUSE[level]:
 		_finish("lawyer", LAWYER_LINE)
-	elif rnd >= ROUNDS - 1:
-		if int(_iv["stress"]) >= CRACK_AT:
-			var sc: Dictionary = _script["suspects"][_iv["sid"]]
-			_finish("cracked", sc["crack_line"])
-			_inv()._unlock(str(sc["crack"]), false)
-		else:
-			_finish("clammed", CLAM_LINE)
+	elif rnd >= ROUNDS[level] - 1:
+		_finish("clammed", CLAM_LINE)
 	else:
 		_iv["round"] = rnd + 1
-		_iv["stance"] = -1
-		_iv["phase"] = "stance"
+		_iv["asked"] = -1
+		_iv["phase"] = "question"
+	_iv["near"] = -1
 	talk_seq += 1
 	_c_public.rpc(int(_iv["index"]), true, talk_seq)
 	_push()
@@ -246,9 +258,9 @@ func host_result() -> String:
 	return str(_iv.get("result", ""))
 
 
-func host_round_sore() -> int:
-	## Autotest only: what the observer's tell points at this round.
-	return int(_round_script().get("sore", -1)) if not _iv.is_empty() and str(_iv["sid"]) != "" else -1
+## Autotest only: the question and the way to ask it this round.
+func host_round_answer() -> Array:
+	return [int(_round_script()["sore"]), int(_nerves()["way"])]
 
 
 func host_debug_crack_id(index: int) -> String:
@@ -262,6 +274,14 @@ func _mine(peer: int, phase: String) -> bool:
 
 func _round_script() -> Dictionary:
 	return (_script["suspects"][_iv["sid"]]["rounds"] as Array)[int(_iv["round"])]
+
+
+func _nerves() -> Dictionary:
+	return MiniGames.of(self).host_nerves(int(_iv["round"]), int(_round_script()["sore"]))
+
+
+func _asked() -> String:
+	return "" if int(_iv["asked"]) < 0 else str((_script["questions"] as Array)[int(_iv["round"])][int(_iv["asked"])])
 
 
 func _finish(result: String, line: String) -> void:
@@ -303,9 +323,10 @@ func _push(open_ui: bool = false) -> void:
 
 func _push_talk(open_ui: bool) -> void:
 	var peer: int = _iv["peer"]
+	var nerves := _nerves() if str(_iv["sid"]) != "" else {"level": 0, "drink": ""}
 	var view := {
-		"phase": _iv["phase"], "round": int(_iv["round"]), "rounds": ROUNDS, "name": _iv["name"],
-		"stance": STANCES[_iv["stance"]] if int(_iv["stance"]) >= 0 else "", "log": _iv["log"],
+		"phase": _iv["phase"], "round": int(_iv["round"]), "rounds": ROUNDS[nerves["level"]], "name": _iv["name"],
+		"asked": _asked(), "drink": nerves["drink"], "note": _iv["note"], "log": _iv["log"],
 		"mug": (_case["suspects"] as Array)[_iv["index"]].get("mug", {}) if int(_iv["index"]) >= 0 else {},
 		"result": _iv["result"], "can_print": _iv["phase"] == "done" and not _printed, "open": open_ui,
 	}
@@ -327,13 +348,13 @@ func _send_observer(peer: int) -> void:
 	if str(_iv["sid"]) == "":
 		_c_observer.rpc_id(peer, {"name": "", "phase": "pick", "by": Net.display_name(int(_iv["peer"]))})
 		return
-	var said: Array = _iv["log"]
+	var nerves := _nerves()
+	var level := int(nerves["level"])
+	var near := int(_iv["near"])
 	var view := {
-		"name": _iv["name"], "phase": _iv["phase"], "round": int(_iv["round"]), "rounds": ROUNDS,
-		"stress": int(_iv["stress"]), "lawyer_at": LAWYER_AT, "crack_at": CRACK_AT, "result": _iv["result"],
-		"tell": _round_script()["tell"] if _iv["phase"] != "done" else "",
-		"stance": STANCES[_iv["stance"]] if int(_iv["stance"]) >= 0 else "",
-		"last": said.slice(maxi(0, said.size() - 2)), "by": Net.display_name(int(_iv["peer"])),
+		"name": _iv["name"], "mug": (_case["suspects"] as Array)[int(_iv["index"])].get("mug", {}), "phase": _iv["phase"], "round": int(_iv["round"]), "rounds": ROUNDS[level], "level": level,
+		"near": near >= 0, "signs": nerves["signs"][near] if near >= 0 else [], "hits": int(_iv["hits"]), "need": NEED[level], "slips": int(_iv["slips"]), "fuse": FUSE[level],
+		"note": _iv["note"], "result": _iv["result"], "by": Net.display_name(int(_iv["peer"])),
 	}
 	tells_sent[peer] = int(tells_sent.get(peer, 0)) + 1
 	_c_observer.rpc_id(peer, view)

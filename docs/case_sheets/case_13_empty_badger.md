@@ -308,32 +308,32 @@ Barry the Badger, mascot of Mudchester Rovers, came out for the second half and 
 - **[J9] What was under the badger?** (identify, Scene Photos) → E42 (ID report: what moved the badger)  
   - Three things people noticed on the pitch. What fits the description? (mini game) finds **A line-painting machine**: Goes straight, Leaves a white line, Hums  
 
-## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)
+## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees their nerves)
 
-Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on another question only bad cop adds 1. Stress 7+ = lawyer, interview over. Stress 4-6 after round 3 = crack.
+Ask the sore question the way the chart in the manual says: once in 2 rounds (easy) or twice in 3 (tricky, brutal) and they crack. In brutal drawers they want a lawyer after 2 mistakes.
 
 **Ron Stubbs** · cracks → E24 (Interview: Ron Stubbs (rattled)): "IT'S A TAPE! THE TEAM TALK'S A TAPE!"  
-- Round 1: sore = "Where were you at half time?" · tell: _He goes quiet at 'half time'. He never goes quiet._  
+- Round 1: sore = "Where were you at half time?" · why: _He goes quiet at 'half time'. He never goes quiet._  
   lie: "TEAM TALK. VERY LONG. VERY LIVE." · calm: "THE LINE MACHINE? WALT'S. WON'T LET ME TOUCH IT."  
-- Round 2: sore = "What would you win if he stayed lost?" · tell: _He wipes his mouth when you say 'win'._  
+- Round 2: sore = "What would you win if he stayed lost?" · why: _He wipes his mouth when you say 'win'._  
   lie: "WIN? NOTHING! I'M NOT EVEN HUNGRY!" · calm: "CARTWHEELS ARE FINE. ON A TUESDAY. SOMEWHERE ELSE."  
-- Round 3: sore = "What's down the back lane?" · tell: _A pie case falls out of his coat._  
+- Round 3: sore = "What's down the back lane?" · why: _A pie case falls out of his coat._  
   lie: "THE LANE? THERE'S NO PIE SHOP DOWN THERE. I'VE CHECKED." · calm: "MY PASS IS ON MY COAT. IT'S SEWN ON. MUM DID IT."  
 
 **Fiona Fang** · cracks → E25 (Interview: Fiona Fang (rattled)): "I don't want him GONE! I want to BEAT him!"  
-- Round 1: sore = "Where were you at half time?" · tell: _Her good hand holds the end of her tail at 'half time'._  
+- Round 1: sore = "Where were you at half time?" · why: _Her good hand holds the end of her tail at 'half time'._  
   lie: "Cheering! Woo! Like that! For fifteen minutes!" · calm: "I can't start a machine. I can't even sit down in this."  
-- Round 2: sore = "What would you win if he stayed lost?" · tell: _She breathes in when you say 'win'._  
+- Round 2: sore = "What would you win if he stayed lost?" · why: _She breathes in when you say 'win'._  
   lie: "It's not about winning! It's about winning FAIRLY! Once!" · calm: "Cartwheels? He's very good. He's very, very good."  
-- Round 3: sore = "Would you like him back?" · tell: _She looks at the door every time you say 'back'._  
+- Round 3: sore = "Would you like him back?" · why: _She looks at the door every time you say 'back'._  
   lie: "Him? Back? I hadn't thought! I've thought of nothing else!" · calm: "On the hook in the tea hut. Everybody's is."  
 
 **Walt Mossop** · cracks → E15 (Interview: Walt Mossop (cracked)): "He landed on SUSAN! With BOTH FEET!"  
-- Round 1: sore = "Who can start the line machine?" · tell: _He looks at his hands when you mention the machine._  
+- Round 1: sore = "Who can start the line machine?" · why: _He looks at his hands when you mention the machine._  
   lie: "Anybody could. If they knew her. If she trusted them." · calm: "Half time? Shed. Radio. Songs."  
-- Round 2: sore = "What do you think of cartwheels?" · tell: _A vein comes up at 'cartwheels'. It's green._  
+- Round 2: sore = "What do you think of cartwheels?" · why: _A vein comes up at 'cartwheels'. It's green._  
   lie: "I've no view on cartwheels. None. Forty-three of them." · calm: "I wore a tie once. Didn't care for it."  
-- Round 3: sore = "Would you like him back?" · tell: _He starts to smile, and stops it._  
+- Round 3: sore = "Would you like him back?" · why: _He starts to smile, and stops it._  
   lie: "Course I'd like him back. In a chair. Sitting still." · calm: "The lane? Hedges. I've nothing against hedges."  
 
 ## Forensics Lab (Forensic runs one sample per case; wrong pick locks 10 s, wrong reagent order foams over for 20 s)

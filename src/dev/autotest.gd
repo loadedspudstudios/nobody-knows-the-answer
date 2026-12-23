@@ -712,8 +712,8 @@ func _client_interrogation(lane: int) -> void:
 	iv.observer_view_changed.connect(func(v: Dictionary) -> void:
 		if not v.is_empty() and not Interrogation.at_glass(me.global_position):
 			_lr["observer_view_only_at_glass"] = false
-		if str(v.get("tell", "")) != "":
-			_lr["observer_saw_tell_and_stress"] = v.has("stress"))
+		if not (v.get("signs", []) as Array).is_empty():
+			_lr["observer_saw_their_nerves"] = v.has("hits"))
 	# P11-05: only the Forensic ever gets the lab screen, and they see the readout once it's done.
 	var lab := get_tree().current_scene.get_node("ForensicsLab") as ForensicsLab
 	var d := _director()
@@ -757,7 +757,7 @@ func _client_interrogation(lane: int) -> void:
 		if ar.file_found:
 			_lr["archive_found_for_everyone"] = true)
 	if lane == 1:
-		_lr["observer_saw_tell_and_stress"] = false
+		_lr["observer_saw_their_nerves"] = false
 		me.global_position = Vector3(Interrogation.GLASS_X + 0.8, 0.05, Interrogation.GLASS_Z)
 	elif me.global_position.x < -7.5:
 		me.global_position = Vector3(0, 0.05, 4.0)
@@ -1266,8 +1266,8 @@ func _p10_shots(prefix: String, p: Player) -> void:
 		p.set("_pitch", v[3])
 		await _wait(0.6)
 		if v[0] == "glass":
-			iv._c_observer({"name": "Marty Bloom", "phase": "question", "round": 1, "rounds": 3, "stress": 4, "lawyer_at": 7, "crack_at": 4,
-				"result": "", "tell": "His eyes dart to his hands whenever the dolly comes up. Pumpkin-orange fingernails.", "stance": "Say nothing", "last": [], "lead": "Josh"})
+			iv._c_observer({"name": "Marty Bloom", "phase": "question", "round": 1, "rounds": 3, "level": 0, "near": true, "signs": ["SWEATING"], "hits": 1, "need": 2, "slips": 0, "fuse": 9,
+				"result": "", "by": "Josh"})
 			await _wait(0.3)
 		await _snap("%s_p10_%s.png" % [prefix, v[0]])
 	iv._c_observer({})
@@ -1282,7 +1282,7 @@ func _p10_shots(prefix: String, p: Player) -> void:
 		p.set("_pitch", atan2(look.y, Vector2(look.x, look.z).length()))
 		await _wait(0.6)
 		await _snap("%s_p10_%s.png" % [prefix, v[0]])
-	iv._c_talk({"phase": "question", "round": 1, "rounds": 3, "name": "Marty Bloom", "stance": "Say nothing", "result": "", "open": true, "can_print": false,
+	iv._c_talk({"phase": "question", "round": 1, "rounds": 3, "name": "Marty Bloom", "asked": "", "drink": "TEA", "note": "hit", "result": "", "open": true, "can_print": false,
 		"choices": ["Explain the dolly tracks to the food court.", "Why was a blue tarp involved?", "Tell me about pass V-07."],
 		"log": [{"who": "FIELD", "stance": "Say nothing", "text": "Where were you after the gates locked at 22:00?"},
 			{"who": "SUSPECT", "text": "Home! Baking. I mean sleeping. Sleep-baking. It's a condition."}]})
@@ -1657,10 +1657,21 @@ func _host_interrogation_checks(inv: Investigation, d: Director) -> void:
 	iv.request_pick(culprit)
 	await _wait(0.4)
 	_host_checks["suspect_stand_in_seated"] = room.stand_in.visible and iv.on_air
-	for r: int in Interrogation.ROUNDS:
-		iv.request_stance(2)  # say nothing: +2 on the sore question each round = 6, cracks without a lawyer
-		iv.request_question(iv.host_round_sore())
-		await _wait(0.35)
+	var chart := {}
+	for ch: Dictionary in MiniGames.of(self)._pages["nerves"]:  # P33-14: what the Lead would read out
+		chart[ch["which"][0]] = ch
+	var lead_right := true
+	while iv.talk_view["phase"] == "question":
+		var hurts: Array = iv.host_round_answer()
+		var nerves := iv._nerves()
+		var said := MiniGame.of("nerves").left([chart[iv.talk_view["drink"]]], {"page": iv.talk_view["drink"], "signs": nerves["signs"]}, MiniGames.of(self).facts)
+		lead_right = lead_right and said == [hurts[0] * 3 + hurts[1]]
+		iv.request_point(hurts[0])
+		await _wait(0.2)
+		iv.request_question(hurts[0])
+		iv.request_stance(hurts[1])
+		await _wait(0.2)
+	_host_checks["interview_chart_gives_the_question_and_the_way"] = lead_right
 	var crack := iv.host_debug_crack_id(culprit)
 	_host_checks["interview_crack_unlocks_hidden_statement"] = iv.host_result() == "cracked" and crack in inv.unlocked_ids() and (inv.sent_ids.get(1, []) as Array).has(crack)
 	iv.request_pick(0)

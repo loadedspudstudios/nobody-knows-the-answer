@@ -309,32 +309,32 @@ Ventriloquist Monty Sparkle was found under a sandbag on the stage of the cruise
 - **[J9] Whose glitter is it?** (identify, Scene Photos) → E42 (ID report: the glitter)  
   - Barnaby kept some in a jar. What fits the description? (mini game) finds **The host's jacket**: Gold, Sheds on ladders, Smells of hairspray  
 
-## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)
+## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees their nerves)
 
-Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on another question only bad cop adds 1. Stress 7+ = lawyer, interview over. Stress 4-6 after round 3 = crack.
+Ask the sore question the way the chart in the manual says: once in 2 rounds (easy) or twice in 3 (tricky, brutal) and they crack. In brutal drawers they want a lawyer after 2 mistakes.
 
 **Gloria Vane** · cracks → E15 (Interview: Gloria Vane (cracked)): "The SHOW must go ON! That's not a motive, it's a SAYING!"  
-- Round 1: sore = "How are the votes counted?" · tell: _Her smile gets wider when the votes come up. It shouldn't be able to._  
+- Round 1: sore = "How are the votes counted?" · why: _Her smile gets wider when the votes come up. It shouldn't be able to._  
   lie: "Fairly! By me! In the dark! Next question, darling!" · calm: "At the curtain, darling. Ask the ham."  
-- Round 2: sore = "Have you ever been up in the fly loft?" · tell: _Glitter falls off her sleeve when anyone says 'fly loft'._  
+- Round 2: sore = "Have you ever been up in the fly loft?" · why: _Glitter falls off her sleeve when anyone says 'fly loft'._  
   lie: "Never! Not since 1998! I don't even know where the ladder is, and it's got nine rungs!" · calm: "The dummy had better timing than half my acts."  
-- Round 3: sore = "Do you ever bet on the show?" · tell: _She touches a little gold book in her pocket at the word 'bet'._  
+- Round 3: sore = "Do you ever bet on the show?" · why: _She touches a little gold book in her pocket at the word 'bet'._  
   lie: "Bets? On MY show? How much? I mean, how awful!" · calm: "It's an anchor. It's gold. It holds my door open."  
 
 **Duke Fontaine** · cracks → E24 (Interview: Duke Fontaine (rattled)): "Fine! I was in the TUB! In my JACKET! It's dry clean only!"  
-- Round 1: sore = "Where were you during the interval?" · tell: _He squelches when anyone mentions the interval._  
+- Round 1: sore = "Where were you during the interval?" · why: _He squelches when anyone mentions the interval._  
   lie: "My cabin! It's a very humid cabin!" · calm: "Votes? They go in a box. I come out of it."  
-- Round 2: sore = "Have you ever been up in the fly loft?" · tell: _He checks his hands for wrinkles whenever the fly loft comes up._  
+- Round 2: sore = "Have you ever been up in the fly loft?" · why: _He checks his hands for wrinkles whenever the fly loft comes up._  
   lie: "I don't do heights. Or ladders. Or bubbles. Forget bubbles." · calm: "The dummy booed me once. I cried."  
-- Round 3: sore = "What does the Golden Anchor mean to you?" · tell: _He can't look at the trophy when you say 'Golden Anchor'._  
+- Round 3: sore = "What does the Golden Anchor mean to you?" · why: _He can't look at the trophy when you say 'Golden Anchor'._  
   lie: "I earned it! All seven! Probably!" · calm: "Mr. Chips should get his own cabin. With a window."  
 
 **Dr. Ingrid Holm** · cracks → E25 (Interview: Dr. Holm (rattled)): "I came FIRST. By FORTY. I have never told anyone that."  
-- Round 1: sore = "How are the votes counted?" · tell: _A card drops out of her sleeve when the votes come up. It's the two of clubs._  
+- Round 1: sore = "How are the votes counted?" · why: _A card drops out of her sleeve when the votes come up. It's the two of clubs._  
   lie: "I wouldn't know. I came last. I was told I came last." · calm: "In the ship's hospital, with a trombone and its owner."  
-- Round 2: sore = "What did you think of the dummy?" · tell: _She mouths the words when anyone talks about the dummy._  
+- Round 2: sore = "What did you think of the dummy?" · why: _She mouths the words when anyone talks about the dummy._  
   lie: "It said something rude about my rabbit. I'm over it. I am." · calm: "I've not been up there. I get sick on a stool."  
-- Round 3: sore = "What does the Golden Anchor mean to you?" · tell: _She sits up straight at 'Golden Anchor'._  
+- Round 3: sore = "What does the Golden Anchor mean to you?" · why: _She sits up straight at 'Golden Anchor'._  
   lie: "It's just a paperweight. A beautiful paperweight. I've made room for it." · calm: "Bet? I'm a doctor. I only bet on bones."  
 
 ## Forensics Lab (Forensic runs one sample per case; wrong pick locks 10 s, wrong reagent order foams over for 20 s)

@@ -311,32 +311,32 @@ Lionel Puffett, president of the Little Wickham Model Railway Club, is dead in t
 - **[J9] What's stuck all over the forest?** (identify, Scene Photos) → E42 (ID report: the little signs)  
   - Three things about them, from the photo. What fits the description? (mini game) finds **'Sold' signs**: Tiny and white, On a stick, Says 'SOLD'  
 
-## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)
+## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees their nerves)
 
-Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on another question only bad cop adds 1. Stress 7+ = lawyer, interview over. Stress 4-6 after round 3 = crack.
+Ask the sore question the way the chart in the manual says: once in 2 rounds (easy) or twice in 3 (tricky, brutal) and they crack. In brutal drawers they want a lawyer after 2 mistakes.
 
 **Percy Vane** · cracks → E24 (Interview: Percy Vane (rattled)): "They're CARS! On a TRACK! It's the same THING!"  
-- Round 1: sore = "Where were you at 20:47?" · tell: _His thumb presses an invisible button at '20:47'._  
+- Round 1: sore = "Where were you at 20:47?" · why: _His thumb presses an invisible button at '20:47'._  
   lie: "At home! Vroom! I mean, hmm! At home!" · calm: "The timetable? Anybody can. The password's a bit famous."  
-- Round 2: sore = "Did you know about the sale?" · tell: _He relaxes when you say 'loft'. It's 'sale' that got him._  
+- Round 2: sore = "Did you know about the sale?" · why: _He relaxes when you say 'loft'. It's 'sale' that got him._  
   lie: "Sale? What sale? I'd have had to find a bigger TIN!" · calm: "Not for a week. I've been... elsewhere. In the evenings."  
-- Round 3: sore = "Is this your bottle?" · tell: _He looks at the bottle, then at Hilda's toolbox, then at the floor._  
+- Round 3: sore = "Is this your bottle?" · why: _He looks at the bottle, then at Hilda's toolbox, then at the floor._  
   lie: "I've never seen it! I've seen the box! Everyone uses that box!" · calm: "A model train? Two pounds. A car's only six ounces, and it handles better."  
 
 **Hilda Buckle** · cracks → E25 (Interview: Hilda Buckle (rattled)): "SIX! IT'S SIX AXLES! I'LL SAY IT TILL I DIE!"  
-- Round 1: sore = "Where were you at 20:47?" · tell: _She goes a darker red at '20:47'._  
+- Round 1: sore = "Where were you at 20:47?" · why: _She goes a darker red at '20:47'._  
   lie: "I WAS BUSY. I WAS WINNING. IT WAS A TRICK QUESTION." · calm: "I WANTED IT TO RUN ON TIME. IS THAT A CRIME?"  
-- Round 2: sore = "When did you last go up to the loft?" · tell: _She looks up at the ladder and salutes._  
+- Round 2: sore = "When did you last go up to the loft?" · why: _She looks up at the ladder and salutes._  
   lie: "EVERY NIGHT AT QUARTER TO SEVEN. I GIVE HER A DUST." · calm: "I READ IT ON HIS DESK. THEN I SHOUTED. YOU'LL HAVE HEARD."  
-- Round 3: sore = "Is this your bottle?" · tell: _She sniffs the bottle and looks insulted._  
+- Round 3: sore = "Is this your bottle?" · why: _She sniffs the bottle and looks insulted._  
   lie: "IF I WANTED HIM ASLEEP I'D HAVE LET PERCY READ HIM THE ACCOUNTS." · calm: "THE TREES STAY. THE TREES ARE VERY GOOD."  
 
 **Dr. Owen Tack** · cracks → E15 (Interview: Dr. Owen Tack (rattled)): "By the KILO? Who WEIGHS a WOOD?"  
-- Round 1: sore = "Who types up the timetable?" · tell: _The tweezers stop at 'timetable'. They start again._  
+- Round 1: sore = "Who types up the timetable?" · why: _The tweezers stop at 'timetable'. They start again._  
   lie: "I've no head for computers. I mend the odd key. On Sundays." · calm: "At home, with an oak. It'll vouch for me."  
-- Round 2: sore = "Did you know about the sale?" · tell: _He puts his brush down very gently at 'sale'._  
+- Round 2: sore = "Did you know about the sale?" · why: _He puts his brush down very gently at 'sale'._  
   lie: "I hadn't heard. How would I? Nobody told me. He never told me." · calm: "On Sunday, as I've said. Twice now, I think."  
-- Round 3: sore = "What will you do with the trees?" · tell: _He counts something under his breath. It takes a while._  
+- Round 3: sore = "What will you do with the trees?" · why: _He counts something under his breath. It takes a while._  
   lie: "The trees? I expect somebody will... find a scale for them." · calm: "Two pounds, the big one. If it's empty."  
 
 ## Forensics Lab (Forensic runs one sample per case; wrong pick locks 10 s, wrong reagent order foams over for 20 s)

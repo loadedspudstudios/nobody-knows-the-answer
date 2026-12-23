@@ -310,32 +310,32 @@ Sir Quentin Bunn, judge of The Nation's Nicest Bake, has been found face down in
 - **[J9] What's missing from the freezer?** (identify, Scene Photos) → E42 (ID report: Monday's shopping)  
   - Monday's kitchen list has three clues. What fits the description? (mini game) finds **A baguette**: Long, Crusty, Hard when frozen  
 
-## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)
+## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees their nerves)
 
-Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on another question only bad cop adds 1. Stress 7+ = lawyer, interview over. Stress 4-6 after round 3 = crack.
+Ask the sore question the way the chart in the manual says: once in 2 rounds (easy) or twice in 3 (tricky, brutal) and they crack. In brutal drawers they want a lawyer after 2 mistakes.
 
 **Marigold Pudd** · cracks → E15 (Interview: Marigold Pudd (cracked)): "He said 'WHO?' My NANA! He said 'WHO?'"  
-- Round 1: sore = "Who puts bread in a freezer?" · tell: _Her smile stays exactly where it is at 'freezer'._  
+- Round 1: sore = "Who puts bread in a freezer?" · why: _Her smile stays exactly where it is at 'freezer'._  
   lie: "Bread, petal? In a freezer? Whoever would do that to bread?" · calm: "I've not read it, petal. Is it nice?"  
-- Round 2: sore = "Whose recipe is on page 61?" · tell: _She folds a napkin into a very small, very hard square._  
+- Round 2: sore = "Whose recipe is on page 61?" · why: _She folds a napkin into a very small, very hard square._  
   lie: "I couldn't say. Somebody's nana's, I expect. Nobody important." · calm: "Oh, everyone's had some. You must have some."  
-- Round 3: sore = "What do you know about almonds?" · tell: _She answers a different question._  
+- Round 3: sore = "What do you know about almonds?" · why: _She answers a different question._  
   lie: "Almonds? You'd want to ask that nice loud boy about almonds." · calm: "'Fine' means fine, petal. I sleep very well."  
 
 **Bruno Flambini** · cracks → E24 (Interview: Bruno Flambini (rattled)): "It's BRIAN! Me name's BRIAN! I'm from ROTHERHAM!"  
-- Round 1: sore = "Where were you at twenty to five?" · tell: _The accent goes on holiday at 'twenty to five'._  
+- Round 1: sore = "Where were you at twenty to five?" · why: _The accent goes on holiday at 'twenty to five'._  
   lie: "On the telephone! With my agent! My agent, she is my MAMMA!" · calm: "The book? One good page. I say it to his face."  
-- Round 2: sore = "Did you like Sir Quentin?" · tell: _His moustache slides when you say 'like'._  
+- Round 2: sore = "Did you like Sir Quentin?" · why: _His moustache slides when you say 'like'._  
   lie: "I LOVE him! I HATE him! Is the same! In Italia is the same!" · calm: "Page 61, I do not know. Is too good to be Quentin."  
-- Round 3: sore = "What does 'fine' mean, about a sponge?" · tell: _He tugs his collar. There's no vest._  
+- Round 3: sore = "What does 'fine' mean, about a sponge?" · why: _He tugs his collar. There's no vest._  
   lie: "'Fine' is... in my country, in the boot part, is a compliment!" · calm: "Almonds are for the trifle! For joy!"  
 
 **Toby Whisk** · cracks → E25 (Interview: Toby Whisk (rattled)): "There's nothing IN it! The big cake! I ate the MIDDLE!"  
-- Round 1: sore = "Where were you at twenty to five?" · tell: _He covers his chin at 'twenty to five'._  
+- Round 1: sore = "Where were you at twenty to five?" · why: _He covers his chin at 'twenty to five'._  
   lie: "Tea! Tea tea tea! Who told you about the cake?" · calm: "Marigold said it was for the birds. I'd have eaten it."  
-- Round 2: sore = "Has anybody eaten the pudding?" · tell: _His stomach answers before he does._  
+- Round 2: sore = "Has anybody eaten the pudding?" · why: _His stomach answers before he does._  
   lie: "Pudding? I couldn't. I'm full. I mean I'm not hungry. I mean I'm sad." · calm: "He called me 'boy'. He called everyone 'boy'."  
-- Round 3: sore = "What do you know about almonds?" · tell: _He leans in front of the big cake._  
+- Round 3: sore = "What do you know about almonds?" · why: _He leans in front of the big cake._  
   lie: "Nuts? There were some on the... on the front. Only the front." · calm: "Not me. You have to say 'no' to cake. Out loud."  
 
 ## Forensics Lab (Forensic runs one sample per case; wrong pick locks 10 s, wrong reagent order foams over for 20 s)

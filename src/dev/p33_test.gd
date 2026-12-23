@@ -4,7 +4,7 @@ extends Node
 ## speeds the clock up, and two players really can solve one by telling each other what they see. --p33_shots takes the
 ## pictures. This node exists on every peer, so the clients can talk to whoever is the Lead.
 
-const KINDS: Array[String] = ["lift", "fake", "faces", "match", "uv", "mix", "test", "ripped", "money", "camera", "record", "wave", "message", "witness", "tapes", "fits", "route"]
+const KINDS: Array[String] = ["lift", "fake", "faces", "match", "uv", "mix", "test", "ripped", "money", "camera", "record", "wave", "message", "witness", "tapes", "fits", "route", "nerves"]
 const STEP_OF: Dictionary = {"ripped": ["J2", 0], "match": ["J2", 1], "money": ["J3", 1], "camera": ["J4", 1], "record": ["J5", 0], "message": ["J5", 1], "witness": ["J6", 0], "tapes": ["J8", 0], "fits": ["J9", 0]}
 const SEEDS: int = 120  # per kind and level
 
@@ -291,9 +291,12 @@ func shots(prefix: String, snap: Callable) -> void:
 	var exam := _scene().get_node("ExamUI") as ExamUI
 	var only: PackedStringArray = OS.get_environment("KINDS").split(",", false)
 	for level: int in 3:
-		mg.host_deal({"lift": level, "fake": level, "faces": level, "match": level, "uv": level, "mix": level, "test": level, "ripped": level, "money": level, "camera": level, "record": level, "wave": level, "message": level, "witness": level, "tapes": level, "fits": level, "route": level})
+		mg.host_deal({"lift": level, "fake": level, "faces": level, "match": level, "uv": level, "mix": level, "test": level, "ripped": level, "money": level, "camera": level, "record": level, "wave": level, "message": level, "witness": level, "tapes": level, "fits": level, "route": level, "nerves": level})
 		for kind: String in KINDS:
 			if not only.is_empty() and not kind in only:
+				continue
+			if kind == "nerves":
+				await _interview(prefix, level, snap)
 				continue
 			if kind == "uv":
 				exam._open["J1"] = true
@@ -362,3 +365,21 @@ func shots(prefix: String, snap: Callable) -> void:
 	_scene().get_node("LobbyUI").call("_case_file_key")
 	await _wait(0.6)
 	await snap.call(prefix + "_folder.png")
+
+
+## The two sides of the glass, one picture each.
+func _interview(prefix: String, level: int, snap: Callable) -> void:
+	var iv := _scene().get_node("Interrogation") as Interrogation
+	var who: Dictionary = _d()._current["suspects"][level]
+	iv._iv = {"peer": 1, "phase": "question", "round": 0, "asked": -1, "near": -1, "hits": 0, "slips": 0, "note": "", "log": [], "result": "", "sid": who["id"], "index": level, "name": who["name"]}
+	iv._push_talk(true)
+	await _wait(0.4)
+	await snap.call("%s_nerves_%d.png" % [prefix, level])
+	(_scene().get_node("InterviewUI") as InterviewUI).close()
+	for i: int in 3:
+		iv._iv["near"] = i
+		iv._send_observer(1)
+		await _wait(0.3)
+		await snap.call("%s_glass_%d_%d.png" % [prefix, level, i])
+	iv._iv = {}
+	iv._c_observer({})

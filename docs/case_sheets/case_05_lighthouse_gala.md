@@ -313,32 +313,32 @@ Professor Edmund Shaw, maritime historian, was found dead at the bottom of the l
 - **[J9] Whose keys were they?** (identify, Scene Photos) → E44 (ID report: the big key ring)  
   - Omar heard them before he saw them. What fits the description? (mini game) finds **The director's**: Ring like a donut, One iron key, Blue ribbon  
 
-## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)
+## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees their nerves)
 
-Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on another question only bad cop adds 1. Stress 7+ = lawyer, interview over. Stress 4-6 after round 3 = crack.
+Ask the sore question the way the chart in the manual says: once in 2 rounds (easy) or twice in 3 (tricky, brutal) and they crack. In brutal drawers they want a lawyer after 2 mistakes.
 
 **Dr. Felix Moreau** · cracks → E26 (Interview: Felix Moreau (rattled)): "Very well. I went up. Briefly. Academically."  
-- Round 1: sore = "Did you go near the lighthouse?" · tell: _He fiddles with his unlit pipe whenever anyone says 'lighthouse'._  
+- Round 1: sore = "Did you go near the lighthouse?" · why: _He fiddles with his unlit pipe whenever anyone says 'lighthouse'._  
   lie: "I never went near it. I don't even like tall things. Or light. Or houses." · calm: "I was at the buffet, arguing with a shrimp about maritime history."  
-- Round 2: sore = "Who wrote the note signed 'F.M.'?" · tell: _His monocle pops out whenever 'F.M.' is mentioned._  
+- Round 2: sore = "Who wrote the note signed 'F.M.'?" · why: _His monocle pops out whenever 'F.M.' is mentioned._  
   lie: "Lots of people are F.M. Frank Miller. Fiona Mbeki. Fudge Muffin." · calm: "I don't have keys. I have opinions."  
-- Round 3: sore = "What did Edmund discover?" · tell: _He sniffs whenever the discovery comes up. Jealousy, possibly._  
+- Round 3: sore = "What did Edmund discover?" · why: _He sniffs whenever the discovery comes up. Jealousy, possibly._  
   lie: "His discovery? A fluke. A lucky fluke. I'd have found it next week." · calm: "The Compass? Lovely piece. I've written four papers about it."  
 
 **Vivian Shaw** · cracks → E27 (Interview: Vivian Shaw (rattled)): "Fine. He told me something at dinner."  
-- Round 1: sore = "Who saw you between 21:30 and 22:15?" · tell: _She taps a dance shoe whenever witnesses come up._  
+- Round 1: sore = "Who saw you between 21:30 and 22:15?" · why: _She taps a dance shoe whenever witnesses come up._  
   lie: "Everyone saw me. I was dancing. Like a swan. A swan with a secret." · calm: "Ballroom. All night. Dancing for two."  
-- Round 2: sore = "Who wrote the note signed 'F.M.'?" · tell: _She grips her pearls whenever the note is mentioned._  
+- Round 2: sore = "Who wrote the note signed 'F.M.'?" · why: _She grips her pearls whenever the note is mentioned._  
   lie: "I've never seen the note. I haven't read Edmund's mail since... Tuesday." · calm: "I don't have keys to anything. Edmund kept them all."  
-- Round 3: sore = "Who gains if Edmund's gone?" · tell: _She stops blinking whenever someone mentions the insurance._  
+- Round 3: sore = "Who gains if Edmund's gone?" · why: _She stops blinking whenever someone mentions the insurance._  
   lie: "Insurance? Barely thought about it. Just the once. A day." · calm: "The Compass? Edmund visited it more than he visited me."  
 
 **Nadia Okafor** · cracks → E17 (Interview: Nadia Okafor (cracked)): "I may need to revise my statement. Procedurally."  
-- Round 1: sore = "Who saw you between 21:30 and 22:15?" · tell: _She grips her clipboard tighter whenever anyone asks who saw her._  
+- Round 1: sore = "Who saw you between 21:30 and 22:15?" · why: _She grips her clipboard tighter whenever anyone asks who saw her._  
   lie: "My donor saw me. Over the phone. Phones can see. Basically." · calm: "I was in my office from 21:30 to 22:15. It's on my calendar."  
-- Round 2: sore = "Who has keys to the lighthouse?" · tell: _Her hand drifts to her lanyard whenever keys come up. The lanyard isn't there._  
+- Round 2: sore = "Who has keys to the lighthouse?" · why: _Her hand drifts to her lanyard whenever keys come up. The lanyard isn't there._  
   lie: "Keys? One set. Procedure. I keep it... somewhere. Procedurally." · calm: "Notes get printed all the time. It's a museum. We print."  
-- Round 3: sore = "Tell me about the Captain's Compass." · tell: _Her eye twitches at the word 'Compass'._  
+- Round 3: sore = "Tell me about the Captain's Compass." · why: _Her eye twitches at the word 'Compass'._  
   lie: "The Compass is real. Very real. One hundred percent original. Don't look at it." · calm: "Edmund's discovery was a triumph for the museum. Write that down."  
 
 ## Forensics Lab (Forensic runs one sample per case; wrong pick locks 10 s, wrong reagent order foams over for 20 s)

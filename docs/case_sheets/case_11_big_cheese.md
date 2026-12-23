@@ -305,32 +305,32 @@ Tomorrow is the Millbrook Cheese Roll. Hundreds of people will chase a wheel of 
 - **[J9] What was last year's cheese?** (identify, Scene Photos) → E42 (ID report: last year's winning wheel)  
   - A spectator wrote three things down. What fits the description? (mini game) finds **A painted foam wheel**: Bounces, Light as a cat, Squeaks if squeezed  
 
-## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)
+## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees their nerves)
 
-Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on another question only bad cop adds 1. Stress 7+ = lawyer, interview over. Stress 4-6 after round 3 = crack.
+Ask the sore question the way the chart in the manual says: once in 2 rounds (easy) or twice in 3 (tricky, brutal) and they crack. In brutal drawers they want a lawyer after 2 mistakes.
 
 **Colin Crumb** · cracks → E24 (Interview: Colin Crumb (rattled)): "FINE! I was on the HILL! I just wanted to CATCH one!"  
-- Round 1: sore = "Where were you at ten o'clock?" · tell: _His knees are green. He hides them at 'ten o'clock'._  
+- Round 1: sore = "Where were you at ten o'clock?" · why: _His knees are green. He hides them at 'ten o'clock'._  
   lie: "In bed! With cocoa! On a hill! In a bed, on a hill!" · calm: "My tag's on my belt. It smells of rind."  
-- Round 2: sore = "What did you think of last year's race?" · tell: _He sighs so hard at 'last year's race' that his hat moves._  
+- Round 2: sore = "What did you think of last year's race?" · why: _He sighs so hard at 'last year's race' that his hat moves._  
   lie: "I only watch! I've never tried it! Nobody's ever tried it alone!" · calm: "Forty kilos exactly. He was a chubby curd."  
-- Round 3: sore = "What would you do with a cheese that size?" · tell: _He makes a small rolling movement with his hands._  
+- Round 3: sore = "What would you do with a cheese that size?" · why: _He makes a small rolling movement with his hands._  
   lie: "I'd chase... cherish it. I'd cherish it." · calm: "A cushion? For my Gerald? He'd have hated that."  
 
 **Fern Tully** · cracks → E15 (Interview: Fern Tully (cracked)): "Foam is KINDER! Foam WAITS for you!"  
-- Round 1: sore = "What do you know about the squeaking?" · tell: _She clinks when you mention the squeaking._  
+- Round 1: sore = "What do you know about the squeaking?" · why: _She clinks when you mention the squeaking._  
   lie: "What squeaking? It's my knee. It's a squeaky knee." · calm: "I've got a tag. We've all got tags. I like tags."  
-- Round 2: sore = "Were you pleased about the new scales?" · tell: _The word 'scales' makes her sit on her medals._  
+- Round 2: sore = "Were you pleased about the new scales?" · why: _The word 'scales' makes her sit on her medals._  
   lie: "I LOVE scales! Fish have them! Lovely!" · calm: "It was a race. I won. That's what they're for."  
-- Round 3: sore = "What would you do with a cheese that size?" · tell: _She starts rocking an invisible pram._  
+- Round 3: sore = "What would you do with a cheese that size?" · why: _She starts rocking an invisible pram._  
   lie: "I'd put it back! I mean, I'd put it... on a cracker!" · calm: "A cushion sounds thoughtful. Whoever did that is nice."  
 
 **Reverend Basil Pike** · cracks → E25 (Interview: Rev. Pike (rattled)): "Thirty! I ate THIRTY! May I be forgiven, and may I have a drink of water!"  
-- Round 1: sore = "Where were you at ten o'clock?" · tell: _A crumb falls out of his sleeve at 'ten o'clock'._  
+- Round 1: sore = "Where were you at ten o'clock?" · why: _A crumb falls out of his sleeve at 'ten o'clock'._  
   lie: "In the kitchen, not eating anything!" · calm: "I've a tag, yes. I used it at twenty to eleven."  
-- Round 2: sore = "How heavy is Gerald, would you say?" · tell: _He looks guilty when you say 'heavy'._  
+- Round 2: sore = "How heavy is Gerald, would you say?" · why: _He looks guilty when you say 'heavy'._  
   lie: "I've not put on any weight! It's the coat!" · calm: "Last year? I blew my whistle and closed my eyes."  
-- Round 3: sore = "Who needs the money?" · tell: _He pats an empty tin whenever money comes up._  
+- Round 3: sore = "Who needs the money?" · why: _He pats an empty tin whenever money comes up._  
   lie: "The roof fund is fine! It's mostly buttons, but it's fine!" · calm: "I'd say grace. Then I'd need a very big knife."  
 
 ## Forensics Lab (Forensic runs one sample per case; wrong pick locks 10 s, wrong reagent order foams over for 20 s)

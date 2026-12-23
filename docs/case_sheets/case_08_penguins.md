@@ -308,32 +308,32 @@ Millbrook Zoo had twelve penguins at lunchtime. It now has eleven penguins and a
 - **[J9] Who was the short child?** (identify, Scene Photos) → E41 (ID report: the short child)  
   - The gate measured them on the way out. What fits the description? (mini game) finds **Sir Waddles**: 62 cm tall, No arms showing, Wet feet  
 
-## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)
+## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees their nerves)
 
-Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on another question only bad cop adds 1. Stress 7+ = lawyer, interview over. Stress 4-6 after round 3 = crack.
+Ask the sore question the way the chart in the manual says: once in 2 rounds (easy) or twice in 3 (tricky, brutal) and they crack. In brutal drawers they want a lawyer after 2 mistakes.
 
 **Nina Patel** · cracks → E23 (Interview: Nina Patel (rattled)): "I didn't count! I wanted a cone! There, I've said it."  
-- Round 1: sore = "Where were you at quarter to three?" · tell: _She blows her whistle very quietly whenever anyone says quarter to three._  
+- Round 1: sore = "Where were you at quarter to three?" · why: _She blows her whistle very quietly whenever anyone says quarter to three._  
   lie: "Counting! One, two, all the way up. It takes ages. Twelve of them." · calm: "I'm here every day. Ask the sardines."  
-- Round 2: sore = "Do you like penguins?" · tell: _She wipes her eyes with a sardine when anyone asks if she likes penguins._  
+- Round 2: sore = "Do you like penguins?" · why: _She wipes her eyes with a sardine when anyone asks if she likes penguins._  
   lie: "They're colleagues. Strictly colleagues. I don't have favourites. He's my favourite." · calm: "Sprats? We use herring. They'd write to the papers."  
-- Round 3: sore = "What happens if he isn't back by five?" · tell: _She grips her clipboard at the words 'by five'. It says 'TWELVE' in fresh ink._  
+- Round 3: sore = "What happens if he isn't back by five?" · why: _She grips her clipboard at the words 'by five'. It says 'TWELVE' in fresh ink._  
   lie: "Nothing happens. I've already written twelve. In pen." · calm: "I wouldn't take one home. I live with them already."  
 
 **Rex Calloway** · cracks → E14 (Interview: Rex Calloway (cracked)): "Turn off the light. He doesn't like the light. I mean I don't."  
-- Round 1: sore = "Have you ever been inside the zoo?" · tell: _Sprinkles fall out of his beard when anyone says 'inside the zoo'._  
+- Round 1: sore = "Have you ever been inside the zoo?" · why: _Sprinkles fall out of his beard when anyone says 'inside the zoo'._  
   lie: "Inside? Me? It's an outside job. Ice cream. Outside. I'd melt." · calm: "Loads of people saw me at my van. Very tall fellow, wasn't I."  
-- Round 2: sore = "Tell me about a yellow raincoat." · tell: _He hums loudly over the word 'raincoat'._  
+- Round 2: sore = "Tell me about a yellow raincoat." · why: _He hums loudly over the word 'raincoat'._  
   lie: "It wasn't raining. So nobody bought one. For anyone. Of any height." · calm: "I like all animals. Equally. From the van."  
-- Round 3: sore = "How's business?" · tell: _His paper hat goes damp when anyone asks about business._  
+- Round 3: sore = "How's business?" · why: _His paper hat goes damp when anyone asks about business._  
   lie: "Booming. Always booming. Since about 15:40." · calm: "Me? With a penguin? I'd give him a stool. As an example."  
 
 **Dolly Vance** · cracks → E24 (Interview: Dolly Vance (rattled)): "Don't film this. I have a penguin lamp."  
-- Round 1: sore = "Who saw you this afternoon?" · tell: _Her thumb stops scrolling when anyone asks who saw her. That never happens._  
+- Round 1: sore = "Who saw you this afternoon?" · why: _Her thumb stops scrolling when anyone asks who saw her. That never happens._  
   lie: "Nobody. I'm a very private person. Two million people. Very private." · calm: "I've got a press pass. I go in, I film, I leave."  
-- Round 2: sore = "Do you like penguins?" · tell: _She takes her sunglasses off at the word 'penguins'. She has kind eyes._  
+- Round 2: sore = "Do you like penguins?" · why: _She takes her sunglasses off at the word 'penguins'. She has kind eyes._  
   lie: "Ew. Penguins. With their little faces. And their little walk. Ew." · calm: "I don't do yellow. It fights with the filter."  
-- Round 3: sore = "What would you do with a penguin?" · tell: _She smiles before she can stop herself when anyone says 'what would you do with a penguin'._  
+- Round 3: sore = "What would you do with a penguin?" · why: _She smiles before she can stop herself when anyone says 'what would you do with a penguin'._  
   lie: "Nothing. Certainly not knit him a jumper. I haven't got the pattern here." · calm: "Business is numbers. Mine are fine."  
 
 ## Forensics Lab (Forensic runs one sample per case; wrong pick locks 10 s, wrong reagent order foams over for 20 s)

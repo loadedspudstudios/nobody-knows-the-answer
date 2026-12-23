@@ -302,32 +302,32 @@ Big Bertha, a 1,100 lb Atlantic Giant pumpkin and favorite to win the Millbrook 
 - **[J9] Which cart made the tracks?** (identify, Scene Photos) → E41 (ID report: the cart)  
   - Lou heard it. The mud kept it. What fits the description? (mini game) finds **Pie tent dolly**: Two wheels, Narrow tyres, Left wheel squeaks  
 
-## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)
+## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees their nerves)
 
-Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on another question only bad cop adds 1. Stress 7+ = lawyer, interview over. Stress 4-6 after round 3 = crack.
+Ask the sore question the way the chart in the manual says: once in 2 rounds (easy) or twice in 3 (tricky, brutal) and they crack. In brutal drawers they want a lawyer after 2 mistakes.
 
 **Gordon Pike** · cracks → E23 (Interview: Gordon Pike (rattled)): "Alright! I drove past. I'll tell you what I saw."  
-- Round 1: sore = "Where were you after the gates locked at 22:00?" · tell: _He tugs his mustache every time anyone says '22:00'._  
+- Round 1: sore = "Where were you after the gates locked at 22:00?" · why: _He tugs his mustache every time anyone says '22:00'._  
   lie: "Home. Kitchen. Phone. Wife. All very boring and very far from the fair." · calm: "I called the hotline, I complained, I went to bed angry. Standard Friday."  
-- Round 2: sore = "Why was a blue tarp involved?" · tell: _He goes red at the word 'tarp'. He owns a lot of tarps._  
+- Round 2: sore = "Why was a blue tarp involved?" · why: _He goes red at the word 'tarp'. He owns a lot of tarps._  
   lie: "Tarps? Never heard of them. What's a tarp." · calm: "I grow pumpkins. I don't push them around food courts."  
-- Round 3: sore = "Who wins if Bertha disappears?" · tell: _His squint gets tighter whenever anyone mentions winning._  
+- Round 3: sore = "Who wins if Bertha disappears?" · why: _His squint gets tighter whenever anyone mentions winning._  
   lie: "Win? Me? I've made peace with second place. Four times. Peacefully." · calm: "The Fair Board is fine. The judges are the problem. Write that down."  
 
 **Wendy Hale** · cracks → E24 (Interview: Wendy Hale (rattled)): "Okay. I wasn't exactly... awake. Let me explain."  
-- Round 1: sore = "Who can vouch for you tonight?" · tell: _She yawns mid-sentence whenever anyone asks who saw her._  
+- Round 1: sore = "Who can vouch for you tonight?" · why: _She yawns mid-sentence whenever anyone asks who saw her._  
   lie: "Lots of people saw me. The moon. Several moths. I was extremely visible." · calm: "I patrolled every hour on the hour. It's on my clipboard. In my handwriting."  
-- Round 2: sore = "Tell me about pass V-07." · tell: _She glances at her empty scanner log whenever passes come up._  
+- Round 2: sore = "Tell me about pass V-07." · why: _She glances at her empty scanner log whenever passes come up._  
   lie: "The scanner beeps all night. I check every beep. Personally. With my eyes open." · calm: "Security doesn't do dollies. Or tarps. We do flashlights."  
-- Round 3: sore = "Any grudge against the Fair Board?" · tell: _She flinches when the Fair Board is mentioned. She's on her last warning._  
+- Round 3: sore = "Any grudge against the Fair Board?" · why: _She flinches when the Fair Board is mentioned. She's on her last warning._  
   lie: "Love the Fair Board. Big fan. Please don't call them." · calm: "I don't care who wins. I care about my pension."  
 
 **Marty Bloom** · cracks → E14 (Interview: Marty Bloom (cracked)): "Okay! OKAY. Turn the camera off. ...It's not off, is it."  
-- Round 1: sore = "Where were you after the gates locked at 22:00?" · tell: _He brushes flour off his apron whenever after 22:00 comes up. There's a lot of flour._  
+- Round 1: sore = "Where were you after the gates locked at 22:00?" · why: _He brushes flour off his apron whenever after 22:00 comes up. There's a lot of flour._  
   lie: "Home! Baking. I mean sleeping. Sleep-baking. It's a condition." · calm: "I closed at 20:00. My stall has a sign. The sign says CLOSED."  
-- Round 2: sore = "Explain the dolly tracks to the food court." · tell: _His eyes dart to his hands whenever the dolly comes up. Pumpkin-orange fingernails._  
+- Round 2: sore = "Explain the dolly tracks to the food court." · why: _His eyes dart to his hands whenever the dolly comes up. Pumpkin-orange fingernails._  
   lie: "Every vendor has a dolly. Dollies are like ducks. Everywhere, and nobody asks questions." · calm: "V-07 was in my apron. My apron was on me. I was at home. Very simple."  
-- Round 3: sore = "Who wins if Bertha disappears?" · tell: _He smiles too wide whenever anyone says 'winner', like he's selling something._  
+- Round 3: sore = "Who wins if Bertha disappears?" · why: _He smiles too wide whenever anyone says 'winner', like he's selling something._  
   lie: "Bertha's gone? Tragic. Truly. Anyway, pre-orders are open." · calm: "Business is fine. Pies are fine. Everything is fine."  
 
 ## Forensics Lab (Forensic runs one sample per case; wrong pick locks 10 s, wrong reagent order foams over for 20 s)

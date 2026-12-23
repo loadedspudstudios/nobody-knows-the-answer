@@ -51,6 +51,16 @@ static func pic(on: CanvasItem, r: Rect2, what: Array) -> void:
 		"wave":
 			on.draw_style_box(RetroScreen.box(Color(0.08, 0.14, 0.10), INK, 2, 6), r)
 			wave(on, r.grow(-3), {"shape": what[1], "tall": 1, "fast": 0, "shiver": 0, "tint": 0}, 0.0, 3.0)
+		"nerve":
+			var z := minf(r.size.x / 280.0, r.size.y / 230.0)
+			on.draw_set_transform(r.get_center(), 0.0, Vector2(z, z))
+			_fill(on, PackedVector2Array([Vector2(-110, 150), Vector2(-90, 106), Vector2(-26, 84), Vector2(26, 84), Vector2(90, 106), Vector2(110, 150)]), Color(0.80, 0.78, 0.74), 7.0)
+			_fill(on, _round(Vector2.ZERO, 74, 88), Color(0.98, 0.93, 0.85), 7.0)
+			for s: float in [-1.0, 1.0]:
+				on.draw_circle(Vector2(28 * s, -10), 8, INK)
+			on.draw_line(Vector2(-20, 44), Vector2(20, 44), INK, 7.0, true)
+			nerve(on, str(what[1]), 0.35, 1.35)
+			on.draw_set_transform(Vector2.ZERO)
 		"fit":
 			fit(on, r, str(what[1]), {"color": 2, "top": what[2], "dent": -1, "many": 2, "sticker": -1})
 		"thing":
@@ -813,3 +823,58 @@ static func fit(on: CanvasItem, r: Rect2, what: String, x: Dictionary) -> void:
 			on.draw_set_transform(at, 0.7 + turn)
 			box.call(Rect2(-wide * 0.055, -wide * 0.017, wide * 0.11, wide * 0.034), Color(0.98, 0.84, 0.68), 3)
 		on.draw_set_transform(Vector2.ZERO)
+
+
+## D5: what a nervous suspect does, around a head at (0, 0) that is 74 by 88 (BoardPiece._face). `big` is how much of it.
+static func nerve(on: CanvasItem, what: String, t: float, big: float) -> void:
+	match what:
+		"SWEATING":
+			for i: int in 4:
+				var at: Vector2 = [Vector2(-60, -52), Vector2(-88, 4), Vector2(58, -58), Vector2(90, -6)][i]
+				at.y += fmod(t * 34.0 + i * 11.0, 34.0)
+				var k := 11.0 * big
+				_fill(on, PackedVector2Array([at + Vector2(0, -k * 1.7), at + Vector2(k * 0.75, -k * 0.2), at + Vector2(k * 0.6, k * 0.7), at + Vector2(0, k), at + Vector2(-k * 0.6, k * 0.7), at + Vector2(-k * 0.75, -k * 0.2)]), Color(0.45, 0.78, 0.98), 4.0)
+		"HUMMING":
+			for i: int in 3:
+				var at: Vector2 = [Vector2(100, 34), Vector2(128, -20), Vector2(98, -72)][i] + Vector2(0, sin(t * 5.0 + i * 2.0) * 6.0)
+				var k := 11.0 * big
+				on.draw_circle(at, k, INK)
+				on.draw_line(at + Vector2(k * 0.8, 0), at + Vector2(k * 0.8, -k * 3.2), INK, 5.0, true)
+				on.draw_line(at + Vector2(k * 0.8, -k * 3.2), at + Vector2(k * 2.2, -k * 2.4), INK, 7.0, true)
+		"BLUSHING":
+			for s: float in [-1.0, 1.0]:
+				on.draw_circle(Vector2(42 * s, 24), 21.0 * big, Color(0.93, 0.25, 0.24, 0.72))
+		"SHAKING":
+			for s: float in [-1.0, 1.0]:
+				for i: int in 2:
+					var c := Vector2((52 + i * 20) * s, sin(t * 40.0) * 3.0)
+					on.draw_arc(c, 58, (0.0 if s > 0 else PI) - 0.55 * big, (0.0 if s > 0 else PI) + 0.55 * big, 10, INK, 7.0, true)
+		"GULPING":
+			var y := 78.0 + fmod(t, 1.0) * 14.0
+			_fill(on, _round(Vector2(0, y), 14.0 * big, 12.0 * big), Color(0.98, 0.93, 0.85), 5.0)
+			on.draw_string(Fonts.bold(), Vector2(46, 92), "GULP", HORIZONTAL_ALIGNMENT_LEFT, -1, int(40 * big), INK)
+		"TAPPING":
+			for i: int in 4:
+				var up := maxf(0.0, sin(t * 9.0 - i * 0.8)) * 14.0
+				on.draw_style_box(RetroScreen.box(Color(0.98, 0.88, 0.76), INK, 4, 9), Rect2(-126 + i * 21.0 * big, 104 - up, 20 * big, 46))
+			on.draw_string(Fonts.bold(), Vector2(-132, 92), "TAP TAP", HORIZONTAL_ALIGNMENT_LEFT, -1, int(30 * big), INK)
+
+
+## What they asked for in the interrogation room.
+static func cup(on: CanvasItem, r: Rect2, what: String) -> void:
+	var w := minf(r.size.x * 0.62, r.size.y * 0.75)
+	var c := Vector2(r.get_center().x, r.end.y)
+	match what:
+		"WATER":
+			_fill(on, PackedVector2Array([c + Vector2(-w * 0.42, -w * 1.15), c + Vector2(w * 0.42, -w * 1.15), c + Vector2(w * 0.32, -w * 0.05), c + Vector2(-w * 0.32, -w * 0.05)]), Color(0.92, 0.97, 1.0), 4.0)
+			on.draw_colored_polygon(PackedVector2Array([c + Vector2(-w * 0.36, -w * 0.80), c + Vector2(w * 0.36, -w * 0.80), c + Vector2(w * 0.29, -w * 0.09), c + Vector2(-w * 0.29, -w * 0.09)]), Color(0.55, 0.80, 0.95))
+		"COFFEE":  # a paper cup with a lid
+			_fill(on, PackedVector2Array([c + Vector2(-w * 0.40, -w * 1.05), c + Vector2(w * 0.40, -w * 1.05), c + Vector2(w * 0.28, -w * 0.05), c + Vector2(-w * 0.28, -w * 0.05)]), Color.WHITE, 4.0)
+			_fill(on, PackedVector2Array([c + Vector2(-w * 0.38, -w * 0.80), c + Vector2(w * 0.38, -w * 0.80), c + Vector2(w * 0.32, -w * 0.38), c + Vector2(-w * 0.32, -w * 0.38)]), Color(0.60, 0.40, 0.26), 3.0)
+			_fill(on, PackedVector2Array([c + Vector2(-w * 0.46, -w * 1.18), c + Vector2(w * 0.46, -w * 1.18), c + Vector2(w * 0.46, -w * 1.04), c + Vector2(-w * 0.46, -w * 1.04)]), Color(0.30, 0.24, 0.22), 3.0)
+		_:  # a cup, a saucer and the string of the tea bag
+			_fill(on, _round(c + Vector2(0, -w * 0.10), w * 0.72, w * 0.10), Color.WHITE, 4.0)
+			on.draw_arc(c + Vector2(w * 0.46, -w * 0.48), w * 0.17, -PI * 0.6, PI * 0.6, 14, INK, w * 0.09, true)
+			_fill(on, _round(c + Vector2(0, -w * 0.72), w * 0.48, w * 0.58, 0, PI), Color(0.93, 0.56, 0.42), 4.0)
+			on.draw_line(c + Vector2(-w * 0.18, -w * 0.72), c + Vector2(-w * 0.24, -w * 0.46), Color.WHITE, 3.0, true)
+			_fill(on, PackedVector2Array([c + Vector2(-w * 0.34, -w * 0.46), c + Vector2(-w * 0.14, -w * 0.46), c + Vector2(-w * 0.14, -w * 0.26), c + Vector2(-w * 0.34, -w * 0.26)]), Color(0.95, 0.90, 0.55), 2.5)

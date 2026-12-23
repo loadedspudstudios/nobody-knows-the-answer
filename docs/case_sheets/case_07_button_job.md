@@ -300,32 +300,32 @@ The World's Second-Largest Button, four feet across and the pride of the Millbro
 - **[J9] Which van was waiting?** (identify, Scene Photos) → E41 (ID report: the van)  
   - A guest got stuck behind it. What fits the description? (mini game) finds **Plum Knitwear van**: Beige, Low at the back, Wool on the seats  
 
-## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)
+## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees their nerves)
 
-Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on another question only bad cop adds 1. Stress 7+ = lawyer, interview over. Stress 4-6 after round 3 = crack.
+Ask the sore question the way the chart in the manual says: once in 2 rounds (easy) or twice in 3 (tricky, brutal) and they crack. In brutal drawers they want a lawyer after 2 mistakes.
 
 **Harold Finch** · cracks → E23 (Interview: Harold Finch (rattled)): "All right! I'll tell you. But the tea towel stays out of it."  
-- Round 1: sore = "Where were you at ten past nine?" · tell: _He holds a paper bag tighter whenever anyone says ten past nine._  
+- Round 1: sore = "Where were you at ten past nine?" · why: _He holds a paper bag tighter whenever anyone says ten past nine._  
   lie: "At home. With my zips. Going up. Going down." · calm: "Nobody saw me. I am very discreet. I wore only eleven zips."  
-- Round 2: sore = "Were you ever on the roof?" · tell: _He looks at the ceiling whenever the roof comes up. He's scared of ladders._  
+- Round 2: sore = "Were you ever on the roof?" · why: _He looks at the ceiling whenever the roof comes up. He's scared of ladders._  
   lie: "I LOVE roofs. Up there all the time. Not that night. Not any night." · calm: "Wool? I'm a metal man."  
-- Round 3: sore = "How do you feel about the museum?" · tell: _His lip wobbles when anyone mentions the museum. It's a very good museum._  
+- Round 3: sore = "How do you feel about the museum?" · why: _His lip wobbles when anyone mentions the museum. It's a very good museum._  
   lie: "It's drab. It's dull. The lighting is only wonderful." · calm: "It isn't my button. I wish it were. I didn't say that."  
 
 **Vera Plum** · cracks → E14 (Interview: Vera Plum (cracked)): "I need it until half past ten! Then you can arrest me. After photographs."  
-- Round 1: sore = "Where were you at ten past nine?" · tell: _She drops a stitch every time anyone says ten past nine._  
+- Round 1: sore = "Where were you at ten past nine?" · why: _She drops a stitch every time anyone says ten past nine._  
   lie: "Knitting! On my stool! Ask my students. Don't ask how I looked." · calm: "I had eleven students. They saw my cardigan the whole time."  
-- Round 2: sore = "Tell me about the cafe trolley." · tell: _She tucks one hand up her sleeve when the trolley comes up. There's an oil mark on it._  
+- Round 2: sore = "Tell me about the cafe trolley." · why: _She tucks one hand up her sleeve when the trolley comes up. There's an oil mark on it._  
   lie: "A trolley? For cakes? I'm more of a biscuit person." · calm: "Wool gets everywhere. It's in this room now. Look down."  
-- Round 3: sore = "What happens at ten tomorrow morning?" · tell: _She checks her watch at the words 'ten tomorrow'. Then again. Then again._  
+- Round 3: sore = "What happens at ten tomorrow morning?" · why: _She checks her watch at the words 'ten tomorrow'. Then again. Then again._  
   lie: "Tomorrow? Nothing. A lie-in. A small world record." · calm: "The museum is lovely. A little bit selfish. Lovely."  
 
 **Pearl Ostrander** · cracks → E24 (Interview: Pearl Ostrander (rattled)): "I should have told someone. She brought a tape measure."  
-- Round 1: sore = "When did you last see the button?" · tell: _She presses her hand to her heart when anyone says 'last see the button'._  
+- Round 1: sore = "When did you last see the button?" · why: _She presses her hand to her heart when anyone says 'last see the button'._  
   lie: "Goodness, I hardly look at it. Only at nine. And ten. And at closing." · calm: "I was in the planetarium. In the dark. With thirty people's elbows."  
-- Round 2: sore = "Why is there wool on the pedestal?" · tell: _She looks at her duster when the pedestal comes up. It's clean. That worries her._  
+- Round 2: sore = "Why is there wool on the pedestal?" · why: _She looks at her duster when the pedestal comes up. It's clean. That worries her._  
   lie: "I dust it hourly. I'd have noticed wool. I didn't notice wool. Oh dear." · calm: "The cafe is Colin's. I don't go past the scones."  
-- Round 3: sore = "How do you feel about the museum?" · tell: _Her whisper gets quieter whenever anyone mentions the museum board._  
+- Round 3: sore = "How do you feel about the museum?" · why: _Her whisper gets quieter whenever anyone mentions the museum board._  
   lie: "The board? Lovely people. I certainly never hid any papers from them." · calm: "I'd put it on a nice cushion. That's all I'd do."  
 
 ## Forensics Lab (Forensic runs one sample per case; wrong pick locks 10 s, wrong reagent order foams over for 20 s)
