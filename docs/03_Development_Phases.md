@@ -33,6 +33,8 @@ Order rationale: networking and the session state machine come first because eve
 | 9 | 23: Steam (was Phase 8) | Not started |
 | After launch | C1 to C11 content roadmap (C11: 30-piece murder weapon library) (some items pulled forward into 14 to 21; C9 art detail can run alongside any step before 22) | |
 
+**Next to build: Phase 33, role mini games and the Lead's manual** (approved by Josh 2026-12-23). It comes after Phase 32 and before step 7, because it changes how every role plays.
+
 ---
 
 ## Phase 0: Pre-production and setup
@@ -807,6 +809,49 @@ Moved 2026-12-20: the external playtest now judges the game with the research ph
 | P7-04 | Tune: timers, paper budget, Director pacing and moods, lead and request frequency, case clues | C+J | M |
 | P7-05 | Bug bash and crash fixes | C | M |
 | P7-06 | Slice retrospective and content roadmap update | C+J | S |
+
+## Phase 33: Role mini games and the Lead's manual (runs before Phase 7)
+
+Added 2026-12-23 at Josh's request. The list of mini games, the rules they follow and all the numbers are in [`09_Role_Mini_Games.md`](09_Role_Mini_Games.md), which Josh approved. In short: the Lead holds a manual and talks the other roles through their evidence, every mini game has an Easy, a Tricky and a Brutal version, and a case deals a random set that fits its drawer. Needs Phase 32 (six drawers, `data/case_tiers.json`).
+
+**Exit test:** a new team of 4 solves a drawer A case and nobody asks what to do; nobody can finish a mini game without talking to the Lead; the same team in drawer E knows every mini game on sight and still runs out of time.
+
+**Step 1: the manual, with one mini game per role.** Playtest this before building the rest.
+
+| ID | Task | Owner | Size |
+|---|---|---|---|
+| P33-01 | Rules update: Rule of Three covers menus and answers, not things you search through (CLAUDE.md, design doc, validator); the Lead only leads in teams of 2 and 3 (`Roles.slots_for`, `Assist`, hand-over when somebody leaves, the validator's 2-player split) | C | M |
+| P33-02 | Mini game core: one module format with `level` (easy, tricky, brutal) and a seed. The host builds the puzzle and its manual rules together, checks answers, and sends the evidence half to the role and the rules half to the Lead. Built on `Casework` and the digs | C | L |
+| P33-03 | The manual (L1): a book with tabs the Lead opens anywhere, pages drawn with PaperKit, rules dealt again each case, case folder facts (number, stamps, weather) on the folder | C | L |
+| P33-04 | Strikes: a wrong answer speeds the clock up a little, up to 3, shown to everybody | C | S |
+| P33-05 | First three mini games at all three levels: Lift the print (F1), Find the fake (I1), Follow the details (D6) | C | L |
+| P33-06 | Autotest: only the Lead gets manual pages, nobody gets the other half, ghosts get neither, no answer leaves the host; every seed of every level can be solved from the manual alone | C | M |
+| P33-07 | Playtest: is it fun to describe and to be described to? Is the Lead swamped with 3 people calling? Tune before step 2 | J | S |
+
+**Step 2: the other mini games**, one pull request per row.
+
+| ID | Task | Owner | Size |
+|---|---|---|---|
+| P33-08 | Forensics, upgraded: Match the pattern (F2), UV lamp search (F3), Mix the chemicals (F4) | C | L |
+| P33-09 | Forensics, new: Run the right test (F5), Put it back together (F6) | C | L |
+| P33-10 | Intelligence, upgraded: Follow the money (I2), Camera wall (I3), Find the right record (I5) | C | L |
+| P33-11 | Intelligence, new: Trace the call on the oscilloscope (I4), Crack the message (I6) | C | L |
+| P33-12 | Field, calls and tapes: Phone a witness (D1), Search the scene on VHS (D2) | C | L |
+| P33-13 | Field, objects and routes: What fits the description? for objects only (D3), Could they get there? on the PC map (D4) | C | L |
+| P33-14 | Interrogation as a pair: Question a suspect (D5) with Behind the glass (L3), and the chart of nerves in the manual | C | M |
+| P33-15 | Lead: Rescue the manual (L2), tied to the Phase 19 interruptions; Convince the judge (L4) | C | M |
+| P33-16 | Lead: Build the timeline (L5) and Catch the lie (L6) check the answer and give a new lead. No stamps or "!?" on the board (P29-13). Quick word goes | C | M |
+| P33-17 | Models through the pipeline (art list B40): old TV with VCR and tapes, oscilloscope, face board, the manual | C+J | L |
+
+**Step 3: cases that deal their own set.**
+
+| ID | Task | Owner | Size |
+|---|---|---|---|
+| P33-18 | Dealer: task counts and levels per drawer in `data/case_tiers.json`, a random set per player from the case seed, clues the team must have always dealt, the rest handed over at the start | C | L |
+| P33-19 | WHO, HOW and WHY labels on every object on the board, with matching slots: 1 each in A and B, 2 in C and D, 3 in E and F. False clues are labelled too; the board never says a slot is right | C | M |
+| P33-20 | Convert all 18 cases to the new format; validator: every deal can be solved at 2, 3 and 4 players, and fills every slot | C | L |
+| P33-21 | Refit `tools/case_odds.py` and `tools/busy_report.py` to the new tasks; full smoke test with 4 clients | C | M |
+| P33-22 | Playtest one case from every drawer, then tune the counts and levels | J | M |
 
 ## Phase 22: Final polish (after the external playtest)
 

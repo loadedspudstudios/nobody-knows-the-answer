@@ -507,3 +507,7 @@ The game **never randomly destroys or hides important evidence**. Anything dropp
 ### 18.11 Murder weapons and lookalikes (after launch, C11)
 
 Murder cases get a library of 30 physical weapon pieces in lookalike families (3 to 5 items each of similar shape, colour and description: a revolver next to a starter pistol and a hot glue gun; a baseball bat next to a rolling pin). A murder case shows 3 lookalikes from one family (Rule of Three), Forensics examines them for the tell that matters, and Intelligence ties the right one to a purchase record. Full list in `03_Development_Phases.md`, C11.
+
+## 19. The Lead's manual (planned, Phase 33)
+
+Approved by Josh 2026-12-23. The Lead gets a manual and guides the other roles through their mini games, in the spirit of Keep Talking and Nobody Explodes. Each mini game comes in three levels, each case deals a random set that fits its drawer, and every object on the board is labelled WHO, HOW or WHY. Once built, it changes three things above: the Rule of Three covers menus and answers but not things you search through (section 1), the Lead no longer shares a player with Field in teams of 2 and 3 (section 9), and harder cases need more clues per slot (section 10). The full list is in [`09_Role_Mini_Games.md`](09_Role_Mini_Games.md).
