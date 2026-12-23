@@ -1,6 +1,6 @@
 class_name CaseworkView
 extends VBoxContainer
-## P25: one lab or records job, one step at a time, inside a computer's white page. Used by the station and by the lab's
+## P25, P26: one lab, records or field job, one step at a time, inside a computer's white page. Used by the station and by the lab's
 ## print database. It only draws what the host sent and only sends what was picked.
 
 signal open_item(eid: String)
@@ -98,9 +98,17 @@ func _build() -> void:
 			var row := UiKit.hbox(self, 14)
 			_frame(now, row)
 			_cards(now, row, wide - 360.0)
+		"approach":
+			_approach(now)
+		"ask":
+			_ask(now)
+		"spot":
+			_spots(now)
+		"profile":
+			_profiles(now)
 		_:
 			_cards(now, self, wide)
-	if str(_v["last"]) != "":
+	if str(_v["last"]) != "" and str(now["type"]) != "ask":
 		UiKit.label(str(_v["last"]), 21, RetroScreen.GREEN.darkened(0.35) if _v["good"] else Color(0.62, 0.20, 0.16), self)
 	_lock = UiKit.label("", 19, Color(0.6, 0.35, 0.1), self)
 	_lock.visible = false
@@ -126,10 +134,89 @@ func _crumbs() -> void:
 func _finished() -> void:
 	var out := RetroScreen.terminal(self)
 	var item := item_of(self, str(_v["eid"]))
-	RetroScreen.print_line(out, "REPORT READY", 40, Color(0.75, 1.0, 0.8))
+	var signed := str(_v.get("conf", ""))
+	RetroScreen.print_line(out, "REPORT READY" if signed == "" else "SIGNED. THEY'RE %s." % signed, 40, Color(0.75, 1.0, 0.8))
 	RetroScreen.print_line(out, str(item.get("title", "")), 28)
 	var b := RetroScreen.button("Open the report", func() -> void: open_item.emit(str(_v["eid"])), self, true)
 	b.custom_minimum_size = Vector2(230, 48)
+
+
+# --- P26-02: a witness on the phone ---------------------------------------------------------------
+
+const APPROACH_NOTE: Array[String] = ["never quite sure", "by the book", "only 2 questions"]
+
+
+func _desk(height: float) -> Control:
+	var c := Control.new()
+	c.custom_minimum_size = Vector2(wide, height)
+	add_child(c)
+	return c
+
+
+func _approach(now: Dictionary) -> void:
+	var desk := _desk(290)
+	var w := (wide - 32.0) / 3.0
+	for i: int in 3:
+		var b := PickCard.make(desk, Rect2(i * (w + 16.0), 0, w, 286), "%s (%s)" % [now["options"][i]["label"], APPROACH_NOTE[i]], send.bind(i))
+		b.set_meta("used", false)
+		b.disabled = _left() > 0.0
+		_buttons.append(b)
+
+
+## Their face, the last thing they said, and three things to ask next.
+func _ask(now: Dictionary) -> void:
+	var name_of_them := str(_v["title"]).trim_prefix("Interview: ").get_slice(",", 0)
+	var desk := _desk(204)
+	var them := PickCard.make(desk, Rect2(0, 0, 170, 204), name_of_them, Callable())
+	them.show_face(BoardPiece.random_face(name_of_them))
+	them.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var bubble := InterviewUI.Bubble.new()
+	bubble.position = Vector2(176, 0)
+	bubble.size = Vector2(wide - 176, 200)
+	bubble.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	desk.add_child(bubble)
+	PaperKit.paragraph("“%s”" % str(_v["last"]), 38, desk, Rect2(224, 14, wide - 250, 158), false, 20).vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	UiKit.label("Question %d of %d" % [int(_v["asks"][0]), int(_v["asks"][1])], 23, UiKit.INK, self)
+	var row := UiKit.hbox(self, 12)
+	for i: int in 3:
+		var b := _pick_button(row, i, now)
+		b.custom_minimum_size = Vector2((wide - 24.0) / 3.0, 104)
+		b.pressed.connect(send.bind(i))
+		_centred(b, str(now["options"][i]["label"]), 25, Fonts.hand(), Rect2(12, 6, b.custom_minimum_size.x - 24, 90))
+
+
+# --- P26-05: looking round a scene, P26-06: who or what fits ---------------------------------------
+
+func _spots(now: Dictionary) -> void:
+	var v := SceneView.make(str(now["scene"]), str(now["place"]), Vector2(wide, 330 if int(_v["step"]) == 0 else 258))
+	add_child(v)
+	for i: int in 3:
+		var o: Dictionary = now["options"][i]
+		var b := _pick_button(v, i, now)
+		v.remove_child(b)
+		b.text = str(o["label"])
+		b.add_theme_font_size_override("font_size", 23)
+		v.pin(b, Vector2(float(o["pos"][0]), float(o["pos"][1])))
+		b.pressed.connect(send.bind(i))
+
+
+func _profiles(now: Dictionary) -> void:
+	var said := UiKit.hbox(self, 10)
+	for w: String in now["wanted"]:
+		var chip := PanelContainer.new()
+		chip.add_theme_stylebox_override("panel", Look.slab(Look.GOLD, 3, 9, 14, 5, 3))
+		said.add_child(chip)
+		UiKit.label(w, 24, RetroScreen.INK, chip).autowrap_mode = TextServer.AUTOWRAP_OFF
+	var row := UiKit.hbox(self, 12)
+	for i: int in 3:
+		var o: Dictionary = now["options"][i]
+		var b := _pick_button(row, i, now)
+		var w := (wide - 24.0) / 3.0
+		b.custom_minimum_size = Vector2(w, 236)
+		b.pressed.connect(send.bind(i))
+		_centred(b, str(o["label"]), 27, Fonts.bold(), Rect2(10, 8, w - 20, 62))
+		for k: int in 3:
+			_centred(b, str(o["facts"][k]), 23, Fonts.hand(), Rect2(10, 78 + k * 48, w - 20, 44))
 
 
 static func item_of(n: Node, eid: String) -> Dictionary:

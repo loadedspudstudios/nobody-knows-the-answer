@@ -26,6 +26,7 @@ var _p19: P19Test
 var _p20: P20Test
 var _p24: P24Test
 var _p25: P25Test
+var _p26: P26Test
 var _p30: P30Test
 var _p21: P21Test
 var _p31: P31Test
@@ -69,6 +70,9 @@ func _ready() -> void:
 	_p25 = P25Test.new()
 	_p25.name = "P25"
 	add_child(_p25)
+	_p26 = P26Test.new()
+	_p26.name = "P26"
+	add_child(_p26)
 	_p21 = P21Test.new()
 	_p21.name = "P21"
 	add_child(_p21)
@@ -306,6 +310,7 @@ func _run_host_loop() -> void:
 	_host_checks.merge(await _p29.run())
 	_host_checks.merge(await _p24.host_run())
 	_host_checks.merge(await _p25.host_run())
+	_host_checks.merge(await _p26.host_run())
 	_host_checks.merge(await _p20.host_run())
 	if _expect_ghost:
 		await _host_ghost_checks(inv, d)
@@ -654,11 +659,11 @@ func _client_interrogation(lane: int) -> void:
 	## P10-04 from a client: lane 1 watches through the one-way window, everyone else stays away from it.
 	var iv := get_tree().current_scene.get_node("Interrogation") as Interrogation
 	var me := Player.find(get_tree(), multiplayer.get_unique_id())
-	_lr["never_got_lead_interview_view"] = true
+	_lr["never_got_field_interview_view"] = true
 	_lr["observer_view_only_at_glass"] = true
-	iv.lead_view_changed.connect(func(v: Dictionary) -> void:
+	iv.talk_view_changed.connect(func(v: Dictionary) -> void:
 		if not v.is_empty():
-			_lr["never_got_lead_interview_view"] = false)
+			_lr["never_got_field_interview_view"] = false)
 	iv.observer_view_changed.connect(func(v: Dictionary) -> void:
 		if not v.is_empty() and not Interrogation.at_glass(me.global_position):
 			_lr["observer_view_only_at_glass"] = false
@@ -880,12 +885,13 @@ func _client_digs(inv: Investigation, mine: Array) -> void:
 	## Play one minigame by trial and error (clients never know the answer): exactly one new item must arrive.
 	var target: Dictionary = {}
 	for g: Dictionary in inv.digs:
-		if g["action"] in ["interview", "lift", "hotspot", "crossref", "reinterview", "enhance"]:
+		if g["action"] in ["lift", "hotspot", "crossref", "reinterview"]:
 			target = g
 			break
 	if not target.is_empty():
 		_lr["minigame_unlocks_one_item"] = await _try_dig(inv, target) == 1
 	_lr.merge(await _p25.play(mine))
+	_lr.merge(await _p26.play(mine))
 
 
 func _try_dig(inv: Investigation, g: Dictionary) -> int:
@@ -980,6 +986,8 @@ func _screenshot(prefix: String, args: Dictionary) -> void:
 		await _p29.board_shots(prefix, _snap)
 	if args.has("p25_shots"):
 		await _p25.shots(prefix, _snap)
+	if args.has("p26_shots"):
+		await _p26.shots(prefix, _snap)
 	if args.has("p24_shots"):
 		await _p24.shots(prefix, _snap)
 	if args.has("p20_shots"):
@@ -1219,9 +1227,9 @@ func _p10_shots(prefix: String, p: Player) -> void:
 		p.set("_pitch", atan2(look.y, Vector2(look.x, look.z).length()))
 		await _wait(0.6)
 		await _snap("%s_p10_%s.png" % [prefix, v[0]])
-	iv._c_lead({"phase": "question", "round": 1, "rounds": 3, "name": "Marty Bloom", "stance": "Say nothing", "result": "", "open": true, "can_print": false,
+	iv._c_talk({"phase": "question", "round": 1, "rounds": 3, "name": "Marty Bloom", "stance": "Say nothing", "result": "", "open": true, "can_print": false,
 		"choices": ["Explain the dolly tracks to the food court.", "Why was a blue tarp involved?", "Tell me about pass V-07."],
-		"log": [{"who": "LEAD", "stance": "Say nothing", "text": "Where were you after the gates locked at 22:00?"},
+		"log": [{"who": "FIELD", "stance": "Say nothing", "text": "Where were you after the gates locked at 22:00?"},
 			{"who": "SUSPECT", "text": "Home! Baking. I mean sleeping. Sleep-baking. It's a condition."}]})
 	await _wait(0.5)
 	await _snap("%s_p10_lead_ui.png" % prefix)
@@ -1387,11 +1395,9 @@ func _loop_shots(prefix: String) -> void:
 	await _snap(prefix + "_dig_hotspot.png")
 	station.call("close")
 	station.call("open", Roles.FIELD)
-	station.call("_show_tool", "scene_photos", "D13")
-	(station.get("_enhance") as Dictionary)["D13"] = {"index": 0, "step": 1}
-	station.call("_refresh_viewer")
+	station.call("_show_tool", "scene_photos", "J8")
 	await _wait(0.3)
-	await _snap(prefix + "_dig_enhance.png")
+	await _snap(prefix + "_scene_visit.png")
 	station.call("close")
 	station.call("open", Roles.INTEL)
 	station.call("_show_tool", "money_records", "J3")
@@ -1563,12 +1569,19 @@ func _host_distraction_checks(inv: Investigation, d: Director) -> void:
 
 
 func _host_interrogation_checks(inv: Investigation, d: Director) -> void:
-	## Phase 10 (case 001, host is the Lead): one interview, observer behind the glass, crack unlocks a hidden
-	## Lead statement, transcript costs 1 paper, and the script's tells only ever reach teammates at the glass.
+	## Phase 10 and P26-03 (case 001, host is in Field): one interview, observer behind the glass, crack unlocks a hidden
+	## Field statement, transcript costs 1 paper, and the script's tells only ever reach teammates at the glass.
 	var iv := get_tree().current_scene.get_node("Interrogation") as Interrogation
 	var room: SideRoom = get_tree().get_nodes_in_group("side_rooms").filter(func(r: Node) -> bool: return (r as SideRoom).id == "interrogation").front()
 	_host_checks["interrogation_room_open_for_case"] = room.host_may_open(Player.find(get_tree(), 1))
 	d._deadline_ms += 20000  # the --fast case timer is short; keep it running through the interview
+	var held: Array = inv._roles.get(1, [])
+	var seat: Array = d.roles.get(1, [])
+	var leads := get_tree().current_scene.get_node("Leads") as Leads
+	var told := leads.sent_log.size()
+	for who: Dictionary in [inv._roles, d.roles, iv._roles]:
+		if not Roles.FIELD in who.get(1, []):
+			who[1] = (who.get(1, []) as Array) + [Roles.FIELD]
 	var t := 0.0
 	while iv.host_observers().is_empty() and t < 6.0 and Net.players.size() > 1:
 		await _wait(0.2)
@@ -1576,12 +1589,11 @@ func _host_interrogation_checks(inv: Investigation, d: Director) -> void:
 	var me := Player.find(get_tree(), 1)
 	me.global_position = room.to_global(SideRoom.IV_TABLE + Vector3(-1.3, 0.05, -0.6))
 	await _wait(0.3)
-	var lead_ok: bool = Roles.LEAD in d.roles.get(1, [])
 	for peer: int in Net.players:
 		if peer != 1:
-			iv.host_open(peer)  # not the Lead (and not in the room): refused
+			iv.host_open(peer)  # not in Field, or not in the room: refused
 	iv.host_open(1)
-	_host_checks["interview_opens_for_lead_only"] = lead_ok and iv.lead_view.get("phase", "") == "pick" and iv.lead_views_sent.keys() == [1]
+	_host_checks["interview_opens_for_field_only"] = iv.talk_view.get("phase", "") == "pick" and iv.talk_views_sent.keys() == [1]
 	var tapped := [false]
 	iv.glass_tapped.connect(func(_n: String) -> void: tapped[0] = true, CONNECT_ONE_SHOT)
 	var culprit := -1
@@ -1598,21 +1610,26 @@ func _host_interrogation_checks(inv: Investigation, d: Director) -> void:
 	var crack := iv.host_debug_crack_id(culprit)
 	_host_checks["interview_crack_unlocks_hidden_statement"] = iv.host_result() == "cracked" and crack in inv.unlocked_ids() and (inv.sent_ids.get(1, []) as Array).has(crack)
 	iv.request_pick(0)
-	_host_checks["one_interview_per_case"] = iv.lead_view.get("phase", "") == "done"
+	_host_checks["one_interview_per_case"] = iv.talk_view.get("phase", "") == "done"
 	var obs: Array = iv.tells_sent.keys()
 	var tells_ok := not obs.is_empty() or Net.players.size() == 1
 	for peer: int in obs:
 		tells_ok = tells_ok and peer != 1 and not d.is_ghost(peer) and not (d.roles.get(peer, []) as Array).is_empty()
-	_host_checks["tells_only_to_teammates_at_glass"] = tells_ok and iv.lead_views_sent.keys() == [1]
+	_host_checks["tells_only_to_teammates_at_glass"] = tells_ok and iv.talk_views_sent.keys() == [1]
 	if not obs.is_empty():
 		iv.host_tap(obs[0])
 		await _wait(0.2)
-		_host_checks["glass_tap_reaches_lead"] = tapped[0]
-	var before := int(inv.paper[Roles.LEAD])
+		_host_checks["glass_tap_reaches_field"] = tapped[0]
+	var before := int(inv.paper[Roles.FIELD])
 	iv.request_print_transcript()
 	iv.request_print_transcript()
 	await _wait(0.2)
-	_host_checks["transcript_costs_one_paper_once"] = int(inv.paper[Roles.LEAD]) == before - 1 and before > 0
+	_host_checks["transcript_costs_one_paper_once"] = int(inv.paper[Roles.FIELD]) == before - 1 and before > 0
+	for who: Dictionary in [inv._roles, iv._roles]:
+		who[1] = held
+	d.roles[1] = seat
+	leads.sent_log = leads.sent_log.slice(0, told)  # leads for the seat the host only borrowed
+	(leads._leads.get(1, []) as Array).clear()
 	me.global_position = Vector3(0, 0.05, 3.5)
 
 
@@ -2004,7 +2021,11 @@ func _host_phase14_checks(inv: Investigation, d: Director) -> void:
 			if str(item.get("eid", "")) != "":
 				private_ok = private_ok and (inv.sent_ids.get(peer, []) as Array).has(item["eid"])
 			if str(item.get("dig", "")) != "":
-				private_ok = private_ok and str(inv._digs_by_id[item["dig"]]["role"]) in d.roles[peer]
+				var jobs := Casework.of(self)._jobs  # P25: the longer jobs are leads too
+				private_ok = private_ok and str((jobs[item["dig"]] if jobs.has(item["dig"]) else inv._digs_by_id[item["dig"]])["role"]) in d.roles[peer]
+			if not private_ok:
+				_log("a lead or slip %d should not have: %s" % [peer, item])
+				break
 	_host_checks["leads_and_slips_private"] = private_ok and not leads.sent_log.is_empty()
 	# P14-04: the host (the Lead) reads out numbers at another role's station. A remote teammate is moved on the
 	# host only for the length of the call, like the Archive checks, so the help drops on the next check.

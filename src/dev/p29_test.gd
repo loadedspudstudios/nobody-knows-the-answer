@@ -63,6 +63,8 @@ func run() -> Dictionary:
 			var want := inv.evidence.filter(func(e: Dictionary) -> bool: return e["tool"] == t[0]).size() + inv.digs.filter(func(g: Dictionary) -> bool: return g["tool"] == t[0]).size() \
 					+ inv.waiting.filter(func(w: Dictionary) -> bool: return w["tool"] == t[0]).size() \
 					+ Casework.of(self).jobs.filter(func(j: Dictionary) -> bool: return j["tool"] == t[0]).size()  # P24-06: tasks a teammate can open, P25: longer jobs
+			if t[0] == "theory":
+				want = 4  # P26-08: the kinds of card
 			var got := (station.get("_list") as Node).get_children().filter(func(c: Node) -> bool: return c is Button and not c.is_queued_for_deletion()).size()
 			cards_ok = cards_ok and want == got
 	(station.get("_panel") as RetroScreen).closed.emit()
@@ -230,9 +232,9 @@ func shots(prefix: String, snap: Callable) -> void:
 	station.call("open", Roles.FIELD)
 	await _wait(0.4)
 	await snap.call(prefix + "_statements.png")
-	station.call("_show_tool", "scene_photos", "D13")
+	station.call("_show_tool", "scene_photos", "J8")
 	await _wait(0.4)
-	await snap.call(prefix + "_enhance.png")
+	await snap.call(prefix + "_scene.png")
 	station.call("_show_tool", "inbox")
 	await _wait(0.4)
 	ui.call("show_toast", "📢 SUPERVISOR: Is anyone actually detecting?")
@@ -453,20 +455,20 @@ func desk_shots(prefix: String, snap: Callable) -> void:
 	var mugs: Array = (case_1["suspects"] as Array).map(func(s: Dictionary) -> Dictionary: return s["mug"])
 	var talk := {"phase": "pick", "round": 0, "rounds": 3, "name": "", "stance": "", "result": "", "open": true, "can_print": false, "mugs": mugs, "mug": {}, "log": [],
 		"choices": (case_1["suspects"] as Array).map(func(s: Dictionary) -> String: return s["name"])}
-	iv._c_lead(talk)
+	iv._c_talk(talk)
 	await _wait(0.4)
 	await snap.call(prefix + "_desk_who.png")
 	talk.merge({"phase": "stance", "name": "Marty Bloom", "mug": mugs[2], "choices": Interrogation.STANCES}, true)
-	iv._c_lead(talk)
+	iv._c_talk(talk)
 	await _wait(0.4)
 	await snap.call(prefix + "_desk_stance.png")
 	talk.merge({"phase": "question", "round": 1, "stance": "Say nothing", "choices": ["Explain the dolly tracks to the food court.", "Why was a blue tarp involved?", "Tell me about pass V-07."],
 		"log": [{"who": "LEAD", "stance": "Say nothing", "text": "Where were you after the gates locked at 22:00?"}, {"who": "SUSPECT", "text": "Home! Baking. I mean sleeping. Sleep-baking. It's a condition."}]}, true)
-	iv._c_lead(talk)
+	iv._c_talk(talk)
 	await _wait(0.4)
 	await snap.call(prefix + "_desk_question.png")
 	talk.merge({"phase": "done", "result": "cracked", "can_print": true, "choices": []}, true)
-	iv._c_lead(talk)
+	iv._c_talk(talk)
 	await _wait(0.4)
 	await snap.call(prefix + "_desk_cracked.png")
 	(o.get_node("InterviewUI") as InterviewUI).close()

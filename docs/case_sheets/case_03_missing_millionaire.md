@@ -39,12 +39,6 @@ Eccentric shipping millionaire Reginald Vanderhoff vanished from his own 70th bi
 - **[E03] Statement: Mr. Higgins**  
   I served drinks in the ballroom. I visited the wine cellar once, at 21:00, for champagne. My bag is heavy because I am carrying my dignity.
   *Leads once packed: ask the Intelligence Analyst about Mr. Higgins*
-- **[E16] Interview: Percy Vanderhoff (cracked)** · *hidden until unlocked by D1#2, interview S1*  
-  Okay, I went for a teeny boat ride. To clear my head. With Uncle Reginald. Who wanted to see an island. And stay on it. For a while. Of his own free will. Mostly.
-- **[E25] Interview: Cassandra Vanderhoff (rattled)** · *hidden until unlocked by interview S2*  
-  I stepped out to the terrace at 21:10 to take these shoes off. From there I saw a pastel sweater heading down the dock path with Reginald and his '70' party hat. I thought it was a surprise. It was.
-- **[E26] Interview: Mr. Higgins (rattled)** · *hidden until unlocked by interview S3*  
-  My bag held three bottles of the 1961 champagne. A retirement gift, to myself. While I was in the cellar at 21:00 I heard the yacht's engine start. The Golden Goose. Nobody had asked me to ready her.
 - **[E37] Interview: Percy Vanderhoff, about his shoes** · *hidden until unlocked by D19#1*  
   These are dancing shoes. I haven't been anywhere near a beach. Who said beach? I said dance. It's a very sandy dance. You do it with your uncle.
 
@@ -52,17 +46,17 @@ Eccentric shipping millionaire Reginald Vanderhoff vanished from his own 70th bi
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D1] Interview: Percy Vanderhoff** (interview, Suspect Files)  
+- **[D1] Quick word: Percy Vanderhoff** (interview, Suspect Files)  
   _Percy's trousers are still damp. He insists it's fashion._  
   - What do you do for a living? (locks 20s): "I'm an entrepreneur. I have many ventures. Most of them are 'pending'."  
-  - Why is there sand in your punch? ✔ → E16: "Sand? In punch? That's... a garnish. Ugh. FINE."  
+  - Why is there sand in your punch?: "Sand? In punch? That's a garnish."  
   - Nice sweater. Pastel?: "Seafoam. Thank you for noticing."  
-- **[D2] Interview: Cassandra Vanderhoff** (interview, Suspect Files)  
+- **[D2] Quick word: Cassandra Vanderhoff** (interview, Suspect Files)  
   _Cassandra keeps checking her phone. It says 'Sis'._  
   - Who did you call at 21:28?: "My sister! I was in the garden planning Reggie's surprise cruise. Which is ruined now. Thanks, kidnapper."  
   - Do you inherit everything? (locks 20s): "Half goes to the yacht club. The other half to his cat. I get the cake."  
   - What's your favorite cake?: "The one nobody has cut yet. Somebody cut the cake, please."  
-- **[D3] Interview: Mr. Higgins** (interview, Suspect Files)  
+- **[D3] Quick word: Mr. Higgins** (interview, Suspect Files)  
   _Mr. Higgins stands perfectly straight. His bag clinks._  
   - What's in the bag?: "...Three bottles of the 1982. After thirty-one years, a retirement gift. To myself. From the cellar. I am deeply ashamed."  
   - Did you see Reginald leave? (locks 20s): "Master Reginald took a note from his coat at 21:10 and smiled. Then he went toward the garden."  
@@ -72,7 +66,7 @@ Eccentric shipping millionaire Reginald Vanderhoff vanished from his own 70th bi
   - The cellar inventory: "Granted. Three bottles missing. Intel already suspects the butler. Not this case."  
   - The catering company's van log: "Granted. The van never moved. 'It was full of shrimp.'"  
   - Gull Island Marina Cafe Wi-Fi log ✔ → E17 after 30s: "Warrant granted. The Wi-Fi log reaches Intel in about 30 seconds."  
-- **[D19] Interview: Percy Vanderhoff, about his shoes** (interview, Suspect Files) · opens when Forensics Specialist pins E10  
+- **[D19] Quick word: Percy Vanderhoff, about his shoes** (interview, Suspect Files) · opens when Forensics Specialist pins E10  
   _Percy has put his feet behind a plant._  
   - When did you last wear these? ✔ → E37: "Tonight. For dancing. Only dancing..."  
   - Can I try them on? (locks 20s): "They're a forty-three. And damp."  
@@ -242,27 +236,35 @@ Eccentric shipping millionaire Reginald Vanderhoff vanished from his own 70th bi
 
 - **[E12] Witness: Mrs. Pemberton, guest** · 21:30  
   Cassandra was in the garden at half past nine, sneaking around in the dark! Whispering into her phone! Scandalous!
-  *Leads once packed: look closer at the party photos (D13)*
+  *Leads once packed: go and look round the scene (J8)*
 - **[E13] Witness: DJ Spinz** · 21:30  
   Cassandra never left the dance floor, man. Whole night. I'd remember. Probably.
 - **[E14] Witness: Tyler, valet** · 23:35  
   Percy came in the side door around 11:35. Soaked to the knees. Said he spilled punch. On his knees? Okay, man.
-  *Leads once packed: ask Tyler one more thing (D12)*
-- **[E23] Witness follow-up: Tyler, valet** · 23:35 · *hidden until unlocked by D12#2*  
+  *Leads once packed: ask Tyler one more thing (J6)*
+- **[E16] Interview: Percy Vanderhoff (cracked)** · *hidden until unlocked by interview S1*  
+  Okay, I went for a teeny boat ride. To clear my head. With Uncle Reginald. Who wanted to see an island. And stay on it. For a while. Of his own free will. Mostly.
+- **[E23] Signed statement: Tyler, valet** · 23:35 · *hidden until unlocked by J6*  
   He came up from the dock path, not the house. Sailor's knot in his tie, seaweed on his shoulder. Said it was 'punch seaweed'.
+- **[E25] Interview: Cassandra Vanderhoff (rattled)** · *hidden until unlocked by interview S2*  
+  I stepped out to the terrace at 21:10 to take these shoes off. From there I saw a pastel sweater heading down the dock path with Reginald and his '70' party hat. I thought it was a surprise. It was.
+- **[E26] Interview: Mr. Higgins (rattled)** · *hidden until unlocked by interview S3*  
+  My bag held three bottles of the 1961 champagne. A retirement gift, to myself. While I was in the cellar at 21:00 I heard the yacht's engine start. The Golden Goose. Nobody had asked me to ready her.
 - **[E30] Archive: harbormaster's statement** · *hidden until unlocked by archive*  
   Gull Island harbormaster, filed 22 Jul: 'Young Mr. Percy brought the Golden Goose over at half past nine, timed the crossing with a stopwatch, ate one clam, and asked if the island has phone signal. It doesn't. He wrote that down and underlined it.'
 - **[E31] Witness: Bunny Ashcombe, guest** · 21:30  
   Percy? He never left my side from nine until midnight. We talked about yachts the whole time. Well, I talked. He nodded. Very attentive young man.
-- **[E32] Witness follow-up: Bunny Ashcombe** · *hidden until unlocked by D15#2*  
+- **[E32] Signed statement: Bunny Ashcombe** · *hidden until unlocked by J7*  
   I'd had a few champagnes. Six. Nine. Who counts? Now that I picture it, 'Percy' never blinked and was very... flat. It may have been the cardboard Percy from the photo booth.
 - **[E33] Sealed statement: Mrs. Bell, party cook** · 21:20 · *hidden until unlocked by visitor at the front desk*  
   Mr. Higgins stood at my elbow polishing champagne flutes from twenty past nine until half past ten. All two hundred. He holds each one up to the light and sighs. The only time he left the kitchen was before that, for the cellar.
 
 **Scene Photos**
 
-- **[E24] Enhanced: party photo booth strip** · *hidden until unlocked by D13#2*  
-  ENHANCED. Through the window behind the guests: two figures on the boathouse path at 21:14. One wears a pastel sweater. The other wears a party hat that says '70'.
+- **[E24] Close-up: party photo booth strip** · *hidden until unlocked by J8*  
+  Through the window behind the guests: two figures on the boathouse path at 21:14. One wears a pastel sweater. The other wears a party hat that says '70'.
+- **[E43] ID report: the boat** · *hidden until unlocked by J9*  
+  A white hull, a goose on the front, and not one light on. The crab fisherman passed it halfway to Gull Island. The only boat in the harbor that fits is the Vanderhoff yacht, the Golden Goose.
 
 **Location Map**
 
@@ -274,26 +276,11 @@ Eccentric shipping millionaire Reginald Vanderhoff vanished from his own 70th bi
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D12] Re-interview: Tyler, valet** (reinterview, Witness Statements)  
-  _Tyler is parking a golf cart. He has time for one more question._  
-  - Were you tipped well tonight? (locks 20s): "Two dollars and a breath mint. Worst party ever."  
-  - Which way did Percy come from? ✔ → E23: "Huh. Now that you ask..."  
-  - Can I borrow a car?: "No."  
-- **[D13] Enhance: party photo booth strip** (enhance, Scene Photos)  
-  _Pick a region, then shout ENHANCE until it's clear._  
-  - The cake: "ENHANCE... ENHANCE... it is uncut. Everybody is still upset."  
-  - The window behind the guests ✔ → E24: "ENHANCE... ENHANCE... ENHANCE! Two figures outside."  
-  - The DJ booth (locks 10s): "ENHANCE... it's DJ Spinz, mid-air. Majestic."  
 - **[D14] Alibi travel check** (travel, Location Map)  
   _Pick a route. The map shows walking, boat and car times._  
   - Boathouse → Gull Island: "Yacht 40 min each way. Leaving 21:25 and back by 23:30 fits."  
   - Ballroom → boathouse: "Walk 5 min."  
   - Front gate (catering van) → Gull Island: "The catering van can't drive on water. Impossible."  
-- **[D15] Re-interview: Bunny Ashcombe, guest** (reinterview, Witness Statements)  
-  _Bunny is on her tenth canape. One question._  
-  - What did Percy say about yachts? (locks 20s): "'Mm.' And 'yes'. Mostly 'mm'."  
-  - How many champagnes had you had? ✔ → E32: "Define 'had'..."  
-  - Did you see Reginald leave? (locks 20s): "Reginald who? Oh, the birthday boy! Is he still in the bathroom?"  
 - **[D16] Last seen trail: Reginald** (trail, Location Map) · opens when Intelligence Analyst pins E04  
   _Three places saw Reginald. Ask Intel what the sensors say, and when._  
   Sightings in order: The ballroom → The boathouse → The dock  
@@ -302,7 +289,27 @@ Eccentric shipping millionaire Reginald Vanderhoff vanished from his own 70th bi
   - Gull Island ✔ → E34: "The only thing past the dock that a yacht can reach. Trail map filed."  
   - Catering van (locks 15s): "Forty vol-au-vents. None of them Reginald."  
 
-## Interrogation Room (Lead interviews 1 of 3 suspects; observer behind the glass sees the tells)
+- **[J6] Interview: Tyler, valet** (witness, Witness Statements) → E23 (Signed statement: Tyler, valet)  
+  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Ask: **Where were you standing?** ✔ ("Side door. It's where the snacks come out.") / Best car tonight? ("A golf cart. Great manners.") / Do you like punch? ("I've seen what it does to people.")  
+  - Ask: How many cars did you park? ("Forty. I know where thirty-nine are.") / **How wet was he?** ✔ ("To the knees. Like he'd walked out of the sea.") / Did you try the shrimp? ("The shrimp tried me.")  
+  - Ask: Were you tipped well tonight? ("Two dollars and a breath mint. Worst party ever.") / Can I borrow a car? ("No.") / **Which way did Percy come from?** ✔ ("Huh. Now that you ask...")  
+
+- **[J7] Interview: Bunny Ashcombe, guest** (witness, Witness Statements) → E32 (Signed statement: Bunny Ashcombe)  
+  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Ask: Nice party? ("The balloons were excellent company.") / **How close were you?** ✔ ("Close. It was a big room, though.") / Did you bring a gift? ("I brought myself.")  
+  - Ask: What were you wearing? ("Most of it.") / Who made the cake? ("Somebody very brave.") / **Did he ever say a full sentence?** ✔ ("Not a sentence, no. More of a presence.")  
+  - Ask: What did Percy say about yachts? ("'Mm.' And 'yes'. Mostly 'mm'.") / Did you see Reginald leave? ("Reginald who? Oh, the birthday boy! Is he still in the bathroom?") / **How many champagnes had you had?** ✔ ("Define 'had'...")  
+
+- **[J8] Scene visit: Vanderhoff Mansion** (scene, Scene Photos) → E24 (Close-up: party photo booth strip)  
+  - Boathouse **The mooring rope** ✔ ("Still dripping. Tied in a great hurry.") / A deckchair ("Occupied by a crab.") / The oars ("Gold plated. Nobody has ever rowed here.")  
+  - Side door A stone lion ("It's wearing a party hat. It suits him.") / **The doormat** ✔ ("Salt water, and one strand of seaweed.") / The hedge ("Clipped to look like a yacht.")  
+  - Party photo booth The cake ("Uncut. Everybody is still upset.") / **The window behind the guests** ✔ ("Two people on the boathouse path.") / The DJ booth ("DJ Spinz, mid-air. Majestic.")  
+
+- **[J9] Which boat was it?** (identify, Scene Photos) → E43 (ID report: the boat)  
+  - A crab fisherman saw one go by. The harbor patrol ("You could see this one from space.") / **The Golden Goose** ✔ ("That's a goose. No doubt about it.") / The catering dinghy ("That goose is a pate platter.")  
+
+## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)
 
 Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on another question only bad cop adds 1. Stress 7+ = lawyer, interview over. Stress 4-6 after round 3 = crack.
 
@@ -374,15 +381,15 @@ Percy owed $1.8M to Lucky Seven Lending. He left a note luring Reginald to the b
 **Same Event, Two Views (host only; strung together they flag ?!)**
 
 - **V1: Where was Cassandra at 21:30?** E02 (Statement: Cassandra Vanderhoff, Lead Investigator) vs E12 (Witness: Mrs. Pemberton, guest, Field Investigator): **E12 is right**, explained by E06 (Cassandra's phone log). Mrs. Pemberton saw Cassandra in the garden; Cassandra says she never left. Her phone log shows a 13-minute call to her sister.
-- **V2: Was Percy at the party all evening?** E31 (Witness: Bunny Ashcombe, guest, Field Investigator) vs E10 (Coat check: Percy's boat shoes, Forensics Specialist): **E10 is right**, explained by E32 (Witness follow-up: Bunny Ashcombe). Bunny was tipsy and chatting to the cardboard Percy; Percy's boat shoes are soaked with seawater and black sand.
+- **V2: Was Percy at the party all evening?** E31 (Witness: Bunny Ashcombe, guest, Field Investigator) vs E10 (Coat check: Percy's boat shoes, Forensics Specialist): **E10 is right**, explained by E32 (Signed statement: Bunny Ashcombe). Bunny was tipsy and chatting to the cardboard Percy; Percy's boat shoes are soaked with seawater and black sand.
 
 **Unreliable witnesses**
 
-- E31 (Witness: Bunny Ashcombe, guest): tell E32 via D15 (drunk). Bunny had nine champagnes and was talking to a cardboard cut-out.
+- E31 (Witness: Bunny Ashcombe, guest): tell E32 via J7 (drunk). Bunny had nine champagnes and was talking to a cardboard cut-out.
 
 **Doubtful mark → verification lead**
 
-- E31 (Witness: Bunny Ashcombe, guest) → Field Investigator: Re-interview Bunny Ashcombe (Witness Statements).
+- E31 (Witness: Bunny Ashcombe, guest) → Field Investigator: Call Bunny Ashcombe (Witness Statements).
 - E10 (Coat check: Percy's boat shoes) → Forensics Specialist: Look at Percy's boat shoes again (Evidence Exam).
 - E12 (Witness: Mrs. Pemberton, guest) → Field Investigator: Compare the guests' accounts (Witness Statements).
 - E02 (Statement: Cassandra Vanderhoff) → Intelligence Analyst: Check Cassandra's phone records (Phone and Email Logs).
@@ -406,7 +413,7 @@ Percy owed $1.8M to Lucky Seven Lending. He left a note luring Reginald to the b
 - Intelligence Analyst pins E04 (Boathouse sensors and yacht GPS) → Field Investigator gets D16 (Last seen trail: Reginald) → E34 · reconstruct, waiting card: "The trail of sightings"
 - Field Investigator pins E14 (Witness: Tyler, valet) → Intelligence Analyst gets D17 (Cross-reference: 23:35 at the side door) → E35 · alibi, waiting card: "Two records to compare"
 - Lead Investigator pins E01 (Statement: Percy Vanderhoff) → Forensics Specialist gets D18 (Lab test: the party punch bowl) → E36 · statement, waiting card: "A second sample to test"
-- Forensics Specialist pins E10 (Coat check: Percy's boat shoes) → Lead Investigator gets D19 (Interview: Percy Vanderhoff, about his shoes) → E37 · identify, waiting card: "One more question for a suspect"
+- Forensics Specialist pins E10 (Coat check: Percy's boat shoes) → Lead Investigator gets D19 (Quick word: Percy Vanderhoff, about his shoes) → E37 · identify, waiting card: "One more question for a suspect"
 
 **Every replay is dealt again** (P20-03): locker code, Archive box, CCTV decoys, suspect order and minigame options, plus:
 

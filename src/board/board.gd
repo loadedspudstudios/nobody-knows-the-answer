@@ -345,6 +345,8 @@ func host_pin(peer: int, sheet_name: String, p: Vector2) -> String:
 	sheet.holder_id = 0
 	sheet.queue_free()
 	Activity.note(self, peer, "pin")
+	if d.get("type", "") == EvidenceType.CLASH:
+		p = _between(d, p)
 	var iid := _add_item(peer, d, p)
 	_pin_through(iid, p)
 	var inv := _inv()
@@ -354,6 +356,50 @@ func host_pin(peer: int, sheet_name: String, p: Vector2) -> String:
 		Activity.tally(self, peer, "timeline")
 	_remember(peer, {"k": "pin", "iid": iid})
 	return iid
+
+
+## P26-08: a contradiction card goes across the string it is about, or as near as there is room.
+func _between(d: Dictionary, p: Vector2) -> Vector2:
+	var ends: Array = (d["pin"] as Dictionary).get("ends", [])
+	if ends.size() != 2 or not items.has(ends[0]["iid"]) or not items.has(ends[1]["iid"]) or not _strung(ends[0]["iid"], ends[1]["iid"]):
+		return p
+	var mid := (tack_point(ends[0]["iid"]) + tack_point(ends[1]["iid"])) / 2
+	for dy: float in [0.0, -0.35, 0.35, -0.7, 0.7]:
+		var at := clamp_to_board(mid + Vector2(0, dy))
+		var r := Rect2(at - ITEM_SIZE / 2, ITEM_SIZE).grow(-0.03)
+		if not items.keys().any(func(iid: String) -> bool: return r.intersects(Rect2((items[iid]["p"] as Vector2) - item_size(iid) / 2, item_size(iid)))):
+			return at
+	return clamp_to_board(mid)
+
+
+## What a pinned thing says from across the room: its number, big words and colour. All of it is on the board already.
+static func short_of(d: Dictionary) -> Dictionary:
+	return {"no": EvidenceType.number(d), "big": str(BoardPiece.describe(d)["big"]).left(40), "from": (d.get("label", {}) as Dictionary).get("from", [])}
+
+
+## P26-07: what hangs in the TIMELINE with a time on it, earliest first.
+func timeline_row() -> Array:
+	var from := _minutes(str(timeline.get("start", "")))
+	var out: Array = []
+	for iid: String in items:
+		var d: Dictionary = items[iid]["d"]
+		var t := _minutes(str(d.get("stamp", "")))
+		if t >= 0 and (items[iid]["p"] as Vector2).x > TIMELINE_X:
+			out.append(short_of(d).merged({"time": "%02d:%02d" % [t / 60, t % 60], "after": posmod(t - maxi(0, from), 24 * 60)}))
+	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a["after"] < b["after"])
+	return out
+
+
+## The newest red strings, for the Lead's contradiction card: [{sid, a, b}], three at most.
+func clashes() -> Array:
+	var out: Array = []
+	var ids := strings.keys()
+	ids.sort_custom(func(a: String, b: String) -> bool: return a.substr(1).to_int() > b.substr(1).to_int())
+	for sid: String in ids:
+		var s: Dictionary = strings[sid]
+		if s["t"] == "contradicts" and items.has(s["a"]) and items.has(s["b"]) and out.size() < 3:
+			out.append({"sid": sid, "a": short_of(items[s["a"]]["d"]), "b": short_of(items[s["b"]]["d"])})
+	return out
 
 
 ## P24-07: pushed in where there is a tack already: now that tack goes through both.

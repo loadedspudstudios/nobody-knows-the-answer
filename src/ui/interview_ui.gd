@@ -1,7 +1,7 @@
 class_name InterviewUI
 extends CanvasLayer
 ## Phase 10 screens.
-## - Lead: the interview (pick a suspect, then 3 rounds of stance + question), the transcript, and the print button.
+## - Field: the interview (pick a suspect, then 3 rounds of stance + question), the transcript, and the print button.
 ## - Behind the glass: a small non-modal card with the round's tell and the stress meter (P10-04). It only ever
 ##   shows what the host sent this client, which is nothing unless you're a teammate standing at the window.
 
@@ -9,7 +9,6 @@ var _panel: Desk
 var _obs: PanelContainer
 var _tap_banner: Label
 var _tap_t: float = 0.0
-var _lead_open: bool = false
 
 
 func _iv() -> Interrogation:
@@ -31,7 +30,7 @@ func _ready() -> void:
 	add_child(_tap_banner)
 	UiKit.place(_tap_banner, Vector2(0.5, 0), Vector2(-400, 40), Vector2(800, 50))
 	var iv := _iv()
-	iv.lead_view_changed.connect(_on_lead)
+	iv.talk_view_changed.connect(_on_talk)
 	iv.observer_view_changed.connect(_on_observer)
 	iv.glass_tapped.connect(_on_tap)
 	Session.state_changed.connect(func(n: Session.State, _o: Session.State) -> void:
@@ -71,9 +70,9 @@ func _process(delta: float) -> void:
 		_tap_banner.visible = _tap_t > 0.0
 
 
-# --- Lead ---------------------------------------------------------------------------
+# --- in the chair ---------------------------------------------------------------------------
 
-func _on_lead(view: Dictionary) -> void:
+func _on_talk(view: Dictionary) -> void:
 	if view.is_empty():
 		close()
 		return
@@ -81,10 +80,10 @@ func _on_lead(view: Dictionary) -> void:
 		_panel.visible = true
 		_set_modal(true)
 	if _panel.visible:
-		_build_lead(view)
+		_build_talk(view)
 
 
-func _build_lead(v: Dictionary) -> void:
+func _build_talk(v: Dictionary) -> void:
 	var phase: String = v.get("phase", "")
 	_panel.lay_out("INTERROGATION", "one interview per case" if phase == "pick" else "")
 	_rec_light(Vector2(1000, 50))
@@ -104,7 +103,7 @@ func _build_lead(v: Dictionary) -> void:
 	var said := ""
 	var asked := ""
 	for e: Dictionary in v.get("log", []):
-		if e["who"] == "LEAD":
+		if e["who"] == "FIELD":
 			asked = str(e["text"])
 		else:
 			said = str(e["text"])
@@ -117,7 +116,7 @@ func _build_lead(v: Dictionary) -> void:
 	_panel.add_child(bubble)
 	PaperKit.paragraph("“%s”" % said if said != "" else "...", 40, _panel, Rect2(382, 184, 718, 220), false, 20)
 	if phase == "done":
-		var end: Array = {"cracked": ["CRACKED!", "New evidence is in your Suspect Files.", Palette.COLORS["plant"]],
+		var end: Array = {"cracked": ["CRACKED!", "It's in your Witness Statements.", Palette.COLORS["plant"]],
 			"lawyer": ["LAWYERED UP", "Too much pressure.", PaperKit.STAMP_RED], "clammed": ["DIDN'T CRACK", "Not enough pressure on the sore spot.", PaperKit.STAMP_RED]}.get(v["result"], ["", "", PaperKit.PENCIL])
 		PaperKit.make(PaperKit.Bit.SHEET, _panel, Vector2(54, 452), Vector2(1072, 200), -0.3)
 		PaperKit.line(end[0], 64, _panel, Vector2(92, 474), true, end[2])
@@ -172,7 +171,7 @@ func _on_observer(v: Dictionary) -> void:
 		return
 	var root := UiKit.vbox(_obs, 6)
 	if str(v.get("name", "")) == "":
-		PaperKit.write("%s is picking a suspect..." % v.get("lead", "The Lead"), 28, root)
+		PaperKit.write("%s is picking a suspect..." % v.get("by", "Field"), 28, root)
 		return
 	PaperKit.write("%s  %d/%d" % [str(v["name"]).to_upper(), mini(int(v["round"]) + 1, int(v["rounds"])), int(v["rounds"])], 24, root, true)
 	var meter := Stress.new()
@@ -186,7 +185,7 @@ func _on_observer(v: Dictionary) -> void:
 	if str(v.get("result", "")) != "":
 		PaperKit.write({"cracked": "They cracked!", "lawyer": "They lawyered up.", "clammed": "They clammed up."}.get(v["result"], ""), 32, root)
 	else:
-		PaperKit.write("Warn %s: which question is it?  [E] knock" % v.get("lead", "the Lead"), 21, root, false, PaperKit.FAINT.darkened(0.25))
+		PaperKit.write("Warn %s: which question is it?  [E] knock" % v.get("by", "Field"), 21, root, false, PaperKit.FAINT.darkened(0.25))
 	for c: Node in root.get_children():
 		if c is Control:
 			(c as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE

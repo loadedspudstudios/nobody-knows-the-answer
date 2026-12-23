@@ -43,26 +43,26 @@
     { "id": "E08", "role": "forensic", "tool": "print_compare", "kind": "print", "model": "PROP_EvPrintCard", "title": "Prints on the empty pedestal", "pin": {"piece": "print", "big": "PEDESTAL PRINTS", "fact": "ten fingers, one heave"}, "matches": "S2", "body": "Ten clear fingerprints under the rim of the pedestal, where someone took a very heavy lift. Compare against the 3 suspect print cards." },
     { "id": "E09", "role": "forensic", "tool": "evidence_exam", "kind": "photo", "model": "PROP_EvDolly", "title": "Cafe trolley from the terrace", "pin": {"piece": "bag", "big": "WOOL IN THE AXLE", "fact": "locker code on the tag", "prop": "PROP_EvDolly"}, "body": "A flat trolley the cafe uses for tables. Beige wool is wound round one axle. Property tag: 'Left gloves and scarves are in the CCTV evidence locker. Code 468.'", "leads_from": [{"dig": "D5", "text": "dust the trolley's handle"}, {"dig": "D6", "text": "look closer at the trolley"}] },
     { "id": "E10", "role": "forensic", "tool": "lab_request", "kind": "lab", "model": "PROP_EvSample", "title": "Lab: fluff from the pedestal", "pin": {"piece": "bag", "big": "BEIGE REGRET", "fact": "one wool, one customer", "prop": "PROP_EvSample"}, "delay_s": 45, "body": "Sheep's wool, hand-dyed in the shade 'Beige Regret'. The dye maker has sold it to exactly one customer. The dye maker asked if she was all right." },
-    { "id": "E11", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness: Colin, cafe waiter", "pin": {"piece": "quote", "big": "A TABLE ROLLED PAST", "fact": "21:15, round, tablecloth"}, "body": "About quarter past nine a big round table rolled past me with a tablecloth on, heading for the terrace. I said excuse me. We don't own any round tables.", "timestamp": "21:15", "leads_from": [{"dig": "D12", "text": "ask Colin one more thing"}] },
-    { "id": "E12", "role": "field", "tool": "scene_photos", "kind": "photo", "title": "Scene photo: Hall of Buttons", "pin": {"piece": "photo", "big": "WHEEL TRACKS", "fact": "pedestal to the cafe", "prop": "PROP_EvDolly"}, "body": "An empty pedestal. One set of thin wheel tracks in the floor polish leads toward the cafe. The skylight above is shut, and a spider has built a home on its handle.", "leads_from": [{"dig": "D13", "text": "look closer at the photos"}] },
+    {"id": "E11", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness: Colin, cafe waiter", "pin": {"piece": "quote", "big": "A TABLE ROLLED PAST", "fact": "21:15, round, tablecloth"}, "body": "About quarter past nine a big round table rolled past me with a tablecloth on, heading for the terrace. I said excuse me. We don't own any round tables.", "timestamp": "21:15", "leads_from": [{"job": "J6", "text": "ask Colin one more thing"}]},
+    {"id": "E12", "role": "field", "tool": "scene_photos", "kind": "photo", "title": "Scene photo: Hall of Buttons", "pin": {"piece": "photo", "big": "WHEEL TRACKS", "fact": "pedestal to the cafe", "prop": "PROP_EvDolly"}, "body": "An empty pedestal. One set of thin wheel tracks in the floor polish leads toward the cafe. The skylight above is shut, and a spider has built a home on its handle.", "leads_from": [{"job": "J8", "text": "go and look round the scene"}]},
     { "id": "E13", "role": "field", "tool": "location_map", "kind": "map", "title": "Museum floor plan", "pin": {"piece": "map", "big": "CAFE, THEN TERRACE", "fact": "ramp down to the car park"}, "body": "The Hall of Buttons opens into the cafe. The cafe terrace has a ramp to the car park. The planetarium is at the far end. Tonight's parking: bay 9, a van marked PLUM KNITWEAR.", "leads_from": [{"dig": "D14", "text": "check the walking times"}] },
-    { "id": "E14", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Vera Plum (cracked)", "pin": {"piece": "quote", "big": "IT'S SEWN ON NOW", "fact": "four holes, ship's rope"}, "hidden": true, "body": "Fine! It's not stolen, it's SEWN ON. Do you know how long a buttonhole that size takes? Eleven days! I asked nicely. They sent me a LEAFLET. You can have it back at half past ten." },
+    {"id": "E14", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Interview: Vera Plum (cracked)", "pin": {"piece": "quote", "big": "IT'S SEWN ON NOW", "fact": "four holes, ship's rope"}, "hidden": true, "body": "Fine! It's not stolen, it's SEWN ON. Do you know how long a buttonhole that size takes? Eleven days! I asked nicely. They sent me a LEAFLET. You can have it back at half past ten."},
     { "id": "E15", "role": "intel", "tool": "money_records", "kind": "record", "title": "Warrant: Millbrook Van Hire", "pin": {"piece": "news", "big": "RAMP, ROUND THINGS", "fact": "V. Plum, one night"}, "hidden": true, "body": "Customer: V. Plum. One van, one night. Extra: 'a ramp, for round things.' Reason for hire: 'cardigan'. Return time: 'after the record'." },
     { "id": "E16", "role": "forensic", "tool": "print_compare", "kind": "print", "model": "PROP_EvDolly", "title": "Clean lift: trolley handle", "pin": {"piece": "print", "big": "TROLLEY PRINT", "fact": "woolly, but clear"}, "hidden": true, "matches": "S2", "body": "A clean right hand on the trolley handle, with a strand of beige wool stuck across it. Compare against the 3 suspect print cards." },
     { "id": "E17", "role": "forensic", "tool": "evidence_exam", "kind": "photo", "model": "PROP_EvDolly", "title": "Detail: the knot in the axle", "pin": {"piece": "bag", "big": "A PERFECT SLIP KNOT", "fact": "somebody knits", "prop": "PROP_EvDolly"}, "hidden": true, "body": "The wool in the axle isn't just tangled. Somebody stopped, tutted and tied it off in a perfect slip knot. You can't teach that kind of panic." },
     { "id": "E18", "role": "forensic", "tool": "lab_request", "kind": "record", "model": "PROP_EvSample", "title": "Lab result: the tablecloth", "pin": {"piece": "bag", "big": "RING OF POLISH", "fact": "48 inches across", "prop": "PROP_EvSample"}, "hidden": true, "body": "The underside of the tablecloth has a ring of button polish, forty-eight inches across, with four round gaps in the middle. That was not a table." },
     { "id": "E19", "role": "intel", "tool": "access_logs", "kind": "match", "title": "MATCH: band 22 and the rolling table", "pin": {"piece": "slip", "big": "BAND 22 = THE TABLE", "fact": "one table too many"}, "hidden": true, "body": "Door log: band 22 leaves the Hall of Buttons at 21:16.\nCafe order screen: 'table 40 left by itself', 21:17. The cafe has 39 tables.", "timestamp": "21:16" },
     { "id": "E20", "role": "intel", "tool": "money_records", "kind": "record", "title": "World record entry form", "pin": {"piece": "news", "big": "PRIZE: GLORY", "fact": "and $25,000"}, "hidden": true, "body": "Entry: World's Largest Cardigan, V. Plum. Prize $25,000 and a certificate. In the box marked 'Button': 'arranged'. The word is underlined until the paper tore." },
-    { "id": "E21", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness follow-up: Colin, cafe waiter", "pin": {"piece": "quote", "big": "NEEDLES IN HER BUN", "fact": "the table was humming"}, "hidden": true, "body": "Someone was pushing it, bent right down. Two knitting needles in the hair. I thought the table was humming. Tables don't hum, do they? No. She was humming.", "timestamp": "21:15" },
-    { "id": "E22", "role": "field", "tool": "scene_photos", "kind": "photo", "title": "Enhanced: the car park", "pin": {"piece": "photo", "big": "A SLEEVE IN THE VAN", "fact": "the size of a canoe", "prop": "PROP_PhotoCamera"}, "hidden": true, "body": "ENHANCED. Through the back window of the van in bay 9: a beige sleeve the size of a canoe, and something round and flat under a tablecloth." },
-    { "id": "E23", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Harold Finch (rattled)", "pin": {"piece": "quote", "big": "I BOUGHT A TEA TOWEL", "fact": "tell nobody"}, "hidden": true, "body": "I stayed. All right? I stayed until half past nine. I bought magnets. I bought a TEA TOWEL. While I hid behind the postcards, a round table went by on its own with a needle sticking up behind it." },
-    { "id": "E24", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Pearl Ostrander (rattled)", "pin": {"piece": "quote", "big": "SHE MEASURED IT", "fact": "last Tuesday, twice"}, "hidden": true, "body": "I should have said. That knitting lady came last Tuesday with a tape measure. She measured the button twice and stroked it once. I thought it was love. I know love when I see it." },
+    { "id": "E21", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Signed statement: Colin, cafe waiter", "pin": {"piece": "quote", "big": "NEEDLES IN HER BUN", "fact": "the table was humming"}, "hidden": true, "body": "Someone was pushing it, bent right down. Two knitting needles in the hair. I thought the table was humming. Tables don't hum, do they? No. She was humming.", "timestamp": "21:15" },
+    {"id": "E22", "role": "field", "tool": "scene_photos", "kind": "photo", "title": "Close-up: the car park", "pin": {"piece": "photo", "big": "A SLEEVE IN THE VAN", "fact": "the size of a canoe", "prop": "PROP_PhotoCamera"}, "hidden": true, "body": "Through the back window of the van in bay 9: a beige sleeve the size of a canoe, and something round and flat under a tablecloth."},
+    {"id": "E23", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Interview: Harold Finch (rattled)", "pin": {"piece": "quote", "big": "I BOUGHT A TEA TOWEL", "fact": "tell nobody"}, "hidden": true, "body": "I stayed. All right? I stayed until half past nine. I bought magnets. I bought a TEA TOWEL. While I hid behind the postcards, a round table went by on its own with a needle sticking up behind it."},
+    {"id": "E24", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Interview: Pearl Ostrander (rattled)", "pin": {"piece": "quote", "big": "SHE MEASURED IT", "fact": "last Tuesday, twice"}, "hidden": true, "body": "I should have said. That knitting lady came last Tuesday with a tape measure. She measured the button twice and stroked it once. I thought it was love. I know love when I see it."},
     { "id": "E25", "role": "forensic", "tool": "lab_request", "kind": "record", "model": "PROP_EvSample", "title": "Lab sequence: axle wool", "pin": {"piece": "bag", "big": "WOOL AND POLISH", "fact": "tied by a knitter", "prop": "PROP_EvSample"}, "hidden": true, "body": "Beige Regret wool, soaked in the museum's own button polish. Under UV, one thumbprint of hand cream sits on the knot: 'Lanolin Dream', for people who knit all day." },
     { "id": "E26", "role": "intel", "tool": "access_logs", "kind": "record", "title": "CCTV: two Veras at 21:12", "pin": {"piece": "photo", "big": "ONE VERA IS WOOL", "fact": "stool vs. pedestal", "prop": "PROP_CRTMonitor"}, "hidden": true, "body": "At 21:12 Vera is on her stool in the cafe on CAM 02 and hugging the pedestal on CAM 01. The one on the stool is a giant cone of wool wearing her glasses. Her students say it was a very quiet lesson.", "timestamp": "21:12" },
     { "id": "E27", "role": "intel", "tool": "money_records", "kind": "record", "title": "Locker: ship supplier's receipt", "pin": {"piece": "bag", "big": "THREAD: SHIP'S ROPE", "fact": "paid cash, V.P.", "prop": "PROP_Parcel"}, "hidden": true, "body": "Bagged in the CCTV evidence locker, in the pocket of a hand-knitted scarf: a receipt from a ship supplier. '6 m rope, for a button. Yes, a button.' Signed V.P." },
     { "id": "E28", "role": "intel", "tool": "money_records", "kind": "record", "title": "Archive: loan request, refused", "pin": {"piece": "news", "big": "BORROW YOUR BUTTON?", "fact": "V. Plum, asked in June"}, "hidden": true, "body": "Loan request filed 12 Jun. Name: Vera Plum. Item: 'the big one'. Purpose: 'cardigan'. Length of loan: 'forever, or until it wears out'. Stamped REFUSED." },
     { "id": "E29", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness: Nigel, cloakroom attendant", "pin": {"piece": "quote", "big": "FINCH ON THE ROOF", "fact": "I heard zips, 21:12"}, "body": "That zip fellow was up on the roof by the skylight at about ten past nine. I couldn't see him, but I heard zips. Lots of zips. Up, down, up, down.", "timestamp": "21:12" },
-    { "id": "E30", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness follow-up: Nigel", "pin": {"piece": "quote", "big": "IT WAS A TENT", "fact": "scouts on the roof"}, "hidden": true, "body": "The scouts camp on the roof on Museum Night, don't they. Tents have zips. Sleeping bags have zips. It smelled of marshmallows. I may have been unfair to the man." },
+    { "id": "E30", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Signed statement: Nigel", "pin": {"piece": "quote", "big": "IT WAS A TENT", "fact": "scouts on the roof"}, "hidden": true, "body": "The scouts camp on the roof on Museum Night, don't they. Tents have zips. Sleeping bags have zips. It smelled of marshmallows. I may have been unfair to the man." },
     { "id": "E31", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Sealed statement: a tour guest", "pin": {"piece": "quote", "big": "PEARL KEPT TALKING", "fact": "21:00 to 21:40, no break"}, "hidden": true, "body": "I was on the torchlight tour. Pearl never left us, from nine until twenty to ten. I know because I needed the toilet from ten past. She whispered for forty minutes without breathing in.", "timestamp": "21:10" },
     { "id": "E32", "role": "intel", "tool": "access_logs", "kind": "match", "title": "Route card: the terrace ramp", "pin": {"piece": "slip", "big": "OUT BY THE TERRACE", "fact": "21:18, bay 9 by 21:20"}, "hidden": true, "body": "Band 22 opened the terrace door at 21:18. The camera shows one round table going out for some air. It didn't come back in. A van left bay 9 four minutes later, driving very carefully.", "timestamp": "21:18" },
     { "id": "E33", "role": "forensic", "tool": "lab_request", "kind": "record", "model": "PROP_EvSample", "title": "Lab result: the workshop stool", "pin": {"piece": "bag", "big": "SAT ON BY WOOL", "fact": "a person, then a cone", "prop": "PROP_EvSample"}, "hidden": true, "body": "For about twenty minutes a person sat here. After that it was something round, light and very woolly. Whatever it was, it didn't teach anybody to knit." },
@@ -72,7 +72,8 @@
     { "id": "E37", "role": "forensic", "tool": "print_compare", "kind": "print", "model": "PROP_EvMug", "title": "Print on the pedestal mug", "pin": { "piece": "print", "big": "\"KNIT HAPPENS\"", "fact": "left on the pedestal" }, "hidden": true, "body": "Somebody put their tea down on the empty pedestal so they could use both hands. The mug says 'KNIT HAPPENS'. There's one clear print on the handle.", "matches": "S2", "confidence": 97 },
     { "id": "E38", "role": "forensic", "tool": "lab_request", "kind": "record", "model": "PROP_EvSample", "title": "Lab: footprint in the polish", "pin": { "piece": "bag", "big": "KNITTED SLIPPER", "fact": "by the pedestal", "prop": "PROP_EvSample" }, "hidden": true, "body": "The footprint in the floor polish has stitches. It's a hand-knitted slipper, and Vera Plum is wearing the other one." },
     { "id": "E39", "role": "intel", "tool": "access_logs", "kind": "photo", "title": "Still: the terrace ramp", "pin": { "piece": "photo", "big": "VERA, 21:20", "fact": "pushing a round table", "prop": "PROP_CRTMonitor" }, "hidden": true, "body": "A frame from the terrace ramp at 21:20. Vera Plum is pushing a round table towards the car park. The table has four holes in it.", "timestamp": "21:20" },
-    { "id": "E40", "role": "intel", "tool": "access_logs", "kind": "map", "type": "map", "title": "GPS: the hired van", "pin": { "piece": "map", "big": "6 MILES AN HOUR", "fact": "left the museum at 21:22" }, "hidden": true, "body": "V. Plum's hired van left the museum at 21:22 and drove home at six miles an hour. Four speed bumps, and it stopped before every one." }
+    { "id": "E40", "role": "intel", "tool": "access_logs", "kind": "map", "type": "map", "title": "GPS: the hired van", "pin": { "piece": "map", "big": "6 MILES AN HOUR", "fact": "left the museum at 21:22" }, "hidden": true, "body": "V. Plum's hired van left the museum at 21:22 and drove home at six miles an hour. Four speed bumps, and it stopped before every one." },
+    {"id": "E41", "role": "field", "tool": "scene_photos", "kind": "record", "type": "ident", "title": "ID report: the van", "pin": {"piece": "slip", "big": "PLUM KNITWEAR", "fact": "low at the back, loaded"}, "hidden": true, "body": "Beige, wool on every seat, and so low at the back that it scraped on the way out. Of the three vans in the car park, that is the one from Plum Knitwear. Something heavy was in it."}
   ],
   "contradictions": [
     { "a": "E02", "b": "E04", "kind": "lie", "note": "Vera says she never left her stool; band 22 went into the Hall of Buttons at 21:08." },
@@ -98,19 +99,19 @@
   ],
   "visitor": {"role": "field", "unlocks": "E31", "at": 0.4},
   "digs": [
-    { "id": "D1", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Interview: Vera Plum", "prompt": "Vera is knitting. She doesn't look down. She doesn't blink either.",
+    { "id": "D1", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Quick word: Vera Plum", "prompt": "Vera is knitting. She doesn't look down. She doesn't blink either.",
       "options": [
-        { "label": "What did you do between 21:08 and 21:16?", "reply": "Do? I. Purl. One. Oh, bother it.", "unlocks": "E14" },
+        {"label": "What did you do between 21:08 and 21:16?", "reply": "Do? I. Purl. One. I was on my stool."},
         { "label": "How is the cardigan coming along?", "reply": "It's big. It's beige. It's behind schedule.", "retry_s": 20 },
         { "label": "Could you knit me a hat?", "reply": "Yes. By Thursday. What size is your head?" }
       ] },
-    { "id": "D2", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Interview: Harold Finch", "prompt": "Harold does up a zip whenever he is nervous. He is nearly out of zips.",
+    { "id": "D2", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Quick word: Harold Finch", "prompt": "Harold does up a zip whenever he is nervous. He is nearly out of zips.",
       "options": [
         { "label": "What's in the paper bag?", "reply": "Nothing. Magnets. NOTHING.", "retry_s": 20 },
         { "label": "Why come to a button museum at all?", "reply": "To gloat. It takes longer than you'd think." },
         { "label": "Zip or button?", "reply": "How DARE you. Zip. Always zip. Mostly zip." }
       ] },
-    { "id": "D3", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Interview: Pearl Ostrander", "prompt": "Pearl whispers. Lean in.",
+    { "id": "D3", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Quick word: Pearl Ostrander", "prompt": "Pearl whispers. Lean in.",
       "options": [
         { "label": "Is the museum selling the button?", "reply": "The board talked about it. I hid the paperwork behind the toggles. That's all I hid." },
         { "label": "Who else loves that button?", "reply": "People come. They measure it. They sigh.", "retry_s": 20 },
@@ -152,29 +153,11 @@
         { "label": "The Zipper Museum", "reply": "\"You've reached the Zipper Museum. We are open. Please come. Please.\"" },
         { "label": "Millbrook Button Museum", "reply": "\"If you have found a button, please describe it. If it is four feet wide, please hold.\"" }
       ] },
-    { "id": "D12", "role": "field", "tool": "witness_statements", "action": "reinterview", "title": "Re-interview: Colin, cafe waiter", "prompt": "Colin has a tray of soup and one spare minute.",
-      "options": [
-        { "label": "What soup is it?", "reply": "Minestrone. One bowl is missing.", "retry_s": 20 },
-        { "label": "Who was pushing the table?", "reply": "Pushing? Now you say it...", "unlocks": "E21" },
-        { "label": "Do tables often leave?", "reply": "Not on their own. Not usually." }
-      ] },
-    { "id": "D13", "role": "field", "tool": "scene_photos", "action": "enhance", "title": "Enhance: view from the terrace", "prompt": "Pick a region, then shout ENHANCE until it's clear.",
-      "options": [
-        { "label": "The fountain", "reply": "ENHANCE... a duck. Off duty.", "pos": [0.2, 0.6], "retry_s": 10 },
-        { "label": "The ticket booth", "reply": "ENHANCE... ENHANCE... 'Back in 5 minutes'. The sign is from 2009.", "pos": [0.48, 0.35] },
-        { "label": "The van in bay 9", "reply": "ENHANCE... ENHANCE... ENHANCE! Something beige. Something round.", "pos": [0.78, 0.6], "unlocks": "E22" }
-      ] },
     { "id": "D14", "role": "field", "tool": "location_map", "action": "travel", "repeat": true, "title": "Alibi travel check", "prompt": "Pick a route. The map shows how long it takes on foot.",
       "options": [
         { "label": "Cafe stool → Hall of Buttons", "reply": "Walk 1 min. Tiptoe 2 min. Rolling a button back: 4 min." },
         { "label": "Gift shop → skylight", "reply": "Walk 6 min, then a ladder. Nobody at the till at 21:12 makes that." },
         { "label": "Planetarium → Hall of Buttons", "reply": "Walk 5 min. With thirty guests holding hands in the dark: never." }
-      ] },
-    { "id": "D15", "role": "field", "tool": "witness_statements", "action": "reinterview", "title": "Re-interview: Nigel, cloakroom attendant", "prompt": "Nigel is guarding three hundred coats. He'll take one question.",
-      "options": [
-        { "label": "Which coat is Mr. Finch's?", "reply": "The one with the zips. All zips. No coat.", "retry_s": 20 },
-        { "label": "Was anyone else on the roof?", "reply": "Only the scouts. With their tents. And their... oh.", "unlocks": "E30" },
-        { "label": "Is this my coat?", "reply": "No.", "retry_s": 20 }
       ] },
     { "id": "D16", "role": "intel", "tool": "access_logs", "action": "getaway", "needs": [{"eid": "E12", "text": "leads toward the cafe"}], "title": "Getaway route: the three ways out", "prompt": "Which way did the button leave? Ask Field which way the wheel tracks go.",
       "options": [
@@ -194,7 +177,7 @@
         { "label": "What's good here?", "reply": "The door. Sorry. Long night.", "retry_s": 20 },
         { "label": "Is a trolley missing?", "reply": "Not now. But at ten past nine...", "unlocks": "E34" }
       ] },
-    { "id": "D19", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Interview: Vera Plum, about the judging", "prompt": "Vera is counting stitches. Out loud. At you.",
+    { "id": "D19", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Quick word: Vera Plum, about the judging", "prompt": "Vera is counting stitches. Out loud. At you.",
       "options": [
         { "label": "Does the cardigan do up yet?", "reply": "It does now. Since last night...", "unlocks": "E35" },
         { "label": "Who is the judge?", "reply": "A man with a ruler. He has never laughed.", "retry_s": 20 },
@@ -274,6 +257,26 @@
         { "label": "21:50, wool shop", "icon": "map", "reply": "It was closed. She waited a bit." },
         { "label": "22:10, parked at home", "icon": "map", "reply": "Lights on all night. Knitting." }
       ] }
+    ] },
+    {"id": "J6", "kind": "witness", "role": "field", "tool": "witness_statements", "title": "Interview: Colin, cafe waiter", "witness": "E11", "unlocks": "E21", "steps": [
+      {"type": "approach", "prompt": "Colin has a tray of soup and one spare minute.", "say": ["Hiya! Sorry, it's soup o'clock here.", "Colin, museum cafe. How can I help?", "Whoa, I only carry the soup!"]},
+      {"type": "ask", "answer": 1, "options": [{"label": "What's good here?", "reply": "The view of other cafes."}, {"label": "How big was the table?", "replies": ["Biggish? I don't want to be rude about it.", "Four feet across. Bigger than any of ours.", "Huge! It was HUGE! It nearly had me!"]}, {"label": "Do you like buttons?", "reply": "I like zips. Don't tell the museum."}]},
+      {"type": "ask", "answer": 2, "options": [{"label": "How long have you worked here?", "reply": "Since the good spoons."}, {"label": "Where do lost tables go?", "reply": "I've never had to ask before."}, {"label": "Did it make any noise?", "reply": "It hummed. Then it bumped the pie stand."}]},
+      {"type": "ask", "answer": 0, "options": [{"label": "Who was pushing the table?", "reply": "Pushing? Now you say it..."}, {"label": "What soup is it?", "reply": "Minestrone. One bowl is missing."}, {"label": "Do tables often leave?", "reply": "Not on their own. Not usually."}]}
+    ] },
+    {"id": "J7", "kind": "witness", "role": "field", "tool": "witness_statements", "title": "Interview: Nigel, cloakroom attendant", "witness": "E29", "unlocks": "E30", "steps": [
+      {"type": "approach", "prompt": "Nigel is guarding three hundred coats.", "say": ["Ooh! Detectives! Hello!", "We were paying attention. Mostly.", "You're very loud, for a phone."]},
+      {"type": "ask", "answer": 2, "options": [{"label": "Is this your first Museum Night?", "reply": "And the last."}, {"label": "Did you have the soup?", "reply": "The soup had me."}, {"label": "How far away was he?", "replies": ["Not far! Well. A bit far.", "Across the way. With a lot of coats between.", "Far! He was far away! Stop it!"]}]},
+      {"type": "ask", "answer": 0, "options": [{"label": "Did you see his face?", "reply": "It was more of a general shape."}, {"label": "What's your favourite button?", "reply": "Lift, going up."}, {"label": "Did you buy anything?", "reply": "A magnet. It's stuck to me."}]},
+      {"type": "ask", "answer": 0, "options": [{"label": "Was anyone else on the roof?", "reply": "Only the scouts. With their tents. And their... oh."}, {"label": "Which coat is Mr. Finch's?", "reply": "The one with the zips. All zips. No coat."}, {"label": "Is this my coat?", "reply": "No."}]}
+    ] },
+    {"id": "J8", "kind": "scene", "role": "field", "tool": "scene_photos", "title": "Scene visit: Button Museum", "unlocks": "E22", "steps": [
+      {"type": "spot", "place": "Hall of Buttons", "scene": "hall", "prompt": "What stands out?", "answer": 1, "options": [{"label": "The skylight", "reply": "Shut. A spider lives on the handle.", "pos": [0.52, 0.34]}, {"label": "The rope barrier", "reply": "Unhooked, and politely put back.", "pos": [0.8, 0.66]}, {"label": "The donation box", "reply": "Eleven buttons and a zip.", "pos": [0.2, 0.62]}]},
+      {"type": "spot", "place": "Museum cafe", "scene": "room", "prompt": "What stands out?", "answer": 2, "options": [{"label": "The cake stand", "reply": "Somebody bumped it. Hard.", "pos": [0.22, 0.36]}, {"label": "The till", "reply": "It says 'table 40'. There isn't one.", "pos": [0.78, 0.38]}, {"label": "Table 12", "reply": "No tablecloth. It looks embarrassed.", "pos": [0.5, 0.7]}]},
+      {"type": "spot", "place": "Car park", "scene": "lot", "prompt": "What stands out?", "answer": 2, "options": [{"label": "The fountain", "reply": "A duck. Off duty.", "pos": [0.2, 0.6]}, {"label": "The ticket booth", "reply": "'Back in 5 minutes.' It's from 2009.", "pos": [0.48, 0.35]}, {"label": "The van in bay 9", "reply": "Something beige. Something round.", "pos": [0.78, 0.6]}]}
+    ] },
+    {"id": "J9", "kind": "identify", "role": "field", "tool": "scene_photos", "title": "Which van was waiting?", "unlocks": "E41", "steps": [
+      {"type": "profile", "prompt": "A guest got stuck behind it.", "wanted": ["Beige", "Low at the back", "Wool on the seats"], "answer": 1, "options": [{"label": "Cafe bread van", "facts": ["Beige", "High at the back", "Crumbs on the seats"], "reply": "It's bread. All the way down."}, {"label": "Plum Knitwear van", "facts": ["Beige", "Low at the back", "Wool on the seats"], "reply": "The passenger seat has a sweater on."}, {"label": "Zipper Museum bus", "facts": ["Silver", "Low at the back", "Zips on the seats"], "reply": "You have to unzip it to get in."}]}
     ] }
   ],
   "chains": [
@@ -287,10 +290,10 @@
     { "id": "V2", "event": "Where was Harold Finch at 21:12?", "a": "E29", "b": "E05", "true": "b", "explains": "E30", "note": "Nigel heard scouts zipping up their tents on the roof; Harold was at the gift shop till." }
   ],
   "witness_tells": [
-    { "witness": "E29", "tell": "E30", "dig": "D15", "kind": "overheard", "note": "The zips were the scouts' tents." }
+    { "witness": "E29", "tell": "E30", "job": "J7", "kind": "overheard", "note": "The zips were the scouts' tents." }
   ],
   "verifies": {
-    "E29": {"role": "field", "tool": "witness_statements", "text": "Re-interview Nigel (Witness Statements)."},
+    "E29": {"role": "field", "tool": "witness_statements", "text": "Call Nigel (Witness Statements)."},
     "E05": {"role": "lead", "tool": "suspect_files", "text": "Ask Harold what's in the bag (Suspect Files)."},
     "E01": {"role": "intel", "tool": "access_logs", "text": "Check the gift shop till camera (Camera and Keycard Logs)."},
     "E02": {"role": "intel", "tool": "access_logs", "text": "Check the museum door log (Camera and Keycard Logs)."}
@@ -367,19 +370,19 @@
     ],
     "herrings": [
       { "witness": {"title": "Witness: Mrs. Abara, guest", "pin": {"piece": "quote", "big": "FINCH HAD IT!", "fact": "huge, round, 21:10"}, "body": "Harold Finch came past me at ten past nine carrying something huge, flat and round. Four feet across, easily. He was struggling to get it through the door.", "timestamp": "21:10"},
-        "tell": {"title": "Witness follow-up: Mrs. Abara", "pin": {"piece": "quote", "big": "IT WAS A PIZZA", "fact": "extra large, for scouts"}, "body": "There was a smell of pepperoni. And he had a cap on that said 'Big Tony's'. So perhaps that wasn't Mr. Finch. Perhaps that was dinner."},
-        "dig": {"title": "Re-interview: Mrs. Abara, guest", "prompt": "Mrs. Abara is holding a sherry. One question.", "options": [{"label": "Did it smell of anything?", "reply": "Smell? Why, yes...", "tells": true}, {"label": "Was he in a hurry?", "reply": "Thirty minutes or it's free, he said.", "retry_s": 20}, {"label": "Do you like buttons?", "reply": "I came for the sherry.", "retry_s": 20}]},
+        "tell": {"title": "Signed statement: Mrs. Abara", "pin": {"piece": "quote", "big": "IT WAS A PIZZA", "fact": "extra large, for scouts"}, "body": "There was a smell of pepperoni. And he had a cap on that said 'Big Tony's'. So perhaps that wasn't Mr. Finch. Perhaps that was dinner."},
+        "interview": {"title": "Interview: Mrs. Abara, guest", "prompt": "Mrs. Abara is holding a sherry. Three questions.", "options": [{"label": "Did it smell of anything?", "reply": "Smell? Why, yes...", "tells": true}, {"label": "Was he in a hurry?", "reply": "Thirty minutes or it's free, he said.", "retry_s": 20}, {"label": "Do you like buttons?", "reply": "I came for the sherry.", "retry_s": 20}]},
         "view": {"event": "What was Harold Finch doing at 21:10?", "note": "Mrs. Abara saw a pizza delivery for the scouts on the roof; Harold was at the gift shop till."},
         "kind": "mistaken_identity",
         "note": "The big round thing was a pizza.",
-        "verify": "Re-interview Mrs. Abara (Witness Statements)." },
+        "verify": "Call Mrs. Abara (Witness Statements)." },
       { "witness": {"title": "Witness: Ida and Ada, twins, age 7", "pin": {"piece": "quote", "big": "MAN ON THE PEDESTAL", "fact": "he had zips, 21:12"}, "body": "The zip man was standing ON the pedestal! At twelve minutes past! We both saw! He was standing very still and being very important!", "timestamp": "21:12"},
-        "tell": {"title": "Witness follow-up: Ida and Ada", "pin": {"piece": "quote", "big": "HE HAD PIGEONS ON", "fact": "it was the statue"}, "body": "He was all grey. He had a pigeon on his head and he didn't mind. Ada says he was a statue. Ida says he was a BRAVE MAN. It was a different pedestal. It was outside."},
-        "dig": {"title": "Re-interview: Ida and Ada, twins, age 7", "prompt": "The twins answer together. Pick one question.", "options": [{"label": "Did he say anything?", "reply": "NO! He was too IMPORTANT!", "retry_s": 20}, {"label": "What colour was he?", "reply": "GREY! All over! Oh.", "tells": true}, {"label": "Where is your mother?", "reply": "At the BUTTONS!", "retry_s": 20}]},
+        "tell": {"title": "Signed statement: Ida and Ada", "pin": {"piece": "quote", "big": "HE HAD PIGEONS ON", "fact": "it was the statue"}, "body": "He was all grey. He had a pigeon on his head and he didn't mind. Ada says he was a statue. Ida says he was a BRAVE MAN. It was a different pedestal. It was outside."},
+        "interview": {"title": "Interview: Ida and Ada, twins, age 7", "prompt": "The twins answer together. Pick your questions.", "options": [{"label": "Did he say anything?", "reply": "NO! He was too IMPORTANT!", "retry_s": 20}, {"label": "What colour was he?", "reply": "GREY! All over! Oh.", "tells": true}, {"label": "Where is your mother?", "reply": "At the BUTTONS!", "retry_s": 20}]},
         "view": {"event": "Where was Harold Finch at 21:12?", "note": "The twins saw the founder's statue in the garden; Harold was at the gift shop till."},
         "kind": "mistaken_identity",
         "note": "The 'zip man' was a statue.",
-        "verify": "Re-interview Ida and Ada (Witness Statements)." }
+        "verify": "Call Ida and Ada (Witness Statements)." }
     ]
   }
 }

@@ -39,12 +39,6 @@ Ventriloquist Monty Sparkle was found under a sandbag on the stage of the cruise
 - **[E03] Statement: Dr. Ingrid Holm**  
   Monty took my rabbit trick in 2009. I was over it by 2010. Mostly. In the interval I treated a passenger in the ship's hospital. It took eighteen minutes. The trombone was very far in.
   *Leads once packed: ask the Intelligence Analyst about Dr. Ingrid Holm*
-- **[E15] Interview: Gloria Vane (cracked)** · *hidden until unlocked by D1#1, interview S1*  
-  He was going to stop the SHOW! Do you know how many people come to see Duke win? They've got BADGES! I only cut a rope! Gravity did the rest! Gravity! Somebody interview gravity!
-- **[E24] Interview: Duke Fontaine (rattled)** · *hidden until unlocked by interview S2*  
-  All RIGHT. I was in the hot tub. In my jacket. Singers aren't meant to have chlorine, it's in my contract. I sang to a duck. It was the best audience I've had all week.
-- **[E25] Interview: Dr. Holm (rattled)** · *hidden until unlocked by interview S3*  
-  I won last year. By forty votes. I saw the slips, and then I heard her say 'Duke'. I said nothing. I did a very sad card trick about it. Nobody understood it.
 - **[E36] Interview: Gloria Vane, about Monty's texts** · *hidden until unlocked by D19#1*  
   Monty counted everything. Sheep. Stairs. There is no vote box, darling, and if there were, it certainly wouldn't be in a cupboard behind the curtain with a mop.
 
@@ -52,17 +46,17 @@ Ventriloquist Monty Sparkle was found under a sandbag on the stage of the cruise
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D1] Interview: Gloria Vane** (interview, Suspect Files)  
+- **[D1] Quick word: Gloria Vane** (interview, Suspect Files)  
   _Gloria is smiling. She was smiling when you came in._  
-  - How many votes did Duke get? ✔ → E15: "Two hundred and... why do you ask, darling?"  
+  - How many votes did Duke get?: "Two hundred and... why do you ask, darling?"  
   - Can you stop smiling? (locks 20s): "No. It was a very expensive smile."  
   - Who chose the ham?: "A committee. Of me."  
-- **[D2] Interview: Duke Fontaine** (interview, Suspect Files)  
+- **[D2] Quick word: Duke Fontaine** (interview, Suspect Files)  
   _Duke's hair is dripping on the table._  
   - Why is your hair wet? (locks 20s): "It's a look. It's called 'Dockside'."  
   - How do you keep winning?: "People love me. I've never met them, but the numbers are huge."  
   - Did you like Monty?: "I liked the dummy. The dummy was honest."  
-- **[D3] Interview: Dr. Ingrid Holm** (interview, Suspect Files)  
+- **[D3] Quick word: Dr. Ingrid Holm** (interview, Suspect Files)  
   _Dr. Holm asks you to pick a card._  
   - What time did he die?: "I took his temperature at twenty past ten. Half a degree down. I leave clocks to clock people."  
   - Is this your card? (locks 20s): "No. It's never the card."  
@@ -72,7 +66,7 @@ Ventriloquist Monty Sparkle was found under a sandbag on the stage of the cruise
   - Duke's slippers: "Granted. They're damp. That's all they are."  
   - Gloria's cabin safe ✔ → E16 after 30s: "Warrant granted. The books reach Intel in about 30 seconds."  
   - The rabbit's balcony: "Denied. He's a resident."  
-- **[D19] Interview: Gloria Vane, about Monty's texts** (interview, Suspect Files) · opens when Intelligence Analyst pins E06  
+- **[D19] Quick word: Gloria Vane, about Monty's texts** (interview, Suspect Files) · opens when Intelligence Analyst pins E06  
   _Gloria has turned her phone face down. And sat on it._  
   - What did Monty want to tell the Captain? ✔ → E36: "Tell him? Nothing! Monty was always counting things..."  
   - Is that real gold? (locks 20s): "It's real glitter, darling."  
@@ -244,14 +238,20 @@ Ventriloquist Monty Sparkle was found under a sandbag on the stage of the cruise
 
 - **[E12] Witness: Barnaby, stagehand** · 21:30  
   I tied sandbag 4 myself at half past nine, double knot, gave it a swing. It can't come down unless you cut it. Poor Monty. Clocks went back an hour at noon and he never put his watch back. Never did. Always early for lunch.
-  *Leads once packed: ask Barnaby one more thing (D12)*
-- **[E22] Witness follow-up: Barnaby** · *hidden until unlocked by D12#1*  
+  *Leads once packed: ask Barnaby one more thing (J6)*
+- **[E15] Interview: Gloria Vane (cracked)** · *hidden until unlocked by interview S1*  
+  He was going to stop the SHOW! Do you know how many people come to see Duke win? They've got BADGES! I only cut a rope! Gravity did the rest! Gravity! Somebody interview gravity!
+- **[E22] Signed statement: Barnaby** · *hidden until unlocked by J6*  
   I swept that ladder at twelve minutes past nine. When I went back up after, it was gold. Every rung. I've been sneezing sparkles. That jacket's a safety hazard.
+- **[E24] Interview: Duke Fontaine (rattled)** · *hidden until unlocked by interview S2*  
+  All RIGHT. I was in the hot tub. In my jacket. Singers aren't meant to have chlorine, it's in my contract. I sang to a duck. It was the best audience I've had all week.
+- **[E25] Interview: Dr. Holm (rattled)** · *hidden until unlocked by interview S3*  
+  I won last year. By forty votes. I saw the slips, and then I heard her say 'Duke'. I said nothing. I did a very sad card trick about it. Nobody understood it.
 - **[E29] Archive: last year's complaint** · *hidden until unlocked by archive*  
   Statement of the Amazing Keith, juggler, filed 19 Sep: 'I counted. Duke got nine. She read out two hundred and nine. I told Gloria. Next day I was juggling on a different ship. A cargo ship.'
 - **[E30] Witness: Mrs. Applegate, 80** · 21:44  
   I saw that doctor by the stage ladder at sixteen minutes to ten. White coat, hands in her pockets, up to no good. I said good evening and she ignored me.
-- **[E31] Witness follow-up: Mrs. Applegate** · *hidden until unlocked by D15#3*  
+- **[E31] Signed statement: Mrs. Applegate** · *hidden until unlocked by J7*  
   I went back to give her a piece of my mind. It's a bathrobe, dear. White. On a hook. I've left it a note anyway.
 - **[E32] Sealed statement: cabin 412** · 21:40 · *hidden until unlocked by visitor at the front desk*  
   I'd like my name left out of this. Dr. Holm was with me from twenty to ten until two minutes to. She never let go of the trombone. She counted down from three and pulled on two.
@@ -262,9 +262,11 @@ Ventriloquist Monty Sparkle was found under a sandbag on the stage of the cruise
 
 - **[E13] Backstage photo: the vote cupboard**  
   A cupboard behind the curtain. A shoebox of vote slips, two hundred of them saying 'DUKE' in the same gold pen. A mop. A framed photo of Gloria.
-  *Leads once packed: look closer at the photos (D13)*
-- **[E23] Enhanced: up in the ropes** · 21:44 · *hidden until unlocked by D13#2*  
-  ENHANCED. High above the curtain, between two sandbags: a gold elbow, a gold cuff and a very large pair of scissors. The prompt desk clock says 21:44.
+  *Leads once packed: go and look round the scene (J8)*
+- **[E23] Close-up: up in the ropes** · 21:44 · *hidden until unlocked by J8*  
+  High above the curtain, between two sandbags: a gold elbow, a gold cuff and a very large pair of scissors. The prompt desk clock says 21:44.
+- **[E42] ID report: the glitter** · *hidden until unlocked by J9*  
+  Gold, sheds on anything it touches, smells of hairspray. Three costumes on this ship sparkle. Barnaby's jar matches only one: Gloria Vane's jacket. The ladder was swept at 21:12.
 
 **Location Map**
 
@@ -274,33 +276,38 @@ Ventriloquist Monty Sparkle was found under a sandbag on the stage of the cruise
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D12] Re-interview: Barnaby, stagehand** (reinterview, Witness Statements)  
-  _Barnaby is holding a broom, and it's sparkling._  
-  - Why is your broom gold? ✔ → E22: "Funny you should say that..."  
-  - Are you a performer? (locks 20s): "I did a backflip in 1987. By accident."  
-  - What's in the sandbags?: "You're a detective, are you?"  
-- **[D13] Enhance: the stage during the interval** (enhance, Scene Photos)  
-  _Pick a region, then shout ENHANCE until it's clear._  
-  - Mr. Chips (locks 10s): "ENHANCE... he's looking right at you. Stop enhancing."  
-  - Up in the ropes ✔ → E23: "ENHANCE... ENHANCE... ENHANCE! That's a gold elbow!"  
-  - The piano: "ENHANCE... it's on the trapdoor. It's been there since spring."  
 - **[D14] Alibi travel check** (travel, Location Map)  
   _Pick a route. The map shows how long it takes on foot._  
   - Ship's hospital → fly loft: "9 min each way, up six decks. She was on the phone the whole time."  
   - Hot tub → fly loft: "7 min, dripping. The ladder is dry."  
   - Curtain → fly loft: "1 min, straight up the ladder."  
-- **[D15] Re-interview: Mrs. Applegate** (reinterview, Witness Statements)  
-  _Mrs. Applegate has a cardigan, a sherry and one minute._  
-  - What did the doctor say? (locks 20s): "Nothing. Very rude."  
-  - Did you see her face? (locks 20s): "I looked at the coat, dear. It was a nice coat."  
-  - Was it hanging on anything? ✔ → E31: "Well, now you mention it..."  
 - **[D18] Re-interview: Barnaby, about the rope** (reinterview, Witness Statements) · opens when Forensics Specialist pins E10  
   _Barnaby is holding the other end. He won't let go._  
   - Do you carry a knife? (locks 20s): "I carry a spoon. It's for the yoghurt."  
   - How many knots do you know? (locks 20s): "Two. Double, and worse."  
   - What on this stage could cut that? ✔ → E35: "Only the big ones. Hang on..."  
 
-## Interrogation Room (Lead interviews 1 of 3 suspects; observer behind the glass sees the tells)
+- **[J6] Interview: Barnaby, stagehand** (witness, Witness Statements) → E22 (Signed statement: Barnaby)  
+  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Ask: What's the best act? ("The interval.") / **Who goes up that ladder?** ✔ ("Me, and anyone with a master card.") / Do you like the sea? ("It never keeps still.")  
+  - Ask: How many sandbags are there? ("Eight. I named them. I miss Four.") / Is the ship always this quiet? ("That's the engine. It's sulking.") / **Was anything out of place?** ✔ ("Glitter. On my clean ladder. Gold glitter.")  
+  - Ask: **Why is your broom gold?** ✔ ("Funny you should say that...") / Are you a performer? ("I did a backflip in 1987. By accident.") / What's in the sandbags? ("You're a detective, are you?")  
+
+- **[J7] Interview: Mrs. Applegate** (witness, Witness Statements) → E31 (Signed statement: Mrs. Applegate)  
+  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Ask: Did you enjoy the show? ("I clapped. I thought it was the end.") / Which cabin are you in? ("The one that moves.") / **How good was your view?** ✔ ("So-so. It's dim back there.")  
+  - Ask: **Did she speak to you?** ✔ ("Not a word. I thought that was odd.") / Did you try the ham? ("The ham is why I was backstage.") / Do you like magic? ("I've been sawn in half. It's fine.")  
+  - Ask: **Was it hanging on anything?** ✔ ("Well, now you mention it...") / What did the doctor say? ("Nothing. Very rude.") / Did you see her face? ("I looked at the coat, dear. It was a nice coat.")  
+
+- **[J8] Scene visit: the Barnacle Theatre** (scene, Scene Photos) → E23 (Close-up: up in the ropes)  
+  - Backstage The prop skull ("It's plastic. It's also the understudy.") / **Cleat number 4** ✔ ("Empty. The rope end is far too neat.") / The fire curtain ("It has been painted to look like a curtain.")  
+  - Prop table A top hat ("There's a rabbit. It wants a lawyer.") / The ham ("It's evidence. Stop eating it.") / **The ribbon scissors** ✔ ("Back on the wrong hook. With fluff on.")  
+  - Stage, interval Mr. Chips ("He's looking right at you. Stop looking.") / **Up in the ropes** ✔ ("That's a gold elbow!") / The piano ("It's on the trapdoor. Since spring.")  
+
+- **[J9] Whose glitter is it?** (identify, Scene Photos) → E42 (ID report: the glitter)  
+  - Barnaby kept some in a jar. The magic cape ("Sewn on by a surgeon. It's going nowhere.") / The singer's slippers ("They squelch. They don't sparkle.") / **The host's jacket** ✔ ("It's still shedding. It never stops.")  
+
+## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)
 
 Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on another question only bad cop adds 1. Stress 7+ = lawyer, interview over. Stress 4-6 after round 3 = crack.
 
@@ -372,15 +379,15 @@ Gloria Vane had been fixing the talent show for years and taking bets on it. Mon
 **Same Event, Two Views (host only; strung together they flag ?!)**
 
 - **V1: Where was Duke during the interval?** E02 (Statement: Duke Fontaine, Lead Investigator) vs E05 (Deck 9 hot tub camera, Intelligence Analyst): **E05 is right**, explained by E24 (Interview: Duke Fontaine (rattled)). Duke says he was in his cabin; the hot tub camera has him in the bubbles from 21:34. His interview admits it.
-- **V2: Where was Dr. Holm at 21:44?** E30 (Witness: Mrs. Applegate, 80, Field Investigator) vs E07 (Ship's hospital call log, Intelligence Analyst): **E07 is right**, explained by E31 (Witness follow-up: Mrs. Applegate). Mrs. Applegate saw a bathrobe on a hook; Dr. Holm was on a call in the ship's hospital until 21:58.
+- **V2: Where was Dr. Holm at 21:44?** E30 (Witness: Mrs. Applegate, 80, Field Investigator) vs E07 (Ship's hospital call log, Intelligence Analyst): **E07 is right**, explained by E31 (Signed statement: Mrs. Applegate). Mrs. Applegate saw a bathrobe on a hook; Dr. Holm was on a call in the ship's hospital until 21:58.
 
 **Unreliable witnesses**
 
-- E30 (Witness: Mrs. Applegate, 80): tell E31 via D15 (mistaken_identity). The 'doctor' was a bathrobe on a hook.
+- E30 (Witness: Mrs. Applegate, 80): tell E31 via J7 (mistaken_identity). The 'doctor' was a bathrobe on a hook.
 
 **Doubtful mark → verification lead**
 
-- E30 (Witness: Mrs. Applegate, 80) → Field Investigator: Re-interview Mrs. Applegate (Witness Statements).
+- E30 (Witness: Mrs. Applegate, 80) → Field Investigator: Call Mrs. Applegate (Witness Statements).
 - E07 (Ship's hospital call log) → Intelligence Analyst: Ring cabin 412 (Phone and Email Logs).
 - E02 (Statement: Duke Fontaine) → Intelligence Analyst: Check the cameras for the interval (Camera and Keycard Logs).
 - E05 (Deck 9 hot tub camera) → Lead Investigator: Ask Duke why his hair is wet (Suspect Files).
@@ -404,7 +411,7 @@ Gloria Vane had been fixing the talent show for years and taking bets on it. Mon
 - Field Investigator pins E12 (Witness: Barnaby, stagehand) → Forensics Specialist gets D16 (Time of death: Monty's last interval) → E33 · reconstruct, waiting card: "The time of death"
 - Lead Investigator pins E01 (Statement: Gloria Vane) → Intelligence Analyst gets D17 (Cross-reference: the host's microphone) → E34 · alibi, waiting card: "Two records to compare"
 - Forensics Specialist pins E10 (Sandbag 4 and its rope end) → Field Investigator gets D18 (Re-interview: Barnaby, about the rope) → E35 · weapon, waiting card: "One more witness question"
-- Intelligence Analyst pins E06 (Texts: Monty and Gloria) → Lead Investigator gets D19 (Interview: Gloria Vane, about Monty's texts) → E36 · motive, waiting card: "One more question for a suspect"
+- Intelligence Analyst pins E06 (Texts: Monty and Gloria) → Lead Investigator gets D19 (Quick word: Gloria Vane, about Monty's texts) → E36 · motive, waiting card: "One more question for a suspect"
 
 **Every replay is dealt again** (P20-03): locker code, Archive box, CCTV decoys, suspect order and minigame options, plus:
 

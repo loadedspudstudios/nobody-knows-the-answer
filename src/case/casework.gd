@@ -3,6 +3,8 @@ extends Node
 ## Phase 25: the longer jobs that only two departments can do. Forensics takes a sealed bag from the lab tray through the
 ## UV lamp, the camera and the print database (P25-01..03) and compares lab samples (P25-04). Intel traces money
 ## (P25-05), pulls a still off a security tape (P25-06) and searches the other databases (P25-07).
+## P26: Field rings witnesses (P26-02), looks round the scenes (P26-05) and works out who or what fits a description
+## (P26-06), all from their own desk.
 ##
 ## A job is a short row of steps from the case file (`jobs`, see docs/CASES_README.md). Every step is one thing to do
 ## with at most 3 choices; the last one earns the job's item, which then goes through packing and the board as usual.
@@ -13,7 +15,15 @@ extends Node
 signal jobs_changed(id: String)
 signal exam_opened(id: String)
 
-const KINDS: Array[String] = ["exam", "compare", "finance", "cctv", "search"]
+const KINDS: Array[String] = ["exam", "compare", "finance", "cctv", "search", "witness", "scene", "identify"]
+## P26-02: how you talk to a witness. Friendly gets them talking but never quite sure, aggressive gets it out of them
+## in two questions if both are good ones.
+const APPROACHES: Array[String] = ["Friendly", "Professional", "Aggressive"]
+const FRIENDLY: int = 0
+const AGGRESSIVE: int = 2
+const SURE: String = "SURE"
+const HALF_SURE: String = "HALF SURE"
+const NOT_SIGNING: String = "They won't sign that. Ring them again."
 const WRONG_LOCK_S: float = 10.0
 const RETAKE_S: float = 2.0
 const CLEAN_SHOT: float = 0.24  # how far off centre a photo may be, as a share of half the picture's height
@@ -82,9 +92,12 @@ func host_begin(case_data: Dictionary) -> void:
 	views_sent = []
 	for j: Dictionary in case_data.get("jobs", []):
 		_jobs[j["id"]] = j
-		_st[j["id"]] = {"step": 0, "lock_ms": 0, "used": [], "trail": [], "last": "", "good": true, "done": false, "shot": 0.0, "blurry": false}
+		_st[j["id"]] = {"step": 0, "lock_ms": 0, "used": [], "trail": [], "last": "", "good": true, "done": false, "shot": 0.0, "blurry": false,
+			"approach": -1, "hits": 0, "log": [], "conf": ""}
 		if j["kind"] == "cctv":
 			_give_frame(j, case_data)
+		elif j["kind"] == "scene" or j["kind"] == "identify":
+			_give_marks(j, case_data)
 	_c_clear.rpc()
 	for id: String in _jobs:
 		_push(id)
@@ -98,6 +111,22 @@ func _give_frame(j: Dictionary, case_data: Dictionary) -> void:
 				if s["type"] == "still":
 					var t := _tape(s, case_data)
 					(e["pin"] as Dictionary)["frame"] = {"feed": t["feed"], "cast": t["cast"], "at": Cctv.minutes(e["timestamp"])}
+
+
+## P26-05, P26-06: the report says what else was found on the way, and the thing that mattered gets a ring round it.
+func _give_marks(j: Dictionary, case_data: Dictionary) -> void:
+	for e: Dictionary in case_data["evidence"]:
+		if e["id"] != j["unlocks"]:
+			continue
+		var pin: Dictionary = e["pin"]
+		if j["kind"] == "identify":
+			pin["ticks"] = (j["steps"][0]["wanted"] as Array).duplicate()
+			continue
+		pin["ring"] = true
+		var also: PackedStringArray = []
+		for s: Dictionary in (j["steps"] as Array).slice(0, -1):
+			also.append("%s: %s." % [s["place"], str(s["options"][int(s["answer"])]["label"]).to_lower()])
+		e["body"] = "%s\nAlso on site. %s" % [e["body"], " ".join(also)]
 
 
 func host_end() -> void:
@@ -139,6 +168,19 @@ func host_step(peer: int, id: String, step: int, payload: Variant) -> void:
 			_photo(peer, j, st, float(payload))
 		"still":
 			_still(j, st, s, float(payload))
+		"approach":
+			var how := int(payload)
+			if how < 0 or how >= APPROACHES.size():
+				return
+			st["approach"] = how
+			st["trail"].append(APPROACHES[how])
+			st["log"].append({"who": "THEM", "text": str(s["say"][how])})
+			_advance(j, st, str(s["say"][how]))
+		"ask":
+			var q := int(payload)
+			if q < 0 or q >= (s["options"] as Array).size():
+				return
+			_ask(j, st, s, q)
 		_:
 			var i := int(payload)
 			if i < 0 or i >= (s["options"] as Array).size() or i in (st["used"] as Array):
@@ -202,6 +244,36 @@ func _still(j: Dictionary, st: Dictionary, s: Dictionary, at: float) -> void:
 		_wrong(j, st, str(s["miss"]), RETAKE_S)
 
 
+## P26-02: every question gets an answer. Only at the end do you find out whether they'll put their name to it: the last
+## question is the one that matters, and how many of the others were any use decides how sure they are.
+func _ask(j: Dictionary, st: Dictionary, s: Dictionary, q: int) -> void:
+	var o: Dictionary = s["options"][q]
+	var how := int(st["approach"])
+	var useful := q == int(s["answer"])
+	var says := str(o["replies"][how]) if o.has("replies") else str(o["reply"])
+	st["hits"] = int(st["hits"]) + (1 if useful else 0)
+	st["log"].append({"who": "YOU", "text": str(o["label"])})
+	st["log"].append({"who": "THEM", "text": says})
+	if int(st["step"]) < (j["steps"] as Array).size() - 1:
+		if how == AGGRESSIVE:
+			st["step"] = int(st["step"]) + 1  # shouted at, they give you one more question, not two
+		_advance(j, st, says)
+		return
+	var hits := int(st["hits"])
+	var all := 2 if how == AGGRESSIVE else 3
+	if useful and (how == FRIENDLY or hits >= 2):
+		st["conf"] = SURE if hits == all and how != FRIENDLY else HALF_SURE
+		_inv().host_signed(str(j["unlocks"]), str(st["conf"]))
+		_advance(j, st, says)
+		return
+	for k: String in ["step", "hits"]:
+		st[k] = 0
+	st["approach"] = -1
+	st["trail"] = []
+	st["log"] = []
+	_wrong(j, st, NOT_SIGNING, WRONG_LOCK_S)
+
+
 # --- host: the lab tray --------------------------------------------------------------------
 
 func host_exam_id() -> String:
@@ -226,6 +298,11 @@ func _view(j: Dictionary) -> Dictionary:
 		"step": st["step"], "steps": (j["steps"] as Array).size(), "done": st["done"], "trail": (st["trail"] as Array).duplicate(),
 		"last": st["last"], "good": st["good"], "lock_s": maxf(0.0, (int(st["lock_ms"]) - Time.get_ticks_msec()) / 1000.0), "now": {},
 	}
+	if j["kind"] == "witness":
+		v["log"] = (st["log"] as Array).duplicate(true)
+		v["conf"] = st["conf"]
+		var short := int(st["approach"]) == AGGRESSIVE
+		v["asks"] = [maxi(1, int(st["step"]) - (1 if short and int(st["step"]) > 1 else 0)), 2 if short else 3]
 	if st["done"]:
 		v["eid"] = j["unlocks"]
 		return v
@@ -239,7 +316,7 @@ func _sanitize(j: Dictionary, st: Dictionary) -> Dictionary:
 	if s.has("options"):
 		out["options"] = (s["options"] as Array).map(func(o: Dictionary) -> Dictionary:
 			var po := {"label": o["label"]}
-			for k: String in ["sub", "icon", "at", "look"]:
+			for k: String in ["sub", "icon", "at", "look", "pos", "facts"]:
 				if o.has(k):
 					po[k] = o[k]
 			return po)
@@ -256,6 +333,13 @@ func _sanitize(j: Dictionary, st: Dictionary) -> Dictionary:
 				if x["type"] == "still":
 					out.merge(_tape(x, _director()._current))
 			out["shot"] = st["shot"]
+		"approach":
+			out["options"] = APPROACHES.map(func(a: String) -> Dictionary: return {"label": a})
+		"spot":
+			out["place"] = s["place"]
+			out["scene"] = s["scene"]
+		"profile":
+			out["wanted"] = s["wanted"]
 	return out
 
 
@@ -321,7 +405,7 @@ func host_restore(s: Dictionary, _to_peer: Dictionary) -> void:
 		var was: Dictionary = s["jobs"][id]
 		was["lock_ms"] = Time.get_ticks_msec() + int(was["lock_ms"])
 		was["used"] = (was["used"] as Array).map(func(i: float) -> int: return int(i))
-		_st[id] = was
+		_st[id] = was.merged(_st[id])  # a save from before Phase 26 knows nothing about witnesses
 		_push(id)
 
 

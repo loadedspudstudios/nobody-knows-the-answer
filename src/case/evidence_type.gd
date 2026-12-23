@@ -19,14 +19,18 @@ const TIMELINE: String = "timeline"
 const PROFILE: String = "profile"
 const THEORY: String = "theory"
 const RECORD: String = "record"
+const IDENT: String = "ident"  # P26-06: who or what fits a description
+const CLASH: String = "clash"  # P26-08: the Lead's cards
+const CHANCE: String = "chance"
 
 const NAMES: Dictionary = {
 	PHOTO: "PHOTO", STILL: "CCTV STILL", SAMPLE: "PHYSICAL ITEM", PRINT: "FINGERPRINT", LAB: "LAB REPORT", STATEMENT: "STATEMENT",
 	TRANSCRIPT: "TRANSCRIPT", BANK: "FINANCIAL RECORD", PHONE: "PHONE RECORD", LOG: "ACCESS LOG", MESSAGE: "MESSAGE", MAP: "MAP",
 	TIMELINE: "TIMELINE", PROFILE: "SUSPECT", THEORY: "THEORY", RECORD: "RECORD",
+	IDENT: "ID REPORT", CLASH: "CONTRADICTION", CHANCE: "OPPORTUNITY",
 }
 ## Pieces that look different on the board from what the case file's `pin.piece` says.
-const PIECE: Dictionary = {STILL: "still", LAB: "lab", BANK: "bank", PHONE: "phone", TIMELINE: "strip"}
+const PIECE: Dictionary = {STILL: "still", LAB: "lab", BANK: "bank", PHONE: "phone", TIMELINE: "strip", IDENT: "ident", CLASH: "clash", CHANCE: "chance"}
 
 ## What has been done to it so far (P24-01). Frozen when it is packed.
 const INCONCLUSIVE: String = "INCONCLUSIVE"
@@ -37,6 +41,11 @@ const CROSS_CHECKED: String = "CROSS-CHECKED"
 const ON_RECORD: String = "ON RECORD"
 const NOT_CHECKED: String = "NOT CHECKED"
 const ON_FILE: String = "ON FILE"
+const ALL_FIT: String = "3 OF 3 FIT"
+## P26-04: somebody has been asked whether it's true.
+const CHECKING: String = "BEING CHECKED"
+const CHECKED: String = "CHECKED"
+const NO_CHECK: String = "COULDN'T CHECK"
 
 ## The department colours, as on the desks.
 const DEPT_COLOR: Dictionary = {Roles.LEAD: "mustard", Roles.FORENSIC: "mint", Roles.INTEL: "blue", Roles.FIELD: "coral"}
@@ -79,7 +88,8 @@ static func of_sheet(d: Dictionary) -> String:
 
 
 ## What the label says has been done to it. `compared`: {suspect index: did it match}, `matched`: that suspect's name.
-static func state_of(e: Dictionary, compared: Dictionary, matched: String) -> String:
+## `sure`: how sure a witness was when they signed (P26-02), `check`: what came of checking it (P26-04).
+static func state_of(e: Dictionary, compared: Dictionary, matched: String, sure: String = "", check: String = "") -> String:
 	if e.get("inconclusive", false):
 		return INCONCLUSIVE
 	match of(e):
@@ -90,7 +100,11 @@ static func state_of(e: Dictionary, compared: Dictionary, matched: String) -> St
 		TIMELINE:
 			return CROSS_CHECKED
 		STATEMENT:
-			return ON_RECORD if e.get("hidden", false) else NOT_CHECKED
+			if check == "":
+				check = ON_RECORD if e.get("hidden", false) and sure == "" else NOT_CHECKED
+			return "%s · %s" % [sure, check] if sure != "" else check
+		IDENT:
+			return ALL_FIT
 	return CROSS_CHECKED if e.get("chain", false) else ON_FILE
 
 

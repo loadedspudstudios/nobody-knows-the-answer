@@ -51,7 +51,7 @@ func refresh() -> void:
 		if not l.my_slips.is_empty():
 			lines.append(["📨 REQUEST SLIPS (%d)" % l.my_slips.size(), 18, Color(0.6, 0.15, 0.1)])
 			for s: Dictionary in l.my_slips:
-				lines.append(["%s asks: %s (%s)" % [s["from"], Leads.KINDS[int(s["kind"])], s["subject"]], 15, Color(0.2, 0.2, 0.3)])
+				lines.append(["%s asks: %s (%s)" % [s["from"], Leads.kind_text(int(s["kind"])), s["subject"]], 15, Color(0.2, 0.2, 0.3)])
 		if not l.my_leads.is_empty():
 			lines.append(["🔎 LEADS (%d/%d)" % [l.my_leads.size(), Leads.MAX_LEADS], 18, UiKit.INK])
 			for ld: Dictionary in l.my_leads:

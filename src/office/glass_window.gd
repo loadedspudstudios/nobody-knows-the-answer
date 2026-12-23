@@ -2,7 +2,7 @@ class_name GlassWindow
 extends StaticBody3D
 ## P10-01/P10-04: the one-way window between the office and Interrogation Room B.
 ## Room side: a mirror. Office side: dark tinted glass you can watch the interview through.
-## A teammate at the glass (Interrogation.at_glass) can tap it to warn the Lead; only the Lead hears it.
+## A teammate at the glass (Interrogation.at_glass) can tap it to warn whoever is asking; only they hear it.
 
 const W: float = Interrogation.GLASS_W
 const HGT: float = Interrogation.GLASS_Y1 - Interrogation.GLASS_Y0
@@ -66,7 +66,7 @@ func _iv() -> Interrogation:
 func get_prompt(_player: Player) -> String:
 	var iv := _iv()
 	if iv and not iv.observer_view.is_empty():
-		return "[E] Tap the glass (warn the Lead)"
+		return "[E] Tap the glass (warn the interviewer)"
 	return "One-way mirror. You can see in. They can't see out."
 
 

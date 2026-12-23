@@ -1,6 +1,6 @@
 class_name InterviewTable
 extends StaticBody3D
-## P10-03: the interview table in Interrogation Room B. During a case that opens the room, the Lead uses it to
+## P10-03: the interview table in Interrogation Room B. During a case that opens the room, Field uses it to
 ## call in a suspect (Interrogation.host_open). Everyone else gets a joke.
 
 const LINES: PackedStringArray = [
@@ -25,11 +25,11 @@ func get_prompt(_player: Player) -> String:
 	var iv := _iv()
 	var d := _director()
 	if Session.state == Session.State.INVESTIGATION and d and iv:
-		if not (Roles.LEAD in d.my_roles()) or d.is_ghost(multiplayer.get_unique_id()):
-			return "Interview table (the Lead runs interviews)"
-		if iv.lead_view.is_empty():
+		if not (Roles.FIELD in d.my_roles()) or d.is_ghost(multiplayer.get_unique_id()):
+			return "Interview table (Field runs interviews)"
+		if iv.talk_view.is_empty():
 			return "[E] Call in a suspect"
-		return "[E] Back to the interview" if iv.lead_view.get("phase", "") != "done" else "[E] Review the interview"
+		return "[E] Back to the interview" if iv.talk_view.get("phase", "") != "done" else "[E] Review the interview"
 	return "[E] Inspect interview table"
 
 
