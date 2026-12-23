@@ -41,7 +41,7 @@ func _ready() -> void:
 	_state.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_hint = _make_label(root, 18, Control.PRESET_BOTTOM_LEFT)
 	UiKit.place(_hint, Vector2(0, 1), Vector2(16, -36), Vector2(1200, 24))
-	_hint.text = "E interact · LMB throw · Q place/drop · Tab ping · C quick call · Enter chat · M mute · Esc menu and all keys"
+	_hint.text = "E interact · LMB throw · Q place/drop · Tab ping · C quick call · B emote · Enter chat · M mute · Esc menu and all keys"
 	_hint.modulate = Color(1, 1, 1, 0.7)
 
 	_status = _make_label(root, 22, Control.PRESET_CENTER_TOP)

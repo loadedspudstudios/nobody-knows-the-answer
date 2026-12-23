@@ -9,7 +9,7 @@ const WIDTH: float = 640.0
 const LABEL_W: float = 210.0
 const KEY_HELP: Array[Array] = [
 	["Move / run", "WASD / Shift"], ["Use, sit, pick up", "E"], ["Put down / throw", "Q / left click"], ["Read what you're holding", "Right click"],
-	["Ping", "Tab"], ["Quick call", "Hold C"], ["Chat", "Enter"], ["Talk (hold or toggle) / mute", "V / M"], ["Notebook (in a case)", "N"], ["Case file (in a case)", "G"], ["Menu", "Esc"],
+	["Ping", "Tab"], ["Quick call", "Hold C"], ["Emote / high five", "Hold B / tap B at them"], ["Chat", "Enter"], ["Talk (hold or toggle) / mute", "V / M"], ["Notebook (in a case)", "N"], ["Case file (in a case)", "G"], ["Menu", "Esc"],
 ]
 
 var _tab: int = 0
@@ -66,7 +66,7 @@ func show_tab(i: int) -> void:
 			_slider("Music", "music", 0.0, 1.0)
 			_slider("Sounds", "sfx", 0.0, 1.0)
 			_slider("Voices", "voice", 0.0, 1.0)
-			_check("Show the words friends write in their comic intro", "custom_text")
+			_check("Show the words friends write (intros and stickers)", "custom_text")
 			_note("One friend too loud? Turn just them down in the Esc menu.")
 		1:
 			_voice_tab()

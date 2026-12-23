@@ -125,8 +125,17 @@ func _state() -> Dictionary:
 		"options": inv.accusation_options.size(), "paper": inv.paper.duplicate(), "board": board.state_hash(), "items": board.items.size(),
 		"compares": inv.compares.duplicate(true), "labs": inv.labs.keys(), "paused": d.clock_paused, "clock": d.clock_left,
 		"sheets": get_tree().get_nodes_in_group("sheets").filter(func(n: Node) -> bool: return not n.is_queued_for_deletion()).size(),
+		"file": AgentFile.of(multiplayer.get_unique_id()), "desk": _my_desk(),  # P28
 		"wait": d.wait_note, "cases": d._cases.size() + d._current.size(), "pid_leak": JSON.stringify([Net.players, Net.away]).contains("pid"),
 	}
+
+
+func _my_desk() -> Array:
+	var items := _node("DeskItems") as DeskItems
+	var me := multiplayer.get_unique_id()
+	var kinds := items.toys.filter(func(t: DeskToy) -> bool: return t.owner_id == me and not t.parked).map(func(t: DeskToy) -> int: return t.kind)
+	kinds.sort()
+	return [items.seats.find_key(me), kinds]
 
 
 @rpc("authority", "reliable")
@@ -253,7 +262,7 @@ func _same(a: Dictionary, b: Dictionary, keys: Array) -> String:
 	return ""
 
 
-const KEPT: Array = ["roles", "ghost", "evidence", "bodies", "digs", "dig_state", "leads", "slips", "options", "paper", "board", "items", "compares", "labs", "sheets"]
+const KEPT: Array = ["roles", "ghost", "evidence", "bodies", "digs", "dig_state", "leads", "slips", "options", "paper", "board", "items", "compares", "labs", "sheets", "file", "desk"]
 
 
 func _reconnect() -> void:

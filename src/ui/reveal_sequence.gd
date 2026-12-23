@@ -178,18 +178,11 @@ func _build_agent(p: Dictionary) -> void:
 	UiKit.outlined(str(p["rank"]).to_upper(), 28, text)
 	var name_label := _yellow(str(p["name"]).to_upper(), 84, text)
 	name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_banner(ComicIntro.words(p, _hush(int(p["peer"]))), text)
+	_banner(ComicIntro.words(p, AgentFile.hushed(int(p["peer"]))), text)
 	UiKit.outlined("ASSIGNED: %s" % p["role"], 28, text)
 	_punch(panel)
 	_punch(name_label, 0.12)
 	ComicIntro.sound(get_tree(), int(p.get("sound", 0)), int(p["number"]))
-
-
-## P31-08: the words a friend wrote are not shown if you switched that off, or muted them.
-func _hush(peer: int) -> bool:
-	if peer == multiplayer.get_unique_id():
-		return false
-	return not Settings.value("custom_text") or Settings.person_muted(str(Net.players.get(peer, {}).get("tag", "")))
 
 
 ## The floor, meeting whoever tripped.

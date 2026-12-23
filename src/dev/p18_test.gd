@@ -425,7 +425,7 @@ func _report(r: Dictionary) -> void:
 ## Called once a case is being investigated.
 func during_case() -> Dictionary:
 	var out := {}
-	var toys: Array = get_tree().get_nodes_in_group("props").filter(func(n: Node) -> bool: return n is BreakProp)
+	var toys: Array = get_tree().get_nodes_in_group("props").filter(func(n: Node) -> bool: return n is BreakProp and not n is DeskToy)
 	out["p18_toys_away_in_case"] = toys.size() == 24 and toys.all(func(t: BreakProp) -> bool: return t.parked and t.holder_id == 0)
 	out["p18_no_selfies_in_case"] = (_hub().game("copier") as CopierGame).copies().is_empty()
 	var before := _hub().scores.duplicate(true)

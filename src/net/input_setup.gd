@@ -21,6 +21,7 @@ const KEYS: Dictionary = {
 	"push_to_talk": [KEY_V],
 	"voice_mute": [KEY_M],
 	"quick_call": [KEY_C],  # P17-05: hold for the wheel
+	"emote": [KEY_B],  # P28-03: hold for the emote wheel, tap at a teammate for a high five
 	"chat": [KEY_ENTER, KEY_KP_ENTER],  # P17-06
 	"pause_clock": [KEY_P],  # P16-03: host only, while someone is reconnecting
 }

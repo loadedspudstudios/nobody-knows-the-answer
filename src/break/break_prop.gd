@@ -36,7 +36,11 @@ var _fresh: bool = true  # just came out of its box: show it where it is now, do
 
 
 static func build(prop_name: String, label: String, shape: Shape3D, models: Array[Node3D], mass_kg: float) -> BreakProp:
-	var p := BreakProp.new()
+	return dress(BreakProp.new(), prop_name, label, shape, models, mass_kg)
+
+
+## The same for a subclass's own new node.
+static func dress(p: BreakProp, prop_name: String, label: String, shape: Shape3D, models: Array[Node3D], mass_kg: float) -> BreakProp:
 	var visual := Node3D.new()
 	for m: Node3D in models:
 		visual.add_child(m)

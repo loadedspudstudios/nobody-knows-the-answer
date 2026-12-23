@@ -1,11 +1,10 @@
 extends CanvasLayer
-## Phase 2 screens on top of the office: folder, vote banner, wardrobe, mugshot reveal,
+## Phase 2 screens on top of the office: folder, vote (P28-07: stickers on a floating folder), wardrobe, mugshot reveal,
 ## briefing side panel with role-swap window, investigation timer (stub), results newspaper, toasts.
 
 var _root: Control
 var _toast: Label
-var _banner: PanelContainer
-var _banner_text: Label
+var _vote: VoteFolder  # P28-07
 var _timer: Label
 var _folder: CaseFile  # P29-02: the folder in the lobby, and the open case file during a case (G)
 var _briefing: CaseFile  # the same file, held at the side while everybody still walks around
@@ -49,14 +48,10 @@ func _ready() -> void:
 	UiKit.place(_timer, Vector2(0.5, 0), Vector2(-400, 44), Vector2(800, 80))
 	_timer.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
-	_banner = UiKit.panel()
-	_banner.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
-	_banner.position = Vector2(-330, 90)
-	_banner.custom_minimum_size = Vector2(660, 0)
-	_banner.visible = false
-	_root.add_child(_banner)
-	_banner_text = UiKit.label("", 20, UiKit.INK, _banner)
-	_banner_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_vote = VoteFolder.new()
+	_vote.visible = false
+	_root.add_child(_vote)
+	UiKit.fit(_vote, VoteFolder.DESIGN, 0.44, Vector2(0.5, 0.17))
 
 	# P29-03: a computer fills the view, so FINAL ANSWER? sits above it (toasts turn into desktop balloons).
 	var over := CanvasLayer.new()
@@ -295,7 +290,7 @@ func _on_vote_started(info: Dictionary) -> void:
 	_records.close()
 	_timer_end_ms = Time.get_ticks_msec() + int(float(info["seconds"]) * 1000)
 	_timer_title = "VOTE"
-	_banner.visible = true
+	_vote.open(info)
 
 
 func _on_vote_updated(votes: Dictionary) -> void:
@@ -305,20 +300,12 @@ func _on_vote_updated(votes: Dictionary) -> void:
 		if votes[id] != null and _last_votes.get(id) == null:
 			Sfx.play_ui(get_tree(), "vote_yes" if votes[id] == true else "vote_no", -6.0)
 	_last_votes = votes.duplicate()
-	var s: Dictionary = _vote_info["summary"]
-	var marks: PackedStringArray = []
-	for id: int in votes:
-		var v: Variant = votes[id]
-		marks.append("%s %s" % [Net.display_name(id), "✔" if v == true else ("✘" if v == false else "…")])
-	var mine: Variant = votes.get(multiplayer.get_unique_id(), true)
-	_banner_text.text = "%s proposes Case #%s: %s %s\n%s\n%s" % [
-		_vote_info["proposer_name"], s["number"], s["title"], CaseLibrary.stars(int(s["difficulty"])),
-		"   ".join(marks), "[Y] Take the case     [N] Not today" if mine == null else "Waiting for the others…"]
+	_vote.show_votes(votes)
 
 
 func _on_vote_ended(text: String) -> void:
 	_vote_info = {}
-	_banner.visible = false
+	_vote.put_down()
 	_timer_end_ms = 0
 	show_toast(text)
 

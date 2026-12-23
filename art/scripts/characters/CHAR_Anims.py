@@ -14,6 +14,10 @@ It rebuilds CHAR_Base (same mesh and cosmetics) and adds these actions, all loop
   Intro_Tip   1.5 s  comic intro (P31-07): strolls in, tips the hat, nods. Plays once, then a pose follows
   Intro_Trip  1.5 s  comic intro: runs in, trips, lies there, pops up as if nothing happened. Once
   Intro_Wind  1.5 s  comic intro: turns slowly into the wind, chin up, fists on hips. Once
+  Emote_*            P28-04: the nine emotes of src/player/emotes.gd, played once over whatever the body is doing.
+                     Seated, only chest, head and arms are used. With something in the right hand, the left arm does the
+                     right arm's part (mirrored in Godot), so act one-armed emotes with the RIGHT arm.
+  Emote_Five / _Slap / _Hanging   the high five: hand up (loops), the slap, and nobody slapping it
 
 Angles are rotations about each bone's local X axis (positive = forward for legs and arms on this rig),
 which is the same convention the Godot fallback in player.gd uses, so either can stand in for the other.
@@ -152,11 +156,99 @@ def build_actions(rig):
         "forearm.L": [(0.0, 0.0), (0.42, 0.0), (0.62, (0, 0, 1.5)), (1.0, (0, 0, 1.5))], "forearm.R": [(0.0, 0.0), (0.42, 0.0), (0.62, (0, 0, -1.5)), (1.0, (0, 0, -1.5))],
         "thigh.L": [(0.0, 0.0), (0.45, 0.0), (0.62, (0, 0, -0.14)), (1.0, (0, 0, -0.14))], "thigh.R": [(0.0, 0.0), (0.45, 0.0), (0.62, (0, 0, 0.14)), (1.0, (0, 0, 0.14))],
     }))
+    acts += emotes(rig)
     # Leave the rig in rest pose with no active action so the exported bind pose is clean.
     rig.animation_data.action = None
     for pb in rig.pose.bones:
         pb.rotation_quaternion = Quaternion()
         pb.location = Vector()
+    return acts
+
+
+def emotes(rig):
+    """P28-04. Out to the side is +z for the right arm and -z for the left; forearm -x bends the elbow.
+    A limb bent past 90 degrees swings sideways with y instead (+y is out for the right arm)."""
+    both = lambda bone, ks: {bone + ".R": ks, bone + ".L": [(t, a if isinstance(a, (int, float)) else (a[0], -a[1], -a[2])) for t, a in ks]}
+    acts = []
+    acts.append(_clip(rig, "Emote_Wave", 1.9, {
+        "upper_arm.R": _hold((-1.85, 0.62, 0)),
+        "forearm.R": [(i / 8, (-1.05, 0.62 if i % 2 else -0.22, 0)) for i in range(9)],
+        "head": _hold((-0.05, 0, 0.12)), "chest": _hold((0, 0, 0.05)),
+    }))
+    shut, wide = (-0.50, 0, -0.62), (-0.50, 0, 0.05)
+    claps = [(0.0, wide), (0.14, wide), (0.19, shut), (0.26, shut), (0.42, wide), (0.47, shut), (0.54, shut), (0.70, wide), (0.75, shut), (0.88, shut), (1.0, wide)]
+    acts.append(_clip(rig, "Emote_Clap", 2.8, {
+        **both("upper_arm", [(t, (-1.12, -0.26 if a is shut else 0.0, 0)) for t, a in claps]),
+        **both("forearm", claps),
+        "head": [(0.0, (0.05, 0, 0.0)), (0.19, (0.16, 0, 0.08)), (0.40, (0.0, 0, 0.08)), (0.47, (0.16, 0, 0.08)), (0.68, (0, 0, 0.08)), (0.75, (0.18, 0, 0.1)), (1.0, 0.05)],
+    }))
+    acts.append(_clip(rig, "Emote_Facepalm", 2.4, {
+        "upper_arm.R": [(0.0, (-0.6, 0, 0.3)), (0.14, (-1.40, -0.30, 0)), (1.0, (-1.40, -0.30, 0))],
+        "forearm.R": [(0.0, -0.6), (0.14, (-1.62, -0.62, 0)), (1.0, (-1.62, -0.62, 0))],
+        "head": [(0.0, 0.0), (0.14, 0.12), (0.24, 0.24), (0.38, (0.24, 0.16, 0)), (0.52, (0.24, -0.16, 0)), (0.66, (0.24, 0.16, 0)), (0.80, (0.24, -0.10, 0)), (1.0, 0.2)],
+        "chest": [(0.0, 0.0), (0.24, 0.10), (1.0, 0.08)],
+    }))
+    kick = lambda rest, up: [(0.0, rest), (0.22, rest), (0.27, up), (0.40, rest), (0.52, rest), (0.57, up), (0.72, rest), (1.0, rest)]
+    acts.append(_clip(rig, "Emote_Guns", 1.9, {
+        **both("upper_arm", kick((-1.30, 0, -0.06), (-1.62, 0, -0.06))),
+        **both("forearm", kick(-0.22, -0.62)),
+        "head": _hold((-0.06, 0, 0.16)), "chest": kick(-0.05, -0.12),
+        "thigh.R": _hold((0, 0, 0.12)), "thigh.L": _hold((0, 0, -0.12)),
+    }))
+    acts.append(_clip(rig, "Emote_Point", 2.0, {
+        "upper_arm.R": [(0.0, 0.0), (0.16, (-2.7, 0, 0.35)), (0.30, (-2.7, 0, 0.35)), (0.37, (-1.40, 0, -0.10)), (0.42, (-1.52, 0, -0.10)), (1.0, (-1.52, 0, -0.10))],
+        "forearm.R": [(0.0, 0.0), (0.16, -0.7), (0.30, -0.7), (0.37, 0.0), (1.0, 0.0)],
+        "upper_arm.L": _hold((0.15, 0, -0.75)), "forearm.L": _hold((0, 0, 1.5)),
+        "chest": [(0.0, 0.0), (0.28, -0.12), (0.38, 0.16), (1.0, 0.13)], "head": [(0.0, 0.0), (0.28, -0.15), (0.38, -0.08), (1.0, -0.08)],
+        "thigh.R": [(0.0, 0.0), (0.30, 0.0), (0.38, -0.55), (1.0, -0.55)], "shin.R": [(0.0, 0.0), (0.30, 0.0), (0.38, 0.62), (1.0, 0.62)],
+        "thigh.L": [(0.0, 0.0), (0.30, 0.0), (0.38, 0.42), (1.0, 0.42)],
+    }, {"hips": [(0.0, (0, 0, 0)), (0.30, (0, 0, 0)), (0.38, (0, -0.05, 0)), (1.0, (0, -0.05, 0))]}))
+    up = lambda low, high: [(0.0, low), (0.22, high), (0.34, high), (0.44, high), (0.72, high), (1.0, low)]
+    acts.append(_clip(rig, "Emote_Shrug", 1.9, {
+        **both("upper_arm", up((-0.2, 0, 0.1), (-0.62, 0.30, 0.30))),
+        **both("forearm", up(-0.5, (-1.25, 0.75, 0))),
+        "head": [(0.0, 0.0), (0.24, (-0.08, 0, 0.24)), (0.44, (-0.08, 0, 0.24)), (0.58, (-0.08, 0, -0.22)), (0.76, (-0.08, 0, -0.22)), (1.0, 0.0)],
+        "chest": up(0.0, -0.07),
+    }))
+    acts.append(_clip(rig, "Emote_Salute", 1.8, {
+        "upper_arm.R": [(0.0, 0.0), (0.14, (-1.62, 0.95, 0)), (0.74, (-1.62, 0.95, 0)), (0.84, (-1.05, 0.5, 0)), (1.0, 0.0)],
+        "forearm.R": [(0.0, 0.0), (0.14, (-2.02, -0.82, 0)), (0.18, (-1.95, -0.82, 0)), (0.74, (-2.02, -0.82, 0)), (0.84, -0.2), (1.0, 0.0)],
+        "chest": _hold(-0.08), "head": _hold(-0.08),
+    }))
+    acts.append(_clip(rig, "Emote_Gasp", 2.0, {
+        **both("upper_arm", [(0.0, 0.0), (0.12, (-1.42, 0, 0.16)), (0.9, (-1.42, 0, 0.16)), (1.0, (-1.2, 0, 0.1))]),
+        **both("forearm", [(0.0, 0.0), (0.12, (-1.95, -0.22, 0)), (0.9, (-1.95, -0.22, 0)), (1.0, (-1.6, -0.2, 0))]),
+        "chest": [(0.0, 0.08), (0.12, -0.20), (0.5, -0.14), (1.0, -0.08)],
+        "head": [(0.0, 0.1), (0.12, -0.22), (0.40, (-0.16, 0, 0)), (0.55, (-0.12, 0.28, 0)), (0.75, (-0.12, -0.28, 0)), (0.92, (-0.1, 0, 0)), (1.0, 0.0)],
+    }, {"root": [(0.0, (0, 0, 0)), (0.07, (0, 0.07, 0)), (0.14, (0, 0, 0)), (1.0, (0, 0, 0))]}))
+    beats = 8
+    high, low = (-2.55, 0, 0.22), (-1.25, 0, 0.30)
+    acts.append(_clip(rig, "Emote_Dance", 3.2, {
+        "upper_arm.R": [(i / beats, high if i % 2 else low) for i in range(beats + 1)],
+        "upper_arm.L": [(i / beats, (low[0], 0, -low[2]) if i % 2 else (high[0], 0, -high[2])) for i in range(beats + 1)],
+        "forearm.R": [(i / beats, -0.35 if i % 2 else -1.5) for i in range(beats + 1)],
+        "forearm.L": [(i / beats, -1.5 if i % 2 else -0.35) for i in range(beats + 1)],
+        "chest": [(i / beats, (0.02, 0, 0.13 if i % 2 else -0.13)) for i in range(beats + 1)],
+        "head": [(i / beats, (0.08 if i % 2 else -0.08, 0, 0.10 if i % 2 else -0.10)) for i in range(beats + 1)],
+        "root": [(0.0, 0.0), (0.5, 0.0), (0.5625, (0, 1.57, 0)), (0.625, (0, 3.14, 0)), (0.6875, (0, 4.71, 0)), (0.75, (0, 6.283, 0)), (1.0, (0, 6.283, 0))],
+        "thigh.L": [(i / beats, -0.42 if i % 2 else 0.0) for i in range(beats + 1)], "shin.L": [(i / beats, 0.75 if i % 2 else 0.0) for i in range(beats + 1)],
+        "thigh.R": [(i / beats, 0.0 if i % 2 else -0.42) for i in range(beats + 1)], "shin.R": [(i / beats, 0.0 if i % 2 else 0.75) for i in range(beats + 1)],
+    }, {"root": [(i / 16, (0, 0.05 if i % 2 else 0.0, 0)) for i in range(17)]}))
+    acts.append(_clip(rig, "Emote_Five", 1.0, {
+        "upper_arm.R": _wave(0.05, -2.25), "forearm.R": [(i / 8, (-0.25, 0, 0.10 * math.sin(2 * math.pi * i / 8))) for i in range(9)],
+        "head": _hold(-0.10), "chest": _wave(0.02, -0.04),
+    }))
+    acts.append(_clip(rig, "Emote_Slap", 0.8, {
+        "upper_arm.R": [(0.0, -2.55), (0.22, -1.72), (0.34, -1.62), (0.7, -0.6), (1.0, 0.0)],
+        "forearm.R": [(0.0, -0.75), (0.22, -0.12), (0.34, -0.2), (1.0, 0.0)],
+        "chest": [(0.0, -0.10), (0.22, 0.14), (0.6, 0.04), (1.0, 0.0)], "head": _hold(-0.08),
+    }))
+    acts.append(_clip(rig, "Emote_Hanging", 2.0, {
+        "upper_arm.R": [(0.0, -2.25), (0.25, -2.15), (0.60, -0.5), (0.70, 0.05), (1.0, 0.0)],
+        "forearm.R": [(0.0, -0.25), (0.25, -0.6), (0.60, -0.5), (0.72, 0.0), (1.0, 0.0)],
+        "head": [(0.0, -0.1), (0.25, (0.0, 0.35, 0)), (0.42, (0.0, -0.35, 0)), (0.62, 0.40), (0.9, 0.40), (1.0, 0.2)],
+        "chest": [(0.0, 0.0), (0.45, -0.05), (0.66, 0.20), (0.9, 0.20), (1.0, 0.1)],
+    }))
     return acts
 
 
