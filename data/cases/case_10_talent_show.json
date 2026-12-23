@@ -256,7 +256,7 @@
         { "label": "Gloria Vane", "icon": "log", "reply": "Three calls before the interval." },
         { "label": "Duke Fontaine", "icon": "log", "reply": "He called his own voicemail and sang." }
       ] },
-      { "type": "pick", "head": "CALL", "prompt": "Which call is odd?", "answer": 2, "options": [
+      { "type": "message", "head": "CALL", "prompt": "Which call is odd?", "answer": 2, "options": [
         { "label": "21:05, the kitchen", "icon": "log", "reply": "'Where's my ham?'" },
         { "label": "21:15, the Captain", "icon": "log", "reply": "She hung up." },
         { "label": "21:28, the raffle desk", "icon": "log", "reply": "'Bring me the cardboard one.'" }

@@ -127,9 +127,15 @@ func _state() -> Dictionary:
 		"compares": inv.compares.duplicate(true), "labs": inv.labs.keys(), "paused": d.clock_paused, "clock": d.clock_left,
 		"sheets": get_tree().get_nodes_in_group("sheets").filter(func(n: Node) -> bool: return not n.is_queued_for_deletion()).size(),
 		"file": AgentFile.of(multiplayer.get_unique_id()), "desk": _my_desk(),  # P28
-		"manual": games.manual, "strikes": [games.strikes, d.clock_rate], "games": games.games.map(func(g: Dictionary) -> Array: return [g["id"], g["try"], g["seen"], g["done"]]),  # P33
+		"manual": games.manual, "strikes": [games.strikes, d.clock_rate], "games": _my_games(games),  # P33
 		"wait": d.wait_note, "cases": d._cases.size() + d._current.size(), "pid_leak": JSON.stringify([Net.players, Net.away]).contains("pid"),
 	}
+
+
+func _my_games(games: MiniGames) -> Array:
+	var out := games.games.map(func(g: Dictionary) -> Array: return [g["id"], g["try"], g["seen"], g["done"]])
+	out.sort_custom(func(a: Array, b: Array) -> bool: return str(a[0]) < str(b[0]))  # they arrive in the order they opened
+	return out
 
 
 func _my_desk() -> Array:

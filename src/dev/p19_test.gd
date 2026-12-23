@@ -343,7 +343,11 @@ func _tray_checks() -> Dictionary:
 	var t := _trouble()
 	for i: int in 3:
 		inv._enqueue({"title": "TRAY TEST %d" % i, "text": "", "kind": "theory", "stamp": "", "eid": "", "role": ""})
-	await _wait(3.2)
+	var wait := 10.0  # the printer may still have something else to do
+	while t.tray_sheets().size() < 2 and wait > 0.0:
+		await _wait(0.2)
+		wait -= 0.2
+	await _wait(0.8)
 	out["printer_fills_the_out_tray"] = t.tray_sheets().size() >= 2
 	var before := t.tray_sheets()
 	t._bump_ready_ms = 0

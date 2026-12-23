@@ -948,7 +948,7 @@
           ]
         },
         {
-          "type": "pick",
+          "type": "message",
           "head": "CALL",
           "prompt": "Which line is odd?",
           "answer": 1,

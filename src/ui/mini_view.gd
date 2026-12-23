@@ -100,12 +100,17 @@ func _build() -> void:
 			_canvas = Wall.new()
 		"record":
 			_canvas = Drawer.new()
+		"wave":
+			_canvas = Scope.new()
+		"message":
+			_canvas = Ransom.new()
 	var key := "%s/%d" % [id, _v["try"]]
 	if not _kept.has(key):
 		_kept[key] = {}
 	_canvas.kept = _kept[key]
 	_canvas.seen = _v["seen"]
 	_canvas.level = int(_v["level"])
+	_canvas.again = int(_v["try"]) > 0
 	add_child(_canvas)
 	_canvas.lay_out()
 	_go = RetroScreen.button(_canvas.verb(), _send, top, true)
@@ -133,6 +138,7 @@ class Table:
 	extends Control
 	signal let_go  # answer without the button at the top
 	var shut: bool = false  # after a wrong answer
+	var again: bool = false  # not the first try
 	var seen: Dictionary = {}
 	var kept: Dictionary = {}
 	var level: int = 0
@@ -751,3 +757,167 @@ class Drawer:
 			var f: Dictionary = seen["files"][i]
 			MiniArt.record(self, spots[i], RecordGame.LETTERS[level][int(f["letter"])], f, RecordGame.STICKERS[level][int(f["sticker"])] if level > 0 else "")
 			_ring(i)
+
+
+## I4: an oscilloscope that would rather be left alone. Click a dial to turn it up, right-click to turn it down. After a
+## wrong setting it is off, and has to be switched on again.
+class Scope:
+	extends Table
+	var _t: float = 0.0
+	var _line: int = 0
+	var _dials: Array = []
+
+	func verb() -> String:
+		return "Trace the call"
+
+	func lay_out() -> void:
+		custom_minimum_size = Vector2(WIDE, 378)
+		_dials = kept.get_or_add("dials", [0, 0, 0])
+		_line = int(kept.get("line", 0))
+		for i: int in 3:
+			spots.append(Rect2(474 + i * 98.0, 66, 90, 116))
+		spots.append(Rect2(474, 296, 120, 62))  # the switch
+		for i: int in (seen["lines"] as Array).size():
+			spots.append(Rect2(30 + i * 142, 308, 132, 46))
+		_count()
+
+	func on() -> bool:
+		return kept.get("on", not again) and not shut
+
+	func usable(i: int) -> bool:
+		return not shut if i == 3 else on() and (i > 3 or i == 0 or bool(seen["dials"]))
+
+	func _turn(i: int, by: int) -> void:
+		_dials[i] = posmod(int(_dials[i]) + by, 10)
+		Sfx.play_ui(get_tree(), "click", -8.0, 0.8 + _dials[i] * 0.06)
+		_count()
+		queue_redraw()
+
+	func press(i: int) -> void:
+		if i < 3:
+			_turn(i, 1)
+			return
+		if i == 3:
+			kept["on"] = not on()
+			_dials.fill(0)
+		else:
+			_line = i - 4
+			kept["line"] = _line
+		Sfx.play_ui(get_tree(), "click", -5.0, 0.7)
+		_count()
+
+	func _gui_input(ev: InputEvent) -> void:
+		super(ev)
+		var b := ev as InputEventMouseButton
+		if b and b.pressed and b.button_index == MOUSE_BUTTON_RIGHT:
+			var i := _at(b.position)
+			if i >= 0 and i < 3 and usable(i):
+				_turn(i, -1)
+
+	func _count() -> void:
+		pick = WaveGame.number_of(_dials) if on() and _dials != [0, 0, 0] else -1
+
+	func _process(delta: float) -> void:
+		_t += delta
+		queue_redraw()
+
+	func _draw() -> void:
+		Look.slab(Color(0.56, 0.60, 0.52), 4, 16, 0, 0, 4).draw(get_canvas_item(), Rect2(Vector2.ZERO, size))
+		draw_string(Fonts.bold(), Vector2(30, 42), str(seen["page"]), HORIZONTAL_ALIGNMENT_LEFT, -1, 28, Color.WHITE)
+		var screen := Rect2(26, 58, 424, 236)
+		draw_style_box(RetroScreen.box(Color(0.08, 0.14, 0.10) if on() else Color(0.10, 0.10, 0.11), Look.INK, 5, 18), screen)
+		if on():
+			for i: int in 7:
+				draw_line(Vector2(screen.position.x + 8, screen.position.y + 32 + i * 29), Vector2(screen.end.x - 8, screen.position.y + 32 + i * 29), Color(0.4, 0.8, 0.5, 0.16), 2.0)
+				draw_line(Vector2(screen.position.x + 38 + i * 58, screen.position.y + 8), Vector2(screen.position.x + 38 + i * 58, screen.end.y - 8), Color(0.4, 0.8, 0.5, 0.16), 2.0)
+			var drift := sin(_t * 0.8) * 10.0 * level
+			var waves: Array = seen["lines"][_line]
+			for i: int in waves.size():  # two of them get half the screen each, and cross now and then
+				var r := screen.grow(-12)
+				if waves.size() == 2:
+					r = Rect2(r.position + Vector2(0, i * r.size.y * 0.42), Vector2(r.size.x, r.size.y * 0.58))
+				else:
+					r.position.y += drift
+				MiniArt.wave(self, r, waves[i], _t, 4.0)
+		else:
+			var words: Array = ["OVERHEATED", "Wait for the smoke to clear"] if shut else ["OFF", "Somebody should switch it on"]
+			draw_string(Fonts.bold(), screen.position + Vector2(0, 112), words[0], HORIZONTAL_ALIGNMENT_CENTER, screen.size.x, 44, Look.ORANGE if shut else Color(0.6, 0.6, 0.6))
+			draw_string(Fonts.bold(), screen.position + Vector2(0, 156), words[1], HORIZONTAL_ALIGNMENT_CENTER, screen.size.x, 22, Color(0.75, 0.75, 0.75))
+			for i: int in 6 if shut else 0:
+				var up := fmod(_t * 0.4 + i * 0.29, 1.0)
+				draw_circle(Vector2(screen.position.x + 80 + i * 55 + sin(_t + i) * 9, screen.end.y - 14 - up * 200), 12 + up * 22, Color(0.7, 0.7, 0.72, 0.4 * (1.0 - up)))
+		for i: int in 3:
+			var r := spots[i]
+			var c := Vector2(r.get_center().x, r.position.y + 48)
+			var used: bool = i == 0 or seen["dials"]
+			draw_circle(c, 42, Look.INK)
+			draw_circle(c, 37, Look.CARD if used else Color(0.62, 0.62, 0.60))
+			draw_string(Fonts.bold(), c + Vector2(-40, 14), str(_dials[i]) if used else "✗", HORIZONTAL_ALIGNMENT_CENTER, 80, 42, Look.INK)
+			var a := lerpf(-2.4, 2.4, int(_dials[i]) / 9.0) - PI / 2
+			draw_line(c + Vector2.from_angle(a) * 28, c + Vector2.from_angle(a) * 40, Look.RED, 6.0, true)
+			draw_string(Fonts.bold(), Vector2(r.position.x - 5, r.end.y - 2), WaveGame.DIALS[i], HORIZONTAL_ALIGNMENT_CENTER, r.size.x + 10, 20, Color.WHITE)
+		# the note from IT
+		var note := Rect2(474, 196, 284, 88)
+		Look.slab(Color(0.99, 0.90, 0.45), 2, 3, 0, 0, 3).draw(get_canvas_item(), note)
+		draw_string(Fonts.hand(), note.position + Vector2(12, 32), "Don't call me. Just turn it", HORIZONTAL_ALIGNMENT_LEFT, 266, 22, Look.INK)
+		draw_string(Fonts.hand(), note.position + Vector2(12, 58), "off and back on again.  IT", HORIZONTAL_ALIGNMENT_LEFT, 266, 22, Look.INK)
+		Look.slab(Look.GREEN if on() else Look.RED, 4, 12, 0, 0, 5).draw(get_canvas_item(), spots[3])
+		draw_string(Fonts.bold(), spots[3].position + Vector2(0, 40), "ON" if on() else "OFF", HORIZONTAL_ALIGNMENT_CENTER, spots[3].size.x, 28, Color.WHITE)
+		draw_string(Fonts.bold(), Vector2(606, 322), "Click: up", HORIZONTAL_ALIGNMENT_LEFT, -1, 19, Color.WHITE)
+		draw_string(Fonts.bold(), Vector2(606, 346), "Right-click: down", HORIZONTAL_ALIGNMENT_LEFT, -1, 19, Color.WHITE)
+		for i: int in (seen["lines"] as Array).size():
+			var r := spots[4 + i]
+			Look.slab(Look.GOLD if i == _line else Look.CARD, 3, 8, 0, 0, 3).draw(get_canvas_item(), r)
+			draw_string(Fonts.bold(), r.position + Vector2(0, 32), "LINE %d" % (i + 1), HORIZONTAL_ALIGNMENT_CENTER, r.size.x, 24, Look.INK)
+		if _over >= 0 and usable(_over):
+			RetroScreen.box(Color.TRANSPARENT, Look.LIT, 4, 10).draw(get_canvas_item(), spots[_over].grow(3))
+
+
+## I6: a note glued together from cuttings, and a tray of words. Click the words in the order of the note.
+class Ransom:
+	extends Table
+	var _order: Array = []
+
+	func verb() -> String:
+		return "That's what it says"
+
+	func lay_out() -> void:
+		custom_minimum_size = Vector2(WIDE, 378)
+		for i: int in (seen["tray"] as Array).size():
+			spots.append(Rect2(Vector2(14 + (i % 6) * 126.0, 266 + (i / 6) * 54.0), Vector2(118, 46)))
+		_order = kept.get_or_add("order", [])
+		_count()
+
+	func press(i: int) -> void:
+		if i in _order:
+			_order.resize(_order.find(i))
+		elif _order.size() < (seen["note"] as Array).size():
+			_order.append(i)
+		Sfx.play_ui(get_tree(), "paper", -6.0)
+		_count()
+
+	func _count() -> void:
+		pick = MessageGame.number_of(_order, spots.size()) if _order.size() == (seen["note"] as Array).size() else -1
+
+	func _draw() -> void:
+		Look.slab(MiniArt.WOOD, 3, 12, 0, 0, 3).draw(get_canvas_item(), Rect2(Vector2.ZERO, size))
+		draw_style_box(RetroScreen.box(Look.PAPER, Look.INK, 3, 4), Rect2(14, 12, WIDE - 28, 240))
+		draw_string(Fonts.bold(), Vector2(28, 38), "Cut from: %s" % seen["page"], HORIZONTAL_ALIGNMENT_LEFT, -1, 21, Look.RED)
+		var note: Array = seen["note"]
+		var side: float = [92.0, 56.0, 56.0][level]
+		var wide := side * 4 + 8.0
+		for w: int in note.size():
+			var line := 0 if w < 3 else 1
+			var on_line := mini(3, note.size()) if line == 0 else note.size() - 3
+			var x := WIDE / 2 - (on_line * wide + (on_line - 1) * 12) / 2 + (w % 3) * (wide + 12)
+			var y := 118.0 if note.size() <= 3 else 82.0 + line * 100.0
+			for i: int in 4:
+				var c: Array = note[w][i]
+				MiniArt.cutting(self, Vector2(x + (i + 0.5) * (side + 2), y + sin(w * 3.0 + i * 2.1) * 4.0), side - 5, MixGame.SYMBOLS[int(c[0])], int(c[1]), sin(w * 5.0 + i * 7.3) * 0.12)
+			var said := str(seen["tray"][_order[w]]) if w < _order.size() else "?"
+			draw_string(Fonts.bold(), Vector2(x, y + side / 2 + 30), said, HORIZONTAL_ALIGNMENT_CENTER, wide, 26, Look.BLUE if w < _order.size() else RetroScreen.MUTED)
+		for i: int in spots.size():
+			Look.slab(Look.GOLD if i in _order else Look.CARD, 3, 5, 0, 0, 3).draw(get_canvas_item(), spots[i])
+			draw_string(Fonts.bold(), spots[i].position + Vector2(0, 33), str(seen["tray"][i]), HORIZONTAL_ALIGNMENT_CENTER, spots[i].size.x, 26, Look.INK)
+			if i == _over:
+				RetroScreen.box(Color.TRANSPARENT, Look.LIT, 4, 8).draw(get_canvas_item(), spots[i].grow(3))

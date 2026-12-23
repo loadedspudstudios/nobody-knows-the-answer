@@ -945,7 +945,7 @@
           ]
         },
         {
-          "type": "pick",
+          "type": "message",
           "head": "CALL",
           "prompt": "Which file is odd?",
           "answer": 1,

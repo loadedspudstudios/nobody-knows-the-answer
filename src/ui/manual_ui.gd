@@ -19,6 +19,8 @@ const WORDS: Dictionary = {
 	"money": ["They have a bank statement full of codes. One payment is crooked.", "Which bank is it?", "Honest people pay for soup too."],
 	"camera": ["They have three cameras and a few pictures. We lost somebody.", "Where are the cameras?", "Follow the feet, not the clothes."],
 	"record": ["They have a name, and files with only codes on them.", "Whose files are they?", "Letters sound alike. Say a word with it."],
+	"wave": ["They have an old scope with a wave on it, and dials.", "What's the scope called?", "If it smokes, let it. Then off and on again."],
+	"message": ["They have a note made of symbols, glued on coloured paper.", "What was it cut from?", "Ask for the paper as well as the symbol."],
 	"mix": ["They have bottles with symbols, and a flask.", "What shape is the flask?", "Order matters. So do eyebrows."],
 }
 const TAB: Array[Color] = [Color(0.93, 0.56, 0.42), Color(0.55, 0.75, 0.86), Color(0.95, 0.77, 0.36), Color(0.62, 0.78, 0.52), Color(0.80, 0.66, 0.86), Color(0.90, 0.68, 0.72), Color(0.72, 0.72, 0.70), Color(0.86, 0.72, 0.54)]
@@ -282,6 +284,14 @@ class PageArt:
 				MiniArt.walker(self, c + Vector2(0, k * 0.8), k * 1.5, 1, 2, true, 0.2)
 			"record":
 				MiniArt.record(self, Rect2(size.x / 2 - 90, 20, 180, 150) if big else Rect2(size.x - 90, 8, 70, size.y - 20), "M", {"digit": 7, "tab": 0}, "sun" if big else "")
+			"wave":
+				var r := Rect2(size.x / 2 - 130, 20, 260, 160) if big else Rect2(size.x - 98, 10, 80, size.y - 20)
+				draw_style_box(RetroScreen.box(Color(0.08, 0.14, 0.10), Look.INK, 3, 8), r)
+				MiniArt.wave(self, r.grow(-6), {"shape": 0, "tall": 1, "fast": 0, "shiver": 0, "tint": 0}, 0.0, 5.0 if big else 3.0)
+			"message":
+				for i: int in 3:
+					var k := 74.0 if big else 34.0
+					MiniArt.cutting(self, Vector2(size.x / 2 + (i - 1) * 84.0, 100) if big else Vector2(size.x - 100 + i * 38.0, size.y / 2), k, ["sun", "fish", "moon"][i], i, [0.1, -0.08, 0.12][i])
 			"match":
 				if big:
 					MiniArt.ground(self, Rect2(size.x / 2 - 150, 20, 300, 160), "MUD")

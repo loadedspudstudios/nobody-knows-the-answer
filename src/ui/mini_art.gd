@@ -48,6 +48,9 @@ static func pic(on: CanvasItem, r: Rect2, what: Array) -> void:
 				glow(on, c, k * 0.40, Color(0.85, 0.80, 1.0), int(what[2]))
 			else:
 				on.draw_circle(c, k * 0.32, GLOW[int(what[1])])
+		"wave":
+			on.draw_style_box(RetroScreen.box(Color(0.08, 0.14, 0.10), INK, 2, 6), r)
+			wave(on, r.grow(-3), {"shape": what[1], "tall": 1, "fast": 0, "shiver": 0, "tint": 0}, 0.0, 3.0)
 		"symbols":
 			var n := what.size() - 1
 			var wide := minf(r.size.x / n, r.size.y * 1.25)
@@ -403,6 +406,44 @@ static func symbol(on: CanvasItem, c: Vector2, r: float, what: String) -> void:
 					on.draw_line(c + Vector2(r * x, 0), c + Vector2(r * x, r * 0.36), INK, w, true)
 			else:
 				on.draw_colored_polygon(_oval(top, r * 0.48, r * 0.32), INK)
+
+
+const TINT: Array[Color] = [Color(0.45, 1.0, 0.50), Color(1.0, 0.66, 0.25)]  # WaveGame.TINTS
+
+
+## A wave across r. `w`: WaveGame's wave.
+static func wave(on: CanvasItem, r: Rect2, w: Dictionary, t: float, thick: float) -> void:
+	var pts := PackedVector2Array()
+	var n := int(r.size.x / 3.0)
+	var high := r.size.y * (0.42 if int(w["tall"]) == 1 else 0.15)
+	var bumps := 6.5 if int(w["fast"]) == 1 else 2.0
+	for i: int in n + 1:
+		var u := i / float(n)
+		var at := fposmod(u * bumps - t * (1.4 if int(w["fast"]) == 1 else 0.35), 1.0)
+		var y := sin(at * TAU)
+		if int(w["shape"]) == 1:
+			y = 1.0 - 4.0 * absf(at - 0.5)
+		elif int(w["shape"]) == 2:
+			y = 1.0 if at < 0.5 else -1.0
+		if int(w["shiver"]) == 1:
+			y += sin(u * 190.0 + t * 40.0) * (0.22 if int(w["tall"]) == 1 else 0.5)
+		pts.append(Vector2(r.position.x + u * r.size.x, r.get_center().y - y * high))
+	on.draw_polyline(pts, TINT[int(w["tint"])], thick, true)
+
+
+const NOTE: Array[Color] = [Color(0.90, 0.38, 0.34), Color(0.48, 0.70, 0.95), Color(0.98, 0.97, 0.94)]  # MessageGame.PAPERS
+
+
+## A letter of a ransom note: a symbol cut out of something, glued on crooked.
+static func cutting(on: CanvasItem, c: Vector2, side: float, what: String, paper: int, crooked: float) -> void:
+	on.draw_set_transform(c, crooked)
+	var h := side / 2
+	var pts := PackedVector2Array([Vector2(-h, -h * 0.9), Vector2(h * 0.9, -h), Vector2(h, h * 0.85), Vector2(-h * 0.85, h)])
+	on.draw_colored_polygon(pts, NOTE[paper])
+	pts.append(pts[0])
+	on.draw_polyline(pts, INK, 2.5, true)
+	symbol(on, Vector2.ZERO, h * 0.68, what)
+	on.draw_set_transform(Vector2.ZERO)
 
 
 const TOP: Array[Color] = [Color(0.86, 0.22, 0.20), Color(0.22, 0.45, 0.85), Color(0.97, 0.80, 0.25), Color(0.97, 0.96, 0.93)]  # CameraGame.TOPS

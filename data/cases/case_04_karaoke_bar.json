@@ -258,7 +258,7 @@
         { "label": "Kyle Brennan", "icon": "mugshot", "reply": "Eleven entry forms. All with glitter." },
         { "label": "Mei Lin", "icon": "mugshot", "reply": "Two forms. Both are about a blender." }
       ] },
-      { "type": "pick", "head": "FORM", "prompt": "Which form is new?", "answer": 2, "options": [
+      { "type": "message", "head": "FORM", "prompt": "Which form is new?", "answer": 2, "options": [
         { "label": "'Best Jacket' entry", "icon": "record", "reply": "He won. He was the only one." },
         { "label": "'Louder mic' request", "icon": "record", "reply": "Refused. Six times." },
         { "label": "Duet request", "icon": "record", "reply": "Handed in tonight." }

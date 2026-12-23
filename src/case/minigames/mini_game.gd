@@ -47,6 +47,10 @@ static func of(kind: String) -> MiniGame:
 			return CameraGame.new()
 		"record":
 			return RecordGame.new()
+		"wave":
+			return WaveGame.new()
+		"message":
+			return MessageGame.new()
 	return null
 
 
