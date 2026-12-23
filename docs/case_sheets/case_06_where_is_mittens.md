@@ -294,21 +294,19 @@ Mittens, an orange tabby of considerable size and zero loyalty, has vanished fro
   - The face that fits ✔ → next hop: "It's Mrs. Ono! You can ring them now."  
 
 - **[J6] Interview: Mrs. Ono** (witness, Witness Statements) → E23 (Signed statement: Mrs. Ono)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: **What did you see from the door?** ✔ ("The boy, his wagon, and no hurry at all.") / What's in the paper today? ("I don't know. It was late.") / Do you have a cat? ("I have a husband.")  
   - Ask: Is it a nice street? ("It has 212 rules, dear.") / **Did he have anything with him?** ✔ ("That wagon. It was empty. He kept checking.") / Do you read the comics? ("Only for the crime.")  
   - Ask: Was anything else late today? ("My husband. Every day. Since 1987.") / Do YOU smell like tuna? ("Young person, I will be calling your supervisor.") / **Which way did the paperboy come from?** ✔ ("Oh! Now that you mention it...")  
 
 - **[J7] Interview: Mr. Delgado, house 5** (witness, Witness Statements) → E32 (Signed statement: Mr. Delgado)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: Do you like Saturdays? ("It's a rule. Rule 40.") / **How well could you see it?** ✔ ("Well enough. It went by fast.") / Who has the best lawn? ("I'm not allowed to say.")  
   - Ask: What time do you get up? ("Before the birds. They hate it.") / Do you own a wagon? ("Do I look nine?") / **Did it meow?** ✔ ("No. Not once. Very quiet cat.")  
   - Ask: How far do you jog? ("Four houses. Then I walk back. Then I lie down.") / Does Barb own a cat? ("Not officially.") / **Do you jog with your contacts in?** ✔ ("Contacts? While jogging? Well...")  
 
 - **[J8] Scene visit: Maple Court** (scene, Scene Photos) → E24 (Close-up: tree house window)  
-  - Henderson hedge **The gap in the hedge** ✔ ("Cat-sized. A big cat, but still.") / A garden gnome ("He saw everything. He's saying nothing.") / The bird bath ("Empty. The birds have moved out.")  
-  - Pham driveway The basketball hoop ("One sock. Good shot.") / **The wet tracks** ✔ ("Two thin lines, going up. None come back.") / A lemonade stand ("Closed. Under investigation. Not by us.")  
-  - Pham backyard **Tree house window** ✔ ("There's something in there.") / The swing ("It's a swing. Whee.") / The garage door ("It is a garage. It remains a garage.")  
+  - Search the scene (mini game) finds Henderson hedge: The gap in the hedge ("Cat-sized. A big cat, but still."); Pham driveway: The wet tracks ("Two thin lines, going up. None come back."); Pham backyard: Tree house window ("There's something in there.")  
 
 - **[J9] Which wagon rolled past?** (identify, Scene Photos) → E43 (ID report: the wagon)  
   - The doorbell heard it before it saw it. Trout's golf cart ("It beeps. It's also not allowed. Rule 88.") / Mrs. Ono's cart ("Those are potatoes. We asked them.") / **Kevin's wagon** ✔ ("Wagons don't meow. This one did.")  

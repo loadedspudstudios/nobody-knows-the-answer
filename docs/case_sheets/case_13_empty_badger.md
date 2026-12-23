@@ -291,21 +291,19 @@ Barry the Badger, mascot of Mudchester Rovers, came out for the second half and 
   - The face that fits ✔ → next hop: "It's Poppy! You can ring them now."  
 
 - **[J6] Interview: Poppy, aged 8** (witness, Witness Statements) → E22 (Signed statement: Poppy)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: Did you like the match? ("It was nil nil. In EVERYTHING.") / **Did you see the ferret?** ✔ ("Yes. By the gate. It had a basket.") / Who's your favourite player? ("The badger. Before.")  
   - Ask: Did it wave? ("No. Freddie always waves. That's rude.") / What was in the basket? ("Washing. And a foot.") / **What was it wearing on its feet?** ✔ ("Not paws. Paws are velvet. These were...")  
   - Ask: **Can you draw how it walked?** ✔ ("Like my grandad! Like this! Ow, my back, mind the grass!") / How tall is Freddie? ("Up to here. This one was up to HERE.") / Do you want to be a detective? ("No, I want to be a badger.")  
 
 - **[J7] Interview: Len, turnstile 4** (witness, Witness Statements) → E31 (Signed statement: Len)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: How many people came in? ("Four hundred. Or one, four hundred times.") / **How do you know it was Fiona?** ✔ ("Brown, furry, big ears. Stands to reason.") / Is the coat stand all right? ("He's being very difficult.")  
   - Ask: Which way did she go? ("Down the lane. Round the grass, now I think.") / **What about her tail?** ✔ ("What about it? It was just hanging there, normal.") / Do you like badgers? ("I thought that was a panda. For nine years.")  
   - Ask: Have you got your glasses? ("They're at home, having a rest.") / What time is it? ("That's a dartboard. It says twenty.") / **Did you see a face?** ✔ ("Course I did! It had whiskers and... oh, I see what you mean.")  
 
 - **[J8] Scene visit: tunnel, tea hut, lane** (scene, Scene Photos) → E23 (Close-up: the launderette)  
-  - Players' tunnel **A tape measure** ✔ ("Extended. Exactly the width of a basket.") / Eleven pie cases ("Not the crime. A crime, though.") / A tape deck ("'KICK IT THAT WAY. KICK IT THAT WAY.'")  
-  - Tea hut An urn ("Still boiling. Since 1988.") / **A row of hooks** ✔ ("Visitors' passes, all together, for anyone to take.") / A biscuit ("You're on duty.")  
-  - The back lane A lost sock ("Orphaned.") / A puddle ("It has been stepped round, not in.") / **A lit-up window** ✔ ("Launderette. One basket. One foot. Snoring.")  
+  - Search the scene (mini game) finds Players' tunnel: A tape measure ("Extended. Exactly the width of a basket."); Tea hut: A row of hooks ("Visitors' passes, all together, for anyone to take."); The back lane: A lit-up window ("Launderette. One basket. One foot. Snoring.")  
 
 - **[J9] What was under the badger?** (identify, Scene Photos) → E42 (ID report: what moved the badger)  
   - Three things people noticed on the pitch. A bored child ("Children don't go straight.") / A swan on wheels ("The club did have one. Different story.") / **A line-painting machine** ✔ ("Somebody strapped a badger to it.")  

@@ -968,7 +968,7 @@
       "witness": "E12",
       "steps": [
         {
-          "type": "approach",
+          "type": "phone",
           "prompt": "Mrs. Tibbs has a flan for you. It's not a choice.",
           "say": [
             "Sit down, love. You're thin. Everyone's thin.",
@@ -1018,7 +1018,7 @@
       "witness": "E30",
       "steps": [
         {
-          "type": "approach",
+          "type": "phone",
           "prompt": "Dirk stands very still. You talk to a tree first.",
           "say": [
             "Oh! You found me. I wasn't even playing.",
@@ -1066,42 +1066,11 @@
       "title": "Scene visit: tent, tree, next door",
       "unlocks": "E23",
       "steps": [
-        {
-          "type": "spot",
-          "place": "The officials' tent",
-          "scene": "hall",
-          "prompt": "What stands out?",
-          "answer": 2,
-          "options": [
-            {"label": "A plate of bacon rolls", "reply": "Fresh. They have them every day. For three weeks.", "pos": [0.2, 0.62]},
-            {"label": "A rule book", "reply": "Rule 9 is still wet.", "pos": [0.52, 0.34]},
-            {"label": "A tin that ticks", "reply": "There's a hum, and a tick, and some tape.", "pos": [0.8, 0.66]}
-          ]
-        },
-        {
-          "type": "spot",
-          "place": "The oak tree",
-          "scene": "garden",
-          "prompt": "What stands out?",
-          "answer": 0,
-          "options": [
-            {"label": "A scarecrow in a visor", "reply": "From the house you'd think somebody was standing here.", "pos": [0.22, 0.36]},
-            {"label": "A robin", "reply": "You've heard that robin before. Exactly that robin.", "pos": [0.5, 0.7]},
-            {"label": "A loudspeaker", "reply": "For the crowd. There is no crowd. They went home.", "pos": [0.78, 0.4]}
-          ]
-        },
-        {
-          "type": "spot",
-          "place": "The lane",
-          "scene": "gate",
-          "prompt": "What stands out?",
-          "answer": 2,
-          "options": [
-            {"label": "A postman", "reply": "He's sitting on the kerb. He's had enough.", "pos": [0.3, 0.72]},
-            {"label": "A hedge", "reply": "You ask if it's a person. It isn't.", "pos": [0.6, 0.2]},
-            {"label": "Another gate", "reply": "Another sign. HALLOW HALL. Read it again.", "pos": [0.82, 0.64]}
-          ]
-        }
+        {"type": "tape", "prompt": "Three tapes. Find what changed.", "spots": [
+          {"place": "The officials' tent", "label": "A tin that ticks", "reply": "There's a hum, and a tick, and some tape."},
+          {"place": "The oak tree", "label": "A scarecrow in a visor", "reply": "From the house you'd think somebody was standing here."},
+          {"place": "The lane", "label": "Another gate", "reply": "Another sign. HALLOW HALL. Read it again."}
+        ]}
       ]
     },
     {

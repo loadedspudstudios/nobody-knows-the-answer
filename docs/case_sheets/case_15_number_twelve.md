@@ -288,21 +288,19 @@ The Number 12 bus is late. It's now three hours late. It was parked outside the 
   - The face that fits ✔ → next hop: "It's Mo! You can ring them now."  
 
 - **[J6] Interview: Mo, the bun shop** (witness, Witness Statements) → E22 (Signed statement: Mo)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: Did Sheila buy a bun? ("Yes. She ran off with it. In time to music.") / **Who was driving the bus?** ✔ ("Well, the hat was. I saw the hat.") / Do buses usually signal? ("I had to look up what it meant.")  
   - Ask: **How did the driver look?** ✔ ("Low. Very low. And ever so upright.") / What's in a sad bun? ("Nothing. That's why it's sad.") / Did you wave? ("I did. Sheila never waves. This one nodded.")  
   - Ask: Were the passengers awake? ("No! One of them had a rubber ring on, though.") / Is that man all right? ("He's deciding.") / **What was wrong with the hat?** ✔ ("It was on her nose! It was sitting on her glasses!")  
 
 - **[J7] Interview: Trev, traffic warden** (witness, Witness Statements) → E31 (Signed statement: Trev)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: **What time was this?** ✔ ("10:40. I'd been up since four.") / Do you like your job? ("I've never been so loved.") / Did it stop? ("It couldn't. It was bouncing.")  
   - Ask: Did you see the driver? ("Man in a suit. Party hat. Singing.") / **How did it move?** ✔ ("Sort of... side to side. Up and down. Like a jelly.") / Which way did it go? ("To the park. Where buses go. To... play.")  
   - Ask: Is that ticket for me? ("It's for the pavement. You're on it.") / **What did you write for 'vehicle'?** ✔ ("'Castle, pink, wob...' Hang on. Let me read that again.") / Was it raining? ("Only children. Falling off the back.")  
 
 - **[J8] Scene visit: stop, lockers, shed** (scene, Scene Photos) → E23 (Close-up: the depot mirror)  
-  - The bus stop A bus-shaped gap ("It's very big. It's very sad.") / **A donkey in a headscarf** ✔ ("Stuffed. Somebody left it here to look like a person.") / A timetable ("Fiction.")  
-  - The locker room One sock ("Sheila's. It's a long story.") / A mop ("It has a hat on. It's not THE hat.") / **A seat cushion, missing** ✔ ("There's a square with no dust. Somebody wanted to be taller.")  
-  - The big round mirror **A tourist with a camera** ✔ ("He photographs mirrors. Bless him. He was here at 10:31!") / A pigeon ("It has seen the whole thing. It wants a bun.") / A sticker ("'GoGo!' He got the mirror too.")  
+  - Search the scene (mini game) finds The bus stop: A donkey in a headscarf ("Stuffed. Somebody left it here to look like a person."); The locker room: A seat cushion, missing ("There's a square with no dust. Somebody wanted to be taller."); The big round mirror: A tourist with a camera ("He photographs mirrors. Bless him. He was here at 10:31!")  
 
 - **[J9] What was on the back of the truck?** (identify, Scene Photos) → E42 (ID report: what Trev saw)  
   - Trev's ticket has three clues on it. The Number 12 bus ("Buses don't wobble. Not that much.") / **A bouncy castle** ✔ ("Somebody's having a birthday.") / A very large jelly ("You're hungry. Have a bun.")  

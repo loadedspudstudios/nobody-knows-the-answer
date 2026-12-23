@@ -98,12 +98,8 @@ func _build() -> void:
 			var row := UiKit.hbox(self, 14)
 			_frame(now, row)
 			_cards(now, row, wide - 360.0)
-		"approach":
-			_approach(now)
 		"ask":
 			_ask(now)
-		"spot":
-			_spots(now)
 		"profile":
 			_profiles(now)
 		_:
@@ -137,30 +133,20 @@ func _finished() -> void:
 	var signed := str(_v.get("conf", ""))
 	RetroScreen.print_line(out, "REPORT READY" if signed == "" else "SIGNED. THEY'RE %s." % signed, 40, Color(0.75, 1.0, 0.8))
 	RetroScreen.print_line(out, str(item.get("title", "")), 28)
+	if _v["kind"] == "scene":  # what the tapes turned up
+		for l: String in str(_v["last"]).split("\n"):
+			RetroScreen.print_line(out, l, 24)
 	var b := RetroScreen.button("Open the report", func() -> void: open_item.emit(str(_v["eid"])), self, true)
 	b.custom_minimum_size = Vector2(230, 48)
 
 
 # --- P26-02: a witness on the phone ---------------------------------------------------------------
 
-const APPROACH_NOTE: Array[String] = ["never quite sure", "by the book", "only 2 questions"]
-
-
 func _desk(height: float) -> Control:
 	var c := Control.new()
 	c.custom_minimum_size = Vector2(wide, height)
 	add_child(c)
 	return c
-
-
-func _approach(now: Dictionary) -> void:
-	var desk := _desk(290)
-	var w := (wide - 32.0) / 3.0
-	for i: int in 3:
-		var b := PickCard.make(desk, Rect2(i * (w + 16.0), 0, w, 286), "%s (%s)" % [now["options"][i]["label"], APPROACH_NOTE[i]], send.bind(i))
-		b.set_meta("used", false)
-		b.disabled = _left() > 0.0
-		_buttons.append(b)
 
 
 ## Their face, the last thing they said, and three things to ask next.
@@ -185,20 +171,7 @@ func _ask(now: Dictionary) -> void:
 		_centred(b, str(now["options"][i]["label"]), 25, Fonts.hand(), Rect2(12, 6, b.custom_minimum_size.x - 24, 90))
 
 
-# --- P26-05: looking round a scene, P26-06: who or what fits ---------------------------------------
-
-func _spots(now: Dictionary) -> void:
-	var v := SceneView.make(str(now["scene"]), str(now["place"]), Vector2(wide, 330 if int(_v["step"]) == 0 else 258))
-	add_child(v)
-	for i: int in 3:
-		var o: Dictionary = now["options"][i]
-		var b := _pick_button(v, i, now)
-		v.remove_child(b)
-		b.text = str(o["label"])
-		b.add_theme_font_size_override("font_size", 23)
-		v.pin(b, Vector2(float(o["pos"][0]), float(o["pos"][1])))
-		b.pressed.connect(send.bind(i))
-
+# --- P26-06: who or what fits --------------------------------------------------------------------
 
 func _profiles(now: Dictionary) -> void:
 	var said := UiKit.hbox(self, 10)

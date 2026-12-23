@@ -265,21 +265,23 @@
       ] }
     ] },
     {"id": "J6", "after": "D21", "kind": "witness", "role": "field", "tool": "witness_statements", "title": "Interview: Rosa, cleaning crew", "witness": "E11", "unlocks": "E22", "steps": [
-      {"type": "approach", "prompt": "Rosa is on her break. She'll give you a few questions.", "say": ["Finally, somebody polite. Go on.", "Rosa speaking. I'm on the clock.", "Don't take that tone. I have a vacuum."]},
+      {"type": "phone", "prompt": "Rosa is on her break. She'll give you a few questions.", "say": ["Finally, somebody polite. Go on.", "Rosa speaking. I'm on the clock.", "Don't take that tone. I have a vacuum."]},
       {"type": "ask", "answer": 2, "options": [{"label": "What do you clean first?", "reply": "The coffee machine. Out of pity."}, {"label": "Do they pay you well?", "reply": "They pay me in pens."}, {"label": "Which floor were you on?", "replies": ["Second. I don't like to tell tales.", "Second. Right outside accounting.", "Second! Outside accounting! The door was open!"]}]},
       {"type": "ask", "answer": 0, "options": [{"label": "Were the lights on?", "reply": "One. Accounting. And a lot of humming."}, {"label": "Do you like your boss?", "reply": "I like his bins. They're honest."}, {"label": "What's on your trolley?", "reply": "Everything. And a sandwich."}]},
       {"type": "ask", "answer": 1, "options": [{"label": "What's the worst office to clean?", "reply": "Sales. Theo leaves lottery tickets everywhere."}, {"label": "Did you see anyone inside?", "reply": "Yes. Let me tell you..."}, {"label": "Can you clean my desk?", "reply": "No."}]}
     ] },
     {"id": "J7", "kind": "witness", "role": "field", "tool": "witness_statements", "title": "Interview: Mr. Fenwick, guard next door", "witness": "E30", "unlocks": "E31", "steps": [
-      {"type": "approach", "prompt": "Fenwick has five minutes before his next lap.", "say": ["Always happy to help. Ask me anything.", "I have a very good memory. Usually.", "I am a professional! I do not guess! Much!"]},
+      {"type": "phone", "prompt": "Fenwick has five minutes before his next lap.", "say": ["Always happy to help. Ask me anything.", "I have a very good memory. Usually.", "I am a professional! I do not guess! Much!"]},
       {"type": "ask", "answer": 0, "options": [{"label": "How long did you look?", "replies": ["Long enough. A good second.", "A second or so. I was busy.", "One second! Is that a crime?"]}, {"label": "Do you know everyone here?", "reply": "By their shoes."}, {"label": "Do you work every evening?", "reply": "It feels like it."}]},
       {"type": "ask", "answer": 1, "options": [{"label": "What did you have for lunch?", "reply": "That's between me and the fridge."}, {"label": "Did she say anything?", "reply": "No. Which isn't like her, now I think of it."}, {"label": "Can you spell your name?", "reply": "Yes."}]},
       {"type": "ask", "answer": 1, "options": [{"label": "Did you see the driver?", "reply": "Nope. Tinted windows. Very mysterious car."}, {"label": "Which end do you count the spaces from?", "reply": "The street end. Everybody does. Don't they?"}, {"label": "Do you like Ms. Crane?", "reply": "She brings me muffins. Bran. I don't like bran."}]}
     ] },
     {"id": "J8", "kind": "scene", "role": "field", "tool": "scene_photos", "title": "Scene visit: the accounting office", "unlocks": "E23", "steps": [
-      {"type": "spot", "place": "Back stairs", "scene": "hall", "prompt": "What stands out?", "answer": 2, "options": [{"label": "The banister", "reply": "Very clean. Rosa was here.", "pos": [0.22, 0.36]}, {"label": "A lost glove", "reply": "It's been here since spring. It has a name now.", "pos": [0.78, 0.38]}, {"label": "The bottom step", "reply": "Confetti. Tiny payroll confetti.", "pos": [0.5, 0.7]}]},
-      {"type": "spot", "place": "Parking lot", "scene": "lot", "prompt": "What stands out?", "answer": 0, "options": [{"label": "Space 3", "reply": "A drip of mustard, still wet.", "pos": [0.8, 0.66]}, {"label": "Space 2", "reply": "One dice-shaped air freshener.", "pos": [0.52, 0.34]}, {"label": "The bike rack", "reply": "One wheel. No bike. A different case.", "pos": [0.2, 0.62]}]},
-      {"type": "spot", "place": "Accounting", "scene": "room", "prompt": "What stands out?", "answer": 1, "options": [{"label": "The shredder", "reply": "Full. Emotionally unavailable.", "pos": [0.25, 0.5]}, {"label": "Under the desk", "reply": "A green pen, with a label on it.", "pos": [0.6, 0.78]}, {"label": "The window", "reply": "A pigeon. It's judging you.", "pos": [0.82, 0.25]}]}
+      {"type": "tape", "prompt": "Three tapes. Find what changed.", "spots": [
+        {"place": "Back stairs", "label": "The bottom step", "reply": "Confetti. Tiny payroll confetti."},
+        {"place": "Parking lot", "label": "Space 3", "reply": "A drip of mustard, still wet."},
+        {"place": "Accounting", "label": "Under the desk", "reply": "A green pen, with a label on it."}
+      ]}
     ] },
     {"id": "J9", "kind": "identify", "role": "field", "tool": "scene_photos", "title": "Whose car was it?", "unlocks": "E42", "steps": [
       {"type": "profile", "prompt": "Rosa saw it at half past seven.", "wanted": ["Big and brown", "Grill sticker", "Smells of onions"], "answer": 2, "options": [{"label": "Linda's car", "facts": ["Big and brown", "Bran sticker", "Smells of paper"], "reply": "Very tidy. There's a filing cabinet in it."}, {"label": "Theo's car", "facts": ["Small and shiny", "Grill sticker", "Smells of hair gel"], "reply": "He said the sticker came with it."}, {"label": "Doug's car", "facts": ["Big and brown", "Grill sticker", "Smells of onions"], "reply": "You can smell the match."}]}

@@ -966,7 +966,7 @@
       "witness": "E12",
       "steps": [
         {
-          "type": "approach",
+          "type": "phone",
           "prompt": "Beryl has a scone in each hand.",
           "say": ["Hello, love. Is that scone going spare?", "Beryl. Table four. I see everything and I say most of it.", "I'm no grass! I'm NOT! Well, go on then!"]
         },
@@ -1012,7 +1012,7 @@
       "witness": "E30",
       "steps": [
         {
-          "type": "approach",
+          "type": "phone",
           "prompt": "Ron has a torch, a flask and a theory.",
           "say": ["Evening. Mind the puddle. That's Alan.", "Ron. Bay one to bay sixty. I know every car by its cough.", "I'm not MAKING IT UP! I've got a TORCH!"]
         },
@@ -1056,42 +1056,11 @@
       "title": "Scene visit: table 4, tin, Palace",
       "unlocks": "E23",
       "steps": [
-        {
-          "type": "spot",
-          "place": "Table 4",
-          "scene": "hall",
-          "prompt": "What stands out?",
-          "answer": 1,
-          "options": [
-            {"label": "Four bingo cards", "reply": "All losing. Somebody drew a face on one.", "pos": [0.2, 0.62]},
-            {"label": "A cardigan on a chair", "reply": "With a teapot for a head. People have been chatting to it.", "pos": [0.52, 0.34]},
-            {"label": "Seven sugar papers", "reply": "A cry for help.", "pos": [0.8, 0.66]}
-          ]
-        },
-        {
-          "type": "spot",
-          "place": "The office",
-          "scene": "room",
-          "prompt": "What stands out?",
-          "answer": 0,
-          "options": [
-            {"label": "A tin, out of place", "reply": "Slid just far enough to read what's behind it.", "pos": [0.22, 0.36]},
-            {"label": "A safe", "reply": "Locked. The key is in it. But locked.", "pos": [0.5, 0.7]},
-            {"label": "A cactus", "reply": "It saw everything. It's saying nothing.", "pos": [0.78, 0.4]}
-          ]
-        },
-        {
-          "type": "spot",
-          "place": "The Palace, backstage",
-          "scene": "stage",
-          "prompt": "What stands out?",
-          "answer": 2,
-          "options": [
-            {"label": "A curtain", "reply": "They weren't lying about the curtains.", "pos": [0.3, 0.72]},
-            {"label": "A bow tie", "reply": "Clip-on. Of course.", "pos": [0.6, 0.2]},
-            {"label": "A tiny scarf on a hook", "reply": "You've found the smallest scarf in the world. And a ruler.", "pos": [0.82, 0.64]}
-          ]
-        }
+        {"type": "tape", "prompt": "Three tapes. Find what changed.", "spots": [
+          {"place": "Table 4", "label": "A cardigan on a chair", "reply": "With a teapot for a head. People have been chatting to it."},
+          {"place": "The office", "label": "A tin, out of place", "reply": "Slid just far enough to read what's behind it."},
+          {"place": "The Palace, backstage", "label": "A tiny scarf on a hook", "reply": "You've found the smallest scarf in the world. And a ruler."}
+        ]}
       ]
     },
     {

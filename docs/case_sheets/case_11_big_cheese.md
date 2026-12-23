@@ -288,21 +288,19 @@ Tomorrow is the Millbrook Cheese Roll. Hundreds of people will chase a wheel of 
   - The face that fits ✔ → next hop: "It's Maureen! You can ring them now."  
 
 - **[J6] Interview: Maureen, dog walker** (witness, Witness Statements) → E22 (Signed statement: Maureen)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: What breed is the dog? ("He's a rug, mostly.") / **Who was pushing the pram?** ✔ ("Somebody sporty. Quick on their feet.") / Do you like cheese? ("It doesn't like me.")  
   - Ask: Was it raining? ("Only on the dog.") / How old was the baby? ("Mature, I'd say.") / **Was there any other noise?** ✔ ("Squeak, squeak, clink. Squeak, squeak, clink.")  
   - Ask: **What do you think was clinking?** ✔ ("Like a drawer full of spoons. Or, now you say it...") / Where do you live? ("Behind the dog.") / Did the baby cry? ("Not a peep. Very well aged. Behaved, I mean.")  
 
 - **[J7] Interview: Trevor, night fisherman** (witness, Witness Statements) → E31 (Signed statement: Trevor)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: **How far away were you?** ✔ ("Across the pond. Forty metres.") / What are you fishing for? ("Compliments.") / Is that your boot? ("It is now.")  
   - Ask: Do you know the vicar? ("He christened my boat. It sank.") / **Did he say anything?** ✔ ("Not one word. I did all the talking.") / Any ducks about? ("They don't like me. I don't know why.")  
   - Ask: Was he wearing his collar? ("I couldn't see. I felt judged, though.") / **Did he have a lid?** ✔ ("A lid? Why would a vicar... oh. Oh dear.") / Did you offer him a boot? ("I've only got the one.")  
 
 - **[J8] Scene visit: ramp, cellar, pond** (scene, Scene Photos) → E23 (Close-up: the ramp at ten)  
-  - The cellar **An empty stand** ✔ ("A dent, and a smear of rind. He was lifted.") / Forty jars of chutney ("Forty innocent jars.") / A mouse ("It's furious. It had plans.")  
-  - The hall window A biscuit tin ("Three crumbs and a sorry note.") / A clock ("It works. Good to know.") / **A photo on the sill** ✔ ("Somebody snapped the ramp at 22:03!")  
-  - The ramp A lolly stick ("Strawberry.") / A bootee ("Size nought. Never worn.") / **Four thin tracks** ✔ ("Deep ones. That's no baby.")  
+  - Search the scene (mini game) finds The cellar: An empty stand ("A dent, and a smear of rind. He was lifted."); The hall window: A photo on the sill ("Somebody snapped the ramp at 22:03!"); The ramp: Four thin tracks ("Deep ones. That's no baby.")  
 
 - **[J9] What was last year's cheese?** (identify, Scene Photos) → E42 (ID report: last year's winning wheel)  
   - A spectator wrote three things down. A small cheddar ("Only fresh ones squeak, and they don't bounce.") / **A painted foam wheel** ✔ ("Oh no. Oh, Fern.") / A very round cat ("You'd have noticed. It would have won.")  

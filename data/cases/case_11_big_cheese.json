@@ -971,7 +971,7 @@
       "witness": "E12",
       "steps": [
         {
-          "type": "approach",
+          "type": "phone",
           "prompt": "Maureen is holding a lead. The dog is lying down.",
           "say": ["Oh, hello! Isn't it exciting? Poor Gerald.", "Maureen. Walk at ten, every night, rain or shine.", "I didn't touch the baby! I only LOOKED!"]
         },
@@ -1017,7 +1017,7 @@
       "witness": "E30",
       "steps": [
         {
-          "type": "approach",
+          "type": "phone",
           "prompt": "Trevor has caught a boot. He's pleased with it.",
           "say": ["Evening. Quiet. The fish are cheese people.", "Trevor. Peg nine. I saw what I saw.", "Keep your voice down! You'll upset the boot!"]
         },
@@ -1061,42 +1061,11 @@
       "title": "Scene visit: ramp, cellar, pond",
       "unlocks": "E23",
       "steps": [
-        {
-          "type": "spot",
-          "place": "The cellar",
-          "scene": "room",
-          "prompt": "What stands out?",
-          "answer": 0,
-          "options": [
-            {"label": "An empty stand", "reply": "A dent, and a smear of rind. He was lifted.", "pos": [0.2, 0.62]},
-            {"label": "Forty jars of chutney", "reply": "Forty innocent jars.", "pos": [0.52, 0.34]},
-            {"label": "A mouse", "reply": "It's furious. It had plans.", "pos": [0.8, 0.66]}
-          ]
-        },
-        {
-          "type": "spot",
-          "place": "The hall window",
-          "scene": "hall",
-          "prompt": "What stands out?",
-          "answer": 2,
-          "options": [
-            {"label": "A biscuit tin", "reply": "Three crumbs and a sorry note.", "pos": [0.22, 0.36]},
-            {"label": "A clock", "reply": "It works. Good to know.", "pos": [0.5, 0.7]},
-            {"label": "A photo on the sill", "reply": "Somebody snapped the ramp at 22:03!", "pos": [0.78, 0.4]}
-          ]
-        },
-        {
-          "type": "spot",
-          "place": "The ramp",
-          "scene": "street",
-          "prompt": "What stands out?",
-          "answer": 2,
-          "options": [
-            {"label": "A lolly stick", "reply": "Strawberry.", "pos": [0.3, 0.72]},
-            {"label": "A bootee", "reply": "Size nought. Never worn.", "pos": [0.6, 0.2]},
-            {"label": "Four thin tracks", "reply": "Deep ones. That's no baby.", "pos": [0.82, 0.64]}
-          ]
-        }
+        {"type": "tape", "prompt": "Three tapes. Find what changed.", "spots": [
+          {"place": "The cellar", "label": "An empty stand", "reply": "A dent, and a smear of rind. He was lifted."},
+          {"place": "The hall window", "label": "A photo on the sill", "reply": "Somebody snapped the ramp at 22:03!"},
+          {"place": "The ramp", "label": "Four thin tracks", "reply": "Deep ones. That's no baby."}
+        ]}
       ]
     },
     {

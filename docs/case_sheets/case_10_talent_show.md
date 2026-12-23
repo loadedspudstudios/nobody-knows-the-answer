@@ -292,21 +292,19 @@ Ventriloquist Monty Sparkle was found under a sandbag on the stage of the cruise
   - The face that fits ✔ → next hop: "It's Barnaby! You can ring them now."  
 
 - **[J6] Interview: Barnaby, stagehand** (witness, Witness Statements) → E22 (Signed statement: Barnaby)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: What's the best act? ("The interval.") / **Who goes up that ladder?** ✔ ("Me, and anyone with a master card.") / Do you like the sea? ("It never keeps still.")  
   - Ask: How many sandbags are there? ("Eight. I named them. I miss Four.") / Is the ship always this quiet? ("That's the engine. It's sulking.") / **Was anything out of place?** ✔ ("Glitter. On my clean ladder. Gold glitter.")  
   - Ask: **Why is your broom gold?** ✔ ("Funny you should say that...") / Are you a performer? ("I did a backflip in 1987. By accident.") / What's in the sandbags? ("You're a detective, are you?")  
 
 - **[J7] Interview: Mrs. Applegate** (witness, Witness Statements) → E31 (Signed statement: Mrs. Applegate)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: Did you enjoy the show? ("I clapped. I thought it was the end.") / Which cabin are you in? ("The one that moves.") / **How good was your view?** ✔ ("So-so. It's dim back there.")  
   - Ask: **Did she speak to you?** ✔ ("Not a word. I thought that was odd.") / Did you try the ham? ("The ham is why I was backstage.") / Do you like magic? ("I've been sawn in half. It's fine.")  
   - Ask: **Was it hanging on anything?** ✔ ("Well, now you mention it...") / What did the doctor say? ("Nothing. Very rude.") / Did you see her face? ("I looked at the coat, dear. It was a nice coat.")  
 
 - **[J8] Scene visit: the Barnacle Theatre** (scene, Scene Photos) → E23 (Close-up: up in the ropes)  
-  - Backstage The prop skull ("It's plastic. It's also the understudy.") / **Cleat number 4** ✔ ("Empty. The rope end is far too neat.") / The fire curtain ("It has been painted to look like a curtain.")  
-  - Prop table A top hat ("There's a rabbit. It wants a lawyer.") / The ham ("It's evidence. Stop eating it.") / **The ribbon scissors** ✔ ("Back on the wrong hook. With fluff on.")  
-  - Stage, interval Mr. Chips ("He's looking right at you. Stop looking.") / **Up in the ropes** ✔ ("That's a gold elbow!") / The piano ("It's on the trapdoor. Since spring.")  
+  - Search the scene (mini game) finds Backstage: Cleat number 4 ("Empty. The rope end is far too neat."); Prop table: The ribbon scissors ("Back on the wrong hook. With fluff on."); Stage, interval: Up in the ropes ("That's a gold elbow!")  
 
 - **[J9] Whose glitter is it?** (identify, Scene Photos) → E42 (ID report: the glitter)  
   - Barnaby kept some in a jar. The magic cape ("Sewn on by a surgeon. It's going nowhere.") / The singer's slippers ("They squelch. They don't sparkle.") / **The host's jacket** ✔ ("It's still shedding. It never stops.")  

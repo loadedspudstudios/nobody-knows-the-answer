@@ -127,7 +127,7 @@ def add_jobs(c):
                 o[0] = {"label": o[0]["label"], "replies": ["TODO friendly: kind, keeps something back", "TODO professional: the facts", "TODO aggressive: blurts it out, cross"]}
             return {"type": "ask", "answer": 0, "options": o}
         return {"id": jid, "kind": "witness", "role": "field", "tool": "witness_statements", "title": title[:44], "witness": statement, "unlocks": unlocks,
-                "steps": [{"type": "approach", "prompt": "TODO what are they busy with?", "say": ["TODO hello, friendly", "TODO hello, professional", "TODO hello, aggressive"]}, ask(1), ask(2), ask(3)]}
+                "steps": [{"type": "phone", "prompt": "TODO what are they busy with?", "say": ["TODO hello, friendly", "TODO hello, calm", "TODO hello, firm"]}, ask(1), ask(2), ask(3)]}
 
     prints = [[1, 14, 1, 0], [2, -10, 0, 0], [0, -14, 2, 30]]
     c["jobs"] = [
@@ -158,9 +158,7 @@ def add_jobs(c):
         {**witness("J6", "TODO interview the true witness", "E12", "E22"), "after": "D21"},
         witness("J7", "TODO interview the false witness. Questions 1 and 2 must suit the other false witnesses too", "E30", "E31"),
         {"id": "J8", "kind": "scene", "role": "field", "tool": "scene_photos", "title": "TODO scene visit: three places", "unlocks": "E23",
-         "steps": [{"type": "spot", "place": f"TODO place {i}", "scene": scene, "prompt": "What stands out?", "answer": 0, "options": [
-             {"label": f"TODO spot {x}" + (" (right)" if x == "A" else ""), "reply": "TODO reply", "pos": pos} for x, pos in zip("ABC", ([0.2, 0.6], [0.5, 0.35], [0.8, 0.65]))]}
-             for i, scene in enumerate(("room", "hall", "street"), 1)]},
+         "steps": [{"type": "tape", "prompt": "Three tapes. Find what changed.", "spots": [{"place": f"TODO place {i}", "label": "TODO what turned up", "reply": "TODO reply"} for i in (1, 2, 3)]}]},
         {"id": "J9", "kind": "identify", "role": "field", "tool": "scene_photos", "title": "TODO who or what fits the description?",
          "unlocks": item("field", "scene_photos", "record", "slip", "TODO who or what it was, and which three things gave it away", type="ident"),
          "steps": [{"type": "profile", "prompt": "TODO who described it?", "wanted": ["TODO line 1", "TODO line 2", "TODO line 3"], "answer": 0, "options": [

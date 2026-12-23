@@ -296,21 +296,19 @@ Professor Edmund Shaw, maritime historian, was found dead at the bottom of the l
   - The face that fits ✔ → next hop: "It's Omar! You can ring them now."  
 
 - **[J6] Interview: Omar, gala bartender** (witness, Witness Statements) → E24 (Signed statement: Omar, gala bartender)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: How's the champagne? ("Flat. Like the speeches.") / Who tips best? ("The dead fish exhibit.") / **What could you see from the bar?** ✔ ("The staff corridor, and the lighthouse door.")  
   - Ask: **Who used the staff corridor?** ✔ ("Staff. One of them in rather a hurry.") / Did the jazz band ever stop? ("They took one break. For shrimp.") / Is that a real bow tie? ("It clips on. Tell nobody.")  
   - Ask: Best drink at the gala? ("The 'Shipwreck'. It's rum and regret.") / **Did anyone else go up?** ✔ ("Actually, yes...") / Who took the shrimp? ("I don't want to talk about the shrimp.")  
 
 - **[J7] Interview: Captain Hal, retired keeper** (witness, Witness Statements) → E33 (Signed statement: Captain Hal)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: **Did you ever look away?** ✔ ("Once or twice. It's a long half hour.") / Do you like museums? ("I like the chairs.") / Did you know the professor? ("He corrected my name tag.")  
   - Ask: What's your favourite boat? ("A dry one.") / **How was the punch?** ✔ ("Strong. I've had three. Or it's had me.") / Is it always this windy? ("That's the accordion.")  
   - Ask: Ever seen a ghost in the lighthouse? ("Twice. Both times it was a seagull.") / **Which way was your stool facing?** ✔ ("Facing? Well now...") / Did you know Edmund? ("Good man. Terrible at knots.")  
 
 - **[J8] Scene visit: Harbor Museum** (scene, Scene Photos) → E25 (Close-up: lighthouse top landing)  
-  - Gallery The visitor book ("'Too many anchors.' Five stars.") / A stuffed gull ("It has a better view than any of us.") / **The compass case** ✔ ("No scratches. Somebody had a key.")  
-  - Foot of the stairs **The telescope case** ✔ ("Unlocked. Neatly, too.") / A single shrimp ("Nobody will ever explain this.") / The fire bucket ("Full of sand and old gum.")  
-  - Lighthouse The lamp room ("Bright. Extremely bright. Ow.") / **The top landing** ✔ ("Something is caught on the railing.") / The window ("A seagull. A step up from pigeons.")  
+  - Search the scene (mini game) finds Gallery: The compass case ("No scratches. Somebody had a key."); Foot of the stairs: The telescope case ("Unlocked. Neatly, too."); Lighthouse: The top landing ("Something is caught on the railing.")  
 
 - **[J9] Whose keys were they?** (identify, Scene Photos) → E44 (ID report: the big key ring)  
   - Omar heard them before he saw them. The caterer's ("That IS a donut. It's a bit stale.") / **The director's** ✔ ("The iron one opens the lighthouse.") / Captain Hal's ("His opens a boat. The boat sank.")  

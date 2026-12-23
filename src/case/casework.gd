@@ -16,14 +16,9 @@ signal jobs_changed(id: String)
 signal exam_opened(id: String)
 
 const KINDS: Array[String] = ["exam", "compare", "finance", "cctv", "search", "witness", "scene", "identify"]
-## P26-02: how you talk to a witness. Friendly gets them talking but never quite sure, aggressive gets it out of them
-## in two questions if both are good ones.
-const APPROACHES: Array[String] = ["Friendly", "Professional", "Aggressive"]
-const FRIENDLY: int = 0
-const AGGRESSIVE: int = 2
 const SURE: String = "SURE"
 const HALF_SURE: String = "HALF SURE"
-const NOT_SIGNING: String = "They won't sign that. Ring them again."
+const NOT_SIGNING: String = "They won't sign that. Ask them again."
 const WRONG_LOCK_S: float = 10.0
 const RETAKE_S: float = 2.0
 const CLEAN_SHOT: float = 0.24  # how far off centre a photo may be, as a share of half the picture's height
@@ -93,7 +88,7 @@ func host_begin(case_data: Dictionary) -> void:
 	for j: Dictionary in case_data.get("jobs", []):
 		_jobs[j["id"]] = j
 		_st[j["id"]] = {"step": 0, "lock_ms": 0, "used": [], "trail": [], "last": "", "good": true, "done": false, "shot": 0.0, "blurry": false,
-			"approach": -1, "hits": 0, "log": [], "conf": "", "open": not j.has("after")}
+			"approach": 1, "hung_up": 0, "hits": 0, "log": [], "conf": "", "open": not j.has("after")}
 		if j["kind"] == "cctv":
 			_give_frame(j, case_data)
 		elif j["kind"] == "scene" or j["kind"] == "identify":
@@ -109,6 +104,7 @@ func host_open_after(dig_id: String) -> void:
 		if str(j.get("after", "")) == dig_id and not _st[j["id"]]["open"]:
 			_st[j["id"]]["open"] = true
 			_push(j["id"])
+			(get_parent().get_node("MiniGames") as MiniGames).host_opened("%s/%d" % [j["id"], int(_st[j["id"]]["step"])])
 
 
 ## The still carries its own picture: the page and the board piece draw the frame that was captured.
@@ -132,8 +128,8 @@ func _give_marks(j: Dictionary, case_data: Dictionary) -> void:
 			continue
 		pin["ring"] = true
 		var also: PackedStringArray = []
-		for s: Dictionary in (j["steps"] as Array).slice(0, -1):
-			also.append("%s: %s." % [s["place"], str(s["options"][int(s["answer"])]["label"]).to_lower()])
+		for s: Dictionary in (j["steps"][0]["spots"] as Array).slice(0, -1):
+			also.append("%s: %s." % [s["place"], str(s["label"]).to_lower()])
 		e["body"] = "%s\nAlso on site. %s" % [e["body"], " ".join(also)]
 
 
@@ -178,14 +174,6 @@ func host_step(peer: int, id: String, step: int, payload: Variant) -> void:
 			_photo(peer, j, st, float(payload))
 		"still":
 			_still(j, st, s, float(payload))
-		"approach":
-			var how := int(payload)
-			if how < 0 or how >= APPROACHES.size():
-				return
-			st["approach"] = how
-			st["trail"].append(APPROACHES[how])
-			st["log"].append({"who": "THEM", "text": str(s["say"][how])})
-			_advance(j, st, str(s["say"][how]))
 		"ask":
 			var q := int(payload)
 			if q < 0 or q >= (s["options"] as Array).size():
@@ -206,9 +194,22 @@ func host_step(peer: int, id: String, step: int, payload: Variant) -> void:
 	_push(id)
 
 
-## P33: the mini game of this step was won. `at`: where on the object, for the camera.
-func host_game_won(id: String, step: int, at: Array) -> void:
+## P33: the mini game of this step was won. `at`: where on the object, for the camera. `answer` is what won it, and
+## `tries` how often it went wrong first.
+func host_game_won(id: String, step: int, at: Array, answer: int = 0, tries: int = 0) -> void:
 	var s: Dictionary = _jobs[id]["steps"][step]
+	if s["type"] == "phone":
+		var g: Dictionary = (get_parent().get_node("MiniGames") as MiniGames)._games["%s/%d" % [id, step]]
+		var tone := WitnessGame.last_tone(answer, (g["half"]["seen"]["lines"] as Array).size())
+		_st[id].merge({"approach": tone, "hung_up": tries, "log": [{"who": "THEM", "text": str(s["say"][tone])}], "trail": [WitnessGame.TONES[tone].capitalize()]}, true)
+		_advance(_jobs[id], _st[id], str(s["say"][tone]))
+		_push(id)
+		return
+	if s["type"] == "tape":
+		_st[id]["trail"] = (s["spots"] as Array).map(func(x: Dictionary) -> String: return str(x["label"]))
+		_advance(_jobs[id], _st[id], "\n".join((s["spots"] as Array).map(func(x: Dictionary) -> String: return "%s: %s" % [x["place"], x["reply"]])))
+		_push(id)
+		return
 	var o: Dictionary = s["options"][int(s["answer"])] if s.has("options") else {"label": s["done"], "reply": s["reply"]}
 	if not at.is_empty():
 		_st[id]["found"] = at
@@ -287,22 +288,18 @@ func _ask(j: Dictionary, st: Dictionary, s: Dictionary, q: int) -> void:
 	st["log"].append({"who": "YOU", "text": str(o["label"])})
 	st["log"].append({"who": "THEM", "text": says})
 	if int(st["step"]) < (j["steps"] as Array).size() - 1:
-		if how == AGGRESSIVE:
-			st["step"] = int(st["step"]) + 1  # shouted at, they give you one more question, not two
 		_advance(j, st, says)
 		return
 	var hits := int(st["hits"])
-	var all := 2 if how == AGGRESSIVE else 3
-	if useful and (how == FRIENDLY or hits >= 2):
-		st["conf"] = SURE if hits == all and how != FRIENDLY else HALF_SURE
+	if useful and hits >= 2:
+		st["conf"] = SURE if hits == 3 and int(st["hung_up"]) == 0 else HALF_SURE  # P33: a wrong word on the phone made them less sure
 		_inv().host_signed(str(j["unlocks"]), str(st["conf"]))
 		_advance(j, st, says)
 		return
-	for k: String in ["step", "hits"]:
-		st[k] = 0
-	st["approach"] = -1
-	st["trail"] = []
-	st["log"] = []
+	st["step"] = 1  # they are still on the phone: ask again
+	st["hits"] = 0
+	st["trail"] = (st["trail"] as Array).slice(0, 1)
+	st["log"] = (st["log"] as Array).slice(0, 1)
 	_wrong(j, st, NOT_SIGNING, WRONG_LOCK_S)
 
 
@@ -333,8 +330,7 @@ func _view(j: Dictionary) -> Dictionary:
 	if j["kind"] == "witness":
 		v["log"] = (st["log"] as Array).duplicate(true)
 		v["conf"] = st["conf"]
-		var short := int(st["approach"]) == AGGRESSIVE
-		v["asks"] = [maxi(1, int(st["step"]) - (1 if short and int(st["step"]) > 1 else 0)), 2 if short else 3]
+		v["asks"] = [maxi(1, int(st["step"])), 3]
 	if st["done"]:
 		v["eid"] = j["unlocks"]
 		return v
@@ -350,7 +346,7 @@ func _sanitize(j: Dictionary, st: Dictionary) -> Dictionary:
 	if s.has("options"):
 		out["options"] = (s["options"] as Array).map(func(o: Dictionary) -> Dictionary:
 			var po := {"label": o["label"]}
-			for k: String in ["sub", "icon", "at", "look", "pos", "facts"]:
+			for k: String in ["sub", "icon", "at", "look", "facts"]:
 				if o.has(k):
 					po[k] = o[k]
 			return po)
@@ -364,11 +360,6 @@ func _sanitize(j: Dictionary, st: Dictionary) -> Dictionary:
 				if x["type"] == "still":
 					out.merge(_tape(x, _director()._current))
 			out["shot"] = st["shot"]
-		"approach":
-			out["options"] = APPROACHES.map(func(a: String) -> Dictionary: return {"label": a})
-		"spot":
-			out["place"] = s["place"]
-			out["scene"] = s["scene"]
 		"profile":
 			out["wanted"] = s["wanted"]
 	return out

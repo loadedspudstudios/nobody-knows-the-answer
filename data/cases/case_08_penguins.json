@@ -262,21 +262,23 @@
       ] }
     ] },
     {"id": "J6", "after": "D21", "kind": "witness", "role": "field", "tool": "witness_statements", "title": "Interview: Tam, gift shop", "witness": "E11", "unlocks": "E21", "steps": [
-      {"type": "approach", "prompt": "Tam is folding tiny T-shirts. Three questions.", "say": ["Hi! Welcome to the gift shop! Sorry. Habit.", "Tam, gift shop. Is it about the till?", "Please don't shout, the plushies are listening."]},
+      {"type": "phone", "prompt": "Tam is folding tiny T-shirts. Three questions.", "say": ["Hi! Welcome to the gift shop! Sorry. Habit.", "Tam, gift shop. Is it about the till?", "Please don't shout, the plushies are listening."]},
       {"type": "ask", "answer": 2, "options": [{"label": "What sells best?", "reply": "Snow globes. They're all upside down."}, {"label": "Is it always busy?", "reply": "There's a wasp. We're close."}, {"label": "Who was the raincoat for?", "replies": ["A kid, he said. He seemed nice.", "A child. He couldn't say how old.", "He made it up! He measured a penguin toy!"]}]},
       {"type": "ask", "answer": 0, "options": [{"label": "Did he pay with a card?", "reply": "Coins. All sticky. All smelling of vanilla."}, {"label": "Do you like your job?", "reply": "I get a discount on keyrings."}, {"label": "Have you been bitten?", "reply": "By Sir Waddles? Everybody has."}]},
       {"type": "ask", "answer": 1, "options": [{"label": "Do you sell many raincoats?", "reply": "Only when it rains. It didn't."}, {"label": "What did the man look like?", "reply": "Hm. He had something in his beard..."}, {"label": "Do you sell penguins?", "reply": "Plush. They've stopped being funny today."}]}
     ] },
     {"id": "J7", "kind": "witness", "role": "field", "tool": "witness_statements", "title": "Interview: Mr. Boggs, bench by the gate", "witness": "E29", "unlocks": "E30", "steps": [
-      {"type": "approach", "prompt": "Mr. Boggs has fed the pigeons. He's ready.", "say": ["Hello! Do you want to hear about my day?", "I was right here the whole time.", "I'm telling the zoo about you!"]},
+      {"type": "phone", "prompt": "Mr. Boggs has fed the pigeons. He's ready.", "say": ["Hello! Do you want to hear about my day?", "I was right here the whole time.", "I'm telling the zoo about you!"]},
       {"type": "ask", "answer": 0, "options": [{"label": "How long did you see it for?", "replies": ["Ages! Two seconds!", "A second or two. She walks fast.", "It was quick! She was quick! All right!"]}, {"label": "Have you seen the penguins?", "reply": "They're shorter than on television."}, {"label": "What's in your bag?", "reply": "Another bag."}]},
       {"type": "ask", "answer": 1, "options": [{"label": "Which animal is best?", "reply": "The one with the good sign."}, {"label": "Did it move at all?", "reply": "Not a muscle. Very calm, for a penguin."}, {"label": "Do you come here often?", "reply": "I'm not allowed near the goats."}]},
       {"type": "ask", "answer": 1, "options": [{"label": "What colour was the penguin?", "reply": "Penguin colour."}, {"label": "Did the penguin have a zip?", "reply": "A zip? Well. Yes, now you..."}, {"label": "Did it make a noise?", "reply": "It jingled."}]}
     ] },
     {"id": "J8", "kind": "scene", "role": "field", "tool": "scene_photos", "title": "Scene visit: Millbrook Zoo", "unlocks": "E22", "steps": [
-      {"type": "spot", "place": "Penguin pool", "scene": "dock", "prompt": "What stands out?", "answer": 2, "options": [{"label": "The feeding rock", "reply": "Eleven penguins, all looking at you.", "pos": [0.52, 0.34]}, {"label": "The slide", "reply": "It's for the penguins. It really is.", "pos": [0.2, 0.62]}, {"label": "The side gate", "reply": "On the latch. There's vanilla on it.", "pos": [0.78, 0.38]}]},
-      {"type": "spot", "place": "Gift shop", "scene": "stalls", "prompt": "What stands out?", "answer": 0, "options": [{"label": "The coat rack", "reply": "One gap. The smallest size.", "pos": [0.52, 0.34]}, {"label": "The postcards", "reply": "A wet patch behind the stand. Knee high.", "pos": [0.8, 0.66]}, {"label": "The snow globes", "reply": "It's snowing on a camel.", "pos": [0.2, 0.62]}]},
-      {"type": "spot", "place": "Main gate", "scene": "gate", "prompt": "What stands out?", "answer": 2, "options": [{"label": "The turnstile", "reply": "Somebody's scarf. Still turning.", "pos": [0.22, 0.62]}, {"label": "The balloon seller", "reply": "One balloon is a penguin. Only a balloon.", "pos": [0.76, 0.3]}, {"label": "The short child", "reply": "Is that a beak?", "pos": [0.5, 0.6]}]}
+      {"type": "tape", "prompt": "Three tapes. Find what changed.", "spots": [
+        {"place": "Penguin pool", "label": "The side gate", "reply": "On the latch. There's vanilla on it."},
+        {"place": "Gift shop", "label": "The coat rack", "reply": "One gap. The smallest size."},
+        {"place": "Main gate", "label": "The short child", "reply": "Is that a beak?"}
+      ]}
     ] },
     {"id": "J9", "kind": "identify", "role": "field", "tool": "scene_photos", "title": "Who was the short child?", "unlocks": "E41", "steps": [
       {"type": "profile", "prompt": "The gate measured them on the way out.", "wanted": ["62 cm tall", "No arms showing", "Wet feet"], "answer": 2, "options": [{"label": "A garden gnome", "facts": ["62 cm tall", "Both arms showing", "No feet"], "reply": "He's from the gift shop. He's not leaving."}, {"label": "A boy with a kite", "facts": ["110 cm tall", "Both arms showing", "Dry feet"], "reply": "He's a boy. He showed us his kite."}, {"label": "Sir Waddles", "facts": ["62 cm tall", "No arms showing", "Wet feet"], "reply": "Oh no. Oh, he looks so smart."}]}

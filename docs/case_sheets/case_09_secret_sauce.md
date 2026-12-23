@@ -287,21 +287,19 @@ Auntie Mo's Mystery Sauce has been a secret for forty years. This morning at the
   - The face that fits ✔ → next hop: "It's Sandra! You can ring them now."  
 
 - **[J6] Interview: Sandra, night baker** (witness, Witness Statements) → E22 (Signed statement: Sandra, night baker)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: **How well do you hear next door?** ✔ ("Every word. It's a thin wall.") / What are you baking? ("Regret. And rolls.") / Do you ever sleep? ("I've read about it.")  
   - Ask: Do you like the sauce? ("It's better than some people.") / **How did the typing sound?** ✔ ("Two fingers. Then a cheer. Then nothing.") / Who's your favourite? ("The oven.")  
   - Ask: Can I have a roll? ("No.") / What time do you start? ("Before you go to bed. Think about that.") / **Did you see who came out?** ✔ ("See him? I HEARD him first...")  
 
 - **[J7] Interview: Dale, rally parking** (witness, Witness Statements) → E31 (Signed statement: Dale)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: Is it always this busy? ("It's a field.") / **How close did you get?** ✔ ("Not very. It didn't seem polite.") / What did you eat? ("One of everything. Slowly.")  
   - Ask: How many stars for the rally? ("Two. The moon was good.") / Do you like sauce? ("I like to know where it's been.") / **Did she say hello back?** ✔ ("Never said a word. Typical critic.")  
   - Ask: Did she say anything? ("Not a word. Cold.") / How big was the hat? ("About six feet. Across.") / **Is she still there?** ✔ ("Funny you ask...")  
 
 - **[J8] Scene visit: the food truck rally** (scene, Scene Photos) → E23 (Close-up: the office window)  
-  - Kitchen office **The keyboard** ✔ ("Orange fingerprints. Two fingers' worth.") / The wall planner ("Friday says 'NOTHING'. Underlined.") / The apron hook ("One apron short. One burnt sleeve left.")  
-  - Rally path The hedge ("Two dents. A big one and a thin one.") / **The office bin** ✔ ("Strips of paper. One has a leek on it.") / A parasol ("Chained up. It looks guilty.")  
-  - Rally kitchen, night The other hedge ("A man. With chips. Leave him be.") / The bakery ("Sandra, looking right at the camera.") / **The office window** ✔ ("Is that a leek?")  
+  - Search the scene (mini game) finds Kitchen office: The keyboard ("Orange fingerprints. Two fingers' worth."); Rally path: The office bin ("Strips of paper. One has a leek on it."); Rally kitchen, night: The office window ("Is that a leek?")  
 
 - **[J9] Who jumped in the hedge?** (identify, Scene Photos) → E42 (ID report: the singer)  
   - Sandra waved a baguette at him. Bruno, rival ("He was already in the hedge.") / **Jasper, prep cook** ✔ ("He still knows all the words.") / Dale, parking ("He only whistles. It's about parking.")  

@@ -268,21 +268,23 @@
       ] }
     ] },
     {"id": "J6", "after": "D21", "kind": "witness", "role": "field", "tool": "witness_statements", "title": "Interview: Mrs. Ono", "witness": "E12", "unlocks": "E23", "steps": [
-      {"type": "approach", "prompt": "Mrs. Ono has agreed to a few questions. Choose wisely.", "say": ["Oh, how lovely. Are you eating properly?", "This is Mrs. Ono. I have a kettle on.", "Young person. I taught school for forty years."]},
+      {"type": "phone", "prompt": "Mrs. Ono has agreed to a few questions. Choose wisely.", "say": ["Oh, how lovely. Are you eating properly?", "This is Mrs. Ono. I have a kettle on.", "Young person. I taught school for forty years."]},
       {"type": "ask", "answer": 0, "options": [{"label": "What did you see from the door?", "replies": ["A tired little boy. I shan't tell on him.", "The boy, his wagon, and no hurry at all.", "A guilty child! I know one when I see one!"]}, {"label": "What's in the paper today?", "reply": "I don't know. It was late."}, {"label": "Do you have a cat?", "reply": "I have a husband."}]},
       {"type": "ask", "answer": 1, "options": [{"label": "Is it a nice street?", "reply": "It has 212 rules, dear."}, {"label": "Did he have anything with him?", "reply": "That wagon. It was empty. He kept checking."}, {"label": "Do you read the comics?", "reply": "Only for the crime."}]},
       {"type": "ask", "answer": 2, "options": [{"label": "Was anything else late today?", "reply": "My husband. Every day. Since 1987."}, {"label": "Do YOU smell like tuna?", "reply": "Young person, I will be calling your supervisor."}, {"label": "Which way did the paperboy come from?", "reply": "Oh! Now that you mention it..."}]}
     ] },
     {"id": "J7", "kind": "witness", "role": "field", "tool": "witness_statements", "title": "Interview: Mr. Delgado, house 5", "witness": "E31", "unlocks": "E32", "steps": [
-      {"type": "approach", "prompt": "Mr. Delgado is jogging on the spot. Ask quickly.", "say": ["Morning! Isn't it a gorgeous morning!", "I see everything on this street. Everything.", "I don't have to talk to you! I have rights!"]},
+      {"type": "phone", "prompt": "Mr. Delgado is jogging on the spot. Ask quickly.", "say": ["Morning! Isn't it a gorgeous morning!", "I see everything on this street. Everything.", "I don't have to talk to you! I have rights!"]},
       {"type": "ask", "answer": 1, "options": [{"label": "Do you like Saturdays?", "reply": "It's a rule. Rule 40."}, {"label": "How well could you see it?", "replies": ["Very well! It was a sort of... blur.", "Well enough. It went by fast.", "It was a blur! An orange blur! All right?"]}, {"label": "Who has the best lawn?", "reply": "I'm not allowed to say."}]},
       {"type": "ask", "answer": 2, "options": [{"label": "What time do you get up?", "reply": "Before the birds. They hate it."}, {"label": "Do you own a wagon?", "reply": "Do I look nine?"}, {"label": "Did it meow?", "reply": "No. Not once. Very quiet cat."}]},
       {"type": "ask", "answer": 2, "options": [{"label": "How far do you jog?", "reply": "Four houses. Then I walk back. Then I lie down."}, {"label": "Does Barb own a cat?", "reply": "Not officially."}, {"label": "Do you jog with your contacts in?", "reply": "Contacts? While jogging? Well..."}]}
     ] },
     {"id": "J8", "kind": "scene", "role": "field", "tool": "scene_photos", "title": "Scene visit: Maple Court", "unlocks": "E24", "steps": [
-      {"type": "spot", "place": "Henderson hedge", "scene": "garden", "prompt": "What stands out?", "answer": 0, "options": [{"label": "The gap in the hedge", "reply": "Cat-sized. A big cat, but still.", "pos": [0.5, 0.7]}, {"label": "A garden gnome", "reply": "He saw everything. He's saying nothing.", "pos": [0.22, 0.36]}, {"label": "The bird bath", "reply": "Empty. The birds have moved out.", "pos": [0.78, 0.38]}]},
-      {"type": "spot", "place": "Pham driveway", "scene": "lot", "prompt": "What stands out?", "answer": 1, "options": [{"label": "The basketball hoop", "reply": "One sock. Good shot.", "pos": [0.78, 0.38]}, {"label": "The wet tracks", "reply": "Two thin lines, going up. None come back.", "pos": [0.52, 0.34]}, {"label": "A lemonade stand", "reply": "Closed. Under investigation. Not by us.", "pos": [0.2, 0.62]}]},
-      {"type": "spot", "place": "Pham backyard", "scene": "garden", "prompt": "What stands out?", "answer": 0, "options": [{"label": "Tree house window", "reply": "There's something in there.", "pos": [0.7, 0.28]}, {"label": "The swing", "reply": "It's a swing. Whee.", "pos": [0.2, 0.7]}, {"label": "The garage door", "reply": "It is a garage. It remains a garage.", "pos": [0.45, 0.6]}]}
+      {"type": "tape", "prompt": "Three tapes. Find what changed.", "spots": [
+        {"place": "Henderson hedge", "label": "The gap in the hedge", "reply": "Cat-sized. A big cat, but still."},
+        {"place": "Pham driveway", "label": "The wet tracks", "reply": "Two thin lines, going up. None come back."},
+        {"place": "Pham backyard", "label": "Tree house window", "reply": "There's something in there."}
+      ]}
     ] },
     {"id": "J9", "kind": "identify", "role": "field", "tool": "scene_photos", "title": "Which wagon rolled past?", "unlocks": "E43", "steps": [
       {"type": "profile", "prompt": "The doorbell heard it before it saw it.", "wanted": ["Red", "Blanket on top", "Meows"], "answer": 2, "options": [{"label": "Trout's golf cart", "facts": ["White", "Blanket on top", "Beeps"], "reply": "It beeps. It's also not allowed. Rule 88."}, {"label": "Mrs. Ono's cart", "facts": ["Red", "Potatoes on top", "Quiet"], "reply": "Those are potatoes. We asked them."}, {"label": "Kevin's wagon", "facts": ["Red", "Blanket on top", "Meows"], "reply": "Wagons don't meow. This one did."}]}

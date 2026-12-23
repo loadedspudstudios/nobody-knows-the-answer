@@ -263,21 +263,23 @@
       ] }
     ] },
     {"id": "J6", "after": "D21", "kind": "witness", "role": "field", "tool": "witness_statements", "title": "Interview: Barnaby, stagehand", "witness": "E12", "unlocks": "E22", "steps": [
-      {"type": "approach", "prompt": "Barnaby is holding a broom, and it's sparkling.", "say": ["Oh, hey. Yeah. Poor Monty. Ask away.", "Barnaby, backstage. I've got a broom going.", "Hey, I tied it! I tied it properly!"]},
+      {"type": "phone", "prompt": "Barnaby is holding a broom, and it's sparkling.", "say": ["Oh, hey. Yeah. Poor Monty. Ask away.", "Barnaby, backstage. I've got a broom going.", "Hey, I tied it! I tied it properly!"]},
       {"type": "ask", "answer": 1, "options": [{"label": "What's the best act?", "reply": "The interval."}, {"label": "Who goes up that ladder?", "replies": ["Only crew. I wouldn't like to say who.", "Me, and anyone with a master card.", "Me and the boss! Nobody else! Ask the door!"]}, {"label": "Do you like the sea?", "reply": "It never keeps still."}]},
       {"type": "ask", "answer": 2, "options": [{"label": "How many sandbags are there?", "reply": "Eight. I named them. I miss Four."}, {"label": "Is the ship always this quiet?", "reply": "That's the engine. It's sulking."}, {"label": "Was anything out of place?", "reply": "Glitter. On my clean ladder. Gold glitter."}]},
       {"type": "ask", "answer": 0, "options": [{"label": "Why is your broom gold?", "reply": "Funny you should say that..."}, {"label": "Are you a performer?", "reply": "I did a backflip in 1987. By accident."}, {"label": "What's in the sandbags?", "reply": "You're a detective, are you?"}]}
     ] },
     {"id": "J7", "kind": "witness", "role": "field", "tool": "witness_statements", "title": "Interview: Mrs. Applegate", "witness": "E30", "unlocks": "E31", "steps": [
-      {"type": "approach", "prompt": "Mrs. Applegate has a cardigan, a sherry and one minute.", "say": ["How lovely! Is it about the buffet?", "I noticed it straight away. Sort of.", "You mind your manners! I'm on holiday!"]},
+      {"type": "phone", "prompt": "Mrs. Applegate has a cardigan, a sherry and one minute.", "say": ["How lovely! Is it about the buffet?", "I noticed it straight away. Sort of.", "You mind your manners! I'm on holiday!"]},
       {"type": "ask", "answer": 2, "options": [{"label": "Did you enjoy the show?", "reply": "I clapped. I thought it was the end."}, {"label": "Which cabin are you in?", "reply": "The one that moves."}, {"label": "How good was your view?", "replies": ["Very good. From the side. Behind a plant.", "So-so. It's dim back there.", "I couldn't see a thing! There! I said it!"]}]},
       {"type": "ask", "answer": 0, "options": [{"label": "Did she speak to you?", "reply": "Not a word. I thought that was odd."}, {"label": "Did you try the ham?", "reply": "The ham is why I was backstage."}, {"label": "Do you like magic?", "reply": "I've been sawn in half. It's fine."}]},
       {"type": "ask", "answer": 0, "options": [{"label": "Was it hanging on anything?", "reply": "Well, now you mention it..."}, {"label": "What did the doctor say?", "reply": "Nothing. Very rude."}, {"label": "Did you see her face?", "reply": "I looked at the coat, dear. It was a nice coat."}]}
     ] },
     {"id": "J8", "kind": "scene", "role": "field", "tool": "scene_photos", "title": "Scene visit: the Barnacle Theatre", "unlocks": "E23", "steps": [
-      {"type": "spot", "place": "Backstage", "scene": "stage", "prompt": "What stands out?", "answer": 1, "options": [{"label": "The prop skull", "reply": "It's plastic. It's also the understudy.", "pos": [0.2, 0.62]}, {"label": "Cleat number 4", "reply": "Empty. The rope end is far too neat.", "pos": [0.78, 0.38]}, {"label": "The fire curtain", "reply": "It has been painted to look like a curtain.", "pos": [0.52, 0.34]}]},
-      {"type": "spot", "place": "Prop table", "scene": "room", "prompt": "What stands out?", "answer": 2, "options": [{"label": "A top hat", "reply": "There's a rabbit. It wants a lawyer.", "pos": [0.2, 0.62]}, {"label": "The ham", "reply": "It's evidence. Stop eating it.", "pos": [0.8, 0.66]}, {"label": "The ribbon scissors", "reply": "Back on the wrong hook. With fluff on.", "pos": [0.52, 0.34]}]},
-      {"type": "spot", "place": "Stage, interval", "scene": "stage", "prompt": "What stands out?", "answer": 1, "options": [{"label": "Mr. Chips", "reply": "He's looking right at you. Stop looking.", "pos": [0.3, 0.72]}, {"label": "Up in the ropes", "reply": "That's a gold elbow!", "pos": [0.62, 0.14]}, {"label": "The piano", "reply": "It's on the trapdoor. Since spring.", "pos": [0.82, 0.66]}]}
+      {"type": "tape", "prompt": "Three tapes. Find what changed.", "spots": [
+        {"place": "Backstage", "label": "Cleat number 4", "reply": "Empty. The rope end is far too neat."},
+        {"place": "Prop table", "label": "The ribbon scissors", "reply": "Back on the wrong hook. With fluff on."},
+        {"place": "Stage, interval", "label": "Up in the ropes", "reply": "That's a gold elbow!"}
+      ]}
     ] },
     {"id": "J9", "kind": "identify", "role": "field", "tool": "scene_photos", "title": "Whose glitter is it?", "unlocks": "E42", "steps": [
       {"type": "profile", "prompt": "Barnaby kept some in a jar.", "wanted": ["Gold", "Sheds on ladders", "Smells of hairspray"], "answer": 2, "options": [{"label": "The magic cape", "facts": ["Gold", "Stays put", "Smells of rabbit"], "reply": "Sewn on by a surgeon. It's going nowhere."}, {"label": "The singer's slippers", "facts": ["Silver", "Stays put", "Smells of chlorine"], "reply": "They squelch. They don't sparkle."}, {"label": "The host's jacket", "facts": ["Gold", "Sheds on ladders", "Smells of hairspray"], "reply": "It's still shedding. It never stops."}]}

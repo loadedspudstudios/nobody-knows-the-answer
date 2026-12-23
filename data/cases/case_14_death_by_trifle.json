@@ -963,7 +963,7 @@
       "witness": "E12",
       "steps": [
         {
-          "type": "approach",
+          "type": "phone",
           "prompt": "Pam has a camera on her shoulder and a spoon in her pocket.",
           "say": ["Hiya! Mind the cable. And that one. And that one.", "Pam Okoro, camera 2. I film hands, mostly.", "I had TWO HELPINGS! Is that what this is ABOUT?"]
         },
@@ -1009,7 +1009,7 @@
       "witness": "E30",
       "steps": [
         {
-          "type": "approach",
+          "type": "phone",
           "prompt": "Desmond lifts one headphone. Only one.",
           "say": ["Hello. HELLO. Sorry. Hello.", "Desmond. Sound. I hear everything. It's a burden.", "Ow! Not into the MICROPHONE!"]
         },
@@ -1053,42 +1053,11 @@
       "title": "Scene visit: table, oven, bins",
       "unlocks": "E23",
       "steps": [
-        {
-          "type": "spot",
-          "place": "The trifle table",
-          "scene": "stage",
-          "prompt": "What stands out?",
-          "answer": 0,
-          "options": [
-            {"label": "A bun in a doorway", "reply": "Holding the freezer open. Iced. Pink.", "pos": [0.2, 0.62]},
-            {"label": "A trifle, with a face in it", "reply": "You can see the moustache. It's perfect.", "pos": [0.52, 0.34]},
-            {"label": "Eleven spoons", "reply": "Waiting. Shame on them.", "pos": [0.8, 0.66]}
-          ]
-        },
-        {
-          "type": "spot",
-          "place": "The benches",
-          "scene": "room",
-          "prompt": "What stands out?",
-          "answer": 1,
-          "options": [
-            {"label": "A mixing bowl", "reply": "It's been licked. By a professional.", "pos": [0.22, 0.36]},
-            {"label": "A cardboard Marigold", "reply": "Life size. It normally lives in the car park.", "pos": [0.5, 0.7]},
-            {"label": "A row of buns", "reply": "All iced. By yesterday, going by the crust.", "pos": [0.78, 0.4]}
-          ]
-        },
-        {
-          "type": "spot",
-          "place": "The crew table",
-          "scene": "stalls",
-          "prompt": "What stands out?",
-          "answer": 2,
-          "options": [
-            {"label": "A tea urn", "reply": "Full. Nobody ever came for it.", "pos": [0.3, 0.72]},
-            {"label": "A headset", "reply": "Sticky.", "pos": [0.6, 0.2]},
-            {"label": "One slice of pudding", "reply": "With a dent in it. You put your spoon down.", "pos": [0.82, 0.64]}
-          ]
-        }
+        {"type": "tape", "prompt": "Three tapes. Find what changed.", "spots": [
+          {"place": "The trifle table", "label": "A bun in a doorway", "reply": "Holding the freezer open. Iced. Pink."},
+          {"place": "The benches", "label": "A cardboard Marigold", "reply": "Life size. It normally lives in the car park."},
+          {"place": "The crew table", "label": "One slice of pudding", "reply": "With a dent in it. You put your spoon down."}
+        ]}
       ]
     },
     {

@@ -283,21 +283,19 @@ The World's Second-Largest Button, four feet across and the pride of the Millbro
   - The face that fits ✔ → next hop: "It's Colin! You can ring them now."  
 
 - **[J6] Interview: Colin, cafe waiter** (witness, Witness Statements) → E21 (Signed statement: Colin, cafe waiter)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: What's good here? ("The view of other cafes.") / **How big was the table?** ✔ ("Four feet across. Bigger than any of ours.") / Do you like buttons? ("I like zips. Don't tell the museum.")  
   - Ask: How long have you worked here? ("Since the good spoons.") / Where do lost tables go? ("I've never had to ask before.") / **Did it make any noise?** ✔ ("It hummed. Then it bumped the pie stand.")  
   - Ask: **Who was pushing the table?** ✔ ("Pushing? Now you say it...") / What soup is it? ("Minestrone. One bowl is missing.") / Do tables often leave? ("Not on their own. Not usually.")  
 
 - **[J7] Interview: Nigel, cloakroom attendant** (witness, Witness Statements) → E30 (Signed statement: Nigel)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: Is this your first Museum Night? ("And the last.") / Did you have the soup? ("The soup had me.") / **How far away was he?** ✔ ("Across the way. With a lot of coats between.")  
   - Ask: **Did you see his face?** ✔ ("It was more of a general shape.") / What's your favourite button? ("Lift, going up.") / Did you buy anything? ("A magnet. It's stuck to me.")  
   - Ask: **Was anyone else on the roof?** ✔ ("Only the scouts. With their tents. And their... oh.") / Which coat is Mr. Finch's? ("The one with the zips. All zips. No coat.") / Is this my coat? ("No.")  
 
 - **[J8] Scene visit: Button Museum** (scene, Scene Photos) → E22 (Close-up: the car park)  
-  - Hall of Buttons The skylight ("Shut. A spider lives on the handle.") / **The rope barrier** ✔ ("Unhooked, and politely put back.") / The donation box ("Eleven buttons and a zip.")  
-  - Museum cafe The cake stand ("Somebody bumped it. Hard.") / The till ("It says 'table 40'. There isn't one.") / **Table 12** ✔ ("No tablecloth. It looks embarrassed.")  
-  - Car park The fountain ("A duck. Off duty.") / The ticket booth ("'Back in 5 minutes.' It's from 2009.") / **The van in bay 9** ✔ ("Something beige. Something round.")  
+  - Search the scene (mini game) finds Hall of Buttons: The rope barrier ("Unhooked, and politely put back."); Museum cafe: Table 12 ("No tablecloth. It looks embarrassed."); Car park: The van in bay 9 ("Something beige. Something round.")  
 
 - **[J9] Which van was waiting?** (identify, Scene Photos) → E41 (ID report: the van)  
   - A guest got stuck behind it. Cafe bread van ("It's bread. All the way down.") / **Plum Knitwear van** ✔ ("The passenger seat has a sweater on.") / Zipper Museum bus ("You have to unzip it to get in.")  
