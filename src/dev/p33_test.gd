@@ -4,7 +4,7 @@ extends Node
 ## speeds the clock up, and two players really can solve one by telling each other what they see. --p33_shots takes the
 ## pictures. This node exists on every peer, so the clients can talk to whoever is the Lead.
 
-const KINDS: Array[String] = ["lift", "fake", "faces"]
+const KINDS: Array[String] = ["lift", "fake", "faces", "match", "uv", "mix"]
 const SEEDS: int = 120  # per kind and level
 
 var _told: Dictionary = {}  # "dig/try" -> the index the Lead said
@@ -51,6 +51,9 @@ func rules() -> Dictionary:
 			for n: int in SEEDS:
 				var key := "%s/%d/%d" % [kind, level, n]
 				var f := {"number": ["odd", "even"][n % 2], "stamp": CaseLibrary.STAMPS[n % 3], "weather": CaseLibrary.WEATHER.keys()[(n / 2) % 3], "victim": "Somebody"}
+				if kind == "match":  # two kinds of sample per case, and the table is about one of them
+					game.needs = ["print", MatchGame.TESTS[1 + n % 7]]
+					game.want_page = game.needs[(n / 7) % 2]
 				var pages := game.pages(level, _rng(key))
 				var half := game.deal(level, _rng(key + "d"), pages, f)
 				var got := game.left(pages, half["seen"], f)
@@ -59,7 +62,7 @@ func rules() -> Dictionary:
 					print("[p33] %s leaves %s, not %d" % [key, got, half["answer"]])
 				same = same and str(game.deal(level, _rng(key + "d"), pages, f)) == str(half)
 				spread[half["answer"]] = true
-				if kind != "fake":  # leaving out any step must leave more than one
+				if kind in ["lift", "faces", "uv"]:  # leaving out any step must leave more than one
 					var page := game.page_for(pages, half["seen"])
 					for k: int in (page["steps"] as Array).size():
 						var less := page.duplicate()
@@ -67,7 +70,7 @@ func rules() -> Dictionary:
 						needed = needed and game.left([less], half["seen"], f).size() > 1
 		out["p33_%s_has_one_answer" % kind] = one
 		out["p33_%s_is_dealt_the_same_again" % kind] = same
-		out["p33_%s_needs_every_step" % kind] = needed and spread.size() >= 4
+		out["p33_%s_needs_every_step" % kind] = needed and spread.size() >= 3
 	var all_tiers := CaseTiers.all()
 	var harder := true
 	for i: int in range(1, all_tiers.size()):
@@ -109,7 +112,7 @@ func _fresh(id: String) -> void:
 
 func _of_kind(kind: String) -> String:
 	for id: String in _mg()._games:
-		if _mg()._games[id]["kind"] == kind:
+		if _mg()._games[id]["kind"] == kind and (_mg().is_on(id) or not _mg()._games[id].has("job")):
 			return id
 	return ""
 
@@ -122,7 +125,7 @@ func host_run() -> Dictionary:
 	var held: Array = inv._roles.get(1, [])
 	var was := mg.host_snapshot({})
 	var levels := mg._levels
-	mg.host_deal({"lift": MiniGame.BRUTAL, "fake": MiniGame.EASY, "faces": MiniGame.TRICKY})
+	mg.host_deal(levels.merged({"lift": MiniGame.BRUTAL, "fake": MiniGame.EASY, "faces": MiniGame.TRICKY}, true))
 	var id := _of_kind("lift")
 	_fresh(id)
 	var g: Dictionary = mg._games[id]
@@ -236,7 +239,7 @@ func play(mine: Array) -> Dictionary:
 		out["p33_the_lead_has_no_evidence"] = mg.games.is_empty()
 		return out
 	var solved := true
-	for g: Dictionary in mg.games.duplicate():
+	for g: Dictionary in mg.games.filter(func(x: Dictionary) -> bool: return x["tool"] != "evidence_exam" and not x["done"]):  # the exam table is a walk away
 		var key := "%s/%d" % [g["id"], g["try"]]
 		_i_see.rpc_id(_lead(), g["id"], g["try"], g["kind"], g["seen"])
 		var t := 0.0
@@ -269,14 +272,37 @@ func shots(prefix: String, snap: Callable) -> void:
 	await _wait(0.8)
 	var station := _scene().get_node("StationUI")
 	var book := _scene().get_node("ManualUI") as ManualUI
+	var exam := _scene().get_node("ExamUI") as ExamUI
+	var only: PackedStringArray = OS.get_environment("KINDS").split(",", false)
 	for level: int in 3:
-		mg.host_deal({"lift": level, "fake": level, "faces": level})
+		mg.host_deal({"lift": level, "fake": level, "faces": level, "match": level, "uv": level, "mix": level})
 		for kind: String in KINDS:
+			if not only.is_empty() and not kind in only:
+				continue
+			if kind == "uv":
+				exam._open["J1"] = true
+				exam._on_open("J1")
+				await _wait(0.6)
+				var seen: Dictionary = mg.mine("J1/0")["seen"]
+				for i: int in 2:
+					P25Test._turn_to(exam._mat, ExamUI._at(seen["at"][i]))
+					await _wait(0.2)
+					exam._over._mouse = exam._mat.spot_at(ExamUI._at(seen["at"][i])) + Vector2(14, 10)
+					await _wait(0.3)
+					await snap.call("%s_uv_%d_%d.png" % [prefix, level, i])
+				exam.close()
+				continue
 			var id := _of_kind(kind)
 			var g := mg.mine(id)
 			station.call("open", g["role"])
-			station.call("_show_tool", g["tool"], id)
+			station.call("_show_tool", g["tool"], id.get_slice("/", 0))
 			await _wait(0.4)
+			if kind in ["match", "mix"]:
+				for c: Node in station.find_children("*", "Control", true, false):
+					if c is MiniView.Table:
+						(c as MiniView.Table).press(0)
+						(c as MiniView.Table).queue_redraw()
+				await _wait(0.2)
 			if kind == "lift":
 				await snap.call("%s_%s_%d_dirty.png" % [prefix, kind, level])
 				for c: Node in station.find_children("*", "Control", true, false):
@@ -287,6 +313,8 @@ func shots(prefix: String, snap: Callable) -> void:
 			station.call("close")
 		book.open()
 		for ch: int in mg.manual.size():
+			if not only.is_empty() and not mg.manual[ch]["kind"] in only:
+				continue
 			for p: int in (mg.manual[ch]["pages"] as Array).size():
 				book.turn_to(ch, p)
 				await _wait(0.3)

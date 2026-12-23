@@ -17,6 +17,11 @@ const EASY: int = 0
 const TRICKY: int = 1
 const BRUTAL: int = 2
 
+## What the case asks for, set by MiniGames before dealing. Most kinds need none of it.
+var needs: Array = []  # pages the manual can't do without (MatchGame: the kinds of sample in this case)
+var want_page: String = ""  # the page this table has to be about
+var places: Array = []  # where on the object there is room (UvGame)
+
 
 static func of(kind: String) -> MiniGame:
 	match kind:
@@ -26,6 +31,12 @@ static func of(kind: String) -> MiniGame:
 			return FakeGame.new()
 		"faces":
 			return FacesGame.new()
+		"match":
+			return MatchGame.new()
+		"uv":
+			return UvGame.new()
+		"mix":
+			return MixGame.new()
 	return null
 
 
