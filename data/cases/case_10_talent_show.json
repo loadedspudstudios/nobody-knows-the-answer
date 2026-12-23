@@ -300,6 +300,14 @@
     "E02": {"role": "intel", "tool": "access_logs", "text": "Check the cameras for the interval (Camera and Keycard Logs)."},
     "E05": {"role": "lead", "tool": "suspect_files", "text": "Ask Duke why his hair is wet (Suspect Files)."}
   },
+  "reliability": {
+    "untrue": [
+      { "item": "E01", "kind": "lie", "truth": "Up in the fly loft from 21:39", "by": "E04" },
+      { "item": "E02", "kind": "lie", "truth": "In the hot tub, in his jacket", "by": "E05" },
+      { "item": "E30", "kind": "mistake", "truth": "The doctor was a bathrobe", "by": "E31" }
+    ],
+    "half": ["E13", "E15", "E36"]
+  },
   "rooms": ["interrogation", "forensics", "cctv", "archive"],
   "interrogation": {
     "questions": [
@@ -378,14 +386,14 @@
         "view": {"event": "Where was Dr. Holm at 21:44?", "note": "Kip waved at an inflatable swan; Dr. Holm was on a call in the ship's hospital until 21:58."},
         "kind": "mistaken_identity",
         "note": "The 'doctor' was a pool swan.",
-        "verify": "Call Kip (Witness Statements)." },
+        "verify": "Call Kip (Witness Statements).", "truth": "It was a swan from the pool" },
       { "witness": {"title": "Witness: Chef Renaud", "pin": {"piece": "quote", "big": "I HEARD HER SAWING", "fact": "behind the stage, 21:44"}, "body": "At sixteen minutes to ten I hear the doctor behind the stage, with a saw. Bzzz! I know this sound. I say to myself, Renaud, she is cutting something.", "timestamp": "21:44"},
         "tell": {"title": "Signed statement: Chef Renaud", "pin": {"piece": "quote", "big": "THE ICE SCULPTOR", "fact": "it was a dolphin"}, "body": "It was not the doctor. It was Pierre. He was carving the dolphin for the midnight buffet. I ordered this dolphin. I shouted at him about this dolphin. I forgot the dolphin."},
         "interview": {"title": "Interview: Chef Renaud", "prompt": "Chef Renaud is holding a ladle like a sword.", "options": [{"label": "Did you see her?", "reply": "I do not need to see. I have EARS.", "retry_s": 20}, {"label": "What's for the midnight buffet?", "reply": "Everything. And a dolphin.", "retry_s": 20}, {"label": "Who else owns a saw?", "reply": "Nobody! Only Pierre, for the... ah.", "tells": true}]},
         "view": {"event": "Where was Dr. Holm at 21:44?", "note": "Renaud heard the ice sculptor at work; Dr. Holm was on a call in the ship's hospital until 21:58."},
         "kind": "overheard",
         "note": "The sawing was an ice dolphin.",
-        "verify": "Call Chef Renaud (Witness Statements)." }
+        "verify": "Call Chef Renaud (Witness Statements).", "truth": "It was an ice dolphin" }
     ]
   }
 }

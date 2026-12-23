@@ -88,6 +88,9 @@ static func _herring(c: Dictionary, h: Dictionary) -> void:
 	c["verifies"][w["witness"]]["text"] = h["verify"]
 	w["kind"] = h["kind"]
 	w["note"] = h["note"]
+	for u: Dictionary in c["reliability"]["untrue"]:  # P27-03
+		if u["item"] == w["witness"]:
+			u["truth"] = h["truth"]
 
 
 static func _swap(x: Variant, find: String, put: String) -> Variant:

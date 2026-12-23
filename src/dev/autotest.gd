@@ -27,6 +27,7 @@ var _p20: P20Test
 var _p24: P24Test
 var _p25: P25Test
 var _p26: P26Test
+var _p27: P27Test
 var _p30: P30Test
 var _p21: P21Test
 var _p31: P31Test
@@ -73,6 +74,9 @@ func _ready() -> void:
 	_p26 = P26Test.new()
 	_p26.name = "P26"
 	add_child(_p26)
+	_p27 = P27Test.new()
+	_p27.name = "P27"
+	add_child(_p27)
 	_p21 = P21Test.new()
 	_p21.name = "P21"
 	add_child(_p21)
@@ -311,6 +315,7 @@ func _run_host_loop() -> void:
 	_host_checks.merge(await _p24.host_run())
 	_host_checks.merge(await _p25.host_run())
 	_host_checks.merge(await _p26.host_run())
+	_host_checks.merge(await _p27.host_run())
 	_host_checks.merge(await _p20.host_run())
 	if _expect_ghost:
 		await _host_ghost_checks(inv, d)
@@ -358,6 +363,7 @@ func _run_host_loop() -> void:
 	var k1 := _pin_test(inv, 1, "E03", "", Vector2(-3.0, 0.2))
 	var k2 := _pin_test(inv, 1, "E04", "23:10", Vector2(0.0, 0.2))
 	board.host_string(1, k1, k2, "contradicts")
+	board.host_move(1, k1, InvestigationBoard.DOUBT.get_center(), true)  # P27-03: and it is a lie
 	# The host is the Lead this time (claims persist). Try a cancelled hold, then the right answer.
 	await _wait(0.3)
 	_host_checks["lead_got_shuffled_options"] = (inv.accusation_options.get("who", []) as Array).size() == 3
@@ -379,6 +385,7 @@ func _run_host_loop() -> void:
 	res = (get_tree().current_scene.get_node("LobbyUI").get("last_result") as Dictionary)
 	_host_checks["correct_accusation_solves"] = res.get("solved", false) == true and int(res.get("score", 0)) >= 60
 	_host_checks["key_links_score_points"] = int(res.get("parts", {}).get("links", 0)) == 5 and int(res.get("parts", {}).get("key_found", 0)) == 1
+	_host_checks["p27_a_right_call_scores_five"] = int(res["parts"]["calls"]) == 5 and (res["recap"]["untrue"] as Array).filter(func(u: Dictionary) -> bool: return u["called"]).size() == 1
 	_host_checks["reputation_earned"] = int(res.get("rep", 0)) == int(res.get("score", 0)) / 10 and d._agency.reputation >= 6
 	d.request_continue()
 	await _await_state(Session.State.LOBBY, 5.0)
@@ -604,6 +611,7 @@ func _tell_clients_loop() -> void:
 		_lr["reveal_panels_all_players"] = (ui.get("last_panels") as Array).size() == Net.players.size() + 1)
 	d.results_shown.connect(func(r: Dictionary) -> void:
 		_lr["results_reveal_solution"] = str(r["solution"]["who"]) != "?" and str(r["solution"]["who"]) != ""
+		_lr["p27_recap_comes_with_the_results"] = (r["recap"]["links"] as Array).size() == 3
 		_lr["no_wardrobe_change_mid_case"] = int(Net.players[me]["cosmetics"]["hat"]) == 2
 		d.request_continue.rpc_id(1))
 	# P14-07: every lead and request slip this client receives must be its own.
@@ -892,6 +900,7 @@ func _client_digs(inv: Investigation, mine: Array) -> void:
 		_lr["minigame_unlocks_one_item"] = await _try_dig(inv, target) == 1
 	_lr.merge(await _p25.play(mine))
 	_lr.merge(await _p26.play(mine))
+	_lr.merge(_p27.keeps_quiet())
 
 
 func _try_dig(inv: Investigation, g: Dictionary) -> int:
@@ -988,6 +997,8 @@ func _screenshot(prefix: String, args: Dictionary) -> void:
 		await _p25.shots(prefix, _snap)
 	if args.has("p26_shots"):
 		await _p26.shots(prefix, _snap)
+	if args.has("p27_shots"):
+		await _p27.shots(prefix, _snap)
 	if args.has("p24_shots"):
 		await _p24.shots(prefix, _snap)
 	if args.has("p20_shots"):
@@ -1914,6 +1925,7 @@ func _run_ghost() -> void:
 	r.merge(_p29.ghost_run())
 	r.merge(_p24.ghost_run())
 	r.merge(_p25.ghost_run())
+	r.merge(_p27.keeps_quiet(true))
 	var prop := scene.get_node("Props/Mug1") as Prop
 	p.global_position = prop.global_position * Vector3(1, 0, 1) + Vector3(0, 0.05, 1.0)
 	await _wait(0.5)
@@ -1937,7 +1949,9 @@ func _run_ghost() -> void:
 	r["ghost_bingo_flicker_square_done"] = dist.my_bingo.any(func(sq: Dictionary) -> bool: return str(sq["text"]).contains("Flicker") and sq["done"])
 	r["ghost_no_leads_or_slips"] = leads.my_leads.is_empty() and leads.my_slips.is_empty()
 	_ghost_report.rpc_id(1, r)
-	d.results_shown.connect(func(_res: Dictionary) -> void: d.request_continue.rpc_id(1))
+	d.results_shown.connect(func(res: Dictionary) -> void:
+		_ghost_report.rpc_id(1, {"p27_ghost_gets_no_recap": not res.has("recap")})
+		d.request_continue.rpc_id(1))
 	d.returned_to_lobby.connect(func() -> void:
 		await _wait(0.2)
 		_ghost_report.rpc_id(1, {"ghost_becomes_player_in_lobby": not d.is_ghost(me) and not p.ghost})

@@ -89,6 +89,43 @@ def check_jobs(c, cid, hidden, unlocked_by):
             if any(t["who"] not in cast for t in fd["tracks"]) or there != {who}: errs.append(f"{cid}: {jid} must show only {who} while the moment lasts (shows {sorted(there)})")
             ts = e.get("timestamp", "")
             if not cctv_time_ok(ts) or not cctv_min(mo[0]) <= cctv_min(ts) <= cctv_min(mo[1]): errs.append(f"{cid}: {e['id']} timestamp must be inside the moment")
+def check_reliability(c, cid, hidden, unlocked_by):
+    """P27-03: what isn't true in this case, what it really was, and which other item shows it. Host only."""
+    rel = c.get("reliability", {}); un, half = rel.get("untrue", []), rel.get("half", [])
+    by = {e["id"]: e for e in c["evidence"]}; false_ids = [u.get("item") for u in un]
+    seen = lambda i: i in by and (i not in hidden or i in unlocked_by)
+    if not 3 <= len(un) <= 6: errs.append(f"{cid}: reliability needs 3-6 untrue items (has {len(un)})")
+    if len(set(false_ids + half)) != len(false_ids) + len(half): errs.append(f"{cid}: reliability lists an item twice")
+    for i in half:
+        if i not in by: errs.append(f"{cid}: reliability half names missing item {i}")
+    for u in un:
+        i, b = u.get("item"), u.get("by")
+        if not seen(i) or by[i]["id"] in hidden: errs.append(f"{cid}: untrue item {i} must be one its department has from the start"); continue
+        if u.get("kind") not in ("lie", "mistake", "forgery"): errs.append(f"{cid}: untrue {i} kind must be lie, mistake or forgery")
+        if not 1 <= len(u.get("truth", "")) <= 42: errs.append(f"{cid}: untrue {i} truth must be 1-42 characters")
+        if not seen(b) or b in false_ids or b in half or by[b].get("inconclusive"): errs.append(f"{cid}: untrue {i} must be shown up by a true item the team can reach, not {b}")
+        elif by[b]["role"] == by[i]["role"] and not any(w["witness"] == i and w["tell"] == b for w in c["witness_tells"]):
+            errs.append(f"{cid}: untrue {i} is shown up by {b} from the same department, so nobody has to talk")
+    if len({by[i]["role"] for i in false_ids if i in by}) < 2: errs.append(f"{cid}: untrue items must come from 2+ departments")
+    # everything the rest of the case file already calls false has to be on the list
+    want = {v["b" if v["true"] == "a" else "a"] for v in c["two_views"]} | {w["witness"] for w in c["witness_tells"]}
+    for k in sorted(want - set(false_ids)): errs.append(f"{cid}: {k} is the wrong side of two views, so it belongs in reliability.untrue")
+    for p in c["contradictions"]:
+        if p["kind"] in ("lie", "forgery", "red_herring", "witness_conflict") and not {p["a"], p["b"]} & set(false_ids): errs.append(f"{cid}: {p['a']} and {p['b']} contradict each other, but neither is in reliability.untrue")
+    # a key item may be the culprit's own lie, but never both ends
+    for k in c["key_links"]:
+        if k["a"] in false_ids and k["b"] in false_ids: errs.append(f"{cid}: key link {k['a']}-{k['b']} joins two untrue items")
+def check_nobody_knows(c, cid):
+    """P27-04: nobody can settle Who, How and Why alone. A question is settled by both ends of its key link, and Who
+    also by any lie of the culprit's together with the item that shows it up."""
+    by = {e["id"]: e for e in c["evidence"]}; who = c["solution"]["who"]
+    ways = {q: [(k["a"], k["b"]) for k in c["key_links"] if k.get("answers") == q] for q in ("who", "how", "why")}
+    ways["who"] += [(u["item"], u["by"]) for u in c.get("reliability", {}).get("untrue", []) if who in by.get(u["item"], {}).get("about", [])]
+    ways["who"] += [(p["a"], p["b"]) for p in c["contradictions"] if p["kind"] == "lie" and any(who in by[x].get("about", []) for x in (p["a"], p["b"]) if x in by)]
+    for n, slots in PARTY_SLOTS.items():
+        for slot in slots:
+            mine = {i for i, e in by.items() if e["role"] in slot}
+            if all(any(set(w) <= mine for w in ways[q]) for q in ways): errs.append(f"{cid}: at {n} players, the {'+'.join(slot)} player can settle who, how and why alone")
 src, out = sys.argv[1], sys.argv[2]
 MODELS = os.path.join(src, "..", "..", "assets", "models", "props")
 # P12: CCTV feed vocabulary (must match src/ui/cctv_feed.gd)
@@ -147,7 +184,7 @@ def check_vary(c):
     text = json.dumps({k: x for k, x in c.items() if k != "vary"}, ensure_ascii=False)
     if len(v.get("herrings", [])) < 2: errs.append(f"{cid}: vary needs 2+ herrings besides the false witness in the case")
     for i, h in enumerate(v.get("herrings", [])):
-        if set(h) != {"witness", "tell", "interview", "view", "kind", "note", "verify"}: errs.append(f"{cid}: vary herring {i+1} needs witness, tell, interview, view, kind, note and verify"); continue
+        if set(h) != {"witness", "tell", "interview", "view", "kind", "note", "verify", "truth"}: errs.append(f"{cid}: vary herring {i+1} needs witness, tell, interview, view, kind, note, verify and truth"); continue
         if any(k not in h[p] for p, ks in (("witness", ("title", "pin", "body", "timestamp")), ("tell", ("title", "pin", "body")), ("interview", ("title", "prompt", "options")), ("view", ("event", "note"))) for k in ks):
             errs.append(f"{cid}: vary herring {i+1} leaves part of the old false witness behind")
         elif sum(bool(o.get("tells")) for o in h["interview"]["options"]) != 1: errs.append(f"{cid}: vary herring {i+1} needs exactly one question with tells: true")
@@ -506,6 +543,8 @@ for f, base, c, cid in dealt_cases():
     for v in tv:
         for k in ("a", "b"):
             if v.get(k) in ids and v[k] not in vfy: errs.append(f"{cid}: two_views {v.get('id')} side {v[k]} needs a verifies entry")
+    check_reliability(c, cid, hidden, unlocked_by)
+    check_nobody_knows(c, cid)
     if f is None: continue  # a dealt variant: checked, no sheet
     # write sheets
     sus = {x["id"]:x for x in c["suspects"]}; ev = {e["id"]:e for e in c["evidence"]}
@@ -606,7 +645,7 @@ for f, base, c, cid in dealt_cases():
     L += ["## Phone tip-offs (whoever answers hears one)", ""] + [f"- \"{t}\"" for t in c["phone_tips"]]
     L += ["", "---", "", "## GM answer key (do not show players)", "",
           f"**Solution:** {sus[s['who']]['name']} · {next(m['label'] for m in c['methods'] if m['id']==s['how'])} · {next(m['label'] for m in c['motives'] if m['id']==s['why'])}", "", s["explanation"], "",
-          "**Contradictions the board will flag**", "", "| Items | Kind | Note |", "|---|---|---|"]
+          "**Contradictions** (nobody is told: the team says so with red twine)", "", "| Items | Kind | Note |", "|---|---|---|"]
     for p in c["contradictions"]: L.append(f"| {p['a']} ↔ {p['b']} | {p['kind']} | {p['note']} |")
     L += ["", "**Same Event, Two Views (host only; strung together they flag ?!)**", ""]
     for v in c.get("two_views", []):
@@ -614,6 +653,10 @@ for f, base, c, cid in dealt_cases():
         L.append(f"- **{v['id']}: {v['event']}** {wrong} ({ev[wrong]['title']}, {ROLES[ev[wrong]['role']]}) vs {right} ({ev[right]['title']}, {ROLES[ev[right]['role']]}): **{right} is right**, explained by {v['explains']} ({ev[v['explains']]['title']}). {v['note']}")
     L += ["", "**Unreliable witnesses**", ""] + [f"- {w['witness']} ({ev[w['witness']]['title']}): tell {w['tell']} via {w['job']} ({w['kind']}). {w['note']}" for w in c.get("witness_tells", [])]
     L += ["", "**Doubtful mark → verification lead**", ""] + [f"- {k} ({ev[k]['title']}) → {ROLES[v['role']]}: {v['text']}" for k, v in c.get("verifies", {}).items()]
+    rel = c["reliability"]
+    L += ["", "**Not true** (P27-03: what belongs in the NOT TRUE corner of the board, 5 points each up to 10)", ""]
+    L += [f"- {u['item']} ({ev[u['item']]['title']}, {ROLES[ev[u['item']]['role']]}), {u['kind']}: {u['truth']}. Shown by {u['by']} ({ev[u['by']]['title']})" for u in rel["untrue"]]
+    if rel["half"]: L.append("- Half true, so no points either way: " + "; ".join(f"{i} ({ev[i]['title']})" for i in rel["half"]))
     L += ["", "**Key links (score bonus)**", ""] + [f"- **{p.get('answers', '?').upper()}:** {p['a']} ({ev[p['a']]['title']}, {ROLES[ev[p['a']]['role']]}) —{p['type']}→ {p['b']} ({ev[p['b']]['title']}, {ROLES[ev[p['b']]['role']]})" for p in c["key_links"]]
     L += ["", "**Designed handoffs (information that only makes sense when two roles talk)**", ""] + [f"- {ROLES[h['from']]} → {ROLES[h['to']]}: {h['clue']}" for h in c["handoffs"]]
     v = base.get("vary", {})

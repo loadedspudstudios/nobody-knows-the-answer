@@ -34,6 +34,16 @@ const STICKY: Color = Color(0.985, 0.87, 0.42)
 const SLOTS: Array[String] = ["who", "how", "why"]
 const SLOT_SIZE: Vector2 = Vector2(1.06, 0.66)
 const SLOT_Y: float = -0.76
+## P27-01: the six sections. Only guides: anything can go anywhere, and just the ruler, the three theory patches and the
+## NOT TRUE patch do something with what lands on them.
+const FOLD_Y: float = -0.25  # between the big sections and the small ones under them
+const SECTIONS: Dictionary = {
+	"SUSPECTS": Rect2(-5.0, FOLD_Y, 2.21, 1.35), "EVIDENCE": Rect2(-2.79, FOLD_Y, 4.46, 1.35), "TIMELINE": Rect2(1.67, -1.1, 3.33, 2.2),
+	"LOCATIONS": Rect2(-5.0, -1.1, 1.1, 0.85), "MOTIVE": Rect2(-3.9, -1.1, 1.11, 0.85), "THEORIES": Rect2(-2.79, -1.1, 4.46, 0.85),
+}
+## P27-02: what the team doesn't believe hangs here, up to three things (Rule of Three), and goes grey.
+const DOUBT: Rect2 = Rect2(-2.75, SLOT_Y - SLOT_SIZE.y / 2, SLOT_SIZE.x, SLOT_SIZE.y)
+const DOUBTS: int = 3
 const TIMELINE_X: float = 1.67  # the right third of the board is the Timeline zone
 const RULER_Y: float = -0.95
 const TACK_DOWN: float = 0.018  # the tack goes through the very top edge, clear of the words
@@ -89,6 +99,7 @@ func _ready() -> void:
 	_root.position = Vector3(0, 0, DEPTH / 2 + 0.004)
 	add_child(_root)
 	_build_slots()
+	changed.connect(_retone)
 	if multiplayer.has_multiplayer_peer() and multiplayer.is_server():
 		Net.player_added.connect(func(peer: int) -> void:
 			if peer != 1:
@@ -351,7 +362,7 @@ func host_pin(peer: int, sheet_name: String, p: Vector2) -> String:
 	_pin_through(iid, p)
 	var inv := _inv()
 	if inv:
-		inv.host_pinned(str(d.get("eid", "")))  # P24-06
+		inv.host_pinned(str(d.get("eid", "")), Net.display_name(peer))  # P24-06
 	if (items[iid]["p"] as Vector2).x > TIMELINE_X:
 		Activity.tally(self, peer, "timeline")
 	_remember(peer, {"k": "pin", "iid": iid})
@@ -404,6 +415,8 @@ func clashes() -> Array:
 
 ## P24-07: pushed in where there is a tack already: now that tack goes through both.
 func _pin_through(iid: String, p: Vector2) -> void:
+	if in_doubt(p):
+		return  # P27-02: that patch has its own three seats
 	for other: String in items:
 		if other == iid or items[other].has("w") or str(items[other]["d"].get("kind", "")) == "note" or tack_point(other).distance_to(p) > TACK_GRAB:
 			continue
@@ -558,6 +571,8 @@ func _snap(iid: String, d: Dictionary, p: Vector2) -> Vector2:
 			if other != iid and slot_at(items[other]["p"]) == slot:
 				return p
 		return Vector2(r.end.x - ITEM_SIZE.x / 2 - 0.02, r.get_center().y)
+	if in_doubt(p) and str(d.get("eid", "")) != "":
+		return _doubt_seat(iid)
 	## P4-06: a timestamped item dropped in the Timeline zone lines up with its time on the ruler.
 	if timeline.is_empty() or p.x < TIMELINE_X or str(d.get("stamp", "")) == "":
 		return p
@@ -575,6 +590,63 @@ func _snap(iid: String, d: Dictionary, p: Vector2) -> Vector2:
 			break
 		at.y = minf(at.y + ITEM_SIZE.y + 0.02, HEADER_Y - ITEM_SIZE.y / 2)
 	return at
+
+
+## P27-02: side by side in the NOT TRUE patch. When it is full, the next one hangs just above it.
+func _doubt_seat(iid: String) -> Vector2:
+	var mine: Array[String] = [iid]
+	if items.has(iid):
+		mine = stack_of(iid)
+	var taken: Array = []
+	for other: String in items:
+		if not (other in mine) and in_doubt(items[other]["p"]) and str(items[other]["d"].get("eid", "")) != "":
+			taken.append((items[other]["p"] as Vector2).x)
+	var c := DOUBT.get_center()
+	if taken.size() + mine.size() <= DOUBTS:
+		for step: float in [0.0, 0.46, 0.23]:  # the ends first, so two can both be read
+			var x := DOUBT.end.x - ITEM_SIZE.x / 2 - 0.02 - step
+			if not taken.any(func(t: float) -> bool: return absf(t - x) < 0.1):
+				return Vector2(x, c.y)
+	return Vector2(c.x, FOLD_Y + ITEM_SIZE.y / 2 + 0.02)
+
+
+static func in_doubt(p: Vector2) -> bool:
+	return DOUBT.has_point(p)
+
+
+## P27-03: the ids of what the team has said isn't true, three at most, oldest first.
+func calls() -> Array[String]:
+	var ids := items.keys()
+	ids.sort_custom(func(a: String, b: String) -> bool: return a.substr(1).to_int() < b.substr(1).to_int())
+	var out: Array[String] = []
+	for iid: String in ids:
+		var eid := str(items[iid]["d"].get("eid", ""))
+		if eid != "" and in_doubt(items[iid]["p"]) and not (eid in out) and out.size() < DOUBTS:
+			out.append(eid)
+	return out
+
+
+## P27-02: what the team has made of a pinned thing so far, from where it hangs and the twine on it ("" when nothing).
+## It only ever repeats what the team did, never whether they are right.
+func quality(iid: String) -> String:
+	if not items.has(iid):
+		return ""
+	if in_doubt(items[iid]["p"]) and str(items[iid]["d"].get("eid", "")) != "":
+		return "NOT TRUE, WE THINK"
+	for kind: Array in [["contradicts", "CLASHES WITH", "DISPUTED"], ["supports", "BACKED UP BY", "BACKED UP"]]:
+		for s: Dictionary in strings.values():
+			if s["t"] == kind[0] and iid in [s["a"], s["b"]]:
+				var other: String = s["b"] if s["a"] == iid else s["a"]
+				var no := EvidenceType.number(items.get(other, {}).get("d", {}))
+				return "%s %s" % [kind[1], no] if no != "" else kind[2]
+	return ""
+
+
+static func section_at(p: Vector2) -> String:
+	for name: String in SECTIONS:
+		if (SECTIONS[name] as Rect2).has_point(p):
+			return name
+	return ""
 
 
 func time_to_x(stamp: String) -> Variant:
@@ -1266,6 +1338,19 @@ func _show_piece(iid: String, quad_id: int) -> void:
 		mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 		quad.material_override = mat
 		quad.visible = true
+		_retone()
+
+
+## P27-02: what the team doesn't believe goes grey. A picture of its own would be one more thing to read.
+func _retone() -> void:
+	for iid: String in _visuals:
+		var node := _visuals[iid] as Node3D
+		if not items.has(iid) or not is_instance_valid(node):
+			continue
+		var quad := node.get_node_or_null("Paper") as MeshInstance3D
+		if quad and quad.material_override is StandardMaterial3D:
+			var grey := in_doubt(items[iid]["p"]) and str(items[iid]["d"].get("eid", "")) != ""
+			(quad.material_override as StandardMaterial3D).albedo_color = Color(0.60, 0.60, 0.62) if grey else Color(1.3, 1.3, 1.3)
 
 
 func _place_item(iid: String) -> void:
@@ -1445,8 +1530,12 @@ func _redraw_notes() -> void:
 func _build_slots() -> void:
 	## P15-03: three darker patches of cork along the bottom of the EVIDENCE zone, labelled WHO? HOW? WHY?.
 	## They sit just in front of the cork and behind every pinned thing (no shared plane with either).
+	## P27-02: and a fourth for what isn't true.
+	var spots := {"doubt": DOUBT}
 	for slot: String in SLOTS:
-		var r := slot_rect(slot)
+		spots[slot] = slot_rect(slot)
+	for slot: String in spots:
+		var r: Rect2 = spots[slot]
 		var patch := MeshInstance3D.new()
 		patch.name = "Slot_" + slot
 		var qm := QuadMesh.new()
@@ -1461,7 +1550,8 @@ func _build_slots() -> void:
 		patch.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		patch.position = Vector3(r.get_center().x, r.get_center().y, 0.0008)
 		var l := Label3D.new()
-		l.text = slot.to_upper() + "?"
+		l.text = slot.to_upper() + "?" if slot != "doubt" else "NOT\nTRUE"
+		l.line_spacing = -14
 		l.font = Fonts.bold()
 		l.font_size = 80
 		l.pixel_size = 0.0022

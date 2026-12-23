@@ -302,6 +302,15 @@
     "E02": {"role": "intel", "tool": "access_logs", "text": "Check the karaoke system log (Camera and Keycard Logs)."},
     "E05": {"role": "lead", "tool": "suspect_files", "text": "Ask Kyle where he was during Dean's song (Suspect Files)."}
   },
+  "reliability": {
+    "untrue": [
+      { "item": "E01", "kind": "lie", "truth": "At the tea station at 21:58", "by": "E04" },
+      { "item": "E02", "kind": "lie", "truth": "At the DJ booth, changing Dean's song", "by": "E05" },
+      { "item": "E03", "kind": "lie", "truth": "They fell out over a blender that night", "by": "E06" },
+      { "item": "E30", "kind": "mistake", "truth": "She sang a duet with a mic stand", "by": "E31" }
+    ],
+    "half": ["E15", "E24", "E36"]
+  },
   "rooms": ["interrogation", "forensics", "cctv", "archive"],
   "interrogation": {
     "questions": [
@@ -380,14 +389,14 @@
         "view": {"event": "Where was Rhonda at 21:58?", "note": "Tony was talking to a fire hydrant; the bar camera puts a red cardigan at the tea station at 21:58."},
         "kind": "mistaken_identity",
         "note": "The red shape at Tony's elbow was a fire hydrant.",
-        "verify": "Call Big Tony (Witness Statements)." },
+        "verify": "Call Big Tony (Witness Statements).", "truth": "It was a fire hydrant" },
       { "witness": {"title": "Witness: Carol, quiz host", "pin": {"piece": "quote", "big": "RHONDA WAS HUMMING", "fact": "in the ladies', 21:58"}, "body": "Rhonda was in the ladies' at two minutes to ten. Next cubicle. I could hear her humming. Same note she always hums.", "timestamp": "21:58"},
         "tell": {"title": "Signed statement: Carol", "pin": {"piece": "quote", "big": "THE HAND DRYER", "fact": "it hums in B flat"}, "body": "One note. For a whole minute. Without breathing. And there was a warm breeze. Oh no. It was the hand dryer, wasn't it. It hums in B flat. So does she."},
         "interview": {"title": "Interview: Carol, quiz host", "prompt": "Carol answers in the form of a question.", "options": [{"label": "Did you see her, or hear her?", "reply": "Did I SEE her? What is: no?", "tells": true}, {"label": "What was she humming?", "reply": "What is: a B flat?", "retry_s": 20}, {"label": "Who's winning the quiz?", "reply": "Who is: not table four?", "retry_s": 20}]},
         "view": {"event": "Where was Rhonda at 21:58?", "note": "Carol heard the hand dryer; the bar camera puts a red cardigan at the tea station at 21:58."},
         "kind": "overheard",
         "note": "The humming was the hand dryer.",
-        "verify": "Call Carol (Witness Statements)." }
+        "verify": "Call Carol (Witness Statements).", "truth": "It was the hand dryer" }
     ]
   }
 }

@@ -362,7 +362,7 @@ Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on
 
 BigBun promised Jasper Quill his own truck, 'Quill's Grill', for Auntie Mo's recipe. On Friday night he let himself back into the rally kitchen at 22:05, typed his copy of the recipe onto page two of a lunch menu and emailed it to BigBun at 22:14. He copied it word for word, including the one spelling mistake that only his copy had.
 
-**Contradictions the board will flag**
+**Contradictions** (nobody is told: the team says so with red twine)
 
 | Items | Kind | Note |
 |---|---|---|
@@ -386,6 +386,13 @@ BigBun promised Jasper Quill his own truck, 'Quill's Grill', for Auntie Mo's rec
 - E07 (Tilly Rooke's live pretzel review) → Intelligence Analyst: Check where the posts came from (Phone and Email Logs).
 - E01 (Statement: Bruno Falk) → Intelligence Analyst: Check the hatch camera for Friday (Camera and Keycard Logs).
 - E05 (Auntie Mo's hatch camera) → Lead Investigator: Ask Bruno who Brenda is (Suspect Files).
+
+**Not true** (P27-03: what belongs in the NOT TRUE corner of the board, 5 points each up to 10)
+
+- E01 (Statement: Bruno Falk, Lead Investigator), lie: Bought six portions in a false beard. Shown by E05 (Auntie Mo's hatch camera)
+- E03 (Statement: Jasper Quill, Lead Investigator), lie: Back in the kitchen at 22:05. Shown by E04 (Rally kitchen door log)
+- E30 (Witness: Dale, rally parking, Field Investigator), mistake: The critic was a parasol. Shown by E31 (Signed statement: Dale)
+- Half true, so no points either way: E06 (Email: kitchen office to BigBun); E15 (Interview: Jasper Quill (cracked)); E36 (Interview: Jasper Quill, about two initials)
 
 **Key links (score bonus)**
 

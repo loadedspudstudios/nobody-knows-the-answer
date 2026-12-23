@@ -305,6 +305,15 @@
     "E02": {"role": "intel", "tool": "access_logs", "text": "Check the car wash loyalty card (Camera and Keycard Logs)."},
     "E05": {"role": "lead", "tool": "suspect_files", "text": "Ask Dennis about his Saturday mornings (Suspect Files)."}
   },
+  "reliability": {
+    "untrue": [
+      { "item": "E01", "kind": "lie", "truth": "Two hours late, and smelling of tuna", "by": "E12" },
+      { "item": "E02", "kind": "lie", "truth": "He washed the car. Rule 14b!", "by": "E05" },
+      { "item": "E03", "kind": "lie", "truth": "She buys 40 cans a week", "by": "E07" },
+      { "item": "E31", "kind": "mistake", "truth": "The cat was a box of salmon", "by": "E32" }
+    ],
+    "half": ["E16", "E17", "E37", "E42"]
+  },
   "rooms": ["interrogation", "forensics", "cctv", "archive"],
   "interrogation": {
     "questions": [
@@ -384,14 +393,14 @@
         "view": {"event": "Who took Mittens at 07:40?", "note": "Gladys saw a traffic cone on Dennis's roof; the doorbell camera shows a meowing red wagon at 07:42."},
         "kind": "eyesight",
         "note": "The 'cat' was Dennis's traffic cone.",
-        "verify": "Call Gladys (Witness Statements)." },
+        "verify": "Call Gladys (Witness Statements).", "truth": "It was a traffic cone" },
       { "witness": {"title": "Witness: Ray, mail carrier", "pin": {"piece": "quote", "big": "CAT IN MY VAN", "fact": "orange, 07:40"}, "body": "That cat jumped in my mail van at twenty to eight. Orange, furry. I drove half the route with it. Very calm animal.", "timestamp": "07:40"},
         "tell": {"title": "Signed statement: Ray", "pin": {"piece": "quote", "big": "IT WAS A RUG", "fact": "delivered to house 9"}, "body": "It didn't purr. Or move. It had a label. I delivered it to number 9 and she unrolled it. She's delighted. Oh. It was a rug."},
         "interview": {"title": "Interview: Ray, mail carrier", "prompt": "Ray is walking and sorting. Keep up. Three questions.", "options": [{"label": "Did it eat anything?", "reply": "Not even the envelopes. Polite.", "retry_s": 20}, {"label": "Where is the cat now?", "reply": "Number 9. By the fireplace.", "retry_s": 20}, {"label": "Did the cat have a label on?", "reply": "A label? Come to mention it...", "tells": true}]},
         "view": {"event": "Who took Mittens at 07:40?", "note": "Ray delivered an orange rug; the doorbell camera shows a meowing red wagon at 07:42."},
         "kind": "mistaken_identity",
         "note": "The 'cat' in the van was a rug.",
-        "verify": "Call Ray (Witness Statements)." }
+        "verify": "Call Ray (Witness Statements).", "truth": "It was a rug" }
     ]
   }
 }

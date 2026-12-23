@@ -55,6 +55,8 @@ var _dig_host: Dictionary = {}  # dig_id -> {"used": {index: true}, "lock_ms": i
 var _unlocked: Dictionary = {}  # evidence_id -> true once a hidden item has been earned
 var _unlock_due: Dictionary = {}  # evidence_id -> [ticks_msec, print?]
 var _printed: Dictionary = {}  # P14-02: evidence_id -> true once it went through the printer
+var _packed: Dictionary = {}  # P27-05: evidence_id -> who packed it first
+var _hung: Dictionary = {}  # P27-05: evidence_id -> who pinned it first
 var _numbers: Dictionary = {}  # P24-01: evidence_id -> its number in this case, given when it is first packed
 var _chains: Dictionary = {}  # P24-06: chain id -> chain, straight from the case file
 var _chain_of_dig: Dictionary = {}  # dig_id -> chain
@@ -103,6 +105,8 @@ func host_begin(case_data: Dictionary, roles: Dictionary, on_submit: Callable) -
 	_signed = {}
 	_checks = {}
 	_numbers = {}
+	_packed = {}
+	_hung = {}
 	_bag_busy_until = 0
 	_print_busy_until = 0
 	_chains = {}
@@ -370,6 +374,7 @@ func host_print(peer: int, evidence_id: String, note: String) -> bool:
 	sheet["label"]["by"] = Net.display_name(peer)
 	if note != "":
 		sheet["role"] = "%s, %s" % [sheet["role"], note]
+	_packed.get_or_add(evidence_id, Net.display_name(peer))  # P27-05
 	_enqueue(sheet)
 	Activity.note(self, peer, "print")
 	var leads := _office().get_node_or_null("Leads") as Leads
@@ -684,9 +689,11 @@ func _open_dig(g: Dictionary) -> bool:
 
 ## P24-06: something is up on the board. If another department was waiting for it, their task opens, and stays open
 ## whatever happens to the item afterwards. Only that department hears what the task is.
-func host_pinned(eid: String) -> void:
+func host_pinned(eid: String, by: String = "") -> void:
 	if eid == "" or not _active():
 		return
+	if by != "":
+		_hung.get_or_add(eid, by)  # P27-05
 	for ch: Dictionary in _chains.values():
 		if ch["from"]["item"] == eid and _open_dig(_digs_by_id[ch["to"]["dig"]]):
 			for p: int in _holders(ch["from"]["role"]):
@@ -804,17 +811,20 @@ func _submit(peer: int, picks: Dictionary) -> void:
 
 
 ## P3-11 + P4-09: score per design section 11. Each of the case's 3 key links on the board = 5.
+## P27-03: each thing rightly hung under NOT TRUE = 5, up to 10, and a wrong one takes 5 of those back.
 func score(solved: bool, seconds_left: float, seconds_total: float) -> Dictionary:
 	var left := 0
 	for r: String in paper:
 		left += int(paper[r])
 	var board := board_node()
 	var found := board.key_links_found() if board else 0
+	var said := graded_calls()
 	var parts := {
 		"solved": 60 if solved else 0,
 		"links": 5 * found,
-		"time": int(round(15.0 * clampf(seconds_left / maxf(1.0, seconds_total), 0.0, 1.0))),
-		"paper": mini(10, left * 2),
+		"calls": clampi(5 * ((said["right"] as Array).size() - (said["wrong"] as Array).size()), 0, 10),
+		"time": int(round(10.0 * clampf(seconds_left / maxf(1.0, seconds_total), 0.0, 1.0))),
+		"paper": mini(5, left),
 	}
 	var total := 0
 	for k: String in parts:
@@ -822,7 +832,51 @@ func score(solved: bool, seconds_left: float, seconds_total: float) -> Dictionar
 	parts["total"] = total
 	parts["key_found"] = found
 	parts["key_total"] = (_case.get("key_links", []) as Array).size()
+	parts["calls_right"] = (said["right"] as Array).size()
+	parts["calls_wrong"] = (said["wrong"] as Array).size()
 	return parts
+
+
+## P27-03: what the team hung under NOT TRUE, held against the case file. Things that are half true, and tests that
+## came back with nothing, count neither way.
+func graded_calls() -> Dictionary:
+	var out := {"right": [], "wrong": [], "open": []}
+	var rel: Dictionary = _case.get("reliability", {})
+	var untrue: Array = (rel.get("untrue", []) as Array).map(func(u: Dictionary) -> String: return u["item"])
+	var board := board_node()
+	for eid: String in board.calls() if board else [] as Array[String]:
+		if not _by_id.has(eid):
+			continue
+		var fair: bool = eid in (rel.get("half", []) as Array) or _by_id[eid].get("inconclusive", false)
+		(out["right" if eid in untrue else ("open" if fair else "wrong")] as Array).append(eid)
+	return out
+
+
+## P27-05: who found what, for the results paper: the three key links and everything that wasn't true. Built once the
+## case is over; the director keeps it from the office ghosts.
+func recap() -> Dictionary:
+	var board := board_node()
+	var links: Array = []
+	for k: Dictionary in _case.get("key_links", []):
+		var tied := ""
+		for s: Dictionary in board.strings.values() if board else []:
+			var ends: Array = [s["a"], s["b"]].map(func(i: String) -> String: return str(board.items[i]["d"].get("eid", "")) if board.items.has(i) else "")
+			if s["t"] == k["type"] and k["a"] in ends and k["b"] in ends:
+				tied = str(s.get("nm", ""))
+		links.append({"q": k["answers"], "ends": [_found(k["a"]), _found(k["b"])], "tied": tied, "type": k["type"]})
+	var said := graded_calls()
+	var untrue: Array = []
+	for u: Dictionary in (_case.get("reliability", {}) as Dictionary).get("untrue", []):
+		untrue.append({"title": _by_id[u["item"]]["title"], "truth": u["truth"], "called": u["item"] in said["right"]})
+	return {"links": links, "untrue": untrue, "wrong": (said["wrong"] as Array).map(func(eid: String) -> String: return _by_id[eid]["title"])}
+
+
+func _found(eid: String) -> Dictionary:
+	var e: Dictionary = _by_id[eid]
+	var d := _sheet_data(e, false)
+	d.erase("text")  # the picture, not the page
+	d["no"] = int(_numbers.get(eid, 0))
+	return {"d": d, "dept": e["role"], "packed": str(_packed.get(eid, "")), "hung": str(_hung.get(eid, ""))}
 
 
 # --- P16: drop, rejoin, handover, resume ------------------------------------------------------
@@ -907,6 +961,7 @@ func host_snapshot(_to_pid: Dictionary) -> Dictionary:
 		"paper": paper.duplicate(), "queue": _queue.duplicate(true), "labs": labs_left, "due": due, "digs": dig_copy,
 		"unlocked": _unlocked.keys(), "printed": _printed.keys(), "numbers": _numbers.duplicate(), "compares": _compares_host.duplicate(true), "sheets": sheets,
 		"signed": _signed.duplicate(), "checks": _checks.duplicate(),
+		"packed": _packed.duplicate(), "hung": _hung.duplicate(),
 	}
 
 
@@ -932,6 +987,8 @@ func host_restore(s: Dictionary, _to_peer: Dictionary) -> void:
 	_compares_host = s["compares"]
 	_signed = s.get("signed", {})
 	_checks = s.get("checks", {})
+	_packed = s.get("packed", {})
+	_hung = s.get("hung", {})
 	for n: Node in get_tree().get_nodes_in_group("sheets"):
 		n.queue_free()  # the fresh briefing cards: the snapshot has the ones that were really lying around
 	for sh: Dictionary in s["sheets"]:

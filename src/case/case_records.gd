@@ -20,6 +20,8 @@ static func worst_mistake(c: Dictionary, solved: bool, correct: Dictionary, chos
 		return "Got the right person for the wrong reason." if correct.get("how", true) else "Got the right person doing the wrong thing."
 	if left < 60.0:
 		return "Finished with %d seconds to spare." % maxi(0, int(left))
+	if int(parts.get("calls_wrong", 0)) > 0:
+		return "Called a perfectly honest clue a liar."
 	if paper_left == 0:
 		return "Used every sheet of paper in the building."
 	if int(parts.get("key_found", 1)) == 0:

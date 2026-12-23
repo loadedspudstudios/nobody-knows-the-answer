@@ -2,7 +2,7 @@ class_name BoardDressing
 extends Node3D
 ## P6-13: dressing around the Investigation Board, from art/reference_art/Nobody Knows_ CorkboardConcept.png.
 ## Pure set dressing: nothing here is pickable or replicated.
-##   - the paper header cards get a red tack each. P29-13: nothing else is on the cork, so whatever you see
+##   - P27-01: six paper header cards with a red tack each, and tape between the sections. P29-13: nothing else is on the cork, so whatever you see
 ##     there was pinned by somebody on the team
 ##   - a marker tray along the bottom of the frame (markers, eraser, tack tin)
 ##   - a credenza at the board's west end: folder stack, red LED desk clock (case timer), mug, magnifier, pen cup
@@ -39,13 +39,46 @@ func _process(_delta: float) -> void:
 # --- on the cork -------------------------------------------------------------
 
 func _dress_cork(board: Node3D) -> void:
-	# Header cards (built by the office as "Header0..2"): a red tack each, like the concept.
-	for i: int in 3:
-		var h := board.get_node_or_null("Header%d" % i) as Node3D
-		if h:
-			var t := _tack("red")
-			t.position = h.position + Vector3(-0.69, 0.05, 0.012)
-			add_child(t)
+	## Three big cards along the top, three small ones along the fold. Pinned things may cover all of it.
+	for name: String in InvestigationBoard.SECTIONS:
+		var r: Rect2 = InvestigationBoard.SECTIONS[name]
+		var big := r.end.y > 1.0
+		var card := Vector2(1.5, 0.19) if big else Vector2(0.86, 0.12)
+		var at := Vector3(r.get_center().x, 0.99 if big else r.end.y - 0.075, CORK_Z + 0.005)
+		var h := _flat(card, at, Palette.COLORS["offwhite"], 0.01)
+		h.name = "Header" + name.capitalize()
+		var l := Label3D.new()
+		l.text = name
+		l.font = Fonts.typed()
+		l.font_size = 38 if big else 25
+		l.pixel_size = 0.005
+		l.outline_size = 0
+		l.modulate = Palette.COLORS["charcoal"]
+		l.position = Vector3(0, 0, 0.0065)
+		h.add_child(l)
+		var t := _tack("red")
+		t.position = Vector3(-card.x / 2 + 0.05, card.y / 2 - 0.035, 0.007)
+		h.add_child(t)
+	var x0 := -InvestigationBoard.W / 2
+	var fold := InvestigationBoard.FOLD_Y
+	for line: Array in [[-2.79, -1.1, -2.79, 1.1], [1.67, -1.1, 1.67, 1.1], [x0, fold, 1.67, fold], [-3.9, -1.1, -3.9, fold]]:
+		var a := Vector2(line[0], line[1])
+		var b := Vector2(line[2], line[3])
+		_flat((b - a).abs() + Vector2(0.018, 0.018), Vector3((a.x + b.x) / 2, (a.y + b.y) / 2, CORK_Z + 0.0003), Color(0.93, 0.87, 0.72), 0.0006)
+
+
+func _flat(card: Vector2, at: Vector3, color: Color, thick: float) -> MeshInstance3D:
+	var m := MeshInstance3D.new()
+	var box := BoxMesh.new()
+	box.size = Vector3(card.x, card.y, thick)
+	m.mesh = box
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = color
+	m.material_override = mat
+	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	m.position = at
+	add_child(m)
+	return m
 
 
 func _tack(color: String) -> Node3D:

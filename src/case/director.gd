@@ -92,7 +92,7 @@ func _ready() -> void:
 		"briefing": 2.5 if fast else 20.0,
 		"swap": 1.5 if fast else 15.0,
 		"investigation": 12.0 if fast else -1.0,  # -1 = the case file's timer_seconds
-		"results": 1.5 if fast else 45.0  # P21: two pages and a photo; [Space] from everyone ends it sooner,
+		"results": 1.5 if fast else 60.0  # P21, P27-05: three pages and a photo; [Space] from everyone ends it sooner,
 	}
 
 
@@ -788,7 +788,9 @@ func _finish_case(solved: bool, reason: String, correct: Dictionary, chosen: Dic
 	Session.request_state(Session.State.RESULTS)
 	_continues = {}
 	_deadline_ms = Time.get_ticks_msec() + int(_t["results"] * 1000)
-	_c_results.rpc(result)
+	var with_recap := result.merged({"recap": _investigation().recap()})  # P27-05
+	for p: int in [1] + Array(multiplayer.get_peers()):
+		_c_results.rpc_id(p, result if is_ghost(p) else with_recap)
 
 
 # --- P21: the record, titles and the team photo ----------------------------------------------------

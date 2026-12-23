@@ -554,11 +554,6 @@ func _build_board_wall() -> void:
 	_box(board, "Cork", shape.size, Vector3.ZERO, "cork", false)
 	add_child(board)
 	board.snapshot_ready.connect(director.host_keep_board)  # P21-01: goes into the case record
-	var zones: Array[String] = ["PEOPLE", "EVIDENCE", "TIMELINE"]
-	for i: int in 3:
-		# A07: paper header cards pinned to the cork.
-		_box(board, "Header%d" % i, Vector3(1.5, 0.19, 0.01), Vector3(-3.33 + i * 3.33, 0.99, 0.045), "offwhite", false)
-		_label(board, zones[i], Vector3(-3.33 + i * 3.33, 0.955, 0.052), 38).font = Fonts.typed()  # P29-09
 	# A07: dark wood frame around the cork.
 	var fw := InvestigationBoard.W
 	var fh := InvestigationBoard.H

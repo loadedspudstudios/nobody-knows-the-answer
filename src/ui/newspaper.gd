@@ -148,19 +148,25 @@ func _score(r: Dictionary) -> void:
 	var rows: Array = []
 	if not parts.is_empty():
 		rows = [["Solved", parts["solved"]], ["Board links", "%s  (%d of %d key)" % [parts["links"], int(parts.get("key_found", 0)), int(parts.get("key_total", 3))]],
-			["Time", parts["time"]], ["Paper left", parts["paper"]]]
+			["Not true", _calls(parts)], ["Time", parts["time"]], ["Paper left", parts["paper"]]]
 	rows.append(["Reputation", "+%d  (total %d)" % [int(r["rep"]), int(r["reputation"])]])
-	var y := FOOT_Y + 56.0
+	var y := FOOT_Y + 52.0
 	for row: Array in rows:
 		_type(str(row[0]), Vector2(846, y), 16, 130)
 		var v := str(row[1]) if row[1] is String else str(int(row[1]))
 		_type(v, Vector2(970, y), 16, 166, HORIZONTAL_ALIGNMENT_RIGHT)
-		y += 25.0
+		y += 22.5
 	if r.get("gold", false):
 		var badge := Badge.new()
 		badge.position = Vector2(1040, 190)
 		badge.size = Vector2(110, 110)
 		_page.add_child(badge)
+
+
+## P27-03: "10  (2 right)", and what a wrong one did to it.
+static func _calls(parts: Dictionary) -> String:
+	var wrong := int(parts.get("calls_wrong", 0))
+	return "%d  (%d right%s)" % [int(parts.get("calls", 0)), int(parts.get("calls_right", 0)), ", %d wrong" % wrong if wrong > 0 else ""]
 
 
 ## The sheet itself: newsprint with a fold, the masthead and the column rules.

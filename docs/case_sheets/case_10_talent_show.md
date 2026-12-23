@@ -367,7 +367,7 @@ Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on
 
 Gloria Vane had been fixing the talent show for years and taking bets on it. Monty counted the real votes and told her he'd tell the Captain after the interval. At 21:39 she let herself into the fly loft with master card 01, cut the rope on sandbag 4, and it landed on Monty at 21:45. His watch says 22:45 because he never put it back when the ship changed time zone.
 
-**Contradictions the board will flag**
+**Contradictions** (nobody is told: the team says so with red twine)
 
 | Items | Kind | Note |
 |---|---|---|
@@ -391,6 +391,13 @@ Gloria Vane had been fixing the talent show for years and taking bets on it. Mon
 - E07 (Ship's hospital call log) → Intelligence Analyst: Ring cabin 412 (Phone and Email Logs).
 - E02 (Statement: Duke Fontaine) → Intelligence Analyst: Check the cameras for the interval (Camera and Keycard Logs).
 - E05 (Deck 9 hot tub camera) → Lead Investigator: Ask Duke why his hair is wet (Suspect Files).
+
+**Not true** (P27-03: what belongs in the NOT TRUE corner of the board, 5 points each up to 10)
+
+- E01 (Statement: Gloria Vane, Lead Investigator), lie: Up in the fly loft from 21:39. Shown by E04 (Fly loft door log)
+- E02 (Statement: Duke Fontaine, Lead Investigator), lie: In the hot tub, in his jacket. Shown by E05 (Deck 9 hot tub camera)
+- E30 (Witness: Mrs. Applegate, 80, Field Investigator), mistake: The doctor was a bathrobe. Shown by E31 (Signed statement: Mrs. Applegate)
+- Half true, so no points either way: E13 (Backstage photo: the vote cupboard); E15 (Interview: Gloria Vane (cracked)); E36 (Interview: Gloria Vane, about Monty's texts)
 
 **Key links (score bonus)**
 

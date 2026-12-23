@@ -257,7 +257,7 @@ func shots(prefix: String, snap: Callable) -> void:
 	page.fill(Color(0.35, 0.3, 0.26))
 	for i: int in cards.size():
 		var data: Dictionary = cards[i]
-		var at := Vector2(-1.8, -0.6) if i == 0 else Vector2(-3.6 + i * 0.75, -0.75)
+		var at := Vector2(-1.8, -0.1) if i == 0 else Vector2(-3.6 + i * 0.75, -0.75)
 		board._add_item(1, data, board._between(data, at) if data["type"] == EvidenceType.CLASH else at)
 		var img := (await SheetRenderer.render(_scene(), data) as Texture2D).get_image()
 		if img.is_compressed():

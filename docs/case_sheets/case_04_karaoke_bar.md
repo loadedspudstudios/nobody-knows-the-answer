@@ -365,7 +365,7 @@ Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on
 
 The bar was $90,000 in debt. Three weeks ago Rhonda bought a $500,000 'key person' policy on Dean, the bar's biggest draw. At 21:58 she slipped oleander from her office plant into the honey jar for his tea, then washed his mug after he collapsed. She forgot the jar.
 
-**Contradictions the board will flag**
+**Contradictions** (nobody is told: the team says so with red twine)
 
 | Items | Kind | Note |
 |---|---|---|
@@ -389,6 +389,14 @@ The bar was $90,000 in debt. Three weeks ago Rhonda bought a $500,000 'key perso
 - E04 (Bar camera log) → Intelligence Analyst: Re-check the bar camera log (Camera and Keycard Logs).
 - E02 (Statement: Kyle Brennan) → Intelligence Analyst: Check the karaoke system log (Camera and Keycard Logs).
 - E05 (Karaoke system log) → Lead Investigator: Ask Kyle where he was during Dean's song (Suspect Files).
+
+**Not true** (P27-03: what belongs in the NOT TRUE corner of the board, 5 points each up to 10)
+
+- E01 (Statement: Rhonda Fiske, Lead Investigator), lie: At the tea station at 21:58. Shown by E04 (Bar camera log)
+- E02 (Statement: Kyle Brennan, Lead Investigator), lie: At the DJ booth, changing Dean's song. Shown by E05 (Karaoke system log)
+- E03 (Statement: Mei Lin, Lead Investigator), lie: They fell out over a blender that night. Shown by E06 (Text: Mei to Dean)
+- E30 (Witness: Brenda, karaoke regular, Field Investigator), mistake: She sang a duet with a mic stand. Shown by E31 (Signed statement: Brenda)
+- Half true, so no points either way: E15 (Interview: Rhonda Fiske (cracked)); E24 (Interview: Kyle Brennan (rattled)); E36 (Interview: Rhonda Fiske, about the policy)
 
 **Key links (score bonus)**
 

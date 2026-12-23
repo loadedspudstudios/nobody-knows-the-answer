@@ -369,7 +369,7 @@ Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on
 
 Percy owed $1.8M to Lucky Seven Lending. He left a note luring Reginald to the boathouse, took him on the yacht 'Golden Goose' to Gull Island at 21:25, and sent the ransom email from the Gull Island Marina Cafe's Wi-Fi after returning. Reginald was found safe on Gull Island, eating clams and furious about the cake.
 
-**Contradictions the board will flag**
+**Contradictions** (nobody is told: the team says so with red twine)
 
 | Items | Kind | Note |
 |---|---|---|
@@ -393,6 +393,15 @@ Percy owed $1.8M to Lucky Seven Lending. He left a note luring Reginald to the b
 - E10 (Coat check: Percy's boat shoes) → Forensics Specialist: Look at Percy's boat shoes again (Evidence Exam).
 - E12 (Witness: Mrs. Pemberton, guest) → Field Investigator: Compare the guests' accounts (Witness Statements).
 - E02 (Statement: Cassandra Vanderhoff) → Intelligence Analyst: Check Cassandra's phone records (Phone and Email Logs).
+
+**Not true** (P27-03: what belongs in the NOT TRUE corner of the board, 5 points each up to 10)
+
+- E01 (Statement: Percy Vanderhoff, Lead Investigator), lie: Came back soaked at 23:35. Shown by E14 (Witness: Tyler, valet)
+- E02 (Statement: Cassandra Vanderhoff, Lead Investigator), lie: In the garden, whispering to her sister. Shown by E06 (Cassandra's phone log)
+- E03 (Statement: Mr. Higgins, Lead Investigator), lie: That was champagne, not dignity. Shown by E09 (Higgins's bag)
+- E13 (Witness: DJ Spinz, Field Investigator), mistake: She was outside for thirteen minutes. Shown by E06 (Cassandra's phone log)
+- E31 (Witness: Bunny Ashcombe, guest, Field Investigator), mistake: Her Percy was made of cardboard. Shown by E32 (Signed statement: Bunny Ashcombe)
+- Half true, so no points either way: E05 (Ransom email); E16 (Interview: Percy Vanderhoff (cracked)); E37 (Interview: Percy Vanderhoff, about his shoes)
 
 **Key links (score bonus)**
 

@@ -657,17 +657,28 @@ Every department's evidence goes through one chain: receive, discover, capture, 
 
 ### Phase 27: The board where the truth lives
 
-**Exit test:** the board shows six sections; quality labels update as marks and contradictions change; the results screen grades reliability calls; the validator proves no single role's data covers Who, How and Why on its own.
+**Exit test:** the board shows six sections; the quality line follows what the team does on the board; the results screen grades reliability calls; the validator proves no single role's data covers Who, How and Why on its own.
 
 | ID | Task | Owner | Size |
 |---|---|---|---|
-| P27-01 | Six board sections: SUSPECTS, EVIDENCE, LOCATIONS, TIMELINE, MOTIVE, THEORIES (design 18.4). Guides only; ruler and WHO / HOW / WHY slots keep working. Header art in B27 | C | M |
-| P27-02 | Evidence quality labels: Confirmed / Strong / Uncertain / Contradictory / Disproven derived from the 3 marks, processing and contradictions (design 18.5); colour band on every label _(re-plan first: P29-13 removed the marks this builds on)_ | C | S |
-| P27-03 | Reliability scoring: host-only case data `reliability` (planted lies, honest mistakes, trustworthy key items); results show each call right or wrong; new score table (design 18.5); validator _(re-plan first: P29-13 removed the marks this builds on)_ | C | M |
-| P27-04 | "Nobody knows" validator rule: for every role (and combined role at 2 and 3 players), its own items cannot cover the key links for Who, How **and** Why together | C | S |
-| P27-05 | Results recap: "who found what" chain for each key item, by department and player | C | S |
-| P27-06 | Autotest: reliability grades never reach clients before results; six sections sync | C | S |
+| P27-01 ✅ | Six board sections: SUSPECTS, EVIDENCE, LOCATIONS, TIMELINE, MOTIVE, THEORIES (design 18.4). Guides only; ruler and WHO / HOW / WHY slots keep working | C | M |
+| P27-02 ✅ | Evidence quality _(re-planned, no marks)_: a NOT TRUE patch on the board, and one line in the mouse-over that follows from the patch, the twine and the label (design 18.5) | C | S |
+| P27-03 ✅ | Reliability scoring _(re-planned, no marks)_: host-only case data `reliability` (lies, honest mistakes, forgeries, with what really happened); results show each call right or wrong; new score table (design 11, 18.5); validator | C | M |
+| P27-04 ✅ | "Nobody knows" validator rule: for every role (and combined role at 2 and 3 players), its own items cannot cover Who, How **and** Why together | C | S |
+| P27-05 ✅ | Results recap: "who found what" for each key item, by department and player | C | S |
+| P27-06 ✅ | Autotest: reliability grades never reach clients before results; six sections sync | C | S |
 | P27-07 | Playtest: does the board feel like the only place the truth exists? | J | S |
+
+**How it was built (P27-01 to P27-06):**
+
+- **Sections** (`InvestigationBoard.SECTIONS`): three big ones on top, the small ones under a line of tape, TIMELINE full height. Cards and tape are drawn in code (`BoardDressing`). The extra piece of cork from Phase 21 keeps its LOOSE ENDS card.
+- **NOT TRUE** is a fourth patch beside WHO / HOW / WHY. Three seats; what hangs there goes grey for everybody. No stamps, no colour bands on labels and no hint whether it's right.
+- **The mouse-over line** is worked out by `InvestigationBoard.quality()` from what is on the board. The label itself never changes.
+- **`reliability` in every case** (host only): 3 to 5 things that aren't true, each with what really happened (42 characters at most) and the item that shows it, plus the ones that are half true and count neither way. A dealt false witness (`vary.herrings`) brings its own `truth`.
+- **Score:** solved 60, key links 15, NOT TRUE 10, time 10, paper 5. The Gold Badge stays at 90, so it now takes at least one right call.
+- **Results paper has three pages:** the front page with the new score row, "Who found what" (`RecapPage`), and the team photo. The recap is put together after the accusation and never goes to office ghosts.
+- **Nobody knows** (P27-04): a question counts as settled by both ends of its key link, and Who also by any lie of the culprit's together with the item that shows it up. All ten cases passed as they were, because the role balance from P14-05 already splits every key link at 2 players; the rule is there for new cases.
+- Pictures: [board](img/p27_board.jpg), [NOT TRUE](img/p27_patch.jpg), [who found what](img/p27_recap.jpg), [front page](img/p27_front.jpg). To take them: `-- --host --screenshot=/tmp/x --p27_shots`. Checks: `src/dev/p27_test.gd` inside the autotest.
 
 ---
 

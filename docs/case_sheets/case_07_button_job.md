@@ -358,7 +358,7 @@ Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on
 
 Vera Plum's World's Largest Cardigan had to have a working button by 10 a.m., and the museum had already refused to lend her theirs. At 21:08 she slipped out of her own knitting workshop, tipped the button onto a cafe trolley, threw a tablecloth over it, rolled it across the terrace as a table and drove it off in her van.
 
-**Contradictions the board will flag**
+**Contradictions** (nobody is told: the team says so with red twine)
 
 | Items | Kind | Note |
 |---|---|---|
@@ -382,6 +382,13 @@ Vera Plum's World's Largest Cardigan had to have a working button by 10 a.m., an
 - E05 (Gift shop till camera) → Lead Investigator: Ask Harold what's in the bag (Suspect Files).
 - E01 (Statement: Harold Finch) → Intelligence Analyst: Check the gift shop till camera (Camera and Keycard Logs).
 - E02 (Statement: Vera Plum) → Intelligence Analyst: Check the museum door log (Camera and Keycard Logs).
+
+**Not true** (P27-03: what belongs in the NOT TRUE corner of the board, 5 points each up to 10)
+
+- E01 (Statement: Harold Finch, Lead Investigator), lie: Stayed late, buying button magnets. Shown by E05 (Gift shop till camera)
+- E02 (Statement: Vera Plum, Lead Investigator), lie: In the Hall of Buttons at 21:08. Shown by E04 (Museum door log)
+- E29 (Witness: Nigel, cloakroom attendant, Field Investigator), mistake: The zips were on the scouts' tents. Shown by E30 (Signed statement: Nigel)
+- Half true, so no points either way: E14 (Interview: Vera Plum (cracked)); E35 (Interview: Vera Plum, about the judging)
 
 **Key links (score bonus)**
 

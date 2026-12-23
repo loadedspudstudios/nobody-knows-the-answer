@@ -51,6 +51,8 @@ def herring(c, h):
         if v["explains"] == w["tell"]: v.update(h["view"])
     c["verifies"][w["witness"]]["text"] = h["verify"]
     w["kind"], w["note"] = h["kind"], h["note"]
+    for u in c["reliability"]["untrue"]:  # P27-03
+        if u["item"] == w["witness"]: u["truth"] = h["truth"]
 
 
 def decoy_ok(cc, t):

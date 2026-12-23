@@ -302,6 +302,14 @@
     "E02": {"role": "field", "tool": "witness_statements", "text": "Ask around about where Theo spent the evening (Witness Statements)."},
     "E12": {"role": "lead", "tool": "suspect_files", "text": "Ask Theo where he really was (Suspect Files)."}
   },
+  "reliability": {
+    "untrue": [
+      { "item": "E02", "kind": "lie", "truth": "At the casino, losing his car keys", "by": "E12" },
+      { "item": "E03", "kind": "lie", "truth": "Came back at 19:12 to shred", "by": "E04" },
+      { "item": "E30", "kind": "mistake", "truth": "He counted from the wrong end", "by": "E31" }
+    ],
+    "half": ["E15", "E29", "E33", "E36", "E41"]
+  },
   "rooms": ["interrogation", "forensics", "cctv", "archive"],
   "interrogation": {
     "questions": [
@@ -380,14 +388,14 @@
         "view": {"event": "Was Linda Crane in accounting at 19:15?", "note": "Marv waved at a coat stand wearing Linda's spare cardigan. Her badge left at 17:31 and never came back."},
         "kind": "mistaken_identity",
         "note": "The 'accountant' was a coat stand.",
-        "verify": "Call Marv (Witness Statements)." },
+        "verify": "Call Marv (Witness Statements).", "truth": "He waved at a coat stand" },
       { "witness": {"title": "Witness: Priya, bus driver", "pin": {"piece": "quote", "big": "LINDA GOT OFF HERE", "fact": "the 19:10 bus"}, "body": "Linda Crane got off my bus outside your building at ten past seven. Glasses on a chain. She always says thank you. Lovely woman.", "timestamp": "19:10"},
         "tell": {"title": "Signed statement: Priya", "pin": {"piece": "quote", "big": "WRONG EVENING", "fact": "Priya was off last night"}, "body": "Last night? No, love, last night I was off. My cousin drove. I'm thinking of Tuesday. Or the Tuesday before. She says thank you every Tuesday."},
         "interview": {"title": "Interview: Priya, bus driver", "prompt": "Priya has ninety seconds before the lights change.", "options": [{"label": "Which evening was that?", "reply": "Which evening? Well, let me think...", "tells": true}, {"label": "Was she carrying anything?", "reply": "A binder? No. A muffin.", "retry_s": 20}, {"label": "Does she tip?", "reply": "It's a bus.", "retry_s": 20}]},
         "view": {"event": "Did Linda Crane come back at 19:10?", "note": "Priya is thinking of another evening; she wasn't driving last night. Linda's badge left at 17:31 and never came back."},
         "kind": "wrong_day",
         "note": "Priya wasn't working that evening.",
-        "verify": "Call Priya (Witness Statements)." }
+        "verify": "Call Priya (Witness Statements).", "truth": "She wasn't even working that night" }
     ]
   }
 }

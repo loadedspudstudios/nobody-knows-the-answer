@@ -366,7 +366,7 @@ Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on
 
 Ice cream sales were down, so Rex Calloway ordered a sign saying 'COME AND MEET A REAL PENGUIN' before he had one. At 14:48 he tempted Sir Waddles out with sprats, buttoned him into a yellow raincoat from the gift shop, took him by the flipper and walked him out of the main gate at 15:05 as a very short child. Sir Waddles was found on a stool in the van at the harbour, biting customers.
 
-**Contradictions the board will flag**
+**Contradictions** (nobody is told: the team says so with red twine)
 
 | Items | Kind | Note |
 |---|---|---|
@@ -390,6 +390,13 @@ Ice cream sales were down, so Rex Calloway ordered a sign saying 'COME AND MEET 
 - E07 (Dolly's live video) → Intelligence Analyst: Watch Dolly's live video again (Phone and Email Logs).
 - E01 (Statement: Nina Patel) → Intelligence Analyst: Check the penguin house door log (Camera and Keycard Logs).
 - E05 (Penguin house door log) → Lead Investigator: Ask Nina about the 14:45 count (Suspect Files).
+
+**Not true** (P27-03: what belongs in the NOT TRUE corner of the board, 5 points each up to 10)
+
+- E01 (Statement: Nina Patel, Lead Investigator), lie: Skipped the count for an ice cream. Shown by E05 (Penguin house door log)
+- E02 (Statement: Rex Calloway, Lead Investigator), lie: Went in through the gate at 14:34. Shown by E04 (Gate and gift shop log)
+- E29 (Witness: Mr. Boggs, bench by the gate, Field Investigator), mistake: The penguin was a handbag. Shown by E30 (Signed statement: Mr. Boggs)
+- Half true, so no points either way: E03 (Statement: Dolly Vance); E14 (Interview: Rex Calloway (cracked)); E35 (Interview: Rex Calloway, about the raincoat)
 
 **Key links (score bonus)**
 
