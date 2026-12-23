@@ -885,6 +885,8 @@ _P33-15:_ Convince the judge (`warrant` digs, `JudgeGame`) is the Lead's own min
 
 _P33-16:_ Build the timeline (`timeline`, `TimelineGame`, `D1` in every case) and Catch the lie (`lie`, `LieGame`, opened by a teammate's pin: `D19`, or `D17` in cases 011, 012, 015 and 017) are the Lead's own, in Suspect Files. The Lead only sees cards or blank lines. The team has the words, on extra last pages of their own case file: what they heard last night by a watch that runs fast or slow, or whole statements in local slang. The host sends each player only their own role's pages (`MiniGames.notes`), and they change after a wrong answer. None of it is about the case. The timeline earns one answer from each suspect (`options`: the question and `NAME: question`, a new line, the answer); the lie earns the hidden item Quick word used to. Both replace the old Contradiction card and the printed timeline on the Lead's computer. The board keeps its red strings and its TIMELINE section, and still never says who is right.
 
+_P33-17:_ [Four models](img/p33_models.jpg) stand on the desks whose mini games they belong to: the TV cart and the face board with Field, the oscilloscope with Intelligence, the manual on the Lead's side of the island (`Office.DESK_THINGS`). They are set dressing: every mini game is still played on the computer, and the manual still opens with [T]. Pictures: `-- --host --screenshot=/tmp/x --p33_desks`.
+
 | ID | Task | Owner | Size |
 |---|---|---|---|
 | P33-08 ✅ | Forensics, upgraded: Match the pattern (F2), UV lamp search (F3), Mix the chemicals (F4) | C | L |
@@ -896,7 +898,7 @@ _P33-16:_ Build the timeline (`timeline`, `TimelineGame`, `D1` in every case) an
 | P33-14 ✅ | Interrogation as a pair: Question a suspect (D5) with Behind the glass (L3), and the chart of nerves in the manual | C | M |
 | P33-15 ✅ | Lead: Rescue the manual (L2), tied to the Phase 19 interruptions; Convince the judge (L4) | C | M |
 | P33-16 ✅ | Lead: Build the timeline (L5) and Catch the lie (L6) check the answer and give a new lead. No stamps or "!?" on the board (P29-13). Quick word goes | C | M |
-| P33-17 | Models through the pipeline (art list B40): old TV with VCR and tapes, oscilloscope, face board, the manual | C+J | L |
+| P33-17 ✅ | Models through the pipeline (art list B40): old TV with VCR and tapes, oscilloscope, face board, the manual | C+J | L |
 
 **Step 3: cases that deal their own set.**
 
