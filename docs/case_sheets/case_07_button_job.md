@@ -144,6 +144,7 @@ The World's Second-Largest Button, four feet across and the pride of the Millbro
   - Whose print is it? Harold Finch ("Look at the middle. It turns the wrong way.") / **Vera Plum** ✔ ("Ridge for ridge. It's a match.") / Pearl Ostrander ("Not even close. Different hand.")  
 
 - **[J2] Footprint in the floor polish** (compare, Lab Request) → E38 (Lab: footprint in the polish)  
+  - Somebody shredded the note that came with it. Put it back together (mini game)  
   - Which shoe left this in the polish? Harold's zip boots ("Bars. This one is all little V's.") / **Vera's knitted slippers** ✔ ("Every stitch. She knits her own shoes.") / Pearl's work shoes ("Diamonds. Pearl walks around the polish anyway.")  
 
 

@@ -211,6 +211,7 @@
       ] }
     ] },
     { "id": "J2", "kind": "compare", "role": "forensic", "tool": "lab_request", "title": "Threads on the boathouse latch", "unlocks": "E40", "steps": [
+      { "type": "ripped", "prompt": "Somebody shredded the note that came with it.", "done": "Note taped up", "reply": "It says: do not shred this note." },
       { "type": "compare", "test": "fabric", "prompt": "Whose clothes got caught?", "answer": 0, "options": [
         { "label": "Percy's sweater", "look": [0, 5, 0], "reply": "Same knit, same pink. Cashmere." },
         { "label": "Higgins's tailcoat", "look": [3, 4, 1], "reply": "Too dark, and far too well ironed." },

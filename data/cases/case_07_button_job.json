@@ -206,6 +206,7 @@
       ] }
     ] },
     { "id": "J2", "kind": "compare", "role": "forensic", "tool": "lab_request", "title": "Footprint in the floor polish", "unlocks": "E38", "steps": [
+      { "type": "ripped", "prompt": "Somebody shredded the note that came with it.", "done": "Note taped up", "reply": "It says: do not shred this note." },
       { "type": "compare", "test": "shoe", "prompt": "Which shoe left this in the polish?", "answer": 1, "options": [
         { "label": "Harold's zip boots", "look": [0, 1, 2], "reply": "Bars. This one is all little V's." },
         { "label": "Vera's knitted slippers", "look": [4, 0, 1], "reply": "Every stitch. She knits her own shoes." },

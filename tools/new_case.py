@@ -140,7 +140,8 @@ def add_jobs(c):
              {"type": "compare", "test": "print", "prompt": "Whose print is it?", "answer": culprit, "options": suspects(lambda i, sid: {"look": prints[i], "who": sid})}]},
         {"id": "J2", "kind": "compare", "role": "forensic", "tool": "lab_request", "title": "TODO something to compare in the lab",
          "unlocks": item("forensic", "lab_request", "record", "bag", "TODO what it matched", model="PROP_EvSample"),
-         "steps": [{"type": "compare", "test": "shoe", "prompt": "TODO which one left this?", "answer": 0, "options": [
+         "steps": [{"type": "ripped", "prompt": "Somebody shredded the note that came with it.", "done": "Note taped up", "reply": "It says: do not shred this note."},
+             {"type": "compare", "test": "shoe", "prompt": "TODO which one left this?", "answer": 0, "options": [
              {"label": f"TODO choice {x}", "look": look, "reply": "TODO reply"} for x, look in zip("ABC", ([2, 0, 1], [3, 1, 1], [0, 1, 2]))]}]},
         {"id": "J3", "kind": "finance", "role": "intel", "tool": "money_records", "title": "TODO whose money is this?", "unlocks": "E21",
          "steps": [pick("ACCOUNT", "TODO which account paid?", "record", True), pick("TRANSACTION", "Which entry looks odd?", "log", True), pick("OWNER", "TODO who owns it?", "mugshot")]},

@@ -213,6 +213,7 @@
       ] }
     ] },
     { "id": "J2", "kind": "compare", "role": "forensic", "tool": "lab_request", "title": "The red spot on the telescope", "unlocks": "E41", "steps": [
+      { "type": "ripped", "prompt": "Somebody shredded the note that came with it.", "done": "Note taped up", "reply": "It says: do not shred this note." },
       { "type": "compare", "test": "blood", "prompt": "Whose is it? A clump looks speckled.", "answer": 1, "options": [
         { "label": "Felix Moreau", "look": [0, 1, 1], "reply": "Wrong wells. Felix keeps his blood inside." },
         { "label": "Edmund Shaw", "look": [1, 0, 1], "reply": "All three wells agree. It's the professor's." },

@@ -145,6 +145,7 @@ Three weeks ago, in the World Hide-and-Seek Final, Ollie Oxenfree went to hide. 
   - Whose print is it? **Barnaby Peek** ✔ ("Ridge for ridge. It's a match.") / Dame Honoria Hush ("Look at the middle. It turns the wrong way.") / Lottie Count ("Not even close. Different hand.")  
 
 - **[J2] What's happened to these screws?** (compare, Lab Request) → E39 (Lab: marks on the screws)  
+  - Somebody shredded the note that came with it. Put it back together (mini game)  
   - Which mark matches the screw heads? Thirty years of rain ("Rust doesn't slip to the left.") / **A small screwdriver, twice** ✔ ("In, out, in, out. Always slipping left.") / A very strong snail ("He says no.")  
 
 

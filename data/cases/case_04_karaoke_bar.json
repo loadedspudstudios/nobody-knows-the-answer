@@ -210,6 +210,7 @@
       ] }
     ] },
     { "id": "J2", "kind": "compare", "role": "forensic", "tool": "lab_request", "title": "Hair in the honey lid", "unlocks": "E39", "steps": [
+      { "type": "ripped", "prompt": "Somebody shredded the note that came with it.", "done": "Note taped up", "reply": "It says: do not shred this note." },
       { "type": "compare", "test": "hair", "prompt": "Whose hair is stuck in the honey?", "answer": 2, "options": [
         { "label": "Kyle's frosted tips", "look": [1, 0, 2, 2], "reply": "Too blond, and far too much gel." },
         { "label": "Mandy the mannequin", "look": [5, 0, 0, 1], "reply": "That's plastic. Mandy is innocent." },

@@ -145,6 +145,7 @@ Tomorrow is the Millbrook Cheese Roll. Hundreds of people will chase a wheel of 
   - Whose print is it? **Colin Crumb** ✔ ("Ridge for ridge. It's a match.") / Fern Tully ("Look at the middle. It turns the wrong way.") / Reverend Basil Pike ("Not even close. Different hand.")  
 
 - **[J2] Wheel marks on the ramp** (compare, Lab Request) → E39 (Lab: tyre marks)  
+  - Somebody shredded the note that came with it. Put it back together (mini game)  
   - What left four thin tracks? A milk float ("Too fat. And it has no wheels.") / **A pram, one wobbly wheel** ✔ ("There's the wobble, every metre.") / A wheelbarrow ("One wheel. You're three short.")  
 
 

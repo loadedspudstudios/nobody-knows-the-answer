@@ -149,6 +149,7 @@ Lionel Puffett, president of the Little Wickham Model Railway Club, is dead in t
   - Whose print is it? **Percy Vane** ✔ ("Ridge for ridge. It's a match.") / Hilda Buckle ("Look at the middle. It turns the wrong way.") / Dr. Owen Tack ("Not even close. Different hand.")  
 
 - **[J2] What's in the little coal wagons?** (compare, Lab Request) → E39 (Lab: the tiny coal wagons)  
+  - Somebody shredded the note that came with it. Put it back together (mini game)  
   - Under the moss, something grey. Match the cut edge. Real coal ("Coal doesn't bend.") / **Sheet lead from an apron** ✔ ("Soft, grey and very, very heavy.") / Chewing gum ("It's grey. It's not eleven kilos of grey.")  
 
 

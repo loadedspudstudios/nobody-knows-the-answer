@@ -151,6 +151,7 @@ Professor Edmund Shaw, maritime historian, was found dead at the bottom of the l
   - Whose print is it? **Dr. Felix Moreau** ✔ ("Ridge for ridge. It's a match.") / Vivian Shaw ("The ridges don't meet.") / Nadia Okafor ("Not even close. Different hand.")  
 
 - **[J2] The red spot on the telescope** (compare, Lab Request) → E41 (Lab: the spot on the telescope)  
+  - Somebody shredded the note that came with it. Put it back together (mini game)  
   - Whose is it? A clump looks speckled. Felix Moreau ("Wrong wells. Felix keeps his blood inside.") / **Edmund Shaw** ✔ ("All three wells agree. It's the professor's.") / Cocktail sauce ("It's not sauce. The lab checked with a shrimp.")  
 
 

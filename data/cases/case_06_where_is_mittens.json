@@ -213,6 +213,7 @@
       ] }
     ] },
     { "id": "J2", "kind": "compare", "role": "forensic", "tool": "lab_request", "title": "The half-licked lollipop", "unlocks": "E40", "steps": [
+      { "type": "ripped", "prompt": "Somebody shredded the note that came with it.", "done": "Note taped up", "reply": "It says: do not shred this note." },
       { "type": "compare", "test": "dna", "prompt": "Who licked it?", "answer": 0, "options": [
         { "label": "Kevin Pham", "look": [8, 22, 41, 57, 83], "reply": "Every band. He's nine and he left it in the hedge." },
         { "label": "Dennis Trout", "look": [8, 30, 45, 70, 90], "reply": "Two bands off. Dennis thinks sugar is a violation." },

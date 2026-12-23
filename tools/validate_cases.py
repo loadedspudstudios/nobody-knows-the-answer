@@ -13,7 +13,7 @@ ACTIONS = {"suspect_files":["interview","warrant"],"print_compare":["lift"],"evi
            "witness_statements":["reinterview","faces"],"scene_photos":[],"location_map":["travel","trail"]}
 ROOMS = {"interrogation", "forensics", "cctv", "archive"}  # P9-07, must match Office.SIDE_ROOMS
 # P25, P26: the longer jobs (must match src/case/casework.gd and src/ui/pattern_view.gd). kind -> role, the steps it takes
-JOBS = {"exam": ("forensic", ["uv", "photo", "compare"]), "compare": ("forensic", ["compare"]), "finance": ("intel", ["pick", "pick", "pick"]),
+JOBS = {"exam": ("forensic", ["uv", "photo", "compare"]), "compare": ("forensic", ["ripped", "compare"]), "finance": ("intel", ["pick", "pick", "pick"]),
         "cctv": ("intel", ["pick", "pick", "still", "who"]), "search": ("intel", ["pick", "pick"]),
         "witness": ("field", ["approach", "ask", "ask", "ask"]), "scene": ("field", ["spot", "spot", "spot"]), "identify": ("field", ["profile"])}
 JOB_MIX = sorted([*JOBS, "witness"])  # one of each, and two witnesses: one who saw it and one who thinks so
@@ -76,7 +76,8 @@ def check_jobs(c, cid, hidden, unlocked_by):
             if s["type"] not in ("still", "ask") and not 1 <= len(s.get("prompt", "")) <= 60: errs.append(f"{cid}: {sid} prompt must be 1-60 characters")
             if s["type"] == "approach":  # P26-02: how they take each of the 3 approaches (friendly, professional, aggressive)
                 if len(s.get("say", [])) != 3 or any(not 1 <= len(x) <= 60 for x in s["say"]): errs.append(f"{cid}: {sid} needs 3 ways to say hello (1-60)")
-            if s["type"] in ("photo", "still", "approach"): continue
+            if s["type"] == "ripped" and not (1 <= len(s.get("done", "")) <= 34 and 1 <= len(s.get("reply", "")) <= 60): errs.append(f"{cid}: {sid} needs done (1-34) and reply (1-60)")
+            if s["type"] in ("photo", "still", "approach", "ripped"): continue
             o = s.get("options", [])
             if len(o) != 3 or s.get("answer") not in (0, 1, 2): errs.append(f"{cid}: {sid} needs 3 options and an answer 0-2"); continue
             lab, rep = {"ask": (42, 90), "spot": (28, 60), "profile": (24, 60)}.get(s["type"], (34, 60))
@@ -645,6 +646,7 @@ for f, base, c, cid in dealt_cases():
             for sp in j["steps"]:
                 if sp["type"] == "approach": L.append("  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  ")
                 elif sp["type"] == "photo": L.append("  - Photograph it dead centre (a sloppy shot is INCONCLUSIVE; take another)  ")
+                elif sp["type"] == "ripped": L.append(f"  - {sp['prompt']} Put it back together (mini game)  ")
                 elif sp["type"] == "still": L.append(f"  - Tape {sp['window'][0]}-{sp['window'][1]}, {sp['feed']['place']}: capture between {sp['moment'][0]} and {sp['moment'][1]}  ")
                 else: L.append(f"  - {sp.get('place', sp.get('prompt', 'Ask:'))} " + " / ".join((f"**{o['label']}** ✔" if i == sp["answer"] else o["label"]) + f" (\"{o.get('reply') or o['replies'][1]}\")" for i, o in enumerate(sp["options"])) + "  ")
             L.append("")

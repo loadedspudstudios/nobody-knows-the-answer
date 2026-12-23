@@ -209,7 +209,7 @@ func host_step(peer: int, id: String, step: int, payload: Variant) -> void:
 ## P33: the mini game of this step was won. `at`: where on the object, for the camera.
 func host_game_won(id: String, step: int, at: Array) -> void:
 	var s: Dictionary = _jobs[id]["steps"][step]
-	var o: Dictionary = s["options"][int(s["answer"])]
+	var o: Dictionary = s["options"][int(s["answer"])] if s.has("options") else {"label": s["done"], "reply": s["reply"]}
 	if not at.is_empty():
 		_st[id]["found"] = at
 	_st[id]["trail"].append(str(o["label"]))

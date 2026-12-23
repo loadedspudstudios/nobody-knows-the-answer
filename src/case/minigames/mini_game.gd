@@ -37,6 +37,10 @@ static func of(kind: String) -> MiniGame:
 			return UvGame.new()
 		"mix":
 			return MixGame.new()
+		"test":
+			return TestGame.new()
+		"ripped":
+			return RippedGame.new()
 	return null
 
 
@@ -72,6 +76,11 @@ func left(all_pages: Array, seen: Dictionary, facts: Dictionary) -> Array:
 
 func things_in(_seen: Dictionary) -> Array:
 	return []
+
+
+## How many different answers can be sent.
+func count(seen: Dictionary) -> int:
+	return things_in(seen).size()
 
 
 ## The page that fits what is on the table.

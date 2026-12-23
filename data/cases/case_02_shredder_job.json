@@ -210,6 +210,7 @@
       ] }
     ] },
     { "id": "J2", "kind": "compare", "role": "forensic", "tool": "lab_request", "title": "Scratches on the payroll cabinet", "unlocks": "E39", "steps": [
+      { "type": "ripped", "prompt": "Somebody shredded the note that came with it.", "done": "Note taped up", "reply": "It says: do not shred this note." },
       { "type": "compare", "test": "toolmark", "prompt": "What opened this drawer?", "answer": 1, "options": [
         { "label": "Linda's calculator holster", "look": [30, 12, 30, 12], "reply": "Too close together. It's innocent, and so is the holster." },
         { "label": "Grill tongs, deluxe", "look": [14, 34, 14, 34], "reply": "Two teeth, a gap, two teeth. Tongs." },

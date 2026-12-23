@@ -147,6 +147,7 @@ The Golden Jackpot at Lucky Lil's Bingo Hall is drawn in secret at 19:00 and cal
   - Whose print is it? Dot Pringle ("Look at the middle. It turns the wrong way.") / **Nigel Gold** ✔ ("Ridge for ridge. It's a match.") / Kayleigh Finch ("Not even close. Different hand.")  
 
 - **[J2] What is this scarf doing?** (compare, Lab Request) → E39 (Lab: the scarf stitches)  
+  - Somebody shredded the note that came with it. Put it back together (mini game)  
   - Which stitch chart matches the scarf? A tea cosy ("Tea cosies have a hole. For the tea.") / A horse's hat ("She lied about the horse.") / **A list of numbers** ✔ ("Plain is one. Purl is ten. Oh, that's clever.")  
 
 

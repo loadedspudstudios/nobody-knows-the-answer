@@ -14,9 +14,11 @@ const WORDS: Dictionary = {
 	"faces": ["They have 16 faces. One of them saw it happen.", "Who drew them?", "Read the reports from the top."],
 	"match": ["They have a sample, and a few things it could come from. No two are the same.", "What are they comparing?", "The sample always lies about one thing."],
 	"uv": ["They have something in the dark. A few spots on it glow.", "What colour is the lamp?", "Tell them to turn it all the way round."],
+	"test": ["They have a dish of something, and a machine.", "What does it say on the machine?", "If it whistles, step back."],
+	"ripped": ["They have pieces of something. Each has a mark on the left and one on the right.", "What got ripped?", "Don't ask who shredded it."],
 	"mix": ["They have bottles with symbols, and a flask.", "What shape is the flask?", "Order matters. So do eyebrows."],
 }
-const TAB: Array[Color] = [Color(0.93, 0.56, 0.42), Color(0.55, 0.75, 0.86), Color(0.95, 0.77, 0.36), Color(0.62, 0.78, 0.52), Color(0.80, 0.66, 0.86), Color(0.90, 0.68, 0.72)]
+const TAB: Array[Color] = [Color(0.93, 0.56, 0.42), Color(0.55, 0.75, 0.86), Color(0.95, 0.77, 0.36), Color(0.62, 0.78, 0.52), Color(0.80, 0.66, 0.86), Color(0.90, 0.68, 0.72), Color(0.72, 0.72, 0.70), Color(0.86, 0.72, 0.54)]
 
 var _book: Book
 var _chapter: int = 0
@@ -111,8 +113,9 @@ func _fill() -> void:
 		_book.remove_child(c)
 		c.queue_free()
 	var all := _games().manual
+	var step := minf(86.0, 610.0 / maxi(all.size(), 1))
 	for i: int in all.size():  # the tabs down the side
-		var b := _sticky(str(all[i]["title"]), Rect2(1096 + (0 if i == _chapter else -8), 70 + i * 86, 96, 76), TAB[i % TAB.size()], 17)
+		var b := _sticky(str(all[i]["title"]), Rect2(1096 + (0 if i == _chapter else -8), 70 + i * step, 96, step - 10), TAB[i % TAB.size()], 17)
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.pressed.connect(turn_to.bind(i, 0))
 	var ch: Dictionary = all[_chapter]
@@ -244,6 +247,10 @@ class PageArt:
 				draw_arc(r.get_center(), r.size.x * 0.52, 0, TAU, 32, {"RED LAMP": Look.RED, "YELLOW LAMP": Look.GOLD, "GREY LAMP": Color(0.55, 0.55, 0.58)}[which[0]], r.size.x * 0.13, true)
 			"mix":
 				MiniArt.flask(self, Rect2(size.x / 2 - 65, 10, 130, 190) if big else Rect2(size.x - 66, 7, 44, size.y - 16), which[0], 0.6, Color(0.62, 0.78, 0.52))
+			"test":
+				MiniArt.dish(self, Vector2(size.x / 2, 130) if big else Vector2(size.x - 52, size.y * 0.56), 100.0 if big else 36.0, 0, 1, 0.4)
+			"ripped":
+				MiniArt.ripped(self, Rect2(size.x / 2 - 75, 0, 150, 200) if big else Rect2(size.x - 78, 7, 56, size.y - 16), which[0], {"left": "moon", "right": "key", "paper": 0, "ring": false, "clip": false})
 			"match":
 				if big:
 					MiniArt.ground(self, Rect2(size.x / 2 - 150, 20, 300, 160), "MUD")

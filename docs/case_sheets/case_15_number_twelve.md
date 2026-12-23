@@ -145,6 +145,7 @@ The Number 12 bus is late. It's now three hours late. It was parked outside the 
   - Whose print is it? **Sheila Crank** ✔ ("Ridge for ridge. It's a match.") / Gavin Slick ("Look at the middle. It turns the wrong way.") / Enid Bracket ("Not even close. Different hand.")  
 
 - **[J2] How did the bus leave?** (compare, Lab Request) → E39 (Lab: the marks at the stop)  
+  - Somebody shredded the note that came with it. Put it back together (mini game)  
   - Which marks match the ones at the stop? Towed by a truck ("The back wheels would drag. They don't.") / **Driven, carefully** ✔ ("Straight, even, and a signal. Somebody's proud of this.") / Rolled down the hill ("It'd be in the Post Office.")  
 
 
