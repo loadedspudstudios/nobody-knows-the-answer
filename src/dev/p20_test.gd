@@ -92,6 +92,7 @@ func _trail() -> Dictionary:
 	for i: int in (g["options"] as Array).size():
 		if g["options"][i].has("unlocks"):
 			win = i
+	inv.host_pinned(str(g["needs"][0]["eid"]))  # P24-06: it waits for a teammate's find
 	inv.request_dig.rpc_id(1, id, win)
 	var early: bool = (inv._dig_host[id]["used"] as Dictionary).is_empty()
 	inv.request_dig_order.rpc_id(1, id, [good[2], good[1], good[0]])

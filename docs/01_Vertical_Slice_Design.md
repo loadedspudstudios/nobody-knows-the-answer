@@ -379,6 +379,8 @@ Result: Daniel Brooks · 94%        Status: Verified
 
 Evidence numbers count up per case in the order items are first packaged, so "#014" is a handle the team can say out loud.
 
+*As built in Phase 24:* labels carry the number, type, department, who packed it and one state. The computer never fills in what an item means, and there is no confidence percentage before Phase 25. Marks (step 9) were taken off the board in P29-13. See `03_Development_Phases.md`, Phase 24.
+
 ### 18.3 The physical evidence inventory
 
 Each output type has its own look, so players can tell what something is from across the room. These are the item **types** any department can produce.

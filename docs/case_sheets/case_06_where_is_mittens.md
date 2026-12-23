@@ -32,16 +32,21 @@ Mittens, an orange tabby of considerable size and zero loyalty, has vanished fro
 
 - **[E01] Statement: Kevin Pham**  
   I was delivering newspapers all morning, like a professional. Mittens? Who's Mittens? Anyway, here is my business card. Kev's Pet Finders. 100% success rate.
+  *Leads once packed: ask the Intelligence Analyst about Kevin Pham*
 - **[E02] Statement: Dennis Trout**  
   I was home all morning. I did NOT wash my car. Washing cars before 10 a.m. is a violation of HOA rule 14b, which I wrote, and which I love.
+  *Leads once packed: ask the Intelligence Analyst about Dennis Trout*
 - **[E03] Statement: Barb Kowalski**  
   I haven't seen Mittens in weeks. I certainly don't feed her. She's on a diet. I respect that. I respect the Hendersons. I respect diets.
+  *Leads once packed: ask the Intelligence Analyst about Barb Kowalski*
 - **[E16] Interview: Kevin Pham (cracked)** · *hidden until unlocked by D1#2, interview S1*  
   Okay, FINE. I have a tree house. There's a cushion in it. And tuna. The tuna is for ME. I am a growing boy. The cushion is also for me. I like orange cushions. That meow you heard was also me.
 - **[E25] Interview: Dennis Trout (rattled)** · *hidden until unlocked by interview S2*  
   Fine. I washed my car at 07:30. A violation. While I was rinsing, a red wagon rolled past toward the Pham backyard. It meowed. That's a noise violation. I wrote it down.
 - **[E26] Interview: Barb Kowalski (rattled)** · *hidden until unlocked by interview S3*  
   I DO feed Mittens. Every morning at 7:30. This morning she never came. At 7:40 that boy went past with his wagon and a can opener round his neck. Mittens followed the tuna. They always follow the tuna.
+- **[E37] Interview: Kevin Pham, about the wagon** · *hidden until unlocked by D19#3*  
+  That's not cat fur, it's cushion fur. I was moving a cushion. It meowed because the road was bumpy. The cushion's name is Cushion.
 
 **Theory Cards** and **Accusation Form** are tools, not evidence.
 
@@ -67,6 +72,11 @@ Mittens, an orange tabby of considerable size and zero loyalty, has vanished fro
   - Copy Cat Print Shop orders ✔ → E17 after 30s: "Warrant granted. The print shop records reach Intel in about 30 seconds."  
   - Sudsy's Car Wash member list: "Granted, but Intel already has the loyalty card. The judge says 'you're welcome' sarcastically."  
   - The Hendersons' cat food budget: "Denied. The judge says 'that's just mean'."  
+- **[D19] Interview: Kevin Pham, about the wagon** (interview, Suspect Files) · opens when Forensic Analyst pins E10  
+  _Kevin is sitting on the wagon. All of it._  
+  - Is that thing licensed? (locks 20s): "It's an Official Vehicle. It says so."  
+  - Who makes your stickers? (locks 20s): "My sister. I pay her in cookies."  
+  - What was under the blanket? ✔ → E37: "A cushion. Just a cushion. A big one..."  
 
 
 ## Forensic Analyst (private)
@@ -76,7 +86,7 @@ Mittens, an orange tabby of considerable size and zero loyalty, has vanished fro
 - **[E09] Prints on tuna can under the hedge**  
   Small, sticky prints on an empty tuna can found under the Hendersons' hedge. Compare against the 3 suspect print cards.
   *Print Compare answer (shown to Forensic only after they pick): matches Kevin Pham.*
-- **[E18] Clean lift: wagon handle** · *hidden until unlocked by D5#2*  
+- **[E18] Clean lift: wagon handle** · *hidden until unlocked by D5#2, D20#3*  
   A clean, small set of prints from the wagon handle, sticky with something fishy. Compare against the 3 suspect print cards.
   *Print Compare answer (shown to Forensic only after they pick): matches Kevin Pham.*
 
@@ -84,6 +94,7 @@ Mittens, an orange tabby of considerable size and zero loyalty, has vanished fro
 
 - **[E10] Red wagon (Pham driveway)**  
   A blanket covered in orange fur. A faint smell of tuna. A sticker: 'Kev's Pet Finders Official Vehicle'. Property tag: 'Bagged contents in the CCTV evidence locker. Code 628.'
+  *Leads once packed: dust the wagon's handle (D5); look closer at the wagon (D6)*
 - **[E19] Detail: note under the wagon blanket** · *hidden until unlocked by D6#2*  
   Tucked under the blanket: a note in orange crayon. 'MITTENS - TREE HOUSE - FEED AT 12 AND 5 - DO NOT TELL MOM.'
 
@@ -95,12 +106,16 @@ Mittens, an orange tabby of considerable size and zero loyalty, has vanished fro
   Tuna brand 'Captain Chunk Kids' Pack', sold only in 4-can lunchbox packs. The Pham recycling bin holds three empty ones. Nobody else on Maple Court buys them.
 - **[E27] Lab sequence: wagon handle** · *hidden until unlocked by forensics lab*  
   The tuna smear is Captain Chunk Kids' Pack mixed with orange crayon wax. The grip marks on the handle are small: a child's hand, about nine years old.
+- **[E36] Lab result: Kevin's business card** · *hidden until unlocked by D18#1*  
+  The card smells of tuna and has one orange hair stuck to it. The hair belongs to a cat. The card says 'Discretion guaranteed'.
+- **[E38] Smudged lift: wagon handle** · *hidden until unlocked by D5#1*  
+  Half a thumb and a lot of strawberry jelly. It's small and it's sticky, and that's everybody on this street under ten.
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
 - **[D5] Lift the print: wagon handle** (lift, Print Compare)  
   _Dust the handle, then pick the best of three lifts. Only a clean lift can be compared._  
-  - Lift 1: smudged half thumb (locks 15s): "Too smudged to compare. The card is mostly jelly."  
+  - Lift 1: smudged half thumb → inconclusive, E38: "Too smudged to compare. The card is mostly jelly."  
   - Lift 2: small fingers, full ridges ✔ → E18: "Clean lift! It's in Print Compare now."  
   - Lift 3: a perfect paw print: "That's a cat paw. Compelling, but Mittens is not a suspect."  
 - **[D6] Examine: red wagon** (hotspot, Evidence Exam)  
@@ -113,6 +128,16 @@ Mittens, an orange tabby of considerable size and zero loyalty, has vanished fro
   - Residue and brand trace ✔ → E20 after 45s: "Sample sent. The lab will print the result when it's back."  
   - Fibers (locks 45s): "The lab found one orange cat hair. Thanks. We knew there was a cat."  
   - Blood / DNA (locks 45s): "No blood. The lab is relieved and a little annoyed."  
+- **[D18] Lab test: Kevin's business card** (labtest, Lab Request) · opens when Lead Investigator pins E01  
+  _He gave everybody one. Pick one test._  
+  - Smell and stains ✔ → E36 after 45s: "Sample sent. The lab will print the result when it's back."  
+  - Fibers (locks 30s): "Pocket fluff and half a biscuit."  
+  - Handwriting (locks 30s): "About nine years old. Very neat sevens."  
+- **[D20] Clean it up: wagon handle** (labtest, Lab Request) · opens when D5 comes back inconclusive  
+  _The lift was a mess. The lab knows three ways to rescue it._  
+  - Add peanut butter (locks 20s): "That's lunch. The lab has made lunch."  
+  - Compare it with toast (locks 20s): "A perfect match. Different case."  
+  - Take the jelly off ✔ → E18 after 30s: "Wiped, dried and dusted. A clean print is on its way."  
 
 
 ## Intelligence Analyst (private)
@@ -129,6 +154,7 @@ Mittens, an orange tabby of considerable size and zero loyalty, has vanished fro
   Garcia dog: FOUND! +$40  
   Pemberton parrot: FOUND! +$25  
   Mittens: $50 pending (written in crayon, dated Saturday 07:50) Stapled to the back: a Neighborhood Watch slip. 'All lost-pet reports are kept in the Records Archive: WITNESS STATEMENTS, filed 30 Sep, box W-19.'
+  *Leads once packed: find out where the money goes (D9)*
 - **[E07] Pet store receipts: B. Kowalski**  
   Every week: 40 cans of Gourmet Salmon Supreme cat food. Barb does not own a cat.
 - **[E17] Warrant: Copy Cat Print Shop order** · 08:10 · *hidden until unlocked by D4#1*  
@@ -145,6 +171,7 @@ Mittens, an orange tabby of considerable size and zero loyalty, has vanished fro
   07:38 silver sedan leaves (cat jumps off)  
   07:42 small child pulls a red wagon past, blanket over the top. Audio: the wagon meows  
   09:15 same child runs past with newspapers
+  *Leads once packed: line up two of the logs (D8)*
 - **[E05] Sudsy's Car Wash loyalty card** · 07:45  
   Card holder: D. Trout. Visits: every Saturday 07:45. Package: 'Ultimate Shine + Undercarriage + Secret Wax'.
 - **[E21] MATCH: meowing wagon → $50 pending** · 07:50 · *hidden until unlocked by D8#1*  
@@ -153,6 +180,10 @@ Mittens, an orange tabby of considerable size and zero loyalty, has vanished fro
   The reward was not posted until 09:30.
 - **[E28] CCTV: two Kevins at 07:41** · 07:41 · *hidden until unlocked by cctv scrub*  
   At 07:41 Kevin is riding his paper route down Maple Court on CAM 01 and parking a red wagon by the Henderson hedge on CAM 02. Zoom on the bike: it's his little sister in his giant helmet, with an empty paper bag. She says she was paid in cookies.
+- **[E35] MATCH: the late newspaper** · 09:15 · *hidden until unlocked by D17#2*  
+  Paper depot: route 3 bundle picked up at 07:00.  
+  Mrs. Ono's doorstep: first paper at 09:15.  
+  The delivery sheet says 'BREAK (business)' in orange crayon.
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
@@ -176,6 +207,11 @@ Mittens, an orange tabby of considerable size and zero loyalty, has vanished fro
   - House 4 (Barb): ""Hello? This is Barb. I may have been feeding Mittens. Daily. Twice. I have 40 cans of salmon and nobody to give them to.""  
   - Unknown number (Pham backyard): ""Hi, is this the agency? This is the tree house. I mean, this is NOT the tree house. There's no cat in here. Meow. That was me. Bye.""  
   - House 1 (Hendersons): ""You've reached the Hendersons. If this is about Mittens: please do not feed her, she is on a diet.""  
+- **[D17] Cross-reference: the late newspaper** (crossref, Camera and Keycard Logs) · opens when Field Investigator pins E12  
+  _The paper came at 09:15. When did it leave the depot?_  
+  - Paper depot 07:00 + car wash 07:45 (locks 15s): "No match. Nobody reads at the car wash."  
+  - Paper depot 07:00 + Mrs. Ono's paper 09:15 ✔ → E35: "MATCH! Printing a timeline card."  
+  - Paper depot 07:00 + reward post 09:30 (locks 15s): "No match. The reward came last. Kevin was ready for it, though."  
 
 
 ## Field Investigator (private)
@@ -184,6 +220,7 @@ Mittens, an orange tabby of considerable size and zero loyalty, has vanished fro
 
 - **[E12] Witness: Mrs. Ono, paper route 3 customer** · 09:15  
   My paper always comes at 7 o'clock. Today it came at 9:15. The boy was out of breath and smelled strongly of tuna.
+  *Leads once packed: ask Mrs. Ono one more thing (D12)*
 - **[E13] Witness: Lily Henderson, age 6**  
   Mittens sleeps on Mr. Trout's car every morning. Mr. Trout yells 'SHOO' but she does not shoo. Also Miss Barb gives her fish when Mom isn't looking.
 - **[E23] Witness follow-up: Mrs. Ono** · 09:15 · *hidden until unlocked by D12#1*  
@@ -201,6 +238,7 @@ Mittens, an orange tabby of considerable size and zero loyalty, has vanished fro
 
 - **[E14] Scene photos: Maple Court**  
   Empty tuna can under the Henderson hedge. Thin wagon-wheel tracks in the dew leading toward the Pham house. A tree house in the Pham backyard with a 'NO GROWNUPS' sign.
+  *Leads once packed: look closer at the photos (D13)*
 - **[E24] Enhanced: tree house window** · *hidden until unlocked by D13#1*  
   ENHANCED. Two green eyes and an orange tail in the tree house window. Above it, a cardboard sign: 'KEV'S PET HOTEL (SECRET)'.
 
@@ -208,6 +246,7 @@ Mittens, an orange tabby of considerable size and zero loyalty, has vanished fro
 
 - **[E15] Maple Court map**  
   House 1 Hendersons, house 2 Trout, house 3 Pham (backyard tree house), house 4 Kowalski. Paper route 3 starts at house 1 at 07:00.
+  *Leads once packed: check the walking times (D14)*
 - **[E34] Trail map: car hood to tree house** · 07:45 · *hidden until unlocked by D16#3*  
   The trail: Dennis's car hood, the tuna under the hedge, then a slow roll past house 2 by wagon. The dew stops at a rope ladder behind house 3. There is orange fur on every rung.
 
@@ -233,7 +272,7 @@ Mittens, an orange tabby of considerable size and zero loyalty, has vanished fro
   - How far do you jog? (locks 20s): "Four houses. Then I walk back. Then I lie down."  
   - Do you jog with your contacts in? ✔ → E32: "Contacts? While jogging? Well..."  
   - Does Barb own a cat? (locks 20s): "Not officially."  
-- **[D16] Last seen trail: Mittens** (trail, Location Map)  
+- **[D16] Last seen trail: Mittens** (trail, Location Map) · opens when Intelligence Analyst pins E04  
   _Three places saw Mittens. Ask Intel what the doorbell camera saw, and when._  
   Sightings in order: The car hood → The hedge → Past house 2  
   Decided by: E04 "07:00 orange cat asleep on silver sedan" (Intelligence Analyst); E04 "07:42 small child pulls a red wagon" (Intelligence Analyst)  
@@ -339,6 +378,13 @@ Kev's Pet Finders has a 100% success rate because Kevin hides the pets first. At
 - Intelligence Analyst → Lead Investigator: The ledger's '$50 pending' at 07:50 only lands once Lead reads Kevin's 'Who's Mittens?'.
 - Field Investigator → Intelligence Analyst: Mrs. Ono's late paper plus the 07:38 car leaving explains the window: Dennis was at the car wash, not the cat.
 - Forensic Analyst → Intelligence Analyst: The CCTV evidence locker code is on Forensic's 'Red wagon (Pham driveway)'; Intel can't open the locker without it.
+
+**Evidence chains** (pinning the first item opens the task; the other department sees only the kind of task until then)
+
+- Intelligence Analyst pins E04 (Doorbell camera, house 2) → Field Investigator gets D16 (Last seen trail: Mittens) → E34 · reconstruct, waiting card: "The trail of sightings"
+- Field Investigator pins E12 (Witness: Mrs. Ono, paper route 3 customer) → Intelligence Analyst gets D17 (Cross-reference: the late newspaper) → E35 · alibi, waiting card: "Two records to compare"
+- Lead Investigator pins E01 (Statement: Kevin Pham) → Forensic Analyst gets D18 (Lab test: Kevin's business card) → E36 · identify, waiting card: "A second sample to test"
+- Forensic Analyst pins E10 (Red wagon (Pham driveway)) → Lead Investigator gets D19 (Interview: Kevin Pham, about the wagon) → E37 · reconstruct, waiting card: "One more question for a suspect"
 
 **Every replay is dealt again** (P20-03): locker code, Archive box, CCTV decoys, suspect order and minigame options, plus:
 

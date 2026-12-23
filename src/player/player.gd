@@ -71,6 +71,7 @@ var _camera: Camera3D
 var _name_tag: Label3D
 var _over: float = 0.0  # how much taller than usual the hat makes you
 var _prompt: String = ""
+var _tug_at: int = 0  # P24-07: whose paper [E] would tug at
 var _focus: Node = null
 var _highlight: Highlight = null
 
@@ -276,7 +277,9 @@ func aim_direction() -> Vector3:
 
 
 func _try_interact() -> void:
-	if seat != null:
+	if _tug().mine(peer_id) or _tug_at != 0:  # P24-07: mash
+		_tug().request_pull.rpc_id(1, _tug_at)
+	elif seat != null:
 		request_interact.rpc_id(1, seat.get_path())
 	elif perch != null and is_instance_valid(perch) and (_focus == null or _focus == perch.get_parent()):
 		request_interact.rpc_id(1, perch.get_parent().get_path())  # P13-04: climb down the ladder
@@ -311,6 +314,10 @@ func _in_hand() -> Prop:
 		if (n as Prop).in_hand_of(peer_id):
 			return n as Prop
 	return null
+
+
+func _tug() -> Tug:
+	return get_tree().current_scene.get_node("Tug") as Tug
 
 
 func _ghost_target() -> Node:
@@ -354,6 +361,15 @@ func _update_focus() -> void:
 		text = "[E] Stand up"
 	elif perch != null and is_instance_valid(perch) and (found == null or found == perch.get_parent()):
 		text = "[E] Climb down"
+	_tug_at = 0
+	if not ghost and _tug().mine(peer_id):
+		text = _tug().prompt(peer_id)
+		found = null
+	elif found == null and seat == null and perch == null and not hit.is_empty() and hit["collider"] is Player:
+		var other := hit["collider"] as Player
+		if _tug().allowed(peer_id, other.peer_id):
+			_tug_at = other.peer_id
+			text = "[E] Grab the other end of their paper"
 	_focus = found
 	if _highlight:  # P29-06: light up only what [E] would act on right now
 		_highlight.set_focus(found if text.contains("[E]") and seat == null and perch == null else null)

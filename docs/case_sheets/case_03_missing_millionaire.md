@@ -32,16 +32,21 @@ Eccentric shipping millionaire Reginald Vanderhoff vanished from his own 70th bi
 
 - **[E01] Statement: Percy Vanderhoff**  
   I was in the ballroom all night. I gave a moving toast. I never left the house. My pants are wet because I spilled punch. A lot of punch.
+  *Leads once packed: ask the Intelligence Analyst about Percy Vanderhoff*
 - **[E02] Statement: Cassandra Vanderhoff**  
   I was in the ballroom the entire night. I did not leave. Not even for a second. Why is everyone looking at me?
+  *Leads once packed: ask the Intelligence Analyst about Cassandra Vanderhoff*
 - **[E03] Statement: Mr. Higgins**  
   I served drinks in the ballroom. I visited the wine cellar once, at 21:00, for champagne. My bag is heavy because I am carrying my dignity.
+  *Leads once packed: ask the Intelligence Analyst about Mr. Higgins*
 - **[E16] Interview: Percy Vanderhoff (cracked)** · *hidden until unlocked by D1#2, interview S1*  
   Okay, I went for a teeny boat ride. To clear my head. With Uncle Reginald. Who wanted to see an island. And stay on it. For a while. Of his own free will. Mostly.
 - **[E25] Interview: Cassandra Vanderhoff (rattled)** · *hidden until unlocked by interview S2*  
   I stepped out to the terrace at 21:10 to take these shoes off. From there I saw a pastel sweater heading down the dock path with Reginald and his '70' party hat. I thought it was a surprise. It was.
 - **[E26] Interview: Mr. Higgins (rattled)** · *hidden until unlocked by interview S3*  
   My bag held three bottles of the 1961 champagne. A retirement gift, to myself. While I was in the cellar at 21:00 I heard the yacht's engine start. The Golden Goose. Nobody had asked me to ready her.
+- **[E37] Interview: Percy Vanderhoff, about his shoes** · *hidden until unlocked by D19#1*  
+  These are dancing shoes. I haven't been anywhere near a beach. Who said beach? I said dance. It's a very sandy dance. You do it with your uncle.
 
 **Theory Cards** and **Accusation Form** are tools, not evidence.
 
@@ -67,6 +72,11 @@ Eccentric shipping millionaire Reginald Vanderhoff vanished from his own 70th bi
   - The cellar inventory: "Granted. Three bottles missing. Intel already suspects the butler. Not this case."  
   - The catering company's van log: "Granted. The van never moved. 'It was full of shrimp.'"  
   - Gull Island Marina Cafe Wi-Fi log ✔ → E17 after 30s: "Warrant granted. The Wi-Fi log reaches Intel in about 30 seconds."  
+- **[D19] Interview: Percy Vanderhoff, about his shoes** (interview, Suspect Files) · opens when Forensic Analyst pins E10  
+  _Percy has put his feet behind a plant._  
+  - When did you last wear these? ✔ → E37: "Tonight. For dancing. Only dancing..."  
+  - Can I try them on? (locks 20s): "They're a forty-three. And damp."  
+  - Who wears boat shoes to a party? (locks 20s): "Somebody with a boat. I mean a boat personality."  
 
 
 ## Forensic Analyst (private)
@@ -76,7 +86,7 @@ Eccentric shipping millionaire Reginald Vanderhoff vanished from his own 70th bi
 - **[E08] Prints on note found in Reginald's coat**  
   Note reads: 'Surprise gift at the boathouse. Come alone ;)'. Clear prints on the paper. Compare against the 3 suspect print cards.
   *Print Compare answer (shown to Forensic only after they pick): matches Percy Vanderhoff.*
-- **[E18] Clean lift: yacht wheel** · *hidden until unlocked by D5#1*  
+- **[E18] Clean lift: yacht wheel** · *hidden until unlocked by D5#1, D20#1*  
   A clean set of prints on the Golden Goose's wheel, salty and recent. Compare against the 3 suspect print cards.
   *Print Compare answer (shown to Forensic only after they pick): matches Percy Vanderhoff.*
 
@@ -86,6 +96,7 @@ Eccentric shipping millionaire Reginald Vanderhoff vanished from his own 70th bi
   Three bottles of 1982 Chateau Vanderhoff, the family's rarest vintage, wrapped in a tea towel.
 - **[E10] Coat check: Percy's boat shoes**  
   Salt water stains and wet sand on the soles. Punch does not usually contain sand. Coat check ticket stapled to the bag: 'Pockets emptied into the CCTV evidence locker. Code 746.'
+  *Leads once packed: look closer at the shoes (D6)*
 - **[E19] Detail: ticket stuck to a boat shoe** · *hidden until unlocked by D6#3*  
   Stuck to the sole of Percy's shoe: a Gull Island Marina docking ticket. 'GOLDEN GOOSE - 23:05 - SLIP 4'.
 
@@ -93,10 +104,15 @@ Eccentric shipping millionaire Reginald Vanderhoff vanished from his own 70th bi
 
 - **[E11] Lab: sand from yacht deck** · lab result arrives after 45s  
   Black volcanic sand. Only one beach within 20 miles has it: Gull Island.
+  *Leads once packed: dust the yacht's wheel (D5)*
 - **[E20] Lab result: Percy's wet trousers** · *hidden until unlocked by D7#2*  
   Seawater with black volcanic sand from Gull Island. Not punch. The lab tasted it to be sure. They regret this.
 - **[E27] Lab sequence: boathouse floor** · *hidden until unlocked by forensics lab*  
   Boat-shoe prints in Gull Island sand run from the dock to the boathouse and back, worn without socks. Of the three suspects, only one came to the party in boat shoes.
+- **[E36] Lab result: the punch bowl** · *hidden until unlocked by D18#3*  
+  The punch bowl is one small cup short. The lab poured one small cup over a pair of trousers. One knee got slightly damp. Nobody got soaked.
+- **[E38] Smudged lift: yacht wheel** · *hidden until unlocked by D5#3*  
+  A thick smear of sunscreen with ridges under it, maybe. Nothing in there will burn, and nothing in there will compare.
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
@@ -104,7 +120,7 @@ Eccentric shipping millionaire Reginald Vanderhoff vanished from his own 70th bi
   _Dust the wheel, then pick the best of three lifts._  
   - Lift 1: salty but clean ridges ✔ → E18: "Clean lift! It's in Print Compare now."  
   - Lift 2: a seagull footprint (locks 15s): "A seagull. It also has no alibi, but it can't send email."  
-  - Lift 3: sunscreen smear: "SPF 50. Very responsible. Very useless."  
+  - Lift 3: sunscreen smear → inconclusive, E38: "SPF 50. Very responsible. Very useless."  
 - **[D6] Examine: Percy's boat shoes** (hotspot, Evidence Exam)  
   _Zoom in and click the spot that matters._  
   - The laces (locks 10s): "Tied in a sailor's knot. Interesting, but not proof."  
@@ -115,6 +131,16 @@ Eccentric shipping millionaire Reginald Vanderhoff vanished from his own 70th bi
   - Fibers (locks 45s): "Pastel cashmere. Very soft. Very guilty-looking, but not proof."  
   - Water and sand analysis ✔ → E20 after 45s: "Sample sent. The lab will print the result when it's back."  
   - Blood / DNA (locks 45s): "Punch. Real punch. A little. Most of it is not punch."  
+- **[D18] Lab test: the party punch bowl** (labtest, Lab Request) · opens when Lead Investigator pins E01  
+  _Somebody says they spilled a lot of punch. Pick one test._  
+  - Poison (locks 30s): "No poison. It just tastes like that."  
+  - Blood / DNA (locks 30s): "One straw. One very brave guest."  
+  - How much is missing ✔ → E36 after 45s: "Sample sent. The lab will print the result when it's back."  
+- **[D20] Clean it up: yacht wheel** (labtest, Lab Request) · opens when D5 comes back inconclusive  
+  _The lift was a mess. The lab knows three ways to rescue it._  
+  - Dissolve the sunscreen ✔ → E18 after 30s: "Off it comes. A clean print is on its way."  
+  - Add more sunscreen (locks 20s): "It's factor 100 now. Even less useful."  
+  - Leave it in the sun (locks 20s): "It didn't burn. That's all we learned."  
 
 
 ## Intelligence Analyst (private)
@@ -134,6 +160,7 @@ Eccentric shipping millionaire Reginald Vanderhoff vanished from his own 70th bi
 
 - **[E07] Overdue notice: Lucky Seven Lending**  
   To: P. Vanderhoff. Balance $1,800,000. FINAL NOTICE. 'We know where your yacht is.'
+  *Leads once packed: find out who borrowed it (D9)*
 - **[E22] Lucky Seven Lending repayment plan** · *hidden until unlocked by D10#1*  
   Borrower: P. Vanderhoff. '$1.8M due Friday.' Payment method box: 'Other'. Handwritten beside it: 'ransom?? (birthday)'.
 
@@ -146,12 +173,17 @@ Eccentric shipping millionaire Reginald Vanderhoff vanished from his own 70th bi
   23:05 transponder stationary at Gull Island  
   23:30 transponder returns to dock  
   NOTE: yacht flagged after a harbor incident. Statement on file in the Records Archive: WITNESS STATEMENTS, filed 22 Jul, box W-08.
+  *Leads once packed: line up two of the logs (D8)*
 - **[E21] MATCH: yacht at Gull Island → ransom from Gull Island** · 23:47 · *hidden until unlocked by D8#3*  
   Yacht GPS: stationary at Gull Island from 23:05.  
   Ransom email: sent 23:47 over GullIsland_MarinaCafe_FREE.  
   The kidnapper sent the ransom from where the family yacht was parked.
 - **[E28] CCTV: two Percys at 21:25** · 21:25 · *hidden until unlocked by cctv scrub*  
   At 21:25 Percy is standing by the cake on CAM 01 and helping Reginald onto the 'Golden Goose' on CAM 03. Zoom on the ballroom: it's his pastel sweater tied around a hat stand, wearing his sunglasses. Nobody noticed for an hour.
+- **[E35] MATCH: yacht home, wet knees** · 23:35 · *hidden until unlocked by D17#2*  
+  Yacht GPS: 'Golden Goose' back at the dock at 23:30.  
+  Side door: one very wet man at 23:35.  
+  The walk from the boathouse takes five minutes.
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
@@ -175,6 +207,11 @@ Eccentric shipping millionaire Reginald Vanderhoff vanished from his own 70th bi
   - Gull Island Marina Cafe: ""A young man in a pastel sweater used our Wi-Fi last night and didn't buy anything. Also there's an old man here yelling about cake.""  
   - Lucky Seven Lending: ""Calling for Percy Vanderhoff. Tell him we're very patient people. Until Friday.""  
   - 'Sis' (from Cassandra's phone): ""Is the cruise still a surprise? Tell Reggie nothing! Oh no. Is he missing? Is the cruise off?""  
+- **[D17] Cross-reference: 23:35 at the side door** (crossref, Camera and Keycard Logs) · opens when Field Investigator pins E14  
+  _Somebody came in wet at 23:35. What else happened just before that?_  
+  - Cassandra's call ends 21:41 + side door 23:35 (locks 15s): "No match. That's just two people being late."  
+  - Yacht back at the dock 23:30 + side door 23:35 ✔ → E35: "MATCH! Printing a timeline card."  
+  - Catering van 20:10 + side door 23:35 (locks 15s): "No match. The van never moved. Neither did the shrimp."  
 
 
 ## Field Investigator (private)
@@ -183,10 +220,12 @@ Eccentric shipping millionaire Reginald Vanderhoff vanished from his own 70th bi
 
 - **[E12] Witness: Mrs. Pemberton, guest** · 21:30  
   Cassandra was in the garden at half past nine, sneaking around in the dark! Whispering into her phone! Scandalous!
+  *Leads once packed: look closer at the party photos (D13)*
 - **[E13] Witness: DJ Spinz** · 21:30  
   Cassandra never left the dance floor, man. Whole night. I'd remember. Probably.
 - **[E14] Witness: Tyler, valet** · 23:35  
   Percy came in the side door around 11:35. Soaked to the knees. Said he spilled punch. On his knees? Okay, man.
+  *Leads once packed: ask Tyler one more thing (D12)*
 - **[E23] Witness follow-up: Tyler, valet** · 23:35 · *hidden until unlocked by D12#2*  
   He came up from the dock path, not the house. Sailor's knot in his tie, seaweed on his shoulder. Said it was 'punch seaweed'.
 - **[E30] Archive: harbormaster's statement** · *hidden until unlocked by archive*  
@@ -207,6 +246,7 @@ Eccentric shipping millionaire Reginald Vanderhoff vanished from his own 70th bi
 
 - **[E15] Harbor Point map**  
   Mansion, garden and boathouse on the shore. Gull Island 3 miles offshore; the Gull Island Marina Cafe is its only building. Catering van parked at the front gate all night (gate cam).
+  *Leads once packed: check the sailing times (D14)*
 - **[E34] Trail map: ballroom to Gull Island** · 23:10 · *hidden until unlocked by D16#2*  
   The trail: ballroom, boathouse, dock, then three miles of open water to Gull Island. A crab fisherman reports an old man on the beach in a party hat that says '70', shouting 'WHERE IS MY CAKE' at the sea.
 
@@ -232,7 +272,7 @@ Eccentric shipping millionaire Reginald Vanderhoff vanished from his own 70th bi
   - What did Percy say about yachts? (locks 20s): "'Mm.' And 'yes'. Mostly 'mm'."  
   - How many champagnes had you had? ✔ → E32: "Define 'had'..."  
   - Did you see Reginald leave? (locks 20s): "Reginald who? Oh, the birthday boy! Is he still in the bathroom?"  
-- **[D16] Last seen trail: Reginald** (trail, Location Map)  
+- **[D16] Last seen trail: Reginald** (trail, Location Map) · opens when Intelligence Analyst pins E04  
   _Three places saw Reginald. Ask Intel what the sensors say, and when._  
   Sightings in order: The ballroom → The boathouse → The dock  
   Decided by: E04 "21:20 boathouse side door OPEN" (Intelligence Analyst); E04 "stationary at Gull Island" (Intelligence Analyst)  
@@ -337,6 +377,13 @@ Percy owed $1.8M to Lucky Seven Lending. He left a note luring Reginald to the b
 - Forensic Analyst → Intelligence Analyst: Gull Island sand on the deck matches the yacht stopping at Gull Island.
 - Intelligence Analyst → Field Investigator: Cassandra's call log resolves the conflicting witnesses.
 - Forensic Analyst → Intelligence Analyst: The CCTV evidence locker code is on Forensic's 'Coat check: Percy's boat shoes'; Intel can't open the locker without it.
+
+**Evidence chains** (pinning the first item opens the task; the other department sees only the kind of task until then)
+
+- Intelligence Analyst pins E04 (Boathouse sensors and yacht GPS) → Field Investigator gets D16 (Last seen trail: Reginald) → E34 · reconstruct, waiting card: "The trail of sightings"
+- Field Investigator pins E14 (Witness: Tyler, valet) → Intelligence Analyst gets D17 (Cross-reference: 23:35 at the side door) → E35 · alibi, waiting card: "Two records to compare"
+- Lead Investigator pins E01 (Statement: Percy Vanderhoff) → Forensic Analyst gets D18 (Lab test: the party punch bowl) → E36 · statement, waiting card: "A second sample to test"
+- Forensic Analyst pins E10 (Coat check: Percy's boat shoes) → Lead Investigator gets D19 (Interview: Percy Vanderhoff, about his shoes) → E37 · identify, waiting card: "One more question for a suspect"
 
 **Every replay is dealt again** (P20-03): locker code, Archive box, CCTV decoys, suspect order and minigame options, plus:
 

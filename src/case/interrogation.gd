@@ -217,7 +217,8 @@ func request_print_transcript() -> void:
 		else:
 			lines.append("%s: %s" % [str(_iv["name"]).get_slice(" ", 0).to_upper(), e["text"]])
 	inv._enqueue({"title": "TRANSCRIPT: %s" % _iv["name"], "text": "\n".join(lines), "kind": "statement",
-		"stamp": "CAM 1", "eid": "", "role": Roles.NAMES[Roles.LEAD]})
+		"stamp": "CAM 1", "eid": "", "role": Roles.NAMES[Roles.LEAD], "type": EvidenceType.TRANSCRIPT,
+		"label": {"from": [Roles.LEAD], "by": Net.display_name(peer), "state": EvidenceType.ON_RECORD}})
 	_push()
 
 

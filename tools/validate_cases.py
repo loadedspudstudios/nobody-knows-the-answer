@@ -44,6 +44,7 @@ CATEGORY_MIX = {
     "serial": ({"scene_photos": 2, "print_compare": 1, "location_map": 1}, None),
 }
 SIGNATURES = {"trail", "getaway", "leak", "death_window"}
+CHAIN_KINDS = {"identify", "alibi", "motive", "weapon", "reconstruct", "accomplice", "statement"}  # P24-06
 CONDITIONS = {"muted", "short_paper", "landscape"}  # P20-06, must match CaseLibrary.CONDITIONS
 SWEEP = 50  # P20-03: every case is checked as written (seed 0) and as dealt by this many seeds
 def ev_role(c, eid): return next((e["role"] for e in c["evidence"] if e["id"] == eid), None)
@@ -163,6 +164,19 @@ for f, base, c, cid in dealt_cases():
             if u:
                 if u not in hidden: errs.append(f"{cid}: {gid} unlocks {u}, which is not a hidden item")
                 unlocked_by.setdefault(u, []).append(f"{gid}#{i+1}")
+            # P24-04: a test that proves nothing. The option closes the minigame, so another test has to get to the same place.
+            n = o.get("inconclusive")
+            if n:
+                if u or o.get("next"): errs.append(f"{cid}: {gid} option {i} is inconclusive, so it can't unlock anything else")
+                ne = next((e for e in c["evidence"] if e["id"] == n), None)
+                if ne is None or not ne.get("hidden") or not ne.get("inconclusive") or ne["role"] != g["role"]: errs.append(f"{cid}: {gid} option {i} inconclusive must name a hidden {g['role']} item marked inconclusive")
+                unlocked_by.setdefault(n, []).append(f"{gid}#{i+1}")
+                after = [d for d in digs if d.get("after_inconclusive") == gid]
+                want_u = {x["unlocks"] for x in g["options"] if x.get("unlocks")}
+                got_u = {x["unlocks"] for d in after for x in d["options"] if x.get("unlocks")}
+                if len(after) != 1 or not want_u or not want_u <= got_u or any(d["role"] != g["role"] for d in after):
+                    errs.append(f"{cid}: {gid} can end inconclusive, so exactly one {g['role']} minigame needs after_inconclusive {gid} and must unlock {sorted(want_u)} too")
+                if any(x.get("inconclusive") or x.get("next") for d in after for x in d["options"]): errs.append(f"{cid}: the test after {gid} can't be inconclusive as well")
         # P20-02: signature minigames. The deciding fact sits with somebody else, across the 2-player split.
         if g["action"] in SIGNATURES:
             if len(g["options"]) != 3 or sum(bool(o.get("unlocks")) for o in g["options"]) != 1: errs.append(f"{cid}: {gid} needs 3 options, exactly one of them right")
@@ -313,12 +327,61 @@ for f, base, c, cid in dealt_cases():
     if not isinstance(vi.get("at"), (int, float)) or not 0.25 <= vi["at"] <= 0.6: errs.append(f"{cid}: visitor 'at' must be a share of the case between 0.25 and 0.6")
     for h in hidden:
         if h not in unlocked_by: errs.append(f"{cid}: hidden item {h} can never be unlocked")
-    for g in digs:  # every dig reachable (no cycles, chain ends at an open dig)
-        seen, cur = set(), g
-        while cur.get("requires"):
-            if cur["id"] in seen or cur["requires"] not in dg: errs.append(f"{cid}: {g['id']} is unreachable"); break
-            seen.add(cur["id"]); prev = cur; cur = dg[cur["requires"]]
-            if not any(o.get("unlocks") or o.get("next") for o in cur["options"]): errs.append(f"{cid}: {g['id']} requires {cur['id']}, which never gets solved")
+    # P24-06: chains. Pinning one department's item opens a task for another department, and only then.
+    chains = c.get("chains", [])
+    if len(chains) < 3: errs.append(f"{cid}: needs 3+ evidence chains (has {len(chains)})")
+    if len({h.get("id") for h in chains}) != len(chains): errs.append(f"{cid}: duplicate chain ids")
+    ev_by = {e["id"]: e for e in c["evidence"]}
+    for h in chains:
+        hid, hf, ht = h.get("id", "?"), h.get("from", {}), h.get("to", {})
+        he, hg = ev_by.get(hf.get("item")), dg.get(ht.get("dig"))
+        if h.get("kind") not in CHAIN_KINDS: errs.append(f"{cid}: chain {hid} kind must be one of {sorted(CHAIN_KINDS)}")
+        if he is None or he["role"] != hf.get("role"): errs.append(f"{cid}: chain {hid} must start from an item its department holds"); continue
+        if hg is None or hg["role"] != ht.get("role"): errs.append(f"{cid}: chain {hid} must open a minigame of the department it names"); continue
+        if any(hf["role"] in slot and ht["role"] in slot for slot in PARTY_SLOTS[2]): errs.append(f"{cid}: chain {hid} stays with one player in a team of 2")
+        if h.get("result") not in [o.get("unlocks") for o in hg["options"]]: errs.append(f"{cid}: chain {hid} result {h.get('result')} is not what {hg['id']} unlocks")
+        if h.get("result") in key_items: errs.append(f"{cid}: chain {hid} result is a key-link item")
+        # the waiting player reads "ask" before anything is pinned, so it can only say what kind of task it is
+        ask = h.get("ask", "")
+        if not 1 <= len(ask) <= 40: errs.append(f"{cid}: chain {hid} ask must be 1-40 characters")
+        if re.search(r"\d", ask) or any(w.lower() in ask.lower() for x in c["suspects"] for w in x["name"].split() if len(w) > 3): errs.append(f"{cid}: chain {hid} ask must not name anybody or give a number")
+    if {h.get("from", {}).get("role") for h in chains} != set(ROLES): errs.append(f"{cid}: every department must start at least one chain")
+    openers = {g["id"]: [h.get("id") for h in chains if h.get("to", {}).get("dig") == g["id"]] + [x for x in (g.get("requires"), g.get("after_inconclusive")) if x] for g in digs}
+    for gid, by in openers.items():
+        if len(by) > 1: errs.append(f"{cid}: {gid} is opened by {by}; pick one")
+        if dg[gid].get("after_inconclusive") and not any(o.get("inconclusive") for o in dg.get(dg[gid]["after_inconclusive"], {"options": []})["options"]): errs.append(f"{cid}: {gid} follows {dg[gid]['after_inconclusive']}, which is never inconclusive")
+    # every dig reachable: play the case forward until nothing new opens
+    got, opened, solved = {e for e in ids if e not in hidden}, set(), set()
+    got |= {h for h, by in unlocked_by.items() if any("#" not in x for x in by)}  # rooms, visitor, interviews
+    while True:
+        now = {g["id"] for g in digs if not openers[g["id"]] or (g.get("requires") in solved) or (g.get("after_inconclusive") in opened)
+               or any(h.get("to", {}).get("dig") == g["id"] and h.get("from", {}).get("item") in got for h in chains)}
+        if now == opened: break
+        opened = now
+        for g in digs:
+            if g["id"] in opened:
+                if any(o.get("unlocks") or o.get("next") for o in g["options"]): solved.add(g["id"])
+                got |= {o[k] for o in g["options"] for k in ("unlocks", "inconclusive") if o.get(k)}
+    for g in digs:
+        if g["id"] not in opened: errs.append(f"{cid}: {g['id']} is unreachable")
+    for h in sorted(hidden - got): errs.append(f"{cid}: hidden item {h} can't be reached")
+    # P24-05: named follow-ups on an item: up to 3, for the holder of the item only
+    for e in c["evidence"]:
+        lf = e.get("leads_from", [])
+        if len(lf) > 3: errs.append(f"{cid}: {e['id']} has {len(lf)} leads_from (max 3)")
+        for q in lf:
+            if "dig" in q:
+                if q["dig"] not in dg or dg[q["dig"]]["role"] != e["role"]: errs.append(f"{cid}: {e['id']} leads to {q['dig']}, which is not a minigame of its own department")
+                elif openers[q["dig"]]: errs.append(f"{cid}: {e['id']} leads to {q['dig']}, which is not open from the start")
+                elif any(o["label"].lower() in q.get("text", "").lower() for o in dg[q["dig"]]["options"]): errs.append(f"{cid}: {e['id']} leads_from gives away an answer in {q['dig']}")
+                if not 1 <= len(q.get("text", "")) <= 48: errs.append(f"{cid}: {e['id']} leads_from text must be 1-48 characters")
+            elif "ask" in q:
+                who = next((x["name"] for x in c["suspects"] if x["id"] == q.get("who")), None)
+                if q["ask"] not in ROLES or q["ask"] == e["role"] or q.get("kind") not in (0, 1, 2): errs.append(f"{cid}: {e['id']} leads_from ask needs another role and a kind 0-2")
+                if who is None or not any(w in e["title"] + e["body"] for w in who.split() if len(w) > 2): errs.append(f"{cid}: {e['id']} leads_from asks about {q.get('who')}, who isn't on that item")
+            else: errs.append(f"{cid}: {e['id']} leads_from needs a dig or an ask")
+    for r in ROLES:
+        if not any(e["role"] == r and e.get("leads_from") for e in c["evidence"]): errs.append(f"{cid}: role {r} has no item with leads_from")
     for r in ROLES:
         if not any(g["role"]==r for g in digs): errs.append(f"{cid}: role {r} has no minigame")
     if len(c["handoffs"])<3: errs.append(f"{cid}: need >=3 handoffs")
@@ -386,6 +449,7 @@ for f, base, c, cid in dealt_cases():
                 hid = f" · *hidden until unlocked by {', '.join(unlocked_by.get(e['id'], ['?']))}*" if e.get("hidden") else ""
                 L.append(f"- **[{e['id']}] {e['title']}**{ts}{extra}{hid}  ")
                 L.append("  " + e["body"].replace("\n","  \n  "))
+                if e.get("leads_from"): L.append("  *Leads once packed: " + "; ".join(q["text"] + f" ({q['dig']})" if "dig" in q else f"ask the {ROLES[q['ask']]} about {sus[q['who']]['name']}" for q in e["leads_from"]) + "*")
                 if e.get("matches"): L.append(f"  *Print Compare answer (shown to Forensic only after they pick): matches {sus[e['matches']]['name']}.*")
             L.append("")
         if r=="lead": L += ["**Theory Cards** and **Accusation Form** are tools, not evidence.", ""]
@@ -394,6 +458,9 @@ for f, base, c, cid in dealt_cases():
             L += ["**Minigames** (one pick at a time; ✔ unlocks hidden evidence)", ""]
             for g in mine:
                 req = f" · opens after {g['requires']} is solved" if g.get("requires") else ""
+                if g.get("after_inconclusive"): req = f" · opens when {g['after_inconclusive']} comes back inconclusive"
+                for h in chains:
+                    if h["to"]["dig"] == g["id"]: req = f" · opens when {ROLES[h['from']['role']]} pins {h['from']['item']}"
                 L.append(f"- **[{g['id']}] {g['title']}** ({g['action']}, {TN[g['tool']]}){req}  ")
                 if g.get("prompt"): L.append(f"  _{g['prompt']}_  ")
                 if g.get("stops"): L.append("  Sightings in order: " + " → ".join(g["stops"][i]["label"] for i in g["order"]) + "  ")
@@ -401,6 +468,7 @@ for f, base, c, cid in dealt_cases():
                 if g.get("needs"): L.append("  Decided by: " + "; ".join(f"{n['eid']} \"{n['text']}\" ({ROLES[ev[n['eid']]['role']]})" for n in g["needs"]) + "  ")
                 for o in g["options"]:
                     if o.get("next"): mark = " ✔ → next hop"
+                    elif o.get("inconclusive"): mark = f" → inconclusive, {o['inconclusive']}"
                     elif o.get("unlocks"): mark = f" ✔ → {o['unlocks']}" + (f" after {o['delay_s']}s" if o.get("delay_s") else "")
                     else: mark = f" (locks {o['retry_s']}s)" if o.get("retry_s") else ""
                     shown = " · ".join(str(o[k]) for k in ("card", "cam", "copy") if k in o)
@@ -455,6 +523,8 @@ for f, base, c, cid in dealt_cases():
     L += ["", "**Key links (score bonus)**", ""] + [f"- **{p.get('answers', '?').upper()}:** {p['a']} ({ev[p['a']]['title']}, {ROLES[ev[p['a']]['role']]}) —{p['type']}→ {p['b']} ({ev[p['b']]['title']}, {ROLES[ev[p['b']]['role']]})" for p in c["key_links"]]
     L += ["", "**Designed handoffs (information that only makes sense when two roles talk)**", ""] + [f"- {ROLES[h['from']]} → {ROLES[h['to']]}: {h['clue']}" for h in c["handoffs"]]
     v = base.get("vary", {})
+    L += ["", "**Evidence chains** (pinning the first item opens the task; the other department sees only the kind of task until then)", ""]
+    L += [f"- {ROLES[h['from']['role']]} pins {h['from']['item']} ({ev[h['from']['item']]['title']}) → {ROLES[h['to']['role']]} gets {h['to']['dig']} ({dg[h['to']['dig']]['title']}) → {h['result']} · {h['kind']}, waiting card: \"{h['ask']}\"" for h in chains]
     L += ["", "**Every replay is dealt again** (P20-03): locker code, Archive box, CCTV decoys, suspect order and minigame options, plus:", ""]
     L += [f"- False witness, 1 of {len(v.get('herrings', [])) + 1}: {ev[c['witness_tells'][0]['witness']]['title'].replace('Witness: ', '')}; " + "; ".join(h["witness"]["title"].replace("Witness: ", "") + f" (\"{h['tell']['pin']['big']}\")" for h in v.get("herrings", []))]
     L += [f"- \"{d['find']}\" becomes one of: {', '.join(d['pool'])}" for d in v.get("details", [])]

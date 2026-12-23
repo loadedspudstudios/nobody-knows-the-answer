@@ -38,6 +38,9 @@ const TIMELINE_X: float = 1.67  # the right third of the board is the Timeline z
 const RULER_Y: float = -0.95
 const TACK_DOWN: float = 0.018  # the tack goes through the very top edge, clear of the words
 const HEADER_Y: float = 0.87  # pinned things stay below the zone names
+const TACK_GRAB: float = 0.07  # how close to a tack counts as on it
+const STACK: int = 3  # P24-07: sheets one tack will go through
+const STACK_STEP: Vector2 = Vector2(0.05, -0.05)
 const REACH: float = 9.0  # how far from the board (beyond its half-width) a player may stand and still work on it
 
 ## P21-06: how much cork the agency's reputation has added at the west end (0 = not yet). Set by OfficeGrowth on every
@@ -47,6 +50,7 @@ static var extra: float = 0.0
 # --- replicated state (same on every peer) ---
 ## P15-01: everything also carries "nm" (the submitter's name) and "c" (their cursor colour index), stored at
 ## creation so it survives the player leaving.
+## P24-07: "w" is the item whose tack this one hangs on too (it has none of its own), "o" how far it sits from that item.
 var items: Dictionary = {}  # iid -> {"d": sheet data, "p": Vector2, "by": peer, "nm", "c"}
 var strings: Dictionary = {}  # sid -> {"a": iid, "b": iid, "t": type, "by", "nm", "c"}
 var notes: Dictionary = {}  # nid -> {"on": iid | sid | "", "p": Vector2, "text": String, "by": peer, "nm", "c"}
@@ -159,8 +163,29 @@ func item_size(iid: String) -> Vector2:
 
 
 func tack_point(iid: String) -> Vector2:
+	iid = root_of(iid)
 	var it: Dictionary = items[iid]
 	return (it["p"] as Vector2) + Vector2(0, item_size(iid).y / 2 - TACK_DOWN)
+
+
+## P24-07: the item that has the tack.
+func root_of(iid: String) -> String:
+	return str(items[iid].get("w", iid)) if items.has(iid) else iid
+
+
+## Everything hanging on the same tack, the one with the tack first.
+func stack_of(iid: String) -> Array[String]:
+	var root := root_of(iid)
+	var out: Array[String] = [root]
+	for other: String in items:
+		if other != root and str(items[other].get("w", "")) == root:
+			out.append(other)
+	return out
+
+
+func _follow(root: String) -> void:
+	for m: String in stack_of(root).slice(1):
+		items[m]["p"] = (items[root]["p"] as Vector2) + (items[m]["o"] as Vector2)
 
 
 func item_at(p: Vector2) -> String:
@@ -321,10 +346,74 @@ func host_pin(peer: int, sheet_name: String, p: Vector2) -> String:
 	sheet.queue_free()
 	Activity.note(self, peer, "pin")
 	var iid := _add_item(peer, d, p)
+	_pin_through(iid, p)
+	var inv := _inv()
+	if inv:
+		inv.host_pinned(str(d.get("eid", "")))  # P24-06
 	if (items[iid]["p"] as Vector2).x > TIMELINE_X:
 		Activity.tally(self, peer, "timeline")
 	_remember(peer, {"k": "pin", "iid": iid})
 	return iid
+
+
+## P24-07: pushed in where there is a tack already: now that tack goes through both.
+func _pin_through(iid: String, p: Vector2) -> void:
+	for other: String in items:
+		if other == iid or items[other].has("w") or str(items[other]["d"].get("kind", "")) == "note" or tack_point(other).distance_to(p) > TACK_GRAB:
+			continue
+		var n := stack_of(other).size()
+		if n < STACK:
+			items[iid]["w"] = other
+			items[iid]["o"] = STACK_STEP * n
+			_follow(other)
+			_bcast(&"_c_item", [iid, items[iid]])
+		return
+
+
+@rpc("any_peer", "call_local", "reliable")
+func request_split(iid: String) -> void:
+	if multiplayer.is_server():
+		host_split(_sender(), iid)
+
+
+## P24-07: the top sheet comes off somebody else's tack and gets its own, right beside it. Nothing is lost.
+func host_split(peer: int, iid: String) -> String:
+	if not _may_touch(peer) or not items.has(iid) or stack_of(iid).size() < 2:
+		return ""
+	var stack := stack_of(iid)
+	var top: String = stack.back()
+	var root := stack[0]
+	var it: Dictionary = items[top]
+	var was := {"k": "split", "iid": top, "w": root, "o": it["o"]}
+	it.erase("w")
+	it.erase("o")
+	var at: Vector2 = items[root]["p"]
+	var side := ITEM_SIZE.x + 0.05
+	it["p"] = clamp_to_board(at + Vector2(side if at.x + side < W / 2 - ITEM_SIZE.x / 2 else -side, 0))
+	it["v"] = int(it.get("v", 0)) + 1
+	was["v"] = it["v"]
+	_bcast(&"_c_item", [top, it])
+	Activity.note(self, peer, "arrange")
+	_remember(peer, was)
+	return top
+
+
+@rpc("any_peer", "call_local", "reliable")
+func request_yank(iid: String) -> void:
+	if multiplayer.is_server():
+		host_yank(_sender(), iid)
+
+
+## P24-07: pulled at the wrong tack: the newest string on it comes off. U puts it back.
+func host_yank(peer: int, iid: String) -> bool:
+	if not _may_touch(peer) or not items.has(iid):
+		return false
+	var on := stack_of(iid)
+	var newest := ""
+	for sid: String in strings:
+		if (strings[sid]["a"] in on or strings[sid]["b"] in on) and sid.substr(1).to_int() > newest.substr(1).to_int():
+			newest = sid
+	return newest != "" and host_cut(peer, newest)
 
 
 func _add_item(peer: int, d: Dictionary, p: Vector2) -> String:
@@ -387,6 +476,9 @@ func _abandon_drag(peer: int) -> void:
 
 
 func host_move(peer: int, iid: String, p: Vector2, final: bool, n: int = 0) -> bool:
+	if items.has(iid) and items[iid].has("w"):  # P24-07: they all hang on the one tack
+		p -= items[iid]["o"] as Vector2
+		iid = root_of(iid)
 	if not _may_touch(peer) or not items.has(iid):
 		if final:
 			_abandon_drag(peer)
@@ -398,6 +490,7 @@ func host_move(peer: int, iid: String, p: Vector2, final: bool, n: int = 0) -> b
 		_drag_from[peer] = drag
 	it["p"] = _snap(iid, it["d"], clamp_to_board(p)) if final else clamp_to_board(p)
 	it["v"] = int(it.get("v", 0)) + 1  # version: a late unreliable move never undoes a newer one
+	_follow(iid)
 	if final:
 		_bcast(&"_c_move", [iid, it["p"], it["v"]])
 		Activity.note(self, peer, "arrange")
@@ -489,6 +582,18 @@ func host_unpin(peer: int, iid: String) -> bool:
 
 
 func _remove_item(iid: String) -> void:
+	var stack := stack_of(iid)
+	if stack.size() > 1 and stack[0] == iid:  # P24-07: the next one gets the tack
+		var heir := stack[1]
+		items[heir].erase("w")
+		items[heir].erase("o")
+		for i: int in range(2, stack.size()):
+			items[stack[i]]["w"] = heir
+			items[stack[i]]["o"] = STACK_STEP * (i - 1)
+		_follow(heir)
+		items.erase(iid)
+		for i: int in range(1, stack.size()):
+			_bcast(&"_c_item", [stack[i], items[stack[i]]])
 	items.erase(iid)
 	for sid: String in strings.keys():
 		if strings[sid]["a"] == iid or strings[sid]["b"] == iid:
@@ -517,7 +622,7 @@ func request_string(a: String, b: String, type: String) -> void:
 
 func host_string(peer: int, a: String, b: String, type: String) -> String:
 	## P4-04 + P4-07: run string between two pinned items.
-	if not _may_touch(peer) or a == b or not items.has(a) or not items.has(b) or not (type in STRING_TYPES or type == PLAIN):
+	if not _may_touch(peer) or a == b or not items.has(a) or not items.has(b) or root_of(a) == root_of(b) or not (type in STRING_TYPES or type == PLAIN):
 		return ""
 	for sid: String in strings:
 		var s: Dictionary = strings[sid]
@@ -674,7 +779,17 @@ func host_undo(peer: int) -> bool:
 				var it: Dictionary = items[iid]
 				it["p"] = a["from"]
 				it["v"] = int(it["v"]) + 1
+				_follow(iid)
 				_bcast(&"_c_move", [iid, it["p"], it["v"]])
+				ok = true
+		"split":
+			var iid: String = a["iid"]
+			if items.has(iid) and items.has(a["w"]) and not items[a["w"]].has("w") and not items[iid].has("w") and int(items[iid].get("v", 0)) == int(a["v"]) \
+					and stack_of(a["w"]).size() < STACK and stack_of(iid).size() == 1:
+				items[iid]["w"] = a["w"]
+				items[iid]["o"] = a["o"]
+				_follow(a["w"])
+				_bcast(&"_c_item", [iid, items[iid]])
 				ok = true
 		"string":
 			if strings.has(a["sid"]):
@@ -823,7 +938,8 @@ func _c_full(state: Dictionary) -> void:
 func _c_item(iid: String, it: Dictionary) -> void:
 	items[iid] = it
 	_draw_item(iid, true)
-	_redraw_strings_for(iid)
+	for other: String in items:  # P24-07: a sheet may have joined or left somebody's tack
+		_redraw_strings_for(other)
 	_redraw_notes()
 	changed.emit()
 
@@ -833,6 +949,7 @@ func _c_move_fast(iid: String, p: Vector2, v: int, ms: int) -> void:
 	if items.has(iid) and v >= int(items[iid].get("v", 0)):
 		items[iid]["p"] = p
 		items[iid]["v"] = v
+		_follow(iid)
 		if ms > 0 and iid != _own:
 			var path: NetSmooth = _paths.get(iid)
 			if path == null or absi(ms - int(path.newest()[NetSmooth.MS])) > 500:  # a new drag, or somebody else's clock
@@ -848,6 +965,7 @@ func _c_move(iid: String, p: Vector2, v: int) -> void:
 		return
 	items[iid]["p"] = p
 	items[iid]["v"] = v
+	_follow(iid)
 	if iid == _own and _own_until_ms != 0:
 		_own = ""
 	if _paths.has(iid):
@@ -1150,13 +1268,19 @@ func _process(delta: float) -> void:
 
 ## How far a card is drawn from where it belongs.
 func _drift(iid: String) -> Vector2:
+	iid = root_of(iid)
 	return (_shown[iid] as Vector2) - (items[iid]["p"] as Vector2) if _shown.has(iid) and items.has(iid) else Vector2.ZERO
 
 
 func _show_item(iid: String, moving: bool) -> void:
-	var p: Vector2 = (items[iid]["p"] as Vector2) + _drift(iid)
-	(_visuals[iid] as Node3D).position = Vector3(p.x, p.y, 0.0)
-	_redraw_strings_for(iid, moving)
+	for m: String in stack_of(iid):  # what hangs on the same tack comes along
+		if not _visuals.has(m):
+			continue
+		var p: Vector2 = (items[m]["p"] as Vector2) + _drift(m)
+		var node := _visuals[m] as Node3D
+		node.position = Vector3(p.x, p.y, 0.0)
+		(node.get_node("Tack") as Node3D).visible = not items[m].has("w")
+		_redraw_strings_for(m, moving)
 	_redraw_notes()
 
 

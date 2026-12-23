@@ -45,6 +45,10 @@ func _inv() -> Investigation:
 	return get_parent().get_node("Investigation") as Investigation
 
 
+func _pack_ui() -> PackUI:
+	return get_parent().get_node("PackUI") as PackUI
+
+
 func _leads() -> Leads:
 	return get_parent().get_node_or_null("Leads") as Leads
 
@@ -118,6 +122,7 @@ func close() -> void:
 	if not _panel.visible:
 		return
 	_release_hold()
+	_pack_ui().close()
 	_panel.visible = false
 	_set_modal(false)
 
@@ -203,6 +208,13 @@ func _show_tool(tool: String, keep_dig: String = "") -> void:
 		if g["id"] == keep_dig or (_item.is_empty() and _dig.is_empty()):
 			_item = {}
 			_dig = g
+	# P24-06: what a teammate's find would open. It says who to ask, not what about.
+	for w: Dictionary in _inv().waiting:
+		if w["tool"] == tool:
+			var b := RetroScreen.card(_list, "", "match", str(w["ask"]), "Waiting for %s" % EvidenceType.SHORT[w["needs"]], RetroScreen.MUTED)
+			b.set_meta("id", "wait:" + str(w["id"]))
+			b.disabled = true
+			b.mouse_filter = Control.MOUSE_FILTER_PASS
 	_refresh_viewer()
 
 
@@ -212,7 +224,7 @@ func _card_note(e: Dictionary) -> String:
 		note += "  ·  %s" % e["timestamp"]
 	var board := get_tree().get_first_node_in_group("board") as InvestigationBoard
 	if board and board.find_eid(str(e["id"])) != "":
-		note += "  ·  on the board"
+		note += "  ·  %s on the board" % EvidenceType.number(board.items[board.find_eid(str(e["id"]))]["d"])
 	return note
 
 
@@ -292,7 +304,7 @@ func _refresh_viewer() -> void:
 			_lab_row()
 	var row := UiKit.hbox(_viewer, 10)
 	var printable: bool = _item["kind"] != "lab" or _inv().labs.get(_item["id"], {}).get("state", "") == "done"
-	var b := _btn("Print finding (1 sheet)", func() -> void: _inv().request_print.rpc_id(1, str(_item["id"])), row, true)
+	var b := _btn("Pack it (1 sheet)", func() -> void: _pack_ui().open(_item), row, true)  # P24-03
 	b.disabled = not printable or int(_inv().paper.get(role, 0)) <= 0
 	# P15-08: is it on the board, who put it there? "Find on board" points at it.
 	var board := get_tree().get_first_node_in_group("board") as InvestigationBoard
@@ -667,10 +679,9 @@ func _view_inbox() -> void:
 		var sid: String = s["id"]
 		var answer: Dictionary = _last_item if not _last_item.is_empty() and _last_item.get("role", "") == s["to_role"] else {}
 		if answer.is_empty():
-			UiKit.label("(Open the item you want to send in your tools, then come back to print it.)", 17, Color(0.35, 0.35, 0.4), v)
+			UiKit.label("(Open the item you want to send in your tools, then come back to pack it.)", 17, Color(0.35, 0.35, 0.4), v)
 		else:
-			var eid: String = answer["id"]
-			var pb := _btn("Print '%s' (1 sheet)" % str(answer["title"]).left(28), func() -> void: l.request_answer.rpc_id(1, sid, eid), row)
+			var pb := _btn("Pack '%s' (1 sheet)" % str(answer["title"]).left(28), func() -> void: _pack_ui().open(answer, sid), row)
 			pb.disabled = int(_inv().paper.get(s["to_role"], 0)) <= 0
 		_btn("Tick: nothing here (free)", func() -> void: l.request_answer.rpc_id(1, sid, ""), row)
 	UiKit.label("LEADS", 28, UiKit.INK, _viewer)
@@ -684,6 +695,8 @@ func _view_inbox() -> void:
 		var lid: String = ld["id"]
 		if str(ld["tool"]) != "":
 			_btn("Go", _go_lead.bind(ld), row).custom_minimum_size = Vector2(60, 34)
+		elif str(ld["kind"]) == "ask":  # P24-05: a question for a teammate, already written
+			_btn("Ask", func() -> void: l.request_lead_slip.rpc_id(1, lid), row).custom_minimum_size = Vector2(60, 34)
 		_btn("Dismiss", func() -> void: l.request_dismiss.rpc_id(1, lid), row).custom_minimum_size = Vector2(90, 34)
 
 

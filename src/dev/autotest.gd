@@ -24,6 +24,7 @@ var _layout: LayoutTest
 var _p29: P29Test
 var _p19: P19Test
 var _p20: P20Test
+var _p24: P24Test
 var _p30: P30Test
 var _p21: P21Test
 var _p31: P31Test
@@ -61,6 +62,9 @@ func _ready() -> void:
 	_p20 = P20Test.new()
 	_p20.name = "P20"
 	add_child(_p20)
+	_p24 = P24Test.new()
+	_p24.name = "P24"
+	add_child(_p24)
 	_p21 = P21Test.new()
 	_p21.name = "P21"
 	add_child(_p21)
@@ -296,6 +300,7 @@ func _run_host_loop() -> void:
 	await _host_distraction_checks(inv, d)
 	_host_checks.merge(await _p19.host_run(_phone_target()))
 	_host_checks.merge(await _p29.run())
+	_host_checks.merge(await _p24.host_run())
 	_host_checks.merge(await _p20.host_run())
 	if _expect_ghost:
 		await _host_ghost_checks(inv, d)
@@ -632,6 +637,7 @@ func _tell_clients_loop() -> void:
 			var bd := get_tree().current_scene.get_node("InvestigationBoard") as InvestigationBoard
 			_lr["board_cleared_on_return"] = bd.items.is_empty() and bd.strings.is_empty()
 			_lr.merge(await _p21.client_run())
+			_lr.merge(_p24.client_run())
 			_lr.merge(await _p31.client_run())
 			_lr.merge(await _p31.gear())
 			_log("loop report: %s" % _lr)
@@ -774,6 +780,7 @@ func _client_investigate() -> void:
 func _client_phase29() -> void:
 	_lr.merge(await _p29.run())
 	_lr.merge(_p20.run())
+	_lr.merge(_p24.run())
 
 
 var _board_hashes: Dictionary = {}
@@ -973,6 +980,8 @@ func _screenshot(prefix: String, args: Dictionary) -> void:
 		await _p29.desk_shots(prefix, _snap)
 	if args.has("board_shots"):
 		await _p29.board_shots(prefix, _snap)
+	if args.has("p24_shots"):
+		await _p24.shots(prefix, _snap)
 	if args.has("p20_shots"):
 		await _p20.shots(prefix, _snap)
 	if args.has("p21_shots"):
@@ -1888,6 +1897,7 @@ func _run_ghost() -> void:
 	(scene.get_node("Voice") as VoiceChat).send_packet(PackedByteArray([6, 6, 6, 6, 6, 6, 6, 6]))
 	r.merge(await _p17.ghost_run())
 	r.merge(_p29.ghost_run())
+	r.merge(_p24.ghost_run())
 	var prop := scene.get_node("Props/Mug1") as Prop
 	p.global_position = prop.global_position * Vector3(1, 0, 1) + Vector3(0, 0.05, 1.0)
 	await _wait(0.5)

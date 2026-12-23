@@ -7,7 +7,6 @@ const PAN_Y: float = 0.45
 const ZOOM_MIN: float = 1.3
 const ZOOM_MAX: float = 4.4
 const CURSOR_HZ: float = 12.0
-const TACK_GRAB: float = 0.07
 
 var board: InvestigationBoard = null
 var _cam: Camera3D
@@ -207,6 +206,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause_menu") or event.is_action_pressed("interact"):
 		if _radial.visible:
 			_radial.visible = false
+		elif event.is_action_pressed("interact") and _stacked_here() != "":
+			board.request_split.rpc_id(1, _stacked_here())
 		else:
 			close()
 		get_viewport().set_input_as_handled()
@@ -261,6 +262,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
+## P24-07: the stack under the mouse, if one tack is holding more than one sheet.
+func _stacked_here() -> String:
+	var iid := board.item_at(_hover_point) if _hover_point != null else ""
+	return iid if iid != "" and board.stack_of(iid).size() > 1 else ""
+
+
 func _left_down(bp: Vector2) -> void:
 	var held := _held_sheet()
 	if held:
@@ -269,10 +276,11 @@ func _left_down(bp: Vector2) -> void:
 	var iid := board.item_at(bp)
 	# Grabbing a tack runs string; grabbing paper moves it.
 	for other: String in board.items:
-		if board.tack_point(other).distance_to(bp) <= TACK_GRAB:
+		if not board.items[other].has("w") and board.tack_point(other).distance_to(bp) <= InvestigationBoard.TACK_GRAB:
 			_drag_from_tack = other
 			return
 	if iid != "":
+		iid = board.root_of(iid)  # P24-07: everything on the same tack moves together
 		_drag_item = iid
 		_drag_offset = (board.items[iid]["p"] as Vector2) - bp
 
@@ -292,6 +300,13 @@ func _left_up(bp: Vector2, screen: Vector2) -> void:
 			var room := get_viewport().get_visible_rect().size
 			_radial.position = (screen + Vector2(12, -40)).clamp(Vector2.ZERO, room - _radial.size - Vector2(8, 100))
 			return
+		# P24-07: let go over bare cork: that was a pull on the tack, and whatever was tied to it pops off.
+		var from := _drag_from_tack
+		if target == "" and board.items.has(from) and board.tack_point(from).distance_to(bp) > 0.25:
+			var tied := board.stack_of(from)
+			if board.strings.values().any(func(s: Dictionary) -> bool: return s["a"] in tied or s["b"] in tied):
+				board.request_yank.rpc_id(1, from)
+				_flash("Wrong tack! A string came off. U puts it back.")
 		_drag_from_tack = ""
 		_line.clear_points()
 
@@ -404,6 +419,11 @@ func _status_hover() -> void:
 		var it: Dictionary = board.items[iid]
 		var t := "Note" if str(it["d"].get("kind", "")) == "note" else str(it["d"].get("title", ""))
 		_status.text = t + ("  (%s)" % it["nm"] if str(it.get("nm", "")) != "" else "")
+		var tag := EvidenceType.line(it["d"])  # P24-01
+		if tag != "":
+			_status.text += "\n" + tag
+		if _stacked_here() != "":
+			_status.text += "\n%d sheets on one tack.  E: give one its own" % board.stack_of(iid).size()
 		return
 	var sid := board.string_at(_hover_point)
 	if sid != "":
