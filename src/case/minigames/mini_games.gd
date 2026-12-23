@@ -14,7 +14,7 @@ signal strikes_changed
 
 const KIND_OF: Dictionary = {"lift": "lift", "crossref": "fake", "faces": "faces", "labtest": "mix", "phone": "wave"}  # dig action -> mini game
 const SECOND_LAB: Array[String] = ["D17", "D18"]  # the labtest a teammate asks for: Run the right test
-const STEP_KIND: Dictionary = {"compare": "match", "uv": "uv", "ripped": "ripped", "money": "money", "camera": "camera", "record": "record", "message": "message"}  # job step -> mini game
+const STEP_KIND: Dictionary = {"compare": "match", "uv": "uv", "ripped": "ripped", "money": "money", "camera": "camera", "record": "record", "message": "message", "phone": "witness", "tape": "tapes"}  # job step -> mini game
 const WRONG_LOCK_S: float = 8.0
 const MAX_STRIKES: int = 3
 const CLOCK_RATE: Array[float] = [1.0, 1.1, 1.2, 1.3]  # how fast the case clock runs after each strike
@@ -168,7 +168,7 @@ func host_answer(peer: int, id: String, attempt: int, index: int) -> bool:
 		g["last"] = game.praise()
 		if g.has("job"):
 			var seen: Dictionary = half["seen"]
-			_work().host_game_won(g["job"], g["step"], seen["at"][index] if seen.has("at") else [])
+			_work().host_game_won(g["job"], g["step"], seen["at"][index] if seen.has("at") else [], index, int(g["try"]))
 		else:
 			_inv().host_game_over(id, true)
 		_push(id)

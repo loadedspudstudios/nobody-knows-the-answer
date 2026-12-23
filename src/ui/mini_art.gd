@@ -51,6 +51,10 @@ static func pic(on: CanvasItem, r: Rect2, what: Array) -> void:
 		"wave":
 			on.draw_style_box(RetroScreen.box(Color(0.08, 0.14, 0.10), INK, 2, 6), r)
 			wave(on, r.grow(-3), {"shape": what[1], "tall": 1, "fast": 0, "shiver": 0, "tint": 0}, 0.0, 3.0)
+		"thing":
+			thing(on, Rect2(c - Vector2(k, k) * 0.5, Vector2(k, k)), str(what[1]), int(what[2]))
+		"sound":
+			sound(on, c, k * 0.42, int(what[1]))
 		"symbols":
 			var n := what.size() - 1
 			var wide := minf(r.size.x / n, r.size.y * 1.25)
@@ -583,3 +587,167 @@ static func flask(on: CanvasItem, r: Rect2, which: String, fill: float, c: Color
 			on.draw_colored_polygon(part, c)
 	pts.append(pts[0])
 	on.draw_polyline(pts, INK, 5.0, true)
+
+
+# --- D1, D2 ------------------------------------------------------------------------------------
+
+## How somebody sounds on the phone: a mouth and what comes out. 0 sniffing, 1 shouting, 2 whispering.
+static func sound(on: CanvasItem, c: Vector2, r: float, which: int) -> void:
+	on.draw_circle(c, r, INK)
+	on.draw_circle(c, r * 0.90, Color(0.98, 0.80, 0.62))
+	var eye := Vector2(r * 0.34, -r * 0.22)
+	match which:
+		0:
+			for s: float in [-1.0, 1.0]:
+				on.draw_arc(c + eye * Vector2(s, 1), r * 0.18, 0.2, PI - 0.2, 10, INK, r * 0.10, true)
+			on.draw_circle(c + Vector2(r * 0.46, r * 0.22), r * 0.17, Color(0.36, 0.66, 0.95))
+			on.draw_arc(c + Vector2(0, r * 0.66), r * 0.26, PI + 0.3, TAU - 0.3, 10, INK, r * 0.10, true)
+		1:
+			for s: float in [-1.0, 1.0]:
+				on.draw_line(c + Vector2(s * r * 0.56, -r * 0.48), c + Vector2(s * r * 0.18, -r * 0.22), INK, r * 0.12, true)
+			on.draw_circle(c + Vector2(0, r * 0.32), r * 0.36, INK)
+			on.draw_circle(c + Vector2(0, r * 0.44), r * 0.18, Look.RED)
+		_:
+			for s: float in [-1.0, 1.0]:
+				on.draw_circle(c + eye * Vector2(s, 1), r * 0.12, INK)
+			on.draw_circle(c + Vector2(0, r * 0.34), r * 0.12, INK)
+			on.draw_line(c + Vector2(0, r * 0.14), c + Vector2(0, r * 0.86), INK, r * 0.30, true)
+			on.draw_line(c + Vector2(0, r * 0.18), c + Vector2(0, r * 0.84), Color(0.98, 0.80, 0.62), r * 0.18, true)
+
+
+## Where things stand in TapeGame's rooms, as shares of the picture.
+const PLACES: Dictionary = {
+	"HOUSE": {"CLOCK": Rect2(0.44, 0.06, 0.15, 0.24), "PICTURE": Rect2(0.19, 0.12, 0.17, 0.28), "LAMP": Rect2(0.03, 0.42, 0.16, 0.34), "FLOWERS": Rect2(0.33, 0.37, 0.15, 0.28),
+		"MUGS": Rect2(0.52, 0.45, 0.18, 0.19), "DOOR": Rect2(0.79, 0.17, 0.18, 0.56), "BOX": Rect2(0.20, 0.74, 0.17, 0.22), "CAT": Rect2(0.44, 0.72, 0.16, 0.24), "PIZZA": Rect2(0.66, 0.77, 0.18, 0.18)},
+	"OFFICE": {"DOOR": Rect2(0.03, 0.17, 0.18, 0.56), "CLOCK": Rect2(0.28, 0.06, 0.15, 0.24), "PICTURE": Rect2(0.56, 0.08, 0.17, 0.28), "LAMP": Rect2(0.33, 0.33, 0.16, 0.32),
+		"MUGS": Rect2(0.52, 0.45, 0.18, 0.19), "BIN": Rect2(0.80, 0.50, 0.16, 0.28), "BOX": Rect2(0.70, 0.77, 0.17, 0.20), "CAT": Rect2(0.45, 0.72, 0.16, 0.24), "PIZZA": Rect2(0.22, 0.78, 0.18, 0.18)},
+	"BACKYARD": {"DOOR": Rect2(0.04, 0.16, 0.18, 0.56), "SOCKS": Rect2(0.40, 0.14, 0.26, 0.24), "LAMP": Rect2(0.24, 0.42, 0.15, 0.32), "GNOMES": Rect2(0.43, 0.49, 0.22, 0.26),
+		"FLOWERS": Rect2(0.68, 0.46, 0.14, 0.28), "BIN": Rect2(0.83, 0.47, 0.15, 0.28), "BOX": Rect2(0.13, 0.77, 0.17, 0.20), "CAT": Rect2(0.40, 0.76, 0.15, 0.22), "PIZZA": Rect2(0.66, 0.79, 0.18, 0.17)},
+}
+
+
+static func room(on: CanvasItem, r: Rect2, which: String) -> void:
+	var out := which == "BACKYARD"
+	var floor_y := r.position.y + r.size.y * 0.68
+	on.draw_rect(r, {"HOUSE": Color(0.86, 0.74, 0.55), "OFFICE": Color(0.62, 0.74, 0.76), "BACKYARD": Color(0.60, 0.82, 0.95)}[which])
+	on.draw_rect(Rect2(r.position.x, floor_y, r.size.x, r.end.y - floor_y), {"HOUSE": Color(0.62, 0.36, 0.25), "OFFICE": Color(0.42, 0.45, 0.50), "BACKYARD": Color(0.47, 0.70, 0.33)}[which])
+	if out:
+		for i: int in 14:  # a fence, and a washing line
+			on.draw_rect(Rect2(r.position.x + i * r.size.x / 14.0 + 2, floor_y - r.size.y * 0.24, r.size.x / 14.0 - 4, r.size.y * 0.24), Color(0.80, 0.62, 0.42))
+		on.draw_line(r.position + Vector2(r.size.x * 0.24, r.size.y * 0.15), r.position + Vector2(r.size.x * 0.97, r.size.y * 0.15), INK, 3.0)
+		return
+	for i: int in 9:
+		on.draw_rect(Rect2(r.position.x + i * r.size.x / 9.0, r.position.y, r.size.x / 22.0, floor_y - r.position.y), Color(1, 1, 1, 0.10))
+	on.draw_line(Vector2(r.position.x, floor_y), Vector2(r.end.x, floor_y), INK, 4.0)
+	var top := Rect2(r.position + r.size * Vector2(0.29, 0.64), r.size * Vector2(0.44, 0.05))  # the table
+	for x: float in [top.position.x + 14, top.end.x - 26]:
+		on.draw_rect(Rect2(x, top.end.y, 12, r.size.y * 0.13), Color(0.30, 0.19, 0.13))
+	on.draw_style_box(RetroScreen.box(Color(0.45, 0.29, 0.19), INK, 3, 4), top)
+
+
+## Room for three on the tape. A picture in the manual only has to fit what is on it.
+static func _side_by_side(r: Rect2, state: int) -> float:
+	return 3.0 if r.size.x > r.size.y * 1.05 else maxf(1.3, state + 1.0)
+
+
+## One thing in one of its three states (TapeGame.STATES).
+static func thing(on: CanvasItem, r: Rect2, what: String, state: int) -> void:
+	var c := r.get_center()
+	var k := minf(r.size.x, r.size.y)
+	var ink := maxf(2.0, k * 0.045)
+	match what:
+		"CLOCK":
+			on.draw_circle(c, k * 0.48, INK)
+			on.draw_circle(c, k * 0.42, Color.WHITE)
+			for i: int in 12:
+				var d := Vector2.from_angle(i * TAU / 12)
+				on.draw_line(c + d * k * 0.34, c + d * k * 0.40, INK, ink * (1.0 if i % 3 == 0 else 0.5))
+			on.draw_line(c, c + Vector2.from_angle([0.0, PI / 2, PI][state]) * k * 0.22, INK, ink * 1.7, true)
+			on.draw_line(c, c + Vector2(0, -k * 0.32), INK, ink, true)
+			on.draw_circle(c, ink, Look.RED)
+		"PICTURE":
+			on.draw_set_transform(c, [0.0, 0.42, PI][state])
+			var f := Rect2(-k * 0.46, -k * 0.38, k * 0.92, k * 0.76)
+			on.draw_style_box(RetroScreen.box(Color(0.72, 0.89, 0.98), Color(0.80, 0.56, 0.16), int(maxf(3, k * 0.09)), 2), f)
+			on.draw_circle(Vector2(k * 0.20, -k * 0.14), k * 0.09, Look.GOLD)
+			on.draw_colored_polygon(PackedVector2Array([Vector2(-k * 0.36, k * 0.27), Vector2(-k * 0.10, -k * 0.12), Vector2(k * 0.08, k * 0.10), Vector2(k * 0.18, 0), Vector2(k * 0.36, k * 0.27)]), Color(0.30, 0.56, 0.30))
+			on.draw_set_transform(Vector2.ZERO)
+		"LAMP":
+			var foot := Vector2(c.x, r.end.y - k * 0.04)
+			if state == 0:
+				on.draw_circle(foot + Vector2(0, -k * 0.66), k * 0.50, Color(1.0, 0.95, 0.55, 0.45))
+			if state == 2:
+				on.draw_set_transform(Vector2(c.x - k * 0.40, r.end.y - k * 0.20), PI / 2)
+			else:
+				on.draw_set_transform(foot)
+			on.draw_line(Vector2.ZERO, Vector2(0, -k * 0.56), INK, ink * 2.0, true)
+			on.draw_rect(Rect2(-k * 0.20, -k * 0.07, k * 0.40, k * 0.09), INK)
+			var shade := PackedVector2Array([Vector2(-k * 0.17, -k * 0.92), Vector2(k * 0.17, -k * 0.92), Vector2(k * 0.32, -k * 0.50), Vector2(-k * 0.32, -k * 0.50)])
+			_fill(on, shade, Color(1.0, 0.93, 0.42) if state == 0 else Color(0.55, 0.42, 0.52), ink)
+			on.draw_set_transform(Vector2.ZERO)
+		"FLOWERS":
+			var pot := Vector2(c.x, r.end.y)
+			for i: int in state + 1:
+				var head := pot + Vector2((i - state / 2.0) * k * 0.32, -k * (0.86 if i % 2 == 0 else 0.72))
+				on.draw_line(pot + Vector2(0, -k * 0.30), head, Color(0.24, 0.50, 0.22), ink * 1.4, true)
+				for a: int in 5:
+					on.draw_circle(head + Vector2.from_angle(a * TAU / 5 - PI / 2) * k * 0.10, k * 0.085, Color(0.92, 0.30, 0.42))
+				on.draw_circle(head, k * 0.07, Look.GOLD)
+			_fill(on, PackedVector2Array([pot + Vector2(-k * 0.22, -k * 0.36), pot + Vector2(k * 0.22, -k * 0.36), pot + Vector2(k * 0.15, 0), pot + Vector2(-k * 0.15, 0)]), Color(0.78, 0.42, 0.25), ink)
+		"DOOR":
+			if r.size.y < r.size.x * 1.2:  # a small square picture in the manual
+				r = Rect2(c - Vector2(k * 0.26, k * 0.5), Vector2(k * 0.52, k))
+			on.draw_rect(r.grow(ink), INK)
+			on.draw_rect(r, Color(0.08, 0.07, 0.10))
+			var w: float = r.size.x * [1.0, 0.68, 0.24][state]
+			var slope: float = r.size.y * [0.0, 0.05, 0.10][state]
+			_fill(on, PackedVector2Array([r.position, r.position + Vector2(w, slope), r.position + Vector2(w, r.size.y - slope), r.position + Vector2(0, r.size.y)]), Color(0.70, 0.30, 0.24), ink)
+			on.draw_circle(r.position + Vector2(w * 0.82, r.size.y * 0.52), maxf(2.0, r.size.x * 0.06), Look.GOLD)
+		"MUGS":
+			var m := minf(r.size.x / _side_by_side(r, state), r.size.y * 0.9)
+			for i: int in state + 1:
+				var at := Vector2(c.x + (i - state / 2.0) * m - m * 0.36, r.end.y - m * 0.78)
+				on.draw_arc(at + Vector2(m * 0.62, m * 0.40), m * 0.20, -PI / 2, PI / 2, 10, INK, ink * 1.3, true)
+				on.draw_style_box(RetroScreen.box([Look.RED, Look.BLUE, Look.GREEN][i], INK, int(maxf(2, ink * 0.8)), 3), Rect2(at, Vector2(m * 0.62, m * 0.78)))
+		"BIN":
+			on.draw_set_transform(Vector2(c.x, r.end.y) if state < 2 else Vector2(c.x - k * 0.42, r.end.y - k * 0.26), 0.0 if state < 2 else PI / 2)
+			if state > 0:
+				for i: int in 4:
+					on.draw_circle(Vector2((i - 1.5) * k * 0.15, -k * (0.80 if i % 2 == 0 else 0.88)), k * 0.12, INK)
+					on.draw_circle(Vector2((i - 1.5) * k * 0.15, -k * (0.80 if i % 2 == 0 else 0.88)), k * 0.09, Color.WHITE)
+			_fill(on, PackedVector2Array([Vector2(-k * 0.32, -k * 0.74), Vector2(k * 0.32, -k * 0.74), Vector2(k * 0.24, 0), Vector2(-k * 0.24, 0)]), Color(0.55, 0.60, 0.64), ink)
+			for i: int in 3:
+				on.draw_line(Vector2((i - 1) * k * 0.15, -k * 0.62), Vector2((i - 1) * k * 0.12, -k * 0.10), INK, ink * 0.7, true)
+			on.draw_set_transform(Vector2.ZERO)
+		"GNOMES":
+			var m := minf(r.size.x / _side_by_side(r, state), r.size.y * 0.62)
+			for i: int in state + 1:
+				var at := Vector2(c.x + (i - state / 2.0) * m, r.end.y)
+				_fill(on, PackedVector2Array([at + Vector2(-m * 0.30, 0), at + Vector2(-m * 0.22, -m * 0.62), at + Vector2(m * 0.22, -m * 0.62), at + Vector2(m * 0.30, 0)]), Look.BLUE, ink)
+				on.draw_circle(at + Vector2(0, -m * 0.70), m * 0.24, INK)
+				on.draw_circle(at + Vector2(0, -m * 0.70), m * 0.19, Color(0.98, 0.80, 0.62))
+				_fill(on, PackedVector2Array([at + Vector2(-m * 0.22, -m * 0.62), at + Vector2(m * 0.22, -m * 0.62), at + Vector2(0, -m * 0.22)]), Color.WHITE, ink * 0.8)
+				_fill(on, PackedVector2Array([at + Vector2(-m * 0.28, -m * 0.80), at + Vector2(m * 0.28, -m * 0.80), at + Vector2(0, -m * 1.50)]), Look.RED, ink)
+		"SOCKS":
+			var m := minf(r.size.x / _side_by_side(r, state), r.size.y)
+			for i: int in state + 1:
+				var at := Vector2(c.x + (i - state / 2.0) * m - m * 0.24, r.position.y + r.size.y * 0.04)
+				_fill(on, PackedVector2Array([at, at + Vector2(m * 0.34, 0), at + Vector2(m * 0.34, m * 0.52), at + Vector2(m * 0.66, m * 0.66), at + Vector2(m * 0.62, m * 0.88), at + Vector2(0, m * 0.82)]), [Look.RED, Look.GOLD, Look.GREEN][i], ink)
+				on.draw_line(at + Vector2(0, m * 0.16), at + Vector2(m * 0.34, m * 0.16), Color.WHITE, ink * 1.4)
+		"BOX":
+			on.draw_style_box(RetroScreen.box(Color(0.80, 0.60, 0.38), INK, int(ink), 2), Rect2(r.position + Vector2(0, r.size.y * 0.2), r.size * Vector2(1, 0.8)))
+			on.draw_rect(Rect2(c.x - k * 0.10, r.position.y + r.size.y * 0.2 + ink, k * 0.20, r.size.y * 0.8 - ink * 2), Color(0.93, 0.80, 0.58))
+		"CAT":
+			var at := Vector2(c.x, r.end.y)
+			on.draw_arc(at + Vector2(k * 0.34, -k * 0.24), k * 0.22, -PI / 2, PI / 2, 12, INK, ink * 2.4, true)
+			on.draw_colored_polygon(_oval(at + Vector2(0, -k * 0.28), k * 0.32, k * 0.30), Color(0.24, 0.23, 0.27))
+			for s: float in [-1.0, 1.0]:
+				on.draw_colored_polygon(PackedVector2Array([at + Vector2(s * k * 0.24, -k * 0.66), at + Vector2(s * k * 0.22, -k * 0.96), at + Vector2(s * k * 0.02, -k * 0.80)]), Color(0.24, 0.23, 0.27))
+			on.draw_circle(at + Vector2(0, -k * 0.66), k * 0.24, Color(0.24, 0.23, 0.27))
+			for s: float in [-1.0, 1.0]:
+				on.draw_circle(at + Vector2(s * k * 0.10, -k * 0.68), k * 0.055, Color(0.75, 0.95, 0.40))
+		"PIZZA":
+			on.draw_style_box(RetroScreen.box(Color(0.92, 0.88, 0.80), INK, int(ink), 3), r)
+			_fill(on, PackedVector2Array([c + Vector2(-k * 0.40, -k * 0.30), c + Vector2(k * 0.40, -k * 0.30), c + Vector2(0, k * 0.40)]), Color(0.98, 0.78, 0.32), ink)
+			for d: Vector2 in [Vector2(-0.16, -0.12), Vector2(0.15, -0.14), Vector2(0.0, 0.12)]:
+				on.draw_circle(c + d * k, k * 0.08, Look.RED)

@@ -285,21 +285,19 @@ Big Bertha, a 1,100 lb Atlantic Giant pumpkin and favorite to win the Millbrook 
   - The face that fits ✔ → next hop: "It's Lou! You can ring them now."  
 
 - **[J6] Interview: Lou, night janitor** (witness, Witness Statements) → E21 (Signed statement: Lou, night janitor)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: What do you mop with? ("A mop.") / **Where were you standing?** ✔ ("By the taps. Good view of the food stalls.") / Do you like pumpkins? ("Not on my floor.")  
   - Ask: Is it always this quiet? ("Until eleven. Then the raccoons clock in.") / Who won last year? ("The floor. The floor always wins.") / **Did you hear anything?** ✔ ("A squeak. Left wheel, every time round.")  
   - Ask: **What was the man wearing?** ✔ ("Now you mention it...") / Do you get paid enough? ("No. Thank you for asking. Nobody asks.") / Is mopping at midnight relaxing? ("It's the only time nobody walks on my floor. Bliss.")  
 
 - **[J7] Interview: Darla, funnel cake vendor** (witness, Witness Statements) → E30 (Signed statement: Darla)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: Who do you want to win? ("Anybody but the marrow people.") / How long have you worked here? ("Since the fair had a bear.") / **How good was the light?** ✔ ("There's one bulb. It flickers.")  
   - Ask: **Are you completely sure?** ✔ ("Ninety percent. Eighty. Ask me something else.") / What's your best seller? ("I'm not a stall, dear. I'm a witness.") / What was the weather like? ("Overhead.")  
   - Ask: **Where were your glasses?** ✔ ("Oh. Hm. Hang on...") / What was Gordon wearing? ("I didn't see Gordon, I saw his truck. Obviously.") / Do you like Gordon? ("Love him. Hate his pumpkins.")  
 
 - **[J8] Scene visit: the fairgrounds** (scene, Scene Photos) → E22 (Close-up: food court stall 7)  
-  - Produce Pavilion The rosette ("First prize. It looks lonely.") / **The podium** ✔ ("The dust shows a big round gap. Rolled, not carried.") / The runner-up ("A marrow. It's trying not to smile.")  
-  - Pie tent, round the back A wet mop ("Lou's. Do not touch Lou's mop.") / The bins ("Crusts. A thousand crusts.") / **The bolt in the wall** ✔ ("A chain hangs off it. Open, not cut.")  
-  - Food court The livestock gate ("A goat. A very smug goat.") / **Stall 7** ✔ ("The back flap is open. Something big is in there.") / A menu board ("Champion Pie. Coming soon. Very soon.")  
+  - Search the scene (mini game) finds Produce Pavilion: The podium ("The dust shows a big round gap. Rolled, not carried."); Pie tent, round the back: The bolt in the wall ("A chain hangs off it. Open, not cut."); Food court: Stall 7 ("The back flap is open. Something big is in there.")  
 
 - **[J9] Which cart made the tracks?** (identify, Scene Photos) → E41 (ID report: the cart)  
   - Lou heard it. The mud kept it. Hay wagon ("Too many wheels. The horse agrees.") / **Pie tent dolly** ✔ ("Squeak. Squeak. That's the one.") / Wheelbarrow ("One wheel can't make two tracks. It tried.")  

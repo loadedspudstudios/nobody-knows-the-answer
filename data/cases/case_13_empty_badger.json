@@ -961,7 +961,7 @@
       "witness": "E12",
       "steps": [
         {
-          "type": "approach",
+          "type": "phone",
           "prompt": "Poppy has a foam hand and a list of complaints.",
           "say": ["Hello! Are you a real detective? Where's your hat?", "Poppy Jenkins, Block C, Row 2. I've got a good memory.", "I'm EIGHT! I'm telling my MUM!"]
         },
@@ -1007,7 +1007,7 @@
       "witness": "E30",
       "steps": [
         {
-          "type": "approach",
+          "type": "phone",
           "prompt": "Len is telling a coat stand to show its ticket.",
           "say": ["Afternoon! Is that you, Brian?", "Len. Turnstile four. Nobody gets past me. Except today.", "There's NOTHING wrong with my EYES! Who SAID that?"]
         },
@@ -1051,42 +1051,11 @@
       "title": "Scene visit: tunnel, tea hut, lane",
       "unlocks": "E23",
       "steps": [
-        {
-          "type": "spot",
-          "place": "Players' tunnel",
-          "scene": "hall",
-          "prompt": "What stands out?",
-          "answer": 0,
-          "options": [
-            {"label": "A tape measure", "reply": "Extended. Exactly the width of a basket.", "pos": [0.2, 0.62]},
-            {"label": "Eleven pie cases", "reply": "Not the crime. A crime, though.", "pos": [0.52, 0.34]},
-            {"label": "A tape deck", "reply": "'KICK IT THAT WAY. KICK IT THAT WAY.'", "pos": [0.8, 0.66]}
-          ]
-        },
-        {
-          "type": "spot",
-          "place": "Tea hut",
-          "scene": "room",
-          "prompt": "What stands out?",
-          "answer": 1,
-          "options": [
-            {"label": "An urn", "reply": "Still boiling. Since 1988.", "pos": [0.22, 0.36]},
-            {"label": "A row of hooks", "reply": "Visitors' passes, all together, for anyone to take.", "pos": [0.5, 0.7]},
-            {"label": "A biscuit", "reply": "You're on duty.", "pos": [0.78, 0.4]}
-          ]
-        },
-        {
-          "type": "spot",
-          "place": "The back lane",
-          "scene": "street",
-          "prompt": "What stands out?",
-          "answer": 2,
-          "options": [
-            {"label": "A lost sock", "reply": "Orphaned.", "pos": [0.3, 0.72]},
-            {"label": "A puddle", "reply": "It has been stepped round, not in.", "pos": [0.6, 0.2]},
-            {"label": "A lit-up window", "reply": "Launderette. One basket. One foot. Snoring.", "pos": [0.82, 0.64]}
-          ]
-        }
+        {"type": "tape", "prompt": "Three tapes. Find what changed.", "spots": [
+          {"place": "Players' tunnel", "label": "A tape measure", "reply": "Extended. Exactly the width of a basket."},
+          {"place": "Tea hut", "label": "A row of hooks", "reply": "Visitors' passes, all together, for anyone to take."},
+          {"place": "The back lane", "label": "A lit-up window", "reply": "Launderette. One basket. One foot. Snoring."}
+        ]}
       ]
     },
     {

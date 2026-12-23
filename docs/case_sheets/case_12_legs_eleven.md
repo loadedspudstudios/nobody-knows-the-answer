@@ -288,21 +288,19 @@ The Golden Jackpot at Lucky Lil's Bingo Hall is drawn in secret at 19:00 and cal
   - The face that fits ✔ → next hop: "It's Beryl from table 4! You can ring them now."  
 
 - **[J6] Interview: Beryl from table 4** (witness, Witness Statements) → E22 (Signed statement: Beryl)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: Did you see the draw? ("Nobody sees the draw. That's the draw of it.") / **Who was the scarf for?** ✔ ("A cold boy, she said. He wasn't one of ours.") / Is Dot good at bingo? ("She's good at staring.")  
   - Ask: **When did he come?** ✔ ("Just before my third scone. So, ten to eight.") / How long have you known her? ("Since before you could get decimal money.") / What's the prize? ("A cruise. To the other side of the bay.")  
   - Ask: Did he have cold hands? ("I didn't hold them. I'd have liked to.") / Would you like a scarf? ("I've got eleven. She's always 'practising'.") / **How long was the scarf?** ✔ ("That's the thing. It would've been short on a hamster.")  
 
 - **[J7] Interview: Ron, car park attendant** (witness, Witness Statements) → E31 (Signed statement: Ron)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: Which bay were they in? ("Twelve. It's always twelve.") / **How good was your view?** ✔ ("Thirty yards, one lamp. Half a lamp.") / Do you play bingo? ("I'm not allowed. I shout 'house' at cars.")  
   - Ask: Did they drive off? ("Neither of them had a car. That should've been a clue.") / What did he whisper? ("'Two little ducks.' Twice.") / **What did the thin man look like?** ✔ ("Orange. White stripe. Very good posture.")  
   - Ask: **Did he have any legs?** ✔ ("He had a... base. A square... oh, for heaven's sake.") / Was he tall? ("Up to the caller's belt.") / Is the puddle really called Alan? ("He was here before me.")  
 
 - **[J8] Scene visit: table 4, tin, Palace** (scene, Scene Photos) → E23 (Close-up: the Palace coat hook)  
-  - Table 4 Four bingo cards ("All losing. Somebody drew a face on one.") / **A cardigan on a chair** ✔ ("With a teapot for a head. People have been chatting to it.") / Seven sugar papers ("A cry for help.")  
-  - The office **A tin, out of place** ✔ ("Slid just far enough to read what's behind it.") / A safe ("Locked. The key is in it. But locked.") / A cactus ("It saw everything. It's saying nothing.")  
-  - The Palace, backstage A curtain ("They weren't lying about the curtains.") / A bow tie ("Clip-on. Of course.") / **A tiny scarf on a hook** ✔ ("You've found the smallest scarf in the world. And a ruler.")  
+  - Search the scene (mini game) finds Table 4: A cardigan on a chair ("With a teapot for a head. People have been chatting to it."); The office: A tin, out of place ("Slid just far enough to read what's behind it."); The Palace, backstage: A tiny scarf on a hook ("You've found the smallest scarf in the world. And a ruler.")  
 
 - **[J9] What did they point with?** (identify, Scene Photos) → E42 (ID report: the thing on the easel)  
   - The Palace crowd wrote three things down. A snooker cue ("Wrong pub, wrong game.") / **A knitting needle** ✔ ("Size four. With teeth marks.") / A bus aerial ("The driver would like that back.")  

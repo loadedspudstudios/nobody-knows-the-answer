@@ -290,21 +290,19 @@ Dean 'The Voice' Castellano, six-time karaoke champion of The Mic Drop, collapse
   - The face that fits ✔ → next hop: "It's Gary! You can ring them now."  
 
 - **[J6] Interview: Gary, regular** (witness, Witness Statements) → E22 (Signed statement: Gary, regular)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: What's your song? ("I don't sing. I clap.") / **Could you see the tea station?** ✔ ("Clear as day. It's next to the fries.") / How many fries is that? ("Tonight?")  
   - Ask: Who sings best here? ("The fryer.") / Did you see the show? ("I saw the first half of the end.") / **What colour were they wearing?** ✔ ("Red. Woolly red. Like a warm fire hydrant.")  
   - Ask: **Who brought Dean his tea?** ✔ ("I didn't see the face, but...") / What's good on the menu? ("Fries. Only the fries. Never the fish tacos.") / Are you OK? ("A man died during 'Bohemian Rhapsody'. It's still playing. No.")  
 
 - **[J7] Interview: Brenda, karaoke regular** (witness, Witness Statements) → E31 (Signed statement: Brenda)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: Do you know Rhonda well? ("She knows my order.") / Who should have won? ("Me. In spirit.") / **Did you look right at her?** ✔ ("More beside her than at her.")  
   - Ask: **Did she answer you?** ✔ ("Not in words. More in... silence.") / Do you come here often? ("I've been asked to go home less.") / What time is it now? ("Late. Or early. It's that kind of bar.")  
   - Ask: **Were your eyes open while you sang?** ✔ ("Darling, nobody's eyes are open for a key change...") / What key was the duet in? ("The key of LOVE, darling.") / Did Dean sing tonight? ("He was about to. Poor lamb.")  
 
 - **[J8] Scene visit: The Mic Drop** (scene, Scene Photos) → E23 (Close-up: office monitor)  
-  - Tea station The kettle ("Still warm. Still nervous.") / **The honey jar** ✔ ("Everything else is washed. Not this.") / The sugar ("Three packets, all called Dave.")  
-  - Behind the bar The tip jar ("Coins, and one button.") / The taco oven ("Taped shut. For good reasons.") / **The sink** ✔ ("Every mug in the bar. All of them spotless.")  
-  - Owner's office The plant ("Missing some leaves. It looks hurt.") / The window ("A pigeon. It has seen things.") / **The desk monitor** ✔ ("Something is taped to the screen.")  
+  - Search the scene (mini game) finds Tea station: The honey jar ("Everything else is washed. Not this."); Behind the bar: The sink ("Every mug in the bar. All of them spotless."); Owner's office: The desk monitor ("Something is taped to the screen.")  
 
 - **[J9] Who came out of the office?** (identify, Scene Photos) → E42 (ID report: the person in red)  
   - Gary saw no face. He saw plenty else. Mei, bartender ("Not one bit of red. She'd hate it.") / Brenda, singer ("That scarf is not a cardigan. She checked.") / **Rhonda, owner** ✔ ("The key is on a very big key ring.")  

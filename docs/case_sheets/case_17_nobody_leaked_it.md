@@ -289,21 +289,19 @@ This one is embarrassing. The Nobody Agency keeps a secret list called 'Things W
   - The face that fits ✔ → next hop: "It's Sunil! You can ring them now."  
 
 - **[J6] Interview: Sunil, the cleaner** (witness, Witness Statements) → E22 (Signed statement: Sunil)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: What's in our bins? ("Mostly the word 'NO'.") / **Did you see a watering can?** ✔ ("Yes. In the wrong place. That's not like her.") / Who waters the plants? ("You don't KNOW? You say hello to her!")  
   - Ask: **When was that?** ✔ ("Five to five. I'd just done the stairs.") / Is there a man in the machine? ("Again?") / Do you like your job? ("I like the quiet. And then you lot come in.")  
   - Ask: What's that on the ceiling? ("That's how good Vince is at opening cola.") / **Did you see her as well?** ✔ ("I saw her hat. I said good evening. It didn't... it was very green, now I think.") / Can we borrow your mop? ("You wouldn't know what to do with it.")  
 
 - **[J7] Interview: Hal, the security man** (witness, Witness Statements) → E31 (Signed statement: Hal)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: **Where were you watching from?** ✔ ("From my hut. With my eyes. Mostly.") / What's in the hut? ("A cushion. And a photo of a better cushion.") / How many people came in today? ("Yes.")  
   - Ask: Did you try to stop them? ("I tutted.") / **What else was he carrying?** ✔ ("The paper. The ladder. The glue. Just normal snack things.") / Do you like crisps? ("Is that a bribe?")  
   - Ask: Did you know the other man? ("He had a big nose and he was very flat. Like a wall.") / What was in the envelope? ("Glue brushes. It said so on it.") / **What did the paper say?** ✔ ("It was a face. I thought, 'he looks tired'. It was... it was me.")  
 
 - **[J8] Scene visit: your own office** (scene, Scene Photos) → E23 (Close-up: the vending machine)  
-  - The Supervisor's desk **A wet plastic fern** ✔ ("It's having the best day of its life.") / A cold coffee ("There are eleven of them. They go back to spring.") / Your own coat ("You've been looking for that.")  
-  - The hall A real fern ("Healthy. Loved. Slightly drunk.") / 'WORLD'S BEST AGENCY' ("He bought it himself.") / **A straw hat on the big fern** ✔ ("And a pinafore. From the back, you'd say good evening.")  
-  - The vending machine Slot C4 ("Prawn. It's looking at you.") / **A photo on the board** ✔ ("A party snap from 17:01. Look behind the cake!") / Vince's shoe ("He'll want that.")  
+  - Search the scene (mini game) finds The Supervisor's desk: A wet plastic fern ("It's having the best day of its life."); The hall: A straw hat on the big fern ("And a pinafore. From the back, you'd say good evening."); The vending machine: A photo on the board ("A party snap from 17:01. Look behind the cake!")  
 
 - **[J9] What was in slot B7?** (identify, Scene Photos) → E42 (ID report: what was in B7)  
   - People noticed three things about it. A normal tube of crisps ("They fall in the right way up.") / **A refilled tube** ✔ ("Somebody put it in from the front.") / A trapped mouse ("There's a different slot for that.")  

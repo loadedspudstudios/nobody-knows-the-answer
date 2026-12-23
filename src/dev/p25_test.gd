@@ -198,7 +198,7 @@ func _all_views() -> bool:
 		for j: Dictionary in _d()._cases[cid]["jobs"]:
 			for i: int in (j["steps"] as Array).size():
 				var at := {"step": i, "used": [], "trail": [], "last": "", "good": true, "done": false, "shot": 0.0, "lock_ms": 0, "blurry": false,
-					"approach": 1, "hits": 0, "log": [], "conf": ""}
+					"approach": 1, "hung_up": 0, "hits": 0, "log": [], "conf": ""}
 				ok = ok and clean(work._sanitize(j, at))
 	work._jobs = keep[0]
 	work._st = keep[1]

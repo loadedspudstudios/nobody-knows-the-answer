@@ -971,7 +971,7 @@
       "witness": "E12",
       "steps": [
         {
-          "type": "approach",
+          "type": "phone",
           "prompt": "Sunil has a mop, a bucket and a bad feeling.",
           "say": [
             "Hello! Mind the wet. And that wet. It's all wet.",
@@ -1021,7 +1021,7 @@
       "witness": "E30",
       "steps": [
         {
-          "type": "approach",
+          "type": "phone",
           "prompt": "Hal wakes up and pretends he was already awake.",
           "say": ["I wasn't asleep! Hello! Who's there? Good!", "Hal. Head of security. Also all of security.", "I'll call SECURITY! ...Oh. That's me."]
         },
@@ -1065,42 +1065,11 @@
       "title": "Scene visit: your own office",
       "unlocks": "E23",
       "steps": [
-        {
-          "type": "spot",
-          "place": "The Supervisor's desk",
-          "scene": "room",
-          "prompt": "What stands out?",
-          "answer": 0,
-          "options": [
-            {"label": "A wet plastic fern", "reply": "It's having the best day of its life.", "pos": [0.2, 0.62]},
-            {"label": "A cold coffee", "reply": "There are eleven of them. They go back to spring.", "pos": [0.52, 0.34]},
-            {"label": "Your own coat", "reply": "You've been looking for that.", "pos": [0.8, 0.66]}
-          ]
-        },
-        {
-          "type": "spot",
-          "place": "The hall",
-          "scene": "hall",
-          "prompt": "What stands out?",
-          "answer": 2,
-          "options": [
-            {"label": "A real fern", "reply": "Healthy. Loved. Slightly drunk.", "pos": [0.22, 0.36]},
-            {"label": "'WORLD'S BEST AGENCY'", "reply": "He bought it himself.", "pos": [0.5, 0.7]},
-            {"label": "A straw hat on the big fern", "reply": "And a pinafore. From the back, you'd say good evening.", "pos": [0.78, 0.4]}
-          ]
-        },
-        {
-          "type": "spot",
-          "place": "The vending machine",
-          "scene": "stalls",
-          "prompt": "What stands out?",
-          "answer": 1,
-          "options": [
-            {"label": "Slot C4", "reply": "Prawn. It's looking at you.", "pos": [0.3, 0.72]},
-            {"label": "A photo on the board", "reply": "A party snap from 17:01. Look behind the cake!", "pos": [0.6, 0.2]},
-            {"label": "Vince's shoe", "reply": "He'll want that.", "pos": [0.82, 0.64]}
-          ]
-        }
+        {"type": "tape", "prompt": "Three tapes. Find what changed.", "spots": [
+          {"place": "The Supervisor's desk", "label": "A wet plastic fern", "reply": "It's having the best day of its life."},
+          {"place": "The hall", "label": "A straw hat on the big fern", "reply": "And a pinafore. From the back, you'd say good evening."},
+          {"place": "The vending machine", "label": "A photo on the board", "reply": "A party snap from 17:01. Look behind the cake!"}
+        ]}
       ]
     },
     {

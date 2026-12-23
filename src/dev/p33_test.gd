@@ -4,8 +4,8 @@ extends Node
 ## speeds the clock up, and two players really can solve one by telling each other what they see. --p33_shots takes the
 ## pictures. This node exists on every peer, so the clients can talk to whoever is the Lead.
 
-const KINDS: Array[String] = ["lift", "fake", "faces", "match", "uv", "mix", "test", "ripped", "money", "camera", "record", "wave", "message"]
-const STEP_OF: Dictionary = {"ripped": ["J2", 0], "match": ["J2", 1], "money": ["J3", 1], "camera": ["J4", 1], "record": ["J5", 0], "message": ["J5", 1]}
+const KINDS: Array[String] = ["lift", "fake", "faces", "match", "uv", "mix", "test", "ripped", "money", "camera", "record", "wave", "message", "witness", "tapes"]
+const STEP_OF: Dictionary = {"ripped": ["J2", 0], "match": ["J2", 1], "money": ["J3", 1], "camera": ["J4", 1], "record": ["J5", 0], "message": ["J5", 1], "witness": ["J6", 0], "tapes": ["J8", 0]}
 const SEEDS: int = 120  # per kind and level
 
 var _told: Dictionary = {}  # "dig/try" -> the index the Lead said
@@ -182,9 +182,12 @@ func host_run() -> Dictionary:
 	var steps_was := int(st["step"])
 	work.host_step(1, j["id"], steps_was, 0)
 	var shut := int(st["step"]) == steps_was
+	st["step"] = 0
+	mg.views_sent.clear()
 	_fresh(face)
 	mg.host_answer(1, face, int(mg._games[face]["try"]), int(mg._games[face]["half"]["answer"]))
-	out["p33_find_the_witness_then_ring_them"] = shut and st["open"]
+	out["p33_find_the_witness_then_ring_them"] = shut and st["open"] and mg.views_sent.any(func(v: Dictionary) -> bool: return v["what"] == "game" and v["data"]["id"] == j["id"] + "/0")
+	st["step"] = steps_was
 	# the Lead drops out: whoever takes over keeps no evidence role while there is somebody else to have it
 	var roles_was := d.roles
 	d.roles = {101: [Roles.LEAD], 102: [Roles.FORENSIC], 103: [Roles.INTEL], 104: [Roles.FIELD]}
@@ -288,7 +291,7 @@ func shots(prefix: String, snap: Callable) -> void:
 	var exam := _scene().get_node("ExamUI") as ExamUI
 	var only: PackedStringArray = OS.get_environment("KINDS").split(",", false)
 	for level: int in 3:
-		mg.host_deal({"lift": level, "fake": level, "faces": level, "match": level, "uv": level, "mix": level, "test": level, "ripped": level, "money": level, "camera": level, "record": level, "wave": level, "message": level})
+		mg.host_deal({"lift": level, "fake": level, "faces": level, "match": level, "uv": level, "mix": level, "test": level, "ripped": level, "money": level, "camera": level, "record": level, "wave": level, "message": level, "witness": level, "tapes": level})
 		for kind: String in KINDS:
 			if not only.is_empty() and not kind in only:
 				continue
@@ -306,7 +309,7 @@ func shots(prefix: String, snap: Callable) -> void:
 				exam.close()
 				continue
 			if kind in STEP_OF:
-				(_scene().get_node("Casework") as Casework)._st[STEP_OF[kind][0]]["step"] = STEP_OF[kind][1]
+				(_scene().get_node("Casework") as Casework)._st[STEP_OF[kind][0]].merge({"step": STEP_OF[kind][1], "open": true}, true)
 				mg.host_sync_to(1)
 				(_scene().get_node("Casework") as Casework).host_sync_to(1)
 			var id := _of_kind(kind)
@@ -316,10 +319,12 @@ func shots(prefix: String, snap: Callable) -> void:
 			station.call("open", g["role"])
 			station.call("_show_tool", g["tool"], id.get_slice("/", 0))
 			await _wait(0.4)
-			if kind in ["match", "mix", "ripped", "money", "record", "wave", "message"]:
+			if kind in ["match", "mix", "ripped", "money", "record", "wave", "message", "witness", "tapes"]:
 				for c: Node in station.find_children("*", "Control", true, false):
 					if c is MiniView.Table:
 						(c as MiniView.Table).press(0)
+						if kind == "witness":  # and on to what they say next
+							(c as MiniView.Table).press(4)
 						(c as MiniView.Table).queue_redraw()
 				await _wait(0.2)
 			if kind == "lift":

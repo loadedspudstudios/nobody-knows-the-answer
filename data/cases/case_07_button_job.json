@@ -261,21 +261,23 @@
       ] }
     ] },
     {"id": "J6", "after": "D21", "kind": "witness", "role": "field", "tool": "witness_statements", "title": "Interview: Colin, cafe waiter", "witness": "E11", "unlocks": "E21", "steps": [
-      {"type": "approach", "prompt": "Colin has a tray of soup and one spare minute.", "say": ["Hiya! Sorry, it's soup o'clock here.", "Colin, museum cafe. How can I help?", "Whoa, I only carry the soup!"]},
+      {"type": "phone", "prompt": "Colin has a tray of soup and one spare minute.", "say": ["Hiya! Sorry, it's soup o'clock here.", "Colin, museum cafe. How can I help?", "Whoa, I only carry the soup!"]},
       {"type": "ask", "answer": 1, "options": [{"label": "What's good here?", "reply": "The view of other cafes."}, {"label": "How big was the table?", "replies": ["Biggish? I don't want to be rude about it.", "Four feet across. Bigger than any of ours.", "Huge! It was HUGE! It nearly had me!"]}, {"label": "Do you like buttons?", "reply": "I like zips. Don't tell the museum."}]},
       {"type": "ask", "answer": 2, "options": [{"label": "How long have you worked here?", "reply": "Since the good spoons."}, {"label": "Where do lost tables go?", "reply": "I've never had to ask before."}, {"label": "Did it make any noise?", "reply": "It hummed. Then it bumped the pie stand."}]},
       {"type": "ask", "answer": 0, "options": [{"label": "Who was pushing the table?", "reply": "Pushing? Now you say it..."}, {"label": "What soup is it?", "reply": "Minestrone. One bowl is missing."}, {"label": "Do tables often leave?", "reply": "Not on their own. Not usually."}]}
     ] },
     {"id": "J7", "kind": "witness", "role": "field", "tool": "witness_statements", "title": "Interview: Nigel, cloakroom attendant", "witness": "E29", "unlocks": "E30", "steps": [
-      {"type": "approach", "prompt": "Nigel is guarding three hundred coats.", "say": ["Ooh! Detectives! Hello!", "We were paying attention. Mostly.", "You're very loud, for a phone."]},
+      {"type": "phone", "prompt": "Nigel is guarding three hundred coats.", "say": ["Ooh! Detectives! Hello!", "We were paying attention. Mostly.", "You're very loud, for a phone."]},
       {"type": "ask", "answer": 2, "options": [{"label": "Is this your first Museum Night?", "reply": "And the last."}, {"label": "Did you have the soup?", "reply": "The soup had me."}, {"label": "How far away was he?", "replies": ["Not far! Well. A bit far.", "Across the way. With a lot of coats between.", "Far! He was far away! Stop it!"]}]},
       {"type": "ask", "answer": 0, "options": [{"label": "Did you see his face?", "reply": "It was more of a general shape."}, {"label": "What's your favourite button?", "reply": "Lift, going up."}, {"label": "Did you buy anything?", "reply": "A magnet. It's stuck to me."}]},
       {"type": "ask", "answer": 0, "options": [{"label": "Was anyone else on the roof?", "reply": "Only the scouts. With their tents. And their... oh."}, {"label": "Which coat is Mr. Finch's?", "reply": "The one with the zips. All zips. No coat."}, {"label": "Is this my coat?", "reply": "No."}]}
     ] },
     {"id": "J8", "kind": "scene", "role": "field", "tool": "scene_photos", "title": "Scene visit: Button Museum", "unlocks": "E22", "steps": [
-      {"type": "spot", "place": "Hall of Buttons", "scene": "hall", "prompt": "What stands out?", "answer": 1, "options": [{"label": "The skylight", "reply": "Shut. A spider lives on the handle.", "pos": [0.52, 0.34]}, {"label": "The rope barrier", "reply": "Unhooked, and politely put back.", "pos": [0.8, 0.66]}, {"label": "The donation box", "reply": "Eleven buttons and a zip.", "pos": [0.2, 0.62]}]},
-      {"type": "spot", "place": "Museum cafe", "scene": "room", "prompt": "What stands out?", "answer": 2, "options": [{"label": "The cake stand", "reply": "Somebody bumped it. Hard.", "pos": [0.22, 0.36]}, {"label": "The till", "reply": "It says 'table 40'. There isn't one.", "pos": [0.78, 0.38]}, {"label": "Table 12", "reply": "No tablecloth. It looks embarrassed.", "pos": [0.5, 0.7]}]},
-      {"type": "spot", "place": "Car park", "scene": "lot", "prompt": "What stands out?", "answer": 2, "options": [{"label": "The fountain", "reply": "A duck. Off duty.", "pos": [0.2, 0.6]}, {"label": "The ticket booth", "reply": "'Back in 5 minutes.' It's from 2009.", "pos": [0.48, 0.35]}, {"label": "The van in bay 9", "reply": "Something beige. Something round.", "pos": [0.78, 0.6]}]}
+      {"type": "tape", "prompt": "Three tapes. Find what changed.", "spots": [
+        {"place": "Hall of Buttons", "label": "The rope barrier", "reply": "Unhooked, and politely put back."},
+        {"place": "Museum cafe", "label": "Table 12", "reply": "No tablecloth. It looks embarrassed."},
+        {"place": "Car park", "label": "The van in bay 9", "reply": "Something beige. Something round."}
+      ]}
     ] },
     {"id": "J9", "kind": "identify", "role": "field", "tool": "scene_photos", "title": "Which van was waiting?", "unlocks": "E41", "steps": [
       {"type": "profile", "prompt": "A guest got stuck behind it.", "wanted": ["Beige", "Low at the back", "Wool on the seats"], "answer": 1, "options": [{"label": "Cafe bread van", "facts": ["Beige", "High at the back", "Crumbs on the seats"], "reply": "It's bread. All the way down."}, {"label": "Plum Knitwear van", "facts": ["Beige", "Low at the back", "Wool on the seats"], "reply": "The passenger seat has a sweater on."}, {"label": "Zipper Museum bus", "facts": ["Silver", "Low at the back", "Zips on the seats"], "reply": "You have to unzip it to get in."}]}

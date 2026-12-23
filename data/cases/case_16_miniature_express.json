@@ -955,7 +955,7 @@
       "witness": "E12",
       "steps": [
         {
-          "type": "approach",
+          "type": "phone",
           "prompt": "Mrs. Lamb has cotton wool in one ear.",
           "say": ["Come in, dear. Mind the budgie.", "Mrs. Lamb, flat 1. I've got a copy of the lease.", "DON'T you stamp! I get enough STAMPING!"]
         },
@@ -1001,7 +1001,7 @@
       "witness": "E30",
       "steps": [
         {
-          "type": "approach",
+          "type": "phone",
           "prompt": "Col is frying something. It isn't clear what.",
           "say": ["All right? Large? Go on. Large.", "Col. Col's Plaice. I see the whole street from here.", "You're frightening the HADDOCK!"]
         },
@@ -1045,42 +1045,11 @@
       "title": "Scene visit: chair, ladder, station",
       "unlocks": "E23",
       "steps": [
-        {
-          "type": "spot",
-          "place": "The president's chair",
-          "scene": "room",
-          "prompt": "What stands out?",
-          "answer": 1,
-          "options": [
-            {"label": "A bitten biscuit", "reply": "One bite. He had plans for the rest.", "pos": [0.2, 0.62]},
-            {"label": "Under the desk", "reply": "Two slipper prints on TOP of the desk. He was relaxing.", "pos": [0.52, 0.34]},
-            {"label": "A tiny vicar", "reply": "He's seen worse.", "pos": [0.8, 0.66]}
-          ]
-        },
-        {
-          "type": "spot",
-          "place": "The bottom of the ladder",
-          "scene": "hall",
-          "prompt": "What stands out?",
-          "answer": 0,
-          "options": [
-            {"label": "An open toolbox", "reply": "No lock. Anyone could put anything in it.", "pos": [0.22, 0.36]},
-            {"label": "A sandwich", "reply": "Half. The other half is a cold case.", "pos": [0.5, 0.7]},
-            {"label": "A fire bucket", "reply": "Sand, and one very small beach.", "pos": [0.78, 0.4]}
-          ]
-        },
-        {
-          "type": "spot",
-          "place": "The model village",
-          "scene": "garden",
-          "prompt": "What stands out?",
-          "answer": 2,
-          "options": [
-            {"label": "A tiny pub", "reply": "It's open. There's a tiny fight.", "pos": [0.3, 0.72]},
-            {"label": "A tiny police station", "reply": "It's shut. Typical.", "pos": [0.6, 0.2]},
-            {"label": "The station clock", "reply": "It says 23:31. You check your watch. It doesn't.", "pos": [0.82, 0.64]}
-          ]
-        }
+        {"type": "tape", "prompt": "Three tapes. Find what changed.", "spots": [
+          {"place": "The president's chair", "label": "Under the desk", "reply": "Two slipper prints on TOP of the desk. He was relaxing."},
+          {"place": "The bottom of the ladder", "label": "An open toolbox", "reply": "No lock. Anyone could put anything in it."},
+          {"place": "The model village", "label": "The station clock", "reply": "It says 23:31. You check your watch. It doesn't."}
+        ]}
       ]
     },
     {

@@ -288,21 +288,19 @@ Papyrus & Sons Paper Co. is $48,000 short ahead of Friday's audit. Last night so
   - The face that fits ✔ → next hop: "It's Rosa! You can ring them now."  
 
 - **[J6] Interview: Rosa, cleaning crew** (witness, Witness Statements) → E22 (Signed statement: Rosa, cleaning crew)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: What do you clean first? ("The coffee machine. Out of pity.") / Do they pay you well? ("They pay me in pens.") / **Which floor were you on?** ✔ ("Second. Right outside accounting.")  
   - Ask: **Were the lights on?** ✔ ("One. Accounting. And a lot of humming.") / Do you like your boss? ("I like his bins. They're honest.") / What's on your trolley? ("Everything. And a sandwich.")  
   - Ask: What's the worst office to clean? ("Sales. Theo leaves lottery tickets everywhere.") / **Did you see anyone inside?** ✔ ("Yes. Let me tell you...") / Can you clean my desk? ("No.")  
 
 - **[J7] Interview: Mr. Fenwick, guard next door** (witness, Witness Statements) → E31 (Signed statement: Mr. Fenwick)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: **How long did you look?** ✔ ("A second or so. I was busy.") / Do you know everyone here? ("By their shoes.") / Do you work every evening? ("It feels like it.")  
   - Ask: What did you have for lunch? ("That's between me and the fridge.") / **Did she say anything?** ✔ ("No. Which isn't like her, now I think of it.") / Can you spell your name? ("Yes.")  
   - Ask: Did you see the driver? ("Nope. Tinted windows. Very mysterious car.") / **Which end do you count the spaces from?** ✔ ("The street end. Everybody does. Don't they?") / Do you like Ms. Crane? ("She brings me muffins. Bran. I don't like bran.")  
 
 - **[J8] Scene visit: the accounting office** (scene, Scene Photos) → E23 (Close-up: green pen under the desk)  
-  - Back stairs The banister ("Very clean. Rosa was here.") / A lost glove ("It's been here since spring. It has a name now.") / **The bottom step** ✔ ("Confetti. Tiny payroll confetti.")  
-  - Parking lot **Space 3** ✔ ("A drip of mustard, still wet.") / Space 2 ("One dice-shaped air freshener.") / The bike rack ("One wheel. No bike. A different case.")  
-  - Accounting The shredder ("Full. Emotionally unavailable.") / **Under the desk** ✔ ("A green pen, with a label on it.") / The window ("A pigeon. It's judging you.")  
+  - Search the scene (mini game) finds Back stairs: The bottom step ("Confetti. Tiny payroll confetti."); Parking lot: Space 3 ("A drip of mustard, still wet."); Accounting: Under the desk ("A green pen, with a label on it.")  
 
 - **[J9] Whose car was it?** (identify, Scene Photos) → E42 (ID report: the car in the lot)  
   - Rosa saw it at half past seven. Linda's car ("Very tidy. There's a filing cabinet in it.") / Theo's car ("He said the sticker came with it.") / **Doug's car** ✔ ("You can smell the match.")  

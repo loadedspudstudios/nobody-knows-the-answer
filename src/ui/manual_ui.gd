@@ -21,6 +21,8 @@ const WORDS: Dictionary = {
 	"record": ["They have a name, and files with only codes on them.", "Whose files are they?", "Letters sound alike. Say a word with it."],
 	"wave": ["They have an old scope with a wave on it, and dials.", "What's the scope called?", "If it smokes, let it. Then off and on again."],
 	"message": ["They have a note made of symbols, glued on coloured paper.", "What was it cut from?", "Ask for the paper as well as the symbol."],
+	"witness": ["They have somebody on the phone who won't stop talking.", "What did they say when they picked up?", "Get a line read out word for word."],
+	"tapes": ["They have a tape of the place as it is now.", "What's written on the tape?", "Go down the list. One thing is different."],
 	"mix": ["They have bottles with symbols, and a flask.", "What shape is the flask?", "Order matters. So do eyebrows."],
 }
 const TAB: Array[Color] = [Color(0.93, 0.56, 0.42), Color(0.55, 0.75, 0.86), Color(0.95, 0.77, 0.36), Color(0.62, 0.78, 0.52), Color(0.80, 0.66, 0.86), Color(0.90, 0.68, 0.72), Color(0.72, 0.72, 0.70), Color(0.86, 0.72, 0.54)]
@@ -292,6 +294,14 @@ class PageArt:
 				for i: int in 3:
 					var k := 74.0 if big else 34.0
 					MiniArt.cutting(self, Vector2(size.x / 2 + (i - 1) * 84.0, 100) if big else Vector2(size.x - 100 + i * 38.0, size.y / 2), k, ["sun", "fish", "moon"][i], i, [0.1, -0.08, 0.12][i])
+			"witness":
+				MiniArt.sound(self, Vector2(size.x / 2, 100) if big else Vector2(size.x - 50, size.y / 2), 70.0 if big else 24.0, 1)
+			"tapes":
+				if big:
+					for i: int in 3:
+						MiniArt.thing(self, Rect2(size.x / 2 - 150 + i * 104, 50, 92, 92), ["CLOCK", "PICTURE", "GNOMES"][i], 1)
+				else:
+					MiniArt.thing(self, Rect2(size.x - 66, size.y / 2 - 24, 48, 48), "GNOMES" if which[0] == "BACKYARD" else "CLOCK" if which[0] == "OFFICE" else "FLOWERS", 1)
 			"match":
 				if big:
 					MiniArt.ground(self, Rect2(size.x / 2 - 150, 20, 300, 160), "MUD")

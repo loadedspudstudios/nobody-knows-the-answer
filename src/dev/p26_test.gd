@@ -49,12 +49,12 @@ func _jobs(kind: String) -> Array:
 	return _work()._jobs.values().filter(func(j: Dictionary) -> bool: return j["kind"] == kind)
 
 
-## Ring a witness: how = the approach, picks = which question each time (-1 for the useful one, -2 for a useless one).
-func _ring(j: Dictionary, how: int, picks: Array) -> Dictionary:
+## Ring a witness: tries = how often they hung up first, picks = which question each time (-1 for the useful one, -2 for a useless one).
+func _ring(j: Dictionary, tries: int, picks: Array) -> Dictionary:
 	var work := _work()
 	var st := work.host_state(j["id"])
 	st["lock_ms"] = 0
-	work.host_step(1, j["id"], 0, how)
+	work.host_game_won(j["id"], 0, [], 0, tries)
 	for p: int in picks:
 		var at := int(st["step"])
 		var a := int(j["steps"][at]["answer"])
@@ -65,7 +65,7 @@ func _ring(j: Dictionary, how: int, picks: Array) -> Dictionary:
 ## Put a finished job back to its start, for the next try.
 func _again(j: Dictionary) -> void:
 	(_work().host_state(j["id"]) as Dictionary).merge({"step": 0, "lock_ms": 0, "used": [], "trail": [], "last": "", "done": false,
-		"approach": -1, "hits": 0, "log": [], "conf": ""}, true)
+		"approach": 1, "hung_up": 0, "hits": 0, "log": [], "conf": ""}, true)
 
 
 ## The host, during a case.
@@ -80,35 +80,40 @@ func host_run() -> Dictionary:
 	# P26-02: what each way of asking gets you
 	var w: Dictionary = _jobs("witness")[0]
 	work.host_open_after("D21")  # P33: somebody has found them
+	var was: Dictionary = work.host_state(w["id"]).duplicate(true)
+	_again(w)
+	work.host_state(w["id"])["step"] = 1
 	inv._roles[1] = [Roles.LEAD]
-	work.host_step(1, w["id"], 0, 1)
-	var kept_out := int(work.host_state(w["id"])["step"]) == 0
+	work.host_step(1, w["id"], 1, 1)
+	var kept_out := int(work.host_state(w["id"])["step"]) == 1
 	inv._roles[1] = [Roles.FIELD]
 	out["p26_only_field_rings_witnesses"] = kept_out
-	var was: Dictionary = work.host_state(w["id"]).duplicate(true)
 	var got: Array = []
-	for t: Array in [[0, [-1, -1, -1]], [0, [-2, -2, -1]], [1, [-1, -1, -1]], [1, [-2, -1, -1]], [2, [-1, -1]]]:
+	for t: Array in [[0, [-1, -1, -1]], [0, [-2, -1, -1]], [1, [-1, -1, -1]]]:
 		_again(w)
 		var st := _ring(w, t[0], t[1])
 		got.append(str(st["conf"]) if st["done"] else "")
-	out["p26_how_you_ask_decides_how_sure"] = got == [Casework.HALF_SURE, Casework.HALF_SURE, Casework.SURE, Casework.HALF_SURE, Casework.SURE]
+	out["p26_how_you_ask_decides_how_sure"] = got == [Casework.SURE, Casework.HALF_SURE, Casework.HALF_SURE]
 	var refused: Array = []
-	for t: Array in [[0, [-1, -1, -2]], [1, [-2, -2, -1]], [2, [-2, -1]]]:
+	for t: Array in [[0, [-1, -1, -2]], [1, [-2, -2, -1]]]:
 		_again(w)
 		var st := _ring(w, t[0], t[1])
-		refused.append(not st["done"] and int(st["step"]) == 0 and int(st["lock_ms"]) > Time.get_ticks_msec())
-	out["p26_bad_questions_mean_no_signature"] = refused == [true, true, true]
+		refused.append(not st["done"] and int(st["step"]) == 1 and int(st["lock_ms"]) > Time.get_ticks_msec())
+	out["p26_bad_questions_mean_no_signature"] = refused == [true, true]
 	_again(w)
-	var st2 := _ring(w, 1, [-1, -1, -1])
+	var st2 := _ring(w, 0, [-1, -1, -1])
 	out["p26_statement_is_signed_and_typed"] = bool(st2["done"]) and w["unlocks"] in inv.unlocked_ids() and EvidenceType.of(inv._by_id[w["unlocks"]]) == EvidenceType.STATEMENT \
 		and inv._state(inv._by_id[w["unlocks"]], "").begins_with(Casework.SURE)
-	if was["done"]:
-		work._st[w["id"]] = was
+	work._st[w["id"]] = was
 	# P26-05, P26-06
 	for kind: String in ["scene", "identify"]:
 		var j: Dictionary = _jobs(kind)[0]
 		var s := work.host_state(j["id"])
-		if not s["done"]:
+		if kind == "scene":  # P33: Search the scene
+			var g: Dictionary = (_scene().get_node("MiniGames") as MiniGames)._games[j["id"] + "/0"]
+			g["lock_ms"] = 0
+			(_scene().get_node("MiniGames") as MiniGames).host_answer(1, j["id"] + "/0", int(g["try"]), int(g["half"]["answer"]))
+		elif not s["done"]:
 			s["lock_ms"] = 0
 			work.host_step(1, j["id"], int(s["step"]), (int(j["steps"][int(s["step"])]["answer"]) + 1) % 3)
 			var locked := int(s["lock_ms"]) > Time.get_ticks_msec()
@@ -208,7 +213,10 @@ func shots(prefix: String, snap: Callable) -> void:
 		for i: int in (j["steps"] as Array).size():
 			await _wait(0.4)
 			await snap.call("%s_%s_%s_%d.png" % [prefix, j["kind"], j["id"], i])
-			work.host_step(1, j["id"], i, int(j["steps"][i].get("answer", 1)))
+			if MiniGames.STEP_KIND.has(j["steps"][i]["type"]):
+				work.host_game_won(j["id"], i, [], 0)
+			else:
+				work.host_step(1, j["id"], i, int(j["steps"][i]["answer"]))
 		await _wait(0.5)
 		await snap.call("%s_%s_%s_done.png" % [prefix, j["kind"], j["id"]])
 	var w: Dictionary = _jobs("witness")[0]
@@ -278,19 +286,6 @@ func shots(prefix: String, snap: Callable) -> void:
 	await _wait(0.5)
 	await snap.call(prefix + "_board.png")
 	bui.call("close")
-	# all nine places
-	var wall := Panel.new()
-	wall.size = Vector2(1280, 720)
-	_scene().get_node("LobbyUI").add_child(wall)
-	var n := 0
-	for s: String in ["gate", "hall", "room", "lot", "stage", "garden", "dock", "street", "stalls"]:
-		var v := SceneView.make(s, s.capitalize(), Vector2(416, 230))
-		wall.add_child(v)
-		v.position = Vector2(8 + (n % 3) * 424, 6 + (n / 3) * 238)
-		n += 1
-	await _wait(0.4)
-	await snap.call(prefix + "_scenes.png")
-	wall.queue_free()
 	# the desks
 	var glass := Vector3(Interrogation.GLASS_X, 0, Interrogation.GLASS_Z)
 	for spot: Array in [["glass", glass + Vector3(2.6, 0.05, 1.5), glass + Vector3(0.2, 0.9, 0.2)], ["desk", Vector3(-5.75, 0.05, -1.35), Vector3(-5.55, 0.78, -2.3)]]:

@@ -970,7 +970,7 @@
       "witness": "E12",
       "steps": [
         {
-          "type": "approach",
+          "type": "phone",
           "prompt": "Mo has a queue. It's one man. He's been here since seven.",
           "say": ["Morning! Iced, plain, or sad?", "Mo. Mo's Buns. Corner window, best view in town.", "Buy a BUN or get OUT! ...Sorry. Bad morning."]
         },
@@ -1016,7 +1016,7 @@
       "witness": "E30",
       "steps": [
         {
-          "type": "approach",
+          "type": "phone",
           "prompt": "Trev has given your car a ticket. You came on foot.",
           "say": ["Afternoon. You can't stand there.", "Trev Nudge, badge 41. I write down everything I see.", "I'll book you for SHOUTING! That's sixty POUNDS!"]
         },
@@ -1060,42 +1060,11 @@
       "title": "Scene visit: stop, lockers, shed",
       "unlocks": "E23",
       "steps": [
-        {
-          "type": "spot",
-          "place": "The bus stop",
-          "scene": "street",
-          "prompt": "What stands out?",
-          "answer": 1,
-          "options": [
-            {"label": "A bus-shaped gap", "reply": "It's very big. It's very sad.", "pos": [0.2, 0.62]},
-            {"label": "A donkey in a headscarf", "reply": "Stuffed. Somebody left it here to look like a person.", "pos": [0.52, 0.34]},
-            {"label": "A timetable", "reply": "Fiction.", "pos": [0.8, 0.66]}
-          ]
-        },
-        {
-          "type": "spot",
-          "place": "The locker room",
-          "scene": "room",
-          "prompt": "What stands out?",
-          "answer": 2,
-          "options": [
-            {"label": "One sock", "reply": "Sheila's. It's a long story.", "pos": [0.22, 0.36]},
-            {"label": "A mop", "reply": "It has a hat on. It's not THE hat.", "pos": [0.5, 0.7]},
-            {"label": "A seat cushion, missing", "reply": "There's a square with no dust. Somebody wanted to be taller.", "pos": [0.78, 0.4]}
-          ]
-        },
-        {
-          "type": "spot",
-          "place": "The big round mirror",
-          "scene": "lot",
-          "prompt": "What stands out?",
-          "answer": 0,
-          "options": [
-            {"label": "A tourist with a camera", "reply": "He photographs mirrors. Bless him. He was here at 10:31!", "pos": [0.3, 0.72]},
-            {"label": "A pigeon", "reply": "It has seen the whole thing. It wants a bun.", "pos": [0.6, 0.2]},
-            {"label": "A sticker", "reply": "'GoGo!' He got the mirror too.", "pos": [0.82, 0.64]}
-          ]
-        }
+        {"type": "tape", "prompt": "Three tapes. Find what changed.", "spots": [
+          {"place": "The bus stop", "label": "A donkey in a headscarf", "reply": "Stuffed. Somebody left it here to look like a person."},
+          {"place": "The locker room", "label": "A seat cushion, missing", "reply": "There's a square with no dust. Somebody wanted to be taller."},
+          {"place": "The big round mirror", "label": "A tourist with a camera", "reply": "He photographs mirrors. Bless him. He was here at 10:31!"}
+        ]}
       ]
     },
     {

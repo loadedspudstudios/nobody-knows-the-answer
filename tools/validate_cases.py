@@ -15,7 +15,7 @@ ROOMS = {"interrogation", "forensics", "cctv", "archive"}  # P9-07, must match O
 # P25, P26: the longer jobs (must match src/case/casework.gd and src/ui/pattern_view.gd). kind -> role, the steps it takes
 JOBS = {"exam": ("forensic", ["uv", "photo", "compare"]), "compare": ("forensic", ["ripped", "compare"]), "finance": ("intel", ["pick", "money", "pick"]),
         "cctv": ("intel", ["pick", "camera", "still", "who"]), "search": ("intel", ["record", "message"]),
-        "witness": ("field", ["approach", "ask", "ask", "ask"]), "scene": ("field", ["spot", "spot", "spot"]), "identify": ("field", ["profile"])}
+        "witness": ("field", ["phone", "ask", "ask", "ask"]), "scene": ("field", ["tape"]), "identify": ("field", ["profile"])}
 JOB_MIX = sorted([*JOBS, "witness"])  # one of each, and two witnesses: one who saw it and one who thinks so
 LOOK_SIZE = {"print": (4, 4), "casing": (3, 3), "shoe": (3, 3), "fabric": (3, 3), "hair": (4, 4), "toolmark": (2, 6), "blood": (3, 3), "dna": (3, 8)}
 JOB_ICONS = {"record", "log", "mugshot", "map", "photo", "text", "post", "email"}
@@ -74,20 +74,18 @@ def check_jobs(c, cid, hidden, unlocked_by):
         for si, s in enumerate(j["steps"]):
             sid = f"{jid} step {si+1}"
             if s["type"] not in ("still", "ask") and not 1 <= len(s.get("prompt", "")) <= 60: errs.append(f"{cid}: {sid} prompt must be 1-60 characters")
-            if s["type"] == "approach":  # P26-02: how they take each of the 3 approaches (friendly, professional, aggressive)
+            if s["type"] == "phone":  # P33: what they say after Phone a witness, by the tone it ended on (friendly, calm, firm)
                 if len(s.get("say", [])) != 3 or any(not 1 <= len(x) <= 60 for x in s["say"]): errs.append(f"{cid}: {sid} needs 3 ways to say hello (1-60)")
             if s["type"] == "ripped" and not (1 <= len(s.get("done", "")) <= 34 and 1 <= len(s.get("reply", "")) <= 60): errs.append(f"{cid}: {sid} needs done (1-34) and reply (1-60)")
-            if s["type"] in ("photo", "still", "approach", "ripped"): continue
+            if s["type"] == "tape":  # P33: Search the scene, and what the three tapes turn up
+                sp = s.get("spots", [])
+                if len(sp) != 3 or any(set(x) != {"place", "label", "reply"} or not 1 <= len(x["place"]) <= 28 or not 1 <= len(x["label"]) <= 28 or not 1 <= len(x["reply"]) <= 60 for x in sp): errs.append(f"{cid}: {sid} needs 3 spots with a place (1-28), label (1-28) and reply (1-60)")
+            if s["type"] in ("photo", "still", "phone", "ripped", "tape"): continue
             o = s.get("options", [])
             if len(o) != 3 or s.get("answer") not in (0, 1, 2): errs.append(f"{cid}: {sid} needs 3 options and an answer 0-2"); continue
-            lab, rep = {"ask": (42, 90), "spot": (28, 60), "profile": (24, 60)}.get(s["type"], (34, 60))
+            lab, rep = {"ask": (42, 90), "profile": (24, 60)}.get(s["type"], (34, 60))
             if len({x.get("label") for x in o}) != 3 or any(not 1 <= len(x.get("label", "")) <= lab or any(not 1 <= len(r) <= rep for r in x.get("replies", [x.get("reply", "")])) for x in o): errs.append(f"{cid}: {sid} options need different labels (1-{lab}) and replies (1-{rep})")
-            if any(len(x.get("replies", [0] * 3)) != 3 for x in o): errs.append(f"{cid}: {sid} replies are one per approach: friendly, professional, aggressive")
-            if s["type"] == "spot":
-                if not 1 <= len(s.get("place", "")) <= 28 or s.get("scene") not in CCTV_SCENES: errs.append(f"{cid}: {sid} needs a place (1-28) and a scene from {sorted(CCTV_SCENES)}")
-                ps = [x.get("pos", []) for x in o]
-                if any(len(p) != 2 or not all(0.08 <= v <= 0.92 for v in p) for p in ps): errs.append(f"{cid}: {sid} spots need a pos inside the picture")
-                elif any(abs(p[0] - q[0]) < 0.13 and abs(p[1] - q[1]) < 0.2 for i, p in enumerate(ps) for q in ps[:i]): errs.append(f"{cid}: {sid} has two spots on top of each other")
+            if any(len(x.get("replies", [0] * 3)) != 3 for x in o): errs.append(f"{cid}: {sid} replies are one per tone: friendly, calm, firm")
             if s["type"] == "profile":
                 w = s.get("wanted", [])
                 if len(w) != 3 or any(len(x.get("facts", [])) != 3 for x in o) or any(not 1 <= len(t) <= 20 for t in w + [t for x in o for t in x.get("facts", [])]): errs.append(f"{cid}: {sid} needs 3 wanted lines and 3 facts per profile (1-20)")
@@ -644,7 +642,8 @@ for f, base, c, cid in dealt_cases():
             where = "exam table in the Forensics Lab" if j["kind"] == "exam" else TN[j["tool"]]
             L.append(f"- **[{j['id']}] {j['title']}** ({j['kind']}, {where}) → {j['unlocks']} ({ev[j['unlocks']]['title']})  ")
             for sp in j["steps"]:
-                if sp["type"] == "approach": L.append("  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  ")
+                if sp["type"] == "phone": L.append("  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  ")
+                elif sp["type"] == "tape": L.append("  - Search the scene (mini game) finds " + "; ".join(f"{x['place']}: {x['label']} (\"{x['reply']}\")" for x in sp["spots"]) + "  ")
                 elif sp["type"] == "photo": L.append("  - Photograph it dead centre (a sloppy shot is INCONCLUSIVE; take another)  ")
                 elif sp["type"] == "ripped": L.append(f"  - {sp['prompt']} Put it back together (mini game)  ")
                 elif sp["type"] == "still": L.append(f"  - Tape {sp['window'][0]}-{sp['window'][1]}, {sp['feed']['place']}: capture between {sp['moment'][0]} and {sp['moment'][1]}  ")

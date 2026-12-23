@@ -294,21 +294,19 @@ Lionel Puffett, president of the Little Wickham Model Railway Club, is dead in t
   - The face that fits ✔ → next hop: "It's Mrs. Lamb! You can ring them now."  
 
 - **[J6] Interview: Mrs. Lamb, downstairs** (witness, Witness Statements) → E22 (Signed statement: Mrs. Lamb)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: How long have you lived here? ("Since before trains. The little ones.") / Is the budgie all right? ("He says 'mind the doors' now.") / **What did it sound like?** ✔ ("Slow at first. Then fast. Then the bump.")  
   - Ask: Who won the quiz? ("Nobody. Somebody was shouting.") / **Was anyone up there with him?** ✔ ("That's the thing. I'd know. I know all their feet.") / Did you like Mr. Puffett? ("He gave me a ticket once. For my own ceiling.")  
   - Ask: **How many feet did you hear?** ✔ ("Two. Both his. And they weren't even on the floor.") / What does the lease say? ("'No trains after eight and no lions.'") / Do they pay you? ("Four dollars. And a button.")  
 
 - **[J7] Interview: Col, chip shop** (witness, Witness Statements) → E31 (Signed statement: Col)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: Did she say anything? ("You can't hear through glass. Well, you can hear HER.") / **What time do you make it now?** ✔ ("Quarter to nine. Hm. Long day.") / Is this cod? ("It's a fish. Let's not spoil it.")  
   - Ask: What was she wearing? ("Boiler suit. Same as every day since 1990.") / Any salt? ("It's in the sea.") / **When does she make the tea?** ✔ ("Quarter to eight. You could set your clock by... huh.")  
   - Ask: **When did you last wind that clock?** ✔ ("Wind it? You WIND it?") / Did you see a dentist? ("I'm fine. It doesn't hurt if I don't chew.") / Were there other people? ("A man with a really heavy bag. But that was hours back.")  
 
 - **[J8] Scene visit: chair, ladder, station** (scene, Scene Photos) → E23 (Close-up: the loft clock)  
-  - The president's chair A bitten biscuit ("One bite. He had plans for the rest.") / **Under the desk** ✔ ("Two slipper prints on TOP of the desk. He was relaxing.") / A tiny vicar ("He's seen worse.")  
-  - The bottom of the ladder **An open toolbox** ✔ ("No lock. Anyone could put anything in it.") / A sandwich ("Half. The other half is a cold case.") / A fire bucket ("Sand, and one very small beach.")  
-  - The model village A tiny pub ("It's open. There's a tiny fight.") / A tiny police station ("It's shut. Typical.") / **The station clock** ✔ ("It says 23:31. You check your watch. It doesn't.")  
+  - Search the scene (mini game) finds The president's chair: Under the desk ("Two slipper prints on TOP of the desk. He was relaxing."); The bottom of the ladder: An open toolbox ("No lock. Anyone could put anything in it."); The model village: The station clock ("It says 23:31. You check your watch. It doesn't.")  
 
 - **[J9] What's stuck all over the forest?** (identify, Scene Photos) → E42 (ID report: the little signs)  
   - Three things about them, from the photo. Cocktail sticks ("There's a party in the tiny town hall. Not these.") / Model snowmen ("Wrong season. It's always June up here.") / **'Sold' signs** ✔ ("One for every tree. All eleven thousand.")  

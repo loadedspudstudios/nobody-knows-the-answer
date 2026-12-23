@@ -294,21 +294,19 @@ Eccentric shipping millionaire Reginald Vanderhoff vanished from his own 70th bi
   - The face that fits ✔ → next hop: "It's Tyler! You can ring them now."  
 
 - **[J6] Interview: Tyler, valet** (witness, Witness Statements) → E23 (Signed statement: Tyler, valet)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: **Where were you standing?** ✔ ("Side door. It's where the snacks come out.") / Best car tonight? ("A golf cart. Great manners.") / Do you like punch? ("I've seen what it does to people.")  
   - Ask: How many cars did you park? ("Forty. I know where thirty-nine are.") / **How wet was he?** ✔ ("To the knees. Like he'd walked out of the sea.") / Did you try the shrimp? ("The shrimp tried me.")  
   - Ask: Were you tipped well tonight? ("Two dollars and a breath mint. Worst party ever.") / Can I borrow a car? ("No.") / **Which way did Percy come from?** ✔ ("Huh. Now that you ask...")  
 
 - **[J7] Interview: Bunny Ashcombe, guest** (witness, Witness Statements) → E32 (Signed statement: Bunny Ashcombe)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: Nice party? ("The balloons were excellent company.") / **How close were you?** ✔ ("Close. It was a big room, though.") / Did you bring a gift? ("I brought myself.")  
   - Ask: What were you wearing? ("Most of it.") / Who made the cake? ("Somebody very brave.") / **Did he ever say a full sentence?** ✔ ("Not a sentence, no. More of a presence.")  
   - Ask: What did Percy say about yachts? ("'Mm.' And 'yes'. Mostly 'mm'.") / Did you see Reginald leave? ("Reginald who? Oh, the birthday boy! Is he still in the bathroom?") / **How many champagnes had you had?** ✔ ("Define 'had'...")  
 
 - **[J8] Scene visit: Vanderhoff Mansion** (scene, Scene Photos) → E24 (Close-up: party photo booth strip)  
-  - Boathouse **The mooring rope** ✔ ("Still dripping. Tied in a great hurry.") / A deckchair ("Occupied by a crab.") / The oars ("Gold plated. Nobody has ever rowed here.")  
-  - Side door A stone lion ("It's wearing a party hat. It suits him.") / **The doormat** ✔ ("Salt water, and one strand of seaweed.") / The hedge ("Clipped to look like a yacht.")  
-  - Party photo booth The cake ("Uncut. Everybody is still upset.") / **The window behind the guests** ✔ ("Two people on the boathouse path.") / The DJ booth ("DJ Spinz, mid-air. Majestic.")  
+  - Search the scene (mini game) finds Boathouse: The mooring rope ("Still dripping. Tied in a great hurry."); Side door: The doormat ("Salt water, and one strand of seaweed."); Party photo booth: The window behind the guests ("Two people on the boathouse path.")  
 
 - **[J9] Which boat was it?** (identify, Scene Photos) → E43 (ID report: the boat)  
   - A crab fisherman saw one go by. The harbor patrol ("You could see this one from space.") / **The Golden Goose** ✔ ("That's a goose. No doubt about it.") / The catering dinghy ("That goose is a pate platter.")  

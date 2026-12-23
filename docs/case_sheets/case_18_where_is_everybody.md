@@ -291,21 +291,19 @@ Three weeks ago, in the World Hide-and-Seek Final, Ollie Oxenfree went to hide. 
   - The face that fits ✔ → next hop: "It's Mrs. Tibbs! You can ring them now."  
 
 - **[J6] Interview: Mrs. Tibbs, cook** (witness, Witness Statements) → E22 (Signed statement: Mrs. Tibbs)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: Is Ollie in the oven? ("People keep asking that.") / Do you like hide-and-seek? ("I'm sick of finding legs in the larder.") / **What about the old trunk?** ✔ ("Oh, he's in there. He's always in there.")  
   - Ask: **Who's in the trunk?** ✔ ("His lordship. Fat, ginger, thinks he owns the place.") / What's in the flan? ("Everything that was in the fridge.") / Did you look for Ollie? ("I looked in the biscuits. The biscuits were gone.")  
   - Ask: Would you hide in a trunk? ("I'd hide in France.") / How loud was the counting? ("I've gone off numbers.") / **Does his lordship eat ham?** ✔ ("He'd eat you if you'd got ham in your pocket. That's Marmalade for you.")  
 
 - **[J7] Interview: Dirk, the gardener** (witness, Witness Statements) → E31 (Signed statement: Dirk)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: Did he say anything? ("'There, there.' And then he cried a bit.") / **How well could you see in?** ✔ ("Through ivy. With one eye.") / Which hedges are people? ("I'm not allowed to say. It's still round one.")  
   - Ask: **What did it sound like?** ✔ ("A thump. A sort of... rolling thump. Like a small motorbike.") / What was in the sandwich? ("Ham. I could smell it. We could both smell it.") / Did you open the trunk? ("I've got a rule about trunks.")  
   - Ask: Is Ollie a friend of yours? ("I've never seen him. Nobody has. That's how good he is.") / **Was he feeding it?** ✔ ("Yes! Through a little hole! And a sort of furry... oh, no.") / Do you like cats? ("I'm more of a hedge man.")  
 
 - **[J8] Scene visit: tent, tree, next door** (scene, Scene Photos) → E23 (Close-up: the sign next door)  
-  - The officials' tent A plate of bacon rolls ("Fresh. They have them every day. For three weeks.") / A rule book ("Rule 9 is still wet.") / **A tin that ticks** ✔ ("There's a hum, and a tick, and some tape.")  
-  - The oak tree **A scarecrow in a visor** ✔ ("From the house you'd think somebody was standing here.") / A robin ("You've heard that robin before. Exactly that robin.") / A loudspeaker ("For the crowd. There is no crowd. They went home.")  
-  - The lane A postman ("He's sitting on the kerb. He's had enough.") / A hedge ("You ask if it's a person. It isn't.") / **Another gate** ✔ ("Another sign. HALLOW HALL. Read it again.")  
+  - Search the scene (mini game) finds The officials' tent: A tin that ticks ("There's a hum, and a tick, and some tape."); The oak tree: A scarecrow in a visor ("From the house you'd think somebody was standing here."); The lane: Another gate ("Another sign. HALLOW HALL. Read it again.")  
 
 - **[J9] What's ticking under the table?** (identify, Scene Photos) → E42 (ID report: the ticking tin)  
   - Three things you noticed about it. A clockwork mouse ("He got it in week one.") / A biscuit ("If it's ticking, don't eat it.") / **A stopwatch** ✔ ("Somebody really doesn't want it to stop.")  

@@ -875,13 +875,15 @@ _P33-10:_ one step of each of Intelligence's three jobs is a mini game now: the 
 
 _P33-11:_ the phone trace (`phone`) is the oscilloscope now, and getting through plays all three calls. The second step of a search (`message`) is Crack the message. The words of the note come from a fixed list in `MessageGame`, never from the case.
 
+_P33-12:_ Phone a witness (`phone`) is how both interviews start now, instead of choosing Friendly, Professional or Aggressive. The tone the call ends on decides how they answer the three questions after it, and being hung up on makes them HALF SURE at best. A statement they won't sign no longer means ringing again: you ask the three questions again. Search the scene (`tape`) replaces the three "what stands out?" pictures. The tapes show a house, an office and a backyard from `TapeGame`, and getting it right tells you what turned up at the case's own three places.
+
 | ID | Task | Owner | Size |
 |---|---|---|---|
 | P33-08 ✅ | Forensics, upgraded: Match the pattern (F2), UV lamp search (F3), Mix the chemicals (F4) | C | L |
 | P33-09 ✅ | Forensics, new: Run the right test (F5), Put it back together (F6) | C | L |
 | P33-10 ✅ | Intelligence, upgraded: Follow the money (I2), Camera wall (I3), Find the right record (I5) | C | L |
 | P33-11 ✅ | Intelligence, new: Trace the call on the oscilloscope (I4), Crack the message (I6) | C | L |
-| P33-12 | Field, calls and tapes: Phone a witness (D1), Search the scene on VHS (D2) | C | L |
+| P33-12 ✅ | Field, calls and tapes: Phone a witness (D1), Search the scene on VHS (D2) | C | L |
 | P33-13 | Field, objects and routes: What fits the description? for objects only (D3), Could they get there? on the PC map (D4) | C | L |
 | P33-14 | Interrogation as a pair: Question a suspect (D5) with Behind the glass (L3), and the chart of nerves in the manual | C | M |
 | P33-15 | Lead: Rescue the manual (L2), tied to the Phase 19 interruptions; Convince the judge (L4) | C | M |

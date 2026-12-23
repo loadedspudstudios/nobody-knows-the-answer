@@ -266,21 +266,23 @@
       ] }
     ] },
     {"id": "J6", "after": "D21", "kind": "witness", "role": "field", "tool": "witness_statements", "title": "Interview: Tyler, valet", "witness": "E14", "unlocks": "E23", "steps": [
-      {"type": "approach", "prompt": "Tyler is parking a golf cart. Badly.", "say": ["Hey! Sure, I've got a minute.", "This is Tyler. I'm parking a boat. Don't ask.", "Whoa. Okay. I just park the cars, man."]},
+      {"type": "phone", "prompt": "Tyler is parking a golf cart. Badly.", "say": ["Hey! Sure, I've got a minute.", "This is Tyler. I'm parking a boat. Don't ask.", "Whoa. Okay. I just park the cars, man."]},
       {"type": "ask", "answer": 0, "options": [{"label": "Where were you standing?", "replies": ["Near the side door. Ish. Don't quote me.", "Side door. It's where the snacks come out.", "Side door! I saw him! He dripped on me!"]}, {"label": "Best car tonight?", "reply": "A golf cart. Great manners."}, {"label": "Do you like punch?", "reply": "I've seen what it does to people."}]},
       {"type": "ask", "answer": 1, "options": [{"label": "How many cars did you park?", "reply": "Forty. I know where thirty-nine are."}, {"label": "How wet was he?", "reply": "To the knees. Like he'd walked out of the sea."}, {"label": "Did you try the shrimp?", "reply": "The shrimp tried me."}]},
       {"type": "ask", "answer": 2, "options": [{"label": "Were you tipped well tonight?", "reply": "Two dollars and a breath mint. Worst party ever."}, {"label": "Can I borrow a car?", "reply": "No."}, {"label": "Which way did Percy come from?", "reply": "Huh. Now that you ask..."}]}
     ] },
     {"id": "J7", "kind": "witness", "role": "field", "tool": "witness_statements", "title": "Interview: Bunny Ashcombe, guest", "witness": "E31", "unlocks": "E32", "steps": [
-      {"type": "approach", "prompt": "Bunny is on her tenth canape. Three questions.", "say": ["Darling! Is there champagne on this line?", "I was here all evening. All of me.", "How dare you! Do you know who I am? Do I?"]},
+      {"type": "phone", "prompt": "Bunny is on her tenth canape. Three questions.", "say": ["Darling! Is there champagne on this line?", "I was here all evening. All of me.", "How dare you! Do you know who I am? Do I?"]},
       {"type": "ask", "answer": 1, "options": [{"label": "Nice party?", "reply": "The balloons were excellent company."}, {"label": "How close were you?", "replies": ["Oh, terribly close. In spirit.", "Close. It was a big room, though.", "Not close! Very well! Not close at all!"]}, {"label": "Did you bring a gift?", "reply": "I brought myself."}]},
       {"type": "ask", "answer": 2, "options": [{"label": "What were you wearing?", "reply": "Most of it."}, {"label": "Who made the cake?", "reply": "Somebody very brave."}, {"label": "Did he ever say a full sentence?", "reply": "Not a sentence, no. More of a presence."}]},
       {"type": "ask", "answer": 2, "options": [{"label": "What did Percy say about yachts?", "reply": "'Mm.' And 'yes'. Mostly 'mm'."}, {"label": "Did you see Reginald leave?", "reply": "Reginald who? Oh, the birthday boy! Is he still in the bathroom?"}, {"label": "How many champagnes had you had?", "reply": "Define 'had'..."}]}
     ] },
     {"id": "J8", "kind": "scene", "role": "field", "tool": "scene_photos", "title": "Scene visit: Vanderhoff Mansion", "unlocks": "E24", "steps": [
-      {"type": "spot", "place": "Boathouse", "scene": "dock", "prompt": "What stands out?", "answer": 0, "options": [{"label": "The mooring rope", "reply": "Still dripping. Tied in a great hurry.", "pos": [0.8, 0.66]}, {"label": "A deckchair", "reply": "Occupied by a crab.", "pos": [0.2, 0.62]}, {"label": "The oars", "reply": "Gold plated. Nobody has ever rowed here.", "pos": [0.52, 0.34]}]},
-      {"type": "spot", "place": "Side door", "scene": "garden", "prompt": "What stands out?", "answer": 1, "options": [{"label": "A stone lion", "reply": "It's wearing a party hat. It suits him.", "pos": [0.22, 0.36]}, {"label": "The doormat", "reply": "Salt water, and one strand of seaweed.", "pos": [0.5, 0.7]}, {"label": "The hedge", "reply": "Clipped to look like a yacht.", "pos": [0.78, 0.38]}]},
-      {"type": "spot", "place": "Party photo booth", "scene": "stage", "prompt": "What stands out?", "answer": 1, "options": [{"label": "The cake", "reply": "Uncut. Everybody is still upset.", "pos": [0.3, 0.6]}, {"label": "The window behind the guests", "reply": "Two people on the boathouse path.", "pos": [0.72, 0.3]}, {"label": "The DJ booth", "reply": "DJ Spinz, mid-air. Majestic.", "pos": [0.15, 0.4]}]}
+      {"type": "tape", "prompt": "Three tapes. Find what changed.", "spots": [
+        {"place": "Boathouse", "label": "The mooring rope", "reply": "Still dripping. Tied in a great hurry."},
+        {"place": "Side door", "label": "The doormat", "reply": "Salt water, and one strand of seaweed."},
+        {"place": "Party photo booth", "label": "The window behind the guests", "reply": "Two people on the boathouse path."}
+      ]}
     ] },
     {"id": "J9", "kind": "identify", "role": "field", "tool": "scene_photos", "title": "Which boat was it?", "unlocks": "E43", "steps": [
       {"type": "profile", "prompt": "A crab fisherman saw one go by.", "wanted": ["White hull", "Goose on the front", "No lights on"], "answer": 1, "options": [{"label": "The harbor patrol", "facts": ["White hull", "Flag on the front", "Too many lights"], "reply": "You could see this one from space."}, {"label": "The Golden Goose", "facts": ["White hull", "Goose on the front", "No lights on"], "reply": "That's a goose. No doubt about it."}, {"label": "The catering dinghy", "facts": ["Pink hull", "Goose on the front", "No lights on"], "reply": "That goose is a pate platter."}]}

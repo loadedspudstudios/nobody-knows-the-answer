@@ -104,6 +104,10 @@ func _build() -> void:
 			_canvas = Scope.new()
 		"message":
 			_canvas = Ransom.new()
+		"witness":
+			_canvas = Call.new()
+		"tapes":
+			_canvas = Telly.new()
 	var key := "%s/%d" % [id, _v["try"]]
 	if not _kept.has(key):
 		_kept[key] = {}
@@ -921,3 +925,161 @@ class Ransom:
 			draw_string(Fonts.bold(), spots[i].position + Vector2(0, 33), str(seen["tray"][i]), HORIZONTAL_ALIGNMENT_CENTER, spots[i].size.x, 26, Look.INK)
 			if i == _over:
 				RetroScreen.box(Color.TRANSPARENT, Look.LIT, 4, 8).draw(get_canvas_item(), spots[i].grow(3))
+
+
+## D1: somebody on the phone. Every time they say something, pick a tone and a question, and they go on.
+class Call:
+	extends Table
+	const ROW: float = 112.0
+	var _picks: Array = []  # [tone, question], -1 = not yet
+
+	func verb() -> String:
+		return "Ask it like that"
+
+	func lay_out() -> void:
+		custom_minimum_size = Vector2(WIDE, 378)
+		_picks = kept.get_or_add("picks", (seen["lines"] as Array).map(func(_r: Dictionary) -> Array: return [-1, -1]))
+		for i: int in _picks.size():
+			for k: int in 6:
+				spots.append(Rect2(424 + (k % 3) * 114.0, _top(i) + 6 + (k / 3) * 48.0, 108, 42))
+		_count()
+
+	func _top(i: int) -> float:
+		return 36.0 + i * ROW + (90.0 if _picks.size() == 1 else 0.0)
+
+	## They only go on once you have said something back.
+	func _heard(i: int) -> bool:
+		return i == 0 or not -1 in (_picks[i - 1] as Array)
+
+	func usable(i: int) -> bool:
+		return not shut and _heard(i / 6)
+
+	func press(i: int) -> void:
+		_picks[i / 6][(i % 6) / 3] = i % 3
+		Sfx.play_ui(get_tree(), "click", -6.0)
+		_count()
+
+	func _count() -> void:
+		pick = WitnessGame.number_of(_picks) if _picks.all(func(p: Array) -> bool: return not -1 in p) else -1
+
+	func _draw() -> void:
+		Look.slab(MiniArt.WOOD, 3, 12, 0, 0, 3).draw(get_canvas_item(), Rect2(Vector2.ZERO, size))
+		draw_string(Fonts.bold(), Vector2(18, 28), "They picked up and said: %s" % seen["page"], HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Color.WHITE)
+		for i: int in _picks.size():
+			var y := _top(i)
+			if not _heard(i):
+				Look.slab(Color(1, 1, 1, 0.16), 0, 16, 0, 0, 0).draw(get_canvas_item(), Rect2(16, y + 4, 392, 96))
+				continue
+			var r: Dictionary = seen["lines"][i]
+			Look.slab(Color.WHITE, 3, 16, 0, 0, 3).draw(get_canvas_item(), Rect2(16, y + 4, 392, 96))
+			draw_colored_polygon(PackedVector2Array([Vector2(404, y + 38), Vector2(421, y + 50), Vector2(404, y + 62)]), Color.WHITE)
+			MiniArt.sound(self, Vector2(50, y + 52), 26.0, int(r["sound"]))
+			draw_string(Fonts.bold(), Vector2(86, y + 26), "(%s)" % WitnessGame.SOUNDS[int(r["sound"])].to_lower(), HORIZONTAL_ALIGNMENT_LEFT, -1, 19, Look.RED)
+			var talk := "\u201c%s\u201d" % WitnessGame.words(r)
+			var pt := 25
+			while Fonts.hand().get_multiline_string_size(talk, HORIZONTAL_ALIGNMENT_LEFT, 312, pt).y > 68:
+				pt -= 1
+			draw_multiline_string(Fonts.hand(), Vector2(86, y + 28 + pt), talk, HORIZONTAL_ALIGNMENT_LEFT, 312, pt, -1, Look.INK)
+			for k: int in 6:
+				var at := spots[i * 6 + k]
+				Look.slab(Look.GOLD if _picks[i][k / 3] == k % 3 else Look.CARD, 3, 8, 0, 0, 3).draw(get_canvas_item(), at)
+				draw_string(Fonts.bold(), at.position + Vector2(0, 29), WitnessGame.TONES[k] if k < 3 else WitnessGame.ASKS[k - 3] + "?", HORIZONTAL_ALIGNMENT_CENTER, at.size.x, 21, Look.INK)
+		if _over >= 0 and usable(_over):
+			RetroScreen.box(Color.TRANSPARENT, Look.LIT, 4, 9).draw(get_canvas_item(), spots[_over].grow(3))
+
+
+## D2: an old TV and a VCR. Put a tape in, sit through the noise, point at what has changed.
+class Telly:
+	extends Table
+	const SCREEN: Rect2 = Rect2(26, 22, 540, 334)
+	const NOISE_S: float = 1.0
+	const TORCH: float = 86.0
+	var _tape: int = -1
+	var _picks: Array = []
+	var _noise: float = 0.0
+	var _mouse: Vector2 = SCREEN.get_center()
+
+	func verb() -> String:
+		return "That has changed"
+
+	func lay_out() -> void:
+		custom_minimum_size = Vector2(WIDE, 378)
+		_picks = kept.get_or_add("picks", (seen["tapes"] as Array).map(func(_t: Dictionary) -> int: return -1))
+		_put_in(int(kept.get("tape", 0)))
+		_noise = 0.0
+		_count()
+
+	func _put_in(i: int) -> void:
+		_tape = i
+		kept["tape"] = i
+		_noise = NOISE_S
+		spots.clear()
+		for k: int in _picks.size():
+			spots.append(Rect2(604, 72 + k * 62.0, 152, 50))
+		var t: Dictionary = seen["tapes"][i]
+		for x: Array in t["things"]:
+			var at: Rect2 = MiniArt.PLACES[t["page"]][x[0]]
+			spots.append(Rect2(SCREEN.position + at.position * SCREEN.size, at.size * SCREEN.size))
+
+	func usable(i: int) -> bool:
+		return not shut and (i < _picks.size() or _noise <= 0.0)
+
+	func press(i: int) -> void:
+		if i < _picks.size():
+			if i != _tape:
+				_put_in(i)
+				Sfx.play_ui(get_tree(), "glitch", -8.0)
+		else:
+			_picks[_tape] = i - _picks.size()
+			Sfx.play_ui(get_tree(), "click", -6.0)
+		_count()
+
+	func _count() -> void:
+		pick = -1 if -1 in _picks else TapeGame.number_of(_picks)
+
+	func _gui_input(ev: InputEvent) -> void:
+		super(ev)
+		if ev is InputEventMouse:
+			_mouse = (ev as InputEventMouse).position
+
+	func _process(delta: float) -> void:
+		_noise = maxf(0.0, _noise - delta)
+		queue_redraw()
+
+	func _draw() -> void:
+		var t: Dictionary = seen["tapes"][_tape]
+		var n := _picks.size()
+		if _noise > 0.0:
+			draw_rect(SCREEN, Color(0.25, 0.25, 0.27))
+			for i: int in 420:
+				draw_rect(Rect2(SCREEN.position + Vector2(randf() * SCREEN.size.x, randf() * SCREEN.size.y), Vector2(randf_range(4, 26), 4)), Color(1, 1, 1, randf_range(0.2, 0.9)))
+		else:
+			MiniArt.room(self, SCREEN, str(t["page"]))
+			for i: int in (t["things"] as Array).size():
+				MiniArt.thing(self, spots[n + i], str(t["things"][i][0]), int(t["things"][i][1]))
+			if level == MiniGame.BRUTAL:  # filmed at night, by torchlight
+				draw_arc(_mouse.clamp(SCREEN.position, SCREEN.end), TORCH + 400.0, 0, TAU, 72, Color(0.02, 0.02, 0.06, 0.93), 800.0)
+			if int(_picks[_tape]) >= 0:
+				RetroScreen.box(Color.TRANSPARENT, Look.GOLD, 6, 12).draw(get_canvas_item(), spots[n + int(_picks[_tape])].grow(4))
+			if _over >= n:
+				RetroScreen.box(Color.TRANSPARENT, Look.LIT, 4, 12).draw(get_canvas_item(), spots[_over].grow(4))
+			draw_string(Fonts.bold(), SCREEN.position + Vector2(16, 34), "PLAY", HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Color(1, 1, 1, 0.85))
+		# the set around it
+		var wood := Color(0.42, 0.27, 0.17)
+		for r: Rect2 in [Rect2(0, 0, WIDE, SCREEN.position.y), Rect2(0, SCREEN.end.y, WIDE, 60), Rect2(0, 0, SCREEN.position.x, 378), Rect2(SCREEN.end.x, 0, 300, 378)]:
+			draw_rect(r, wood)
+		RetroScreen.box(Color.TRANSPARENT, Look.INK, 9, 22).draw(get_canvas_item(), SCREEN.grow(7))
+		RetroScreen.box(Color.TRANSPARENT, Look.INK, 5, 14).draw(get_canvas_item(), Rect2(Vector2.ZERO, size))
+		draw_string(Fonts.bold(), Vector2(596, 52), "TAPES", HORIZONTAL_ALIGNMENT_CENTER, 168, 26, Color.WHITE)
+		for i: int in n:
+			var r := spots[i]
+			Look.slab(Color(0.14, 0.13, 0.15), 3, 5, 0, 0, 3).draw(get_canvas_item(), r)
+			draw_rect(Rect2(r.position + Vector2(9, 9), r.size - Vector2(18, 18)), Look.GOLD if i == _tape else Look.CARD)
+			draw_string(Fonts.bold(), r.position + Vector2(9, 33), ("✓ " if int(_picks[i]) >= 0 else "") + str(seen["tapes"][i]["page"]), HORIZONTAL_ALIGNMENT_CENTER, r.size.x - 18, 20, Look.INK)
+			if i == _over:
+				RetroScreen.box(Color.TRANSPARENT, Look.LIT, 4, 8).draw(get_canvas_item(), r.grow(3))
+		# the recorder
+		Look.slab(Color(0.20, 0.20, 0.22), 4, 8, 0, 0, 3).draw(get_canvas_item(), Rect2(598, 276, 164, 78))
+		draw_rect(Rect2(612, 290, 100, 18), Color(0.05, 0.05, 0.06))
+		draw_circle(Vector2(738, 299), 9, Look.RED if _noise > 0.0 else Look.GREEN)
+		draw_string(Fonts.bold(), Vector2(598, 340), "12:00", HORIZONTAL_ALIGNMENT_CENTER, 164, 26, Color(0.4, 1.0, 0.6) if fmod(Time.get_ticks_msec() / 1000.0, 1.0) < 0.6 else Color(0.1, 0.3, 0.2))

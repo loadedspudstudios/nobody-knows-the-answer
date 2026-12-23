@@ -293,21 +293,19 @@ Sir Quentin Bunn, judge of The Nation's Nicest Bake, has been found face down in
   - The face that fits ✔ → next hop: "It's Pam! You can ring them now."  
 
 - **[J6] Interview: Pam, camera 2** (witness, Witness Statements) → E22 (Signed statement: Pam)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: Who's going to win? ("Marigold. She was always going to win.") / **What could you smell?** ✔ ("Toast. In Pudding Week. Odd, isn't it?") / Did he like the scone? ("He said 'no' with his mouth full.")  
   - Ask: Where's your tape? ("Desmond's got it. He's always got the wrong one.") / **Which oven was it?** ✔ ("Three. It's nobody's. It just sits there.") / Can you see the goat? ("Everybody can see the goat.")  
   - Ask: **When was that?** ✔ ("About ten to five. Then at ten past, screaming. Then pudding.") / Who screamed? ("The goat, first.") / What's on camera 2? ("Buns. Eleven hours of buns.")  
 
 - **[J7] Interview: Desmond, sound man** (witness, Witness Statements) → E31 (Signed statement: Desmond)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: What did the thump sound like? ("Wet. Then flaky.") / **Where were you standing?** ✔ ("In the van, with the tape on.") / Do you like Bruno? ("He's very loud in both ears.")  
   - Ask: **Was that live, or a tape?** ✔ ("Tape. It's always tape. Live is frightening.") / Can you hear me now? ("I could always hear you.") / What's a boom? ("It's a stick with a cat on it.")  
   - Ask: What did he call him? ("'You soggy bottom.' It's strong stuff.") / Did you help? ("I turned it down a bit.") / **What does the label say?** ✔ ("It says 'Past...' oh. It says 'Pastry Week'.")  
 
 - **[J8] Scene visit: table, oven, bins** (scene, Scene Photos) → E23 (Close-up: the crew's pudding)  
-  - The trifle table **A bun in a doorway** ✔ ("Holding the freezer open. Iced. Pink.") / A trifle, with a face in it ("You can see the moustache. It's perfect.") / Eleven spoons ("Waiting. Shame on them.")  
-  - The benches A mixing bowl ("It's been licked. By a professional.") / **A cardboard Marigold** ✔ ("Life size. It normally lives in the car park.") / A row of buns ("All iced. By yesterday, going by the crust.")  
-  - The crew table A tea urn ("Full. Nobody ever came for it.") / A headset ("Sticky.") / **One slice of pudding** ✔ ("With a dent in it. You put your spoon down.")  
+  - Search the scene (mini game) finds The trifle table: A bun in a doorway ("Holding the freezer open. Iced. Pink."); The benches: A cardboard Marigold ("Life size. It normally lives in the car park."); The crew table: One slice of pudding ("With a dent in it. You put your spoon down.")  
 
 - **[J9] What's missing from the freezer?** (identify, Scene Photos) → E42 (ID report: Monday's shopping)  
   - Monday's kitchen list has three clues. A frozen turkey ("It's still in there. It's fine.") / **A baguette** ✔ ("One, on Monday. None, by Thursday.") / A wizard's staff ("That's a different show.")  

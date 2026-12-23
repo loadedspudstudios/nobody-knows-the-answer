@@ -291,21 +291,19 @@ Millbrook Zoo had twelve penguins at lunchtime. It now has eleven penguins and a
   - The face that fits ✔ → next hop: "It's Tam! You can ring them now."  
 
 - **[J6] Interview: Tam, gift shop** (witness, Witness Statements) → E21 (Signed statement: Tam, gift shop)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: What sells best? ("Snow globes. They're all upside down.") / Is it always busy? ("There's a wasp. We're close.") / **Who was the raincoat for?** ✔ ("A child. He couldn't say how old.")  
   - Ask: **Did he pay with a card?** ✔ ("Coins. All sticky. All smelling of vanilla.") / Do you like your job? ("I get a discount on keyrings.") / Have you been bitten? ("By Sir Waddles? Everybody has.")  
   - Ask: Do you sell many raincoats? ("Only when it rains. It didn't.") / **What did the man look like?** ✔ ("Hm. He had something in his beard...") / Do you sell penguins? ("Plush. They've stopped being funny today.")  
 
 - **[J7] Interview: Mr. Boggs, bench by the gate** (witness, Witness Statements) → E30 (Signed statement: Mr. Boggs)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: **How long did you see it for?** ✔ ("A second or two. She walks fast.") / Have you seen the penguins? ("They're shorter than on television.") / What's in your bag? ("Another bag.")  
   - Ask: Which animal is best? ("The one with the good sign.") / **Did it move at all?** ✔ ("Not a muscle. Very calm, for a penguin.") / Do you come here often? ("I'm not allowed near the goats.")  
   - Ask: What colour was the penguin? ("Penguin colour.") / **Did the penguin have a zip?** ✔ ("A zip? Well. Yes, now you...") / Did it make a noise? ("It jingled.")  
 
 - **[J8] Scene visit: Millbrook Zoo** (scene, Scene Photos) → E22 (Close-up: the main gate)  
-  - Penguin pool The feeding rock ("Eleven penguins, all looking at you.") / The slide ("It's for the penguins. It really is.") / **The side gate** ✔ ("On the latch. There's vanilla on it.")  
-  - Gift shop **The coat rack** ✔ ("One gap. The smallest size.") / The postcards ("A wet patch behind the stand. Knee high.") / The snow globes ("It's snowing on a camel.")  
-  - Main gate The turnstile ("Somebody's scarf. Still turning.") / The balloon seller ("One balloon is a penguin. Only a balloon.") / **The short child** ✔ ("Is that a beak?")  
+  - Search the scene (mini game) finds Penguin pool: The side gate ("On the latch. There's vanilla on it."); Gift shop: The coat rack ("One gap. The smallest size."); Main gate: The short child ("Is that a beak?")  
 
 - **[J9] Who was the short child?** (identify, Scene Photos) → E41 (ID report: the short child)  
   - The gate measured them on the way out. A garden gnome ("He's from the gift shop. He's not leaving.") / A boy with a kite ("He's a boy. He showed us his kite.") / **Sir Waddles** ✔ ("Oh no. Oh, he looks so smart.")  
