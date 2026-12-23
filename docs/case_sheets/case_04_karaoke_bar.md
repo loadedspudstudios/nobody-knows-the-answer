@@ -81,7 +81,7 @@ Dean 'The Voice' Castellano, six-time karaoke champion of The Mic Drop, collapse
   - Are the fish tacos insured? (locks 20s): "No company would take them."  
 
 
-## Forensic Analyst (private)
+## Forensics Specialist (private)
 
 **Print Compare**
 
@@ -92,6 +92,9 @@ Dean 'The Voice' Castellano, six-time karaoke champion of The Mic Drop, collapse
 - **[E17] Clean lift: tea station spoon** · *hidden until unlocked by D5#2, D20#2*  
   A clean print on the honey spoon, the one spoon nobody washed. Compare against the 3 suspect print cards.
   *Print Compare answer (shown to Forensic only after they pick): matches Rhonda Fiske.*
+- **[E38] Print on the hallway mug** · *hidden until unlocked by J1*  
+  A mug hidden behind the radiator in the hallway. It's salt water, for gargling, and nothing else. Whoever practised in that hallway wasn't at the tea station.
+  *Print Compare answer (shown to Forensic only after they pick): matches Kyle Brennan.*
 
 **Evidence Exam**
 
@@ -113,6 +116,8 @@ Dean 'The Voice' Castellano, six-time karaoke champion of The Mic Drop, collapse
   The spoon carries freshly cut oleander and one red wool fibre stuck in the honey. The leaf edges match cut stems on a potted plant, not anything stocked behind the bar.
 - **[E37] Smudged lift: tea station spoon** · *hidden until unlocked by D5#1*  
   There's a finger in there somewhere, under a teaspoon of honey. The card is stuck to the brush, and the brush is stuck to the lab.
+- **[E39] Lab: hair in the honey lid** · *hidden until unlocked by J2*  
+  One curly red hair, stuck under the lid of the honey jar. It's Rhonda Fiske's. She says she never goes behind the bar.
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
@@ -146,27 +151,37 @@ Dean 'The Voice' Castellano, six-time karaoke champion of The Mic Drop, collapse
   - Warm the honey off ✔ → E17 after 30s: "It slid right off. A clean print is on its way."  
   - Lick it (locks 20s): "No. The lab keeps a list of people who ask that."  
 
+- **[J1] Hallway mug: "Sing Loud, Drink Tea"** (exam, exam table in the Forensics Lab) → E38 (Print on the hallway mug)  
+  - Turn the mug. Shine the lamp. Click the print. Smear A ("Salt water. For a sore throat.") / Smear B ("Bedazzle glue.") / **Fingerprint** ✔ ("Ridges! That's a fingerprint.")  
+  - Photograph it dead centre (a sloppy shot is INCONCLUSIVE; take another)  
+  - Whose print is it? Rhonda Fiske ("Look at the middle. It turns the wrong way.") / **Kyle Brennan** ✔ ("Ridge for ridge. It's a match.") / Mei Lin ("Not even close. Different hand.")  
+
+- **[J2] Hair in the honey lid** (compare, Lab Request) → E39 (Lab: hair in the honey lid)  
+  - Whose hair is stuck in the honey? Kyle's frosted tips ("Too blond, and far too much gel.") / Mandy the mannequin ("That's plastic. Mandy is innocent.") / **Rhonda's curls** ✔ ("Same curl, same red. It's real.")  
+
 
 ## Intelligence Analyst (private)
 
-**Phone and Email Logs**
+**Comms**
 
 - **[E06] Text: Mei to Dean** · 21:31  
   21:31 Mei: 'We are DONE talking about this. Give me my blender back.'
 
-**Bank and Purchase Records**
+**Records**
 
 - **[E07] Insurance policy and bar finances**  
   The Mic Drop LLC: $90,000 overdue to suppliers. Key Person Life policy purchased 3 weeks ago. Insured: Dean Castellano. Beneficiary: The Mic Drop LLC. Payout: $500,000.
-  *Leads once packed: find out who gets the payout (D9)*
+  *Leads once packed: find out who gets the payout (J3)*
 - **[E16] Warrant: Key Person policy application** · *hidden until unlocked by D4#2*  
   Applicant: Rhonda Fiske for The Mic Drop LLC. Question 12: 'Does the insured have any health risks?' Answer: 'Not yet.'
-- **[E21] Rhonda's notebook (from the office safe)** · *hidden until unlocked by D10#1*  
+- **[E21] Rhonda's notebook (from the office safe)** · *hidden until unlocked by J3*  
   'Payout $500k. Pay suppliers $90k. Retire to Florida $410k.' A palm tree is doodled next to it. Then a second palm tree.
 - **[E28] Locker: Steadfast Mutual envelope** · *hidden until unlocked by cctv locker*  
   Bagged in the CCTV evidence locker (lost and found): an envelope from Steadfast Mutual to Rhonda Fiske. 'Your Key Person policy on Dean is now active. Payout: $500,000. Premium: $410/month.' Opened, then taped shut again.
+- **[E41] Kyle's duet request** · *hidden until unlocked by J5*  
+  Karaoke entry form, handed in tonight. Singer: Kyle Brennan. Partner: Dean Castellano. Song: 'something for two'. Date: next Friday. You don't book a duet with a man you're about to poison.
 
-**Camera and Keycard Logs**
+**Surveillance**
 
 - **[E04] Bar camera log** · 21:58  
   21:58 figure in a red cardigan enters behind the bar from the staff door, stands at the tea station 40 seconds, exits. Face not visible.  
@@ -184,34 +199,41 @@ Dean 'The Voice' Castellano, six-time karaoke champion of The Mic Drop, collapse
   Staff door sensor: opened from the office side at 21:57, shut again at 21:59.  
   Bar camera: red cardigan at the tea station at 21:58.  
   That office has one key.
+- **[E40] Still: the DJ booth** · 22:05 · *hidden until unlocked by J4*  
+  A frame from the DJ booth at 22:05. Kyle Brennan is changing Dean's song and giggling. It's mean, but it isn't murder, and he's nowhere near the tea.
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D8] Cross-reference two logs** (crossref, Camera and Keycard Logs)  
+- **[D8] Cross-reference two logs** (crossref, Surveillance)  
   _Pick a pair of entries. If they line up, the station prints a MATCH card for the board._  
   - Camera 21:58 tea station + camera 22:16 mugs ✔ → E20: "MATCH! Printing a timeline card."  
   - Karaoke log 22:05 + camera 21:58 (locks 15s): "Kyle edited the queue at 22:05. Rude, but songs aren't poison. Mostly."  
   - Mei's text 21:31 + bar finances: "No match. A blender isn't worth $500,000."  
-- **[D9] Follow the money: the insurance payout (hop 1)** (money, Bank and Purchase Records)  
-  _$500,000 is waiting for someone. Who?_  
-  - Who are the suppliers? (locks 15s): "Discount Mic Covers Inc. is owed $12,000. That's a lot of mic covers."  
-  - Who gets the payout? ✔ → next hop: "The Mic Drop LLC. Sole owner: Rhonda Fiske. Keep going."  
-  - What was Dean's bar tab?: "$0. Dean drank free. Dean was 'family'."  
-- **[D10] Follow the money: The Mic Drop LLC (hop 2)** (money, Bank and Purchase Records) · opens after D9 is solved  
-  _The LLC's records point to three places._  
-  - The office safe ✔ → E21: "There's a notebook in the safe. With plans."  
-  - The tip jar (locks 10s): "$14 and a guitar pick."  
-  - The jukebox: "It only accepts quarters from 1987."  
-- **[D11] Phone trace: numbers from the logs** (phone, Phone and Email Logs)  
+- **[D11] Phone trace: numbers from the logs** (phone, Comms)  
   _Dial a number. You can call each one._  
   - Green Thumb Nursery: ""A lady in a red cardigan asked us last month which houseplants are 'the most dangerous, hypothetically'. Thought you should know.""  
   - Mei's sister: ""I'm calling about the blender? She just wants it back. It's a really good blender.""  
   - Kyle's voice coach: ""Kyle? He's been practicing 'My Heart Will Go On' for five years. He's not ready. He'll never be ready.""  
-- **[D17] Cross-reference: the staff door** (crossref, Camera and Keycard Logs) · opens when Lead Investigator pins E01  
+- **[D17] Cross-reference: the staff door** (crossref, Surveillance) · opens when Lead Investigator pins E01  
   _The staff door has a sensor. Which entry goes with it?_  
   - Staff door 21:57 + Kyle's login 22:05 (locks 15s): "No match. Kyle came from the bathrooms, singing."  
   - Staff door 21:57 + Mei's text 21:31 (locks 15s): "No match. The text is about a blender."  
   - Staff door 21:57 + red cardigan 21:58 ✔ → E34: "MATCH! Printing a timeline card."  
+
+- **[J3] Who gets the $500,000?** (finance, Records) → E21 (Rhonda's notebook (from the office safe))  
+  - The insurance is about to pay out. To whom? Discount Mic Covers ("They're owed for a lot of mic covers.") / **The Mic Drop LLC** ✔ ("The bar gets everything. Look inside.") / Dean's bar tab ("Dean drank free. Dean was 'family'.")  
+  - Which entry looks odd? **Office safe: notebook** ✔ ("It has plans in it. And palm trees.") / The tip jar ("And a guitar pick.") / The jukebox ("It only takes coins from 1987.")  
+  - Who owns The Mic Drop LLC? **Rhonda Fiske** ✔ ("Sole owner. Nobody else signs.") / Mei Lin ("She owns a blender. She'd like it back.") / Kyle Brennan ("He owns eleven jackets.")  
+
+- **[J4] Who changed Dean's song?** (cctv, Surveillance) → E40 (Still: the DJ booth)  
+  - Where do we look? Pizza place ("Sal is counting coins.") / **The Mic Drop** ✔ ("That's the one.") / Bus station ("Nobody. It's a karaoke night.")  
+  - Which camera? **DJ booth** ✔ ("That's the one.") / Kitchen ("A blender, sitting alone.") / Ice machine ("It's making ice.")  
+  - Tape 22:00-22:15, DJ booth: capture between 22:04 and 22:07  
+  - Who is it? Rhonda Fiske ("No. Look at the clothes.") / **Kyle Brennan** ✔ ("That's them. Print it.") / Mei Lin ("No. Look at the clothes.")  
+
+- **[J5] What did Kyle ask for?** (search, Records) → E41 (Kyle's duet request)  
+  - Whose file? Rhonda Fiske ("It just says 'BOSS'.") / **Kyle Brennan** ✔ ("Eleven entry forms. All with glitter.") / Mei Lin ("Two forms. Both are about a blender.")  
+  - Which form is new? 'Best Jacket' entry ("He won. He was the only one.") / 'Louder mic' request ("Refused. Six times.") / **Duet request** ✔ ("Handed in tonight.")  
 
 
 ## Field Investigator (private)
@@ -270,7 +292,7 @@ Dean 'The Voice' Castellano, six-time karaoke champion of The Mic Drop, collapse
   - What key was the duet in? (locks 20s): "The key of LOVE, darling."  
   - Were your eyes open while you sang? ✔ → E31: "Darling, nobody's eyes are open for a key change..."  
   - Did Dean sing tonight? (locks 20s): "He was about to. Poor lamb."  
-- **[D18] Re-interview: Gary, about the honey** (reinterview, Witness Statements) · opens when Forensic Analyst pins E08  
+- **[D18] Re-interview: Gary, about the honey** (reinterview, Witness Statements) · opens when Forensics Specialist pins E08  
   _Gary is guarding his fries._  
   - Whose honey jar is that? ✔ → E35: "Oh, you don't touch THAT jar..."  
   - Do you take honey? (locks 20s): "In beer? Once. Never again."  
@@ -343,6 +365,7 @@ The bar was $90,000 in debt. Three weeks ago Rhonda bought a $500,000 'key perso
 | E01 ↔ E04 | lie | Rhonda says she never went behind the bar; the camera shows a red cardigan at the tea station (needs DJ Lance's statement to tie the cardigan to Rhonda). |
 | E02 ↔ E05 | red_herring | Kyle says he was in the bathroom; he was at the DJ booth sabotaging Dean's song choice. |
 | E03 ↔ E06 | red_herring | Mei says they hadn't talked in months; they argued about a blender that night. |
+| E02 ↔ E40 | red_herring | Kyle says he was in the bathroom. He was at the DJ booth, being petty. |
 
 **Same Event, Two Views (host only; strung together they flag ?!)**
 
@@ -363,22 +386,22 @@ The bar was $90,000 in debt. Three weeks ago Rhonda bought a $500,000 'key perso
 **Key links (score bonus)**
 
 - **WHO:** E01 (Statement: Rhonda Fiske, Lead Investigator) —contradicts→ E04 (Bar camera log, Intelligence Analyst)
-- **HOW:** E10 (Lab: honey jar contents, Forensic Analyst) —supports→ E12 (Witness: DJ Lance, Field Investigator)
+- **HOW:** E10 (Lab: honey jar contents, Forensics Specialist) —supports→ E12 (Witness: DJ Lance, Field Investigator)
 - **WHY:** E07 (Insurance policy and bar finances, Intelligence Analyst) —linked→ E13 (Scene photo: owner's office, Field Investigator)
 
 **Designed handoffs (information that only makes sense when two roles talk)**
 
 - Field Investigator → Lead Investigator: The sticky note in the office photo names an Archive box; Rhonda's staff file lands with the Lead.
 - Field Investigator → Intelligence Analyst: The camera only shows a red cardigan; Field knows whose it is.
-- Forensic Analyst → Field Investigator: Oleander in the honey ties to the snipped plant in Rhonda's office.
+- Forensics Specialist → Field Investigator: Oleander in the honey ties to the snipped plant in Rhonda's office.
 - Intelligence Analyst → Lead Investigator: The insurance policy gives the owner a motive nobody would guess.
 - Field Investigator → Intelligence Analyst: The CCTV evidence locker code is on Field's 'Scene photo: owner's office'; Intel can't open the locker without it.
 
 **Evidence chains** (pinning the first item opens the task; the other department sees only the kind of task until then)
 
-- Field Investigator pins E12 (Witness: DJ Lance) → Forensic Analyst gets D16 (Time of death: when was the poison swallowed?) → E33 · weapon, waiting card: "The time of death"
+- Field Investigator pins E12 (Witness: DJ Lance) → Forensics Specialist gets D16 (Time of death: when was the poison swallowed?) → E33 · weapon, waiting card: "The time of death"
 - Lead Investigator pins E01 (Statement: Rhonda Fiske) → Intelligence Analyst gets D17 (Cross-reference: the staff door) → E34 · alibi, waiting card: "Two records to compare"
-- Forensic Analyst pins E08 (Prints on the honey jar) → Field Investigator gets D18 (Re-interview: Gary, about the honey) → E35 · weapon, waiting card: "One more witness question"
+- Forensics Specialist pins E08 (Prints on the honey jar) → Field Investigator gets D18 (Re-interview: Gary, about the honey) → E35 · weapon, waiting card: "One more witness question"
 - Intelligence Analyst pins E07 (Insurance policy and bar finances) → Lead Investigator gets D19 (Interview: Rhonda Fiske, about the policy) → E36 · motive, waiting card: "One more question for a suspect"
 
 **Every replay is dealt again** (P20-03): locker code, Archive box, CCTV decoys, suspect order and minigame options, plus:

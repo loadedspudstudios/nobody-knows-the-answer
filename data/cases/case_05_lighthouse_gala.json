@@ -42,7 +42,7 @@
     { "id": "E04", "role": "intel", "tool": "access_logs", "kind": "log", "title": "Lighthouse door log", "pin": {"piece": "slip", "big": "DIRECTOR KEY", "fact": "in 21:41, out 21:52"}, "timestamp": "21:41", "body": "21:28 guest pass F-12 IN\n21:33 guest pass F-12 OUT\n21:41 DIRECTOR MASTER KEY IN\n21:52 DIRECTOR MASTER KEY OUT" },
     { "id": "E05", "role": "intel", "tool": "comms_logs", "kind": "log", "title": "Director's office phone log", "pin": {"piece": "slip", "big": "NO CALLS", "fact": "office, 20:45 to 22:30"}, "body": "No incoming or outgoing calls between 20:45 and 22:30." },
     { "id": "E06", "role": "intel", "tool": "comms_logs", "kind": "email", "title": "Email: Shaw to Okafor (3 days ago)", "pin": {"piece": "slip", "big": "IT'S A REPLICA", "fact": "Shaw warned Okafor"}, "body": "Nadia, the Captain's Compass is a replica. The maker's mark is wrong. We need to talk before I say anything at the gala. - Edmund" },
-    { "id": "E07", "role": "intel", "tool": "money_records", "kind": "record", "title": "Financial records (subpoenaed)", "pin": {"piece": "news", "big": "$220,000 \"ADVICE\"", "fact": "Meridian paid N. Okafor"}, "body": "N. Okafor: $220,000 received from 'Meridian Antiquities, Geneva' last year, memo 'consulting'. V. Shaw: beneficiary of $1M life policy on E. Shaw, purchased 2011.", "leads_from": [{"dig": "D9", "text": "find out where the money went"}] },
+    { "id": "E07", "role": "intel", "tool": "money_records", "kind": "record", "title": "Financial records (subpoenaed)", "pin": {"piece": "news", "big": "$220,000 \"ADVICE\"", "fact": "Meridian paid N. Okafor"}, "body": "N. Okafor: $220,000 received from 'Meridian Antiquities, Geneva' last year, memo 'consulting'. V. Shaw: beneficiary of $1M life policy on E. Shaw, purchased 2011.", "leads_from": [{"job": "J3", "text": "find out where the money went"}] },
     { "id": "E08", "role": "intel", "tool": "access_logs", "kind": "log", "title": "Museum office printer log", "pin": {"piece": "slip", "big": "NOTE_FINAL", "fact": "printed 20:55, NOKAFOR"}, "timestamp": "20:55", "body": "20:55 'note_final.docx', 1 page, user NOKAFOR, printer: Director's Office.", "leads_from": [{"dig": "D8", "text": "line up two of the logs"}] },
     { "id": "E09", "role": "forensic", "tool": "print_compare", "kind": "print", "model": "PROP_EvTelescope", "title": "Prints on the brass telescope", "pin": {"piece": "print", "big": "TELESCOPE CAP", "fact": "wiped, one left. Whose?"}, "matches": "S3", "body": "The telescope from the lighthouse display case. Handle was wiped, but a print remains under the end cap. Compare against the 3 suspect print cards.", "leads_from": [{"dig": "D5", "text": "dust the lighthouse railing too"}] },
     { "id": "E10", "role": "forensic", "tool": "evidence_exam", "kind": "photo", "model": "PROP_EvMannequin", "title": "Autopsy photo: head wound", "pin": {"piece": "bag", "big": "ROUND WOUND", "fact": "4 cm. Not a stair", "prop": "PROP_EvMannequin"}, "body": "A circular wound, 4 cm across, on the back of the head. Other injuries match a fall. A stair edge does not make a circle.", "leads_from": [{"dig": "D6", "text": "look closer at the wound"}] },
@@ -74,13 +74,18 @@
     { "id": "E36", "role": "intel", "tool": "access_logs", "kind": "match", "title": "MATCH: the key register", "pin": {"piece": "slip", "big": "ONE MASTER KEY", "fact": "signed out: N. Okafor"}, "hidden": true, "body": "Master keys ever cut: one. Signed out to N. Okafor, return date 'never'.\nIt opens the staff room, the lighthouse door and every display case.\nIt was used at 21:41.", "timestamp": "21:41" },
     { "id": "E37", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness follow-up: Omar, about the note", "pin": {"piece": "quote", "big": "NOTE WAS STILL WARM", "fact": "from the staff corridor"}, "hidden": true, "body": "It turned up on my tray at nine. Still warm, like toast. It came from the staff corridor end, not from the guests. I delivered it with a shrimp on top, for class.", "timestamp": "21:00" },
     { "id": "E38", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Nadia Okafor, about the consulting", "pin": {"piece": "quote", "big": "I ADVISED ON A BOX", "fact": "small, round, padded"}, "hidden": true, "body": "I consulted. On packaging. It was one box. Small, round, very well padded. Compass-sized. I mean small-sized. It was mostly a box about boxes." },
-    { "id": "E39", "role": "forensic", "tool": "lab_request", "kind": "record", "inconclusive": true, "title": "Smudged lift: lighthouse railing", "pin": {"piece": "print", "big": "INCONCLUSIVE", "fact": "sea air got there first"}, "hidden": true, "body": "Something that was once a print, under a crust of salt. It might be a finger. It might be the sea." }
+    { "id": "E39", "role": "forensic", "tool": "lab_request", "kind": "record", "inconclusive": true, "title": "Smudged lift: lighthouse railing", "pin": {"piece": "print", "big": "INCONCLUSIVE", "fact": "sea air got there first"}, "hidden": true, "body": "Something that was once a print, under a crust of salt. It might be a finger. It might be the sea." },
+    { "id": "E40", "role": "forensic", "tool": "print_compare", "kind": "print", "model": "PROP_EvMug", "title": "Print on the cocoa mug", "pin": { "piece": "print", "big": "COCOA MUG", "fact": "on the lighthouse landing" }, "hidden": true, "body": "A cocoa mug from the lighthouse landing. The cocoa was cold and had a skin on it, so it was up there well before 21:40.", "matches": "S1", "confidence": 93 },
+    { "id": "E41", "role": "forensic", "tool": "lab_request", "kind": "record", "model": "PROP_EvSample", "title": "Lab: the spot on the telescope", "pin": { "piece": "bag", "big": "SHAW'S BLOOD", "fact": "on the brass telescope", "prop": "PROP_EvSample" }, "hidden": true, "body": "The red spot under the telescope's rim is Edmund Shaw's blood. It isn't cocktail sauce. The stairs didn't do this." },
+    { "id": "E42", "role": "intel", "tool": "access_logs", "kind": "photo", "title": "Still: the staff corridor", "pin": { "piece": "photo", "big": "NADIA, 21:53", "fact": "her lanyard is gone", "prop": "PROP_CRTMonitor" }, "hidden": true, "body": "A frame from the staff corridor at 21:53. Nadia Okafor is walking away from the lighthouse door, fast. She has her clipboard, but her lanyard is missing.", "timestamp": "21:53" },
+    { "id": "E43", "role": "intel", "tool": "comms_logs", "kind": "text", "type": "message", "title": "Texts: Nadia and the waxworks", "pin": { "piece": "slip", "big": "\"PUT WAX ME HERE\"", "fact": "in the gallery, at 21:38" }, "hidden": true, "body": "Nadia: 'Put wax me by the Compass at 21:38 exactly. Face the door. If anybody asks, that's me.' Waxworks Direct: 'That's what we do.'" }
   ],
   "contradictions": [
     { "a": "E01", "b": "E05", "kind": "lie", "note": "Nadia says she was on a long call; her phone log shows no calls." },
     { "a": "E01", "b": "E04", "kind": "lie", "note": "Nadia says she never went near the lighthouse; her master key opened it at 21:41." },
     { "a": "E02", "b": "E04", "kind": "red_herring", "note": "Felix lied: he did go up, at 21:28, because of the note. He left at 21:33, before the time of death." },
-    { "a": "E11", "b": "E08", "kind": "forgery", "note": "The 'F.M.' note was printed in the director's office at 20:55." }
+    { "a": "E11", "b": "E08", "kind": "forgery", "note": "The 'F.M.' note was printed in the director's office at 20:55." },
+    { "a": "E01", "b": "E42", "kind": "lie", "note": "Nadia says she was on the phone in her office. At 21:53 she's walking away from the lighthouse." }
   ],
   "key_links": [
     { "a": "E01", "b": "E04", "type": "contradicts", "answers": "who" },
@@ -148,18 +153,6 @@
         { "label": "Printer log 20:55 + master key 21:41", "reply": "MATCH! Printing a timeline card.", "unlocks": "E22", "print": true },
         { "label": "Director phone log + Vivian's policy", "reply": "No match. That policy is from 2011." }
       ] },
-    { "id": "D9", "role": "intel", "tool": "money_records", "action": "money", "title": "Follow the money: $220,000 from Geneva (hop 1)", "prompt": "Meridian Antiquities paid N. Okafor $220,000. Where did it go?",
-      "options": [
-        { "label": "Where did it go?", "reply": "Into her personal account, then out to 'Okafor Villa Renovations'. Keep going.", "next": true },
-        { "label": "What was it for?", "reply": "Memo: 'consulting'. Consulting on what, it doesn't say.", "retry_s": 15 },
-        { "label": "Was it taxed?", "reply": "No. Bold." }
-      ] },
-    { "id": "D10", "role": "intel", "tool": "money_records", "action": "money", "title": "Follow the money: Okafor Villa Renovations (hop 2)", "prompt": "The renovation company sent three documents.", "requires": "D9",
-      "options": [
-        { "label": "Building permit", "reply": "Lake Como. Approved. Very scenic.", "retry_s": 10 },
-        { "label": "Final invoice", "reply": "An invoice. With a very specific pool design.", "unlocks": "E23" },
-        { "label": "Customer review", "reply": "'Five stars. The pool is a work of art. Unlike some things in my museum.'" }
-      ] },
     { "id": "D11", "role": "intel", "tool": "comms_logs", "action": "phone", "title": "Phone trace: numbers from the logs", "prompt": "Dial a number. You can call each one.", "repeat": true,
       "options": [
         { "label": "Meridian Antiquities, Geneva", "reply": "\"Returning Ms. Okafor's call about acquiring a second item from the collection. Is she available? No? We'll call back.\"" },
@@ -220,6 +213,75 @@
         { "label": "Blow the salt away", "reply": "Off it goes. A clean print is on its way.", "unlocks": "E19", "delay_s": 30 },
         { "label": "Compare it with a seagull", "reply": "The seagull has an alibi. It was over there.", "retry_s": 20 }
       ] }
+  ],
+  "jobs": [
+    { "id": "J1", "kind": "exam", "role": "forensic", "tool": "evidence_exam", "model": "PROP_EvMug", "title": "Landing mug: \"I love footnotes\"", "unlocks": "E40", "steps": [
+      { "type": "uv", "prompt": "Turn the mug. Shine the lamp. Click the print.", "answer": 0, "options": [
+        { "label": "Fingerprint", "at": [-0.086, 0.07, 0.0], "reply": "Ridges! That's a fingerprint." },
+        { "label": "Smear A", "at": [0.082, 0.07, 0.0], "reply": "Cocoa, with a footnote." },
+        { "label": "Smear B", "at": [-0.028, 0.045, 0.058], "reply": "Pipe tobacco. Never lit." }
+      ] },
+      { "type": "photo", "prompt": "Put the print in the middle, then click." },
+      { "type": "compare", "test": "print", "prompt": "Whose print is it?", "answer": 0, "options": [
+        { "label": "Dr. Felix Moreau", "look": [0, 0, 1, 0], "reply": "Ridge for ridge. It's a match.", "who": "S1" },
+        { "label": "Vivian Shaw", "look": [1, -12, 0, 0], "reply": "The ridges don't meet.", "who": "S2" },
+        { "label": "Nadia Okafor", "look": [2, 10, 1, 0], "reply": "Not even close. Different hand.", "who": "S3" }
+      ] }
+    ] },
+    { "id": "J2", "kind": "compare", "role": "forensic", "tool": "lab_request", "title": "The red spot on the telescope", "unlocks": "E41", "steps": [
+      { "type": "compare", "test": "blood", "prompt": "Whose is it? A clump looks speckled.", "answer": 1, "options": [
+        { "label": "Felix Moreau", "look": [0, 1, 1], "reply": "Wrong wells. Felix keeps his blood inside." },
+        { "label": "Edmund Shaw", "look": [1, 0, 1], "reply": "All three wells agree. It's the professor's." },
+        { "label": "Cocktail sauce", "look": [0, 0, 0], "reply": "It's not sauce. The lab checked with a shrimp." }
+      ] }
+    ] },
+    { "id": "J3", "kind": "finance", "role": "intel", "tool": "money_records", "title": "Where did $220,000 go?", "unlocks": "E23", "steps": [
+      { "type": "pick", "head": "ACCOUNT", "prompt": "Geneva paid N. Okafor. Follow which line?", "answer": 0, "options": [
+        { "label": "Personal account", "sub": "$220,000", "reply": "It came in, and went straight out." },
+        { "label": "Memo: 'consulting'", "sub": "1 word", "reply": "Consulting on what, it doesn't say." },
+        { "label": "Tax", "sub": "$0", "reply": "No. Bold." }
+      ] },
+      { "type": "pick", "head": "TRANSACTION", "prompt": "Which payment looks odd?", "answer": 1, "options": [
+        { "label": "Building permit", "sub": "- $900", "reply": "Lake Como. Approved. Very scenic." },
+        { "label": "Villa renovations", "sub": "- $210,000", "reply": "The pool has a pattern. It's compasses." },
+        { "label": "Five-star review", "sub": "$0", "reply": "'The pool is a work of art.'" }
+      ] },
+      { "type": "pick", "head": "OWNER", "prompt": "Who owns the villa?", "answer": 2, "options": [
+        { "label": "The museum", "icon": "mugshot", "reply": "It owns a boat. In a bottle." },
+        { "label": "Vivian Shaw", "icon": "mugshot", "reply": "She owns dance shoes. Forty pairs." },
+        { "label": "Nadia Okafor", "icon": "mugshot", "reply": "Bought last year. Paid in full." }
+      ] }
+    ] },
+    { "id": "J4", "kind": "cctv", "role": "intel", "tool": "access_logs", "title": "Who came back from the stairs?", "unlocks": "E42", "steps": [
+      { "type": "pick", "head": "BUILDING", "prompt": "Where do we look?", "answer": 0, "options": [
+        { "label": "Harbor Museum", "icon": "map", "reply": "That's the one." },
+        { "label": "Fish market", "icon": "map", "reply": "Fish. No suspects." },
+        { "label": "Ferry dock", "icon": "map", "reply": "A gull with a sandwich." }
+      ] },
+      { "type": "pick", "head": "CAMERA", "prompt": "Which camera?", "answer": 1, "options": [
+        { "label": "Coat check", "icon": "photo", "reply": "Coats, behaving." },
+        { "label": "Staff corridor", "icon": "photo", "reply": "That's the one." },
+        { "label": "Gift shop", "icon": "photo", "reply": "It's all tiny lighthouses." }
+      ] },
+      { "type": "still", "head": "TAPE", "prompt": "Scrub the tape. Capture somebody.", "window": ["21:45", "22:00"], "moment": ["21:52", "21:55"], "miss": "A corridor. It's very clean.", "feed": { "cam": "CAM 07", "place": "Staff corridor", "scene": "hall", "tracks": [{ "who": "S3", "look": "blazer, clipboard, no lanyard", "from": "21:52", "to": "21:55", "path": [[0.85, 0.85], [0.3, 0.5]] }, { "who": "S2", "from": "21:46", "to": "21:49", "path": [[0.2, 0.8], [0.5, 0.85]] }] } },
+      { "type": "who", "head": "NAME", "prompt": "Who is it?", "answer": 2, "options": [
+        { "label": "Dr. Felix Moreau", "icon": "mugshot", "reply": "No. Look at the clothes." },
+        { "label": "Vivian Shaw", "icon": "mugshot", "reply": "No. Look at the clothes." },
+        { "label": "Nadia Okafor", "icon": "mugshot", "reply": "That's them. Print it." }
+      ] }
+    ] },
+    { "id": "J5", "kind": "search", "role": "intel", "tool": "comms_logs", "title": "Who did Nadia text?", "unlocks": "E43", "steps": [
+      { "type": "pick", "head": "TEXTS", "prompt": "Which chat?", "answer": 2, "options": [
+        { "label": "Donors (group)", "icon": "text", "reply": "Nobody has donated." },
+        { "label": "Shrimp guy", "icon": "text", "reply": "'How many shrimp is too many?'" },
+        { "label": "Waxworks Direct", "icon": "text", "reply": "Very busy tonight." }
+      ] },
+      { "type": "pick", "head": "MESSAGE", "prompt": "Which text matters?", "answer": 0, "options": [
+        { "label": "'by the Compass, 21:38'", "icon": "text", "reply": "A very exact time for a wax figure." },
+        { "label": "'make me taller'", "icon": "text", "reply": "They did." },
+        { "label": "'does it melt?'", "icon": "text", "reply": "Only near candles." }
+      ] }
+    ] }
   ],
   "chains": [
     { "id": "C1", "kind": "reconstruct", "from": {"role": "field", "item": "E14"}, "to": {"role": "forensic", "dig": "D16"}, "ask": "The time of death", "result": "E35" },

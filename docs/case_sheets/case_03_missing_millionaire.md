@@ -72,14 +72,14 @@ Eccentric shipping millionaire Reginald Vanderhoff vanished from his own 70th bi
   - The cellar inventory: "Granted. Three bottles missing. Intel already suspects the butler. Not this case."  
   - The catering company's van log: "Granted. The van never moved. 'It was full of shrimp.'"  
   - Gull Island Marina Cafe Wi-Fi log ✔ → E17 after 30s: "Warrant granted. The Wi-Fi log reaches Intel in about 30 seconds."  
-- **[D19] Interview: Percy Vanderhoff, about his shoes** (interview, Suspect Files) · opens when Forensic Analyst pins E10  
+- **[D19] Interview: Percy Vanderhoff, about his shoes** (interview, Suspect Files) · opens when Forensics Specialist pins E10  
   _Percy has put his feet behind a plant._  
   - When did you last wear these? ✔ → E37: "Tonight. For dancing. Only dancing..."  
   - Can I try them on? (locks 20s): "They're a forty-three. And damp."  
   - Who wears boat shoes to a party? (locks 20s): "Somebody with a boat. I mean a boat personality."  
 
 
-## Forensic Analyst (private)
+## Forensics Specialist (private)
 
 **Print Compare**
 
@@ -88,6 +88,9 @@ Eccentric shipping millionaire Reginald Vanderhoff vanished from his own 70th bi
   *Print Compare answer (shown to Forensic only after they pick): matches Percy Vanderhoff.*
 - **[E18] Clean lift: yacht wheel** · *hidden until unlocked by D5#1, D20#1*  
   A clean set of prints on the Golden Goose's wheel, salty and recent. Compare against the 3 suspect print cards.
+  *Print Compare answer (shown to Forensic only after they pick): matches Percy Vanderhoff.*
+- **[E39] Print on the galley mug** · *hidden until unlocked by J1*  
+  One of two cocoa mugs from the galley of the Golden Goose. Somebody drank half, and somebody else had marshmallows. One clear print on the handle.
   *Print Compare answer (shown to Forensic only after they pick): matches Percy Vanderhoff.*
 
 **Evidence Exam**
@@ -113,6 +116,8 @@ Eccentric shipping millionaire Reginald Vanderhoff vanished from his own 70th bi
   The punch bowl is one small cup short. The lab poured one small cup over a pair of trousers. One knee got slightly damp. Nobody got soaked.
 - **[E38] Smudged lift: yacht wheel** · *hidden until unlocked by D5#3*  
   A thick smear of sunscreen with ridges under it, maybe. Nothing in there will burn, and nothing in there will compare.
+- **[E40] Lab: threads on the latch** · *hidden until unlocked by J2*  
+  The threads caught on the boathouse latch are pastel pink cashmere, wet with sea water. There's one pastel cashmere sweater in the house, and it's missing a bit.
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
@@ -142,10 +147,18 @@ Eccentric shipping millionaire Reginald Vanderhoff vanished from his own 70th bi
   - Add more sunscreen (locks 20s): "It's factor 100 now. Even less useful."  
   - Leave it in the sun (locks 20s): "It didn't burn. That's all we learned."  
 
+- **[J1] Yacht galley mug: "Aye Aye Captain"** (exam, exam table in the Forensics Lab) → E39 (Print on the galley mug)  
+  - Turn the mug. Shine the lamp. Click the print. **Fingerprint** ✔ ("Ridges! That's a fingerprint.") / Smear A ("Cocoa. A birthday amount.") / Smear B ("Sun cream, factor 50.")  
+  - Photograph it dead centre (a sloppy shot is INCONCLUSIVE; take another)  
+  - Whose print is it? **Percy Vanderhoff** ✔ ("Ridge for ridge. It's a match.") / Cassandra Vanderhoff ("The ridges don't meet.") / Mr. Higgins ("Not even close. Different hand.")  
+
+- **[J2] Threads on the boathouse latch** (compare, Lab Request) → E40 (Lab: threads on the latch)  
+  - Whose clothes got caught? **Percy's sweater** ✔ ("Same knit, same pink. Cashmere.") / Higgins's tailcoat ("Too dark, and far too well ironed.") / Cassandra's gown ("No sparkle. Cassandra's gown leaves sparkle.")  
+
 
 ## Intelligence Analyst (private)
 
-**Phone and Email Logs**
+**Comms**
 
 - **[E05] Ransom email** · 23:50  
   WE HAVE THE OLD MAN. $2,000,000. NO POLICE. NO DETECTIVES. NO INTERNS. Sent 23:47 via network 'GullIsland_MarinaCafe_FREE'.
@@ -155,16 +168,18 @@ Eccentric shipping millionaire Reginald Vanderhoff vanished from his own 70th bi
   23:47 device 'Percys-iPhone-Platinum' joined GullIsland_MarinaCafe_FREE. Data sent: one email. Purchases: none. Staff note: 'Didn't even buy a muffin.'
 - **[E29] Locker: Percy's phone** · *hidden until unlocked by cctv locker*  
   Bagged in the CCTV evidence locker (coat check overflow): Percy's phone, still unlocked. Search history, 21:02: 'how long to sail to Gull Island'. 20:58: 'is it kidnapping if he likes boats'.
+- **[E42] Texts: Percy and Lucky Seven** · *hidden until unlocked by J5*  
+  20:38 Lucky Seven: 'Friday.' 20:40 Percy: 'u will have it tonight. my uncle is VERY generous when he is on an island.'
 
-**Bank and Purchase Records**
+**Records**
 
 - **[E07] Overdue notice: Lucky Seven Lending**  
   To: P. Vanderhoff. Balance $1,800,000. FINAL NOTICE. 'We know where your yacht is.'
-  *Leads once packed: find out who borrowed it (D9)*
-- **[E22] Lucky Seven Lending repayment plan** · *hidden until unlocked by D10#1*  
+  *Leads once packed: find out who borrowed it (J3)*
+- **[E22] Lucky Seven Lending repayment plan** · *hidden until unlocked by J3*  
   Borrower: P. Vanderhoff. '$1.8M due Friday.' Payment method box: 'Other'. Handwritten beside it: 'ransom?? (birthday)'.
 
-**Camera and Keycard Logs**
+**Surveillance**
 
 - **[E04] Boathouse sensors and yacht GPS** · 21:25  
   21:15 boathouse side door OPEN  
@@ -184,34 +199,41 @@ Eccentric shipping millionaire Reginald Vanderhoff vanished from his own 70th bi
   Yacht GPS: 'Golden Goose' back at the dock at 23:30.  
   Side door: one very wet man at 23:35.  
   The walk from the boathouse takes five minutes.
+- **[E41] Still: the side door** · 23:35 · *hidden until unlocked by J4*  
+  A frame from the side door at 23:35. Percy Vanderhoff is wringing out a boat shoe. There's a trail of water behind him, all the way up the dock path.
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D8] Cross-reference two logs** (crossref, Camera and Keycard Logs)  
+- **[D8] Cross-reference two logs** (crossref, Surveillance)  
   _Pick a pair of entries. If they line up, the station prints a MATCH card for the board._  
   - Cassandra's call 21:28 + boathouse door 21:20 (locks 15s): "Close in time, but her phone was in the garden, not the boathouse. Sis says hi."  
   - Yacht departs 21:25 + overdue loan notice: "Interesting together, but not a time match."  
   - Yacht at Gull Island 23:05 + ransom email 23:47 ✔ → E21: "MATCH! Printing a timeline card."  
-- **[D9] Follow the money: Lucky Seven Lending (hop 1)** (money, Bank and Purchase Records)  
-  _Somebody owes $1.8 million to some very patient people._  
-  - Who borrowed? ✔ → next hop: "Percy. Four loans. Collateral: 'my inheritance (soon)'. Keep going."  
-  - Who guaranteed it? (locks 15s): "Nobody. Lucky Seven doesn't do guarantees. They do 'visits'."  
-  - Interest rate: "47% per week. Even the calculator whistled."  
-- **[D10] Follow the money: Percy's loans (hop 2)** (money, Bank and Purchase Records) · opens after D9 is solved  
-  _Percy's file has three pages._  
-  - The repayment plan ✔ → E22: "A repayment plan. With a very bad idea written on it."  
-  - His credit score (locks 10s): "It's a frowny face. They drew a frowny face."  
-  - His business plan: "'Pastel Yacht Rentals'. It has not launched."  
-- **[D11] Phone trace: numbers from the logs** (phone, Phone and Email Logs)  
+- **[D11] Phone trace: numbers from the logs** (phone, Comms)  
   _Dial a number. You can call each one._  
   - Gull Island Marina Cafe: ""A young man in a pastel sweater used our Wi-Fi last night and didn't buy anything. Also there's an old man here yelling about cake.""  
   - Lucky Seven Lending: ""Calling for Percy Vanderhoff. Tell him we're very patient people. Until Friday.""  
   - 'Sis' (from Cassandra's phone): ""Is the cruise still a surprise? Tell Reggie nothing! Oh no. Is he missing? Is the cruise off?""  
-- **[D17] Cross-reference: 23:35 at the side door** (crossref, Camera and Keycard Logs) · opens when Field Investigator pins E14  
+- **[D17] Cross-reference: 23:35 at the side door** (crossref, Surveillance) · opens when Field Investigator pins E14  
   _Somebody came in wet at 23:35. What else happened just before that?_  
   - Cassandra's call ends 21:41 + side door 23:35 (locks 15s): "No match. That's just two people being late."  
   - Yacht back at the dock 23:30 + side door 23:35 ✔ → E35: "MATCH! Printing a timeline card."  
   - Catering van 20:10 + side door 23:35 (locks 15s): "No match. The van never moved. Neither did the shrimp."  
+
+- **[J3] Who owes $1.8 million?** (finance, Records) → E22 (Lucky Seven Lending repayment plan)  
+  - Lucky Seven Lending. Open which file? Guarantees ("They don't do those. They do 'visits'.") / Interest rates ("Even the calculator whistled.") / **Borrower: Percy V.** ✔ ("Four loans. One very worried file.")  
+  - Which page looks odd? **Repayment plan** ✔ ("Under 'how', somebody wrote 'ransom??'") / Credit score ("It's a frowny face.") / Pastel Yacht Rentals ("It has not launched.")  
+  - He offered a yacht to pay it off. Whose is it? Percy Vanderhoff ("He wishes.") / **Reginald Vanderhoff** ✔ ("His uncle. Percy inherits it.") / Lucky Seven Lending ("Not yet.")  
+
+- **[J4] Who came in soaking wet?** (cctv, Surveillance) → E41 (Still: the side door)  
+  - Where do we look? **The mansion** ✔ ("That's the one.") / Marina cafe ("Closed. Free Wi-Fi, though.") / Front gate ("A catering van. It never moved.")  
+  - Which camera? Ballroom ("Cake. Still not cut.") / Wine cellar ("It's dark. It's a cellar.") / **Side door** ✔ ("That's the one.")  
+  - Tape 23:25-23:45, Side door: capture between 23:34 and 23:37  
+  - Who is it? **Percy Vanderhoff** ✔ ("That's them. Print it.") / Cassandra Vanderhoff ("No. Look at the clothes.") / Mr. Higgins ("No. Look at the clothes.")  
+
+- **[J5] Who is Percy texting?** (search, Comms) → E42 (Texts: Percy and Lucky Seven)  
+  - Which chat? **L7 (no photo)** ✔ ("Eleven messages, no jokes.") / Uncle Reggie ("Last text: a clam emoji.") / Yacht Bros ("It's all sunsets.")  
+  - Which text matters? 'we know where u sleep' ("They say that to everybody.") / **'u will have it tonight'** ✔ ("Sent during the party.") / 'nice sweater' ("It is a nice sweater.")  
 
 
 ## Field Investigator (private)
@@ -321,7 +343,7 @@ Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on
 - CAM 01 Ballroom (stage): pastel sweater, boat shoes 21:00-21:11; pastel sweater, boat shoes 21:12-22:00; birthday boy, top hat 21:00-21:12; tailcoat, white gloves 21:00-21:08  
 - CAM 02 Garden (garden): pastel sweater, boat shoes 21:14-21:20; birthday boy, top hat 21:15-21:20; sequined gown, sunglasses 21:30-21:45; tailcoat, white gloves 21:36-21:43  
 - CAM 03 Boathouse dock (dock): pastel sweater, boat shoes 21:21-21:30; birthday boy, top hat 21:21-21:30  
-- Evidence locker: code **746**, printed on E10 (Coat check: Percy's boat shoes, Forensic Analyst) · unlocks → E29 (Locker: Percy's phone)
+- Evidence locker: code **746**, printed on E10 (Coat check: Percy's boat shoes, Forensics Specialist) · unlocks → E29 (Locker: Percy's phone)
 
 ## Records Archive (any role cranks open an aisle, picks a shelf, then a box; wrong box locks 3 s, 1 in 3 wrong boxes is a misfiled gag)
 
@@ -347,11 +369,12 @@ Percy owed $1.8M to Lucky Seven Lending. He left a note luring Reginald to the b
 | E01 ↔ E14 | lie | Percy says he never left; the valet saw him come in soaked at 23:35. |
 | E02 ↔ E12 | red_herring | Cassandra says she never left the ballroom; she stepped out to call her sister. |
 | E12 ↔ E13 | witness_conflict | Witnesses disagree. The phone log settles it: Pemberton is right, the DJ is wrong. |
+| E01 ↔ E41 | lie | Percy says he never left the house. At 23:35 he's coming back into it, dripping. |
 
 **Same Event, Two Views (host only; strung together they flag ?!)**
 
 - **V1: Where was Cassandra at 21:30?** E02 (Statement: Cassandra Vanderhoff, Lead Investigator) vs E12 (Witness: Mrs. Pemberton, guest, Field Investigator): **E12 is right**, explained by E06 (Cassandra's phone log). Mrs. Pemberton saw Cassandra in the garden; Cassandra says she never left. Her phone log shows a 13-minute call to her sister.
-- **V2: Was Percy at the party all evening?** E31 (Witness: Bunny Ashcombe, guest, Field Investigator) vs E10 (Coat check: Percy's boat shoes, Forensic Analyst): **E10 is right**, explained by E32 (Witness follow-up: Bunny Ashcombe). Bunny was tipsy and chatting to the cardboard Percy; Percy's boat shoes are soaked with seawater and black sand.
+- **V2: Was Percy at the party all evening?** E31 (Witness: Bunny Ashcombe, guest, Field Investigator) vs E10 (Coat check: Percy's boat shoes, Forensics Specialist): **E10 is right**, explained by E32 (Witness follow-up: Bunny Ashcombe). Bunny was tipsy and chatting to the cardboard Percy; Percy's boat shoes are soaked with seawater and black sand.
 
 **Unreliable witnesses**
 
@@ -360,13 +383,13 @@ Percy owed $1.8M to Lucky Seven Lending. He left a note luring Reginald to the b
 **Doubtful mark → verification lead**
 
 - E31 (Witness: Bunny Ashcombe, guest) → Field Investigator: Re-interview Bunny Ashcombe (Witness Statements).
-- E10 (Coat check: Percy's boat shoes) → Forensic Analyst: Look at Percy's boat shoes again (Evidence Exam).
+- E10 (Coat check: Percy's boat shoes) → Forensics Specialist: Look at Percy's boat shoes again (Evidence Exam).
 - E12 (Witness: Mrs. Pemberton, guest) → Field Investigator: Compare the guests' accounts (Witness Statements).
 - E02 (Statement: Cassandra Vanderhoff) → Intelligence Analyst: Check Cassandra's phone records (Phone and Email Logs).
 
 **Key links (score bonus)**
 
-- **WHO:** E08 (Prints on note found in Reginald's coat, Forensic Analyst) —supports→ E01 (Statement: Percy Vanderhoff, Lead Investigator)
+- **WHO:** E08 (Prints on note found in Reginald's coat, Forensics Specialist) —supports→ E01 (Statement: Percy Vanderhoff, Lead Investigator)
 - **HOW:** E14 (Witness: Tyler, valet, Field Investigator) —supports→ E04 (Boathouse sensors and yacht GPS, Intelligence Analyst)
 - **WHY:** E07 (Overdue notice: Lucky Seven Lending, Intelligence Analyst) —linked→ E01 (Statement: Percy Vanderhoff, Lead Investigator)
 
@@ -374,16 +397,16 @@ Percy owed $1.8M to Lucky Seven Lending. He left a note luring Reginald to the b
 
 - Intelligence Analyst → Field Investigator: The yacht log points at an old harbor statement in the Archive; it lands with the Field.
 - Intelligence Analyst → Field Investigator: The ransom email's Wi-Fi name only places the sender once Field says the cafe is on Gull Island.
-- Forensic Analyst → Intelligence Analyst: Gull Island sand on the deck matches the yacht stopping at Gull Island.
+- Forensics Specialist → Intelligence Analyst: Gull Island sand on the deck matches the yacht stopping at Gull Island.
 - Intelligence Analyst → Field Investigator: Cassandra's call log resolves the conflicting witnesses.
-- Forensic Analyst → Intelligence Analyst: The CCTV evidence locker code is on Forensic's 'Coat check: Percy's boat shoes'; Intel can't open the locker without it.
+- Forensics Specialist → Intelligence Analyst: The CCTV evidence locker code is on Forensic's 'Coat check: Percy's boat shoes'; Intel can't open the locker without it.
 
 **Evidence chains** (pinning the first item opens the task; the other department sees only the kind of task until then)
 
 - Intelligence Analyst pins E04 (Boathouse sensors and yacht GPS) → Field Investigator gets D16 (Last seen trail: Reginald) → E34 · reconstruct, waiting card: "The trail of sightings"
 - Field Investigator pins E14 (Witness: Tyler, valet) → Intelligence Analyst gets D17 (Cross-reference: 23:35 at the side door) → E35 · alibi, waiting card: "Two records to compare"
-- Lead Investigator pins E01 (Statement: Percy Vanderhoff) → Forensic Analyst gets D18 (Lab test: the party punch bowl) → E36 · statement, waiting card: "A second sample to test"
-- Forensic Analyst pins E10 (Coat check: Percy's boat shoes) → Lead Investigator gets D19 (Interview: Percy Vanderhoff, about his shoes) → E37 · identify, waiting card: "One more question for a suspect"
+- Lead Investigator pins E01 (Statement: Percy Vanderhoff) → Forensics Specialist gets D18 (Lab test: the party punch bowl) → E36 · statement, waiting card: "A second sample to test"
+- Forensics Specialist pins E10 (Coat check: Percy's boat shoes) → Lead Investigator gets D19 (Interview: Percy Vanderhoff, about his shoes) → E37 · identify, waiting card: "One more question for a suspect"
 
 **Every replay is dealt again** (P20-03): locker code, Archive box, CCTV decoys, suspect order and minigame options, plus:
 

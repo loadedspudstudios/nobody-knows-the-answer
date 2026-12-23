@@ -556,6 +556,12 @@ func _build_forensics() -> void:
 	bh.outline_size = 0
 	bh.position = Vector3(0, 0.32, 0.16)
 	bin.add_child(bh)
+	# Phase 25: the exam table along the far wall, facing the room.
+	var exam := ExamTableFixture.new()
+	exam.name = "ExamTable"
+	exam.position = Vector3(HALF_WALL + depth - 0.42, 0, 0.1)
+	exam.rotation.y = -PI / 2
+	dressing.add_child(exam)
 	var skull := Toon.model("PROP_Skull", 0.006)
 	skull.position = Vector3(HALF_WALL + depth - 0.28, 1.9, -1.7)
 	skull.rotation.y = -PI / 2 + 0.4

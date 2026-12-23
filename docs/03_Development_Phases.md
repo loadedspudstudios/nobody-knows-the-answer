@@ -597,16 +597,29 @@ Every department's evidence goes through one chain: receive, discover, capture, 
 
 | ID | Task | Owner | Size |
 |---|---|---|---|
-| P25-01 | Exam table: a sealed bag arrives in the lab tray (case data, or carried in by Field); place the object, rotate it with the mouse, sweep the UV lamp; 3 candidate spots, 1 real. Builds on P11-03 | C | M |
-| P25-02 | Forensic camera: photograph the found spot; a centred shot is clean, a sloppy one prints INCONCLUSIVE and can be retaken | C | S |
-| P25-03 | Print database at the lab computer: upload the photo, compare against 3 profiles with a ridge overlay; result `MATCH: NAME · 94% · VERIFIED` from case data | C | M |
-| P25-04 | One compare widget for the other lab tests: ballistics (casing marks), footwear, fabric, hair fibre, toolmark, blood, DNA. Each is "pick 1 of 3 references"; outputs the matching lab report type | C | M |
-| P25-05 | Financial database: search an account from a lead, pick the suspicious transaction out of 3, hop to the business registry (owner and relatives). Extends P3B-08; prints a financial transaction report | C | M |
-| P25-06 | CCTV request flow: building, camera, scrub, identify, capture still, timestamp, print. Building and camera are 3-option picks; extends Phase 12. Produces a timestamped still, which can contradict a witness | C | M |
-| P25-07 | More records on the Intel computer, grouped as 3 tabs (Records: employee, access logs, social; Comms: phone, texts, email; Surveillance: CCTV, GPS). Each search is 3-option and prints its report type | C | M |
-| P25-08 | Display rename: Forensic Analyst becomes **Forensics Specialist** in UI, taglines and docs (role id stays `forensic`) | C | S |
-| P25-09 | Content for cases 001 to 006, validator rules, privacy autotest | C | M |
+| P25-01 ✅ | Exam table: a sealed bag arrives in the lab tray (case data, or carried in by Field); place the object, rotate it with the mouse, sweep the UV lamp; 3 candidate spots, 1 real. Builds on P11-03 | C | M |
+| P25-02 ✅ | Forensic camera: photograph the found spot; a centred shot is clean, a sloppy one prints INCONCLUSIVE and can be retaken | C | S |
+| P25-03 ✅ | Print database at the lab computer: upload the photo, compare against 3 profiles with a ridge overlay; result `MATCH: NAME · 94% · VERIFIED` from case data | C | M |
+| P25-04 ✅ | One compare widget for the other lab tests: ballistics (casing marks), footwear, fabric, hair fibre, toolmark, blood, DNA. Each is "pick 1 of 3 references"; outputs the matching lab report type | C | M |
+| P25-05 ✅ | Financial database: search an account from a lead, pick the suspicious transaction out of 3, hop to the business registry (owner and relatives). Extends P3B-08; prints a financial transaction report | C | M |
+| P25-06 ✅ | CCTV request flow: building, camera, scrub, identify, capture still, timestamp, print. Building and camera are 3-option picks; extends Phase 12. Produces a timestamped still, which can contradict a witness | C | M |
+| P25-07 ✅ | More records on the Intel computer, grouped as 3 tabs (Records: employee, access logs, social; Comms: phone, texts, email; Surveillance: CCTV, GPS). Each search is 3-option and prints its report type | C | M |
+| P25-08 ✅ | Display rename: Forensic Analyst becomes **Forensics Specialist** in UI, taglines and docs (role id stays `forensic`) | C | S |
+| P25-09 ✅ | Content for cases 001 to 006, validator rules, privacy autotest | C | M |
 | P25-10 | Playtest: Forensics and Intelligence each run a full case | J | S |
+
+**How it was built (P25-01 to P25-09):**
+
+- **One engine for the longer jobs** (`Casework`, `jobs[]` in the case files). A job is a short row of steps with 3 choices at most and one right answer, checked by the host. The computer only gets the step it is on, without the answer. A wrong pick costs 10 seconds, never the job. Each job earns one hidden item, which is then labelled, packed and pinned like any other (Phase 24). Every case has five.
+- **Exam table** (J1, `ExamTableFixture`, `ExamUI`): a new table in the Forensics Lab. Cut the seal, turn the mug, find the real print among three glowing spots with the UV lamp, photograph it. A photo off the middle prints one INCONCLUSIVE sheet and can be taken again. The bag comes from the case data; "carried in by Field" is left out because Field already starts chains for the lab.
+- **Print database**: the photo goes straight into the comparison. Click a profile to lay it over the sample. Result: `MATCH: MARTY BLOOM`, `94% · VERIFIED`, and the percentage is on the evidence label. The number is `confidence` in the case data.
+- **One comparison** (J2, `PatternView`): prints, casings, shoes, fabric, hair, toolmarks, blood and DNA are all drawn in code from a few numbers per reference (`look`).
+- **Money** (J3): account, odd entry, owner, with a trail along the top. It replaces the two "follow the money" minigames (D9 and D10).
+- **CCTV request** (J4): building, camera, scrub the tape, capture, name the person. The page and the board piece show the captured frame. In every case the still contradicts a statement. The people on the tape carry made-up ids, so the data never names them.
+- **Records search** (J5): one more search per case, on phone records, GPS, texts, social or employee files. One and not six, so the Intelligence Analyst isn't buried.
+- **Intel tabs** are Comms, Records and Surveillance. Gate and keycard logs sit under Surveillance beside the cameras, because the cross-reference minigame compares the two.
+- Untouched jobs count as leads, survive a save and a reconnect, and hand over when somebody leaves. The validator checks every job in every deal, and `tools/new_case.py` writes the skeleton.
+- Pictures: [exam table](img/p25_exam.jpg), [computers](img/p25_computers.jpg), [pages and board](img/p25_pages.jpg). To take them: `-- --host --screenshot=/tmp/x --p25_shots` (`CASE=case_05` for another case). Checks: `src/dev/p25_test.gd` inside the autotest.
 
 ### Phase 26: Field and Lead departments
 

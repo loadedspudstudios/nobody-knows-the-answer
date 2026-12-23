@@ -81,7 +81,7 @@ Big Bertha, a 1,100 lb Atlantic Giant pumpkin and favorite to win the Millbrook 
   - What are you doing on Saturday? ✔ → E35: "I'm going to LOVE Saturday. No reason."  
 
 
-## Forensic Analyst (private)
+## Forensics Specialist (private)
 
 **Print Compare**
 
@@ -90,6 +90,9 @@ Big Bertha, a 1,100 lb Atlantic Giant pumpkin and favorite to win the Millbrook 
   *Print Compare answer (shown to Forensic only after they pick): matches Marty Bloom.*
 - **[E16] Clean lift: dolly handle** · *hidden until unlocked by D5#1, D20#2*  
   A clean palm print on the dolly handle, sticky with pumpkin pulp. Compare against the 3 suspect print cards.
+  *Print Compare answer (shown to Forensic only after they pick): matches Marty Bloom.*
+- **[E37] Print on the guard's mug** · *hidden until unlocked by J1*  
+  A mug from the security booth. It held warm milk with a lot of nutmeg in it. There's a floury thumb on the side, and Wendy doesn't bake.
   *Print Compare answer (shown to Forensic only after they pick): matches Marty Bloom.*
 
 **Evidence Exam**
@@ -112,6 +115,8 @@ Big Bertha, a 1,100 lb Atlantic Giant pumpkin and favorite to win the Millbrook 
   The apron is covered in Atlantic Giant pulp, only hours old. Marty says it was at home all night. Then so was a very large pumpkin.
 - **[E36] Smudged lift: dolly handle** · *hidden until unlocked by D5#2*  
   Half a palm under a thick layer of pulp. It could be anybody's. It could be the pumpkin's.
+- **[E38] Lab: footprint by the podium** · *hidden until unlocked by J2*  
+  The print in the mud beside the podium is a baker's clog with a dotted sole. There's flour pressed into every dot. Marty Bloom's clogs fit it exactly.
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
@@ -141,27 +146,35 @@ Big Bertha, a 1,100 lb Atlantic Giant pumpkin and favorite to win the Millbrook 
   - Bake it ✔ → E16 after 30s: "It smells wonderful. It proves nothing."  
   - Carve it (locks 20s): "That's a face now. The lab is proud of it."  
 
+- **[J1] Guard booth mug: "World's Okayest Guard"** (exam, exam table in the Forensics Lab) → E37 (Print on the guard's mug)  
+  - Turn the mug. Shine the lamp. Click the print. Smear A ("Warm milk and nutmeg.") / Smear B ("Flour. A whole pinch of it.") / **Fingerprint** ✔ ("Ridges! That's a fingerprint.")  
+  - Photograph it dead centre (a sloppy shot is INCONCLUSIVE; take another)  
+  - Whose print is it? Gordon Pike ("Look at the middle. It turns the wrong way.") / Wendy Hale ("The ridges don't meet.") / **Marty Bloom** ✔ ("Ridge for ridge. It's a match.")  
+
+- **[J2] Footprint by the podium** (compare, Lab Request) → E38 (Lab: footprint by the podium)  
+  - Which shoe left this in the mud? Gordon's work boots ("Those are bars. This is all dots.") / Wendy's patrol boots ("Diamonds. Close, but no pumpkin.") / **Marty's baking clogs** ✔ ("Every dot lines up. There's flour in the holes.")  
+
 
 ## Intelligence Analyst (private)
 
-**Phone and Email Logs**
+**Comms**
 
 - **[E07] Fair hotline call log** · 22:30  
   22:30 incoming call from Pike residence landline, 14 minutes. Caller 'very upset about the 2025 judging'.
 
-**Bank and Purchase Records**
+**Records**
 
 - **[E06] Purchase records: Marty's Pie-Oneer Pies**  
   2 days ago: 40 x jumbo pie tins. 1 x vinyl banner, text: 'CHAMPION PUMPKIN PIE - MADE FROM A WINNER!'
-  *Leads once packed: find out who paid for the banner (D9)*
+  *Leads once packed: find out who paid for the banner (J3)*
 - **[E15] Warrant: Millbrook Equipment Rental** · *hidden until unlocked by D4#2*  
   Pie-Oneer Pies rented 1 industrial pie oven for Saturday. Order note: 'big batch, very big, like 1,100 lbs big'.
-- **[E20] Pie-Oneer pre-sale ledger** · *hidden until unlocked by D10#2*  
+- **[E20] Pie-Oneer pre-sale ledger** · *hidden until unlocked by J3*  
   212 slices of 'Champion Pumpkin Pie' pre-sold at $9 each: $1,908. Delivery: Saturday, right after judging. Customer note: 'Is it really made from the winner?' Reply: 'Trust me.'
 - **[E27] Locker: party supply order slip** · *hidden until unlocked by cctv locker*  
   Bagged in the CCTV evidence locker: a carbon-copy order slip from Millbrook Party Supply. '1 banner: CHAMPION PUMPKIN PIE. Rush job. Paid cash. Name: M. Bloom.' Dated two days before the theft.
 
-**Camera and Keycard Logs**
+**Surveillance**
 
 - **[E04] Fairground pass scanner log** · 23:10  
   22:00 GATES LOCKED  
@@ -180,35 +193,44 @@ Big Bertha, a 1,100 lb Atlantic Giant pumpkin and favorite to win the Millbrook 
 - **[E32] Route card: the food court gate** · 23:55 · *hidden until unlocked by D16#3*  
   Pass V-07 OUT at 23:55, food court gate. The camera shows a man in an apron leaving with nothing but a grin.  
   Eleven hundred pounds of pumpkin came in with nobody and left with nobody. Bertha never left the fairgrounds.
+- **[E39] Still: food court gate** · 23:10 · *hidden until unlocked by J4*  
+  A frame from the food court gate at 23:10. A man in an apron and a paper hat is letting himself in. He's looking right at the camera, and he's waving.
+- **[E40] GPS: Gordon's pickup** · *hidden until unlocked by J5*  
+  Gordon Pike's green pickup slowed down by the fair fence at 23:14 and left at 23:17. It never went through a gate, and it weighed exactly the same going home.
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D8] Cross-reference two logs** (crossref, Camera and Keycard Logs)  
+- **[D8] Cross-reference two logs** (crossref, Surveillance)  
   _Pick a pair of entries. If they line up, the station prints a MATCH card for the board._  
   - Badge 112 IN 22:04 + booth camera 22:50 (locks 15s): "They line up: Wendy went to the booth and fell asleep. Napping isn't stealing."  
   - Pass V-07 IN 23:10 + pass V-07 OUT 23:55 ✔ → E19: "MATCH! Printing a timeline card."  
   - Pike hotline call 22:30 + gate lock 22:00: "No match. Gordon was on his kitchen phone."  
-- **[D9] Follow the money: the banner (hop 1)** (money, Bank and Purchase Records)  
-  _Somebody paid for a banner that says 'MADE FROM A WINNER'. Follow it._  
-  - The Fair Board's grant fund (locks 15s): "The Fair Board gave nobody a grant. They gave Gordon a ribbon once. Second place."  
-  - Pie-Oneer Pies business account ✔ → next hop: "Paid from Marty's business account, two days before the theft. Keep going."  
-  - Gordon Pike's credit card: "Gordon's card bought one (1) mustache comb."  
-- **[D10] Follow the money: Pie-Oneer account (hop 2)** (money, Bank and Purchase Records) · opens after D9 is solved  
-  _Marty's account has three recent entries._  
-  - Pie tin supplier refund (locks 10s): "No refund. All 40 tins kept. For a reason."  
-  - Online pre-sales ✔ → E20: "A pre-sale ledger. Very confident pre-sales."  
-  - Monthly apron subscription: "$12 a month. He loves aprons."  
-- **[D11] Phone trace: numbers from the logs** (phone, Phone and Email Logs)  
+- **[D11] Phone trace: numbers from the logs** (phone, Comms)  
   _Dial a number. You can call each one._  
   - Pike residence: ""This is Darlene Pike. Gordon was home all night snoring through game show reruns. I have never been so bored in my life.""  
   - Unknown caller (food court payphone): ""Is this the pie place? I'd like to pre-order one Champion Pumpkin Pie. The flyer says 'made from a winner'.""  
   - Millbrook Fair Board: ""You've reached the Fair Board. We are devastated. Also somewhat embarrassed. Press 2 for the funnel cake hotline.""  
-- **[D16] Getaway route: the three gates** (getaway, Camera and Keycard Logs) · opens when Field Investigator pins E12  
+- **[D16] Getaway route: the three gates** (getaway, Surveillance) · opens when Field Investigator pins E12  
   _Which gate did the thief leave by? Ask Field which way the wheel tracks go._  
   Decided by: E12 "toward the food court" (Field Investigator)  
   - Livestock gate (locks 15s) [No pass after 22:00 · One goat. Smug.]: "Nobody came through here except the goat, and the goat has an alibi."  
   - Main gate (locks 15s) [Badge 112 in, 22:04 · Green pickup stops 23:13, leaves]: "Gordon glared through the fence and went home. No tracks lead here."  
   - Food court gate ✔ → E32 [Pass V-07 out, 23:55 · Apron. Empty hands.]: "Card, camera and wheel tracks agree. Route card filed."  
+
+- **[J3] Who paid for the banner?** (finance, Records) → E20 (Pie-Oneer pre-sale ledger)  
+  - A banner says 'MADE FROM A WINNER'. Who paid? Fair Board ("They gave Gordon a ribbon once. Second place.") / **Pie-Oneer Pies** ✔ ("Paid two days before the theft. Look inside.") / Gordon Pike ("He bought one mustache comb.")  
+  - Which entry looks odd? Pie tins refund ("No refund. He kept all 40.") / **Online pre-sales** ✔ ("For a pie nobody has baked yet.") / Apron subscription ("He loves aprons.")  
+  - Who owns Pie-Oneer Pies? Gordon Pike ("He owns a wheelbarrow.") / Wendy Hale ("She owns a pillow. It's in the booth.") / **Marty Bloom** ✔ ("Owner, baker and only employee.")  
+
+- **[J4] Who used the food court gate?** (cctv, Surveillance) → E39 (Still: food court gate)  
+  - Where do we look? Livestock barn ("Goats. Just goats.") / **Food court** ✔ ("That's the one.") / Car park ("A green dumpster. Very still.")  
+  - Which camera? **Side gate** ✔ ("That's the one.") / Ring toss ("A scarecrow. It's winning.") / Pie stall ("A cardboard man. He hasn't blinked.")  
+  - Tape 23:00-23:20, Food court gate: capture between 23:09 and 23:12  
+  - Who is it? Gordon Pike ("No. Look at the clothes.") / Wendy Hale ("No. Look at the clothes.") / **Marty Bloom** ✔ ("That's them. Print it.")  
+
+- **[J5] Where was Gordon's pickup?** (search, Surveillance) → E40 (GPS: Gordon's pickup)  
+  - Which tracker? **Gordon's green pickup** ✔ ("Found it. It went for a drive.") / Pie delivery van ("Parked. It has a flat tyre.") / Livestock trailer ("It's full of sheep. They're asleep.")  
+  - Which stop is near the fair? 22:30, home ("That's his own drive.") / **23:14, the fair fence** ✔ ("Three minutes. Engine on.") / 23:25, home again ("Back in bed by half past.")  
 
 
 ## Field Investigator (private)
@@ -265,7 +287,7 @@ Big Bertha, a 1,100 lb Atlantic Giant pumpkin and favorite to win the Millbrook 
   - What was Gordon wearing? (locks 20s): "I didn't see Gordon, I saw his truck. Obviously."  
   - Where were your glasses? ✔ → E30: "Oh. Hm. Hang on..."  
   - Do you like Gordon? (locks 20s): "Love him. Hate his pumpkins."  
-- **[D18] Re-interview: Lou, about the dolly** (reinterview, Witness Statements) · opens when Forensic Analyst pins E09  
+- **[D18] Re-interview: Lou, about the dolly** (reinterview, Witness Statements) · opens when Forensics Specialist pins E09  
   _Lou knows where everything on this fairground lives._  
   - Where is that dolly kept? ✔ → E34: "That one? Oh, that one's got a chain..."  
   - How do you get pumpkin out of a mop? (locks 20s): "You don't. You bury the mop."  
@@ -312,7 +334,7 @@ Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on
 - CAM 01 Main gate (gate): security jacket, flashlight 22:50-23:50; overalls, huge mustache 23:13-23:18  
 - CAM 02 Food court (stalls): apron, paper hat 22:50-23:50; janitor, mop 23:38-23:50  
 - CAM 03 Produce Pavilion (hall): apron, paper hat 23:12-23:31; janitor, mop 22:50-23:08  
-- Evidence locker: code **317**, printed on E09 (Dolly found behind the food court, Forensic Analyst) · unlocks → E27 (Locker: party supply order slip)
+- Evidence locker: code **317**, printed on E09 (Dolly found behind the food court, Forensics Specialist) · unlocks → E27 (Locker: party supply order slip)
 
 ## Records Archive (any role cranks open an aisle, picks a shelf, then a box; wrong box locks 3 s, 1 in 3 wrong boxes is a misfiled gag)
 
@@ -338,6 +360,7 @@ Marty Bloom returned on his vendor pass at 23:10, wheeled Big Bertha on his pie 
 | E03 ↔ E04 | lie | Marty says he never came back; his pass scanned in at 23:10. |
 | E02 ↔ E05 | red_herring | Wendy says she patrolled all night; the camera shows her asleep. She was napping, not stealing. |
 | E12 ↔ E04 | linked_fact | No vehicle exits and no tire tracks: rules out the truck method. |
+| E03 ↔ E39 | lie | Marty says he never came back. Here he is, waving. |
 
 **Same Event, Two Views (host only; strung together they flag ?!)**
 
@@ -358,22 +381,22 @@ Marty Bloom returned on his vendor pass at 23:10, wheeled Big Bertha on his pie 
 **Key links (score bonus)**
 
 - **WHO:** E03 (Statement: Marty Bloom, Lead Investigator) —contradicts→ E04 (Fairground pass scanner log, Intelligence Analyst)
-- **HOW:** E12 (Scene photo: tracks in the mud, Field Investigator) —supports→ E09 (Dolly found behind the food court, Forensic Analyst)
+- **HOW:** E12 (Scene photo: tracks in the mud, Field Investigator) —supports→ E09 (Dolly found behind the food court, Forensics Specialist)
 - **WHY:** E06 (Purchase records: Marty's Pie-Oneer Pies, Intelligence Analyst) —linked→ E13 (Fairgrounds map, Field Investigator)
 
 **Designed handoffs (information that only makes sense when two roles talk)**
 
 - Field Investigator → Lead Investigator: The fairgrounds map margin names an Archive box (anyone can fetch it); the vendor file lands with the Lead.
 - Intelligence Analyst → Lead Investigator: Pass V-07 in the log only means something once Lead says V-07 is Marty's.
-- Field Investigator → Forensic Analyst: The tarp sighting and wheel tracks point Forensic at the dolly.
+- Field Investigator → Forensics Specialist: The tarp sighting and wheel tracks point Forensic at the dolly.
 - Intelligence Analyst → Field Investigator: The banner purchase plus the food court map puts the pumpkin at stall 7.
-- Forensic Analyst → Intelligence Analyst: The CCTV evidence locker code is on Forensic's 'Dolly found behind the food court'; Intel can't open the locker without it.
+- Forensics Specialist → Intelligence Analyst: The CCTV evidence locker code is on Forensic's 'Dolly found behind the food court'; Intel can't open the locker without it.
 
 **Evidence chains** (pinning the first item opens the task; the other department sees only the kind of task until then)
 
 - Field Investigator pins E12 (Scene photo: tracks in the mud) → Intelligence Analyst gets D16 (Getaway route: the three gates) → E32 · identify, waiting card: "The way out"
-- Lead Investigator pins E03 (Statement: Marty Bloom) → Forensic Analyst gets D17 (Lab test: Marty's apron) → E33 · alibi, waiting card: "A second sample to test"
-- Forensic Analyst pins E09 (Dolly found behind the food court) → Field Investigator gets D18 (Re-interview: Lou, about the dolly) → E34 · reconstruct, waiting card: "One more witness question"
+- Lead Investigator pins E03 (Statement: Marty Bloom) → Forensics Specialist gets D17 (Lab test: Marty's apron) → E33 · alibi, waiting card: "A second sample to test"
+- Forensics Specialist pins E09 (Dolly found behind the food court) → Field Investigator gets D18 (Re-interview: Lou, about the dolly) → E34 · reconstruct, waiting card: "One more witness question"
 - Intelligence Analyst pins E04 (Fairground pass scanner log) → Lead Investigator gets D19 (Interview: Marty Bloom, about his pass) → E35 · statement, waiting card: "One more question for a suspect"
 
 **Every replay is dealt again** (P20-03): locker code, Archive box, CCTV decoys, suspect order and minigame options, plus:

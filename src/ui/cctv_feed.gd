@@ -42,6 +42,16 @@ func show_feed(f: Dictionary, c: Dictionary, t: float) -> void:
 	queue_redraw()
 
 
+## P25-06: one captured frame ({feed, cast, at}), filling `r`.
+static func framed(f: Dictionary, r: Rect2) -> CctvFeed:
+	var c := CctvFeed.new()
+	c.big = true
+	c.position = r.position
+	c.size = r.size
+	c.show_feed(f["feed"], f["cast"], float(f["at"]))
+	return c
+
+
 func set_time(t: float) -> void:
 	if absf(t - time_min) > 0.001:
 		time_min = t

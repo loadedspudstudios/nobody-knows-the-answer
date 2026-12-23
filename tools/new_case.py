@@ -35,6 +35,7 @@ def build(t, number, title, category, condition="", difficulty=1, unlock=0):
     c["evidence"].append(sig["evidence"])
     c["digs"].append(sig["dig"])
     add_chains(c, sig["dig"])
+    add_jobs(c)
     return c
 
 
@@ -83,8 +84,62 @@ def add_chains(c, sig):
     c["digs"].append({"id": "D20", "role": "forensic", "tool": "lab_request", "action": "labtest", "title": "TODO how to rescue the smudged lift", "prompt": "TODO one line", "after_inconclusive": lift["id"],
                       "options": [{"label": "TODO choice A (right)", "reply": "TODO reply", "unlocks": next(o["unlocks"] for o in lift["options"] if o.get("unlocks")), "delay_s": 30}] + [{"label": f"TODO choice {x}", "reply": "TODO reply", "retry_s": 20} for x in "BC"]})
     c["chains"] = chains
-    for eid, dig in {"E03": "D1", "E09": "D5", "E10": "D6", "E04": "D8", "E08": "D9", "E12": "D12", "E13": "D13", "E14": "D14"}.items():
+    for eid, dig in {"E03": "D1", "E09": "D5", "E10": "D6", "E04": "D8", "E12": "D12", "E13": "D13", "E14": "D14"}.items():
         next(e for e in c["evidence"] if e["id"] == eid)["leads_from"] = [{"dig": dig, "text": "TODO where to look next"}]
+    next(e for e in c["evidence"] if e["id"] == "E08")["leads_from"] = [{"job": "J3", "text": "TODO where to look next"}]
+
+
+def add_jobs(c):
+    """P25: the five longer jobs of Forensics and Intelligence, each with the hidden item it earns."""
+    names = [(s["id"], s["name"]) for s in c["suspects"]]
+    culprit = [i for i, _ in names].index(c["solution"]["who"])
+    n = max(int(e["id"][1:]) for e in c["evidence"])
+
+    def item(role, tool, kind, piece, body, **more):
+        nonlocal n
+        n += 1
+        eid = f"E{n}"
+        pin = {"piece": piece, "big": "TODO BIG WORDS", "fact": "TODO one short fact"}
+        if piece in ("bag", "photo"):
+            pin["prop"] = "PROP_EvSample" if piece == "bag" else "PROP_CRTMonitor"
+        c["evidence"].append({"id": eid, "role": role, "tool": tool, "kind": kind, "title": f"TODO title {eid}", "pin": pin, "hidden": True, "body": body, **more})
+        return eid
+
+    def pick(head, prompt, icon, sub=False):
+        o = [{"label": f"TODO choice {x}" + (" (right)" if x == "A" else ""), "icon": icon, "reply": "TODO reply"} for x in "ABC"]
+        for x in o if sub else []:
+            x["sub"] = "TODO small print"
+        return {"type": "pick", "head": head, "prompt": prompt, "answer": 0, "options": o}
+
+    def suspects(extra):
+        return [{"label": name, **extra(i, sid), "reply": "TODO reply"} for i, (sid, name) in enumerate(names)]
+
+    prints = [[1, 14, 1, 0], [2, -10, 0, 0], [0, -14, 2, 30]]
+    c["jobs"] = [
+        {"id": "J1", "kind": "exam", "role": "forensic", "tool": "evidence_exam", "model": "PROP_EvMug", "title": "TODO the bagged thing on the exam table",
+         "unlocks": item("forensic", "print_compare", "print", "print", "TODO whose print was on it", model="PROP_EvMug", matches=c["solution"]["who"], confidence=94),
+         "steps": [{"type": "uv", "prompt": "Turn the mug. Shine the lamp. Click the print.", "answer": 2, "options": [
+             {"label": "Smear A", "at": [-0.028, 0.045, 0.058], "reply": "TODO not a print"}, {"label": "Smear B", "at": [-0.086, 0.07, 0.0], "reply": "TODO not a print"},
+             {"label": "Fingerprint", "at": [-0.028, 0.085, -0.058], "reply": "TODO that's the one"}]},
+             {"type": "photo", "prompt": "Put the print in the middle, then click."},
+             {"type": "compare", "test": "print", "prompt": "Whose print is it?", "answer": culprit, "options": suspects(lambda i, sid: {"look": prints[i], "who": sid})}]},
+        {"id": "J2", "kind": "compare", "role": "forensic", "tool": "lab_request", "title": "TODO something to compare in the lab",
+         "unlocks": item("forensic", "lab_request", "record", "bag", "TODO what it matched", model="PROP_EvSample"),
+         "steps": [{"type": "compare", "test": "shoe", "prompt": "TODO which one left this?", "answer": 0, "options": [
+             {"label": f"TODO choice {x}", "look": look, "reply": "TODO reply"} for x, look in zip("ABC", ([2, 0, 1], [3, 1, 1], [0, 1, 2]))]}]},
+        {"id": "J3", "kind": "finance", "role": "intel", "tool": "money_records", "title": "TODO whose money is this?", "unlocks": "E21",
+         "steps": [pick("ACCOUNT", "TODO which account paid?", "record", True), pick("TRANSACTION", "Which entry looks odd?", "log", True), pick("OWNER", "TODO who owns it?", "mugshot")]},
+        {"id": "J4", "kind": "cctv", "role": "intel", "tool": "access_logs", "title": "TODO who is on the tape?",
+         "unlocks": item("intel", "access_logs", "photo", "photo", "TODO what the frame shows. It can prove a statement wrong", timestamp="22:20"),
+         "steps": [pick("BUILDING", "Where do we look?", "map"), pick("CAMERA", "Which camera?", "photo"),
+                   {"type": "still", "head": "TAPE", "prompt": "Scrub the tape. Capture somebody.", "window": ["22:10", "22:30"], "moment": ["22:19", "22:22"], "miss": "TODO an empty frame",
+                    "feed": {"cam": "CAM 07", "place": "TODO place", "scene": "gate", "tracks": [
+                        {"who": c["solution"]["who"], "from": "22:19", "to": "22:22", "path": [[0.15, 0.6], [0.55, 0.55]]}, {"who": "X1", "from": "22:24", "to": "22:29", "path": [[0.9, 0.8], [0.3, 0.85]]}]}},
+                   {"type": "who", "head": "NAME", "prompt": "Who is it?", "answer": culprit, "options": suspects(lambda i, sid: {"icon": "mugshot"})}]},
+        {"id": "J5", "kind": "search", "role": "intel", "tool": "comms_logs", "title": "TODO phone records, GPS or social",
+         "unlocks": item("intel", "comms_logs", "record", "slip", "TODO what the search found", type="phone"),
+         "steps": [pick("RECORD", "TODO which record?", "text"), pick("ENTRY", "TODO which line matters?", "text")]},
+    ]
 
 
 def dump(x, ind=0):

@@ -7,7 +7,7 @@ const INTEL: String = "intel"
 const FIELD: String = "field"
 const ALL: Array[String] = [LEAD, FORENSIC, INTEL, FIELD]
 const NAMES: Dictionary = {
-	LEAD: "Lead Investigator", FORENSIC: "Forensic Analyst", INTEL: "Intelligence Analyst", FIELD: "Field Investigator",
+	LEAD: "Lead Investigator", FORENSIC: "Forensics Specialist", INTEL: "Intelligence Analyst", FIELD: "Field Investigator",
 }
 ## Office node per role. P18-12: the Lead's is a station on the central island, not a desk.
 const DESKS: Dictionary = {LEAD: "LeadDesk", FORENSIC: "ForensicBench", INTEL: "IntelDesk", FIELD: "FieldDesk"}
@@ -23,7 +23,7 @@ const RANKS: Array[String] = ["Detective", "Inspector", "Agent"]
 const TOOLS: Dictionary = {
 	LEAD: [["suspect_files", "Suspect Files"], ["theory", "Theory Cards"], ["accusation", "Accusation Form"]],
 	FORENSIC: [["print_compare", "Print Compare"], ["evidence_exam", "Evidence Exam"], ["lab_request", "Lab Request"]],
-	INTEL: [["comms_logs", "Phone & Email Logs"], ["money_records", "Bank & Purchase Records"], ["access_logs", "Camera & Keycard Logs"]],
+	INTEL: [["comms_logs", "Comms"], ["money_records", "Records"], ["access_logs", "Surveillance"]],
 	FIELD: [["witness_statements", "Witness Statements"], ["scene_photos", "Scene Photos"], ["location_map", "Location Map"]],
 }
 const STATIONS: Dictionary = {LEAD: "Case Island", FORENSIC: "Lab Bench", INTEL: "Intel Computer", FIELD: "Field Desk"}

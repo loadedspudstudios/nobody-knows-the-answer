@@ -117,6 +117,15 @@ func facing(at: Vector3) -> bool:
 	return (_pivot.basis * (at - _centre)).z > -_reach * 0.3
 
 
+## P25-01: where a point on the model is on this control, and whether it is on the side turned to the viewer.
+func spot_at(at: Vector3) -> Vector2:
+	return _cam.unproject_position(_pivot.transform * (at - _centre)) * size / Vector2(_vp.size)
+
+
+func facing_front(at: Vector3) -> bool:
+	return (_pivot.basis * (at - _centre)).z > 0.0
+
+
 func turn_by(d: Vector2) -> void:
 	_turn = Vector2(wrapf(_turn.x + d.x, -PI, PI), clampf(_turn.y + d.y, -1.2, 1.3))
 	_aim()

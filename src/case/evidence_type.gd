@@ -47,6 +47,8 @@ static func of(e: Dictionary) -> String:
 	var pin: Dictionary = e.get("pin", {})
 	var kind := str(e.get("kind", ""))
 	var tool := str(e.get("tool", ""))
+	if e.has("type"):  # P25-07: a records search says what it printed
+		return str(e["type"])
 	if tool == "lab_request" and str(pin.get("piece", "")) != PRINT:
 		return LAB
 	if tool == "print_compare" or str(pin.get("piece", "")) == PRINT:
@@ -82,7 +84,7 @@ static func state_of(e: Dictionary, compared: Dictionary, matched: String) -> St
 		return INCONCLUSIVE
 	match of(e):
 		PRINT:
-			return "MATCH: %s" % matched.to_upper() if matched != "" else (NOT_COMPARED if compared.is_empty() else NO_MATCH)
+			return "MATCH: %s%s" % [matched.to_upper(), " · %d%%" % int(e["confidence"]) if e.has("confidence") else ""] if matched != "" else (NOT_COMPARED if compared.is_empty() else NO_MATCH)
 		LAB:
 			return LAB_TESTED
 		TIMELINE:

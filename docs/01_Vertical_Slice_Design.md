@@ -144,7 +144,7 @@ Four roles in the slice. Each role owns one workstation with exactly three tools
 | Role | Station | Tool 1 | Tool 2 | Tool 3 |
 |---|---|---|---|---|
 | Lead Investigator | Case island | Suspect Files (statements and alibis) | Theory Cards (write, set status) | Accusation Form |
-| Forensic Analyst (Forensics Specialist after the slice, section 18) | Lab bench | Print Compare (match a lifted print to 3 suspect print cards) | Evidence Exam (inspect item photos for details) | Lab Request (send a sample, result prints in 45s) |
+| Forensics Specialist | Lab bench | Print Compare (match a lifted print to 3 suspect print cards) | Evidence Exam (inspect item photos for details) | Lab Request (send a sample, result prints in 45s) |
 | Intelligence Analyst | Computer | Phone and Email Logs | Bank and Purchase Records | Camera and Keycard Logs |
 | Field Investigator | Field desk | Witness Statements | Scene Photos | Location Map |
 

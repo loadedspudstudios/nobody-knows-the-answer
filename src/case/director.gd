@@ -34,7 +34,7 @@ const PAUSE_SECONDS: float = 120.0  # P16-03: once per case
 const SNAPSHOT_SECONDS: float = 30.0  # P16-04
 ## Everything that holds per-case state. Each may implement host_dropped(peer), host_rekey(old, new),
 ## host_sync_to(peer), host_snapshot(to_pid) and host_restore(snapshot, to_peer).
-const CASE_SYSTEMS: Array[String] = ["Investigation", "InvestigationBoard", "Interrogation", "ForensicsLab", "Cctv", "Archive", "Activity", "Leads", "Distractions", "Interruptions", "SupervisorCalls", "OfficeStaff", "CatChase"]
+const CASE_SYSTEMS: Array[String] = ["Investigation", "InvestigationBoard", "Interrogation", "ForensicsLab", "Casework", "Cctv", "Archive", "Activity", "Leads", "Distractions", "Interruptions", "SupervisorCalls", "OfficeStaff", "CatChase"]
 const DROP_BARKS: Array[String] = [
 	"{name} has left the building. Nobody touch their desk. Nobody touch their lunch.",
 	"We've lost {name}. Not emotionally. Technically. Keep working.",
@@ -731,6 +731,9 @@ func _begin_systems() -> void:
 	var lab := get_parent().get_node_or_null("ForensicsLab") as ForensicsLab
 	if lab:
 		lab.host_begin(_current)  # P11: so do the lab answers
+	var work := get_parent().get_node_or_null("Casework") as Casework
+	if work:
+		work.host_begin(_current)  # P25: and what every lab and records job is looking for
 	var cctv := get_parent().get_node_or_null("Cctv") as Cctv
 	if cctv:
 		cctv.host_begin(_current)  # P12: and the CCTV answer and locker code
@@ -934,6 +937,9 @@ func _to_lobby() -> void:
 	var lab := get_parent().get_node_or_null("ForensicsLab") as ForensicsLab
 	if lab:
 		lab.host_end()
+	var work := get_parent().get_node_or_null("Casework") as Casework
+	if work:
+		work.host_end()
 	var cctv := get_parent().get_node_or_null("Cctv") as Cctv
 	if cctv:
 		cctv.host_end()

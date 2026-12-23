@@ -100,6 +100,7 @@ Concise like Keep Talking and Nobody Explodes: the object carries the informatio
 | `still`, `lab`, `bank`, `phone`, `strip` | CCTV frame, lab report, green-bar printout, call log, time ruler | Picked by the game from the kind of evidence (P24). Case files keep writing `photo`, `bag`, `news` or `slip` |
 
 - **Words live in the case data**: `"pin": {"piece": "bag", "big": "DOLLY", "fact": "says PIE TENT", "prop": "PROP_EvDolly"}`. `big` is at most 20 characters, `fact` at most 26. Suspects carry `"mug"`. The validator checks both. The fact states what the page says and never what it means.
+- **A CCTV still shows its own frame** (P25): the place, the person and the time, on the page and on the board.
 - **Colour says who**: tack and sticky are in the player's colour. Point at a thing for its title and their name.
 - **The small tag top left is the evidence number**, in the colour of the department it came from. Two colours: two departments found it together.
 - **Twine goes behind the pieces.** White first, then red (clashes), blue (linked) or green (backs it up).

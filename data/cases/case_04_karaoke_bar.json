@@ -42,7 +42,7 @@
     { "id": "E04", "role": "intel", "tool": "access_logs", "kind": "log", "title": "Bar camera log", "pin": {"piece": "slip", "big": "RED CARDIGAN", "fact": "tea station 21:58, 40 sec"}, "timestamp": "21:58", "body": "21:58 figure in a red cardigan enters behind the bar from the staff door, stands at the tea station 40 seconds, exits. Face not visible.\n22:16 same figure collects mugs from the stage area.", "leads_from": [{"dig": "D8", "text": "line up two of the logs"}] },
     { "id": "E05", "role": "intel", "tool": "access_logs", "kind": "log", "title": "Karaoke system log", "pin": {"piece": "slip", "big": "KYLE_B", "fact": "changed Dean's song 22:05"}, "timestamp": "22:05", "body": "22:05 user KYLE_B logged into DJ booth terminal. Edited queue: Dean's song changed from 'Bohemian Rhapsody' to 'My Heart Will Go On (Extended)'." },
     { "id": "E06", "role": "intel", "tool": "comms_logs", "kind": "text", "title": "Text: Mei to Dean", "pin": {"piece": "slip", "big": "WE ARE DONE", "fact": "\"give me my blender back\""}, "timestamp": "21:31", "body": "21:31 Mei: 'We are DONE talking about this. Give me my blender back.'" },
-    { "id": "E07", "role": "intel", "tool": "money_records", "kind": "record", "title": "Insurance policy and bar finances", "pin": {"piece": "news", "big": "DEAN INSURED", "fact": "$500,000, paid to the bar"}, "body": "The Mic Drop LLC: $90,000 overdue to suppliers. Key Person Life policy purchased 3 weeks ago. Insured: Dean Castellano. Beneficiary: The Mic Drop LLC. Payout: $500,000.", "leads_from": [{"dig": "D9", "text": "find out who gets the payout"}] },
+    { "id": "E07", "role": "intel", "tool": "money_records", "kind": "record", "title": "Insurance policy and bar finances", "pin": {"piece": "news", "big": "DEAN INSURED", "fact": "$500,000, paid to the bar"}, "body": "The Mic Drop LLC: $90,000 overdue to suppliers. Key Person Life policy purchased 3 weeks ago. Insured: Dean Castellano. Beneficiary: The Mic Drop LLC. Payout: $500,000.", "leads_from": [{"job": "J3", "text": "find out who gets the payout"}] },
     { "id": "E08", "role": "forensic", "tool": "print_compare", "kind": "print", "model": "PROP_EvHoneyJar", "title": "Prints on the honey jar", "pin": {"piece": "print", "big": "HONEY JAR", "fact": "fresh prints. Whose?"}, "matches": "S1", "body": "The only unwashed item at the tea station. Fresh prints on the lid. Compare against the 3 suspect print cards.", "leads_from": [{"dig": "D5", "text": "dust the honey spoon too"}] },
     { "id": "E09", "role": "forensic", "tool": "evidence_exam", "kind": "photo", "model": "PROP_EvBarSink", "title": "Cocktail glass and microphone", "pin": {"piece": "bag", "big": "GLASS AND MIC", "fact": "both clean. Gross", "prop": "PROP_EvBarSink"}, "body": "Cocktail glass: washed. Microphone: swabbed at the scene, no residue, just a lot of saliva. Gross.", "leads_from": [{"dig": "D6", "text": "look closer at the sink"}] },
     { "id": "E10", "role": "forensic", "tool": "lab_request", "kind": "lab", "model": "PROP_EvSample", "title": "Lab: honey jar contents", "pin": {"piece": "bag", "big": "POISONED HONEY", "fact": "oleander leaf", "prop": "PROP_EvSample"}, "delay_s": 45, "body": "Honey contains oleander leaf extract, a lethal cardiac poison. Dose consistent with one spoonful." },
@@ -72,12 +72,17 @@
     { "id": "E34", "role": "intel", "tool": "access_logs", "kind": "match", "title": "MATCH: staff door and tea station", "pin": {"piece": "slip", "big": "OPENED FROM INSIDE", "fact": "the office side, 21:57"}, "hidden": true, "body": "Staff door sensor: opened from the office side at 21:57, shut again at 21:59.\nBar camera: red cardigan at the tea station at 21:58.\nThat office has one key.", "timestamp": "21:57" },
     { "id": "E35", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness follow-up: Gary, about the honey", "pin": {"piece": "quote", "big": "NOT THE BAR'S HONEY", "fact": "it lives in the office"}, "hidden": true, "body": "That jar lives in the office. It comes out for Dean and it goes straight back. I asked for a spoonful once and got a look. Tonight it stayed out. It never stays out." },
     { "id": "E36", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Rhonda Fiske, about the policy", "pin": {"piece": "quote", "big": "I INSURE FAMILY", "fact": "only Dean, so far"}, "hidden": true, "body": "Of course he's insured. I insure everyone I love. The others? The others aren't insured yet. I've been very busy. For about three weeks." },
-    { "id": "E37", "role": "forensic", "tool": "lab_request", "kind": "record", "inconclusive": true, "title": "Smudged lift: tea station spoon", "pin": {"piece": "print", "big": "INCONCLUSIVE", "fact": "stuck to the brush"}, "hidden": true, "body": "There's a finger in there somewhere, under a teaspoon of honey. The card is stuck to the brush, and the brush is stuck to the lab." }
+    { "id": "E37", "role": "forensic", "tool": "lab_request", "kind": "record", "inconclusive": true, "title": "Smudged lift: tea station spoon", "pin": {"piece": "print", "big": "INCONCLUSIVE", "fact": "stuck to the brush"}, "hidden": true, "body": "There's a finger in there somewhere, under a teaspoon of honey. The card is stuck to the brush, and the brush is stuck to the lab." },
+    { "id": "E38", "role": "forensic", "tool": "print_compare", "kind": "print", "model": "PROP_EvMug", "title": "Print on the hallway mug", "pin": { "piece": "print", "big": "SALT WATER MUG", "fact": "behind the radiator" }, "hidden": true, "body": "A mug hidden behind the radiator in the hallway. It's salt water, for gargling, and nothing else. Whoever practised in that hallway wasn't at the tea station.", "matches": "S2", "confidence": 91 },
+    { "id": "E39", "role": "forensic", "tool": "lab_request", "kind": "record", "model": "PROP_EvSample", "title": "Lab: hair in the honey lid", "pin": { "piece": "bag", "big": "RHONDA'S HAIR", "fact": "stuck in the honey lid", "prop": "PROP_EvSample" }, "hidden": true, "body": "One curly red hair, stuck under the lid of the honey jar. It's Rhonda Fiske's. She says she never goes behind the bar." },
+    { "id": "E40", "role": "intel", "tool": "access_logs", "kind": "photo", "title": "Still: the DJ booth", "pin": { "piece": "photo", "big": "KYLE, 22:05", "fact": "changing Dean's song", "prop": "PROP_CRTMonitor" }, "hidden": true, "body": "A frame from the DJ booth at 22:05. Kyle Brennan is changing Dean's song and giggling. It's mean, but it isn't murder, and he's nowhere near the tea.", "timestamp": "22:05" },
+    { "id": "E41", "role": "intel", "tool": "money_records", "kind": "record", "type": "record", "title": "Kyle's duet request", "pin": { "piece": "news", "big": "\"A DUET WITH DEAN\"", "fact": "asked for next week" }, "hidden": true, "body": "Karaoke entry form, handed in tonight. Singer: Kyle Brennan. Partner: Dean Castellano. Song: 'something for two'. Date: next Friday. You don't book a duet with a man you're about to poison." }
   ],
   "contradictions": [
     { "a": "E01", "b": "E04", "kind": "lie", "note": "Rhonda says she never went behind the bar; the camera shows a red cardigan at the tea station (needs DJ Lance's statement to tie the cardigan to Rhonda)." },
     { "a": "E02", "b": "E05", "kind": "red_herring", "note": "Kyle says he was in the bathroom; he was at the DJ booth sabotaging Dean's song choice." },
-    { "a": "E03", "b": "E06", "kind": "red_herring", "note": "Mei says they hadn't talked in months; they argued about a blender that night." }
+    { "a": "E03", "b": "E06", "kind": "red_herring", "note": "Mei says they hadn't talked in months; they argued about a blender that night." },
+    { "a": "E02", "b": "E40", "kind": "red_herring", "note": "Kyle says he was in the bathroom. He was at the DJ booth, being petty." }
   ],
   "key_links": [
     { "a": "E01", "b": "E04", "type": "contradicts", "answers": "who" },
@@ -145,18 +150,6 @@
         { "label": "Karaoke log 22:05 + camera 21:58", "reply": "Kyle edited the queue at 22:05. Rude, but songs aren't poison. Mostly.", "retry_s": 15 },
         { "label": "Mei's text 21:31 + bar finances", "reply": "No match. A blender isn't worth $500,000." }
       ] },
-    { "id": "D9", "role": "intel", "tool": "money_records", "action": "money", "title": "Follow the money: the insurance payout (hop 1)", "prompt": "$500,000 is waiting for someone. Who?",
-      "options": [
-        { "label": "Who are the suppliers?", "reply": "Discount Mic Covers Inc. is owed $12,000. That's a lot of mic covers.", "retry_s": 15 },
-        { "label": "Who gets the payout?", "reply": "The Mic Drop LLC. Sole owner: Rhonda Fiske. Keep going.", "next": true },
-        { "label": "What was Dean's bar tab?", "reply": "$0. Dean drank free. Dean was 'family'." }
-      ] },
-    { "id": "D10", "role": "intel", "tool": "money_records", "action": "money", "title": "Follow the money: The Mic Drop LLC (hop 2)", "prompt": "The LLC's records point to three places.", "requires": "D9",
-      "options": [
-        { "label": "The office safe", "reply": "There's a notebook in the safe. With plans.", "unlocks": "E21" },
-        { "label": "The tip jar", "reply": "$14 and a guitar pick.", "retry_s": 10 },
-        { "label": "The jukebox", "reply": "It only accepts quarters from 1987." }
-      ] },
     { "id": "D11", "role": "intel", "tool": "comms_logs", "action": "phone", "title": "Phone trace: numbers from the logs", "prompt": "Dial a number. You can call each one.", "repeat": true,
       "options": [
         { "label": "Green Thumb Nursery", "reply": "\"A lady in a red cardigan asked us last month which houseplants are 'the most dangerous, hypothetically'. Thought you should know.\"" },
@@ -217,6 +210,75 @@
         { "label": "Warm the honey off", "reply": "It slid right off. A clean print is on its way.", "unlocks": "E17", "delay_s": 30 },
         { "label": "Lick it", "reply": "No. The lab keeps a list of people who ask that.", "retry_s": 20 }
       ] }
+  ],
+  "jobs": [
+    { "id": "J1", "kind": "exam", "role": "forensic", "tool": "evidence_exam", "model": "PROP_EvMug", "title": "Hallway mug: \"Sing Loud, Drink Tea\"", "unlocks": "E38", "steps": [
+      { "type": "uv", "prompt": "Turn the mug. Shine the lamp. Click the print.", "answer": 2, "options": [
+        { "label": "Smear A", "at": [-0.028, 0.045, 0.058], "reply": "Salt water. For a sore throat." },
+        { "label": "Smear B", "at": [0.082, 0.07, 0.0], "reply": "Bedazzle glue." },
+        { "label": "Fingerprint", "at": [-0.086, 0.07, 0.0], "reply": "Ridges! That's a fingerprint." }
+      ] },
+      { "type": "photo", "prompt": "Put the print in the middle, then click." },
+      { "type": "compare", "test": "print", "prompt": "Whose print is it?", "answer": 1, "options": [
+        { "label": "Rhonda Fiske", "look": [2, -14, 1, 0], "reply": "Look at the middle. It turns the wrong way.", "who": "S1" },
+        { "label": "Kyle Brennan", "look": [2, 12, 2, 28], "reply": "Ridge for ridge. It's a match.", "who": "S2" },
+        { "label": "Mei Lin", "look": [1, 0, 0, 0], "reply": "Not even close. Different hand.", "who": "S3" }
+      ] }
+    ] },
+    { "id": "J2", "kind": "compare", "role": "forensic", "tool": "lab_request", "title": "Hair in the honey lid", "unlocks": "E39", "steps": [
+      { "type": "compare", "test": "hair", "prompt": "Whose hair is stuck in the honey?", "answer": 2, "options": [
+        { "label": "Kyle's frosted tips", "look": [1, 0, 2, 2], "reply": "Too blond, and far too much gel." },
+        { "label": "Mandy the mannequin", "look": [5, 0, 0, 1], "reply": "That's plastic. Mandy is innocent." },
+        { "label": "Rhonda's curls", "look": [2, 2, 1, 1], "reply": "Same curl, same red. It's real." }
+      ] }
+    ] },
+    { "id": "J3", "kind": "finance", "role": "intel", "tool": "money_records", "title": "Who gets the $500,000?", "unlocks": "E21", "steps": [
+      { "type": "pick", "head": "ACCOUNT", "prompt": "The insurance is about to pay out. To whom?", "answer": 1, "options": [
+        { "label": "Discount Mic Covers", "sub": "$12,000", "reply": "They're owed for a lot of mic covers." },
+        { "label": "The Mic Drop LLC", "sub": "$500,000", "reply": "The bar gets everything. Look inside." },
+        { "label": "Dean's bar tab", "sub": "$0", "reply": "Dean drank free. Dean was 'family'." }
+      ] },
+      { "type": "pick", "head": "TRANSACTION", "prompt": "Which entry looks odd?", "answer": 0, "options": [
+        { "label": "Office safe: notebook", "sub": "$410,000", "reply": "It has plans in it. And palm trees." },
+        { "label": "The tip jar", "sub": "+ $14", "reply": "And a guitar pick." },
+        { "label": "The jukebox", "sub": "+ $3", "reply": "It only takes coins from 1987." }
+      ] },
+      { "type": "pick", "head": "OWNER", "prompt": "Who owns The Mic Drop LLC?", "answer": 0, "options": [
+        { "label": "Rhonda Fiske", "icon": "mugshot", "reply": "Sole owner. Nobody else signs." },
+        { "label": "Mei Lin", "icon": "mugshot", "reply": "She owns a blender. She'd like it back." },
+        { "label": "Kyle Brennan", "icon": "mugshot", "reply": "He owns eleven jackets." }
+      ] }
+    ] },
+    { "id": "J4", "kind": "cctv", "role": "intel", "tool": "access_logs", "title": "Who changed Dean's song?", "unlocks": "E40", "steps": [
+      { "type": "pick", "head": "BUILDING", "prompt": "Where do we look?", "answer": 1, "options": [
+        { "label": "Pizza place", "icon": "map", "reply": "Sal is counting coins." },
+        { "label": "The Mic Drop", "icon": "map", "reply": "That's the one." },
+        { "label": "Bus station", "icon": "map", "reply": "Nobody. It's a karaoke night." }
+      ] },
+      { "type": "pick", "head": "CAMERA", "prompt": "Which camera?", "answer": 0, "options": [
+        { "label": "DJ booth", "icon": "photo", "reply": "That's the one." },
+        { "label": "Kitchen", "icon": "photo", "reply": "A blender, sitting alone." },
+        { "label": "Ice machine", "icon": "photo", "reply": "It's making ice." }
+      ] },
+      { "type": "still", "head": "TAPE", "prompt": "Scrub the tape. Capture somebody.", "window": ["22:00", "22:15"], "moment": ["22:04", "22:07"], "miss": "A disco ball. It's doing its best.", "feed": { "cam": "CAM 07", "place": "DJ booth", "scene": "stage", "tracks": [{ "who": "S2", "from": "22:04", "to": "22:07", "path": [[0.8, 0.8], [0.6, 0.55]] }, { "who": "S3", "from": "22:09", "to": "22:14", "path": [[0.2, 0.8], [0.4, 0.8]] }] } },
+      { "type": "who", "head": "NAME", "prompt": "Who is it?", "answer": 1, "options": [
+        { "label": "Rhonda Fiske", "icon": "mugshot", "reply": "No. Look at the clothes." },
+        { "label": "Kyle Brennan", "icon": "mugshot", "reply": "That's them. Print it." },
+        { "label": "Mei Lin", "icon": "mugshot", "reply": "No. Look at the clothes." }
+      ] }
+    ] },
+    { "id": "J5", "kind": "search", "role": "intel", "tool": "money_records", "title": "What did Kyle ask for?", "unlocks": "E41", "steps": [
+      { "type": "pick", "head": "PERSONNEL", "prompt": "Whose file?", "answer": 1, "options": [
+        { "label": "Rhonda Fiske", "icon": "mugshot", "reply": "It just says 'BOSS'." },
+        { "label": "Kyle Brennan", "icon": "mugshot", "reply": "Eleven entry forms. All with glitter." },
+        { "label": "Mei Lin", "icon": "mugshot", "reply": "Two forms. Both are about a blender." }
+      ] },
+      { "type": "pick", "head": "FORM", "prompt": "Which form is new?", "answer": 2, "options": [
+        { "label": "'Best Jacket' entry", "icon": "record", "reply": "He won. He was the only one." },
+        { "label": "'Louder mic' request", "icon": "record", "reply": "Refused. Six times." },
+        { "label": "Duet request", "icon": "record", "reply": "Handed in tonight." }
+      ] }
+    ] }
   ],
   "chains": [
     { "id": "C1", "kind": "weapon", "from": {"role": "field", "item": "E12"}, "to": {"role": "forensic", "dig": "D16"}, "ask": "The time of death", "result": "E33" },

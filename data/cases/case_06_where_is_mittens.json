@@ -41,7 +41,7 @@
     { "id": "E03", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Statement: Barb Kowalski", "pin": {"piece": "quote", "big": "NOT SEEN IN WEEKS", "fact": "\"I don't feed her\""}, "about": ["S3"], "body": "I haven't seen Mittens in weeks. I certainly don't feed her. She's on a diet. I respect that. I respect the Hendersons. I respect diets.", "leads_from": [{"ask": "intel", "kind": 0, "who": "S3"}] },
     { "id": "E04", "role": "intel", "tool": "access_logs", "kind": "log", "title": "Doorbell camera, house 2", "pin": {"piece": "slip", "big": "WAGON MEOWS", "fact": "07:42, small child"}, "timestamp": "07:42", "body": "07:00 orange cat asleep on silver sedan hood\n07:38 silver sedan leaves (cat jumps off)\n07:42 small child pulls a red wagon past, blanket over the top. Audio: the wagon meows\n09:15 same child runs past with newspapers", "leads_from": [{"dig": "D8", "text": "line up two of the logs"}] },
     { "id": "E05", "role": "intel", "tool": "access_logs", "kind": "log", "title": "Sudsy's Car Wash loyalty card", "pin": {"piece": "slip", "big": "D. TROUT", "fact": "car wash, Saturday 07:45"}, "timestamp": "07:45", "body": "Card holder: D. Trout. Visits: every Saturday 07:45. Package: 'Ultimate Shine + Undercarriage + Secret Wax'." },
-    { "id": "E06", "role": "intel", "tool": "money_records", "kind": "record", "title": "Kev's Pet Finders ledger (from piggy bank)", "pin": {"piece": "news", "big": "$50 PENDING", "fact": "Mittens, written 07:50"}, "body": "Garcia dog: FOUND! +$40\nPemberton parrot: FOUND! +$25\nMittens: $50 pending (written in crayon, dated Saturday 07:50) Stapled to the back: a Neighborhood Watch slip. 'All lost-pet reports are kept in the Records Archive: WITNESS STATEMENTS, filed 30 Sep, box W-19.'", "leads_from": [{"dig": "D9", "text": "find out where the money goes"}] },
+    { "id": "E06", "role": "intel", "tool": "money_records", "kind": "record", "title": "Kev's Pet Finders ledger (from piggy bank)", "pin": {"piece": "news", "big": "$50 PENDING", "fact": "Mittens, written 07:50"}, "body": "Garcia dog: FOUND! +$40\nPemberton parrot: FOUND! +$25\nMittens: $50 pending (written in crayon, dated Saturday 07:50) Stapled to the back: a Neighborhood Watch slip. 'All lost-pet reports are kept in the Records Archive: WITNESS STATEMENTS, filed 30 Sep, box W-19.'", "leads_from": [{"job": "J3", "text": "find out where the money goes"}] },
     { "id": "E07", "role": "intel", "tool": "money_records", "kind": "record", "title": "Pet store receipts: B. Kowalski", "pin": {"piece": "slip", "big": "40 CANS A WEEK", "fact": "Barb has no cat"}, "body": "Every week: 40 cans of Gourmet Salmon Supreme cat food. Barb does not own a cat." },
     { "id": "E08", "role": "intel", "tool": "comms_logs", "kind": "post", "title": "Maple Court neighborhood app", "pin": {"piece": "slip", "big": "$50 REWARD", "fact": "posted 09:30"}, "timestamp": "09:30", "body": "09:30 Hendersons: 'MITTENS IS MISSING. $50 reward. She is on a diet, do not feed her.'\n09:34 Kevin Pham: 'Lost a cat? Kev's Pet Finders can find ANY pet. Rates negotiable.'" },
     { "id": "E09", "role": "forensic", "tool": "print_compare", "kind": "print", "model": "PROP_EvTunaCan", "title": "Prints on tuna can under the hedge", "pin": {"piece": "print", "big": "TUNA CAN", "fact": "small, sticky. Whose?"}, "matches": "S1", "body": "Small, sticky prints on an empty tuna can found under the Hendersons' hedge. Compare against the 3 suspect print cards." },
@@ -73,13 +73,18 @@
     { "id": "E35", "role": "intel", "tool": "access_logs", "kind": "match", "title": "MATCH: the late newspaper", "pin": {"piece": "slip", "big": "2 HOURS OF 'BREAK'", "fact": "first paper out at 09:15"}, "hidden": true, "body": "Paper depot: route 3 bundle picked up at 07:00.\nMrs. Ono's doorstep: first paper at 09:15.\nThe delivery sheet says 'BREAK (business)' in orange crayon.", "timestamp": "09:15" },
     { "id": "E36", "role": "forensic", "tool": "lab_request", "kind": "record", "model": "PROP_EvSample", "title": "Lab result: Kevin's business card", "pin": {"piece": "bag", "big": "A FISHY BUSINESS", "fact": "tuna, and one orange hair", "prop": "PROP_EvSample"}, "hidden": true, "body": "The card smells of tuna and has one orange hair stuck to it. The hair belongs to a cat. The card says 'Discretion guaranteed'." },
     { "id": "E37", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Kevin Pham, about the wagon", "pin": {"piece": "quote", "big": "THE CUSHION MEOWED", "fact": "'it was a bumpy road'"}, "hidden": true, "body": "That's not cat fur, it's cushion fur. I was moving a cushion. It meowed because the road was bumpy. The cushion's name is Cushion." },
-    { "id": "E38", "role": "forensic", "tool": "lab_request", "kind": "record", "inconclusive": true, "title": "Smudged lift: wagon handle", "pin": {"piece": "print", "big": "INCONCLUSIVE", "fact": "mostly jelly"}, "hidden": true, "body": "Half a thumb and a lot of strawberry jelly. It's small and it's sticky, and that's everybody on this street under ten." }
+    { "id": "E38", "role": "forensic", "tool": "lab_request", "kind": "record", "inconclusive": true, "title": "Smudged lift: wagon handle", "pin": {"piece": "print", "big": "INCONCLUSIVE", "fact": "mostly jelly"}, "hidden": true, "body": "Half a thumb and a lot of strawberry jelly. It's small and it's sticky, and that's everybody on this street under ten." },
+    { "id": "E39", "role": "forensic", "tool": "print_compare", "kind": "print", "model": "PROP_EvMug", "title": "Print on the doorstep mug", "pin": { "piece": "print", "big": "MUG OF MILK", "fact": "on a doorstep. Whose?" }, "hidden": true, "body": "A mug of milk left out on the step of house 4. It's full, and it has a leaf in it. Whoever put it there was expecting a cat, and the cat never came.", "matches": "S3", "confidence": 95 },
+    { "id": "E40", "role": "forensic", "tool": "lab_request", "kind": "record", "model": "PROP_EvSample", "title": "Lab: lollipop from the hedge", "pin": { "piece": "bag", "big": "KEVIN'S LOLLIPOP", "fact": "under the hedge", "prop": "PROP_EvSample" }, "hidden": true, "body": "A half-licked strawberry lollipop from under the Hendersons' hedge, next to the tuna can. It was Kevin Pham's. He'd like it back." },
+    { "id": "E41", "role": "intel", "tool": "access_logs", "kind": "photo", "title": "Still: the print shop", "pin": { "piece": "photo", "big": "KEVIN, 08:10", "fact": "ordering 'FOUND!' flyers", "prop": "PROP_CRTMonitor" }, "hidden": true, "body": "A frame from Copy Cat Print Shop at 08:10. Kevin Pham is standing on a box to reach the counter. He's paying in quarters, an hour before Mittens was reported missing.", "timestamp": "08:10" },
+    { "id": "E42", "role": "intel", "tool": "money_records", "kind": "post", "type": "message", "title": "Scheduled post: 'WE FOUND HER!'", "pin": { "piece": "slip", "big": "\"WE FOUND HER!\"", "fact": "written at 07:55" }, "hidden": true, "body": "Kev's Pet Finders, saved 07:55, to be posted on Monday: 'WE FOUND HER! Mittens is SAFE thanks to us. She was very brave. So was I.' Mittens was reported missing at 09:00." }
   ],
   "contradictions": [
     { "a": "E01", "b": "E12", "kind": "lie", "note": "Kevin says he was delivering papers all morning; his route was two hours late." },
     { "a": "E01", "b": "E06", "kind": "lie", "note": "Kevin says 'Who's Mittens?' but logged her as $50 pending at 07:50, before the reward was posted at 09:30." },
     { "a": "E02", "b": "E05", "kind": "red_herring", "note": "Dennis broke his own HOA rule by washing his car at 07:45. Embarrassing, not criminal." },
-    { "a": "E03", "b": "E07", "kind": "red_herring", "note": "Barb secretly feeds Mittens. A diet crime, not a catnapping." }
+    { "a": "E03", "b": "E07", "kind": "red_herring", "note": "Barb secretly feeds Mittens. A diet crime, not a catnapping." },
+    { "a": "E01", "b": "E41", "kind": "lie", "note": "Kevin says he was delivering newspapers all morning. At 08:10 he was ordering flyers." }
   ],
   "key_links": [
     { "a": "E09", "b": "E01", "type": "supports", "answers": "who" },
@@ -148,18 +153,6 @@
         { "label": "Doorbell 07:38 sedan + Car wash 07:45", "reply": "They line up, but that's just Dennis going to the car wash. Not a cat crime.", "retry_s": 15 },
         { "label": "Barb's salmon receipts + app post 09:30", "reply": "No match. Unrelated, unless salmon can read." }
       ] },
-    { "id": "D9", "role": "intel", "tool": "money_records", "action": "money", "title": "Follow the money: Kev's ledger (hop 1)", "prompt": "Kev's Pet Finders has earned $65 this year. Where did it go?",
-      "options": [
-        { "label": "Into the piggy bank", "reply": "The piggy bank has $3 and a note: 'see the plan'. Follow it.", "next": true },
-        { "label": "Spent on Captain Chunk tuna", "reply": "$62 of Captain Chunk Kids' Packs. That's a lot of tuna for one boy.", "retry_s": 15 },
-        { "label": "Donated to the animal shelter", "reply": "The shelter has never heard of Kev. They'd like to, though." }
-      ] },
-    { "id": "D10", "role": "intel", "tool": "money_records", "action": "money", "title": "Follow the money: the piggy bank (hop 2)", "prompt": "Inside the piggy bank: $3, a crayon, and some folded papers.", "requires": "D9",
-      "options": [
-        { "label": "The folded papers", "reply": "A business plan. A very honest one.", "unlocks": "E22" },
-        { "label": "The crayon", "reply": "Orange. Of course it's orange.", "retry_s": 10 },
-        { "label": "The $3", "reply": "Three dollars. Not evidence. Just sad." }
-      ] },
     { "id": "D11", "role": "intel", "tool": "comms_logs", "action": "phone", "title": "Phone trace: numbers from the app", "prompt": "Dial a number from the neighborhood app. You can call each one.", "repeat": true,
       "options": [
         { "label": "House 4 (Barb)", "reply": "\"Hello? This is Barb. I may have been feeding Mittens. Daily. Twice. I have 40 cans of salmon and nobody to give them to.\"" },
@@ -220,6 +213,75 @@
         { "label": "Compare it with toast", "reply": "A perfect match. Different case.", "retry_s": 20 },
         { "label": "Take the jelly off", "reply": "Wiped, dried and dusted. A clean print is on its way.", "unlocks": "E18", "delay_s": 30 }
       ] }
+  ],
+  "jobs": [
+    { "id": "J1", "kind": "exam", "role": "forensic", "tool": "evidence_exam", "model": "PROP_EvMug", "title": "Doorstep mug: \"I am NOT a cat lady\"", "unlocks": "E39", "steps": [
+      { "type": "uv", "prompt": "Turn the mug. Shine the lamp. Click the print.", "answer": 1, "options": [
+        { "label": "Smear A", "at": [-0.028, 0.045, 0.058], "reply": "Milk. Lots of milk." },
+        { "label": "Fingerprint", "at": [-0.028, 0.085, -0.058], "reply": "Ridges! That's a fingerprint." },
+        { "label": "Smear B", "at": [0.082, 0.07, 0.0], "reply": "One orange hair." }
+      ] },
+      { "type": "photo", "prompt": "Put the print in the middle, then click." },
+      { "type": "compare", "test": "print", "prompt": "Whose print is it?", "answer": 2, "options": [
+        { "label": "Kevin Pham", "look": [1, 14, 1, 0], "reply": "Look at the middle. It turns the wrong way.", "who": "S1" },
+        { "label": "Dennis Trout", "look": [2, -10, 0, 0], "reply": "The ridges don't meet.", "who": "S2" },
+        { "label": "Barb Kowalski", "look": [1, -14, 2, 30], "reply": "Ridge for ridge. It's a match.", "who": "S3" }
+      ] }
+    ] },
+    { "id": "J2", "kind": "compare", "role": "forensic", "tool": "lab_request", "title": "The half-licked lollipop", "unlocks": "E40", "steps": [
+      { "type": "compare", "test": "dna", "prompt": "Who licked it?", "answer": 0, "options": [
+        { "label": "Kevin Pham", "look": [8, 22, 41, 57, 83], "reply": "Every band. He's nine and he left it in the hedge." },
+        { "label": "Dennis Trout", "look": [8, 30, 45, 70, 90], "reply": "Two bands off. Dennis thinks sugar is a violation." },
+        { "label": "Mittens", "look": [15, 28, 52, 63, 77], "reply": "That's a cat. Cats don't lick strawberry." }
+      ] }
+    ] },
+    { "id": "J3", "kind": "finance", "role": "intel", "tool": "money_records", "title": "Where do Kev's earnings go?", "unlocks": "E22", "steps": [
+      { "type": "pick", "head": "ACCOUNT", "prompt": "Kev's Pet Finders made $65. Follow it.", "answer": 0, "options": [
+        { "label": "Piggy bank", "sub": "$3", "reply": "It has a note in it: 'see the plan'." },
+        { "label": "Captain Chunk tuna", "sub": "- $62", "reply": "That's a lot of tuna for one boy." },
+        { "label": "Animal shelter", "sub": "$0", "reply": "They've never heard of Kev." }
+      ] },
+      { "type": "pick", "head": "TRANSACTION", "prompt": "What's in the piggy bank?", "answer": 2, "options": [
+        { "label": "Three dollars", "sub": "$3", "reply": "Not evidence. Just sad." },
+        { "label": "One crayon", "sub": "$0", "reply": "Orange. Of course it's orange." },
+        { "label": "Folded papers", "sub": "4 steps", "reply": "'Step 1: Pet goes missing.'" }
+      ] },
+      { "type": "pick", "head": "OWNER", "prompt": "Who runs Kev's Pet Finders?", "answer": 1, "options": [
+        { "label": "Mrs. Pham", "icon": "mugshot", "reply": "She thinks it's a school project." },
+        { "label": "Kevin Pham", "icon": "mugshot", "reply": "Boss, driver and head of tuna." },
+        { "label": "Barb Kowalski", "icon": "mugshot", "reply": "She'd do it for free." }
+      ] }
+    ] },
+    { "id": "J4", "kind": "cctv", "role": "intel", "tool": "access_logs", "title": "Who was at the print shop?", "unlocks": "E41", "steps": [
+      { "type": "pick", "head": "BUILDING", "prompt": "Where do we look?", "answer": 2, "options": [
+        { "label": "Sudsy's Car Wash", "icon": "map", "reply": "Dennis. He's singing." },
+        { "label": "Pet store", "icon": "map", "reply": "Forty cans, one Barb." },
+        { "label": "Copy Cat Print Shop", "icon": "map", "reply": "That's the one." }
+      ] },
+      { "type": "pick", "head": "CAMERA", "prompt": "Which camera?", "answer": 0, "options": [
+        { "label": "Front counter", "icon": "photo", "reply": "That's the one." },
+        { "label": "Paper room", "icon": "photo", "reply": "It's full of paper." },
+        { "label": "Back door", "icon": "photo", "reply": "A cat. Not that cat." }
+      ] },
+      { "type": "still", "head": "TAPE", "prompt": "Scrub the tape. Capture somebody.", "window": ["08:00", "08:20"], "moment": ["08:09", "08:12"], "miss": "Nobody. The bell on the counter looks lonely.", "feed": { "cam": "CAM 07", "place": "Print shop counter", "scene": "room", "tracks": [{ "who": "S1", "from": "08:09", "to": "08:12", "path": [[0.1, 0.9], [0.5, 0.8]] }] } },
+      { "type": "who", "head": "NAME", "prompt": "Who is it?", "answer": 0, "options": [
+        { "label": "Kevin Pham", "icon": "mugshot", "reply": "That's them. Print it." },
+        { "label": "Dennis Trout", "icon": "mugshot", "reply": "No. Look at the clothes." },
+        { "label": "Barb Kowalski", "icon": "mugshot", "reply": "No. Look at the clothes." }
+      ] }
+    ] },
+    { "id": "J5", "kind": "search", "role": "intel", "tool": "money_records", "title": "Who posted about Mittens?", "unlocks": "E42", "steps": [
+      { "type": "pick", "head": "SOCIAL", "prompt": "Which page?", "answer": 1, "options": [
+        { "label": "Maple Court Moms", "icon": "post", "reply": "It's all about bins." },
+        { "label": "Kev's Pet Finders", "icon": "post", "reply": "One post is waiting to go out." },
+        { "label": "HOA Fans", "icon": "post", "reply": "One member. It's Dennis." }
+      ] },
+      { "type": "pick", "head": "POST", "prompt": "Which post is odd?", "answer": 2, "options": [
+        { "label": "'100% success rate'", "icon": "post", "reply": "Three pets. All on his paper route." },
+        { "label": "'I found a parrot'", "icon": "post", "reply": "The parrot looks annoyed." },
+        { "label": "'WE FOUND HER!'", "icon": "post", "reply": "It was written before she was lost." }
+      ] }
+    ] }
   ],
   "chains": [
     { "id": "C1", "kind": "reconstruct", "from": {"role": "intel", "item": "E04"}, "to": {"role": "field", "dig": "D16"}, "ask": "The trail of sightings", "result": "E34" },

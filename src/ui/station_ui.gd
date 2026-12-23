@@ -22,6 +22,7 @@ var _hold_btn: Button
 var _lab_label: Label
 var _dig: Dictionary = {}  # P3B: the minigame open in the viewer
 var _dig_lock_label: Label
+var _job: String = ""  # P25: the lab or records job open in the viewer
 var _dust: Dictionary = {}  # dig_id -> 0..1 dusting progress (lift)
 var _enhance: Dictionary = {}  # dig_id -> {"index": int, "step": int}
 var _inbox_btn: Button  # P14-02/03: leads + request slips
@@ -29,14 +30,15 @@ var _last_item: Dictionary = {}  # the last evidence item viewed (a slip answer 
 var _compose: Dictionary = {}  # P14-03 slip being written: {to, kind, subject, board}
 const ACTION_VERB: Dictionary = {
 	"interview": "Ask", "reinterview": "Ask", "warrant": "Request", "lift": "Use", "hotspot": "Inspect",
-	"labtest": "Run", "crossref": "Compare", "money": "Follow", "phone": "Dial", "enhance": "Enhance", "travel": "Check",
+	"labtest": "Run", "crossref": "Compare", "phone": "Dial", "enhance": "Enhance", "travel": "Check",
 	"trail": "Follow", "getaway": "Check", "leak": "Compare", "death_window": "Time",
 }
 
 
+const JOB_ICON: Dictionary = {"exam": "print", "compare": "lab", "finance": "record", "cctv": "photo", "search": "log"}
 const DIG_ICON: Dictionary = {  # the picture on a task card without a model
 	"interview": "statement", "reinterview": "statement", "warrant": "record", "lift": "print", "hotspot": "photo",
-	"labtest": "lab", "crossref": "match", "money": "record", "phone": "log", "enhance": "photo", "travel": "map",
+	"labtest": "lab", "crossref": "match", "phone": "log", "enhance": "photo", "travel": "map",
 	"trail": "map", "getaway": "log", "leak": "email", "death_window": "lab",
 }
 
@@ -65,11 +67,12 @@ func _ready() -> void:
 	inv.evidence_changed.connect(func() -> void:
 		_picks = {}
 		if _panel.visible:
-			_show_tool(_tool))
+			_show_tool(_tool, _job))
 	inv.compare_result.connect(func(_e: String, _i: int, _m: bool) -> void: _refresh_viewer())
 	inv.lab_changed.connect(func(_e: String) -> void: _refresh_viewer())
 	inv.dig_result.connect(func(_d: String, _i: int, _r: String) -> void: if not _dig.is_empty(): _refresh_viewer())
 	inv.digs_changed.connect(func() -> void: if _panel.visible: _show_tool(_tool, _dig.get("id", "")))
+	_watch_jobs.call_deferred()
 	inv.accusation_options_changed.connect(func() -> void: if _tool == "accusation": _refresh_viewer())
 	var leads := _leads()
 	if leads:
@@ -80,6 +83,12 @@ func _ready() -> void:
 	Session.state_changed.connect(func(n: Session.State, _o: Session.State) -> void:
 		if n != Session.State.INVESTIGATION:
 			close())
+
+
+func _watch_jobs() -> void:
+	Casework.of(self).jobs_changed.connect(func(id: String) -> void:
+		if _panel.visible and _tool != "inbox" and _tool != "compose" and (id == "" or Casework.of(self).mine(id).get("tool", "") == _tool):
+			_mark_job(id))
 
 
 func is_open() -> bool:
@@ -155,6 +164,7 @@ func _items(tool: String) -> Array:
 
 func _show_tool(tool: String, keep_dig: String = "") -> void:
 	_tool = tool
+	_job = ""
 	_item = {}
 	_dig = {}
 	_search = ""
@@ -189,6 +199,7 @@ func _show_tool(tool: String, keep_dig: String = "") -> void:
 			b.pressed.connect(func() -> void:
 				_item = e
 				_dig = {}
+				_job = ""
 				_refresh_viewer())
 		if not items.is_empty():
 			_item = items[0]
@@ -203,11 +214,28 @@ func _show_tool(tool: String, keep_dig: String = "") -> void:
 		b.set_meta("id", g["id"])
 		b.pressed.connect(func() -> void:
 			_item = {}
+			_job = ""
 			_dig = g
 			_refresh_viewer())
 		if g["id"] == keep_dig or (_item.is_empty() and _dig.is_empty()):
 			_item = {}
 			_dig = g
+	# P25: the longer lab and records jobs.
+	for j: Dictionary in Casework.of(self).jobs:
+		if j["tool"] != tool:
+			continue
+		var id := str(j["id"])
+		var b := RetroScreen.card(_list, str(j["model"]) if j["kind"] == "exam" else "", JOB_ICON[j["kind"]], str(j["title"]), _job_note(j)[0], _job_note(j)[1])
+		b.set_meta("id", id)
+		b.pressed.connect(func() -> void:
+			_item = {}
+			_dig = {}
+			_job = id
+			_refresh_viewer())
+		if id == keep_dig or (_item.is_empty() and _dig.is_empty() and _job == ""):
+			_item = {}
+			_dig = {}
+			_job = id
 	# P24-06: what a teammate's find would open. It says who to ask, not what about.
 	for w: Dictionary in _inv().waiting:
 		if w["tool"] == tool:
@@ -216,6 +244,44 @@ func _show_tool(tool: String, keep_dig: String = "") -> void:
 			b.disabled = true
 			b.mouse_filter = Control.MOUSE_FILTER_PASS
 	_refresh_viewer()
+
+
+func _job_note(j: Dictionary) -> Array:
+	if j["done"]:
+		return ["✔ Done", RetroScreen.GREEN.darkened(0.2)]
+	return ["◆ On the tray in the lab" if j["kind"] == "exam" else "◆ To do", Color(0.12, 0.38, 0.72)]
+
+
+## A job moved on. Its own view redraws itself; the list only needs a new line, unless jobs came or went.
+func _mark_job(id: String) -> void:
+	for b: Node in _list.get_children():
+		if id != "" and b.get_meta("id", "") == id and not b.is_queued_for_deletion() and not Casework.of(self).mine(id)["done"]:
+			return
+	_show_tool(_tool, _job if _job != "" else str(_dig.get("id", "")))
+
+
+## P25: open a report from the job that made it.
+func _open_item(eid: String) -> void:
+	for e: Dictionary in _inv().evidence:
+		if e["id"] == eid:
+			_show_tool(e["tool"])
+			_item = e
+			_dig = {}
+			_job = ""
+			_refresh_viewer()
+
+
+func _view_job() -> void:
+	var j := Casework.of(self).mine(_job)
+	if j.get("kind", "") != "exam" or j["done"]:
+		var view := CaseworkView.make(_job, 762.0)
+		view.open_item.connect(_open_item)
+		_viewer.add_child(view)
+		return
+	UiKit.label(str(j["title"]), 28, UiKit.INK, _viewer)
+	_exam_mat(str(j["model"]))
+	UiKit.label("It's in a sealed bag on the exam table.", 25, UiKit.INK, _viewer)
+	UiKit.label("Go to the Forensics Lab to open it.", 25, UiKit.INK, _viewer)
 
 
 func _card_note(e: Dictionary) -> String:
@@ -232,7 +298,7 @@ func _clear_viewer() -> void:
 	for c: Node in _viewer.get_children():
 		_viewer.remove_child(c)
 		c.queue_free()
-	var open_id: String = _dig.get("id", _item.get("id", ""))
+	var open_id: String = _job if _job != "" else str(_dig.get("id", _item.get("id", "")))
 	for b: Node in _list.get_children():
 		if b is Button:
 			(b as Button).button_pressed = b.get_meta("id", "") == open_id
@@ -258,6 +324,9 @@ func _refresh_viewer() -> void:
 		"accusation":
 			_view_accusation()
 			return
+	if _job != "":
+		_view_job()
+		return
 	if not _dig.is_empty():
 		_view_dig()
 		return
@@ -716,6 +785,7 @@ func _go_lead(ld: Dictionary) -> void:
 			if e["id"] == ld["eid"]:
 				_item = e
 				_dig = {}
+				_job = ""
 				_refresh_viewer()
 
 

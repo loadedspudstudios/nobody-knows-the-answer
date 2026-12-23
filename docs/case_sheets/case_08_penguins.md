@@ -74,14 +74,14 @@ Millbrook Zoo had twelve penguins at lunchtime. It now has eleven penguins and a
   - Harbour pitch permits ✔ → E15 after 30s: "Warrant granted. The permit reaches Intel in about 30 seconds."  
   - Flamingo medical records: "Denied. 'They've suffered enough.'"  
   - The zoo's laundry list: "Granted. Forty towels. No penguins. The judge is disappointed."  
-- **[D19] Interview: Rex Calloway, about the raincoat** (interview, Suspect Files) · opens when Forensic Analyst pins E09  
+- **[D19] Interview: Rex Calloway, about the raincoat** (interview, Suspect Files) · opens when Forensics Specialist pins E09  
   _Rex would like to sell you a cone instead._  
   - Is it going to rain? (locks 20s): "It might. Somewhere. On somebody short."  
   - Who was the raincoat for? ✔ → E35: "My nephew. You wouldn't know him..."  
   - What flavour is yellow? (locks 20s): "Banana. It's always banana."  
 
 
-## Forensic Analyst (private)
+## Forensics Specialist (private)
 
 **Print Compare**
 
@@ -91,6 +91,9 @@ Millbrook Zoo had twelve penguins at lunchtime. It now has eleven penguins and a
   *Print Compare answer (shown to Forensic only after they pick): matches Rex Calloway.*
 - **[E16] Clean lift: sprat bucket** · *hidden until unlocked by D5#3, D20#2*  
   A clean print on the handle of a sprat bucket left by the pool. Compare against the 3 suspect print cards.
+  *Print Compare answer (shown to Forensic only after they pick): matches Rex Calloway.*
+- **[E37] Print on the souvenir mug** · *hidden until unlocked by J1*  
+  A souvenir penguin mug from beside the pool, full of sprats. Somebody was pouring them out one at a time. One sticky print on the handle.
   *Print Compare answer (shown to Forensic only after they pick): matches Rex Calloway.*
 
 **Evidence Exam**
@@ -113,6 +116,8 @@ Millbrook Zoo had twelve penguins at lunchtime. It now has eleven penguins and a
   There's half an ice cream wafer stuck in the tread. The other half is in one of the big shoe prints beside the penguin pool. They fit together perfectly.
 - **[E36] Smudged lift: sprat bucket** · *hidden until unlocked by D5#2*  
   A wet woolly smudge with something sticky underneath it. The lab can prove that it was a bucket.
+- **[E38] Lab: thread on the side gate** · *hidden until unlocked by J2*  
+  The thread on the penguin house gate is red and white striped cotton with vanilla ice cream on it. It's from Rex Calloway's apron. He says he's never been inside the zoo.
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
@@ -142,22 +147,30 @@ Millbrook Zoo had twelve penguins at lunchtime. It now has eleven penguins and a
   - Dry it and dust again ✔ → E16 after 30s: "That did it. A clean print is on its way."  
   - Ask a penguin (locks 20s): "Eleven penguins, no comment."  
 
+- **[J1] Souvenir mug, full of fish** (exam, exam table in the Forensics Lab) → E37 (Print on the souvenir mug)  
+  - Turn the mug. Shine the lamp. Click the print. Smear A ("Sprats. The mug is full of sprats.") / Smear B ("Penguin. He had a look.") / **Fingerprint** ✔ ("Ridges! That's a fingerprint.")  
+  - Photograph it dead centre (a sloppy shot is INCONCLUSIVE; take another)  
+  - Whose print is it? Nina Patel ("Look at the middle. It turns the wrong way.") / **Rex Calloway** ✔ ("Ridge for ridge. It's a match.") / Dolly Vance ("Not even close. Different hand.")  
+
+- **[J2] Thread on the side gate** (compare, Lab Request) → E38 (Lab: thread on the side gate)  
+  - Whose clothes got caught? Nina's uniform ("Checks. This thread has stripes.") / Dolly's scarf ("Too fluffy, and far too fashionable.") / **Rex's apron** ✔ ("Red and white stripes, with vanilla on.")  
+
 
 ## Intelligence Analyst (private)
 
-**Phone and Email Logs**
+**Comms**
 
 - **[E07] Dolly's live video** · 14:40  
   'Flamingo Yoga with Dolly', live from 14:40 to 15:31. Fifty-one minutes, one take, no cuts. She falls over at 15:04 and says a word the flamingos had not heard before.
 
-**Bank and Purchase Records**
+**Records**
 
 - **[E06] Orders: Rex's Royal Ices**  
   Three days ago: 20 kg of sprats. 1 stool, extra small. 1 painted sign: 'COME AND MEET A REAL PENGUIN'. There is no fish-flavoured ice cream on the menu.
-  *Leads once packed: find out who paid for the sprats (D9)*
+  *Leads once packed: find out who paid for the sprats (J3)*
 - **[E15] Warrant: harbour pitch permit** · *hidden until unlocked by D4#1*  
   Harbour Pitch Permit, today from 15:30. Trader: R. Calloway. Staff on van: 2. Name of second staff member: 'Mr. S. Waddles'. Box ticked: 'formal wear'.
-- **[E20] Royal Ices sales book** · *hidden until unlocked by D10#3*  
+- **[E20] Royal Ices sales book** · *hidden until unlocked by J3*  
   Monday 4 cones. Tuesday 3 cones. Wednesday 1 cone, refunded. Today from 15:40: 61 cones. Written beside it: 'HE IS A STAR' and a small drawing of a penguin in a crown.
 - **[E27] Locker: a dropped shopping list** · *hidden until unlocked by cctv locker*  
   Bagged in the CCTV evidence locker (zoo lost property): a page from a Royal Ices order book. 'Sprats: yes. Stool: yes. Sign: yes. Penguin: PENDING.' The last word has been crossed out and replaced with 'yes'.
@@ -165,8 +178,10 @@ Millbrook Zoo had twelve penguins at lunchtime. It now has eleven penguins and a
   Zoo kitchen: herring, every day, no sprats. The penguins are firm about it.  
   Rex's Royal Ices: 20 kg of sprats, three days ago.  
   The trail by the pool: sprats.
+- **[E40] Staff file: Nina's requests** · *hidden until unlocked by J5*  
+  Nina Patel has asked five times to take Sir Waddles home for the weekend. Refused five times. She sent a thank-you card every time. She's soft, but she always asks first.
 
-**Camera and Keycard Logs**
+**Surveillance**
 
 - **[E04] Gate and gift shop log** · 15:05  
   14:34 day ticket 88 IN (main gate, trade discount)  
@@ -185,34 +200,41 @@ Millbrook Zoo had twelve penguins at lunchtime. It now has eleven penguins and a
   Nobody that small ever came in.
 - **[E26] CCTV: two Rexes at 15:04** · 15:04 · *hidden until unlocked by cctv scrub*  
   At 15:04 Rex is serving at his van on CAM 03 and leaving by the main gate on CAM 02 with a child. The one at the van is a six-foot plastic ice cream cone in his spare hat and apron. It has served two people.
+- **[E39] Still: the gift shop** · 14:52 · *hidden until unlocked by J4*  
+  A frame from the gift shop at 14:52. Rex Calloway is measuring a very small raincoat against his knee. He looks pleased with it.
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D8] Cross-reference two logs** (crossref, Camera and Keycard Logs)  
+- **[D8] Cross-reference two logs** (crossref, Surveillance)  
   _Pick a pair of entries. If they line up, the station prints a MATCH card for the board._  
   - Keeper card OUT 14:36 + ticket 88 IN 14:34 (locks 15s): "No match. They passed each other. He bowed."  
   - Raincoat sale 14:52 + short child OUT 15:05 ✔ → E19: "MATCH! Printing a timeline card."  
   - Keeper card IN 15:50 + main gate OUT 15:05: "No match. That's just a keeper having a bad day."  
-- **[D9] Follow the money: the sprats (hop 1)** (money, Bank and Purchase Records)  
-  _Twenty kilos of sprats is a lot of sprats. Follow them._  
-  - Millbrook Zoo kitchen (locks 15s): "The zoo buys herring. The penguins are quite firm about it."  
-  - Rex's Royal Ices account ✔ → next hop: "Paid by an ice cream van. Keep going."  
-  - Dolly Vance's tips jar: "$14 and a flamingo feather."  
-- **[D10] Follow the money: Royal Ices (hop 2)** (money, Bank and Purchase Records) · opens after D9 is solved  
-  _The account has been nearly empty for weeks._  
-  - Cone supplier (locks 10s): "He owes them for 400 cones. He's sold eight."  
-  - Sign painter: "Paid in full. In choc ices."  
-  - Today's takings ✔ → E20: "A sales book with a sudden, enormous jump."  
-- **[D11] Phone trace: numbers from the logs** (phone, Phone and Email Logs)  
+- **[D11] Phone trace: numbers from the logs** (phone, Comms)  
   _Dial a number. You can call each one._  
   - Millbrook Zoo: ""Zoo. Yes. Twelve. I mean ELEVEN. I mean twelve. Who is this?""  
   - The harbour office: ""There's a queue round the lighthouse. We don't know what for. We've joined it.""  
   - Rex's Royal Ices: ""You're through to Rex's. We're busy. HONK. That was the van.""  
-- **[D17] Cross-reference: whose sprats?** (crossref, Bank and Purchase Records) · opens when Field Investigator pins E12  
+- **[D17] Cross-reference: whose sprats?** (crossref, Records) · opens when Field Investigator pins E12  
   _There were sprats by the pool. Find out who buys them._  
   - Sprat order + Dolly's video (locks 15s): "No match. Flamingos eat shrimp. It's how they stay pink."  
   - Raincoat sale + sprinkle order (locks 15s): "No match. Different kind of sprinkle."  
   - Sprat order + zoo kitchen order ✔ → E33: "MATCH! Printing a card for the board."  
+
+- **[J3] Who bought 20 kg of sprats?** (finance, Records) → E20 (Royal Ices sales book)  
+  - Twenty kilos of sprats. Which account? Zoo kitchen ("Herring only. The penguins insist.") / **Rex's Royal Ices** ✔ ("Paid by an ice cream van. Look inside.") / Dolly's tips jar ("And a flamingo feather.")  
+  - It's been empty for weeks. Which line is odd? Cone supplier ("He owes them for 400. He's sold eight.") / Sign painter ("Paid in choc ices.") / **Today's takings** ✔ ("A sudden, enormous jump.")  
+  - Who owns Royal Ices? Millbrook Zoo ("It has eleven penguins and no van.") / Dolly Vance ("She'd have a pinker van.") / **Rex Calloway** ✔ ("Owner. New staff member: 'Mr. S. Waddles'.")  
+
+- **[J4] Who bought the raincoat?** (cctv, Surveillance) → E39 (Still: the gift shop)  
+  - Where do we look? Reptile house ("A snake. It isn't a suspect.") / **Zoo gift shop** ✔ ("That's the one.") / Harbour ("Seagulls, waiting.")  
+  - Which camera? **Raincoat rail** ✔ ("That's the one.") / Postcards ("A bucket, being shushed.") / Way out ("An empty pushchair.")  
+  - Tape 14:45-15:00, Gift shop: capture between 14:51 and 14:54  
+  - Who is it? Nina Patel ("No. Look at the clothes.") / **Rex Calloway** ✔ ("That's them. Print it.") / Dolly Vance ("No. Look at the clothes.")  
+
+- **[J5] Who wanted a penguin?** (search, Records) → E40 (Staff file: Nina's requests)  
+  - Whose file? **Nina Patel** ✔ ("Six letters, all to the director.") / Tam, gift shop ("One complaint. About postcards.") / Sir Waddles ("'Bites.' That's the whole file.")  
+  - Which letter matters? 'More herring' ("Approved.") / **'Can he come home with me?'** ✔ ("Refused. All five times.") / 'New whistle' ("Refused. Too loud.")  
 
 
 ## Field Investigator (private)
@@ -318,7 +340,7 @@ Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on
 - CAM 01 Flamingo pond (garden): giant sunglasses, phone 14:30-15:20; family with balloons 14:36-14:47  
 - CAM 02 Main gate (gate): striped apron, paper hat 15:01-15:07; very short, yellow raincoat 15:01-15:07; family with balloons 15:12-15:20  
 - CAM 03 Ice cream pitch 2 (street): striped apron, paper hat 14:31-15:14; visor, wet boots 14:45-14:55  
-- Evidence locker: code **539**, printed on E09 (A small yellow raincoat, Forensic Analyst) · unlocks → E27 (Locker: a dropped shopping list)
+- Evidence locker: code **539**, printed on E09 (A small yellow raincoat, Forensics Specialist) · unlocks → E27 (Locker: a dropped shopping list)
 
 ## Records Archive (any role cranks open an aisle, picks a shelf, then a box; wrong box locks 3 s, 1 in 3 wrong boxes is a misfiled gag)
 
@@ -344,6 +366,7 @@ Ice cream sales were down, so Rex Calloway ordered a sign saying 'COME AND MEET 
 | E02 ↔ E04 | lie | Rex says he has never been inside the zoo; day ticket 88 went in at 14:34. |
 | E01 ↔ E05 | red_herring | Nina says she counted at 14:45; her card wasn't used between 14:36 and 15:50. She went for an ice cream. |
 | E11 ↔ E04 | linked_fact | One tiny raincoat, then one tiny child who never came in. That's the penguin. |
+| E02 ↔ E39 | lie | Rex says he has never been inside the zoo. At 14:52 he's in its gift shop. |
 
 **Same Event, Two Views (host only; strung together they flag ?!)**
 
@@ -364,23 +387,23 @@ Ice cream sales were down, so Rex Calloway ordered a sign saying 'COME AND MEET 
 **Key links (score bonus)**
 
 - **WHO:** E02 (Statement: Rex Calloway, Lead Investigator) —contradicts→ E04 (Gate and gift shop log, Intelligence Analyst)
-- **HOW:** E11 (Witness: Tam, gift shop, Field Investigator) —linked→ E09 (A small yellow raincoat, Forensic Analyst)
+- **HOW:** E11 (Witness: Tam, gift shop, Field Investigator) —linked→ E09 (A small yellow raincoat, Forensics Specialist)
 - **WHY:** E06 (Orders: Rex's Royal Ices, Intelligence Analyst) —supports→ E02 (Statement: Rex Calloway, Lead Investigator)
 
 **Designed handoffs (information that only makes sense when two roles talk)**
 
 - Intelligence Analyst → Lead Investigator: Day ticket 88 only means something once Lead says it's Rex's.
-- Field Investigator → Forensic Analyst: The gift shop raincoat explains why the one in the bin is wet on the inside.
+- Field Investigator → Forensics Specialist: The gift shop raincoat explains why the one in the bin is wet on the inside.
 - Intelligence Analyst → Field Investigator: The gate and gift shop times put the last seen trail in order.
 - Field Investigator → Lead Investigator: The map's margin names an Archive box; the trader file lands with Lead.
-- Forensic Analyst → Intelligence Analyst: The locker code is in the raincoat's pocket.
+- Forensics Specialist → Intelligence Analyst: The locker code is in the raincoat's pocket.
 
 **Evidence chains** (pinning the first item opens the task; the other department sees only the kind of task until then)
 
 - Intelligence Analyst pins E04 (Gate and gift shop log) → Field Investigator gets D16 (Last seen trail: Sir Waddles) → E32 · reconstruct, waiting card: "The trail of sightings"
 - Field Investigator pins E12 (Scene photo: the penguin pool) → Intelligence Analyst gets D17 (Cross-reference: whose sprats?) → E33 · identify, waiting card: "Two records to compare"
-- Lead Investigator pins E02 (Statement: Rex Calloway) → Forensic Analyst gets D18 (Lab test: Rex's left shoe) → E34 · alibi, waiting card: "A second sample to test"
-- Forensic Analyst pins E09 (A small yellow raincoat) → Lead Investigator gets D19 (Interview: Rex Calloway, about the raincoat) → E35 · statement, waiting card: "One more question for a suspect"
+- Lead Investigator pins E02 (Statement: Rex Calloway) → Forensics Specialist gets D18 (Lab test: Rex's left shoe) → E34 · alibi, waiting card: "A second sample to test"
+- Forensics Specialist pins E09 (A small yellow raincoat) → Lead Investigator gets D19 (Interview: Rex Calloway, about the raincoat) → E35 · statement, waiting card: "One more question for a suspect"
 
 **Every replay is dealt again** (P20-03): locker code, Archive box, CCTV decoys, suspect order and minigame options, plus:
 

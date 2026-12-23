@@ -39,7 +39,7 @@
     { "id": "E03", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Statement: Dolly Vance", "pin": {"piece": "quote", "big": "PENGUINS ARE OVER", "fact": "filmed flamingos"}, "body": "I was filming flamingos all afternoon. Penguins? Very last year. I wouldn't be seen dead with a penguin. Unless the light was good. Was the light good?", "leads_from": [{"ask": "intel", "kind": 0, "who": "S3"}] },
     { "id": "E04", "role": "intel", "tool": "access_logs", "kind": "log", "title": "Gate and gift shop log", "pin": {"piece": "slip", "big": "A VERY SHORT CHILD", "fact": "main gate OUT, 15:05"}, "body": "14:34 day ticket 88 IN (main gate, trade discount)\n14:52 gift shop: sale, 1 child's raincoat, yellow\n15:05 main gate OUT: 1 adult, 1 child\nNOTE: the height sensor made the child 62 cm tall. It left wet footprints.", "timestamp": "15:05", "leads_from": [{"dig": "D8", "text": "line up two of the logs"}] },
     { "id": "E05", "role": "intel", "tool": "access_logs", "kind": "log", "title": "Penguin house door log", "pin": {"piece": "slip", "big": "NOBODY CAME TO COUNT", "fact": "no card 14:30 to 15:50"}, "body": "14:30 Keeper card 5 IN (feeding time)\n14:36 Keeper card 5 OUT\n15:50 Keeper card 5 IN\nNo other keeper cards. The side gate was left on the latch.", "timestamp": "14:36" },
-    { "id": "E06", "role": "intel", "tool": "money_records", "kind": "record", "title": "Orders: Rex's Royal Ices", "pin": {"piece": "news", "big": "20 KILOS OF SPRATS", "fact": "and one odd sign"}, "body": "Three days ago: 20 kg of sprats. 1 stool, extra small. 1 painted sign: 'COME AND MEET A REAL PENGUIN'. There is no fish-flavoured ice cream on the menu.", "leads_from": [{"dig": "D9", "text": "find out who paid for the sprats"}] },
+    { "id": "E06", "role": "intel", "tool": "money_records", "kind": "record", "title": "Orders: Rex's Royal Ices", "pin": {"piece": "news", "big": "20 KILOS OF SPRATS", "fact": "and one odd sign"}, "body": "Three days ago: 20 kg of sprats. 1 stool, extra small. 1 painted sign: 'COME AND MEET A REAL PENGUIN'. There is no fish-flavoured ice cream on the menu.", "leads_from": [{"job": "J3", "text": "find out who paid for the sprats"}] },
     { "id": "E07", "role": "intel", "tool": "comms_logs", "kind": "post", "title": "Dolly's live video", "pin": {"piece": "slip", "big": "FLAMINGO YOGA, LIVE", "fact": "14:40 to 15:31"}, "body": "'Flamingo Yoga with Dolly', live from 14:40 to 15:31. Fifty-one minutes, one take, no cuts. She falls over at 15:04 and says a word the flamingos had not heard before.", "timestamp": "14:40" },
     { "id": "E08", "role": "forensic", "tool": "print_compare", "kind": "print", "model": "PROP_EvPrintCard", "title": "Prints on the side gate latch", "pin": {"piece": "print", "big": "STICKY PRINTS", "fact": "vanilla, probably"}, "matches": "S2", "body": "A sticky set of prints on the penguin house side gate. They smell of vanilla. Compare against the 3 suspect print cards.", "leads_from": [{"dig": "D5", "text": "dust the sprat bucket too"}] },
     { "id": "E09", "role": "forensic", "tool": "evidence_exam", "kind": "photo", "title": "A small yellow raincoat", "pin": {"piece": "bag", "big": "NO ARMS WERE USED", "fact": "wet inside, not outside", "prop": "PROP_CoatRack"}, "body": "A child's raincoat from a bin at the harbour. Wet on the INSIDE. The sleeves were never used. In the pocket, a cloakroom slip: 'Zoo lost property is in the CCTV evidence locker. Code 539.'", "leads_from": [{"dig": "D6", "text": "look closer at the raincoat"}] },
@@ -69,12 +69,17 @@
     { "id": "E33", "role": "intel", "tool": "money_records", "kind": "match", "title": "MATCH: the sprats by the pool", "pin": {"piece": "slip", "big": "NOT THE ZOO'S SPRATS", "fact": "the zoo only buys herring"}, "hidden": true, "body": "Zoo kitchen: herring, every day, no sprats. The penguins are firm about it.\nRex's Royal Ices: 20 kg of sprats, three days ago.\nThe trail by the pool: sprats." },
     { "id": "E34", "role": "forensic", "tool": "lab_request", "kind": "record", "model": "PROP_EvSample", "title": "Lab result: Rex's left shoe", "pin": {"piece": "bag", "big": "HALF A WAFER", "fact": "other half is by the pool", "prop": "PROP_EvSample"}, "hidden": true, "body": "There's half an ice cream wafer stuck in the tread. The other half is in one of the big shoe prints beside the penguin pool. They fit together perfectly." },
     { "id": "E35", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Rex Calloway, about the raincoat", "pin": {"piece": "quote", "big": "IT'S FOR MY NEPHEW", "fact": "he's small, and he bites"}, "hidden": true, "body": "It's for my nephew. He's sixty-two centimetres. Lovely swimmer. He doesn't do sleeves. No, you can't meet him, he's working. He's very good with the public. He bites." },
-    { "id": "E36", "role": "forensic", "tool": "lab_request", "kind": "record", "inconclusive": true, "title": "Smudged lift: sprat bucket", "pin": {"piece": "print", "big": "INCONCLUSIVE", "fact": "soggy, and all mitten"}, "hidden": true, "body": "A wet woolly smudge with something sticky underneath it. The lab can prove that it was a bucket." }
+    { "id": "E36", "role": "forensic", "tool": "lab_request", "kind": "record", "inconclusive": true, "title": "Smudged lift: sprat bucket", "pin": {"piece": "print", "big": "INCONCLUSIVE", "fact": "soggy, and all mitten"}, "hidden": true, "body": "A wet woolly smudge with something sticky underneath it. The lab can prove that it was a bucket." },
+    { "id": "E37", "role": "forensic", "tool": "print_compare", "kind": "print", "model": "PROP_EvMug", "title": "Print on the souvenir mug", "pin": { "piece": "print", "big": "MUG OF SPRATS", "fact": "by the pool. Whose?" }, "hidden": true, "body": "A souvenir penguin mug from beside the pool, full of sprats. Somebody was pouring them out one at a time. One sticky print on the handle.", "matches": "S2", "confidence": 90 },
+    { "id": "E38", "role": "forensic", "tool": "lab_request", "kind": "record", "model": "PROP_EvSample", "title": "Lab: thread on the side gate", "pin": { "piece": "bag", "big": "STRIPED APRON", "fact": "caught on the side gate", "prop": "PROP_EvSample" }, "hidden": true, "body": "The thread on the penguin house gate is red and white striped cotton with vanilla ice cream on it. It's from Rex Calloway's apron. He says he's never been inside the zoo." },
+    { "id": "E39", "role": "intel", "tool": "access_logs", "kind": "photo", "title": "Still: the gift shop", "pin": { "piece": "photo", "big": "REX, 14:52", "fact": "holding a tiny raincoat", "prop": "PROP_CRTMonitor" }, "hidden": true, "body": "A frame from the gift shop at 14:52. Rex Calloway is measuring a very small raincoat against his knee. He looks pleased with it.", "timestamp": "14:52" },
+    { "id": "E40", "role": "intel", "tool": "money_records", "kind": "record", "type": "record", "title": "Staff file: Nina's requests", "pin": { "piece": "news", "big": "ASKED FIVE TIMES", "fact": "\"can he come home?\"" }, "hidden": true, "body": "Nina Patel has asked five times to take Sir Waddles home for the weekend. Refused five times. She sent a thank-you card every time. She's soft, but she always asks first." }
   ],
   "contradictions": [
     { "a": "E02", "b": "E04", "kind": "lie", "note": "Rex says he has never been inside the zoo; day ticket 88 went in at 14:34." },
     { "a": "E01", "b": "E05", "kind": "red_herring", "note": "Nina says she counted at 14:45; her card wasn't used between 14:36 and 15:50. She went for an ice cream." },
-    { "a": "E11", "b": "E04", "kind": "linked_fact", "note": "One tiny raincoat, then one tiny child who never came in. That's the penguin." }
+    { "a": "E11", "b": "E04", "kind": "linked_fact", "note": "One tiny raincoat, then one tiny child who never came in. That's the penguin." },
+    { "a": "E02", "b": "E39", "kind": "lie", "note": "Rex says he has never been inside the zoo. At 14:52 he's in its gift shop." }
   ],
   "key_links": [
     { "a": "E02", "b": "E04", "type": "contradicts", "answers": "who" },
@@ -142,18 +147,6 @@
         { "label": "Raincoat sale 14:52 + short child OUT 15:05", "reply": "MATCH! Printing a timeline card.", "unlocks": "E19", "print": true },
         { "label": "Keeper card IN 15:50 + main gate OUT 15:05", "reply": "No match. That's just a keeper having a bad day." }
       ] },
-    { "id": "D9", "role": "intel", "tool": "money_records", "action": "money", "title": "Follow the money: the sprats (hop 1)", "prompt": "Twenty kilos of sprats is a lot of sprats. Follow them.",
-      "options": [
-        { "label": "Millbrook Zoo kitchen", "reply": "The zoo buys herring. The penguins are quite firm about it.", "retry_s": 15 },
-        { "label": "Rex's Royal Ices account", "reply": "Paid by an ice cream van. Keep going.", "next": true },
-        { "label": "Dolly Vance's tips jar", "reply": "$14 and a flamingo feather." }
-      ] },
-    { "id": "D10", "role": "intel", "tool": "money_records", "action": "money", "requires": "D9", "title": "Follow the money: Royal Ices (hop 2)", "prompt": "The account has been nearly empty for weeks.",
-      "options": [
-        { "label": "Cone supplier", "reply": "He owes them for 400 cones. He's sold eight.", "retry_s": 10 },
-        { "label": "Sign painter", "reply": "Paid in full. In choc ices." },
-        { "label": "Today's takings", "reply": "A sales book with a sudden, enormous jump.", "unlocks": "E20" }
-      ] },
     { "id": "D11", "role": "intel", "tool": "comms_logs", "action": "phone", "repeat": true, "title": "Phone trace: numbers from the logs", "prompt": "Dial a number. You can call each one.",
       "options": [
         { "label": "Millbrook Zoo", "reply": "\"Zoo. Yes. Twelve. I mean ELEVEN. I mean twelve. Who is this?\"" },
@@ -214,6 +207,75 @@
         { "label": "Dry it and dust again", "reply": "That did it. A clean print is on its way.", "unlocks": "E16", "delay_s": 30 },
         { "label": "Ask a penguin", "reply": "Eleven penguins, no comment.", "retry_s": 20 }
       ] }
+  ],
+  "jobs": [
+    { "id": "J1", "kind": "exam", "role": "forensic", "tool": "evidence_exam", "model": "PROP_EvMug", "title": "Souvenir mug, full of fish", "unlocks": "E37", "steps": [
+      { "type": "uv", "prompt": "Turn the mug. Shine the lamp. Click the print.", "answer": 2, "options": [
+        { "label": "Smear A", "at": [-0.028, 0.045, 0.058], "reply": "Sprats. The mug is full of sprats." },
+        { "label": "Smear B", "at": [-0.028, 0.085, -0.058], "reply": "Penguin. He had a look." },
+        { "label": "Fingerprint", "at": [0.082, 0.07, 0.0], "reply": "Ridges! That's a fingerprint." }
+      ] },
+      { "type": "photo", "prompt": "Put the print in the middle, then click." },
+      { "type": "compare", "test": "print", "prompt": "Whose print is it?", "answer": 1, "options": [
+        { "label": "Nina Patel", "look": [1, -10, 1, 24], "reply": "Look at the middle. It turns the wrong way.", "who": "S1" },
+        { "label": "Rex Calloway", "look": [1, 12, 1, 0], "reply": "Ridge for ridge. It's a match.", "who": "S2" },
+        { "label": "Dolly Vance", "look": [0, -6, 2, 0], "reply": "Not even close. Different hand.", "who": "S3" }
+      ] }
+    ] },
+    { "id": "J2", "kind": "compare", "role": "forensic", "tool": "lab_request", "title": "Thread on the side gate", "unlocks": "E38", "steps": [
+      { "type": "compare", "test": "fabric", "prompt": "Whose clothes got caught?", "answer": 2, "options": [
+        { "label": "Nina's uniform", "look": [2, 2, 4], "reply": "Checks. This thread has stripes." },
+        { "label": "Dolly's scarf", "look": [0, 3, 6], "reply": "Too fluffy, and far too fashionable." },
+        { "label": "Rex's apron", "look": [1, 5, 6], "reply": "Red and white stripes, with vanilla on." }
+      ] }
+    ] },
+    { "id": "J3", "kind": "finance", "role": "intel", "tool": "money_records", "title": "Who bought 20 kg of sprats?", "unlocks": "E20", "steps": [
+      { "type": "pick", "head": "ACCOUNT", "prompt": "Twenty kilos of sprats. Which account?", "answer": 1, "options": [
+        { "label": "Zoo kitchen", "sub": "- $310", "reply": "Herring only. The penguins insist." },
+        { "label": "Rex's Royal Ices", "sub": "- $88", "reply": "Paid by an ice cream van. Look inside." },
+        { "label": "Dolly's tips jar", "sub": "+ $14", "reply": "And a flamingo feather." }
+      ] },
+      { "type": "pick", "head": "TRANSACTION", "prompt": "It's been empty for weeks. Which line is odd?", "answer": 2, "options": [
+        { "label": "Cone supplier", "sub": "- $60", "reply": "He owes them for 400. He's sold eight." },
+        { "label": "Sign painter", "sub": "$0", "reply": "Paid in choc ices." },
+        { "label": "Today's takings", "sub": "+ $244", "reply": "A sudden, enormous jump." }
+      ] },
+      { "type": "pick", "head": "OWNER", "prompt": "Who owns Royal Ices?", "answer": 2, "options": [
+        { "label": "Millbrook Zoo", "icon": "mugshot", "reply": "It has eleven penguins and no van." },
+        { "label": "Dolly Vance", "icon": "mugshot", "reply": "She'd have a pinker van." },
+        { "label": "Rex Calloway", "icon": "mugshot", "reply": "Owner. New staff member: 'Mr. S. Waddles'." }
+      ] }
+    ] },
+    { "id": "J4", "kind": "cctv", "role": "intel", "tool": "access_logs", "title": "Who bought the raincoat?", "unlocks": "E39", "steps": [
+      { "type": "pick", "head": "BUILDING", "prompt": "Where do we look?", "answer": 1, "options": [
+        { "label": "Reptile house", "icon": "map", "reply": "A snake. It isn't a suspect." },
+        { "label": "Zoo gift shop", "icon": "map", "reply": "That's the one." },
+        { "label": "Harbour", "icon": "map", "reply": "Seagulls, waiting." }
+      ] },
+      { "type": "pick", "head": "CAMERA", "prompt": "Which camera?", "answer": 0, "options": [
+        { "label": "Raincoat rail", "icon": "photo", "reply": "That's the one." },
+        { "label": "Postcards", "icon": "photo", "reply": "A bucket, being shushed." },
+        { "label": "Way out", "icon": "photo", "reply": "An empty pushchair." }
+      ] },
+      { "type": "still", "head": "TAPE", "prompt": "Scrub the tape. Capture somebody.", "window": ["14:45", "15:00"], "moment": ["14:51", "14:54"], "miss": "Fluffy toys. None of them bite.", "feed": { "cam": "CAM 07", "place": "Gift shop", "scene": "stalls", "tracks": [{ "who": "S2", "from": "14:51", "to": "14:54", "path": [[0.2, 0.7], [0.55, 0.7]] }, { "who": "X2", "from": "14:46", "to": "14:49", "path": [[0.8, 0.8], [0.5, 0.85]] }] } },
+      { "type": "who", "head": "NAME", "prompt": "Who is it?", "answer": 1, "options": [
+        { "label": "Nina Patel", "icon": "mugshot", "reply": "No. Look at the clothes." },
+        { "label": "Rex Calloway", "icon": "mugshot", "reply": "That's them. Print it." },
+        { "label": "Dolly Vance", "icon": "mugshot", "reply": "No. Look at the clothes." }
+      ] }
+    ] },
+    { "id": "J5", "kind": "search", "role": "intel", "tool": "money_records", "title": "Who wanted a penguin?", "unlocks": "E40", "steps": [
+      { "type": "pick", "head": "STAFF", "prompt": "Whose file?", "answer": 0, "options": [
+        { "label": "Nina Patel", "icon": "mugshot", "reply": "Six letters, all to the director." },
+        { "label": "Tam, gift shop", "icon": "mugshot", "reply": "One complaint. About postcards." },
+        { "label": "Sir Waddles", "icon": "mugshot", "reply": "'Bites.' That's the whole file." }
+      ] },
+      { "type": "pick", "head": "LETTER", "prompt": "Which letter matters?", "answer": 1, "options": [
+        { "label": "'More herring'", "icon": "record", "reply": "Approved." },
+        { "label": "'Can he come home with me?'", "icon": "record", "reply": "Refused. All five times." },
+        { "label": "'New whistle'", "icon": "record", "reply": "Refused. Too loud." }
+      ] }
+    ] }
   ],
   "chains": [
     { "id": "C1", "kind": "reconstruct", "from": {"role": "intel", "item": "E04"}, "to": {"role": "field", "dig": "D16"}, "ask": "The trail of sightings", "result": "E32" },

@@ -72,14 +72,14 @@ Mittens, an orange tabby of considerable size and zero loyalty, has vanished fro
   - Copy Cat Print Shop orders ✔ → E17 after 30s: "Warrant granted. The print shop records reach Intel in about 30 seconds."  
   - Sudsy's Car Wash member list: "Granted, but Intel already has the loyalty card. The judge says 'you're welcome' sarcastically."  
   - The Hendersons' cat food budget: "Denied. The judge says 'that's just mean'."  
-- **[D19] Interview: Kevin Pham, about the wagon** (interview, Suspect Files) · opens when Forensic Analyst pins E10  
+- **[D19] Interview: Kevin Pham, about the wagon** (interview, Suspect Files) · opens when Forensics Specialist pins E10  
   _Kevin is sitting on the wagon. All of it._  
   - Is that thing licensed? (locks 20s): "It's an Official Vehicle. It says so."  
   - Who makes your stickers? (locks 20s): "My sister. I pay her in cookies."  
   - What was under the blanket? ✔ → E37: "A cushion. Just a cushion. A big one..."  
 
 
-## Forensic Analyst (private)
+## Forensics Specialist (private)
 
 **Print Compare**
 
@@ -89,6 +89,9 @@ Mittens, an orange tabby of considerable size and zero loyalty, has vanished fro
 - **[E18] Clean lift: wagon handle** · *hidden until unlocked by D5#2, D20#3*  
   A clean, small set of prints from the wagon handle, sticky with something fishy. Compare against the 3 suspect print cards.
   *Print Compare answer (shown to Forensic only after they pick): matches Kevin Pham.*
+- **[E39] Print on the doorstep mug** · *hidden until unlocked by J1*  
+  A mug of milk left out on the step of house 4. It's full, and it has a leaf in it. Whoever put it there was expecting a cat, and the cat never came.
+  *Print Compare answer (shown to Forensic only after they pick): matches Barb Kowalski.*
 
 **Evidence Exam**
 
@@ -110,6 +113,8 @@ Mittens, an orange tabby of considerable size and zero loyalty, has vanished fro
   The card smells of tuna and has one orange hair stuck to it. The hair belongs to a cat. The card says 'Discretion guaranteed'.
 - **[E38] Smudged lift: wagon handle** · *hidden until unlocked by D5#1*  
   Half a thumb and a lot of strawberry jelly. It's small and it's sticky, and that's everybody on this street under ten.
+- **[E40] Lab: lollipop from the hedge** · *hidden until unlocked by J2*  
+  A half-licked strawberry lollipop from under the Hendersons' hedge, next to the tuna can. It was Kevin Pham's. He'd like it back.
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
@@ -139,32 +144,42 @@ Mittens, an orange tabby of considerable size and zero loyalty, has vanished fro
   - Compare it with toast (locks 20s): "A perfect match. Different case."  
   - Take the jelly off ✔ → E18 after 30s: "Wiped, dried and dusted. A clean print is on its way."  
 
+- **[J1] Doorstep mug: "I am NOT a cat lady"** (exam, exam table in the Forensics Lab) → E39 (Print on the doorstep mug)  
+  - Turn the mug. Shine the lamp. Click the print. Smear A ("Milk. Lots of milk.") / **Fingerprint** ✔ ("Ridges! That's a fingerprint.") / Smear B ("One orange hair.")  
+  - Photograph it dead centre (a sloppy shot is INCONCLUSIVE; take another)  
+  - Whose print is it? Kevin Pham ("Look at the middle. It turns the wrong way.") / Dennis Trout ("The ridges don't meet.") / **Barb Kowalski** ✔ ("Ridge for ridge. It's a match.")  
+
+- **[J2] The half-licked lollipop** (compare, Lab Request) → E40 (Lab: lollipop from the hedge)  
+  - Who licked it? **Kevin Pham** ✔ ("Every band. He's nine and he left it in the hedge.") / Dennis Trout ("Two bands off. Dennis thinks sugar is a violation.") / Mittens ("That's a cat. Cats don't lick strawberry.")  
+
 
 ## Intelligence Analyst (private)
 
-**Phone and Email Logs**
+**Comms**
 
 - **[E08] Maple Court neighborhood app** · 09:30  
   09:30 Hendersons: 'MITTENS IS MISSING. $50 reward. She is on a diet, do not feed her.'  
   09:34 Kevin Pham: 'Lost a cat? Kev's Pet Finders can find ANY pet. Rates negotiable.'
 
-**Bank and Purchase Records**
+**Records**
 
 - **[E06] Kev's Pet Finders ledger (from piggy bank)**  
   Garcia dog: FOUND! +$40  
   Pemberton parrot: FOUND! +$25  
   Mittens: $50 pending (written in crayon, dated Saturday 07:50) Stapled to the back: a Neighborhood Watch slip. 'All lost-pet reports are kept in the Records Archive: WITNESS STATEMENTS, filed 30 Sep, box W-19.'
-  *Leads once packed: find out where the money goes (D9)*
+  *Leads once packed: find out where the money goes (J3)*
 - **[E07] Pet store receipts: B. Kowalski**  
   Every week: 40 cans of Gourmet Salmon Supreme cat food. Barb does not own a cat.
 - **[E17] Warrant: Copy Cat Print Shop order** · 08:10 · *hidden until unlocked by D4#1*  
   Saturday 08:10. Customer: Kev's Pet Finders. 50 color flyers: 'MITTENS FOUND! Reward collected by Kev's Pet Finders.' Pickup: Monday. Paid in quarters.
-- **[E22] Kev's Pet Finders business plan** · *hidden until unlocked by D10#1*  
+- **[E22] Kev's Pet Finders business plan** · *hidden until unlocked by J3*  
   Found in the piggy bank under the ledger. 'Step 1: Pet goes missing. Step 2: Reward. Step 3: Find pet. Step 4: PROFIT.' Step 1 is circled twice. Someone has written 'how??' next to it, then crossed it out.
 - **[E29] Locker: corner store receipt** · *hidden until unlocked by cctv locker*  
   Bagged in the CCTV evidence locker (from the wagon): a corner store receipt, 07:12 today. '3x TUNA, CAT GRADE. 1x CUSHION, PLUSH. Paid with: Kev's Pet Finders petty cash (all coins).'
+- **[E42] Scheduled post: 'WE FOUND HER!'** · *hidden until unlocked by J5*  
+  Kev's Pet Finders, saved 07:55, to be posted on Monday: 'WE FOUND HER! Mittens is SAFE thanks to us. She was very brave. So was I.' Mittens was reported missing at 09:00.
 
-**Camera and Keycard Logs**
+**Surveillance**
 
 - **[E04] Doorbell camera, house 2** · 07:42  
   07:00 orange cat asleep on silver sedan hood  
@@ -184,34 +199,41 @@ Mittens, an orange tabby of considerable size and zero loyalty, has vanished fro
   Paper depot: route 3 bundle picked up at 07:00.  
   Mrs. Ono's doorstep: first paper at 09:15.  
   The delivery sheet says 'BREAK (business)' in orange crayon.
+- **[E41] Still: the print shop** · 08:10 · *hidden until unlocked by J4*  
+  A frame from Copy Cat Print Shop at 08:10. Kevin Pham is standing on a box to reach the counter. He's paying in quarters, an hour before Mittens was reported missing.
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D8] Cross-reference two logs** (crossref, Camera and Keycard Logs)  
+- **[D8] Cross-reference two logs** (crossref, Surveillance)  
   _Pick a pair of entries. If the times or names line up, the station prints a MATCH card for the board._  
   - Doorbell 07:42 wagon + Kev's ledger 07:50 ✔ → E21: "MATCH! Printing a timeline card."  
   - Doorbell 07:38 sedan + Car wash 07:45 (locks 15s): "They line up, but that's just Dennis going to the car wash. Not a cat crime."  
   - Barb's salmon receipts + app post 09:30: "No match. Unrelated, unless salmon can read."  
-- **[D9] Follow the money: Kev's ledger (hop 1)** (money, Bank and Purchase Records)  
-  _Kev's Pet Finders has earned $65 this year. Where did it go?_  
-  - Into the piggy bank ✔ → next hop: "The piggy bank has $3 and a note: 'see the plan'. Follow it."  
-  - Spent on Captain Chunk tuna (locks 15s): "$62 of Captain Chunk Kids' Packs. That's a lot of tuna for one boy."  
-  - Donated to the animal shelter: "The shelter has never heard of Kev. They'd like to, though."  
-- **[D10] Follow the money: the piggy bank (hop 2)** (money, Bank and Purchase Records) · opens after D9 is solved  
-  _Inside the piggy bank: $3, a crayon, and some folded papers._  
-  - The folded papers ✔ → E22: "A business plan. A very honest one."  
-  - The crayon (locks 10s): "Orange. Of course it's orange."  
-  - The $3: "Three dollars. Not evidence. Just sad."  
-- **[D11] Phone trace: numbers from the app** (phone, Phone and Email Logs)  
+- **[D11] Phone trace: numbers from the app** (phone, Comms)  
   _Dial a number from the neighborhood app. You can call each one._  
   - House 4 (Barb): ""Hello? This is Barb. I may have been feeding Mittens. Daily. Twice. I have 40 cans of salmon and nobody to give them to.""  
   - Unknown number (Pham backyard): ""Hi, is this the agency? This is the tree house. I mean, this is NOT the tree house. There's no cat in here. Meow. That was me. Bye.""  
   - House 1 (Hendersons): ""You've reached the Hendersons. If this is about Mittens: please do not feed her, she is on a diet.""  
-- **[D17] Cross-reference: the late newspaper** (crossref, Camera and Keycard Logs) · opens when Field Investigator pins E12  
+- **[D17] Cross-reference: the late newspaper** (crossref, Surveillance) · opens when Field Investigator pins E12  
   _The paper came at 09:15. When did it leave the depot?_  
   - Paper depot 07:00 + car wash 07:45 (locks 15s): "No match. Nobody reads at the car wash."  
   - Paper depot 07:00 + Mrs. Ono's paper 09:15 ✔ → E35: "MATCH! Printing a timeline card."  
   - Paper depot 07:00 + reward post 09:30 (locks 15s): "No match. The reward came last. Kevin was ready for it, though."  
+
+- **[J3] Where do Kev's earnings go?** (finance, Records) → E22 (Kev's Pet Finders business plan)  
+  - Kev's Pet Finders made $65. Follow it. **Piggy bank** ✔ ("It has a note in it: 'see the plan'.") / Captain Chunk tuna ("That's a lot of tuna for one boy.") / Animal shelter ("They've never heard of Kev.")  
+  - What's in the piggy bank? Three dollars ("Not evidence. Just sad.") / One crayon ("Orange. Of course it's orange.") / **Folded papers** ✔ ("'Step 1: Pet goes missing.'")  
+  - Who runs Kev's Pet Finders? Mrs. Pham ("She thinks it's a school project.") / **Kevin Pham** ✔ ("Boss, driver and head of tuna.") / Barb Kowalski ("She'd do it for free.")  
+
+- **[J4] Who was at the print shop?** (cctv, Surveillance) → E41 (Still: the print shop)  
+  - Where do we look? Sudsy's Car Wash ("Dennis. He's singing.") / Pet store ("Forty cans, one Barb.") / **Copy Cat Print Shop** ✔ ("That's the one.")  
+  - Which camera? **Front counter** ✔ ("That's the one.") / Paper room ("It's full of paper.") / Back door ("A cat. Not that cat.")  
+  - Tape 08:00-08:20, Print shop counter: capture between 08:09 and 08:12  
+  - Who is it? **Kevin Pham** ✔ ("That's them. Print it.") / Dennis Trout ("No. Look at the clothes.") / Barb Kowalski ("No. Look at the clothes.")  
+
+- **[J5] Who posted about Mittens?** (search, Records) → E42 (Scheduled post: 'WE FOUND HER!')  
+  - Which page? Maple Court Moms ("It's all about bins.") / **Kev's Pet Finders** ✔ ("One post is waiting to go out.") / HOA Fans ("One member. It's Dennis.")  
+  - Which post is odd? '100% success rate' ("Three pets. All on his paper route.") / 'I found a parrot' ("The parrot looks annoyed.") / **'WE FOUND HER!'** ✔ ("It was written before she was lost.")  
 
 
 ## Field Investigator (private)
@@ -321,7 +343,7 @@ Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on
 - CAM 01 Maple Court (doorbell cam) (street): orange cat (Mittens) 07:20-07:34; polo in khakis, whistle 07:25-07:31; giant bike helmet, lanyard 07:36-07:44; polo in khakis, whistle 08:02-08:12  
 - CAM 02 Henderson hedge (garden): orange cat (Mittens) 07:37-07:44; giant bike helmet, lanyard 07:38-07:46; cat cardigan, cat earrings 08:00-08:10  
 - CAM 03 Pham driveway (lot): giant bike helmet, lanyard 07:48-07:55  
-- Evidence locker: code **628**, printed on E10 (Red wagon (Pham driveway), Forensic Analyst) · unlocks → E29 (Locker: corner store receipt)
+- Evidence locker: code **628**, printed on E10 (Red wagon (Pham driveway), Forensics Specialist) · unlocks → E29 (Locker: corner store receipt)
 
 ## Records Archive (any role cranks open an aisle, picks a shelf, then a box; wrong box locks 3 s, 1 in 3 wrong boxes is a misfiled gag)
 
@@ -348,6 +370,7 @@ Kev's Pet Finders has a 100% success rate because Kevin hides the pets first. At
 | E01 ↔ E06 | lie | Kevin says 'Who's Mittens?' but logged her as $50 pending at 07:50, before the reward was posted at 09:30. |
 | E02 ↔ E05 | red_herring | Dennis broke his own HOA rule by washing his car at 07:45. Embarrassing, not criminal. |
 | E03 ↔ E07 | red_herring | Barb secretly feeds Mittens. A diet crime, not a catnapping. |
+| E01 ↔ E41 | lie | Kevin says he was delivering newspapers all morning. At 08:10 he was ordering flyers. |
 
 **Same Event, Two Views (host only; strung together they flag ?!)**
 
@@ -367,24 +390,24 @@ Kev's Pet Finders has a 100% success rate because Kevin hides the pets first. At
 
 **Key links (score bonus)**
 
-- **WHO:** E09 (Prints on tuna can under the hedge, Forensic Analyst) —supports→ E01 (Statement: Kevin Pham, Lead Investigator)
+- **WHO:** E09 (Prints on tuna can under the hedge, Forensics Specialist) —supports→ E01 (Statement: Kevin Pham, Lead Investigator)
 - **HOW:** E04 (Doorbell camera, house 2, Intelligence Analyst) —supports→ E14 (Scene photos: Maple Court, Field Investigator)
 - **WHY:** E06 (Kev's Pet Finders ledger (from piggy bank), Intelligence Analyst) —contradicts→ E01 (Statement: Kevin Pham, Lead Investigator)
 
 **Designed handoffs (information that only makes sense when two roles talk)**
 
 - Intelligence Analyst → Field Investigator: Kev's ledger has a Watch slip naming an Archive box; the lost-pet reports land with the Field.
-- Intelligence Analyst → Forensic Analyst: The meowing red wagon on camera matches the furry wagon Forensic is examining.
+- Intelligence Analyst → Forensics Specialist: The meowing red wagon on camera matches the furry wagon Forensic is examining.
 - Intelligence Analyst → Lead Investigator: The ledger's '$50 pending' at 07:50 only lands once Lead reads Kevin's 'Who's Mittens?'.
 - Field Investigator → Intelligence Analyst: Mrs. Ono's late paper plus the 07:38 car leaving explains the window: Dennis was at the car wash, not the cat.
-- Forensic Analyst → Intelligence Analyst: The CCTV evidence locker code is on Forensic's 'Red wagon (Pham driveway)'; Intel can't open the locker without it.
+- Forensics Specialist → Intelligence Analyst: The CCTV evidence locker code is on Forensic's 'Red wagon (Pham driveway)'; Intel can't open the locker without it.
 
 **Evidence chains** (pinning the first item opens the task; the other department sees only the kind of task until then)
 
 - Intelligence Analyst pins E04 (Doorbell camera, house 2) → Field Investigator gets D16 (Last seen trail: Mittens) → E34 · reconstruct, waiting card: "The trail of sightings"
 - Field Investigator pins E12 (Witness: Mrs. Ono, paper route 3 customer) → Intelligence Analyst gets D17 (Cross-reference: the late newspaper) → E35 · alibi, waiting card: "Two records to compare"
-- Lead Investigator pins E01 (Statement: Kevin Pham) → Forensic Analyst gets D18 (Lab test: Kevin's business card) → E36 · identify, waiting card: "A second sample to test"
-- Forensic Analyst pins E10 (Red wagon (Pham driveway)) → Lead Investigator gets D19 (Interview: Kevin Pham, about the wagon) → E37 · reconstruct, waiting card: "One more question for a suspect"
+- Lead Investigator pins E01 (Statement: Kevin Pham) → Forensics Specialist gets D18 (Lab test: Kevin's business card) → E36 · identify, waiting card: "A second sample to test"
+- Forensics Specialist pins E10 (Red wagon (Pham driveway)) → Lead Investigator gets D19 (Interview: Kevin Pham, about the wagon) → E37 · reconstruct, waiting card: "One more question for a suspect"
 
 **Every replay is dealt again** (P20-03): locker code, Archive box, CCTV decoys, suspect order and minigame options, plus:
 

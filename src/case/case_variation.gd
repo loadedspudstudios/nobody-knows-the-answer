@@ -59,6 +59,7 @@ static func apply(base: Dictionary, case_seed: int) -> Dictionary:
 	c["suspects"] = _dealt(c["suspects"], r.order((c["suspects"] as Array).size()))
 	if c.has("muted_role"):
 		c["muted_role"] = Roles.ALL[r.pick(4)]
+	_jobs(c, r)  # last, so a seed still deals the rest of the case the way it did before Phase 25
 	return c
 
 
@@ -186,3 +187,13 @@ static func _lab(c: Dictionary, r: Roll) -> void:
 	var x := r.order(3)
 	lab["reagents"]["options"] = _dealt(lab["reagents"]["options"], x)
 	lab["reagents"]["order"] = (lab["reagents"]["order"] as Array).map(func(i: float) -> int: return x.find(int(i)))
+
+
+## P25: the three choices of every step of every lab and records job.
+static func _jobs(c: Dictionary, r: Roll) -> void:
+	for j: Dictionary in c.get("jobs", []):
+		for s: Dictionary in j["steps"]:
+			if s.has("options"):
+				var o := r.order(3)
+				s["options"] = _dealt(s["options"], o)
+				s["answer"] = o.find(int(s["answer"]))
