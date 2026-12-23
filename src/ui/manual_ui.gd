@@ -12,6 +12,9 @@ const WORDS: Dictionary = {
 	"lift": ["They have something dirty with marks on it. Only one is worth lifting.", "What's all over it?", "Let them brush first. Don't rush a brush."],
 	"fake": ["They have a tray. One thing on it isn't real.", "What's on the tray?", "Real things follow every rule. A fake breaks one."],
 	"faces": ["They have 16 faces. One of them saw it happen.", "Who drew them?", "Read the reports from the top."],
+	"match": ["They have a sample, and a few things it could come from. No two are the same.", "What are they comparing?", "The sample always lies about one thing."],
+	"uv": ["They have something in the dark. A few spots on it glow.", "What colour is the lamp?", "Tell them to turn it all the way round."],
+	"mix": ["They have bottles with symbols, and a flask.", "What shape is the flask?", "Order matters. So do eyebrows."],
 }
 const TAB: Array[Color] = [Color(0.93, 0.56, 0.42), Color(0.55, 0.75, 0.86), Color(0.95, 0.77, 0.36), Color(0.62, 0.78, 0.52), Color(0.80, 0.66, 0.86), Color(0.90, 0.68, 0.72)]
 
@@ -164,6 +167,15 @@ func _fill() -> void:
 			y += 36
 		for r: Dictionary in s["rows"]:
 			var at := RIGHT.position.x + 8
+			if (r["pic"] as Array).size() > 3 and r["pic"][0] == "symbols":  # the whole row is a picture
+				var line := Pic.new()
+				line.what = r["pic"]
+				line.position = Vector2(at, y + 2)
+				line.size = Vector2(RIGHT.size.x - 16, tall - 6)
+				line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				_book.add_child(line)
+				y += tall
+				continue
 			if not (r["pic"] as Array).is_empty():
 				var pic := Pic.new()
 				pic.what = r["pic"]
@@ -226,6 +238,15 @@ class PageArt:
 			"faces":
 				if big:
 					MiniArt.face(self, Rect2((size.x - 300.0) / 2, 10, 300, 192), {"hat": "bowler", "glasses": "round", "beard": "walrus", "hair": "short", "top": "stripes", "tall": true, "look": 1})
+			"uv":
+				var r := Rect2(size.x / 2 - 60, 30, 120, 120) if big else Rect2(size.x - 74, 9, size.y - 18, size.y - 18)
+				MiniArt.pic(self, r, ["glow", 0, 0])
+				draw_arc(r.get_center(), r.size.x * 0.52, 0, TAU, 32, {"RED LAMP": Look.RED, "YELLOW LAMP": Look.GOLD, "GREY LAMP": Color(0.55, 0.55, 0.58)}[which[0]], r.size.x * 0.13, true)
+			"mix":
+				MiniArt.flask(self, Rect2(size.x / 2 - 65, 10, 130, 190) if big else Rect2(size.x - 66, 7, 44, size.y - 16), which[0], 0.6, Color(0.62, 0.78, 0.52))
+			"match":
+				if big:
+					MiniArt.ground(self, Rect2(size.x / 2 - 150, 20, 300, 160), "MUD")
 		if not big:
 			var font := Fonts.scrawl() if kind == "faces" else Fonts.bold()
 			draw_string(font, Vector2(20, size.y / 2 + 10), str(page["tab"]), HORIZONTAL_ALIGNMENT_LEFT, -1, 32 if kind == "faces" else 28, Look.INK)

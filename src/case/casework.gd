@@ -171,6 +171,8 @@ func host_step(peer: int, id: String, step: int, payload: Variant) -> void:
 	if not st["open"] or st["done"] or int(st["step"]) != step or Time.get_ticks_msec() < int(st["lock_ms"]) or not _in_place(peer, j):
 		return
 	var s: Dictionary = j["steps"][step]
+	if MiniGames.STEP_KIND.has(s["type"]):
+		return  # P33: that one is answered with the Lead's manual
 	match str(s["type"]):
 		"photo":
 			_photo(peer, j, st, float(payload))
@@ -204,6 +206,26 @@ func host_step(peer: int, id: String, step: int, payload: Variant) -> void:
 	_push(id)
 
 
+## P33: the mini game of this step was won. `at`: where on the object, for the camera.
+func host_game_won(id: String, step: int, at: Array) -> void:
+	var s: Dictionary = _jobs[id]["steps"][step]
+	var o: Dictionary = s["options"][int(s["answer"])]
+	if not at.is_empty():
+		_st[id]["found"] = at
+	_st[id]["trail"].append(str(o["label"]))
+	_advance(_jobs[id], _st[id], str(o["reply"]))
+	_push(id)
+
+
+func host_on_step(id: String, step: int) -> bool:
+	var st: Dictionary = _st.get(id, {})
+	return not st.is_empty() and st["open"] and not st["done"] and int(st["step"]) == step
+
+
+func host_in_place(peer: int, id: String) -> bool:
+	return _in_place(peer, _jobs[id])
+
+
 ## The exam happens in the lab. Everything else is done at the department's own computer.
 func _in_place(peer: int, j: Dictionary) -> bool:
 	if j["kind"] != "exam":
@@ -228,6 +250,8 @@ func _advance(j: Dictionary, st: Dictionary, reply: String) -> void:
 	if int(st["step"]) >= (j["steps"] as Array).size():
 		st["done"] = true
 		_inv().host_job_done(j)
+	else:
+		(get_parent().get_node("MiniGames") as MiniGames).host_opened("%s/%d" % [j["id"], int(st["step"])])
 
 
 ## P25-02: a centred shot is clean. Anything else is a picture of a thumb-shaped cloud: it proves nothing, the first one
@@ -321,6 +345,8 @@ func _view(j: Dictionary) -> Dictionary:
 func _sanitize(j: Dictionary, st: Dictionary) -> Dictionary:
 	var s: Dictionary = j["steps"][int(st["step"])]
 	var out := {"type": s["type"], "prompt": s.get("prompt", ""), "used": (st["used"] as Array).duplicate()}
+	if MiniGames.STEP_KIND.has(s["type"]):
+		return {"type": s["type"], "prompt": "", "used": []}  # P33: MiniGames sends what there is to see
 	if s.has("options"):
 		out["options"] = (s["options"] as Array).map(func(o: Dictionary) -> Dictionary:
 			var po := {"label": o["label"]}
@@ -329,11 +355,8 @@ func _sanitize(j: Dictionary, st: Dictionary) -> Dictionary:
 					po[k] = o[k]
 			return po)
 	match str(s["type"]):
-		"compare":
-			out["test"] = s["test"]
-			out["sample"] = s["options"][int(s["answer"])]["look"]  # what is under the lens; finding its twin is the job
 		"photo":
-			out["at"] = _found_at(j)
+			out["at"] = st.get("found", _found_at(j))
 		"still":
 			out.merge(_tape(s, _director()._current))
 		"who":

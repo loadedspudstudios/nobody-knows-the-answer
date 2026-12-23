@@ -60,11 +60,12 @@ func run() -> Dictionary:
 func play(mine: Array) -> Dictionary:
 	var id := ""
 	for j: Dictionary in _work().jobs:
-		if j["kind"] == ("finance" if Roles.INTEL in mine else "compare"):
+		if j["kind"] == "finance":  # P33: the lab's own jobs need the Lead, see P33Test
 			id = str(j["id"])
 	if id == "":
 		return {}
-	var before := _inv().evidence.size()
+	var role := str(_work().mine(id)["role"])  # P33: with two roles, the other one's lab results may come back meanwhile
+	var before := _count(role)
 	var t0 := Time.get_ticks_msec()
 	while not _work().mine(id).get("done", true) and Time.get_ticks_msec() - t0 < 40000:
 		var j := _work().mine(id)
@@ -74,7 +75,11 @@ func play(mine: Array) -> Dictionary:
 					_work().request_step.rpc_id(1, id, int(j["step"]), i)
 					break
 		await _wait(0.15)
-	return {"p25_a_job_earns_one_item": bool(_work().mine(id).get("done", false)) and _inv().evidence.size() == before + 1}
+	return {"p25_a_job_earns_one_item": bool(_work().mine(id).get("done", false)) and _count(role) == before + 1}
+
+
+func _count(role: String) -> int:
+	return _inv().evidence.filter(func(e: Dictionary) -> bool: return e["role"] == role).size()
 
 
 func ghost_run() -> Dictionary:
@@ -105,23 +110,31 @@ func host_run() -> Dictionary:
 	var exam := _job("exam")
 	var id := str(exam["id"])
 	var st := work.host_state(id)
-	var right := func() -> int: return int(exam["steps"][int(st["step"])]["answer"])
+	# P33: what glows, and whose print it is, are mini games now
+	var mg := _scene().get_node("MiniGames") as MiniGames
+	var game := func(step: int, right: bool) -> void:
+		var g: Dictionary = mg._games["%s/%d" % [id, step]]
+		var n := MiniGame.of(g["kind"]).things_in(g["half"]["seen"]).size()
+		mg.host_answer(1, g["job"] + "/%d" % step, int(g["try"]), int(g["half"]["answer"]) if right else (int(g["half"]["answer"]) + 1) % n)
 	me.global_position = Vector3(0, 0.1, 0)
-	work.host_step(1, id, 0, right.call())
+	game.call(0, true)
 	var far: bool = int(st["step"]) == 0
 	me.global_position = work._room().to_global(Vector3(5.5, 0.1, 0))
 	inv._roles[1] = [Roles.FIELD]
-	work.host_step(1, id, 0, right.call())
+	game.call(0, true)
 	inv._roles[1] = Roles.ALL.duplicate()
 	out["p25_exam_only_in_the_lab_by_forensics"] = far and int(st["step"]) == 0
-	work.host_step(1, id, 0, (int(right.call()) + 1) % 3)
-	var locked: bool = int(st["lock_ms"]) > Time.get_ticks_msec() and int(st["step"]) == 0
-	work.host_step(1, id, 0, right.call())
+	work.host_step(1, id, 0, 0)  # there is no way round the manual
+	var strikes := mg.strikes
+	game.call(0, false)
+	var locked: bool = int(mg._games[id + "/0"]["lock_ms"]) > Time.get_ticks_msec() and int(st["step"]) == 0 and mg.strikes == strikes + 1
+	game.call(0, true)
 	locked = locked and int(st["step"]) == 0
-	_unlock_now(id)
-	var spot: int = right.call()
-	work.host_step(1, id, 0, spot)
-	work.host_step(1, id, 0, spot)  # a double click is still one click
+	mg._games[id + "/0"]["lock_ms"] = 0
+	game.call(0, true)
+	game.call(0, true)  # a double click is still one click
+	mg._c_strikes.rpc(strikes, "")
+	_d().host_set_rate(MiniGames.CLOCK_RATE[strikes])
 	out["p25_wrong_spot_costs_time"] = locked and int(st["step"]) == 1
 	# P25-02: two bad photos, one page
 	var queue := inv._queue.duplicate()
@@ -139,7 +152,7 @@ func host_run() -> Dictionary:
 	work.host_restore(JSON.parse_string(JSON.stringify(other)), {})
 	st = work.host_state(id)
 	out["p25_jobs_survive_a_save"] = int(st["step"]) == 2 and (st["trail"] as Array).size() == 1
-	work.host_step(1, id, 2, right.call())
+	game.call(2, true)
 	var e: Dictionary = inv._by_id[exam["unlocks"]]
 	var name := ""
 	for s: Dictionary in inv._case["suspects"]:
@@ -225,14 +238,15 @@ func shots(prefix: String, snap: Callable) -> void:
 	ui._open[id] = true
 	ui._refresh()
 	await _wait(0.4)
-	var uv: Dictionary = exam["steps"][0]
-	var at := ExamUI._at(uv["options"][int(uv["answer"])]["at"])
+	var mg := _scene().get_node("MiniGames") as MiniGames
+	var uv: Dictionary = mg._games[id + "/0"]["half"]
+	var at := ExamUI._at(uv["seen"]["at"][int(uv["answer"])])
 	_turn_to(ui._mat, at)
 	await _wait(0.2)
 	ui._over._mouse = ui._mat.spot_at(at) + Vector2(18, 12)
 	await _wait(0.3)
 	await snap.call(prefix + "_uv.png")
-	work.host_step(1, id, 0, int(uv["answer"]))
+	work.host_game_won(id, 0, uv["seen"]["at"][int(uv["answer"])])
 	_unlock_now(id)
 	await _wait(0.4)
 	_turn_to(ui._mat, at)
@@ -241,11 +255,8 @@ func shots(prefix: String, snap: Callable) -> void:
 	await snap.call(prefix + "_camera.png")
 	work.host_step(1, id, 1, 0.0)
 	await _wait(0.8)
-	var view := ui._panel.find_children("*", "CaseworkView", true, false)[0] as CaseworkView
-	view._buttons[int(exam["steps"][2]["answer"])].pressed.emit()
-	await _wait(0.4)
 	await snap.call(prefix + "_prints.png")
-	work.host_step(1, id, 2, int(exam["steps"][2]["answer"]))
+	work.host_game_won(id, 2, [])
 	await _wait(1.0)
 	await snap.call(prefix + "_match.png")
 	ui.close()
@@ -260,12 +271,13 @@ func shots(prefix: String, snap: Callable) -> void:
 			await _wait(0.7)
 			var cv := (station as Node).find_children("*", "CaseworkView", true, false)[0] as CaseworkView
 			var s: Dictionary = j["steps"][i]
-			if s["type"] == "compare":
-				cv._buttons[int(s["answer"])].pressed.emit()
-			elif s["type"] == "still":
+			if s["type"] == "still":
 				cv._line.set_value((Cctv.minutes(s["moment"][0]) + Cctv.minutes(s["moment"][1])) / 2.0)
 			await _wait(0.3)
 			await snap.call("%s_%s_%d.png" % [prefix, kind, i])
+			if s["type"] == "compare":
+				work.host_game_won(j["id"], i, [])
+				continue
 			work.host_step(1, j["id"], i, cv._line.value if s["type"] == "still" else int(s["answer"]))
 		await _wait(0.6)
 		await snap.call("%s_%s_done.png" % [prefix, kind])

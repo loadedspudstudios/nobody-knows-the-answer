@@ -7,11 +7,13 @@ extends Node
 ## Phase 2 adds the full lobby loop (pass --fast for short timers): desk claims, cosmetics,
 ## a locked folder, a declined vote, a unanimous vote, reveal, briefing role swap, results,
 ## a second case with a unanimous reveal skip, and privacy checks on every client.
+## To try one part again: --part=lobby on the host stops before the first case, --part=case plays only that case.
 
 const TIMEOUT_S: float = 220.0
 
 var active: bool = false
 var _expect: int = 2
+var _part: String = ""
 var _reports: Dictionary = {}
 var _host_checks: Dictionary = {}
 var _started_ms: int = 0
@@ -108,6 +110,7 @@ func _ready() -> void:
 	add_child(_p17)
 	_expect = int(args.get("expect", "2"))
 	_expect_ghost = args.has("ghost")
+	_part = str(args.get("part", ""))
 	_started_ms = Time.get_ticks_msec()
 	_run.call_deferred()
 
@@ -151,16 +154,18 @@ func _run_host() -> void:
 	_host_checks["state_illegal_rejected"] = not Session.request_state(Session.State.INVESTIGATION)
 	await _wait(0.3)
 	_host_checks["state_vote_to_lobby"] = Session.request_state(Session.State.LOBBY)
-	_host_checks.merge(await _p17.host_run())
-	_host_checks.merge(await _p18.host_run())
-	_host_checks.merge(await _layout.host_run())
+	if _part != "case":
+		_host_checks.merge(await _p17.host_run())
+		_host_checks.merge(await _p18.host_run())
+		_host_checks.merge(await _layout.host_run())
 	_tell_clients_go.rpc()
 	while _reports.size() < _expect - 1 and not _timed_out():
 		await _wait(0.25)
 	for id: int in _reports:
 		var p := Player.find(get_tree(), id)
 		_host_checks["host_sees_%d_moved" % id] = p != null and p.global_position.distance_to(Vector3(0, 0, 0)) > 0.1
-	await _run_host_loop()
+	if _part != "lobby":
+		await _run_host_loop()
 	_finish()
 
 
@@ -348,6 +353,10 @@ func _run_host_loop() -> void:
 	d.request_continue()
 	_host_checks["results_to_lobby"] = await _await_state(Session.State.LOBBY, 5.0)
 	_host_checks["roles_cleared"] = d.roles.is_empty()
+	if _part == "case":
+		_send_loop_report.rpc()
+		await _collect_loop_reports()
+		return
 	_host_checks.merge(_p21.rules())
 	_host_checks.merge(_p31.rules())
 	_host_checks.merge(_p32.rules())
@@ -407,12 +416,21 @@ func _run_host_loop() -> void:
 	_host_checks["reputation_earned"] = int(res.get("rep", 0)) == int(res.get("score", 0)) / 10 and d._agency.reputation >= 6
 	d.request_continue()
 	await _await_state(Session.State.LOBBY, 5.0)
+	await _collect_loop_reports()
+
+
+func _collect_loop_reports() -> void:
 	while _loop_reports.size() < _expect - 1 and not _timed_out():
 		await _wait(0.25)
 	for id: int in _loop_reports:
 		var r: Dictionary = _reports.get(id, {})
 		r.merge(_loop_reports[id])
 		_reports[id] = r
+
+
+@rpc("authority", "reliable")
+func _send_loop_report() -> void:
+	_loop_report.rpc_id(1, _lr)
 
 
 @rpc("any_peer", "reliable")

@@ -11,7 +11,6 @@ const PLAY_SPEED: float = 3.0  # tape minutes per second
 var job_id: String = ""
 var wide: float = 762.0
 var _v: Dictionary = {}
-var _ref: int = -1  # the reference lying on the sample
 var _lock: Label
 var _buttons: Array[Button] = []
 var _was_locked: bool = false
@@ -76,10 +75,13 @@ func _build() -> void:
 	_line = null
 	var fresh := Casework.of(self).mine(job_id)
 	if int(fresh.get("step", 0)) != int(_v.get("step", 0)) or fresh.is_empty():
-		_ref = -1
 		_playing = false
 	_v = fresh
 	if _v.is_empty():
+		return
+	if not _v["done"] and MiniGames.STEP_KIND.has(_v["now"]["type"]):  # P33: this step is played with the Lead
+		add_child(MiniView.make("%s/%d" % [job_id, int(_v["step"])]))
+		_lock = null
 		return
 	UiKit.label(str(_v["title"]), 28, UiKit.INK, self)
 	_crumbs()
@@ -90,8 +92,6 @@ func _build() -> void:
 	if str(now["prompt"]) != "":
 		UiKit.label(str(now["prompt"]), 23, UiKit.INK, self)
 	match str(now["type"]):
-		"compare":
-			_compare(now)
 		"still":
 			_tape(now)
 		"who":
@@ -272,49 +272,6 @@ func _centred(b: Control, words: String, pt: int, font: Font, area: Rect2) -> vo
 	b.add_child(l)
 	l.position = area.position
 	l.size = area.size
-
-
-# --- P25-03, P25-04: the comparison microscope --------------------------------------------------
-
-func _compare(now: Dictionary) -> void:
-	var test := str(now["test"])
-	var row := UiKit.hbox(self, 18)
-	var left := UiKit.vbox(row, 4)
-	var pic := Vector2(286, 262)
-	var sample := PatternView.make(test, now["sample"], pic, true)
-	left.add_child(sample)
-	UiKit.label("From the scene", 20, RetroScreen.MUTED, left).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var col := UiKit.vbox(row, 8)
-	var refs := UiKit.hbox(col, 10)
-	var ask := RetroScreen.button("", func() -> void: send(_ref), col, true)
-	ask.custom_minimum_size = Vector2(wide - pic.x - 18, 52)
-	var w := (wide - pic.x - 18.0 - 20.0) / 3.0
-	var cards: Array[Button] = []
-	var choose := func(i: int) -> void:
-		_ref = i
-		var ok := i >= 0 and not (i in (now["used"] as Array))
-		sample.lay_over(now["options"][i]["look"] if ok else [])
-		ask.text = "It's a match!" if ok else "Lay one over the sample"
-		ask.set_meta("used", not ok)
-		ask.disabled = not ok or _left() > 0.0
-		for j: int in cards.size():
-			cards[j].button_pressed = ok and j == i
-	for i: int in (now["options"] as Array).size():
-		var o: Dictionary = now["options"][i]
-		var b := _pick_button(refs, i, now)
-		b.toggle_mode = true
-		b.custom_minimum_size = Vector2(w, 202)
-		var side := w - 20.0
-		var p := PatternView.make(test, o["look"], Vector2(side, 132))
-		b.add_child(p)
-		p.position = Vector2(10, 10)
-		_centred(b, str(o["label"]), 20, Fonts.hand(), Rect2(6, 144, w - 12, 54))
-		b.pressed.connect(func() -> void:
-			Sfx.play_ui(get_tree(), "click")
-			choose.call(i))
-		cards.append(b)
-	_buttons.append(ask)
-	choose.call(_ref)
 
 
 # --- P25-06: the tape ------------------------------------------------------------------------------

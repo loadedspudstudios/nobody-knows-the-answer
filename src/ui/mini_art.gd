@@ -7,6 +7,7 @@ const SPILL: Dictionary = {  # what the dirt looks like: [colour, how it lies]
 	"flour": [Color(0.97, 0.95, 0.90), "dust"], "soot": [Color(0.16, 0.15, 0.17), "dust"],
 	"jam": [Color(0.72, 0.10, 0.18), "seed"], "honey": [Color(0.93, 0.64, 0.14), "drip"],
 }
+const GLOW: Array[Color] = [Color(0.45, 1.0, 0.50), Color(0.40, 0.75, 1.0), Color(1.0, 0.66, 0.25)]
 const BAND: Array[Color] = [Color(0.20, 0.42, 0.75), Color(0.80, 0.22, 0.20)]
 const WOOD: Color = Color(0.45, 0.33, 0.25)  # the tray itself
 const TRAY: Dictionary = {"cards": Color(0.93, 0.95, 0.97), "tickets": Color(0.97, 0.88, 0.66), "notes": Color(0.78, 0.89, 0.74)}
@@ -38,6 +39,20 @@ static func pic(on: CanvasItem, r: Rect2, what: Array) -> void:
 			on.draw_string(Fonts.bold(), Vector2(r.position.x, c.y + k * 0.16), "135" if what[1] == 1 else "246", HORIZONTAL_ALIGNMENT_CENTER, r.size.x, int(k * 0.46), INK)
 		"band":
 			Look.slab(BAND[int(what[1])], 3, 6, 0, 0, 0).draw(on.get_canvas_item(), Rect2(c - Vector2(k * 0.44, k * 0.16), Vector2(k * 0.88, k * 0.32)))
+		"ground":
+			ground(on, Rect2(r.position + Vector2(6, 2), r.size - Vector2(12, 4)), str(what[1]))
+		"glow":
+			var at := Rect2(c - Vector2(k, k) * 0.5, Vector2(k, k))
+			on.draw_style_box(RetroScreen.box(Color(0.10, 0.06, 0.20), INK, 2, 6), at)
+			if int(what[1]) == -1:
+				glow(on, c, k * 0.40, Color(0.85, 0.80, 1.0), int(what[2]))
+			else:
+				on.draw_circle(c, k * 0.32, GLOW[int(what[1])])
+		"symbols":
+			var n := what.size() - 1
+			var wide := minf(r.size.x / n, r.size.y * 1.25)
+			for i: int in n:
+				symbol(on, Vector2(r.position.x + wide * (i + 0.5), c.y), minf(wide, r.size.y) * 0.44, str(what[i + 1]))
 		_:  # part of a face
 			var f := {"hat": "none", "glasses": "none", "beard": "none", "hair": "short", "top": "plain", "tall": true, "look": 1}
 			if str(what[0]) == "hat":
@@ -288,3 +303,145 @@ static func face(on: CanvasItem, r: Rect2, f: Dictionary) -> void:
 			_fill(on, _round(c + Vector2(0, -16), 20, 23, PI, TAU), INK, 2.0)
 			_fill(on, _round(c + Vector2(0, -15), 33, 5), INK, 2.0)
 	on.draw_set_transform(Vector2.ZERO)
+
+
+# --- match the pattern, the lamp and the bottles -----------------------------------------------
+
+## What a sample was found on.
+static func ground(on: CanvasItem, r: Rect2, what: String) -> void:
+	var c: Color = {"MUD": Color(0.45, 0.31, 0.20), "CARPET": Color(0.66, 0.25, 0.27), "GLASS": Color(0.72, 0.88, 0.93)}[what]
+	on.draw_style_box(RetroScreen.box(c, INK, 3, 8), r)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 5
+	for i: int in int(r.size.x * r.size.y / 420.0):
+		var p := r.position + Vector2(rng.randf_range(8, r.size.x - 8), rng.randf_range(7, r.size.y - 7))
+		match what:
+			"MUD":
+				on.draw_circle(p, rng.randf_range(2, 4.5), c.darkened(0.25))
+			"CARPET":
+				on.draw_line(p, p + Vector2(rng.randf_range(-4, 4), -6), c.lightened(0.22), 2.0)
+	if what == "GLASS":
+		for x: float in [0.18, 0.30, 0.70]:
+			on.draw_line(r.position + Vector2(r.size.x * x, r.size.y * 0.85), r.position + Vector2(r.size.x * x + r.size.y * 0.35, r.size.y * 0.15), Color(1, 1, 1, 0.8), 4.0, true)
+
+
+## Something that glows under the lamp: 0 rings, 1 stars, 2 drops.
+static func glow(on: CanvasItem, at: Vector2, r: float, c: Color, shape: int) -> void:
+	match shape:
+		0:
+			for k: float in [0.30, 0.62, 0.95]:
+				on.draw_arc(at, r * k, 0, TAU, 28, c, r * 0.13, true)
+		1:
+			for i: int in 3:
+				var m := at + Vector2.from_angle(TAU * i / 3.0 - PI / 2) * r * 0.55
+				var pts := PackedVector2Array()
+				for j: int in 10:
+					pts.append(m + Vector2.from_angle(TAU * j / 10.0 - PI / 2) * r * (0.46 if j % 2 == 0 else 0.19))
+				on.draw_colored_polygon(pts, c)
+		_:
+			for i: int in 3:
+				var m := at + Vector2.from_angle(TAU * i / 3.0 + PI / 2) * r * 0.55
+				on.draw_circle(m + Vector2(0, r * 0.08), r * 0.26, c)
+				on.draw_colored_polygon(PackedVector2Array([m + Vector2(-r * 0.22, 0), m + Vector2(0, -r * 0.48), m + Vector2(r * 0.22, 0)]), c)
+
+
+static func _oval(c: Vector2, rx: float, ry: float, turn: float = 0.0) -> PackedVector2Array:
+	var out := PackedVector2Array()
+	for i: int in 24:
+		out.append(c + Vector2(cos(TAU * i / 24.0) * rx, sin(TAU * i / 24.0) * ry).rotated(turn))
+	return out
+
+
+## The odd symbols on the bottles, in lookalike pairs.
+static func symbol(on: CanvasItem, c: Vector2, r: float, what: String) -> void:
+	var w := maxf(2.0, r * 0.20)
+	match what:
+		"moon", "banana":
+			var pts := PackedVector2Array()
+			var fat := 0.62 if what == "moon" else 0.30
+			var from := -2.2 if what == "moon" else -1.5
+			var to := 1.6 if what == "moon" else 1.0
+			for i: int in 17:
+				pts.append(c + Vector2.from_angle(lerpf(from, to, i / 16.0) + PI) * r)
+			for i: int in range(15, 0, -1):
+				var a := lerpf(from, to, i / 16.0)
+				pts.append(c + Vector2.from_angle(a + PI) * r * (1.0 - (1.0 - fat) * sin(PI * i / 16.0)))
+			on.draw_colored_polygon(pts, INK)
+			if what == "banana":
+				var tip := c + Vector2.from_angle(to + PI) * r
+				on.draw_line(tip, tip + Vector2(r * 0.34, -r * 0.16), INK, w * 1.6, true)
+			else:
+				on.draw_circle(c + Vector2(r * 0.40, 0), r * 0.17, INK)
+		"fish", "whale":
+			var big := 0.42 if what == "fish" else 0.56
+			on.draw_colored_polygon(_oval(c + Vector2(-r * 0.15, 0), r * 0.72, r * big), INK)
+			var t := c + Vector2(r * 0.50, 0)
+			if what == "fish":
+				on.draw_colored_polygon(PackedVector2Array([t, t + Vector2(r * 0.48, -r * 0.42), t + Vector2(r * 0.48, r * 0.42)]), INK)
+			else:
+				on.draw_line(t, t + Vector2(r * 0.40, -r * 0.45), INK, w * 1.4, true)
+				for x: float in [-0.25, 0.25]:
+					on.draw_arc(c + Vector2(-r * 0.25 + x * r * 0.75, -r * 0.72), r * 0.19, PI, TAU, 10, INK, w * 0.8, true)
+			on.draw_circle(c + Vector2(-r * 0.52, -r * 0.10), r * 0.10, Look.PAPER)
+		"sun", "flower":
+			on.draw_circle(c, r * 0.36, INK)
+			for i: int in 8 if what == "sun" else 6:
+				var d := Vector2.from_angle(TAU * i / (8.0 if what == "sun" else 6.0))
+				if what == "sun":
+					on.draw_line(c + d * r * 0.52, c + d * r, INK, w, true)
+				else:
+					on.draw_circle(c + d * r * 0.66, r * 0.30, INK)
+			if what == "flower":
+				on.draw_circle(c, r * 0.24, Look.PAPER)
+		_:  # key, spoon
+			var top := c + Vector2(-r * 0.50, 0)
+			on.draw_line(top, c + Vector2(r * 0.95, 0), INK, w * 1.1, true)
+			if what == "key":
+				on.draw_arc(top, r * 0.34, 0, TAU, 24, INK, w * 1.2, true)
+				for x: float in [0.60, 0.88]:
+					on.draw_line(c + Vector2(r * x, 0), c + Vector2(r * x, r * 0.36), INK, w, true)
+			else:
+				on.draw_colored_polygon(_oval(top, r * 0.48, r * 0.32), INK)
+
+
+## A bottle off the shelf, its symbol on the label. `gone`: already poured.
+static func bottle(on: CanvasItem, r: Rect2, what: String, tint: float, gone: bool) -> void:
+	var c := Color.from_hsv(tint, 0.45, 0.92)
+	var body := Rect2(r.position + Vector2(0, r.size.y * 0.26), Vector2(r.size.x, r.size.y * 0.74))
+	var neck := Rect2(r.position + Vector2(r.size.x * 0.33, r.size.y * 0.07), Vector2(r.size.x * 0.34, r.size.y * 0.24))
+	on.draw_style_box(RetroScreen.box(Color(0.93, 0.96, 0.97), INK, 4, 6), neck)
+	on.draw_style_box(RetroScreen.box(Color(0.93, 0.96, 0.97), INK, 4, 18), body)
+	if not gone:
+		on.draw_style_box(RetroScreen.box(c, c, 0, 14), Rect2(body.position + Vector2(5, body.size.y * 0.18), body.size - Vector2(10, body.size.y * 0.18 + 5)))
+	on.draw_style_box(RetroScreen.box(Color(0.55, 0.38, 0.24), INK, 3, 4), Rect2(neck.position - Vector2(3, r.size.y * 0.07), Vector2(neck.size.x + 6, r.size.y * 0.10)))
+	var label := Rect2(body.position + Vector2(8, body.size.y * 0.24), Vector2(body.size.x - 16, body.size.y * 0.54))
+	on.draw_style_box(RetroScreen.box(Look.PAPER, INK, 3, 4), label)
+	symbol(on, label.get_center(), minf(label.size.x, label.size.y) * 0.38, what)
+
+
+## The thing they pour into: ROUND, POINTY or SQUARE FLASK. `fill` 0 to 1.
+static func flask(on: CanvasItem, r: Rect2, which: String, fill: float, c: Color) -> void:
+	var glass := Color(0.90, 0.95, 0.97)
+	var mid := r.position.x + r.size.x / 2
+	var top := r.position.y
+	var low := r.end.y
+	var neck := r.size.x * 0.13
+	var pts := PackedVector2Array()
+	match which.get_slice(" ", 0):
+		"ROUND":
+			for i: int in 33:
+				var a := lerpf(-PI / 2 + 0.30, PI * 1.5 - 0.30, i / 32.0)
+				pts.append(Vector2(mid + cos(a) * r.size.x * 0.46, low - r.size.x * 0.46 + sin(a) * r.size.x * 0.46))
+		"POINTY":
+			pts = PackedVector2Array([Vector2(mid + neck, top + r.size.y * 0.32), Vector2(r.end.x, low), Vector2(r.position.x, low), Vector2(mid - neck, top + r.size.y * 0.32)])
+		_:
+			pts = PackedVector2Array([Vector2(mid + neck, top + r.size.y * 0.40), Vector2(r.end.x - 8, top + r.size.y * 0.40), Vector2(r.end.x - 8, low), Vector2(r.position.x + 8, low), Vector2(r.position.x + 8, top + r.size.y * 0.40), Vector2(mid - neck, top + r.size.y * 0.40)])
+	pts.append(Vector2(mid - neck, top))
+	pts.append(Vector2(mid + neck, top))
+	on.draw_colored_polygon(pts, glass)
+	if fill > 0.0:
+		var level := PackedVector2Array([Vector2(r.position.x - 5, low - r.size.y * 0.62 * fill), Vector2(r.end.x + 5, low - r.size.y * 0.62 * fill), Vector2(r.end.x + 5, low + 5), Vector2(r.position.x - 5, low + 5)])
+		for part: PackedVector2Array in Geometry2D.intersect_polygons(pts, level):
+			on.draw_colored_polygon(part, c)
+	pts.append(pts[0])
+	on.draw_polyline(pts, INK, 5.0, true)

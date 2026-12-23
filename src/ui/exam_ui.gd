@@ -36,6 +36,9 @@ func _ready() -> void:
 	_work().jobs_changed.connect(func(id: String) -> void:
 		if is_open() and (id == _id or id == ""):
 			_refresh())
+	(get_parent().get_node("MiniGames") as MiniGames).games_changed.connect(func(id: String) -> void:
+		if is_open() and id.begins_with(_id + "/"):
+			_refresh())
 	Session.state_changed.connect(func(n: Session.State, _o: Session.State) -> void:
 		if n != Session.State.INVESTIGATION:
 			_open = {}
@@ -147,23 +150,42 @@ func _show_table(v: Dictionary, step: String) -> void:
 		_over.camera = step == "photo"
 		_mat.add_child(_over)
 		_over.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		_over.picked.connect(func(i: int) -> void: _send(i))
+		_over.picked.connect(_point_at)
 		_over.shot.connect(_shoot)
 		var pic := Toon3D.make("PROP_PhotoCamera" if step == "photo" else "PROP_Magnifier", Vector2(SIDE.size.x, 150))
 		_desk.add_child(pic)
 		pic.position = SIDE.position
 		var how := "PHOTOGRAPH IT" if step == "photo" else "FIND THE PRINT"
 		PaperKit.line(how, 30, _desk, SIDE.position + Vector2(6, 160), true, Look.INK)
-		PaperKit.paragraph(str(now["prompt"]), 26, _desk, Rect2(SIDE.position + Vector2(6, 204), Vector2(SIDE.size.x - 6, 116)), false, 18)
+		PaperKit.paragraph(str(now["prompt"]) if step == "photo" else "Turn it. Shine the lamp. Click the right glow.", 26, _desk, Rect2(SIDE.position + Vector2(6, 204), Vector2(SIDE.size.x - 6, 116)), false, 18)
 		PaperKit.make(PaperKit.Bit.STICKY, _desk, SIDE.position + Vector2(0, 336), Vector2(SIDE.size.x, 196), 1.2, InvestigationBoard.STICKY)
 		_said = PaperKit.paragraph("", 25, _desk, Rect2(SIDE.position + Vector2(14, 348), Vector2(SIDE.size.x - 28, 172)), false, 16)
-	_over.spots = (now.get("options", []) as Array).map(func(o: Dictionary) -> Vector3: return _at(o["at"])) if step == "uv" else [_at(now["at"])]
-	_over.used = now["used"]
-	_said.text = str(v["last"]) if str(v["last"]) != "" else "Three spots glow. One is a fingerprint."
+	if step == "uv":  # P33-08: which glow is it? The Lead knows
+		var g := _game()
+		var seen: Dictionary = g.get("seen", {})
+		_over.spots = (seen.get("at", []) as Array).map(func(a: Array) -> Vector3: return _at(a))
+		_over.glows = seen.get("glows", [])
+		_over.flicker = seen.get("flicker", false)
+		_over.lamp = str(seen.get("page", ""))
+		var wrong: bool = Time.get_ticks_msec() < int(g.get("lock_until_ms", 0))
+		_said.text = "%s\n%s" % [seen.get("page", ""), "Not that one! They all moved. Wait for the lamp." if wrong else "Tell the Lead what glows: the colour, the shape, and what it does."]
+	else:
+		_over.spots = [_at(now["at"])]
+		_said.text = str(v["last"])
 
 
 static func _at(a: Array) -> Vector3:
 	return Vector3(float(a[0]), float(a[1]), float(a[2]))
+
+
+func _game() -> Dictionary:
+	return (get_parent().get_node("MiniGames") as MiniGames).mine("%s/%d" % [_id, int(_work().mine(_id).get("step", 0))])
+
+
+func _point_at(i: int) -> void:
+	var g := _game()
+	if not g.is_empty() and Time.get_ticks_msec() >= int(g["lock_until_ms"]):
+		(get_parent().get_node("MiniGames") as MiniGames).request_answer.rpc_id(1, g["id"], int(g["try"]), i)
 
 
 func _send(payload: Variant) -> void:
@@ -221,7 +243,9 @@ class Overlay:
 	var view: EvidenceView
 	var camera: bool = false
 	var spots: Array = []
-	var used: Array = []
+	var glows: Array = []  # P33-08: [{color, shape, move}], one per spot
+	var flicker: bool = false
+	var lamp: String = ""
 	var _mouse: Vector2 = Vector2(-999, -999)
 	var _flash: float = 0.0
 	var _down: Vector2 = Vector2.ZERO
@@ -247,7 +271,7 @@ class Overlay:
 			shot.emit(at.distance_to(lens()) / (FRAME.y / 2.0) if view.facing_front(spots[0]) else 1.0)
 			return
 		for i: int in spots.size():
-			if not (i in used) and view.facing_front(spots[i]) and view.spot_at(spots[i]).distance_to(_mouse) < 34.0:
+			if view.facing_front(spots[i]) and view.spot_at(spots[i]).distance_to(_mouse) < 34.0:
 				picked.emit(i)
 				return
 
@@ -270,6 +294,9 @@ class Overlay:
 
 	func _lamp() -> void:
 		var dark := Color(0.05, 0.03, 0.14, 0.80)
+		if flicker and fmod(Time.get_ticks_msec() / 1000.0, 2.6) < 0.28:  # it does that
+			draw_rect(Rect2(Vector2.ZERO, size), dark.darkened(0.5))
+			return
 		if _mouse.x < 0:
 			draw_rect(Rect2(Vector2.ZERO, size), dark)
 			draw_string(Fonts.bold(), Vector2(0, size.y / 2), "Move the UV lamp over it", HORIZONTAL_ALIGNMENT_CENTER, size.x, 30, Color(0.75, 0.65, 1.0))
@@ -283,19 +310,23 @@ class Overlay:
 			var b := ring[i + 1]
 			var far := (size.x + size.y) * 1.5
 			draw_colored_polygon(PackedVector2Array([a, b, _mouse + (b - _mouse).normalized() * far, _mouse + (a - _mouse).normalized() * far]), dark)
-		draw_circle(_mouse, LAMP, Color(0.42, 0.18, 0.95, 0.30))
-		draw_arc(_mouse, LAMP, 0, TAU, 48, Color(0.75, 0.60, 1.0), 4.0, true)
+		draw_circle(_mouse, LAMP, Color(0.15, 0.05, 0.42, 0.78))  # dark enough for a glow to show on a white mug
+		draw_arc(_mouse, LAMP, 0, TAU, 48, {"RED LAMP": Look.RED, "YELLOW LAMP": Look.GOLD}.get(lamp, Color(0.60, 0.60, 0.64)), 7.0, true)
 		for i: int in spots.size():
 			var at := view.spot_at(spots[i])
 			var near := 1.0 - at.distance_to(_mouse) / LAMP
 			if near <= 0.0 or not view.facing_front(spots[i]):
 				continue
-			var gone := i in used
-			var glow := Color(0.55, 0.60, 0.65) if gone else Color(0.62, 1.0, 0.72)
-			var a := clampf(0.35 + near, 0.0, 1.0) * (0.4 if gone else 1.0)
-			draw_circle(at, 26, Color(glow, a * 0.30))
-			for r: float in [6.0, 11.0, 16.0, 21.0]:
-				draw_arc(at, r, 0.4 * i, 0.4 * i + TAU * 0.86, 20, Color(glow, a), 2.6, true)
+			var g: Dictionary = glows[i]
+			var glow: Color = MiniArt.GLOW[g["color"]]
+			var a := clampf(0.45 + near, 0.0, 1.0)
+			var t := Time.get_ticks_msec() / 1000.0 + i
+			if g["move"] == 1:  # fades: bright, slowly to nothing, and again
+				a *= 1.0 - fmod(t, 3.0) / 3.0
+			elif g["move"] == 2:
+				a *= 1.0 if fmod(t, 0.7) < 0.35 else 0.08
+			draw_circle(at, 28, Color(glow, a * 0.25))
+			MiniArt.glow(self, at, 22.0, Color(glow, a), g["shape"])
 
 	func _viewfinder() -> void:
 		var at := view.spot_at(spots[0])

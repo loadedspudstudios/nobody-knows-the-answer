@@ -181,7 +181,7 @@ func _inconclusive() -> Dictionary:
 	var open: bool = inv._dig_host[b]["open"]
 	for i: int in (after["options"] as Array).size():
 		if after["options"][i].has("unlocks"):
-			inv.request_dig.rpc_id(1, b, i)
+			inv.host_game_over(b, true)
 	var t := 0.0
 	while not inv._unlocked.has(goal) and t < 8.0:
 		await _wait(0.1)
