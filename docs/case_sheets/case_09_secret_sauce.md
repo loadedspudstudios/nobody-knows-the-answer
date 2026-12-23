@@ -79,7 +79,7 @@ Auntie Mo's Mystery Sauce has been a secret for forty years. This morning at the
   - Do you like onions? (locks 20s): "We've grown apart. In layers."  
 
 
-## Forensic Analyst (private)
+## Forensics Specialist (private)
 
 **Print Compare**
 
@@ -89,6 +89,9 @@ Auntie Mo's Mystery Sauce has been a secret for forty years. This morning at the
   *Print Compare answer (shown to Forensic only after they pick): matches Jasper Quill.*
 - **[E17] Clean lift: the send button** · *hidden until unlocked by D5#1, D20#1*  
   One clean print on the Enter key, pressed hard enough to crack it. Compare against the 3 suspect print cards.
+  *Print Compare answer (shown to Forensic only after they pick): matches Jasper Quill.*
+- **[E38] Print on the keyboard mug** · *hidden until unlocked by J1*  
+  A mug of onion tea next to the kitchen office keyboard. It says 'FUTURE OWNER OF A TRUCK' in marker pen. One clean print on the front.
   *Print Compare answer (shown to Forensic only after they pick): matches Jasper Quill.*
 
 **Evidence Exam**
@@ -111,6 +114,8 @@ Auntie Mo's Mystery Sauce has been a secret for forty years. This morning at the
   Fresh printer toner on the cuff, right on top of the burnt bit. There's a small paper leek in the pocket, cut out neatly and kept.
 - **[E37] Smudged lift: the Enter key** · *hidden until unlocked by D5#2*  
   A warm green smudge with a fingertip somewhere in the middle. The lab can confirm the soup.
+- **[E39] Lab: casing from the office** · *hidden until unlocked by J2*  
+  The brass tube from the office floor is from a BigBun party popper, the kind they send to new friends. Somebody pressed send, and then celebrated.
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
@@ -140,10 +145,18 @@ Auntie Mo's Mystery Sauce has been a secret for forty years. This morning at the
   - Add croutons (locks 20s): "Better. Not evidence, but better."  
   - Let it cool (locks 20s): "It has a skin now. The skin has no prints."  
 
+- **[J1] Keyboard mug: "Future Owner of a Truck"** (exam, exam table in the Forensics Lab) → E38 (Print on the keyboard mug)  
+  - Turn the mug. Shine the lamp. Click the print. Smear A ("Onion tea. Who drinks onion tea?") / **Fingerprint** ✔ ("Ridges! That's a fingerprint.") / Smear B ("Paprika. A whole thumb of it, smeared.")  
+  - Photograph it dead centre (a sloppy shot is INCONCLUSIVE; take another)  
+  - Whose print is it? Bruno Falk ("Look at the middle. It turns the wrong way.") / Tilly Rooke ("The ridges don't meet.") / **Jasper Quill** ✔ ("Ridge for ridge. It's a match.")  
+
+- **[J2] A little brass tube** (compare, Lab Request) → E39 (Lab: casing from the office)  
+  - It was on the office floor. What fired it? **BigBun party popper** ✔ ("A star-shaped pin. It's a party popper.") / Bruno's mustard gun ("Round pin. And it would smell of mustard.") / Starting pistol ("Square pin. Nobody was racing.")  
+
 
 ## Intelligence Analyst (private)
 
-**Phone and Email Logs**
+**Comms**
 
 - **[E06] Email: kitchen office to BigBun** · 22:14  
   From: the rally kitchen office computer. To: lunch@bigbun. Subject: 'lunch menu :)'. One attachment, two pages. Page one is soup of the day. Page two is scrambled.
@@ -151,22 +164,24 @@ Auntie Mo's Mystery Sauce has been a secret for forty years. This morning at the
   22:00 'It has arrived.' 22:08 'It is a knot.' 22:20 'WHY is it a knot.' 22:31 'I have found the salt.' 22:45 'Two stars.' All posted from table 6 at Pretzel Palace.
 - **[E33] Recipe memo: Jasper's copy** · 22:11 · *hidden until unlocked by D16#3*  
   Auntie Mo's recipe, copy C, sent to Jasper Quill. Opened 41 times since Thursday. Forwarded: never. Copied and pasted: Friday 22:11. Pasted into: 'lunch_menu_FINAL_leek.doc'.
+- **[E41] Texts: Jasper and 'BB'** · *hidden until unlocked by J5*  
+  22:16 Jasper: 'sent it. is it red' 22:16 BB: 'Sent what?' 22:17 Jasper: 'the lunch menu :) is it red' 22:19 BB: 'It's red.'
 
-**Bank and Purchase Records**
+**Records**
 
 - **[E08] BigBun: promises and payments**  
   BigBun Corporation, Friday 23:02: deposit on a second-hand food truck, $9,000. Name on the order: 'J.Q.' Memo: 'As promised. Welcome to the family.'
-  *Leads once packed: find out who paid for the truck (D9)*
+  *Leads once packed: find out who paid for the truck (J3)*
 - **[E16] Warrant: Sid's Second-Hand Trucks** · *hidden until unlocked by D4#2*  
   Sale note: one food truck, red, flames extra. Paid by BigBun. Collected by: Jasper Quill. Customer comment: 'He hugged the steering wheel.'
-- **[E21] BigBun staff offers folder** · *hidden until unlocked by D10#1*  
+- **[E21] BigBun staff offers folder** · *hidden until unlocked by J3*  
   BigBun price list. 'Pickle recipe: one bicycle. Bread recipe: one van. Auntie Mo: ONE TRUCK, any colour.' A tick beside the last line, and a drawing of a handshake.
 - **[E28] Locker: apron with a contract** · *hidden until unlocked by cctv locker*  
   Bagged in the CCTV evidence locker (lost aprons): an apron with a BigBun contract in the pocket. 'I promise one (1) sauce. You promise one (1) truck.' Signed in paprika.
 - **[E29] Archive: BigBun gift register** · *hidden until unlocked by archive*  
   Gift register, filed 8 Mar. Critics: one fruit basket. Rival owners: nothing, 'they bite'. Prep cooks: 'J. Quill: cap, mug, keyring, bigger keyring, brochure of trucks'.
 
-**Camera and Keycard Logs**
+**Surveillance**
 
 - **[E04] Rally kitchen door log** · 22:05  
   20:02 Kitchen card 31 OUT  
@@ -182,35 +197,42 @@ Auntie Mo's Mystery Sauce has been a secret for forty years. This morning at the
   Nobody else was in the building.
 - **[E27] CCTV: two Jaspers at 22:14** · 22:14 · *hidden until unlocked by cctv scrub*  
   At 22:14 Jasper is waiting at the bus stop on CAM 03 and typing in the kitchen office on CAM 01. The one at the bus stop is his coat on a parking meter with a mop for hair. Two buses stopped for it.
+- **[E40] Still: the kitchen back door** · 22:32 · *hidden until unlocked by J4*  
+  A frame from the kitchen's back door at 22:32. Jasper Quill is coming out with both arms in the air. There's paper confetti in his hair.
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D8] Cross-reference two logs** (crossref, Camera and Keycard Logs)  
+- **[D8] Cross-reference two logs** (crossref, Surveillance)  
   _Pick a pair of entries. If they line up, the station prints a MATCH card for the board._  
   - 'Brenda' 21:20 + alarm set 20:10 (locks 15s): "No match. Brenda never got past the hatch."  
   - Card 31 OUT 20:02 + alarm set 20:10: "They line up: he went home. The first time."  
   - Card 31 IN 22:05 + email sent 22:14 ✔ → E20: "MATCH! Printing a timeline card."  
-- **[D9] Follow the money: $9,000 (hop 1)** (money, Bank and Purchase Records)  
-  _Somebody bought a truck on Friday night. Follow it._  
-  - The Golden Spatula prize fund (locks 15s): "The prize is a spatula. It isn't even gold."  
-  - BigBun Corporation ✔ → next hop: "Paid at 23:02 on Friday. Keep going."  
-  - Tilly Rooke's expenses: "One pretzel. Claimed twice."  
-- **[D10] Follow the money: BigBun (hop 2)** (money, Bank and Purchase Records) · opens after D9 is solved  
-  _BigBun's accounts have three folders._  
-  - Staff offers ✔ → E21: "A price list. For secrets."  
-  - Bun budget (locks 10s): "It's all buns. Big ones."  
-  - Legal: "'If asked: we invented sauce.'"  
-- **[D11] Phone trace: numbers from the logs** (phone, Phone and Email Logs)  
+- **[D11] Phone trace: numbers from the logs** (phone, Comms)  
   _Dial a number. You can call each one._  
   - BigBun head office: ""BigBun! Home of our own sauce that we made! Ourselves! Who's calling?""  
   - Sid's Second-Hand Trucks: ""It's red, it's loud, it's got a horn like a goose. He loves it.""  
   - Pretzel Palace: ""She was here till closing. She made the pretzel cry. It's a pretzel.""  
-- **[D16] Leak trace: the three recipe copies** (leak, Phone and Email Logs) · opens when Field Investigator pins E13  
+- **[D16] Leak trace: the three recipe copies** (leak, Comms) · opens when Field Investigator pins E13  
   _Auntie Mo typed three copies, each with its own mistake. Ask Field what BigBun's card says._  
   Decided by: E13 "papirka" (Field Investigator)  
   - Bruno (locks 15s) [One pan of tomatos. Two spoons of vinegar. A pinch of smoked paprika. Tell NOBODY.]: "Bruno's copy has mustard on the back and no fingerprints on the front."  
   - Tilly (locks 15s) [One pan of tomatoes. Two spoons of vinegger. A pinch of smoked paprika. Tell NOBODY.]: "Tilly sent hers back, corrected. Three out of ten."  
   - Jasper ✔ → E33 [One pan of tomatoes. Two spoons of vinegar. A pinch of smoked papirka. Tell NOBODY.]: "That's the one in BigBun's hatch. Copy history attached."  
+
+- **[J3] Who paid for the truck?** (finance, Records) → E21 (BigBun staff offers folder)  
+  - Somebody spent $9,000 on Friday night. Who? Golden Spatula fund ("It isn't even gold.") / **BigBun Corporation** ✔ ("Paid at 23:02. Look inside.") / Tilly's expenses ("One pretzel. Claimed twice.")  
+  - BigBun has three folders. Which is odd? **Staff offers** ✔ ("A price list. For secrets.") / Bun budget ("It's all buns. Big ones.") / Legal ("'If asked: we invented sauce.'")  
+  - Who is the truck registered to? **Jasper Quill** ✔ ("'Quill's Grill'. Red, flames extra.") / Bruno Falk ("He has a truck. It's full of mustard.") / Auntie Mo ("She has a hatch, and she likes it.")  
+
+- **[J4] Who used the kitchen door?** (cctv, Surveillance) → E40 (Still: the kitchen back door)  
+  - Where do we look? Pretzel Palace ("Table 6. She's typing.") / Bakery ("Sandra, with a baguette.") / **Rally kitchen** ✔ ("That's the one.")  
+  - Which camera? Fridge ("Forty years of sauce.") / **Back door** ✔ ("That's the one.") / Sauce shelf ("It's locked. It's always locked.")  
+  - Tape 22:25-22:40, Kitchen back door: capture between 22:31 and 22:34  
+  - Who is it? Bruno Falk ("No. Look at the clothes.") / Tilly Rooke ("No. Look at the clothes.") / **Jasper Quill** ✔ ("That's them. Print it.")  
+
+- **[J5] Who is texting BigBun?** (search, Comms) → E41 (Texts: Jasper and 'BB')  
+  - Whose phone? Bruno Falk ("Forty photos of chips.") / Tilly Rooke ("Two stars. She rates everybody.") / **Jasper Quill** ✔ ("One new friend: 'BB'.")  
+  - Which text matters? 'nice hat!!' ("It's a nice hat.") / **'is it red'** ✔ ("Sent two minutes after the email.") / 'do u like buns' ("Everybody likes buns.")  
 
 
 ## Field Investigator (private)
@@ -267,7 +289,7 @@ Auntie Mo's Mystery Sauce has been a secret for forty years. This morning at the
   - Did she say anything? (locks 20s): "Not a word. Cold."  
   - How big was the hat? (locks 20s): "About six feet. Across."  
   - Is she still there? ✔ → E31: "Funny you ask..."  
-- **[D18] Re-interview: Sandra, about the bin** (reinterview, Witness Statements) · opens when Forensic Analyst pins E10  
+- **[D18] Re-interview: Sandra, about the bin** (reinterview, Witness Statements) · opens when Forensics Specialist pins E10  
   _Sandra is hitting some dough. It deserved it._  
   - What did you hear after the typing? ✔ → E35: "Tearing. And then talking..."  
   - What's in the oven? (locks 20s): "Bread. It's a bakery."  
@@ -314,7 +336,7 @@ Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on
 - CAM 01 Rally kitchen office (room): spiky hair, burnt sleeves 22:06-22:30  
 - CAM 02 Rally path (stalls): huge, false beard, chips 21:50-22:35; parking man with a torch 22:16-22:26  
 - CAM 03 Bus stop (street): spiky hair, burnt sleeves 22:03-22:18; parking man with a torch 21:50-22:02; parking man with a torch 22:30-22:40  
-- Evidence locker: code **391**, printed on E10 (Torn menu from the office bin, Forensic Analyst) · unlocks → E28 (Locker: apron with a contract)
+- Evidence locker: code **391**, printed on E10 (Torn menu from the office bin, Forensics Specialist) · unlocks → E28 (Locker: apron with a contract)
 
 ## Records Archive (any role cranks open an aisle, picks a shelf, then a box; wrong box locks 3 s, 1 in 3 wrong boxes is a misfiled gag)
 
@@ -340,6 +362,7 @@ BigBun promised Jasper Quill his own truck, 'Quill's Grill', for Auntie Mo's rec
 | E03 ↔ E04 | lie | Jasper says he went home at eight and never came back; his kitchen card came in at 22:05. |
 | E01 ↔ E05 | red_herring | Bruno says he was asleep and never tasted the sauce; he bought six portions as 'Brenda'. Embarrassing, not criminal. |
 | E10 ↔ E13 | linked_fact | The leek in the office bin and the leek in BigBun's hatch are the same menu. |
+| E03 ↔ E40 | lie | Jasper says he went home at eight and never came back. At 22:32 he's leaving the kitchen. |
 
 **Same Event, Two Views (host only; strung together they flag ?!)**
 
@@ -360,7 +383,7 @@ BigBun promised Jasper Quill his own truck, 'Quill's Grill', for Auntie Mo's rec
 **Key links (score bonus)**
 
 - **WHO:** E03 (Statement: Jasper Quill, Lead Investigator) —contradicts→ E04 (Rally kitchen door log, Intelligence Analyst)
-- **HOW:** E13 (Scene photo: the BigBun truck, Field Investigator) —linked→ E10 (Torn menu from the office bin, Forensic Analyst)
+- **HOW:** E13 (Scene photo: the BigBun truck, Field Investigator) —linked→ E10 (Torn menu from the office bin, Forensics Specialist)
 - **WHY:** E08 (BigBun: promises and payments, Intelligence Analyst) —supports→ E14 (Rally pitch map, Field Investigator)
 
 **Designed handoffs (information that only makes sense when two roles talk)**
@@ -369,13 +392,13 @@ BigBun promised Jasper Quill his own truck, 'Quill's Grill', for Auntie Mo's rec
 - Intelligence Analyst → Lead Investigator: Kitchen card 31 only means something once Lead says it's Jasper's.
 - Intelligence Analyst → Field Investigator: A truck for 'J.Q.' lands once Field reads pitch 9 off the map.
 - Lead Investigator → Intelligence Analyst: Tilly names the Archive box; the gift register lands with Intel.
-- Forensic Analyst → Intelligence Analyst: The locker code is stamped on the back of the torn menu.
+- Forensics Specialist → Intelligence Analyst: The locker code is stamped on the back of the torn menu.
 
 **Evidence chains** (pinning the first item opens the task; the other department sees only the kind of task until then)
 
 - Field Investigator pins E13 (Scene photo: the BigBun truck) → Intelligence Analyst gets D16 (Leak trace: the three recipe copies) → E33 · identify, waiting card: "Three copies of one secret"
-- Lead Investigator pins E03 (Statement: Jasper Quill) → Forensic Analyst gets D17 (Lab test: Jasper's burnt sleeve) → E34 · alibi, waiting card: "A second sample to test"
-- Forensic Analyst pins E10 (Torn menu from the office bin) → Field Investigator gets D18 (Re-interview: Sandra, about the bin) → E35 · reconstruct, waiting card: "One more witness question"
+- Lead Investigator pins E03 (Statement: Jasper Quill) → Forensics Specialist gets D17 (Lab test: Jasper's burnt sleeve) → E34 · alibi, waiting card: "A second sample to test"
+- Forensics Specialist pins E10 (Torn menu from the office bin) → Field Investigator gets D18 (Re-interview: Sandra, about the bin) → E35 · reconstruct, waiting card: "One more witness question"
 - Intelligence Analyst pins E08 (BigBun: promises and payments) → Lead Investigator gets D19 (Interview: Jasper Quill, about two initials) → E36 · motive, waiting card: "One more question for a suspect"
 
 **Every replay is dealt again** (P20-03): locker code, Archive box, CCTV decoys, suspect order and minigame options, plus:

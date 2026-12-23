@@ -165,6 +165,8 @@ func _sanitize(e: Dictionary) -> Dictionary:
 		out["timestamp"] = e["timestamp"]
 	if e.has("model"):
 		out["model"] = e["model"]  # P29-05: which evidence model illustrates it
+	if e.has("confidence") and _matched(e) != "":
+		out["confidence"] = e["confidence"]  # P25-03
 	if e["kind"] == "lab" and not labs_done_host(e["id"]):
 		out["body"] = "Sample bagged and labelled. Send it to the lab to get a result."
 	else:
@@ -546,6 +548,28 @@ func host_pinned(eid: String) -> void:
 					_c_toast.rpc_id(p, "The %s can work with what you found." % Roles.NAMES[ch["to"]["role"]])
 
 
+## P25: a lab or records job is finished. A print that came out of the database arrives with its match already made.
+func host_job_done(j: Dictionary) -> void:
+	var e: Dictionary = _by_id[j["unlocks"]]
+	var who := -1
+	if e["tool"] == "print_compare":
+		for i: int in (_case["suspects"] as Array).size():
+			if _case["suspects"][i]["id"] == e["matches"]:
+				who = i
+		(_compares_host.get_or_add(e["id"], {}) as Dictionary)[who] = true
+	_unlock(e["id"], false)
+	if who >= 0:
+		for p: int in _holders(e["role"]):
+			_c_compare.rpc_id(p, e["id"], who, true)
+
+
+## P25-02: the picture nobody can use. A page of its own, so it never stands in for the real thing.
+func host_blurry_photo(j: Dictionary, by: String) -> void:
+	_enqueue({"title": "Print photo: blurry", "text": "A very good picture of a table. There is a thumb in it somewhere.\nItem: %s." % j["title"], "kind": "print",
+		"stamp": "", "eid": "", "role": Roles.NAMES[j["role"]], "type": EvidenceType.PRINT, "pin": {"piece": "print", "big": "INCONCLUSIVE", "fact": "out of focus"},
+		"label": {"from": [j["role"]], "by": by, "state": EvidenceType.INCONCLUSIVE}})
+
+
 func _unlock(eid: String, auto_print: bool) -> void:
 	if _unlocked.has(eid) or not _active():
 		return
@@ -833,7 +857,7 @@ func _enqueue(data: Dictionary) -> void:
 	var key := str(data.get("eid", ""))
 	if key != "":
 		_printed[key] = true
-	elif EvidenceType.of_sheet(data) == EvidenceType.TRANSCRIPT:
+	elif EvidenceType.of_sheet(data) == EvidenceType.TRANSCRIPT or str((data.get("label", {}) as Dictionary).get("state", "")) == EvidenceType.INCONCLUSIVE:
 		key = str(data["title"])
 	if key != "":  # P24-01: a second copy keeps the number
 		data["no"] = int(_numbers.get_or_add(key, _numbers.size() + 1))

@@ -1,17 +1,72 @@
 import json, re, sys, glob, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import case_variants
-ROLES = {"lead":"Lead Investigator","forensic":"Forensic Analyst","intel":"Intelligence Analyst","field":"Field Investigator"}
+ROLES = {"lead":"Lead Investigator","forensic":"Forensics Specialist","intel":"Intelligence Analyst","field":"Field Investigator"}
 TOOLS = {"lead":["suspect_files"],"forensic":["print_compare","evidence_exam","lab_request"],
          "intel":["comms_logs","money_records","access_logs"],"field":["witness_statements","scene_photos","location_map"]}
 TN = {"suspect_files":"Suspect Files","print_compare":"Print Compare","evidence_exam":"Evidence Exam","lab_request":"Lab Request",
-      "comms_logs":"Phone and Email Logs","money_records":"Bank and Purchase Records","access_logs":"Camera and Keycard Logs",
+      "comms_logs":"Comms","money_records":"Records","access_logs":"Surveillance",
       "witness_statements":"Witness Statements","scene_photos":"Scene Photos","location_map":"Location Map"}
 # P3B: which minigame actions each tool offers
 ACTIONS = {"suspect_files":["interview","warrant"],"print_compare":["lift"],"evidence_exam":["hotspot","death_window"],"lab_request":["labtest"],
-           "comms_logs":["phone","crossref","leak"],"money_records":["money","crossref"],"access_logs":["crossref","getaway"],
+           "comms_logs":["phone","crossref","leak"],"money_records":["crossref"],"access_logs":["crossref","getaway"],
            "witness_statements":["reinterview"],"scene_photos":["enhance"],"location_map":["travel","trail"]}
 ROOMS = {"interrogation", "forensics", "cctv", "archive"}  # P9-07, must match Office.SIDE_ROOMS
+# P25: lab and records jobs (must match src/case/casework.gd and src/ui/pattern_view.gd). kind -> role, the steps it takes
+JOBS = {"exam": ("forensic", ["uv", "photo", "compare"]), "compare": ("forensic", ["compare"]), "finance": ("intel", ["pick", "pick", "pick"]),
+        "cctv": ("intel", ["pick", "pick", "still", "who"]), "search": ("intel", ["pick", "pick"])}
+LOOK_SIZE = {"print": (4, 4), "casing": (3, 3), "shoe": (3, 3), "fabric": (3, 3), "hair": (4, 4), "toolmark": (2, 6), "blood": (3, 3), "dna": (3, 8)}
+JOB_ICONS = {"record", "log", "mugshot", "map", "photo", "text", "post", "email"}
+RECORD_TYPES = {"record", "log", "map", "message", "phone", "bank"}  # what a search may print (EvidenceType)
+def check_jobs(c, cid, hidden, unlocked_by):
+    """P25-09: every job is short (3 choices at most, one right), belongs to its department and earns a hidden item."""
+    jobs = c.get("jobs", []); by = {e["id"]: e for e in c["evidence"]}; sus = {x["id"]: x["name"] for x in c["suspects"]}
+    if sorted(j.get("kind", "") for j in jobs) != sorted(JOBS): errs.append(f"{cid}: needs one job of each kind: {sorted(JOBS)}"); return
+    if len({j["id"] for j in jobs}) != len(jobs): errs.append(f"{cid}: duplicate job ids")
+    for j in jobs:
+        jid = f"{j['id']} ({j['kind']})"; role, want = JOBS[j["kind"]]
+        if j.get("role") != role or j.get("tool") not in TOOLS[role]: errs.append(f"{cid}: {jid} must be a {role} job on one of their tools")
+        if not 1 <= len(j.get("title", "")) <= 44: errs.append(f"{cid}: {jid} title must be 1-44 characters")
+        if [s.get("type") for s in j.get("steps", [])] != want: errs.append(f"{cid}: {jid} steps must be {want}"); continue
+        e = by.get(j.get("unlocks"))
+        if e is None or e["id"] not in hidden or e["role"] != role: errs.append(f"{cid}: {jid} must unlock a hidden {role} item"); continue
+        unlocked_by.setdefault(e["id"], []).append(j["id"])
+        for k in ("a", "b"):
+            if any(p[k] == e["id"] for p in c["key_links"]): errs.append(f"{cid}: {jid} unlocks key-link item {e['id']}")
+        for si, s in enumerate(j["steps"]):
+            sid = f"{jid} step {si+1}"
+            if s["type"] != "still" and not 1 <= len(s.get("prompt", "")) <= 60: errs.append(f"{cid}: {sid} prompt must be 1-60 characters")
+            if s["type"] in ("photo", "still"): continue
+            o = s.get("options", [])
+            if len(o) != 3 or s.get("answer") not in (0, 1, 2): errs.append(f"{cid}: {sid} needs 3 options and an answer 0-2"); continue
+            if len({x.get("label") for x in o}) != 3 or any(not 1 <= len(x.get("label", "")) <= 34 or not 1 <= len(x.get("reply", "")) <= 60 for x in o): errs.append(f"{cid}: {sid} options need different labels (1-34) and replies (1-60)")
+            if any(len(x.get("sub", "")) > 16 or x.get("icon", "record") not in JOB_ICONS for x in o): errs.append(f"{cid}: {sid} option sub is 16 characters at most and icon one of {sorted(JOB_ICONS)}")
+            if s["type"] == "uv" and (len({tuple(x.get("at", [])) for x in o}) != 3 or any(len(x.get("at", [])) != 3 for x in o)): errs.append(f"{cid}: {sid} spots need three different at [x,y,z]")
+            if s["type"] == "compare":
+                lo, hi = LOOK_SIZE.get(s.get("test"), (99, 0))
+                if any(not lo <= len(x.get("look", [])) <= hi or any(not isinstance(v, int) for v in x["look"]) for x in o): errs.append(f"{cid}: {sid} needs a test from {sorted(LOOK_SIZE)} and a look of the right length on every option")
+                elif len({tuple(x["look"]) for x in o}) != 3: errs.append(f"{cid}: {sid} has two references that look the same")
+            if s["type"] == "who" and {x["label"] for x in o} != set(sus.values()): errs.append(f"{cid}: {sid} must offer the 3 suspects")
+        if j["kind"] == "exam":
+            s = j["steps"][2]; right = s["options"][s["answer"]]
+            if not (j.get("model", "").startswith("PROP_Ev") and os.path.exists(os.path.join(MODELS, j["model"] + ".glb"))): errs.append(f"{cid}: {jid} has no such evidence model {j.get('model')}")
+            if s["test"] != "print" or {x.get("who") for x in s["options"]} != set(sus) or any(sus.get(x.get("who")) != x["label"] for x in s["options"]): errs.append(f"{cid}: {jid} must compare prints with the 3 suspects")
+            if e["tool"] != "print_compare" or e.get("matches") != right.get("who"): errs.append(f"{cid}: {jid} finds {right.get('who')}, but {e['id']} matches {e.get('matches')}")
+            if not 80 <= e.get("confidence", 0) <= 99: errs.append(f"{cid}: {e['id']} needs a confidence of 80-99")
+        elif j["kind"] == "compare" and e["tool"] != "lab_request": errs.append(f"{cid}: {jid} must make a lab report")
+        elif j["kind"] == "finance" and e["tool"] != "money_records": errs.append(f"{cid}: {jid} must make a financial record")
+        elif j["kind"] == "search" and (e["tool"] != j["tool"] or e.get("type") not in RECORD_TYPES): errs.append(f"{cid}: {jid} must print from its own tab, with a type from {sorted(RECORD_TYPES)}")
+        elif j["kind"] == "cctv":
+            s, w = j["steps"][2], j["steps"][3]
+            win, mo, fd = s.get("window", []), s.get("moment", []), s.get("feed", {})
+            if e["tool"] != "access_logs" or e["kind"] != "photo": errs.append(f"{cid}: {jid} must make a CCTV still (access_logs, photo)")
+            if len(win) != 2 or len(mo) != 2 or any(not cctv_time_ok(x) for x in win + mo) or not cctv_min(win[0]) <= cctv_min(mo[0]) < cctv_min(mo[1]) <= cctv_min(win[1]): errs.append(f"{cid}: {jid} needs a window with the moment inside it"); continue
+            if not s.get("miss") or not fd.get("cam") or not fd.get("place") or fd.get("scene") not in CCTV_SCENES: errs.append(f"{cid}: {jid} tape needs a miss line, cam, place and a known scene")
+            cast = c["cctv"]["cast"]; there = {t["who"] for t in fd["tracks"] if cctv_min(t["from"]) <= cctv_min(mo[1]) and cctv_min(t["to"]) >= cctv_min(mo[0])}
+            who = next((k for k, v in sus.items() if v == w["options"][w["answer"]]["label"]), None)
+            if any(t["who"] not in cast for t in fd["tracks"]) or there != {who}: errs.append(f"{cid}: {jid} must show only {who} while the moment lasts (shows {sorted(there)})")
+            ts = e.get("timestamp", "")
+            if not cctv_time_ok(ts) or not cctv_min(mo[0]) <= cctv_min(ts) <= cctv_min(mo[1]): errs.append(f"{cid}: {e['id']} timestamp must be inside the moment")
 src, out = sys.argv[1], sys.argv[2]
 MODELS = os.path.join(src, "..", "..", "assets", "models", "props")
 # P12: CCTV feed vocabulary (must match src/ui/cctv_feed.gd)
@@ -325,6 +380,8 @@ for f, base, c, cid in dealt_cases():
     elif ve["id"] in unlocked_by: errs.append(f"{cid}: visitor item {ve['id']} is also unlocked by {unlocked_by[ve['id']]}")
     else: unlocked_by.setdefault(ve["id"], []).append("visitor at the front desk")
     if not isinstance(vi.get("at"), (int, float)) or not 0.25 <= vi["at"] <= 0.6: errs.append(f"{cid}: visitor 'at' must be a share of the case between 0.25 and 0.6")
+    check_jobs(c, cid, hidden, unlocked_by)
+    jb = {j["id"]: j for j in c.get("jobs", [])}
     for h in hidden:
         if h not in unlocked_by: errs.append(f"{cid}: hidden item {h} can never be unlocked")
     # P24-06: chains. Pinning one department's item opens a task for another department, and only then.
@@ -370,7 +427,11 @@ for f, base, c, cid in dealt_cases():
         lf = e.get("leads_from", [])
         if len(lf) > 3: errs.append(f"{cid}: {e['id']} has {len(lf)} leads_from (max 3)")
         for q in lf:
-            if "dig" in q:
+            if "job" in q:  # P25
+                if q["job"] not in jb or jb[q["job"]]["role"] != e["role"]: errs.append(f"{cid}: {e['id']} leads to {q['job']}, which is not a job of its own department")
+                elif any(o["label"].lower() in q.get("text", "").lower() for o in jb[q["job"]]["steps"][0].get("options", [])): errs.append(f"{cid}: {e['id']} leads_from gives away an answer in {q['job']}")
+                if not 1 <= len(q.get("text", "")) <= 48: errs.append(f"{cid}: {e['id']} leads_from text must be 1-48 characters")
+            elif "dig" in q:
                 if q["dig"] not in dg or dg[q["dig"]]["role"] != e["role"]: errs.append(f"{cid}: {e['id']} leads to {q['dig']}, which is not a minigame of its own department")
                 elif openers[q["dig"]]: errs.append(f"{cid}: {e['id']} leads to {q['dig']}, which is not open from the start")
                 elif any(o["label"].lower() in q.get("text", "").lower() for o in dg[q["dig"]]["options"]): errs.append(f"{cid}: {e['id']} leads_from gives away an answer in {q['dig']}")
@@ -379,7 +440,7 @@ for f, base, c, cid in dealt_cases():
                 who = next((x["name"] for x in c["suspects"] if x["id"] == q.get("who")), None)
                 if q["ask"] not in ROLES or q["ask"] == e["role"] or q.get("kind") not in (0, 1, 2): errs.append(f"{cid}: {e['id']} leads_from ask needs another role and a kind 0-2")
                 if who is None or not any(w in e["title"] + e["body"] for w in who.split() if len(w) > 2): errs.append(f"{cid}: {e['id']} leads_from asks about {q.get('who')}, who isn't on that item")
-            else: errs.append(f"{cid}: {e['id']} leads_from needs a dig or an ask")
+            else: errs.append(f"{cid}: {e['id']} leads_from needs a dig, a job or an ask")
     for r in ROLES:
         if not any(e["role"] == r and e.get("leads_from") for e in c["evidence"]): errs.append(f"{cid}: role {r} has no item with leads_from")
     for r in ROLES:
@@ -449,7 +510,7 @@ for f, base, c, cid in dealt_cases():
                 hid = f" · *hidden until unlocked by {', '.join(unlocked_by.get(e['id'], ['?']))}*" if e.get("hidden") else ""
                 L.append(f"- **[{e['id']}] {e['title']}**{ts}{extra}{hid}  ")
                 L.append("  " + e["body"].replace("\n","  \n  "))
-                if e.get("leads_from"): L.append("  *Leads once packed: " + "; ".join(q["text"] + f" ({q['dig']})" if "dig" in q else f"ask the {ROLES[q['ask']]} about {sus[q['who']]['name']}" for q in e["leads_from"]) + "*")
+                if e.get("leads_from"): L.append("  *Leads once packed: " + "; ".join(q["text"] + f" ({q.get('dig') or q['job']})" if "ask" not in q else f"ask the {ROLES[q['ask']]} about {sus[q['who']]['name']}" for q in e["leads_from"]) + "*")
                 if e.get("matches"): L.append(f"  *Print Compare answer (shown to Forensic only after they pick): matches {sus[e['matches']]['name']}.*")
             L.append("")
         if r=="lead": L += ["**Theory Cards** and **Accusation Form** are tools, not evidence.", ""]
@@ -473,6 +534,15 @@ for f, base, c, cid in dealt_cases():
                     else: mark = f" (locks {o['retry_s']}s)" if o.get("retry_s") else ""
                     shown = " · ".join(str(o[k]) for k in ("card", "cam", "copy") if k in o)
                     L.append(f"  - {o['label']}{mark}{' [' + shown + ']' if shown else ''}: \"{o['reply']}\"  ")
+            L.append("")
+        for j in c.get("jobs", []):  # P25
+            if j["role"] != r: continue
+            where = "exam table in the Forensics Lab" if j["kind"] == "exam" else TN[j["tool"]]
+            L.append(f"- **[{j['id']}] {j['title']}** ({j['kind']}, {where}) → {j['unlocks']} ({ev[j['unlocks']]['title']})  ")
+            for sp in j["steps"]:
+                if sp["type"] == "photo": L.append("  - Photograph it dead centre (a sloppy shot is INCONCLUSIVE; take another)  ")
+                elif sp["type"] == "still": L.append(f"  - Tape {sp['window'][0]}-{sp['window'][1]}, {sp['feed']['place']}: capture between {sp['moment'][0]} and {sp['moment'][1]}  ")
+                else: L.append(f"  - {sp['prompt']} " + " / ".join((f"**{o['label']}** ✔" if i == sp["answer"] else o["label"]) + f" (\"{o['reply']}\")" for i, o in enumerate(sp["options"])) + "  ")
             L.append("")
     iv = c.get("interrogation")
     if iv:

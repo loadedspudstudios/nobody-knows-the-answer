@@ -180,6 +180,11 @@ func candidates(peer: int) -> Array:
 		if not (g["role"] in held) or not st.get("open", false) or st.get("done", false) or not (st.get("used", {}) as Dictionary).is_empty():
 			continue
 		out.append({"key": "dig:" + str(g["id"]), "kind": "dig", "text": "Untried: %s (%s)" % [g["title"], _tool_label(g["role"], g["tool"])], "tool": g["tool"], "dig": g["id"]})
+	# 3b. P25: a lab or records job nobody has started.
+	var work := get_parent().get_node_or_null("Casework") as Casework
+	if work:
+		for j: Dictionary in work.host_open_jobs(held, true):
+			out.append({"key": "job:" + str(j["id"]), "kind": "dig", "text": "Untried: %s (%s)" % [j["title"], "Forensics Lab" if j["kind"] == "exam" else _tool_label(j["role"], j["tool"])], "tool": j["tool"], "dig": j["id"]})
 	# 4. A side-room task for their role that nobody has finished.
 	for room: String in _room_tasks(held):
 		out.append({"key": "room:" + room, "kind": "room", "text": ROOM_TEXT[room], "tool": "", "dig": ""})
@@ -198,7 +203,11 @@ func follow_ups(peer: int) -> Array:
 		for i: int in (e["leads_from"] as Array).size():
 			var f: Dictionary = e["leads_from"][i]
 			var key := "from:%s:%d" % [e["id"], i]
-			if f.has("dig"):
+			if f.has("job"):  # P25
+				for j: Dictionary in (get_parent().get_node("Casework") as Casework).host_open_jobs(held, true):
+					if j["id"] == f["job"]:
+						out.append({"key": key, "kind": "dig", "text": "From %s: %s" % [tag, f["text"]], "tool": j["tool"], "dig": j["id"]})
+			elif f.has("dig"):
 				var st: Dictionary = inv._dig_host.get(f["dig"], {})
 				if st.get("open", false) and not st.get("done", false) and (st.get("used", {}) as Dictionary).is_empty():
 					out.append({"key": key, "kind": "dig", "text": "From %s: %s" % [tag, f["text"]], "tool": inv._digs_by_id[f["dig"]]["tool"], "dig": f["dig"]})

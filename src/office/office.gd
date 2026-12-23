@@ -56,6 +56,13 @@ func _ready() -> void:
 	var lab_ui := ForensicsUI.new()
 	lab_ui.name = "ForensicsUI"
 	add_child(lab_ui)
+	# Phase 25: the exam table, the lab comparisons and the records searches.
+	var work := Casework.new()
+	work.name = "Casework"
+	add_child(work)
+	var exam := ExamUI.new()
+	exam.name = "ExamUI"
+	add_child(exam)
 	# Phase 12: the CCTV review, the evidence locker and their screens.
 	var cctv := Cctv.new()
 	cctv.name = "Cctv"

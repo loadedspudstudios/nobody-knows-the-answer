@@ -40,7 +40,7 @@
     { "id": "E02", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Statement: Theo Marsh", "pin": {"piece": "quote", "big": "SALES CALLS", "fact": "worked until 9 p.m."}, "about": ["S2"], "body": "I worked late making sales calls until 9 p.m. Very dedicated. Ask anyone. Don't ask anyone at a casino.", "leads_from": [{"ask": "intel", "kind": 0, "who": "S2"}] },
     { "id": "E03", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Statement: Doug Pruitt", "pin": {"piece": "quote", "big": "LEFT AT 17:00", "fact": "lives at 14 Elm Street"}, "about": ["S3"], "body": "I left at 17:00 sharp, like always. I don't even know how the payroll software works. Home address: 14 Elm Street.", "leads_from": [{"ask": "intel", "kind": 0, "who": "S3"}] },
     { "id": "E04", "role": "intel", "tool": "access_logs", "kind": "log", "title": "Building keycard log", "pin": {"piece": "slip", "big": "BADGE 203", "fact": "in 19:12, out 20:05"}, "timestamp": "19:12", "body": "17:00 Badge 203 OUT\n17:31 Badge 201 OUT\n17:45 Badge 202 OUT\n19:12 Badge 203 IN\n20:05 Badge 203 OUT" },
-    { "id": "E05", "role": "intel", "tool": "money_records", "kind": "record", "title": "Payroll deposits: 'Gus Tavish'", "pin": {"piece": "slip", "big": "$4,000 A MONTH", "fact": "G. Tavish, 14 Elm Street"}, "body": "$4,000 monthly for 12 months to account #8812, holder G. Tavish. Account mailing address: 14 Elm Street.", "leads_from": [{"dig": "D9", "text": "follow the money in that account"}] },
+    { "id": "E05", "role": "intel", "tool": "money_records", "kind": "record", "title": "Payroll deposits: 'Gus Tavish'", "pin": {"piece": "slip", "big": "$4,000 A MONTH", "fact": "G. Tavish, 14 Elm Street"}, "body": "$4,000 monthly for 12 months to account #8812, holder G. Tavish. Account mailing address: 14 Elm Street.", "leads_from": [{"job": "J3", "text": "follow the money in that account"}] },
     { "id": "E06", "role": "intel", "tool": "money_records", "kind": "record", "title": "Account #8812 outgoing payment", "pin": {"piece": "slip", "big": "$46,500", "fact": "account 8812, food truck"}, "body": "$46,500 to 'Rollin' Kitchens Inc.', memo: 'food truck chassis + hot dog grill, deluxe'." },
     { "id": "E07", "role": "intel", "tool": "comms_logs", "kind": "email", "title": "Email: Linda to Doug (3 days ago)", "pin": {"piece": "slip", "big": "WHO IS GUS TAVISH?", "fact": "Linda asked Doug"}, "body": "Doug, who is Gus Tavish? I can't find his HR file, his desk, or anyone who has met him. - Linda" },
     { "id": "E08", "role": "forensic", "tool": "print_compare", "kind": "print", "model": "PROP_EvPrintCard", "title": "Prints on the shredder bin lid", "pin": {"piece": "print", "big": "SHREDDER LID", "fact": "thumb. Whose?"}, "matches": "S3", "body": "Clear thumb print on the inside of the shredder bin lid. Compare against the 3 suspect print cards.", "leads_from": [{"dig": "D5", "text": "dust the binder rings too"}] },
@@ -72,12 +72,17 @@
     { "id": "E34", "role": "forensic", "tool": "lab_request", "kind": "record", "model": "PROP_EvSample", "title": "Lab result: the payroll keyboard", "pin": {"piece": "bag", "big": "MUSTARD ON G, U, S", "fact": "password hint: 'my dog'", "prop": "PROP_EvSample"}, "hidden": true, "body": "The G, U and S keys are worn smooth and smell of mustard. A label underneath gives the password hint: 'my dog'. Somebody knows this software very well." },
     { "id": "E35", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness follow-up: Rosa, about the bins", "pin": {"piece": "quote", "big": "TWO BAGS OF CONFETTI", "fact": "'for a parade', at 20:00"}, "hidden": true, "body": "There were two bags of confetti by the back stairs at eight. Mr. Pruitt carried them out himself. He said they were for a parade. There was no parade. I checked.", "timestamp": "20:00" },
     { "id": "E36", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Doug Pruitt, about next week", "pin": {"piece": "quote", "big": "MONDAYS OFF, FOREVER", "fact": "the dentist needs buns"}, "hidden": true, "body": "I've booked Monday off. And every day after Monday. It's a dental thing. The dentist asked me to bring two hundred buns." },
-    { "id": "E37", "role": "forensic", "tool": "lab_request", "kind": "record", "inconclusive": true, "title": "Smudged lift: binder rings", "pin": {"piece": "print", "big": "INCONCLUSIVE", "fact": "one pinky, or a raccoon"}, "hidden": true, "body": "A bit of a pinky, too small to compare. It has some green ink on it. The lab won't rule out a raccoon." }
+    { "id": "E37", "role": "forensic", "tool": "lab_request", "kind": "record", "inconclusive": true, "title": "Smudged lift: binder rings", "pin": {"piece": "print", "big": "INCONCLUSIVE", "fact": "one pinky, or a raccoon"}, "hidden": true, "body": "A bit of a pinky, too small to compare. It has some green ink on it. The lab won't rule out a raccoon." },
+    { "id": "E38", "role": "forensic", "tool": "print_compare", "kind": "print", "model": "PROP_EvMug", "title": "Print on the shredder mug", "pin": { "piece": "print", "big": "BEST BOSS MUG", "fact": "on the shredder. Whose?" }, "hidden": true, "body": "A mug left on top of the shredder, with an inch of coffee in it. The office machine only makes that blend after 19:00. One clean thumb on the back.", "matches": "S3", "confidence": 96 },
+    { "id": "E39", "role": "forensic", "tool": "lab_request", "kind": "record", "model": "PROP_EvSample", "title": "Lab: scratches on the cabinet", "pin": { "piece": "bag", "big": "GRILL TONGS", "fact": "opened the payroll drawer", "prop": "PROP_EvSample" }, "hidden": true, "body": "The payroll cabinet was forced open with a pair of deluxe grill tongs. The tongs were in the office manager's desk, in a drawer marked 'STATIONERY'." },
+    { "id": "E40", "role": "intel", "tool": "access_logs", "kind": "photo", "title": "Still: the back stairs", "pin": { "piece": "photo", "big": "DOUG, 20:01", "fact": "two bags of confetti", "prop": "PROP_CRTMonitor" }, "hidden": true, "body": "A frame from the back stairs at 20:01. Doug Pruitt is carrying two bags of shredded paper and whistling. One bag has a hole in it.", "timestamp": "20:01" },
+    { "id": "E41", "role": "intel", "tool": "money_records", "kind": "post", "type": "message", "title": "Forum post: 'GusDad14'", "pin": { "piece": "slip", "big": "\"THE DOG IS REAL\"", "fact": "GrillTalk, from the office" }, "hidden": true, "body": "GusDad14 on GrillTalk: 'If you pay somebody who is really a dog, is that a crime? The dog is real. Asking for me.' Sent from the office manager's computer." }
   ],
   "contradictions": [
     { "a": "E03", "b": "E04", "kind": "lie", "note": "Doug says he left at 17:00 and never came back; badge 203 re-entered at 19:12." },
     { "a": "E03", "b": "E09", "kind": "lie", "note": "Doug says he can't use payroll; the shredded approval is initialed D.P." },
-    { "a": "E02", "b": "E12", "kind": "red_herring", "note": "Theo lied about working late to hide that he was gambling." }
+    { "a": "E02", "b": "E12", "kind": "red_herring", "note": "Theo lied about working late to hide that he was gambling." },
+    { "a": "E03", "b": "E40", "kind": "lie", "note": "Doug says he left at 17:00 sharp. At 20:01 he's on the back stairs with the binder in two bags." }
   ],
   "key_links": [
     { "a": "E03", "b": "E04", "type": "contradicts", "answers": "who" },
@@ -145,18 +150,6 @@
         { "label": "Badge 202 OUT 17:45 + Theo's 'sales calls'", "reply": "No match. Theo's 'sales calls' appear in no log anywhere." },
         { "label": "#8812 deposits + #8812 outgoing payment", "reply": "MATCH! Printing a card for the board.", "unlocks": "E20", "print": true }
       ] },
-    { "id": "D9", "role": "intel", "tool": "money_records", "action": "money", "title": "Follow the money: account #8812 (hop 1)", "prompt": "Gus Tavish's account. Who is behind it?",
-      "options": [
-        { "label": "Who opened it?", "reply": "Opened online. Security question: 'Name of your dog?' Answer: 'Gus'. Keep going.", "next": true },
-        { "label": "ATM withdrawals", "reply": "None. Whoever this is doesn't want cash. They want a truck.", "retry_s": 15 },
-        { "label": "Interest earned", "reply": "$0.12. Not a motive." }
-      ] },
-    { "id": "D10", "role": "intel", "tool": "money_records", "action": "money", "title": "Follow the money: Rollin' Kitchens (hop 2)", "prompt": "The $46,500 payment has three attachments.", "requires": "D9",
-      "options": [
-        { "label": "Hot dog grill model", "reply": "The Deluxe. Of course it's the Deluxe.", "retry_s": 10 },
-        { "label": "Relish dispenser upgrade", "reply": "Pending. The relish dispenser is 'in'." },
-        { "label": "Vehicle registration", "reply": "A registration certificate. With a name on it.", "unlocks": "E21" }
-      ] },
     { "id": "D11", "role": "intel", "tool": "comms_logs", "action": "phone", "title": "Phone trace: numbers from the logs", "prompt": "Dial a number. You can call each one.", "repeat": true,
       "options": [
         { "label": "Elm Street post office", "reply": "\"I keep delivering bank letters for a 'Gus Tavish' to the Pruitt house. Nobody named Gus lives there. There's a dog named Gus, though.\"" },
@@ -217,6 +210,75 @@
         { "label": "Ask the raccoon", "reply": "The raccoon wants a lawyer.", "retry_s": 20 },
         { "label": "Follow the green ink", "reply": "The ink runs round to a full thumb. A clean print is on its way.", "unlocks": "E17", "delay_s": 30 }
       ] }
+  ],
+  "jobs": [
+    { "id": "J1", "kind": "exam", "role": "forensic", "tool": "evidence_exam", "model": "PROP_EvMug", "title": "Shredder mug: \"World's Best Boss\"", "unlocks": "E38", "steps": [
+      { "type": "uv", "prompt": "Turn the mug. Shine the lamp. Click the print.", "answer": 1, "options": [
+        { "label": "Smear A", "at": [0.082, 0.07, 0.0], "reply": "Relish. Sweet relish." },
+        { "label": "Fingerprint", "at": [-0.028, 0.085, -0.058], "reply": "Ridges! That's a fingerprint." },
+        { "label": "Smear B", "at": [-0.086, 0.07, 0.0], "reply": "Shredder dust. It's everywhere." }
+      ] },
+      { "type": "photo", "prompt": "Put the print in the middle, then click." },
+      { "type": "compare", "test": "print", "prompt": "Whose print is it?", "answer": 2, "options": [
+        { "label": "Linda Crane", "look": [2, 0, 2, 0], "reply": "Look at the middle. It turns the wrong way.", "who": "S1" },
+        { "label": "Theo Marsh", "look": [0, 6, 0, 0], "reply": "The ridges don't meet.", "who": "S2" },
+        { "label": "Doug Pruitt", "look": [2, 16, 0, 34], "reply": "Ridge for ridge. It's a match.", "who": "S3" }
+      ] }
+    ] },
+    { "id": "J2", "kind": "compare", "role": "forensic", "tool": "lab_request", "title": "Scratches on the payroll cabinet", "unlocks": "E39", "steps": [
+      { "type": "compare", "test": "toolmark", "prompt": "What opened this drawer?", "answer": 1, "options": [
+        { "label": "Linda's calculator holster", "look": [30, 12, 30, 12], "reply": "Too close together. It's innocent, and so is the holster." },
+        { "label": "Grill tongs, deluxe", "look": [14, 34, 14, 34], "reply": "Two teeth, a gap, two teeth. Tongs." },
+        { "label": "Theo's lucky dice", "look": [22, 22, 22, 22], "reply": "Even gaps. These scratches limp." }
+      ] }
+    ] },
+    { "id": "J3", "kind": "finance", "role": "intel", "tool": "money_records", "title": "Who is behind account 8812?", "unlocks": "E21", "steps": [
+      { "type": "pick", "head": "ACCOUNT", "prompt": "Gus Tavish's account. Where do we start?", "answer": 0, "options": [
+        { "label": "Who opened it?", "sub": "online form", "reply": "Security question: 'My dog?' Answer: 'Gus'." },
+        { "label": "Cash withdrawals", "sub": "$0", "reply": "None. They don't want cash. They want a truck." },
+        { "label": "Interest earned", "sub": "+ $0.12", "reply": "Twelve cents. Not a motive." }
+      ] },
+      { "type": "pick", "head": "TRANSACTION", "prompt": "Rollin' Kitchens has three lines. Which one?", "answer": 2, "options": [
+        { "label": "Hot dog grill", "sub": "- $6,200", "reply": "The Deluxe. Of course it's the Deluxe." },
+        { "label": "Relish dispenser", "sub": "- $300", "reply": "Pending. It's 'on order'." },
+        { "label": "Food truck", "sub": "- $40,000", "reply": "It comes with a registration." }
+      ] },
+      { "type": "pick", "head": "OWNER", "prompt": "Who is the truck registered to?", "answer": 1, "options": [
+        { "label": "Gus Tavish", "icon": "mugshot", "reply": "No such person. There is such a dog." },
+        { "label": "Doug Pruitt", "icon": "mugshot", "reply": "14 Elm Street. The dog lives there too." },
+        { "label": "Papyrus & Sons", "icon": "mugshot", "reply": "They own 900 staplers and no trucks." }
+      ] }
+    ] },
+    { "id": "J4", "kind": "cctv", "role": "intel", "tool": "access_logs", "title": "Who carried out the bags?", "unlocks": "E40", "steps": [
+      { "type": "pick", "head": "BUILDING", "prompt": "Where do we look?", "answer": 2, "options": [
+        { "label": "Lucky Clover Casino", "icon": "map", "reply": "Theo, losing his car keys." },
+        { "label": "Town hall", "icon": "map", "reply": "Closed. Even the pigeons left." },
+        { "label": "Papyrus & Sons", "icon": "map", "reply": "That's the one." }
+      ] },
+      { "type": "pick", "head": "CAMERA", "prompt": "Which camera?", "answer": 1, "options": [
+        { "label": "Lobby", "icon": "photo", "reply": "The same moth, twice." },
+        { "label": "Back stairs", "icon": "photo", "reply": "That's the one." },
+        { "label": "Roof", "icon": "photo", "reply": "The same pigeon." }
+      ] },
+      { "type": "still", "head": "TAPE", "prompt": "Scrub the tape. Capture somebody.", "window": ["19:50", "20:10"], "moment": ["20:00", "20:03"], "miss": "Just stairs. They're nice stairs.", "feed": { "cam": "CAM 07", "place": "Back stairs", "scene": "hall", "tracks": [{ "who": "S3", "from": "20:00", "to": "20:03", "path": [[0.3, 0.45], [0.6, 0.85]] }, { "who": "X1", "from": "20:05", "to": "20:09", "path": [[0.8, 0.7], [0.2, 0.7]] }] } },
+      { "type": "who", "head": "NAME", "prompt": "Who is it?", "answer": 2, "options": [
+        { "label": "Linda Crane", "icon": "mugshot", "reply": "No. Look at the clothes." },
+        { "label": "Theo Marsh", "icon": "mugshot", "reply": "No. Look at the clothes." },
+        { "label": "Doug Pruitt", "icon": "mugshot", "reply": "That's them. Print it." }
+      ] }
+    ] },
+    { "id": "J5", "kind": "search", "role": "intel", "tool": "money_records", "title": "Who is asking about grills?", "unlocks": "E41", "steps": [
+      { "type": "pick", "head": "SOCIAL", "prompt": "Which site?", "answer": 2, "options": [
+        { "label": "PaperPeople", "icon": "post", "reply": "Forty posts about paper. One like." },
+        { "label": "Dice Friends", "icon": "post", "reply": "Theo. Theo. Theo again." },
+        { "label": "GrillTalk forum", "icon": "post", "reply": "Somebody new and very excited." }
+      ] },
+      { "type": "pick", "head": "POST", "prompt": "Which post is odd?", "answer": 0, "options": [
+        { "label": "'Is it a crime if he's a dog?'", "icon": "post", "reply": "Posted from the office. Green pen in the photo." },
+        { "label": "'Best tongs?'", "icon": "post", "reply": "Three hundred replies. All angry." },
+        { "label": "'Onions: yes or no'", "icon": "post", "reply": "Yes." }
+      ] }
+    ] }
   ],
   "chains": [
     { "id": "C1", "kind": "identify", "from": {"role": "field", "item": "E14"}, "to": {"role": "intel", "dig": "D16"}, "ask": "Three copies of one secret", "result": "E33" },

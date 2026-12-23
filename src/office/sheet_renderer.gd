@@ -107,6 +107,9 @@ static func build_page(d: Dictionary) -> Control:
 			still.words = str(d.get("stamp", ""))
 			still.size = Vector2(slot.custom_minimum_size.x, tall - 4.0)
 			slot.add_child(still)
+			var frame: Dictionary = (d.get("pin", {}) as Dictionary).get("frame", {})
+			if not frame.is_empty():
+				still.add_child(CctvFeed.framed(frame, Rect2(Vector2(7, 7), still.size - Vector2(14, 14))))
 		elif type == EvidenceType.PHOTO:  # the whole width: this page IS the photo
 			var scene := Scene.new()
 			scene.pic = pic

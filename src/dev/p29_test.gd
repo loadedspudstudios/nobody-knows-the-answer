@@ -61,7 +61,8 @@ func run() -> Dictionary:
 		for t: Array in Roles.TOOLS[r]:
 			station.call("_show_tool", t[0])
 			var want := inv.evidence.filter(func(e: Dictionary) -> bool: return e["tool"] == t[0]).size() + inv.digs.filter(func(g: Dictionary) -> bool: return g["tool"] == t[0]).size() \
-					+ inv.waiting.filter(func(w: Dictionary) -> bool: return w["tool"] == t[0]).size()  # P24-06: tasks a teammate can open
+					+ inv.waiting.filter(func(w: Dictionary) -> bool: return w["tool"] == t[0]).size() \
+					+ Casework.of(self).jobs.filter(func(j: Dictionary) -> bool: return j["tool"] == t[0]).size()  # P24-06: tasks a teammate can open, P25: longer jobs
 			var got := (station.get("_list") as Node).get_children().filter(func(c: Node) -> bool: return c is Button and not c.is_queued_for_deletion()).size()
 			cards_ok = cards_ok and want == got
 	(station.get("_panel") as RetroScreen).closed.emit()

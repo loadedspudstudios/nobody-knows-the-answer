@@ -113,4 +113,8 @@ def apply(base, seed):
     o = r.order(3); x = lab["reagents"]; x["options"] = dealt(x["options"], o); x["order"] = [o.index(i) for i in x["order"]]
     c["suspects"] = dealt(c["suspects"], r.order(len(c["suspects"])))
     if "muted_role" in c: c["muted_role"] = ROLES[r.pick(4)]
+    # P25: lab and records jobs. Last, so a seed still deals the rest of the case the way it did before
+    for j in c.get("jobs", []):
+        for s in j["steps"]:
+            if "options" in s: o = r.order(3); s["options"] = dealt(s["options"], o); s["answer"] = o.index(s["answer"])
     return c

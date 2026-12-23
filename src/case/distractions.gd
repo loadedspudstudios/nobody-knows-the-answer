@@ -849,7 +849,7 @@ func _c_ghost_fx(action: String, path: NodePath, _peer: int) -> void:
 # --- P14-06: haunt bingo (a ghost-only goal, still no evidence data) -------------------------------
 
 const BINGO_RATTLE: Array = [
-	["desk:lead", "Rattle the Lead Investigator's desk"], ["desk:forensic", "Rattle the Forensic Analyst's bench"],
+	["desk:lead", "Rattle the Lead Investigator's desk"], ["desk:forensic", "Rattle the forensics bench"],
 	["desk:intel", "Rattle the Intelligence Analyst's desk"], ["desk:field", "Rattle the Field Investigator's desk"],
 	["seat", "Rattle a chair (someone may be in it)"], ["printer", "Rattle the printer"],
 ]

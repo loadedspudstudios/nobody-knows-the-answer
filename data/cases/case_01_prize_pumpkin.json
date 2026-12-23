@@ -41,7 +41,7 @@
     { "id": "E03", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Statement: Marty Bloom", "pin": {"piece": "quote", "big": "NEVER CAME BACK", "fact": "pass V-07 is his"}, "about": ["S3"], "body": "I closed my pie stall at 20:00 and went home. Never came back. Vendor pass V-07 is mine, yes, but it was in my apron all night. At home. With me.", "leads_from": [{"ask": "intel", "kind": 0, "who": "S3"}] },
     { "id": "E04", "role": "intel", "tool": "access_logs", "kind": "log", "title": "Fairground pass scanner log", "pin": {"piece": "slip", "big": "PASS V-07", "fact": "in 23:10, out 23:55"}, "timestamp": "23:10", "body": "22:00 GATES LOCKED\n22:04 Staff badge 112 IN (security booth)\n23:10 Vendor pass V-07 IN (food court gate)\n23:55 Vendor pass V-07 OUT (food court gate)\nNo vehicle exits recorded after 22:00.", "leads_from": [{"dig": "D8", "text": "line up two of the logs"}] },
     { "id": "E05", "role": "intel", "tool": "access_logs", "kind": "log", "title": "Security booth camera summary", "pin": {"piece": "slip", "big": "GUARD ASLEEP", "fact": "22:50 to 00:40"}, "timestamp": "22:50", "body": "Booth camera: guard seated, head on desk, motionless 22:50 to 00:40. Faint snoring detected by audio." },
-    { "id": "E06", "role": "intel", "tool": "money_records", "kind": "record", "title": "Purchase records: Marty's Pie-Oneer Pies", "pin": {"piece": "news", "big": "40 JUMBO PIE TINS", "fact": "\"made from a winner!\""}, "body": "2 days ago: 40 x jumbo pie tins. 1 x vinyl banner, text: 'CHAMPION PUMPKIN PIE - MADE FROM A WINNER!'", "leads_from": [{"dig": "D9", "text": "find out who paid for the banner"}] },
+    { "id": "E06", "role": "intel", "tool": "money_records", "kind": "record", "title": "Purchase records: Marty's Pie-Oneer Pies", "pin": {"piece": "news", "big": "40 JUMBO PIE TINS", "fact": "\"made from a winner!\""}, "body": "2 days ago: 40 x jumbo pie tins. 1 x vinyl banner, text: 'CHAMPION PUMPKIN PIE - MADE FROM A WINNER!'", "leads_from": [{"job": "J3", "text": "find out who paid for the banner"}] },
     { "id": "E07", "role": "intel", "tool": "comms_logs", "kind": "log", "title": "Fair hotline call log", "pin": {"piece": "slip", "big": "PIKE PHONED IN", "fact": "22:30, 14 minutes"}, "timestamp": "22:30", "body": "22:30 incoming call from Pike residence landline, 14 minutes. Caller 'very upset about the 2025 judging'." },
     { "id": "E08", "role": "forensic", "tool": "print_compare", "kind": "print", "model": "PROP_EvPrintCard", "title": "Print lifted from display podium rim", "pin": {"piece": "print", "big": "PODIUM PALM", "fact": "pumpkin pulp. Whose?"}, "matches": "S3", "body": "Partial palm print in pumpkin pulp on the podium rim. Compare against the 3 suspect print cards." },
     { "id": "E09", "role": "forensic", "tool": "evidence_exam", "kind": "photo", "model": "PROP_EvDolly", "title": "Dolly found behind the food court", "pin": {"piece": "bag", "big": "DOLLY", "fact": "says PIE TENT", "prop": "PROP_EvDolly"}, "body": "Hand dolly with orange pulp and seeds on the base plate. Stenciled on the handle: 'PIE TENT - DO NOT BORROW'. Property tag on the handle: 'Original paperwork in the CCTV room evidence locker. Code 317.'", "leads_from": [{"dig": "D5", "text": "dust the handle for prints"}, {"dig": "D6", "text": "look closer at the dolly"}] },
@@ -71,12 +71,17 @@
     { "id": "E33", "role": "forensic", "tool": "lab_request", "kind": "record", "model": "PROP_EvSample", "title": "Lab result: Marty's apron", "pin": {"piece": "bag", "big": "APRON PULP", "fact": "prize pumpkin, very fresh", "prop": "PROP_EvSample"}, "hidden": true, "body": "The apron is covered in Atlantic Giant pulp, only hours old. Marty says it was at home all night. Then so was a very large pumpkin." },
     { "id": "E34", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness follow-up: Lou, about the dolly", "pin": {"piece": "quote", "big": "NOBODY CUT THE CHAIN", "fact": "so they had the key"}, "hidden": true, "body": "It lives behind the pie tent, on a chain. At eight it was locked up. By half past eleven the chain was hanging open and nobody had cut it. Somebody had the key.", "timestamp": "23:30" },
     { "id": "E35", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Marty Bloom, about his pass", "pin": {"piece": "quote", "big": "NEVER LENDS IT OUT", "fact": "the pass stays on him"}, "hidden": true, "body": "Nobody borrows my pass. The pass lives in the pocket, the pocket lives on the apron, and the apron lives on me. I sleep in it. I've showered in it." },
-    { "id": "E36", "role": "forensic", "tool": "lab_request", "kind": "record", "inconclusive": true, "title": "Smudged lift: dolly handle", "pin": {"piece": "print", "big": "INCONCLUSIVE", "fact": "too much pulp to tell"}, "hidden": true, "body": "Half a palm under a thick layer of pulp. It could be anybody's. It could be the pumpkin's." }
+    { "id": "E36", "role": "forensic", "tool": "lab_request", "kind": "record", "inconclusive": true, "title": "Smudged lift: dolly handle", "pin": {"piece": "print", "big": "INCONCLUSIVE", "fact": "too much pulp to tell"}, "hidden": true, "body": "Half a palm under a thick layer of pulp. It could be anybody's. It could be the pumpkin's." },
+    { "id": "E37", "role": "forensic", "tool": "print_compare", "kind": "print", "model": "PROP_EvMug", "title": "Print on the guard's mug", "pin": { "piece": "print", "big": "GUARD'S MUG", "fact": "warm milk. Whose thumb?" }, "hidden": true, "body": "A mug from the security booth. It held warm milk with a lot of nutmeg in it. There's a floury thumb on the side, and Wendy doesn't bake.", "matches": "S3", "confidence": 94 },
+    { "id": "E38", "role": "forensic", "tool": "lab_request", "kind": "record", "model": "PROP_EvSample", "title": "Lab: footprint by the podium", "pin": { "piece": "bag", "big": "BAKING CLOG", "fact": "flour in every dot", "prop": "PROP_EvSample" }, "hidden": true, "body": "The print in the mud beside the podium is a baker's clog with a dotted sole. There's flour pressed into every dot. Marty Bloom's clogs fit it exactly." },
+    { "id": "E39", "role": "intel", "tool": "access_logs", "kind": "photo", "title": "Still: food court gate", "pin": { "piece": "photo", "big": "MARTY, 23:10", "fact": "paper hat at the gate", "prop": "PROP_CRTMonitor" }, "hidden": true, "body": "A frame from the food court gate at 23:10. A man in an apron and a paper hat is letting himself in. He's looking right at the camera, and he's waving.", "timestamp": "23:10" },
+    { "id": "E40", "role": "intel", "tool": "access_logs", "kind": "map", "type": "map", "title": "GPS: Gordon's pickup", "pin": { "piece": "map", "big": "JUST DROVE PAST", "fact": "23:14 to 23:17, no stop" }, "hidden": true, "body": "Gordon Pike's green pickup slowed down by the fair fence at 23:14 and left at 23:17. It never went through a gate, and it weighed exactly the same going home." }
   ],
   "contradictions": [
     { "a": "E03", "b": "E04", "kind": "lie", "note": "Marty says he never came back; his pass scanned in at 23:10." },
     { "a": "E02", "b": "E05", "kind": "red_herring", "note": "Wendy says she patrolled all night; the camera shows her asleep. She was napping, not stealing." },
-    { "a": "E12", "b": "E04", "kind": "linked_fact", "note": "No vehicle exits and no tire tracks: rules out the truck method." }
+    { "a": "E12", "b": "E04", "kind": "linked_fact", "note": "No vehicle exits and no tire tracks: rules out the truck method." },
+    { "a": "E03", "b": "E39", "kind": "lie", "note": "Marty says he never came back. Here he is, waving." }
   ],
   "key_links": [
     { "a": "E03", "b": "E04", "type": "contradicts", "answers": "who" },
@@ -144,18 +149,6 @@
         { "label": "Pass V-07 IN 23:10 + pass V-07 OUT 23:55", "reply": "MATCH! Printing a timeline card.", "unlocks": "E19", "print": true },
         { "label": "Pike hotline call 22:30 + gate lock 22:00", "reply": "No match. Gordon was on his kitchen phone." }
       ] },
-    { "id": "D9", "role": "intel", "tool": "money_records", "action": "money", "title": "Follow the money: the banner (hop 1)", "prompt": "Somebody paid for a banner that says 'MADE FROM A WINNER'. Follow it.",
-      "options": [
-        { "label": "The Fair Board's grant fund", "reply": "The Fair Board gave nobody a grant. They gave Gordon a ribbon once. Second place.", "retry_s": 15 },
-        { "label": "Pie-Oneer Pies business account", "reply": "Paid from Marty's business account, two days before the theft. Keep going.", "next": true },
-        { "label": "Gordon Pike's credit card", "reply": "Gordon's card bought one (1) mustache comb." }
-      ] },
-    { "id": "D10", "role": "intel", "tool": "money_records", "action": "money", "title": "Follow the money: Pie-Oneer account (hop 2)", "prompt": "Marty's account has three recent entries.", "requires": "D9",
-      "options": [
-        { "label": "Pie tin supplier refund", "reply": "No refund. All 40 tins kept. For a reason.", "retry_s": 10 },
-        { "label": "Online pre-sales", "reply": "A pre-sale ledger. Very confident pre-sales.", "unlocks": "E20" },
-        { "label": "Monthly apron subscription", "reply": "$12 a month. He loves aprons." }
-      ] },
     { "id": "D11", "role": "intel", "tool": "comms_logs", "action": "phone", "title": "Phone trace: numbers from the logs", "prompt": "Dial a number. You can call each one.", "repeat": true,
       "options": [
         { "label": "Pike residence", "reply": "\"This is Darlene Pike. Gordon was home all night snoring through game show reruns. I have never been so bored in my life.\"" },
@@ -216,6 +209,75 @@
         { "label": "Bake it", "reply": "It smells wonderful. It proves nothing.", "unlocks": "E16", "delay_s": 30 },
         { "label": "Carve it", "reply": "That's a face now. The lab is proud of it.", "retry_s": 20 }
       ] }
+  ],
+  "jobs": [
+    { "id": "J1", "kind": "exam", "role": "forensic", "tool": "evidence_exam", "model": "PROP_EvMug", "title": "Guard booth mug: \"World's Okayest Guard\"", "unlocks": "E37", "steps": [
+      { "type": "uv", "prompt": "Turn the mug. Shine the lamp. Click the print.", "answer": 2, "options": [
+        { "label": "Smear A", "at": [-0.028, 0.045, 0.058], "reply": "Warm milk and nutmeg." },
+        { "label": "Smear B", "at": [-0.086, 0.07, 0.0], "reply": "Flour. A whole pinch of it." },
+        { "label": "Fingerprint", "at": [-0.028, 0.085, -0.058], "reply": "Ridges! That's a fingerprint." }
+      ] },
+      { "type": "photo", "prompt": "Put the print in the middle, then click." },
+      { "type": "compare", "test": "print", "prompt": "Whose print is it?", "answer": 2, "options": [
+        { "label": "Gordon Pike", "look": [1, 14, 1, 0], "reply": "Look at the middle. It turns the wrong way.", "who": "S1" },
+        { "label": "Wendy Hale", "look": [2, -10, 0, 0], "reply": "The ridges don't meet.", "who": "S2" },
+        { "label": "Marty Bloom", "look": [1, -14, 2, 30], "reply": "Ridge for ridge. It's a match.", "who": "S3" }
+      ] }
+    ] },
+    { "id": "J2", "kind": "compare", "role": "forensic", "tool": "lab_request", "title": "Footprint by the podium", "unlocks": "E38", "steps": [
+      { "type": "compare", "test": "shoe", "prompt": "Which shoe left this in the mud?", "answer": 2, "options": [
+        { "label": "Gordon's work boots", "look": [0, 1, 2], "reply": "Those are bars. This is all dots." },
+        { "label": "Wendy's patrol boots", "look": [3, 1, 1], "reply": "Diamonds. Close, but no pumpkin." },
+        { "label": "Marty's baking clogs", "look": [2, 0, 1], "reply": "Every dot lines up. There's flour in the holes." }
+      ] }
+    ] },
+    { "id": "J3", "kind": "finance", "role": "intel", "tool": "money_records", "title": "Who paid for the banner?", "unlocks": "E20", "steps": [
+      { "type": "pick", "head": "ACCOUNT", "prompt": "A banner says 'MADE FROM A WINNER'. Who paid?", "answer": 1, "options": [
+        { "label": "Fair Board", "sub": "grant fund", "reply": "They gave Gordon a ribbon once. Second place." },
+        { "label": "Pie-Oneer Pies", "sub": "business", "reply": "Paid two days before the theft. Look inside." },
+        { "label": "Gordon Pike", "sub": "credit card", "reply": "He bought one mustache comb." }
+      ] },
+      { "type": "pick", "head": "TRANSACTION", "prompt": "Which entry looks odd?", "answer": 1, "options": [
+        { "label": "Pie tins refund", "sub": "$0", "reply": "No refund. He kept all 40." },
+        { "label": "Online pre-sales", "sub": "+ $1,908", "reply": "For a pie nobody has baked yet." },
+        { "label": "Apron subscription", "sub": "- $12", "reply": "He loves aprons." }
+      ] },
+      { "type": "pick", "head": "OWNER", "prompt": "Who owns Pie-Oneer Pies?", "answer": 2, "options": [
+        { "label": "Gordon Pike", "icon": "mugshot", "reply": "He owns a wheelbarrow." },
+        { "label": "Wendy Hale", "icon": "mugshot", "reply": "She owns a pillow. It's in the booth." },
+        { "label": "Marty Bloom", "icon": "mugshot", "reply": "Owner, baker and only employee." }
+      ] }
+    ] },
+    { "id": "J4", "kind": "cctv", "role": "intel", "tool": "access_logs", "title": "Who used the food court gate?", "unlocks": "E39", "steps": [
+      { "type": "pick", "head": "BUILDING", "prompt": "Where do we look?", "answer": 1, "options": [
+        { "label": "Livestock barn", "icon": "map", "reply": "Goats. Just goats." },
+        { "label": "Food court", "icon": "map", "reply": "That's the one." },
+        { "label": "Car park", "icon": "map", "reply": "A green dumpster. Very still." }
+      ] },
+      { "type": "pick", "head": "CAMERA", "prompt": "Which camera?", "answer": 0, "options": [
+        { "label": "Side gate", "icon": "photo", "reply": "That's the one." },
+        { "label": "Ring toss", "icon": "photo", "reply": "A scarecrow. It's winning." },
+        { "label": "Pie stall", "icon": "photo", "reply": "A cardboard man. He hasn't blinked." }
+      ] },
+      { "type": "still", "head": "TAPE", "prompt": "Scrub the tape. Capture somebody.", "window": ["23:00", "23:20"], "moment": ["23:09", "23:12"], "miss": "An empty gate. Very well lit, though.", "feed": { "cam": "CAM 07", "place": "Food court gate", "scene": "gate", "tracks": [{ "who": "S3", "from": "23:09", "to": "23:12", "path": [[0.15, 0.6], [0.55, 0.55]] }, { "who": "X1", "from": "23:14", "to": "23:19", "path": [[0.9, 0.8], [0.3, 0.85]] }] } },
+      { "type": "who", "head": "NAME", "prompt": "Who is it?", "answer": 2, "options": [
+        { "label": "Gordon Pike", "icon": "mugshot", "reply": "No. Look at the clothes." },
+        { "label": "Wendy Hale", "icon": "mugshot", "reply": "No. Look at the clothes." },
+        { "label": "Marty Bloom", "icon": "mugshot", "reply": "That's them. Print it." }
+      ] }
+    ] },
+    { "id": "J5", "kind": "search", "role": "intel", "tool": "access_logs", "title": "Where was Gordon's pickup?", "unlocks": "E40", "steps": [
+      { "type": "pick", "head": "GPS", "prompt": "Which tracker?", "answer": 0, "options": [
+        { "label": "Gordon's green pickup", "icon": "map", "reply": "Found it. It went for a drive." },
+        { "label": "Pie delivery van", "icon": "map", "reply": "Parked. It has a flat tyre." },
+        { "label": "Livestock trailer", "icon": "map", "reply": "It's full of sheep. They're asleep." }
+      ] },
+      { "type": "pick", "head": "ROUTE", "prompt": "Which stop is near the fair?", "answer": 1, "options": [
+        { "label": "22:30, home", "icon": "map", "reply": "That's his own drive." },
+        { "label": "23:14, the fair fence", "icon": "map", "reply": "Three minutes. Engine on." },
+        { "label": "23:25, home again", "icon": "map", "reply": "Back in bed by half past." }
+      ] }
+    ] }
   ],
   "chains": [
     { "id": "C1", "kind": "identify", "from": {"role": "field", "item": "E12"}, "to": {"role": "intel", "dig": "D16"}, "ask": "The way out", "result": "E32" },

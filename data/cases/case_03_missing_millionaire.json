@@ -42,7 +42,7 @@
     { "id": "E04", "role": "intel", "tool": "access_logs", "kind": "log", "title": "Boathouse sensors and yacht GPS", "pin": {"piece": "slip", "big": "YACHT LEFT 21:25", "fact": "Gull Island by 23:05"}, "timestamp": "21:25", "body": "21:15 boathouse side door OPEN\n21:20 boathouse side door OPEN\n21:25 yacht 'Golden Goose' transponder departs dock\n23:05 transponder stationary at Gull Island\n23:30 transponder returns to dock\nNOTE: yacht flagged after a harbor incident. Statement on file in the Records Archive: WITNESS STATEMENTS, filed 22 Jul, box W-08.", "leads_from": [{"dig": "D8", "text": "line up two of the logs"}] },
     { "id": "E05", "role": "intel", "tool": "comms_logs", "kind": "email", "title": "Ransom email", "pin": {"piece": "slip", "big": "$2,000,000", "fact": "sent 23:47, Gull Island"}, "timestamp": "23:50", "body": "WE HAVE THE OLD MAN. $2,000,000. NO POLICE. NO DETECTIVES. NO INTERNS. Sent 23:47 via network 'GullIsland_MarinaCafe_FREE'." },
     { "id": "E06", "role": "intel", "tool": "comms_logs", "kind": "log", "title": "Cassandra's phone log", "pin": {"piece": "slip", "big": "CALL TO SIS", "fact": "21:28 to 21:41"}, "timestamp": "21:28", "body": "21:28 to 21:41 outgoing call to 'Sis', 13 minutes." },
-    { "id": "E07", "role": "intel", "tool": "money_records", "kind": "record", "title": "Overdue notice: Lucky Seven Lending", "pin": {"piece": "news", "big": "$1.8 MILLION OWED", "fact": "P. Vanderhoff, overdue"}, "body": "To: P. Vanderhoff. Balance $1,800,000. FINAL NOTICE. 'We know where your yacht is.'", "leads_from": [{"dig": "D9", "text": "find out who borrowed it"}] },
+    { "id": "E07", "role": "intel", "tool": "money_records", "kind": "record", "title": "Overdue notice: Lucky Seven Lending", "pin": {"piece": "news", "big": "$1.8 MILLION OWED", "fact": "P. Vanderhoff, overdue"}, "body": "To: P. Vanderhoff. Balance $1,800,000. FINAL NOTICE. 'We know where your yacht is.'", "leads_from": [{"job": "J3", "text": "find out who borrowed it"}] },
     { "id": "E08", "role": "forensic", "tool": "print_compare", "kind": "print", "model": "PROP_EvPrintCard", "title": "Prints on note found in Reginald's coat", "pin": {"piece": "print", "big": "BOATHOUSE NOTE", "fact": "\"come alone\". Whose?"}, "matches": "S1", "body": "Note reads: 'Surprise gift at the boathouse. Come alone ;)'. Clear prints on the paper. Compare against the 3 suspect print cards." },
     { "id": "E09", "role": "forensic", "tool": "evidence_exam", "kind": "photo", "model": "PROP_EvWineBag", "title": "Higgins's bag", "pin": {"piece": "bag", "big": "HIGGINS'S BAG", "fact": "3 bottles of the 1982", "prop": "PROP_EvWineBag"}, "body": "Three bottles of 1982 Chateau Vanderhoff, the family's rarest vintage, wrapped in a tea towel." },
     { "id": "E10", "role": "forensic", "tool": "evidence_exam", "kind": "photo", "model": "PROP_EvBoatShoes", "title": "Coat check: Percy's boat shoes", "pin": {"piece": "bag", "big": "PERCY'S SHOES", "fact": "salt water, wet sand", "prop": "PROP_EvBoatShoes"}, "body": "Salt water stains and wet sand on the soles. Punch does not usually contain sand. Coat check ticket stapled to the bag: 'Pockets emptied into the CCTV evidence locker. Code 746.'", "leads_from": [{"dig": "D6", "text": "look closer at the shoes"}] },
@@ -73,12 +73,17 @@
     { "id": "E35", "role": "intel", "tool": "access_logs", "kind": "match", "title": "MATCH: yacht home, wet knees", "pin": {"piece": "slip", "big": "BACK, THEN SOAKED", "fact": "dock 23:30, door 23:35"}, "hidden": true, "body": "Yacht GPS: 'Golden Goose' back at the dock at 23:30.\nSide door: one very wet man at 23:35.\nThe walk from the boathouse takes five minutes.", "timestamp": "23:35" },
     { "id": "E36", "role": "forensic", "tool": "lab_request", "kind": "record", "model": "PROP_EvSample", "title": "Lab result: the punch bowl", "pin": {"piece": "bag", "big": "ONE CUP MISSING", "fact": "not enough for two knees", "prop": "PROP_EvSample"}, "hidden": true, "body": "The punch bowl is one small cup short. The lab poured one small cup over a pair of trousers. One knee got slightly damp. Nobody got soaked." },
     { "id": "E37", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Percy Vanderhoff, about his shoes", "pin": {"piece": "quote", "big": "BEACH? WHAT BEACH?", "fact": "nobody had said 'beach'"}, "hidden": true, "body": "These are dancing shoes. I haven't been anywhere near a beach. Who said beach? I said dance. It's a very sandy dance. You do it with your uncle." },
-    { "id": "E38", "role": "forensic", "tool": "lab_request", "kind": "record", "inconclusive": true, "title": "Smudged lift: yacht wheel", "pin": {"piece": "print", "big": "INCONCLUSIVE", "fact": "SPF 50 hides everything"}, "hidden": true, "body": "A thick smear of sunscreen with ridges under it, maybe. Nothing in there will burn, and nothing in there will compare." }
+    { "id": "E38", "role": "forensic", "tool": "lab_request", "kind": "record", "inconclusive": true, "title": "Smudged lift: yacht wheel", "pin": {"piece": "print", "big": "INCONCLUSIVE", "fact": "SPF 50 hides everything"}, "hidden": true, "body": "A thick smear of sunscreen with ridges under it, maybe. Nothing in there will burn, and nothing in there will compare." },
+    { "id": "E39", "role": "forensic", "tool": "print_compare", "kind": "print", "model": "PROP_EvMug", "title": "Print on the galley mug", "pin": { "piece": "print", "big": "GALLEY MUG", "fact": "on the yacht. Whose?" }, "hidden": true, "body": "One of two cocoa mugs from the galley of the Golden Goose. Somebody drank half, and somebody else had marshmallows. One clear print on the handle.", "matches": "S1", "confidence": 92 },
+    { "id": "E40", "role": "forensic", "tool": "lab_request", "kind": "record", "model": "PROP_EvSample", "title": "Lab: threads on the latch", "pin": { "piece": "bag", "big": "PINK CASHMERE", "fact": "on the boathouse latch", "prop": "PROP_EvSample" }, "hidden": true, "body": "The threads caught on the boathouse latch are pastel pink cashmere, wet with sea water. There's one pastel cashmere sweater in the house, and it's missing a bit." },
+    { "id": "E41", "role": "intel", "tool": "access_logs", "kind": "photo", "title": "Still: the side door", "pin": { "piece": "photo", "big": "PERCY, 23:35", "fact": "wet to the knees", "prop": "PROP_CRTMonitor" }, "hidden": true, "body": "A frame from the side door at 23:35. Percy Vanderhoff is wringing out a boat shoe. There's a trail of water behind him, all the way up the dock path.", "timestamp": "23:35" },
+    { "id": "E42", "role": "intel", "tool": "comms_logs", "kind": "text", "type": "message", "title": "Texts: Percy and Lucky Seven", "pin": { "piece": "slip", "big": "\"HAVE IT TONIGHT\"", "fact": "Percy, 20:40" }, "hidden": true, "body": "20:38 Lucky Seven: 'Friday.' 20:40 Percy: 'u will have it tonight. my uncle is VERY generous when he is on an island.'" }
   ],
   "contradictions": [
     { "a": "E01", "b": "E14", "kind": "lie", "note": "Percy says he never left; the valet saw him come in soaked at 23:35." },
     { "a": "E02", "b": "E12", "kind": "red_herring", "note": "Cassandra says she never left the ballroom; she stepped out to call her sister." },
-    { "a": "E12", "b": "E13", "kind": "witness_conflict", "note": "Witnesses disagree. The phone log settles it: Pemberton is right, the DJ is wrong." }
+    { "a": "E12", "b": "E13", "kind": "witness_conflict", "note": "Witnesses disagree. The phone log settles it: Pemberton is right, the DJ is wrong." },
+    { "a": "E01", "b": "E41", "kind": "lie", "note": "Percy says he never left the house. At 23:35 he's coming back into it, dripping." }
   ],
   "key_links": [
     { "a": "E08", "b": "E01", "type": "supports", "answers": "who" },
@@ -146,18 +151,6 @@
         { "label": "Yacht departs 21:25 + overdue loan notice", "reply": "Interesting together, but not a time match." },
         { "label": "Yacht at Gull Island 23:05 + ransom email 23:47", "reply": "MATCH! Printing a timeline card.", "unlocks": "E21", "print": true }
       ] },
-    { "id": "D9", "role": "intel", "tool": "money_records", "action": "money", "title": "Follow the money: Lucky Seven Lending (hop 1)", "prompt": "Somebody owes $1.8 million to some very patient people.",
-      "options": [
-        { "label": "Who borrowed?", "reply": "Percy. Four loans. Collateral: 'my inheritance (soon)'. Keep going.", "next": true },
-        { "label": "Who guaranteed it?", "reply": "Nobody. Lucky Seven doesn't do guarantees. They do 'visits'.", "retry_s": 15 },
-        { "label": "Interest rate", "reply": "47% per week. Even the calculator whistled." }
-      ] },
-    { "id": "D10", "role": "intel", "tool": "money_records", "action": "money", "title": "Follow the money: Percy's loans (hop 2)", "prompt": "Percy's file has three pages.", "requires": "D9",
-      "options": [
-        { "label": "The repayment plan", "reply": "A repayment plan. With a very bad idea written on it.", "unlocks": "E22" },
-        { "label": "His credit score", "reply": "It's a frowny face. They drew a frowny face.", "retry_s": 10 },
-        { "label": "His business plan", "reply": "'Pastel Yacht Rentals'. It has not launched." }
-      ] },
     { "id": "D11", "role": "intel", "tool": "comms_logs", "action": "phone", "title": "Phone trace: numbers from the logs", "prompt": "Dial a number. You can call each one.", "repeat": true,
       "options": [
         { "label": "Gull Island Marina Cafe", "reply": "\"A young man in a pastel sweater used our Wi-Fi last night and didn't buy anything. Also there's an old man here yelling about cake.\"" },
@@ -218,6 +211,75 @@
         { "label": "Add more sunscreen", "reply": "It's factor 100 now. Even less useful.", "retry_s": 20 },
         { "label": "Leave it in the sun", "reply": "It didn't burn. That's all we learned.", "retry_s": 20 }
       ] }
+  ],
+  "jobs": [
+    { "id": "J1", "kind": "exam", "role": "forensic", "tool": "evidence_exam", "model": "PROP_EvMug", "title": "Yacht galley mug: \"Aye Aye Captain\"", "unlocks": "E39", "steps": [
+      { "type": "uv", "prompt": "Turn the mug. Shine the lamp. Click the print.", "answer": 0, "options": [
+        { "label": "Fingerprint", "at": [0.082, 0.07, 0.0], "reply": "Ridges! That's a fingerprint." },
+        { "label": "Smear A", "at": [-0.028, 0.045, 0.058], "reply": "Cocoa. A birthday amount." },
+        { "label": "Smear B", "at": [-0.086, 0.07, 0.0], "reply": "Sun cream, factor 50." }
+      ] },
+      { "type": "photo", "prompt": "Put the print in the middle, then click." },
+      { "type": "compare", "test": "print", "prompt": "Whose print is it?", "answer": 0, "options": [
+        { "label": "Percy Vanderhoff", "look": [1, -10, 1, 24], "reply": "Ridge for ridge. It's a match.", "who": "S1" },
+        { "label": "Cassandra Vanderhoff", "look": [1, 12, 1, 0], "reply": "The ridges don't meet.", "who": "S2" },
+        { "label": "Mr. Higgins", "look": [0, -6, 2, 0], "reply": "Not even close. Different hand.", "who": "S3" }
+      ] }
+    ] },
+    { "id": "J2", "kind": "compare", "role": "forensic", "tool": "lab_request", "title": "Threads on the boathouse latch", "unlocks": "E40", "steps": [
+      { "type": "compare", "test": "fabric", "prompt": "Whose clothes got caught?", "answer": 0, "options": [
+        { "label": "Percy's sweater", "look": [0, 5, 0], "reply": "Same knit, same pink. Cashmere." },
+        { "label": "Higgins's tailcoat", "look": [3, 4, 1], "reply": "Too dark, and far too well ironed." },
+        { "label": "Cassandra's gown", "look": [1, 3, 5], "reply": "No sparkle. Cassandra's gown leaves sparkle." }
+      ] }
+    ] },
+    { "id": "J3", "kind": "finance", "role": "intel", "tool": "money_records", "title": "Who owes $1.8 million?", "unlocks": "E22", "steps": [
+      { "type": "pick", "head": "ACCOUNT", "prompt": "Lucky Seven Lending. Open which file?", "answer": 2, "options": [
+        { "label": "Guarantees", "sub": "empty", "reply": "They don't do those. They do 'visits'." },
+        { "label": "Interest rates", "sub": "47% a week", "reply": "Even the calculator whistled." },
+        { "label": "Borrower: Percy V.", "sub": "$1,800,000", "reply": "Four loans. One very worried file." }
+      ] },
+      { "type": "pick", "head": "TRANSACTION", "prompt": "Which page looks odd?", "answer": 0, "options": [
+        { "label": "Repayment plan", "sub": "due Friday", "reply": "Under 'how', somebody wrote 'ransom??'" },
+        { "label": "Credit score", "sub": ":(", "reply": "It's a frowny face." },
+        { "label": "Pastel Yacht Rentals", "sub": "$0", "reply": "It has not launched." }
+      ] },
+      { "type": "pick", "head": "OWNER", "prompt": "He offered a yacht to pay it off. Whose is it?", "answer": 1, "options": [
+        { "label": "Percy Vanderhoff", "icon": "mugshot", "reply": "He wishes." },
+        { "label": "Reginald Vanderhoff", "icon": "mugshot", "reply": "His uncle. Percy inherits it." },
+        { "label": "Lucky Seven Lending", "icon": "mugshot", "reply": "Not yet." }
+      ] }
+    ] },
+    { "id": "J4", "kind": "cctv", "role": "intel", "tool": "access_logs", "title": "Who came in soaking wet?", "unlocks": "E41", "steps": [
+      { "type": "pick", "head": "BUILDING", "prompt": "Where do we look?", "answer": 0, "options": [
+        { "label": "The mansion", "icon": "map", "reply": "That's the one." },
+        { "label": "Marina cafe", "icon": "map", "reply": "Closed. Free Wi-Fi, though." },
+        { "label": "Front gate", "icon": "map", "reply": "A catering van. It never moved." }
+      ] },
+      { "type": "pick", "head": "CAMERA", "prompt": "Which camera?", "answer": 2, "options": [
+        { "label": "Ballroom", "icon": "photo", "reply": "Cake. Still not cut." },
+        { "label": "Wine cellar", "icon": "photo", "reply": "It's dark. It's a cellar." },
+        { "label": "Side door", "icon": "photo", "reply": "That's the one." }
+      ] },
+      { "type": "still", "head": "TAPE", "prompt": "Scrub the tape. Capture somebody.", "window": ["23:25", "23:45"], "moment": ["23:34", "23:37"], "miss": "A door. It's dry.", "feed": { "cam": "CAM 07", "place": "Side door", "scene": "garden", "tracks": [{ "who": "S1", "from": "23:34", "to": "23:37", "path": [[0.2, 0.75], [0.5, 0.5]] }, { "who": "S3", "from": "23:26", "to": "23:30", "path": [[0.8, 0.6], [0.6, 0.55]] }] } },
+      { "type": "who", "head": "NAME", "prompt": "Who is it?", "answer": 0, "options": [
+        { "label": "Percy Vanderhoff", "icon": "mugshot", "reply": "That's them. Print it." },
+        { "label": "Cassandra Vanderhoff", "icon": "mugshot", "reply": "No. Look at the clothes." },
+        { "label": "Mr. Higgins", "icon": "mugshot", "reply": "No. Look at the clothes." }
+      ] }
+    ] },
+    { "id": "J5", "kind": "search", "role": "intel", "tool": "comms_logs", "title": "Who is Percy texting?", "unlocks": "E42", "steps": [
+      { "type": "pick", "head": "TEXTS", "prompt": "Which chat?", "answer": 0, "options": [
+        { "label": "L7 (no photo)", "icon": "text", "reply": "Eleven messages, no jokes." },
+        { "label": "Uncle Reggie", "icon": "text", "reply": "Last text: a clam emoji." },
+        { "label": "Yacht Bros", "icon": "text", "reply": "It's all sunsets." }
+      ] },
+      { "type": "pick", "head": "MESSAGE", "prompt": "Which text matters?", "answer": 1, "options": [
+        { "label": "'we know where u sleep'", "icon": "text", "reply": "They say that to everybody." },
+        { "label": "'u will have it tonight'", "icon": "text", "reply": "Sent during the party." },
+        { "label": "'nice sweater'", "icon": "text", "reply": "It is a nice sweater." }
+      ] }
+    ] }
   ],
   "chains": [
     { "id": "C1", "kind": "reconstruct", "from": {"role": "intel", "item": "E04"}, "to": {"role": "field", "dig": "D16"}, "ask": "The trail of sightings", "result": "E34" },

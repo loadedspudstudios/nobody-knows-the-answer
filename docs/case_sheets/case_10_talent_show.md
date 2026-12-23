@@ -79,7 +79,7 @@ Ventriloquist Monty Sparkle was found under a sandbag on the stage of the cruise
   - Do you ever say no? (locks 20s): "I say 'after the break'."  
 
 
-## Forensic Analyst (private)
+## Forensics Specialist (private)
 
 **Print Compare**
 
@@ -90,6 +90,9 @@ Ventriloquist Monty Sparkle was found under a sandbag on the stage of the cruise
 - **[E17] Clean lift: the scissors** · *hidden until unlocked by D5#3, D20#3*  
   The big gold scissors for cutting ribbons at ceremonies. One clean thumb on the handle, and rope fluff on the blade. Compare against the 3 suspect print cards.
   *Print Compare answer (shown to Forensic only after they pick): matches Gloria Vane.*
+- **[E38] Print on the throat-tea mug** · *hidden until unlocked by J1*  
+  A mug of throat tea from the edge of the hot tub. The tea is lukewarm and so is the tub. Whoever drank it was on deck 9 for the whole interval.
+  *Print Compare answer (shown to Forensic only after they pick): matches Duke Fontaine.*
 
 **Evidence Exam**
 
@@ -111,6 +114,8 @@ Ventriloquist Monty Sparkle was found under a sandbag on the stage of the cruise
   Fibres crushed from both sides: scissors, not a knife. Brass polish and gold paint in the cut. Same scissors that opened the ship's new buffet on Tuesday.
 - **[E37] Smudged lift: the gold scissors** · *hidden until unlocked by D5#1*  
   A thumb, probably, under quite a lot of Tuesday's prawn cocktail. The lab can't tell whose. The lab can tell you it needed lemon.
+- **[E39] Lab: marks on the rope** · *hidden until unlocked by J2*  
+  Rope 4 was cut by the big gold ribbon scissors. The nick in the blade shows up in the rope. They hang on a hook by the curtain, right next to the host.
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
@@ -144,29 +149,39 @@ Ventriloquist Monty Sparkle was found under a sandbag on the stage of the cruise
   - Compare it with the ham (locks 20s): "The ham isn't a suspect. It's a prize."  
   - Lift the prawn off ✔ → E17 after 30s: "Off it came. A clean print is on its way."  
 
+- **[J1] Hot tub mug: "Protect the Voice"** (exam, exam table in the Forensics Lab) → E38 (Print on the throat-tea mug)  
+  - Turn the mug. Shine the lamp. Click the print. Smear A ("Honey and lemon.") / **Fingerprint** ✔ ("Ridges! That's a fingerprint.") / Smear B ("Hot tub water. Lukewarm.")  
+  - Photograph it dead centre (a sloppy shot is INCONCLUSIVE; take another)  
+  - Whose print is it? Gloria Vane ("Look at the middle. It turns the wrong way.") / **Duke Fontaine** ✔ ("Ridge for ridge. It's a match.") / Dr. Ingrid Holm ("Not even close. Different hand.")  
+
+- **[J2] Marks on the cut rope** (compare, Lab Request) → E39 (Lab: marks on the rope)  
+  - What cut rope 4? Dr. Holm's trick saw ("Far too many teeth. And it's rubber.") / Cheese knife ("Smooth cut. The cheese is innocent.") / **Gold ribbon scissors** ✔ ("Two blades, meeting in the middle.")  
+
 
 ## Intelligence Analyst (private)
 
-**Phone and Email Logs**
+**Comms**
 
 - **[E06] Texts: Monty and Gloria** · 21:02  
   Monty 21:02: 'I found the vote box. Duke got 12. You read out 212.' Gloria: 'Lovely to hear from you darling.' Monty: 'I'm telling the Captain after the interval.' Gloria: a smiley with no eyes.
 - **[E07] Ship's hospital call log** · 21:40  
   21:38 call from cabin 412: 'trombone, stuck'. 21:40 Dr. Holm answers and starts. She stays on the line with the bridge until 21:58. Cause: 'a bet'. Result: 'a loud pop'.
+- **[E41] Call: Gloria to the raffle desk** · *hidden until unlocked by J5*  
+  21:28, Gloria Vane to the raffle desk: 'Darling, bring the cardboard me to the curtain. I need to be in two places. It's a showbiz thing. No, don't tell anybody. Kisses.'
 
-**Bank and Purchase Records**
+**Records**
 
 - **[E08] The Princess Barbara side bets**  
   A little gold book: bets on the talent show, $18,000 tonight, all paid if Duke wins. Banker: 'G.V.' A note on the last page: 'Last year's trouble: Records Archive, WITNESS STATEMENTS, 19 Sep, box W-26.'
-  *Leads once packed: find out who keeps the bank (D9)*
+  *Leads once packed: find out who keeps the bank (J3)*
 - **[E16] Warrant: Gloria's cabin safe** · *hidden until unlocked by D4#2*  
   Seven little gold books, one a year. Every year the bets are on Duke, and every year the bank is 'G.V.' The total would buy a small boat. There's a brochure for a small boat.
-- **[E21] Payout list for tonight** · *hidden until unlocked by D10#2*  
+- **[E21] Payout list for tonight** · *hidden until unlocked by J3*  
   Tonight's winners, with the money already in envelopes. The show started at 20:30. The Golden Anchor has 'DUKE' engraved on it, eight times. Eight.
 - **[E28] Locker: the real vote count** · *hidden until unlocked by cctv locker*  
   Bagged in the CCTV evidence locker (stage lost and found): Monty's own tally. 'Monty 231, Dr. Holm 88, Duke 12.' On the back: 'Tell the Captain. Bring biscuits.'
 
-**Camera and Keycard Logs**
+**Surveillance**
 
 - **[E04] Fly loft door log** · 21:39  
   21:12 Crew card 15 (stagehand) OUT  
@@ -186,34 +201,41 @@ Ventriloquist Monty Sparkle was found under a sandbag on the stage of the cruise
   Host microphone, any normal interval: one 'darling' every forty seconds.  
   Tonight: none at all from 21:38 to 21:49.  
   Master card 01 went up to the fly loft at 21:39.
+- **[E40] Still: the prop table** · 21:50 · *hidden until unlocked by J4*  
+  A frame from the prop table at 21:50. Gloria Vane is hanging a big pair of gold scissors back on their hook. She's smiling at the camera. She's always smiling at the camera.
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D8] Cross-reference two logs** (crossref, Camera and Keycard Logs)  
+- **[D8] Cross-reference two logs** (crossref, Surveillance)  
   _Pick a pair of entries. If they line up, the station prints a MATCH card for the board._  
   - Crew card 15 OUT 21:12 + ladder swept: "They line up: that's Barnaby, being tidy."  
   - Hot tub 21:34 + card 01 IN 21:39 (locks 15s): "No match. The tub is on the roof and Duke stays in it."  
   - Card 01 IN 21:39 + thud on the sound desk 21:45 ✔ → E20: "MATCH! Printing a timeline card."  
-- **[D9] Follow the money: $18,000 (hop 1)** (money, Bank and Purchase Records)  
-  _That's a lot of money for a talent show. Follow it._  
-  - The bank of 'G.V.' ✔ → next hop: "It leads to a cupboard behind the curtain. Keep going."  
-  - Duke's slipper fund (locks 15s): "Four dollars. And a button."  
-  - The ham: "The ham is paid for. It's a good ham."  
-- **[D10] Follow the money: the bank of 'G.V.' (hop 2)** (money, Bank and Purchase Records) · opens after D9 is solved  
-  _The bank is a biscuit tin with three layers._  
-  - Top layer (locks 10s): "Shortbread."  
-  - Middle layer ✔ → E21: "Envelopes. With names on. And tonight's date."  
-  - Bottom layer: "More shortbread. Older."  
-- **[D11] Phone trace: numbers from the logs** (phone, Phone and Email Logs)  
+- **[D11] Phone trace: numbers from the logs** (phone, Comms)  
   _Dial a number. You can call each one._  
   - Cabin 412: ""I'm fine. The trombone's fine. Dr. Holm was marvellous. Please don't call again.""  
   - The engraver on deck 5: ""'DUKE', yes, she ordered it on Monday. I said what if someone else wins? She laughed for ages.""  
   - The bridge: ""Princess Barbara. We changed the clocks at noon. Back one hour. It's all anyone rings about.""  
-- **[D17] Cross-reference: the host's microphone** (crossref, Camera and Keycard Logs) · opens when Lead Investigator pins E01  
+- **[D17] Cross-reference: the host's microphone** (crossref, Surveillance) · opens when Lead Investigator pins E01  
   _The sound desk records every microphone. Which entry goes with it?_  
   - Host microphone + hot tub camera 21:34 (locks 15s): "No match. The duck got a different show."  
   - Host microphone + fly loft card 21:39 ✔ → E34: "MATCH! Printing a timeline card."  
   - Host microphone + trombone call 21:38 (locks 15s): "No match. That's another loud noise."  
+
+- **[J3] Who is the bank of 'G.V.'?** (finance, Records) → E21 (Payout list for tonight)  
+  - $18,000 is a lot for a talent show. Follow it. **The bank of 'G.V.'** ✔ ("It leads to a cupboard. Look inside.") / Duke's slipper fund ("And a button.") / The ham ("It's paid for. It's a good ham.")  
+  - The bank is a biscuit tin. Which layer? Top layer ("Shortbread.") / **Middle layer** ✔ ("Envelopes, with names on.") / Bottom layer ("More shortbread. Older.")  
+  - Who is 'G.V.'? Grand Voyages Ltd ("They own the ship, not the biscuits.") / **Gloria Vane** ✔ ("Same gold pen on every envelope.") / Gravy ("That's a sauce.")  
+
+- **[J4] Who put the scissors back?** (cctv, Surveillance) → E40 (Still: the prop table)  
+  - Where do we look? Ship's hospital ("A loud pop. Then applause.") / **Barnacle Theatre** ✔ ("That's the one.") / Hot tub ("A duck.")  
+  - Which camera? Front row ("Clapping. Lots of clapping.") / Trapdoor ("It has a piano on it.") / **Prop table** ✔ ("That's the one.")  
+  - Tape 21:42-21:58, Prop table: capture between 21:49 and 21:52  
+  - Who is it? **Gloria Vane** ✔ ("That's them. Print it.") / Duke Fontaine ("No. Look at the clothes.") / Dr. Ingrid Holm ("No. Look at the clothes.")  
+
+- **[J5] Who moved cardboard Gloria?** (search, Comms) → E41 (Call: Gloria to the raffle desk)  
+  - Whose calls? Dr. Holm ("One call. Twenty minutes. A trombone.") / **Gloria Vane** ✔ ("Three calls before the interval.") / Duke Fontaine ("He called his own voicemail and sang.")  
+  - Which call is odd? 21:05, the kitchen ("'Where's my ham?'") / 21:15, the Captain ("She hung up.") / **21:28, the raffle desk** ✔ ("'Bring me the cardboard one.'")  
 
 
 ## Field Investigator (private)
@@ -272,7 +294,7 @@ Ventriloquist Monty Sparkle was found under a sandbag on the stage of the cruise
   - What did the doctor say? (locks 20s): "Nothing. Very rude."  
   - Did you see her face? (locks 20s): "I looked at the coat, dear. It was a nice coat."  
   - Was it hanging on anything? ✔ → E31: "Well, now you mention it..."  
-- **[D18] Re-interview: Barnaby, about the rope** (reinterview, Witness Statements) · opens when Forensic Analyst pins E10  
+- **[D18] Re-interview: Barnaby, about the rope** (reinterview, Witness Statements) · opens when Forensics Specialist pins E10  
   _Barnaby is holding the other end. He won't let go._  
   - Do you carry a knife? (locks 20s): "I carry a spoon. It's for the yoghurt."  
   - How many knots do you know? (locks 20s): "Two. Double, and worse."  
@@ -319,7 +341,7 @@ Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on
 - CAM 01 Stage curtain (stage): gold jacket, enormous smile 21:30-22:05; stagehand with a broom 21:50-22:02  
 - CAM 02 Fly loft ladder (hall): gold jacket, enormous smile 21:39-21:48; stagehand with a broom 21:31-21:36  
 - CAM 03 Deck 6 corridor (hall): white coat, loose cards 21:36-21:40; white coat, loose cards 21:59-22:05; navy tuxedo, slippers 22:01-22:04  
-- Evidence locker: code **853**, printed on E10 (Sandbag 4 and its rope end, Forensic Analyst) · unlocks → E28 (Locker: the real vote count)
+- Evidence locker: code **853**, printed on E10 (Sandbag 4 and its rope end, Forensics Specialist) · unlocks → E28 (Locker: the real vote count)
 
 ## Records Archive (any role cranks open an aisle, picks a shelf, then a box; wrong box locks 3 s, 1 in 3 wrong boxes is a misfiled gag)
 
@@ -345,6 +367,7 @@ Gloria Vane had been fixing the talent show for years and taking bets on it. Mon
 | E01 ↔ E04 | lie | Gloria says she never left the curtain; her master card was in the fly loft from 21:39 to 21:48. |
 | E02 ↔ E05 | red_herring | Duke says he was in his cabin; he was in the hot tub in half a tuxedo. Embarrassing, not criminal. |
 | E10 ↔ E12 | linked_fact | Barnaby tied sandbag 4 tight at 21:30; the rope end is cut clean. Somebody cut it after that. |
+| E01 ↔ E40 | lie | Gloria says she was at the curtain for the whole interval. At 21:50 she's putting the scissors back. |
 
 **Same Event, Two Views (host only; strung together they flag ?!)**
 
@@ -365,22 +388,22 @@ Gloria Vane had been fixing the talent show for years and taking bets on it. Mon
 **Key links (score bonus)**
 
 - **WHO:** E01 (Statement: Gloria Vane, Lead Investigator) —contradicts→ E04 (Fly loft door log, Intelligence Analyst)
-- **HOW:** E12 (Witness: Barnaby, stagehand, Field Investigator) —linked→ E10 (Sandbag 4 and its rope end, Forensic Analyst)
+- **HOW:** E12 (Witness: Barnaby, stagehand, Field Investigator) —linked→ E10 (Sandbag 4 and its rope end, Forensics Specialist)
 - **WHY:** E06 (Texts: Monty and Gloria, Intelligence Analyst) —supports→ E13 (Backstage photo: the vote cupboard, Field Investigator)
 
 **Designed handoffs (information that only makes sense when two roles talk)**
 
-- Field Investigator → Forensic Analyst: Barnaby knows Monty never put his watch back; the time of death is an hour out without him.
+- Field Investigator → Forensics Specialist: Barnaby knows Monty never put his watch back; the time of death is an hour out without him.
 - Intelligence Analyst → Lead Investigator: Master card 01 only means something once Lead says it's Gloria's.
 - Intelligence Analyst → Field Investigator: Monty's '212, not 12' lands once Field finds the box of vote slips.
 - Intelligence Analyst → Field Investigator: The bet book names the Archive box; last year's complaint lands with Field.
-- Forensic Analyst → Intelligence Analyst: The locker code is stencilled on sandbag 4.
+- Forensics Specialist → Intelligence Analyst: The locker code is stencilled on sandbag 4.
 
 **Evidence chains** (pinning the first item opens the task; the other department sees only the kind of task until then)
 
-- Field Investigator pins E12 (Witness: Barnaby, stagehand) → Forensic Analyst gets D16 (Time of death: Monty's last interval) → E33 · reconstruct, waiting card: "The time of death"
+- Field Investigator pins E12 (Witness: Barnaby, stagehand) → Forensics Specialist gets D16 (Time of death: Monty's last interval) → E33 · reconstruct, waiting card: "The time of death"
 - Lead Investigator pins E01 (Statement: Gloria Vane) → Intelligence Analyst gets D17 (Cross-reference: the host's microphone) → E34 · alibi, waiting card: "Two records to compare"
-- Forensic Analyst pins E10 (Sandbag 4 and its rope end) → Field Investigator gets D18 (Re-interview: Barnaby, about the rope) → E35 · weapon, waiting card: "One more witness question"
+- Forensics Specialist pins E10 (Sandbag 4 and its rope end) → Field Investigator gets D18 (Re-interview: Barnaby, about the rope) → E35 · weapon, waiting card: "One more witness question"
 - Intelligence Analyst pins E06 (Texts: Monty and Gloria) → Lead Investigator gets D19 (Interview: Gloria Vane, about Monty's texts) → E36 · motive, waiting card: "One more question for a suspect"
 
 **Every replay is dealt again** (P20-03): locker code, Archive box, CCTV decoys, suspect order and minigame options, plus:

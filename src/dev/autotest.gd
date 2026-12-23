@@ -25,6 +25,7 @@ var _p29: P29Test
 var _p19: P19Test
 var _p20: P20Test
 var _p24: P24Test
+var _p25: P25Test
 var _p30: P30Test
 var _p21: P21Test
 var _p31: P31Test
@@ -65,6 +66,9 @@ func _ready() -> void:
 	_p24 = P24Test.new()
 	_p24.name = "P24"
 	add_child(_p24)
+	_p25 = P25Test.new()
+	_p25.name = "P25"
+	add_child(_p25)
 	_p21 = P21Test.new()
 	_p21.name = "P21"
 	add_child(_p21)
@@ -301,6 +305,7 @@ func _run_host_loop() -> void:
 	_host_checks.merge(await _p19.host_run(_phone_target()))
 	_host_checks.merge(await _p29.run())
 	_host_checks.merge(await _p24.host_run())
+	_host_checks.merge(await _p25.host_run())
 	_host_checks.merge(await _p20.host_run())
 	if _expect_ghost:
 		await _host_ghost_checks(inv, d)
@@ -609,7 +614,8 @@ func _tell_clients_loop() -> void:
 			if str(ld.get("eid", "")) != "":
 				ok = ok and inv0.evidence.any(func(e: Dictionary) -> bool: return e["id"] == ld["eid"])
 			if str(ld.get("dig", "")) != "":
-				ok = ok and inv0.digs.any(func(g: Dictionary) -> bool: return g["id"] == ld["dig"])
+				ok = ok and (inv0.digs.any(func(g: Dictionary) -> bool: return g["id"] == ld["dig"]) \
+						or not Casework.of(self).mine(ld["dig"]).is_empty())  # P25: or one of my own lab and records jobs
 			ok = ok and not JSON.stringify(ld).contains("solution")
 		if not ok:
 			_lr["leads_and_slips_only_mine"] = false)
@@ -781,6 +787,7 @@ func _client_phase29() -> void:
 	_lr.merge(await _p29.run())
 	_lr.merge(_p20.run())
 	_lr.merge(_p24.run())
+	_lr.merge(_p25.run())
 
 
 var _board_hashes: Dictionary = {}
@@ -878,16 +885,7 @@ func _client_digs(inv: Investigation, mine: Array) -> void:
 			break
 	if not target.is_empty():
 		_lr["minigame_unlocks_one_item"] = await _try_dig(inv, target) == 1
-	if Roles.INTEL in mine:
-		var hop: Dictionary = {}
-		for g: Dictionary in inv.digs:
-			if g["action"] == "money":
-				hop = g
-				break
-		var before := inv.digs.size()
-		if not hop.is_empty():
-			await _try_dig(inv, hop)
-		_lr["money_trail_opens_next_hop"] = inv.digs.size() == before + 1
+	_lr.merge(await _p25.play(mine))
 
 
 func _try_dig(inv: Investigation, g: Dictionary) -> int:
@@ -980,6 +978,8 @@ func _screenshot(prefix: String, args: Dictionary) -> void:
 		await _p29.desk_shots(prefix, _snap)
 	if args.has("board_shots"):
 		await _p29.board_shots(prefix, _snap)
+	if args.has("p25_shots"):
+		await _p25.shots(prefix, _snap)
 	if args.has("p24_shots"):
 		await _p24.shots(prefix, _snap)
 	if args.has("p20_shots"):
@@ -1394,9 +1394,7 @@ func _loop_shots(prefix: String) -> void:
 	await _snap(prefix + "_dig_enhance.png")
 	station.call("close")
 	station.call("open", Roles.INTEL)
-	inv.request_dig("D9", 0)
-	await _wait(0.3)
-	station.call("_show_tool", "money_records", "D10")
+	station.call("_show_tool", "money_records", "J3")
 	await _wait(0.3)
 	await _snap(prefix + "_dig_money.png")
 	station.call("close")
@@ -1898,6 +1896,7 @@ func _run_ghost() -> void:
 	r.merge(await _p17.ghost_run())
 	r.merge(_p29.ghost_run())
 	r.merge(_p24.ghost_run())
+	r.merge(_p25.ghost_run())
 	var prop := scene.get_node("Props/Mug1") as Prop
 	p.global_position = prop.global_position * Vector3(1, 0, 1) + Vector3(0, 0.05, 1.0)
 	await _wait(0.5)
@@ -2111,7 +2110,7 @@ func _p14_shots(prefix: String, p: Player) -> void:
 	await _wait(1.0)
 	leads.host_give_lead(1)
 	leads.host_give_lead(1)
-	leads._c_slips([{"id": "R1", "from": "Cat", "from_role": "Forensic Analyst", "to_role": Roles.FIELD, "kind": 0, "subject": "Marty Bloom"}])
+	leads._c_slips([{"id": "R1", "from": "Cat", "from_role": "Forensics Specialist", "to_role": Roles.FIELD, "kind": 0, "subject": "Marty Bloom"}])
 	leads._c_lamps({Roles.FIELD: 1})
 	await _wait(0.5)
 	var desk := scene.get_node("FieldDesk/Computer") as Node3D
@@ -2140,7 +2139,7 @@ func _p14_shots(prefix: String, p: Player) -> void:
 	var dist := scene.get_node("Distractions") as Distractions
 	leads._c_leads([])
 	leads._c_slips([])
-	dist._c_bingo([{"text": "Rattle the Forensic Analyst's bench", "done": true}, {"text": "Possess something near the Investigation Board", "done": false}, {"text": "Flicker a lamp", "done": true}])
+	dist._c_bingo([{"text": "Rattle the forensics bench", "done": true}, {"text": "Possess something near the Investigation Board", "done": false}, {"text": "Flicker a lamp", "done": true}])
 	await _wait(0.5)
 	await _snap("%s_p14_bingo.png" % prefix)
 

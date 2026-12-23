@@ -69,6 +69,15 @@ static func build(d: Dictionary) -> BoardPiece:
 	b.title = str(d.get("title", ""))
 	if b.piece == "mug" and b.mug.is_empty():
 		b.mug = random_face(b.big)
+	var frame: Dictionary = (d.get("pin", {}) as Dictionary).get("frame", {})
+	if b.piece == "still" and not frame.is_empty():  # P25-06: the frame itself, with the number tag back on top
+		b.add_child(CctvFeed.framed(frame, Rect2(33, 31, 346, 276)))
+		var tag := BoardPiece.new()
+		tag.size = SIZE
+		tag.piece = "tag"
+		tag.no = b.no
+		tag.from = b.from
+		b.add_child(tag)
 	return b
 
 
@@ -169,6 +178,8 @@ func _draw() -> void:
 			_phone()
 		"strip":
 			_strip()
+		"tag":
+			pass
 		_:
 			_quote()
 	if no != "":

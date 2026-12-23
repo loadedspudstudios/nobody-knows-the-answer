@@ -139,7 +139,7 @@ func host_mark(peer: int, mark: int, who: String) -> void:
 	Activity.note(self, peer, "room")
 	var ans: Dictionary = _cc["answer"]
 	if mark == int(ans["mark"]) and who == str(ans["who"]):
-		_last = "Match. %s can't be in two places at once. Report filed in your Camera & Keycard Logs." % _name(who)
+		_last = "Match. %s can't be in two places at once. Report filed in your Surveillance tab." % _name(who)
 		_c_public.rpc(true, locker_open)
 		_inv()._unlock(str(_cc["unlocks"]), false)
 	elif mark == int(ans["mark"]):

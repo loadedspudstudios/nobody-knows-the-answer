@@ -38,7 +38,7 @@
     { "id": "E03", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Statement: Pearl Ostrander", "pin": {"piece": "quote", "big": "I LED THE TOUR", "fact": "torchlight, from 21:00"}, "body": "I led the torchlight tour. I dust that button every night and say goodnight to it. Somebody once asked to borrow it. The loan form is in the Records Archive: FINANCIAL, filed 12 Jun, box F-21. We said no.", "leads_from": [{"ask": "intel", "kind": 0, "who": "S3"}] },
     { "id": "E04", "role": "intel", "tool": "access_logs", "kind": "log", "title": "Museum door log", "pin": {"piece": "slip", "big": "BAND 22 GOT IN", "fact": "Hall of Buttons, 21:08"}, "body": "21:01 Staff key 3 IN (planetarium, with tour)\n21:08 Guest band 22 IN (Hall of Buttons)\n21:16 Guest band 22 OUT (Hall of Buttons)\n21:40 Staff key 3 OUT (planetarium, with tour)", "timestamp": "21:08", "leads_from": [{"dig": "D8", "text": "line up two of the logs"}] },
     { "id": "E05", "role": "intel", "tool": "access_logs", "kind": "log", "title": "Gift shop till camera", "pin": {"piece": "slip", "big": "SIX FRIDGE MAGNETS", "fact": "man in zips, 21:12"}, "body": "21:12 a man in a jumpsuit with eleven zips buys six button fridge magnets and a tea towel. Looks left. Looks right. Whispers 'gift wrap'.", "timestamp": "21:12" },
-    { "id": "E06", "role": "intel", "tool": "money_records", "kind": "record", "title": "Orders: Plum Knitwear", "pin": {"piece": "news", "big": "STILL NEED: 1 BUTTON", "fact": "400 balls of beige wool"}, "body": "400 balls of wool, colour 'Beige Regret'. 1 needle, five feet long. Handwritten at the bottom of the order: 'STILL NEED: one (1) button. BIG.'", "leads_from": [{"dig": "D9", "text": "find out where the money went"}] },
+    { "id": "E06", "role": "intel", "tool": "money_records", "kind": "record", "title": "Orders: Plum Knitwear", "pin": {"piece": "news", "big": "STILL NEED: 1 BUTTON", "fact": "400 balls of beige wool"}, "body": "400 balls of wool, colour 'Beige Regret'. 1 needle, five feet long. Handwritten at the bottom of the order: 'STILL NEED: one (1) button. BIG.'", "leads_from": [{"job": "J3", "text": "find out where the money went"}] },
     { "id": "E07", "role": "intel", "tool": "comms_logs", "kind": "email", "title": "Email: World Record Office to V. Plum", "pin": {"piece": "slip", "big": "NO BUTTON, NO RECORD", "fact": "judging at 10:00 tomorrow"}, "body": "Dear Ms. Plum, your World's Largest Cardigan will be judged at 10:00 tomorrow. A reminder of rule 4: it must do up. A cardigan with no button is a blanket." },
     { "id": "E08", "role": "forensic", "tool": "print_compare", "kind": "print", "model": "PROP_EvPrintCard", "title": "Prints on the empty pedestal", "pin": {"piece": "print", "big": "PEDESTAL PRINTS", "fact": "ten fingers, one heave"}, "matches": "S2", "body": "Ten clear fingerprints under the rim of the pedestal, where someone took a very heavy lift. Compare against the 3 suspect print cards." },
     { "id": "E09", "role": "forensic", "tool": "evidence_exam", "kind": "photo", "model": "PROP_EvDolly", "title": "Cafe trolley from the terrace", "pin": {"piece": "bag", "big": "WOOL IN THE AXLE", "fact": "locker code on the tag", "prop": "PROP_EvDolly"}, "body": "A flat trolley the cafe uses for tables. Beige wool is wound round one axle. Property tag: 'Left gloves and scarves are in the CCTV evidence locker. Code 468.'", "leads_from": [{"dig": "D5", "text": "dust the trolley's handle"}, {"dig": "D6", "text": "look closer at the trolley"}] },
@@ -68,12 +68,17 @@
     { "id": "E33", "role": "forensic", "tool": "lab_request", "kind": "record", "model": "PROP_EvSample", "title": "Lab result: the workshop stool", "pin": {"piece": "bag", "big": "SAT ON BY WOOL", "fact": "a person, then a cone", "prop": "PROP_EvSample"}, "hidden": true, "body": "For about twenty minutes a person sat here. After that it was something round, light and very woolly. Whatever it was, it didn't teach anybody to knit." },
     { "id": "E34", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness follow-up: Colin, about the trolley", "pin": {"piece": "quote", "big": "ONE TROLLEY SHORT", "fact": "found on the ramp, 21:25"}, "hidden": true, "body": "We have six. At ten past nine I counted five. At twenty-five past I found the other one on the terrace ramp, lying on its side, with wool in its wheels. It looked tired.", "timestamp": "21:25" },
     { "id": "E35", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Vera Plum, about the judging", "pin": {"piece": "quote", "big": "IT DOES UP NOW", "fact": "it didn't at nine o'clock"}, "hidden": true, "body": "Rule four. It must do up. Well, it does up. It didn't do up at nine o'clock last night, and now it does. Beautifully. That's all I'm saying about rule four." },
-    { "id": "E36", "role": "forensic", "tool": "lab_request", "kind": "record", "inconclusive": true, "title": "Smudged lift: trolley handle", "pin": {"piece": "print", "big": "INCONCLUSIVE", "fact": "under Tuesday's gravy"}, "hidden": true, "body": "Somebody's hand is in there, under a good spoonful of gravy. The lab can see fingers. It can also see a pea." }
+    { "id": "E36", "role": "forensic", "tool": "lab_request", "kind": "record", "inconclusive": true, "title": "Smudged lift: trolley handle", "pin": {"piece": "print", "big": "INCONCLUSIVE", "fact": "under Tuesday's gravy"}, "hidden": true, "body": "Somebody's hand is in there, under a good spoonful of gravy. The lab can see fingers. It can also see a pea." },
+    { "id": "E37", "role": "forensic", "tool": "print_compare", "kind": "print", "model": "PROP_EvMug", "title": "Print on the pedestal mug", "pin": { "piece": "print", "big": "\"KNIT HAPPENS\"", "fact": "left on the pedestal" }, "hidden": true, "body": "Somebody put their tea down on the empty pedestal so they could use both hands. The mug says 'KNIT HAPPENS'. There's one clear print on the handle.", "matches": "S2", "confidence": 97 },
+    { "id": "E38", "role": "forensic", "tool": "lab_request", "kind": "record", "model": "PROP_EvSample", "title": "Lab: footprint in the polish", "pin": { "piece": "bag", "big": "KNITTED SLIPPER", "fact": "by the pedestal", "prop": "PROP_EvSample" }, "hidden": true, "body": "The footprint in the floor polish has stitches. It's a hand-knitted slipper, and Vera Plum is wearing the other one." },
+    { "id": "E39", "role": "intel", "tool": "access_logs", "kind": "photo", "title": "Still: the terrace ramp", "pin": { "piece": "photo", "big": "VERA, 21:20", "fact": "pushing a round table", "prop": "PROP_CRTMonitor" }, "hidden": true, "body": "A frame from the terrace ramp at 21:20. Vera Plum is pushing a round table towards the car park. The table has four holes in it.", "timestamp": "21:20" },
+    { "id": "E40", "role": "intel", "tool": "access_logs", "kind": "map", "type": "map", "title": "GPS: the hired van", "pin": { "piece": "map", "big": "6 MILES AN HOUR", "fact": "left the museum at 21:22" }, "hidden": true, "body": "V. Plum's hired van left the museum at 21:22 and drove home at six miles an hour. Four speed bumps, and it stopped before every one." }
   ],
   "contradictions": [
     { "a": "E02", "b": "E04", "kind": "lie", "note": "Vera says she never left her stool; band 22 went into the Hall of Buttons at 21:08." },
     { "a": "E01", "b": "E05", "kind": "red_herring", "note": "Harold says he left at eight; the till camera shows him buying button souvenirs at 21:12. Embarrassing, not criminal." },
-    { "a": "E12", "b": "E10", "kind": "linked_fact", "note": "The skylight hasn't been opened in months and the wool is on the pedestal: rules out the ropes." }
+    { "a": "E12", "b": "E10", "kind": "linked_fact", "note": "The skylight hasn't been opened in months and the wool is on the pedestal: rules out the ropes." },
+    { "a": "E02", "b": "E39", "kind": "lie", "note": "Vera says she never left her stool. At 21:20 she's outside with a very round table." }
   ],
   "key_links": [
     { "a": "E02", "b": "E04", "type": "contradicts", "answers": "who" },
@@ -141,18 +146,6 @@
         { "label": "Band 22 OUT 21:16 + cafe order screen 21:17", "reply": "MATCH! Printing a timeline card.", "unlocks": "E19", "print": true },
         { "label": "Tour IN 21:01 + tour OUT 21:40", "reply": "They line up: one tour, thirty guests, one very full bladder." }
       ] },
-    { "id": "D9", "role": "intel", "tool": "money_records", "action": "money", "title": "Follow the money: the wool (hop 1)", "prompt": "Four hundred balls of wool. Somebody is paying for that. Follow it.",
-      "options": [
-        { "label": "The museum's cleaning budget", "reply": "They buy polish. So much polish.", "retry_s": 15 },
-        { "label": "Zipper Museum petty cash", "reply": "One fridge magnet fund. Curious." },
-        { "label": "Plum Knitwear business account", "reply": "Every penny went on wool. Keep going.", "next": true }
-      ] },
-    { "id": "D10", "role": "intel", "tool": "money_records", "action": "money", "requires": "D9", "title": "Follow the money: Plum Knitwear (hop 2)", "prompt": "The account is empty except for three pending items.",
-      "options": [
-        { "label": "Refund on a smaller button", "reply": "Refused. 'Not big enough.'", "retry_s": 10 },
-        { "label": "World Record Office entry fee", "reply": "An entry form, with one box underlined very hard.", "unlocks": "E20" },
-        { "label": "Tea, 40 boxes", "reply": "It has been a long winter." }
-      ] },
     { "id": "D11", "role": "intel", "tool": "comms_logs", "action": "phone", "repeat": true, "title": "Phone trace: numbers from the logs", "prompt": "Dial a number. You can call each one.",
       "options": [
         { "label": "World Record Office", "reply": "\"Rule 4? It must do up. We had an incident with a poncho.\"" },
@@ -213,6 +206,75 @@
         { "label": "Thicken it", "reply": "That's a pie now.", "retry_s": 20 },
         { "label": "Taste it", "reply": "Tuesday's. We did say.", "retry_s": 20 }
       ] }
+  ],
+  "jobs": [
+    { "id": "J1", "kind": "exam", "role": "forensic", "tool": "evidence_exam", "model": "PROP_EvMug", "title": "Pedestal mug: \"Knit Happens\"", "unlocks": "E37", "steps": [
+      { "type": "uv", "prompt": "Turn the mug. Shine the lamp. Click the print.", "answer": 2, "options": [
+        { "label": "Smear A", "at": [-0.086, 0.07, 0.0], "reply": "Hand cream. The good kind." },
+        { "label": "Smear B", "at": [-0.028, 0.045, 0.058], "reply": "Button polish." },
+        { "label": "Fingerprint", "at": [0.082, 0.07, 0.0], "reply": "Ridges! That's a fingerprint." }
+      ] },
+      { "type": "photo", "prompt": "Put the print in the middle, then click." },
+      { "type": "compare", "test": "print", "prompt": "Whose print is it?", "answer": 1, "options": [
+        { "label": "Harold Finch", "look": [2, 0, 2, 0], "reply": "Look at the middle. It turns the wrong way.", "who": "S1" },
+        { "label": "Vera Plum", "look": [0, 6, 0, 0], "reply": "Ridge for ridge. It's a match.", "who": "S2" },
+        { "label": "Pearl Ostrander", "look": [2, 16, 0, 34], "reply": "Not even close. Different hand.", "who": "S3" }
+      ] }
+    ] },
+    { "id": "J2", "kind": "compare", "role": "forensic", "tool": "lab_request", "title": "Footprint in the floor polish", "unlocks": "E38", "steps": [
+      { "type": "compare", "test": "shoe", "prompt": "Which shoe left this in the polish?", "answer": 1, "options": [
+        { "label": "Harold's zip boots", "look": [0, 1, 2], "reply": "Bars. This one is all little V's." },
+        { "label": "Vera's knitted slippers", "look": [4, 0, 1], "reply": "Every stitch. She knits her own shoes." },
+        { "label": "Pearl's work shoes", "look": [3, 1, 0], "reply": "Diamonds. Pearl walks around the polish anyway." }
+      ] }
+    ] },
+    { "id": "J3", "kind": "finance", "role": "intel", "tool": "money_records", "title": "Who's paying for all that wool?", "unlocks": "E20", "steps": [
+      { "type": "pick", "head": "ACCOUNT", "prompt": "400 balls of wool. Which account?", "answer": 2, "options": [
+        { "label": "Museum cleaning", "sub": "- $240", "reply": "They buy polish. So much polish." },
+        { "label": "Zipper Museum", "sub": "petty cash", "reply": "A fridge magnet fund. Curious." },
+        { "label": "Plum Knitwear", "sub": "business", "reply": "Every penny went on wool. Look inside." }
+      ] },
+      { "type": "pick", "head": "TRANSACTION", "prompt": "Three things are pending. Which is odd?", "answer": 1, "options": [
+        { "label": "Smaller button", "sub": "refund", "reply": "Refused. 'Not big enough.'" },
+        { "label": "World record entry", "sub": "- $75", "reply": "'Button: arranged.' Underlined very hard." },
+        { "label": "Tea, 40 boxes", "sub": "- $160", "reply": "It has been a long winter." }
+      ] },
+      { "type": "pick", "head": "OWNER", "prompt": "Who owns Plum Knitwear?", "answer": 0, "options": [
+        { "label": "Vera Plum", "icon": "mugshot", "reply": "Owner. Also wool buyer, and wool." },
+        { "label": "Harold Finch", "icon": "mugshot", "reply": "He's never knitted. He's proud of it." },
+        { "label": "Pearl Ostrander", "icon": "mugshot", "reply": "She owns a torch." }
+      ] }
+    ] },
+    { "id": "J4", "kind": "cctv", "role": "intel", "tool": "access_logs", "title": "Who took the ramp?", "unlocks": "E39", "steps": [
+      { "type": "pick", "head": "BUILDING", "prompt": "Where do we look?", "answer": 0, "options": [
+        { "label": "Museum car park", "icon": "map", "reply": "That's the one." },
+        { "label": "Planetarium", "icon": "map", "reply": "It's dark. It's meant to be." },
+        { "label": "Bus stop", "icon": "map", "reply": "A pensioner. No button." }
+      ] },
+      { "type": "pick", "head": "CAMERA", "prompt": "Which camera?", "answer": 2, "options": [
+        { "label": "Ticket desk", "icon": "photo", "reply": "A very long queue." },
+        { "label": "Recycling bins", "icon": "photo", "reply": "Three hundred paper cups." },
+        { "label": "Terrace ramp", "icon": "photo", "reply": "That's the one." }
+      ] },
+      { "type": "still", "head": "TAPE", "prompt": "Scrub the tape. Capture somebody.", "window": ["21:12", "21:28"], "moment": ["21:19", "21:22"], "miss": "Parked cars. All innocent.", "feed": { "cam": "CAM 07", "place": "Terrace ramp", "scene": "lot", "tracks": [{ "who": "S2", "from": "21:19", "to": "21:22", "path": [[0.2, 0.55], [0.6, 0.8]] }, { "who": "X1", "from": "21:24", "to": "21:27", "path": [[0.8, 0.6], [0.5, 0.6]] }] } },
+      { "type": "who", "head": "NAME", "prompt": "Who is it?", "answer": 1, "options": [
+        { "label": "Harold Finch", "icon": "mugshot", "reply": "No. Look at the clothes." },
+        { "label": "Vera Plum", "icon": "mugshot", "reply": "That's them. Print it." },
+        { "label": "Pearl Ostrander", "icon": "mugshot", "reply": "No. Look at the clothes." }
+      ] }
+    ] },
+    { "id": "J5", "kind": "search", "role": "intel", "tool": "access_logs", "title": "Where did the van go?", "unlocks": "E40", "steps": [
+      { "type": "pick", "head": "GPS", "prompt": "Which tracker?", "answer": 1, "options": [
+        { "label": "Finch's scooter", "icon": "map", "reply": "Zip Street, all evening." },
+        { "label": "Hired van", "icon": "map", "reply": "It left early. Slowly." },
+        { "label": "Scouts' minibus", "icon": "map", "reply": "It smells of marshmallows." }
+      ] },
+      { "type": "pick", "head": "ROUTE", "prompt": "Which part is odd?", "answer": 0, "options": [
+        { "label": "21:22, six miles an hour", "icon": "map", "reply": "That's a very careful driver." },
+        { "label": "21:50, wool shop", "icon": "map", "reply": "It was closed. She waited a bit." },
+        { "label": "22:10, parked at home", "icon": "map", "reply": "Lights on all night. Knitting." }
+      ] }
+    ] }
   ],
   "chains": [
     { "id": "C1", "kind": "reconstruct", "from": {"role": "field", "item": "E12"}, "to": {"role": "intel", "dig": "D16"}, "ask": "The way out", "result": "E32" },

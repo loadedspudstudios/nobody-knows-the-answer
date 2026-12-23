@@ -79,7 +79,7 @@ The World's Second-Largest Button, four feet across and the pride of the Millbro
   - What's it for? (locks 20s): "Warmth. And glory. Mostly glory."  
 
 
-## Forensic Analyst (private)
+## Forensics Specialist (private)
 
 **Print Compare**
 
@@ -88,6 +88,9 @@ The World's Second-Largest Button, four feet across and the pride of the Millbro
   *Print Compare answer (shown to Forensic only after they pick): matches Vera Plum.*
 - **[E16] Clean lift: trolley handle** · *hidden until unlocked by D5#2, D20#1*  
   A clean right hand on the trolley handle, with a strand of beige wool stuck across it. Compare against the 3 suspect print cards.
+  *Print Compare answer (shown to Forensic only after they pick): matches Vera Plum.*
+- **[E37] Print on the pedestal mug** · *hidden until unlocked by J1*  
+  Somebody put their tea down on the empty pedestal so they could use both hands. The mug says 'KNIT HAPPENS'. There's one clear print on the handle.
   *Print Compare answer (shown to Forensic only after they pick): matches Vera Plum.*
 
 **Evidence Exam**
@@ -110,6 +113,8 @@ The World's Second-Largest Button, four feet across and the pride of the Millbro
   For about twenty minutes a person sat here. After that it was something round, light and very woolly. Whatever it was, it didn't teach anybody to knit.
 - **[E36] Smudged lift: trolley handle** · *hidden until unlocked by D5#1*  
   Somebody's hand is in there, under a good spoonful of gravy. The lab can see fingers. It can also see a pea.
+- **[E38] Lab: footprint in the polish** · *hidden until unlocked by J2*  
+  The footprint in the floor polish has stitches. It's a hand-knitted slipper, and Vera Plum is wearing the other one.
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
@@ -139,29 +144,37 @@ The World's Second-Largest Button, four feet across and the pride of the Millbro
   - Thicken it (locks 20s): "That's a pie now."  
   - Taste it (locks 20s): "Tuesday's. We did say."  
 
+- **[J1] Pedestal mug: "Knit Happens"** (exam, exam table in the Forensics Lab) → E37 (Print on the pedestal mug)  
+  - Turn the mug. Shine the lamp. Click the print. Smear A ("Hand cream. The good kind.") / Smear B ("Button polish.") / **Fingerprint** ✔ ("Ridges! That's a fingerprint.")  
+  - Photograph it dead centre (a sloppy shot is INCONCLUSIVE; take another)  
+  - Whose print is it? Harold Finch ("Look at the middle. It turns the wrong way.") / **Vera Plum** ✔ ("Ridge for ridge. It's a match.") / Pearl Ostrander ("Not even close. Different hand.")  
+
+- **[J2] Footprint in the floor polish** (compare, Lab Request) → E38 (Lab: footprint in the polish)  
+  - Which shoe left this in the polish? Harold's zip boots ("Bars. This one is all little V's.") / **Vera's knitted slippers** ✔ ("Every stitch. She knits her own shoes.") / Pearl's work shoes ("Diamonds. Pearl walks around the polish anyway.")  
+
 
 ## Intelligence Analyst (private)
 
-**Phone and Email Logs**
+**Comms**
 
 - **[E07] Email: World Record Office to V. Plum**  
   Dear Ms. Plum, your World's Largest Cardigan will be judged at 10:00 tomorrow. A reminder of rule 4: it must do up. A cardigan with no button is a blanket.
 
-**Bank and Purchase Records**
+**Records**
 
 - **[E06] Orders: Plum Knitwear**  
   400 balls of wool, colour 'Beige Regret'. 1 needle, five feet long. Handwritten at the bottom of the order: 'STILL NEED: one (1) button. BIG.'
-  *Leads once packed: find out where the money went (D9)*
+  *Leads once packed: find out where the money went (J3)*
 - **[E15] Warrant: Millbrook Van Hire** · *hidden until unlocked by D4#3*  
   Customer: V. Plum. One van, one night. Extra: 'a ramp, for round things.' Reason for hire: 'cardigan'. Return time: 'after the record'.
-- **[E20] World record entry form** · *hidden until unlocked by D10#2*  
+- **[E20] World record entry form** · *hidden until unlocked by J3*  
   Entry: World's Largest Cardigan, V. Plum. Prize $25,000 and a certificate. In the box marked 'Button': 'arranged'. The word is underlined until the paper tore.
 - **[E27] Locker: ship supplier's receipt** · *hidden until unlocked by cctv locker*  
   Bagged in the CCTV evidence locker, in the pocket of a hand-knitted scarf: a receipt from a ship supplier. '6 m rope, for a button. Yes, a button.' Signed V.P.
 - **[E28] Archive: loan request, refused** · *hidden until unlocked by archive*  
   Loan request filed 12 Jun. Name: Vera Plum. Item: 'the big one'. Purpose: 'cardigan'. Length of loan: 'forever, or until it wears out'. Stamped REFUSED.
 
-**Camera and Keycard Logs**
+**Surveillance**
 
 - **[E04] Museum door log** · 21:08  
   21:01 Staff key 3 IN (planetarium, with tour)  
@@ -178,35 +191,44 @@ The World's Second-Largest Button, four feet across and the pride of the Millbro
   At 21:12 Vera is on her stool in the cafe on CAM 02 and hugging the pedestal on CAM 01. The one on the stool is a giant cone of wool wearing her glasses. Her students say it was a very quiet lesson.
 - **[E32] Route card: the terrace ramp** · 21:18 · *hidden until unlocked by D16#2*  
   Band 22 opened the terrace door at 21:18. The camera shows one round table going out for some air. It didn't come back in. A van left bay 9 four minutes later, driving very carefully.
+- **[E39] Still: the terrace ramp** · 21:20 · *hidden until unlocked by J4*  
+  A frame from the terrace ramp at 21:20. Vera Plum is pushing a round table towards the car park. The table has four holes in it.
+- **[E40] GPS: the hired van** · *hidden until unlocked by J5*  
+  V. Plum's hired van left the museum at 21:22 and drove home at six miles an hour. Four speed bumps, and it stopped before every one.
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D8] Cross-reference two logs** (crossref, Camera and Keycard Logs)  
+- **[D8] Cross-reference two logs** (crossref, Surveillance)  
   _Pick a pair of entries. If they line up, the station prints a MATCH card for the board._  
   - Band 14 magnets 21:12 + staff key 3 OUT 21:40 (locks 15s): "No match. Just two people having separate evenings."  
   - Band 22 OUT 21:16 + cafe order screen 21:17 ✔ → E19: "MATCH! Printing a timeline card."  
   - Tour IN 21:01 + tour OUT 21:40: "They line up: one tour, thirty guests, one very full bladder."  
-- **[D9] Follow the money: the wool (hop 1)** (money, Bank and Purchase Records)  
-  _Four hundred balls of wool. Somebody is paying for that. Follow it._  
-  - The museum's cleaning budget (locks 15s): "They buy polish. So much polish."  
-  - Zipper Museum petty cash: "One fridge magnet fund. Curious."  
-  - Plum Knitwear business account ✔ → next hop: "Every penny went on wool. Keep going."  
-- **[D10] Follow the money: Plum Knitwear (hop 2)** (money, Bank and Purchase Records) · opens after D9 is solved  
-  _The account is empty except for three pending items._  
-  - Refund on a smaller button (locks 10s): "Refused. 'Not big enough.'"  
-  - World Record Office entry fee ✔ → E20: "An entry form, with one box underlined very hard."  
-  - Tea, 40 boxes: "It has been a long winter."  
-- **[D11] Phone trace: numbers from the logs** (phone, Phone and Email Logs)  
+- **[D11] Phone trace: numbers from the logs** (phone, Comms)  
   _Dial a number. You can call each one._  
   - World Record Office: ""Rule 4? It must do up. We had an incident with a poncho.""  
   - The Zipper Museum: ""You've reached the Zipper Museum. We are open. Please come. Please.""  
   - Millbrook Button Museum: ""If you have found a button, please describe it. If it is four feet wide, please hold.""  
-- **[D16] Getaway route: the three ways out** (getaway, Camera and Keycard Logs) · opens when Field Investigator pins E12  
+- **[D16] Getaway route: the three ways out** (getaway, Surveillance) · opens when Field Investigator pins E12  
   _Which way did the button leave? Ask Field which way the wheel tracks go._  
   Decided by: E12 "leads toward the cafe" (Field Investigator)  
   - Front doors (locks 15s) [Band 14 out, 21:31 · Man hugging a paper bag]: "Harold and his magnets. He asked us not to look in the bag."  
   - Cafe terrace ✔ → E32 [Band 22 out, 21:18 · A round table, on its own]: "Card, camera and wheel tracks agree. Route card filed."  
   - Roof skylight (locks 15s) [No card since May · Scouts. Marshmallows.]: "Shut since May. Ask the spider."  
+
+- **[J3] Who's paying for all that wool?** (finance, Records) → E20 (World record entry form)  
+  - 400 balls of wool. Which account? Museum cleaning ("They buy polish. So much polish.") / Zipper Museum ("A fridge magnet fund. Curious.") / **Plum Knitwear** ✔ ("Every penny went on wool. Look inside.")  
+  - Three things are pending. Which is odd? Smaller button ("Refused. 'Not big enough.'") / **World record entry** ✔ ("'Button: arranged.' Underlined very hard.") / Tea, 40 boxes ("It has been a long winter.")  
+  - Who owns Plum Knitwear? **Vera Plum** ✔ ("Owner. Also wool buyer, and wool.") / Harold Finch ("He's never knitted. He's proud of it.") / Pearl Ostrander ("She owns a torch.")  
+
+- **[J4] Who took the ramp?** (cctv, Surveillance) → E39 (Still: the terrace ramp)  
+  - Where do we look? **Museum car park** ✔ ("That's the one.") / Planetarium ("It's dark. It's meant to be.") / Bus stop ("A pensioner. No button.")  
+  - Which camera? Ticket desk ("A very long queue.") / Recycling bins ("Three hundred paper cups.") / **Terrace ramp** ✔ ("That's the one.")  
+  - Tape 21:12-21:28, Terrace ramp: capture between 21:19 and 21:22  
+  - Who is it? Harold Finch ("No. Look at the clothes.") / **Vera Plum** ✔ ("That's them. Print it.") / Pearl Ostrander ("No. Look at the clothes.")  
+
+- **[J5] Where did the van go?** (search, Surveillance) → E40 (GPS: the hired van)  
+  - Which tracker? Finch's scooter ("Zip Street, all evening.") / **Hired van** ✔ ("It left early. Slowly.") / Scouts' minibus ("It smells of marshmallows.")  
+  - Which part is odd? **21:22, six miles an hour** ✔ ("That's a very careful driver.") / 21:50, wool shop ("It was closed. She waited a bit.") / 22:10, parked at home ("Lights on all night. Knitting.")  
 
 
 ## Field Investigator (private)
@@ -263,7 +285,7 @@ The World's Second-Largest Button, four feet across and the pride of the Millbro
   - Which coat is Mr. Finch's? (locks 20s): "The one with the zips. All zips. No coat."  
   - Was anyone else on the roof? ✔ → E30: "Only the scouts. With their tents. And their... oh."  
   - Is this my coat? (locks 20s): "No."  
-- **[D18] Re-interview: Colin, about the trolley** (reinterview, Witness Statements) · opens when Forensic Analyst pins E09  
+- **[D18] Re-interview: Colin, about the trolley** (reinterview, Witness Statements) · opens when Forensics Specialist pins E09  
   _Colin counts trolleys to relax._  
   - Who folds the napkins? (locks 20s): "Me. They're swans. They're meant to be swans."  
   - What's good here? (locks 20s): "The door. Sorry. Long night."  
@@ -310,7 +332,7 @@ Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on
 - CAM 01 Hall of Buttons (hall): blazer, enormous torch 20:55-21:00; needles in her bun, glasses 21:08-21:16; waiter with soup 21:22-21:35  
 - CAM 02 Museum cafe (room): needles in her bun, glasses 20:55-21:35; waiter with soup 20:55-21:14  
 - CAM 03 Gift shop (stalls): jumpsuit, eleven zips 21:05-21:28  
-- Evidence locker: code **468**, printed on E09 (Cafe trolley from the terrace, Forensic Analyst) · unlocks → E27 (Locker: ship supplier's receipt)
+- Evidence locker: code **468**, printed on E09 (Cafe trolley from the terrace, Forensics Specialist) · unlocks → E27 (Locker: ship supplier's receipt)
 
 ## Records Archive (any role cranks open an aisle, picks a shelf, then a box; wrong box locks 3 s, 1 in 3 wrong boxes is a misfiled gag)
 
@@ -336,6 +358,7 @@ Vera Plum's World's Largest Cardigan had to have a working button by 10 a.m., an
 | E02 ↔ E04 | lie | Vera says she never left her stool; band 22 went into the Hall of Buttons at 21:08. |
 | E01 ↔ E05 | red_herring | Harold says he left at eight; the till camera shows him buying button souvenirs at 21:12. Embarrassing, not criminal. |
 | E12 ↔ E10 | linked_fact | The skylight hasn't been opened in months and the wool is on the pedestal: rules out the ropes. |
+| E02 ↔ E39 | lie | Vera says she never left her stool. At 21:20 she's outside with a very round table. |
 
 **Same Event, Two Views (host only; strung together they flag ?!)**
 
@@ -356,22 +379,22 @@ Vera Plum's World's Largest Cardigan had to have a working button by 10 a.m., an
 **Key links (score bonus)**
 
 - **WHO:** E02 (Statement: Vera Plum, Lead Investigator) —contradicts→ E04 (Museum door log, Intelligence Analyst)
-- **HOW:** E12 (Scene photo: Hall of Buttons, Field Investigator) —supports→ E09 (Cafe trolley from the terrace, Forensic Analyst)
+- **HOW:** E12 (Scene photo: Hall of Buttons, Field Investigator) —supports→ E09 (Cafe trolley from the terrace, Forensics Specialist)
 - **WHY:** E07 (Email: World Record Office to V. Plum, Intelligence Analyst) —linked→ E02 (Statement: Vera Plum, Lead Investigator)
 
 **Designed handoffs (information that only makes sense when two roles talk)**
 
 - Intelligence Analyst → Lead Investigator: Band 22 in the door log only means something once Lead says band 22 is Vera.
-- Field Investigator → Forensic Analyst: The round table and the wheel tracks point Forensic at the cafe trolley.
+- Field Investigator → Forensics Specialist: The round table and the wheel tracks point Forensic at the cafe trolley.
 - Lead Investigator → Intelligence Analyst: Pearl's statement names the Archive box; the refused loan lands with Intel.
 - Field Investigator → Intelligence Analyst: The wheel tracks decide which exit in the getaway route is the right one.
-- Forensic Analyst → Intelligence Analyst: The locker code is on the trolley's tag.
+- Forensics Specialist → Intelligence Analyst: The locker code is on the trolley's tag.
 
 **Evidence chains** (pinning the first item opens the task; the other department sees only the kind of task until then)
 
 - Field Investigator pins E12 (Scene photo: Hall of Buttons) → Intelligence Analyst gets D16 (Getaway route: the three ways out) → E32 · reconstruct, waiting card: "The way out"
-- Lead Investigator pins E02 (Statement: Vera Plum) → Forensic Analyst gets D17 (Lab test: the workshop stool) → E33 · alibi, waiting card: "A second sample to test"
-- Forensic Analyst pins E09 (Cafe trolley from the terrace) → Field Investigator gets D18 (Re-interview: Colin, about the trolley) → E34 · reconstruct, waiting card: "One more witness question"
+- Lead Investigator pins E02 (Statement: Vera Plum) → Forensics Specialist gets D17 (Lab test: the workshop stool) → E33 · alibi, waiting card: "A second sample to test"
+- Forensics Specialist pins E09 (Cafe trolley from the terrace) → Field Investigator gets D18 (Re-interview: Colin, about the trolley) → E34 · reconstruct, waiting card: "One more witness question"
 - Intelligence Analyst pins E07 (Email: World Record Office to V. Plum) → Lead Investigator gets D19 (Interview: Vera Plum, about the judging) → E35 · motive, waiting card: "One more question for a suspect"
 
 **Every replay is dealt again** (P20-03): locker code, Archive box, CCTV decoys, suspect order and minigame options, plus:

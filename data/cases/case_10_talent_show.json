@@ -41,7 +41,7 @@
     { "id": "E05", "role": "intel", "tool": "access_logs", "kind": "log", "title": "Deck 9 hot tub camera", "pin": {"piece": "slip", "big": "DUKE IN THE BUBBLES", "fact": "21:34 to 22:00"}, "body": "21:34 a man in a navy tuxedo jacket and swimming trunks gets into the hot tub. He sings to a rubber duck. 22:00 he gets out, looks at the clock and runs.", "timestamp": "21:34" },
     { "id": "E06", "role": "intel", "tool": "comms_logs", "kind": "email", "title": "Texts: Monty and Gloria", "pin": {"piece": "slip", "big": "212? NO. 12.", "fact": "Monty counted the votes"}, "body": "Monty 21:02: 'I found the vote box. Duke got 12. You read out 212.' Gloria: 'Lovely to hear from you darling.' Monty: 'I'm telling the Captain after the interval.' Gloria: a smiley with no eyes.", "timestamp": "21:02" },
     { "id": "E07", "role": "intel", "tool": "comms_logs", "kind": "log", "title": "Ship's hospital call log", "pin": {"piece": "slip", "big": "TROMBONE EMERGENCY", "fact": "doctor in, 21:40-21:58"}, "body": "21:38 call from cabin 412: 'trombone, stuck'. 21:40 Dr. Holm answers and starts. She stays on the line with the bridge until 21:58. Cause: 'a bet'. Result: 'a loud pop'.", "timestamp": "21:40" },
-    { "id": "E08", "role": "intel", "tool": "money_records", "kind": "record", "title": "The Princess Barbara side bets", "pin": {"piece": "news", "big": "$18,000 ON DUKE", "fact": "kept by 'G.V.'"}, "body": "A little gold book: bets on the talent show, $18,000 tonight, all paid if Duke wins. Banker: 'G.V.' A note on the last page: 'Last year's trouble: Records Archive, WITNESS STATEMENTS, 19 Sep, box W-26.'", "leads_from": [{"dig": "D9", "text": "find out who keeps the bank"}] },
+    { "id": "E08", "role": "intel", "tool": "money_records", "kind": "record", "title": "The Princess Barbara side bets", "pin": {"piece": "news", "big": "$18,000 ON DUKE", "fact": "kept by 'G.V.'"}, "body": "A little gold book: bets on the talent show, $18,000 tonight, all paid if Duke wins. Banker: 'G.V.' A note on the last page: 'Last year's trouble: Records Archive, WITNESS STATEMENTS, 19 Sep, box W-26.'", "leads_from": [{"job": "J3", "text": "find out who keeps the bank"}] },
     { "id": "E09", "role": "forensic", "tool": "print_compare", "kind": "print", "model": "PROP_EvPrintCard", "title": "Prints on the fly loft cleat", "pin": {"piece": "print", "big": "ONE HAND, GOLD DUST", "fact": "on the empty hook"}, "matches": "S1", "body": "A cleat is the hook a stage rope ties to. Number 4 has one fresh handprint, with gold glitter in it. Compare against the 3 suspect print cards.", "leads_from": [{"dig": "D5", "text": "dust the gold scissors"}] },
     { "id": "E10", "role": "forensic", "tool": "evidence_exam", "kind": "photo", "title": "Sandbag 4 and its rope end", "pin": {"piece": "bag", "big": "CUT, NOT FRAYED", "fact": "one clean slice", "prop": "PROP_Toolbag"}, "body": "The rope end is flat and neat. Ropes that break look like a mop. This one looks like cheese. The bag is stencilled 'STAGE PROPERTY. Lost and found: CCTV evidence locker, code 853.'", "leads_from": [{"dig": "D6", "text": "look closer at the bag"}] },
     { "id": "E11", "role": "forensic", "tool": "lab_request", "kind": "lab", "model": "PROP_EvSample", "title": "Lab: Monty's throat spray", "pin": {"piece": "bag", "big": "HONEY AND LEMON", "fact": "no poison at all", "prop": "PROP_EvSample"}, "delay_s": 45, "body": "Honey, lemon and a little gin. Not poison. The dummy has his own bottle. It's just gin." },
@@ -70,12 +70,17 @@
     { "id": "E34", "role": "intel", "tool": "access_logs", "kind": "match", "title": "MATCH: the host's microphone", "pin": {"piece": "slip", "big": "NOT ONE 'DARLING'", "fact": "silent 21:38 to 21:49"}, "hidden": true, "body": "Host microphone, any normal interval: one 'darling' every forty seconds.\nTonight: none at all from 21:38 to 21:49.\nMaster card 01 went up to the fly loft at 21:39.", "timestamp": "21:38" },
     { "id": "E35", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness follow-up: Barnaby, about the rope", "pin": {"piece": "quote", "big": "SCISSORS WERE GONE", "fact": "gone at 21:40, then back"}, "hidden": true, "body": "The big ribbon scissors hang on a hook by the curtain. I went to borrow them at twenty to ten and the hook was empty. Ten minutes later they were back. With fluff on.", "timestamp": "21:40" },
     { "id": "E36", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Gloria Vane, about Monty's texts", "pin": {"piece": "quote", "big": "WHAT VOTE BOX?", "fact": "'not in a cupboard, no'"}, "hidden": true, "body": "Monty counted everything. Sheep. Stairs. There is no vote box, darling, and if there were, it certainly wouldn't be in a cupboard behind the curtain with a mop." },
-    { "id": "E37", "role": "forensic", "tool": "lab_request", "kind": "record", "inconclusive": true, "title": "Smudged lift: the gold scissors", "pin": {"piece": "print", "big": "INCONCLUSIVE", "fact": "it's mostly prawn"}, "hidden": true, "body": "A thumb, probably, under quite a lot of Tuesday's prawn cocktail. The lab can't tell whose. The lab can tell you it needed lemon." }
+    { "id": "E37", "role": "forensic", "tool": "lab_request", "kind": "record", "inconclusive": true, "title": "Smudged lift: the gold scissors", "pin": {"piece": "print", "big": "INCONCLUSIVE", "fact": "it's mostly prawn"}, "hidden": true, "body": "A thumb, probably, under quite a lot of Tuesday's prawn cocktail. The lab can't tell whose. The lab can tell you it needed lemon." },
+    { "id": "E38", "role": "forensic", "tool": "print_compare", "kind": "print", "model": "PROP_EvMug", "title": "Print on the throat-tea mug", "pin": { "piece": "print", "big": "THROAT TEA", "fact": "by the hot tub" }, "hidden": true, "body": "A mug of throat tea from the edge of the hot tub. The tea is lukewarm and so is the tub. Whoever drank it was on deck 9 for the whole interval.", "matches": "S2", "confidence": 92 },
+    { "id": "E39", "role": "forensic", "tool": "lab_request", "kind": "record", "model": "PROP_EvSample", "title": "Lab: marks on the rope", "pin": { "piece": "bag", "big": "RIBBON SCISSORS", "fact": "cut rope 4", "prop": "PROP_EvSample" }, "hidden": true, "body": "Rope 4 was cut by the big gold ribbon scissors. The nick in the blade shows up in the rope. They hang on a hook by the curtain, right next to the host." },
+    { "id": "E40", "role": "intel", "tool": "access_logs", "kind": "photo", "title": "Still: the prop table", "pin": { "piece": "photo", "big": "GLORIA, 21:50", "fact": "hanging up the scissors", "prop": "PROP_CRTMonitor" }, "hidden": true, "body": "A frame from the prop table at 21:50. Gloria Vane is hanging a big pair of gold scissors back on their hook. She's smiling at the camera. She's always smiling at the camera.", "timestamp": "21:50" },
+    { "id": "E41", "role": "intel", "tool": "comms_logs", "kind": "log", "type": "phone", "title": "Call: Gloria to the raffle desk", "pin": { "piece": "slip", "big": "\"THE CARDBOARD ONE\"", "fact": "Gloria, 21:28" }, "hidden": true, "body": "21:28, Gloria Vane to the raffle desk: 'Darling, bring the cardboard me to the curtain. I need to be in two places. It's a showbiz thing. No, don't tell anybody. Kisses.'" }
   ],
   "contradictions": [
     { "a": "E01", "b": "E04", "kind": "lie", "note": "Gloria says she never left the curtain; her master card was in the fly loft from 21:39 to 21:48." },
     { "a": "E02", "b": "E05", "kind": "red_herring", "note": "Duke says he was in his cabin; he was in the hot tub in half a tuxedo. Embarrassing, not criminal." },
-    { "a": "E10", "b": "E12", "kind": "linked_fact", "note": "Barnaby tied sandbag 4 tight at 21:30; the rope end is cut clean. Somebody cut it after that." }
+    { "a": "E10", "b": "E12", "kind": "linked_fact", "note": "Barnaby tied sandbag 4 tight at 21:30; the rope end is cut clean. Somebody cut it after that." },
+    { "a": "E01", "b": "E40", "kind": "lie", "note": "Gloria says she was at the curtain for the whole interval. At 21:50 she's putting the scissors back." }
   ],
   "key_links": [
     { "a": "E01", "b": "E04", "type": "contradicts", "answers": "who" },
@@ -143,18 +148,6 @@
         { "label": "Hot tub 21:34 + card 01 IN 21:39", "reply": "No match. The tub is on the roof and Duke stays in it.", "retry_s": 15 },
         { "label": "Card 01 IN 21:39 + thud on the sound desk 21:45", "reply": "MATCH! Printing a timeline card.", "unlocks": "E20", "print": true }
       ] },
-    { "id": "D9", "role": "intel", "tool": "money_records", "action": "money", "title": "Follow the money: $18,000 (hop 1)", "prompt": "That's a lot of money for a talent show. Follow it.",
-      "options": [
-        { "label": "The bank of 'G.V.'", "reply": "It leads to a cupboard behind the curtain. Keep going.", "next": true },
-        { "label": "Duke's slipper fund", "reply": "Four dollars. And a button.", "retry_s": 15 },
-        { "label": "The ham", "reply": "The ham is paid for. It's a good ham." }
-      ] },
-    { "id": "D10", "role": "intel", "tool": "money_records", "action": "money", "requires": "D9", "title": "Follow the money: the bank of 'G.V.' (hop 2)", "prompt": "The bank is a biscuit tin with three layers.",
-      "options": [
-        { "label": "Top layer", "reply": "Shortbread.", "retry_s": 10 },
-        { "label": "Middle layer", "reply": "Envelopes. With names on. And tonight's date.", "unlocks": "E21" },
-        { "label": "Bottom layer", "reply": "More shortbread. Older." }
-      ] },
     { "id": "D11", "role": "intel", "tool": "comms_logs", "action": "phone", "repeat": true, "title": "Phone trace: numbers from the logs", "prompt": "Dial a number. You can call each one.",
       "options": [
         { "label": "Cabin 412", "reply": "\"I'm fine. The trombone's fine. Dr. Holm was marvellous. Please don't call again.\"" },
@@ -215,6 +208,75 @@
         { "label": "Compare it with the ham", "reply": "The ham isn't a suspect. It's a prize.", "retry_s": 20 },
         { "label": "Lift the prawn off", "reply": "Off it came. A clean print is on its way.", "unlocks": "E17", "delay_s": 30 }
       ] }
+  ],
+  "jobs": [
+    { "id": "J1", "kind": "exam", "role": "forensic", "tool": "evidence_exam", "model": "PROP_EvMug", "title": "Hot tub mug: \"Protect the Voice\"", "unlocks": "E38", "steps": [
+      { "type": "uv", "prompt": "Turn the mug. Shine the lamp. Click the print.", "answer": 1, "options": [
+        { "label": "Smear A", "at": [-0.086, 0.07, 0.0], "reply": "Honey and lemon." },
+        { "label": "Fingerprint", "at": [-0.028, 0.085, -0.058], "reply": "Ridges! That's a fingerprint." },
+        { "label": "Smear B", "at": [-0.028, 0.045, 0.058], "reply": "Hot tub water. Lukewarm." }
+      ] },
+      { "type": "photo", "prompt": "Put the print in the middle, then click." },
+      { "type": "compare", "test": "print", "prompt": "Whose print is it?", "answer": 1, "options": [
+        { "label": "Gloria Vane", "look": [0, 0, 1, 0], "reply": "Look at the middle. It turns the wrong way.", "who": "S1" },
+        { "label": "Duke Fontaine", "look": [1, -12, 0, 0], "reply": "Ridge for ridge. It's a match.", "who": "S2" },
+        { "label": "Dr. Ingrid Holm", "look": [2, 10, 1, 0], "reply": "Not even close. Different hand.", "who": "S3" }
+      ] }
+    ] },
+    { "id": "J2", "kind": "compare", "role": "forensic", "tool": "lab_request", "title": "Marks on the cut rope", "unlocks": "E39", "steps": [
+      { "type": "compare", "test": "toolmark", "prompt": "What cut rope 4?", "answer": 2, "options": [
+        { "label": "Dr. Holm's trick saw", "look": [12, 12, 12, 12, 12], "reply": "Far too many teeth. And it's rubber." },
+        { "label": "Cheese knife", "look": [40, 40], "reply": "Smooth cut. The cheese is innocent." },
+        { "label": "Gold ribbon scissors", "look": [18, 46, 18], "reply": "Two blades, meeting in the middle." }
+      ] }
+    ] },
+    { "id": "J3", "kind": "finance", "role": "intel", "tool": "money_records", "title": "Who is the bank of 'G.V.'?", "unlocks": "E21", "steps": [
+      { "type": "pick", "head": "ACCOUNT", "prompt": "$18,000 is a lot for a talent show. Follow it.", "answer": 0, "options": [
+        { "label": "The bank of 'G.V.'", "sub": "$18,000", "reply": "It leads to a cupboard. Look inside." },
+        { "label": "Duke's slipper fund", "sub": "$4", "reply": "And a button." },
+        { "label": "The ham", "sub": "- $30", "reply": "It's paid for. It's a good ham." }
+      ] },
+      { "type": "pick", "head": "TRANSACTION", "prompt": "The bank is a biscuit tin. Which layer?", "answer": 1, "options": [
+        { "label": "Top layer", "sub": "12", "reply": "Shortbread." },
+        { "label": "Middle layer", "sub": "cash", "reply": "Envelopes, with names on." },
+        { "label": "Bottom layer", "sub": "9", "reply": "More shortbread. Older." }
+      ] },
+      { "type": "pick", "head": "OWNER", "prompt": "Who is 'G.V.'?", "answer": 1, "options": [
+        { "label": "Grand Voyages Ltd", "icon": "mugshot", "reply": "They own the ship, not the biscuits." },
+        { "label": "Gloria Vane", "icon": "mugshot", "reply": "Same gold pen on every envelope." },
+        { "label": "Gravy", "icon": "mugshot", "reply": "That's a sauce." }
+      ] }
+    ] },
+    { "id": "J4", "kind": "cctv", "role": "intel", "tool": "access_logs", "title": "Who put the scissors back?", "unlocks": "E40", "steps": [
+      { "type": "pick", "head": "BUILDING", "prompt": "Where do we look?", "answer": 1, "options": [
+        { "label": "Ship's hospital", "icon": "map", "reply": "A loud pop. Then applause." },
+        { "label": "Barnacle Theatre", "icon": "map", "reply": "That's the one." },
+        { "label": "Hot tub", "icon": "map", "reply": "A duck." }
+      ] },
+      { "type": "pick", "head": "CAMERA", "prompt": "Which camera?", "answer": 2, "options": [
+        { "label": "Front row", "icon": "photo", "reply": "Clapping. Lots of clapping." },
+        { "label": "Trapdoor", "icon": "photo", "reply": "It has a piano on it." },
+        { "label": "Prop table", "icon": "photo", "reply": "That's the one." }
+      ] },
+      { "type": "still", "head": "TAPE", "prompt": "Scrub the tape. Capture somebody.", "window": ["21:42", "21:58"], "moment": ["21:49", "21:52"], "miss": "A hook. It's empty.", "feed": { "cam": "CAM 07", "place": "Prop table", "scene": "stage", "tracks": [{ "who": "S1", "from": "21:49", "to": "21:52", "path": [[0.85, 0.7], [0.5, 0.6]] }, { "who": "X1", "from": "21:54", "to": "21:57", "path": [[0.1, 0.8], [0.4, 0.8]] }] } },
+      { "type": "who", "head": "NAME", "prompt": "Who is it?", "answer": 0, "options": [
+        { "label": "Gloria Vane", "icon": "mugshot", "reply": "That's them. Print it." },
+        { "label": "Duke Fontaine", "icon": "mugshot", "reply": "No. Look at the clothes." },
+        { "label": "Dr. Ingrid Holm", "icon": "mugshot", "reply": "No. Look at the clothes." }
+      ] }
+    ] },
+    { "id": "J5", "kind": "search", "role": "intel", "tool": "comms_logs", "title": "Who moved cardboard Gloria?", "unlocks": "E41", "steps": [
+      { "type": "pick", "head": "PHONE", "prompt": "Whose calls?", "answer": 1, "options": [
+        { "label": "Dr. Holm", "icon": "log", "reply": "One call. Twenty minutes. A trombone." },
+        { "label": "Gloria Vane", "icon": "log", "reply": "Three calls before the interval." },
+        { "label": "Duke Fontaine", "icon": "log", "reply": "He called his own voicemail and sang." }
+      ] },
+      { "type": "pick", "head": "CALL", "prompt": "Which call is odd?", "answer": 2, "options": [
+        { "label": "21:05, the kitchen", "icon": "log", "reply": "'Where's my ham?'" },
+        { "label": "21:15, the Captain", "icon": "log", "reply": "She hung up." },
+        { "label": "21:28, the raffle desk", "icon": "log", "reply": "'Bring me the cardboard one.'" }
+      ] }
+    ] }
   ],
   "chains": [
     { "id": "C1", "kind": "reconstruct", "from": {"role": "field", "item": "E12"}, "to": {"role": "forensic", "dig": "D16"}, "ask": "The time of death", "result": "E33" },
