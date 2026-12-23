@@ -596,7 +596,7 @@
       "action": "lift",
       "model": "PROP_EvPrintCard",
       "title": "Lift the print: the freezer lid",
-      "prompt": "Breathe on it, then pick the best of three lifts.",
+      "prompt": "Brush it clean. Tell the Lead what you see.",
       "options": [
         {"label": "Lift 1: a patch of frost", "reply": "It might be a print. It has a pea in it.", "inconclusive": "E37"},
         {"label": "Lift 2: a fish finger", "reply": "It's a finger. It's not the kind we need."},
@@ -635,8 +635,8 @@
       "role": "intel",
       "tool": "access_logs",
       "action": "crossref",
-      "title": "Cross-reference two logs",
-      "prompt": "Pick a pair of entries. If they line up, the station prints a MATCH card.",
+      "title": "Find the fake: lost property",
+      "prompt": "One thing on the tray isn't real.",
       "options": [
         {"label": "Rotherham call 16:30 + the scream 17:10", "reply": "He'd hung up long before that. It lines up with a sulk."},
         {"label": "Pass 06 cold store 16:12 + stock sheet", "reply": "MATCH! Printing a timeline card.", "unlocks": "E20", "print": true},
@@ -696,8 +696,8 @@
       "role": "intel",
       "tool": "access_logs",
       "action": "crossref",
-      "title": "Trace it: the angry email",
-      "prompt": "'Chef Bruno' wrote at 11:06. Line it up with another log.",
+      "title": "Find the fake: the angry email",
+      "prompt": "One thing on the tray isn't real.",
       "options": [
         {"label": "Bruno's phone, 11:06", "reply": "No match. It's a banana. He's been talking to a banana.", "retry_s": 15},
         {"label": "11:06 email + live TV times", "reply": "They line up, and he was on air! Printing a card.", "unlocks": "E34", "print": true},
@@ -744,6 +744,21 @@
         {"label": "Eat the pea", "reply": "That was evidence. It was labelled.", "retry_s": 20}
       ],
       "after_inconclusive": "D5"
+    },
+    {
+      "id": "D21",
+      "role": "field",
+      "tool": "witness_statements",
+      "action": "faces",
+      "title": "Follow the details: who saw it?",
+      "prompt": "Somebody saw it happen. Find their face.",
+      "options": [
+        {
+          "label": "The face that fits",
+          "reply": "It's Pam! You can ring them now.",
+          "next": true
+        }
+      ]
     }
   ],
   "jobs": [
@@ -938,6 +953,7 @@
     },
     {
       "id": "J6",
+      "after": "D21",
       "kind": "witness",
       "role": "field",
       "tool": "witness_statements",

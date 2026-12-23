@@ -10,7 +10,7 @@ TN = {"suspect_files":"Suspect Files","print_compare":"Print Compare","evidence_
 # P3B: which minigame actions each tool offers
 ACTIONS = {"suspect_files":["interview","warrant"],"print_compare":["lift"],"evidence_exam":["hotspot","death_window"],"lab_request":["labtest"],
            "comms_logs":["phone","crossref","leak"],"money_records":["crossref"],"access_logs":["crossref","getaway"],
-           "witness_statements":["reinterview"],"scene_photos":[],"location_map":["travel","trail"]}
+           "witness_statements":["reinterview","faces"],"scene_photos":[],"location_map":["travel","trail"]}
 ROOMS = {"interrogation", "forensics", "cctv", "archive"}  # P9-07, must match Office.SIDE_ROOMS
 # P25, P26: the longer jobs (must match src/case/casework.gd and src/ui/pattern_view.gd). kind -> role, the steps it takes
 JOBS = {"exam": ("forensic", ["uv", "photo", "compare"]), "compare": ("forensic", ["compare"]), "finance": ("intel", ["pick", "pick", "pick"]),
@@ -159,6 +159,7 @@ def check_nobody_knows(c, cid):
     ways["who"] += [(u["item"], u["by"]) for u in c.get("reliability", {}).get("untrue", []) if who in by.get(u["item"], {}).get("about", [])]
     ways["who"] += [(p["a"], p["b"]) for p in c["contradictions"] if p["kind"] == "lie" and any(who in by[x].get("about", []) for x in (p["a"], p["b"]) if x in by)]
     for n, slots in PARTY_SLOTS.items():
+        if n == 2: continue  # P33-01: one player has all the evidence. What they lack is the Lead's manual
         for slot in slots:
             mine = {i for i, e in by.items() if e["role"] in slot}
             if all(any(set(w) <= mine for w in ways[q]) for q in ways): errs.append(f"{cid}: at {n} players, the {'+'.join(slot)} player can settle who, how and why alone")
@@ -180,7 +181,7 @@ def archive_shelf(date):  # "14 Oct" -> 0 (Jan-Apr, bottom), 1 (May-Aug, middle)
     return MONTHS.index(parts[1]) // 4
 # P14-05: who holds which roles at each party size (must match Roles.slots_for in src/case/roles.gd)
 PIECES = ["quote", "bag", "print", "photo", "news", "slip", "map"]
-PARTY_SLOTS = {2: [("lead", "field"), ("forensic", "intel")], 3: [("lead", "field"), ("forensic",), ("intel",)], 4: [("lead",), ("forensic",), ("intel",), ("field",)]}
+PARTY_SLOTS = {2: [("lead",), ("forensic", "intel", "field")], 3: [("lead",), ("forensic", "intel"), ("field",)], 4: [("lead",), ("forensic",), ("intel",), ("field",)]}
 # P20-01: what a case of each category must hold (at least): evidence per tool, and its signature minigame.
 # The last four are designed in docs/08_Later_Categories.md; their minigames don't exist yet, so no case can use them.
 CATEGORY_MIX = {
@@ -272,8 +273,8 @@ for f, base, c, cid in dealt_cases():
             if p[k] not in ids: errs.append(f"{cid}: link refs missing {p[k]}")
     if len(c["key_links"])!=3: errs.append(f"{cid}: need 3 key links")
     # P14-05: role balance. Each key link answers one of Who / How / Why (all three covered). Every player slot at
-    # 2, 3 and 4 players holds a key-link item; at 2 players every key link crosses both players (so each of them
-    # holds an item on the Who, How and Why links); no single role holds more than 40% of the key-link items.
+    # 2, 3 and 4 players holds a key-link item; at 3 and 4 players every key link crosses two players (P33-01: at 2
+    # the Lead has the manual and the other player has everything else); no single role holds more than 40% of the key-link items.
     if sorted(k.get("answers", "") for k in c["key_links"]) != ["how", "who", "why"]:
         errs.append(f"{cid}: key links must answer who, how and why once each (key_links[].answers)")
     key_items = {k[x] for k in c["key_links"] for x in ("a", "b") if k[x] in ids}
@@ -285,7 +286,7 @@ for f, base, c, cid in dealt_cases():
             if not any(r in slot for r in key_roles): errs.append(f"{cid}: at {n} players, the {'+'.join(slot)} player holds no key-link item")
     for k in c["key_links"]:
         ra, rb = ev_role(c, k["a"]), ev_role(c, k["b"])
-        if any(ra in slot and rb in slot for slot in PARTY_SLOTS[2]): errs.append(f"{cid}: key link {k['a']}-{k['b']} ({k.get('answers')}) sits with one player at 2 players")
+        if ra == rb or {ra, rb} == {"forensic", "intel"}: errs.append(f"{cid}: key link {k['a']}-{k['b']} ({k.get('answers')}) sits with one player at 3 players")
     # P9-07: side rooms a case opens (doors stay locked otherwise during the case)
     rooms = c.get("rooms", [])
     if not isinstance(rooms, list) or any(r not in ROOMS for r in rooms) or len(set(rooms)) != len(rooms):
@@ -303,7 +304,7 @@ for f, base, c, cid in dealt_cases():
         gid = g["id"]
         if g["role"] not in TOOLS or g["tool"] not in TOOLS[g["role"]]: errs.append(f"{cid}: {gid} tool {g['tool']} not in role {g['role']}")
         if g.get("action") not in ACTIONS.get(g["tool"], []): errs.append(f"{cid}: {gid} action {g.get('action')} not allowed on {g['tool']}")
-        if not 2 <= len(g["options"]) <= 3: errs.append(f"{cid}: {gid} has {len(g['options'])} options (Rule of Three: 2-3)")
+        if not 2 <= len(g["options"]) <= 3 and g["action"] != "faces": errs.append(f"{cid}: {gid} has {len(g['options'])} options (Rule of Three: 2-3)")
         if g.get("requires") and g["requires"] not in dg: errs.append(f"{cid}: {gid} requires missing dig {g['requires']}")
         for i, o in enumerate(g["options"]):
             if not o.get("label") or not o.get("reply"): errs.append(f"{cid}: {gid} option {i} needs label + reply")
@@ -327,14 +328,17 @@ for f, base, c, cid in dealt_cases():
                 if len(after) != 1 or not want_u or not want_u <= got_u or any(d["role"] != g["role"] for d in after):
                     errs.append(f"{cid}: {gid} can end inconclusive, so exactly one {g['role']} minigame needs after_inconclusive {gid} and must unlock {sorted(want_u)} too")
                 if any(x.get("inconclusive") or x.get("next") for d in after for x in d["options"]): errs.append(f"{cid}: the test after {gid} can't be inconclusive as well")
-        # P20-02: signature minigames. The deciding fact sits with somebody else, across the 2-player split.
+        # P33-05: sixteen faces, one right one. Finding it opens whatever waits for that person.
+        if g["action"] == "faces" and (len(g["options"]) != 1 or not g["options"][0].get("next") or not any(j.get("after") == gid for j in c.get("jobs", []))):
+            errs.append(f"{cid}: {gid} needs exactly one option, with next, and a job that comes after it")
+        # P20-02: signature minigames. The deciding fact sits with somebody else, also in a team of 3.
         if g["action"] in SIGNATURES:
             if len(g["options"]) != 3 or sum(bool(o.get("unlocks")) for o in g["options"]) != 1: errs.append(f"{cid}: {gid} needs 3 options, exactly one of them right")
             if not g.get("needs"): errs.append(f"{cid}: {gid} needs a 'needs' list: which of a teammate's items hold the deciding facts")
             for nd in g.get("needs", []):
                 ne = next((e for e in c["evidence"] if e["id"] == nd.get("eid")), None)
                 if ne is None or ne.get("hidden") or not nd.get("text") or nd["text"] not in ne["body"]: errs.append(f"{cid}: {gid} needs {nd.get('eid')}, which must be a visible item whose body says '{nd.get('text')}'")
-                elif any(ne["role"] in slot and g["role"] in slot for slot in PARTY_SLOTS[2]): errs.append(f"{cid}: {gid} needs {nd['eid']}, which the same player holds in a team of 2")
+                elif any(ne["role"] in slot and g["role"] in slot for slot in PARTY_SLOTS[3]): errs.append(f"{cid}: {gid} needs {nd['eid']}, which the same player holds in a team of 3")
         if g["action"] == "trail":
             st = g.get("stops", [])
             if len(st) != 3 or any(not x.get("label") or len(x["label"]) > 16 or len(x.get("pos", [])) != 2 for x in st) or sorted(g.get("order", [])) != [0, 1, 2]:
@@ -490,7 +494,7 @@ for f, base, c, cid in dealt_cases():
         if h.get("kind") not in CHAIN_KINDS: errs.append(f"{cid}: chain {hid} kind must be one of {sorted(CHAIN_KINDS)}")
         if he is None or he["role"] != hf.get("role"): errs.append(f"{cid}: chain {hid} must start from an item its department holds"); continue
         if hg is None or hg["role"] != ht.get("role"): errs.append(f"{cid}: chain {hid} must open a minigame of the department it names"); continue
-        if any(hf["role"] in slot and ht["role"] in slot for slot in PARTY_SLOTS[2]): errs.append(f"{cid}: chain {hid} stays with one player in a team of 2")
+        if any(hf["role"] in slot and ht["role"] in slot for slot in PARTY_SLOTS[3]): errs.append(f"{cid}: chain {hid} stays with one player in a team of 3")
         if h.get("result") not in [o.get("unlocks") for o in hg["options"]]: errs.append(f"{cid}: chain {hid} result {h.get('result')} is not what {hg['id']} unlocks")
         if h.get("result") in key_items: errs.append(f"{cid}: chain {hid} result is a key-link item")
         # the waiting player reads "ask" before anything is pinned, so it can only say what kind of task it is

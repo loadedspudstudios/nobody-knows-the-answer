@@ -32,6 +32,7 @@ var _p30: P30Test
 var _p21: P21Test
 var _p31: P31Test
 var _p32: P32Test
+var _p33: P33Test
 var _p28: P28Test
 
 
@@ -88,6 +89,9 @@ func _ready() -> void:
 	_p32 = P32Test.new()
 	_p32.name = "P32"
 	add_child(_p32)
+	_p33 = P33Test.new()
+	_p33.name = "P33"
+	add_child(_p33)
 	_p28 = P28Test.new()
 	_p28.name = "P28"
 	add_child(_p28)
@@ -310,16 +314,18 @@ func _run_host_loop() -> void:
 		same = same and int(_board_hashes[peer]) == bh
 	_host_checks["board_same_on_every_peer"] = same
 	_host_checks["board_survived_concurrent_edits"] = inv.board_node().items.size() >= 3 + (Net.players.size() - 1)
-	var unlocked_ok := not inv.unlocked_ids().is_empty()
+	var unlocked_ok := not inv.unlocked_ids().is_empty() or (d.roles.size() == 2 and not Roles.LEAD in d.my_roles())  # P33: then the client leads, and only talks
 	for peer: int in inv.sent_ids:
 		for eid: String in inv.sent_ids[peer]:
 			var e: Dictionary = inv._by_id[eid]
 			unlocked_ok = unlocked_ok and e["role"] in d.roles.get(peer, []) and (not e.get("hidden", false) or eid in inv.unlocked_ids())
 	_host_checks["unlocked_evidence_only_to_role_holders"] = unlocked_ok
+	_host_checks.merge(_p33.private())
 	d._deadline_ms += 40000  # room for the Phase 5 checks (and a mid-case ghost)
 	await _host_distraction_checks(inv, d)
 	_host_checks.merge(await _p19.host_run(_phone_target()))
 	_host_checks.merge(await _p29.run())
+	_host_checks.merge(await _p33.host_run())
 	_host_checks.merge(await _p24.host_run())
 	_host_checks.merge(await _p25.host_run())
 	_host_checks.merge(await _p26.host_run())
@@ -345,6 +351,7 @@ func _run_host_loop() -> void:
 	_host_checks.merge(_p21.rules())
 	_host_checks.merge(_p31.rules())
 	_host_checks.merge(_p32.rules())
+	_host_checks.merge(_p33.rules())
 	_host_checks.merge(await _p31.gear())
 	_host_checks.merge(_p28.rules())
 	_host_checks.merge(_p21.after_case(res))
@@ -584,7 +591,7 @@ func _tell_clients_loop() -> void:
 	peers.sort()
 	_lr["got_catalog"] = d.catalog.size() == 18
 	_lr["catalog_is_public_only"] = not JSON.stringify(d.catalog).contains("solution")
-	d.request_claim.rpc_id(1, [Roles.LEAD, Roles.FORENSIC, Roles.INTEL, Roles.FIELD][lane])
+	d.request_claim.rpc_id(1, [Roles.LEAD, Roles.FORENSIC, Roles.INTEL if Net.players.size() > 3 else Roles.FIELD, Roles.FIELD][lane])  # P33: at 3, Forensics has Intelligence too
 	var voice := get_tree().current_scene.get_node("Voice") as VoiceChat
 	# Voice packets are unreliable by design (and 4 instances share one CPU here), so everyone chatters
 	# for a few seconds and each client checks that every teammate got through at least once.
@@ -905,11 +912,12 @@ func _client_digs(inv: Investigation, mine: Array) -> void:
 	## Play one minigame by trial and error (clients never know the answer): exactly one new item must arrive.
 	var target: Dictionary = {}
 	for g: Dictionary in inv.digs:
-		if g["action"] in ["lift", "hotspot", "crossref", "reinterview"]:
+		if g["action"] in ["hotspot", "reinterview"]:
 			target = g
 			break
 	if not target.is_empty():
 		_lr["minigame_unlocks_one_item"] = await _try_dig(inv, target) == 1
+	_lr.merge(await _p33.play(mine))
 	_lr.merge(await _p25.play(mine))
 	_lr.merge(await _p26.play(mine))
 	_lr.merge(_p27.keeps_quiet())
@@ -1017,6 +1025,8 @@ func _screenshot(prefix: String, args: Dictionary) -> void:
 		await _p20.shots(prefix, _snap)
 	if args.has("p21_shots"):
 		await _p21.shots(prefix, _snap)
+	if args.has("p33_shots"):
+		await _p33.shots(prefix, _snap)
 	if args.has("p32_shots"):
 		await _p32.shots(prefix, _snap)
 	if args.has("p31_shots"):
@@ -1413,7 +1423,6 @@ func _loop_shots(prefix: String) -> void:
 	await _snap(prefix + "_dig_interview.png")
 	station.call("close")
 	station.call("open", Roles.FORENSIC)
-	station.call("debug_dust", "D5")
 	station.call("_show_tool", "print_compare", "D5")
 	await _wait(0.3)
 	await _snap(prefix + "_dig_lift.png")
@@ -2321,7 +2330,7 @@ func _p16_shots(prefix: String, p: Player) -> void:
 	d.request_propose("case_01")
 	await _await_state(Session.State.INVESTIGATION, 30.0)
 	d._deadline_ms += 900000
-	d._c_clock.rpc(680.0, false, 0.0)
+	d._c_clock.rpc(680.0, false, 0.0, 1.0)
 	d._deadline_ms = Time.get_ticks_msec() + 680000
 	d.roles = {1: ["lead"], 900001: ["intel"], 900003: ["forensic", "field"]}
 	Net.away[900001] = {"name": "Bob", "color": 1, "cosmetics": {}, "pid": "x", "until_ms": Time.get_ticks_msec() + 161000, "gone": false}

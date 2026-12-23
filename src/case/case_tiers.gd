@@ -5,6 +5,7 @@ class_name CaseTiers
 ##   paper  sheets per role                  wait   how much longer a wrong pick or a lab job takes
 ##   gap    time between interruptions       mercy  whether interruptions ease off for a team that is behind
 ##   strike  "how" and/or "why": the accusation form comes with one wrong answer already crossed off
+##   mini   how hard the role mini games are: [0 easy, 1 tricky, 2 brutal; how many of them are one step harder]
 ##   rep    reputation for solving it        truth  what a lost case tells you: "all", "count" (how many of the three
 ##                                                  were right) or "none"
 ## Export note: add "data/*.json" to the export preset's non-resource include filter.

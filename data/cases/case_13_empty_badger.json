@@ -597,7 +597,7 @@
       "action": "lift",
       "model": "PROP_EvPrintCard",
       "title": "Lift the print: inside the ferret head",
-      "prompt": "It's warm in there. Dust it, then pick the best of three lifts.",
+      "prompt": "Brush it clean. Tell the Lead what you see.",
       "options": [
         {"label": "Lift 1: a small velvet paw", "reply": "That's the ferret. The actual costume. It has paws."},
         {"label": "Lift 2: a damp brown blur", "reply": "It might be a print. It might be lunch.", "inconclusive": "E37"},
@@ -636,8 +636,8 @@
       "role": "intel",
       "tool": "access_logs",
       "action": "crossref",
-      "title": "Cross-reference two logs",
-      "prompt": "Pick a pair of entries. If they line up, the station prints a MATCH card.",
+      "title": "Find the fake: lost property",
+      "prompt": "One thing on the tray isn't real.",
       "options": [
         {"label": "Helpline call 15:34 + ferret on camera 15:39", "reply": "They overlap. Same ferret, two places? The station says 'hm'."},
         {"label": "Pass 44 IN 15:36 + the tea hut hook", "reply": "MATCH! Printing a timeline card.", "unlocks": "E20", "print": true},
@@ -693,8 +693,8 @@
       "role": "intel",
       "tool": "access_logs",
       "action": "crossref",
-      "title": "Trace it: the nameless email",
-      "prompt": "'A Blade Of Grass' wrote to the chairman. Line it up with another log.",
+      "title": "Find the fake: the nameless email",
+      "prompt": "One thing on the tray isn't real.",
       "options": [
         {"label": "The grass", "reply": "No match. The grass has no email. We checked.", "retry_s": 15},
         {"label": "23:14 email + the tea hut alarm", "reply": "They line up! Printing a card.", "unlocks": "E34", "print": true},
@@ -742,6 +742,21 @@
         {"label": "Freeze it, then dust", "reply": "Lovely and crisp. A clean print is on its way.", "unlocks": "E17", "delay_s": 30}
       ],
       "after_inconclusive": "D5"
+    },
+    {
+      "id": "D21",
+      "role": "field",
+      "tool": "witness_statements",
+      "action": "faces",
+      "title": "Follow the details: who saw it?",
+      "prompt": "Somebody saw it happen. Find their face.",
+      "options": [
+        {
+          "label": "The face that fits",
+          "reply": "It's Poppy! You can ring them now.",
+          "next": true
+        }
+      ]
     }
   ],
   "jobs": [
@@ -936,6 +951,7 @@
     },
     {
       "id": "J6",
+      "after": "D21",
       "kind": "witness",
       "role": "field",
       "tool": "witness_statements",

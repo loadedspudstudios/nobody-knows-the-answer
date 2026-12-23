@@ -114,7 +114,7 @@ Barry the Badger, mascot of Mudchester Rovers, came out for the second half and 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
 - **[D5] Lift the print: inside the ferret head** (lift, Print Compare)  
-  _It's warm in there. Dust it, then pick the best of three lifts._  
+  _Brush it clean. Tell the Lead what you see._  
   - Lift 1: a small velvet paw: "That's the ferret. The actual costume. It has paws."  
   - Lift 2: a damp brown blur → inconclusive, E37: "It might be a print. It might be lunch."  
   - Lift 3: a big square thumb ✔ → E17: "Clean lift! It's in Print Compare now."  
@@ -197,8 +197,8 @@ Barry the Badger, mascot of Mudchester Rovers, came out for the second half and 
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D8] Cross-reference two logs** (crossref, Surveillance)  
-  _Pick a pair of entries. If they line up, the station prints a MATCH card._  
+- **[D8] Find the fake: lost property** (crossref, Surveillance)  
+  _One thing on the tray isn't real._  
   - Helpline call 15:34 + ferret on camera 15:39: "They overlap. Same ferret, two places? The station says 'hm'."  
   - Pass 44 IN 15:36 + the tea hut hook ✔ → E20: "MATCH! Printing a timeline card."  
   - Line machine 16:01 + pies until 15:55 (locks 15s): "No match. He was still on the gravy."  
@@ -207,8 +207,8 @@ Barry the Badger, mascot of Mudchester Rovers, came out for the second half and 
   - The Mascot Helpline: ""We don't give names. We do say 'there, there'. There, there.""  
   - The bookmaker: ""She bets on herself every year. It's the nicest thing in my book.""  
   - The garden centre: ""Healing Mix? For lawns that have been through something. One regular.""  
-- **[D17] Trace it: the nameless email** (crossref, Surveillance) · opens when Field Investigator pins E12  
-  _'A Blade Of Grass' wrote to the chairman. Line it up with another log._  
+- **[D17] Find the fake: the nameless email** (crossref, Surveillance) · opens when Field Investigator pins E12  
+  _One thing on the tray isn't real._  
   - The grass (locks 15s): "No match. The grass has no email. We checked."  
   - 23:14 email + the tea hut alarm ✔ → E34: "They line up! Printing a card."  
   - Helpline call + the email (locks 15s): "No match. Different day, different tears."  
@@ -285,6 +285,9 @@ Barry the Badger, mascot of Mudchester Rovers, came out for the second half and 
   - The away bus (locks 15s): "A packed lunch and forty shin pads. No Tim."  
   - The roller shed (locks 15s): "One roller. It's asleep too."  
   - The launderette ✔ → E33: "It's the only thing down the lane with its lights on. Trail map filed."  
+- **[D21] Follow the details: who saw it?** (faces, Witness Statements)  
+  _Somebody saw it happen. Find their face._  
+  - The face that fits ✔ → next hop: "It's Poppy! You can ring them now."  
 
 - **[J6] Interview: Poppy, aged 8** (witness, Witness Statements) → E22 (Signed statement: Poppy)  
   - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
@@ -422,7 +425,7 @@ Forty-three cartwheels a match, and Walt has filled in every hole. At half time 
 **Evidence chains** (pinning the first item opens the task; the other department sees only the kind of task until then)
 
 - Intelligence Analyst pins E04 (Gate pass log) → Field Investigator gets D16 (Last seen trail: Tim Tansy) → E33 · reconstruct, waiting card: "Follow the badger's last trip"
-- Field Investigator pins E12 (Witness: Poppy, aged 8) → Intelligence Analyst gets D17 (Trace it: the nameless email) → E34 · statement, waiting card: "Find out who sent the nameless email"
+- Field Investigator pins E12 (Witness: Poppy, aged 8) → Intelligence Analyst gets D17 (Find the fake: the nameless email) → E34 · statement, waiting card: "Find out who sent the nameless email"
 - Lead Investigator pins E02 (Statement: Fiona Fang) → Forensics Specialist gets D18 (Lab test: Len's glasses) → E35 · identify, waiting card: "A pair of glasses to test"
 - Forensics Specialist pins E10 (The empty badger) → Lead Investigator gets D19 (Quick word: Fiona Fang, about the fur) → E36 · identify, waiting card: "Ask a suspect about some old fur"
 

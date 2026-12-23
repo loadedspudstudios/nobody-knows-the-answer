@@ -109,6 +109,7 @@ func _state() -> Dictionary:
 	var d := _node("Director") as Director
 	var board := _node("InvestigationBoard") as InvestigationBoard
 	var leads := _node("Leads") as Leads
+	var games := _node("MiniGames") as MiniGames
 	var ids := func(list: Array) -> Array:
 		var out: Array = list.map(func(x: Dictionary) -> String: return str(x["id"]))
 		out.sort()
@@ -126,6 +127,7 @@ func _state() -> Dictionary:
 		"compares": inv.compares.duplicate(true), "labs": inv.labs.keys(), "paused": d.clock_paused, "clock": d.clock_left,
 		"sheets": get_tree().get_nodes_in_group("sheets").filter(func(n: Node) -> bool: return not n.is_queued_for_deletion()).size(),
 		"file": AgentFile.of(multiplayer.get_unique_id()), "desk": _my_desk(),  # P28
+		"manual": games.manual, "strikes": [games.strikes, d.clock_rate], "games": games.games.map(func(g: Dictionary) -> Array: return [g["id"], g["try"], g["seen"], g["done"]]),  # P33
 		"wait": d.wait_note, "cases": d._cases.size() + d._current.size(), "pid_leak": JSON.stringify([Net.players, Net.away]).contains("pid"),
 	}
 
@@ -142,8 +144,10 @@ func _my_desk() -> Array:
 func _poke() -> void:
 	## Use one of your own digs and compare a print, through the real client path.
 	var inv := _node("Investigation") as Investigation
-	if not inv.digs.is_empty():
-		inv.request_dig.rpc_id(1, str(inv.digs[0]["id"]), 0)
+	for g: Dictionary in inv.digs:
+		if not MiniGames.KIND_OF.has(g["action"]):  # P33: those are answered at MiniGames
+			inv.request_dig.rpc_id(1, str(g["id"]), 0)
+			break
 	for e: Dictionary in inv.evidence:
 		if e["tool"] == "print_compare":
 			inv.request_compare.rpc_id(1, str(e["id"]), 1)
@@ -216,7 +220,7 @@ func _start_case(id: String) -> bool:
 			d.request_skip()
 		return Session.state == Session.State.INVESTIGATION, 25.0)
 	d._deadline_ms = Time.get_ticks_msec() + 300000
-	d._c_clock.rpc(300.0, false, 0.0)
+	d._c_clock.rpc(300.0, false, 0.0, 1.0)
 	return ok
 
 
@@ -236,6 +240,7 @@ func _dress_case() -> void:
 		leads.host_give_lead(_peer(pid))
 		leads.host_slip(1, (d.roles[_peer(pid)] as Array)[0], 0, "s0")
 	await _wait(1.5)
+	(_node("MiniGames") as MiniGames).host_strike("somebody dropped a tray")  # P33
 	(_node("Interrogation") as Interrogation)._c_public.rpc(1, true, 3)
 	(_node("Cctv") as Cctv)._c_public.rpc(true, false)
 	var board := inv.board_node()
@@ -252,6 +257,7 @@ func _only_their_roles(r: Dictionary, roles: Array) -> bool:
 	for eid: String in r.get("bodies", {}):
 		var b: Array = r["bodies"][eid]
 		ok = ok and b[0] in roles and not ("matches" in b[2] or "about" in b[2] or "hidden" in b[2] or "delay_s" in b[2])
+	ok = ok and (r["manual"] as Array).is_empty() != (Roles.LEAD in roles)
 	return ok and int(r["cases"]) == 0 and not r["pid_leak"] and (int(r["options"]) > 0) == (Roles.LEAD in roles)
 
 
@@ -262,7 +268,7 @@ func _same(a: Dictionary, b: Dictionary, keys: Array) -> String:
 	return ""
 
 
-const KEPT: Array = ["roles", "ghost", "evidence", "bodies", "digs", "dig_state", "leads", "slips", "options", "paper", "board", "items", "compares", "labs", "sheets", "file", "desk"]
+const KEPT: Array = ["roles", "ghost", "evidence", "bodies", "digs", "dig_state", "leads", "slips", "options", "paper", "board", "items", "compares", "labs", "sheets", "file", "desk", "manual", "strikes", "games"]
 
 
 func _reconnect() -> void:
@@ -320,17 +326,24 @@ func _reconnect() -> void:
 	await _until(func() -> bool: return Net.away.has(dave), 20.0)
 	_check("no_handover_during_the_hold", not d.host_hand_over(dave, _peer("bob")))
 	Net.away[dave]["until_ms"] = 0
-	_check("handover_after_the_hold", d.host_hand_over(dave, _peer("bob")) and not d.roles.has(dave) and Net.away.is_empty())
+	var heir := "bob" if not Roles.LEAD in (d.roles[_peer("bob")] as Array) else "carol"
+	_check("the_lead_gets_no_evidence", heir == "bob" or not d.host_hand_over(dave, _peer("bob")))
+	_check("handover_after_the_hold", d.host_hand_over(dave, _peer(heir)) and not d.roles.has(dave) and Net.away.is_empty())
 	await _wait(1.0)
 	after = await _report_of("bob")
-	_check("bob_works_both_roles", _only_their_roles(after, roles + dave_roles) and dave_roles.all(func(r: String) -> bool: return r in after["roles"]) \
-		and (after["evidence"] as Array).size() == (inv.sent_ids[_peer("bob")] as Array).size() and (after["evidence"] as Array).size() > (before["evidence"] as Array).size(), after)
+	# P33-01: the Lead never has evidence as well. Bob gives his to somebody else if he becomes the Lead.
+	var now: Array = dave_roles if Roles.LEAD in dave_roles else roles + dave_roles
+	_check("bob_takes_over", heir != "bob" or (_only_their_roles(after, now) and now.all(func(r: String) -> bool: return r in after["roles"]) and (after["roles"] as Array).size() == now.size() \
+		and (after["evidence"] as Array).size() == (inv.sent_ids[_peer("bob")] as Array).size()), after)
+	_check("nobody_leads_and_digs", d.roles.values().all(func(r: Array) -> bool: return not Roles.LEAD in r or r.size() == 1) \
+		and Roles.ALL.all(func(r: String) -> bool: return d.roles.values().any(func(x: Array) -> bool: return r in x)), d.roles)
 	_say("back dave")
 	await _until(func() -> bool: return _peer("dave") != 0, 20.0)
 	await _wait(1.5)
 	var ghost: Dictionary = await _report_of("dave")
 	_check("dave_is_a_ghost_with_nothing", ghost.get("ghost", false) and (ghost["evidence"] as Array).is_empty() and (ghost["leads"] as Array).is_empty() \
-		and (ghost["slips"] as Array).is_empty() and int(ghost["items"]) == 0 and int(ghost["sheets"]) == 0 and int(ghost["options"]) == 0, ghost)
+		and (ghost["slips"] as Array).is_empty() and int(ghost["items"]) == 0 and int(ghost["sheets"]) == 0 and int(ghost["options"]) == 0 \
+		and (ghost["manual"] as Array).is_empty() and (ghost["games"] as Array).is_empty(), ghost)
 	# 4. The front door.
 	var hello := {"v": Net.PROTOCOL, "pid": "someone-new", "pw": ""}
 	Net.host_kick(_peer("dave"), false)

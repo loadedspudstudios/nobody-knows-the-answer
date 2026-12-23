@@ -114,7 +114,7 @@ The Number 12 bus is late. It's now three hours late. It was parked outside the 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
 - **[D5] Lift the print: the locker door** (lift, Print Compare)  
-  _Dust the handle, then pick the best of three lifts._  
+  _Brush it clean. Tell the Lead what you see._  
   - Lift 1: a sticker: "'GoGo!' it says. No."  
   - Lift 2: a small, firm thumb ✔ → E17: "Clean lift! It's in Print Compare now."  
   - Lift 3: thirty years of sticky → inconclusive, E37: "It might be a print. It's certainly a sweet."  
@@ -195,8 +195,8 @@ The Number 12 bus is late. It's now three hours late. It was parked outside the 
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D8] Cross-reference two logs** (crossref, Surveillance)  
-  _Pick a pair of entries. If they line up, the station prints a MATCH card._  
+- **[D8] Find the fake: lost property** (crossref, Surveillance)  
+  _One thing on the tray isn't real._  
   - Truck out 10:20 + council call 10:15: "They overlap. Same truck, same flute music."  
   - Fob 12 at 10:24 + truck in 11:05 (locks 15s): "No match. Different people, different buns."  
   - Station gate log + every pass in the file ✔ → E20: "MATCH! Printing a timeline card."  
@@ -282,6 +282,9 @@ The Number 12 bus is late. It's now three hours late. It was parked outside the 
   - How much is the bun? (locks 20s): "To you? One badge."  
   - Who came out of the locker door? ✔ → E36: "Only Sheila. She was in a funny mood, though..."  
   - Who drives better, Sheila or Gavin? (locks 20s): "Whoever's not driving. They're usually lovely."  
+- **[D21] Follow the details: who saw it?** (faces, Witness Statements)  
+  _Somebody saw it happen. Find their face._  
+  - The face that fits ✔ → next hop: "It's Mo! You can ring them now."  
 
 - **[J6] Interview: Mo, the bun shop** (witness, Witness Statements) → E22 (Signed statement: Mo)  
   - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  

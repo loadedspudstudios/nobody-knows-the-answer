@@ -114,7 +114,7 @@ Tomorrow is the Millbrook Cheese Roll. Hundreds of people will chase a wheel of 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
 - **[D5] Lift the print: the cushion zip** (lift, Print Compare)  
-  _Dust the zip, then pick the best of three lifts._  
+  _Brush it clean. Tell the Lead what you see._  
   - Lift 1: a soft white cloud → inconclusive, E37: "It might be a print. It might be brie."  
   - Lift 2: a duck's foot: "A duck was here. It has an alibi."  
   - Lift 3: a chalky thumb ✔ → E17: "Clean lift! It's in Print Compare now."  
@@ -195,8 +195,8 @@ Tomorrow is the Millbrook Cheese Roll. Hundreds of people will chase a wheel of 
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D8] Cross-reference two logs** (crossref, Surveillance)  
-  _Pick a pair of entries. If they line up, the station prints a MATCH card._  
+- **[D8] Find the fake: lost property** (crossref, Surveillance)  
+  _One thing on the tray isn't real._  
   - Tag 02 OUT 21:15 + Colin on the hill 21:30: "They line up. He walked there with a cheese."  
   - Tag 08 IN 22:40 + baker's call 21:45 (locks 15s): "No match. He'd hung up by then."  
   - Tag 05 OUT 22:03 + pram seen 22:04 ✔ → E20: "MATCH! Printing a timeline card."  
@@ -282,6 +282,9 @@ Tomorrow is the Millbrook Cheese Roll. Hundreds of people will chase a wheel of 
   - Was the baby smiling? (locks 20s): "It didn't have a face, dear. I didn't like to say."  
   - Is your dog a witness? (locks 20s): "He's asleep. He's always asleep."  
   - Did you see a name anywhere? ✔ → E36: "Now you mention it, there was a label..."  
+- **[D21] Follow the details: who saw it?** (faces, Witness Statements)  
+  _Somebody saw it happen. Find their face._  
+  - The face that fits ✔ → next hop: "It's Maureen! You can ring them now."  
 
 - **[J6] Interview: Maureen, dog walker** (witness, Witness Statements) → E22 (Signed statement: Maureen)  
   - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  

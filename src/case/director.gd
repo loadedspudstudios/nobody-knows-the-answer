@@ -34,7 +34,7 @@ const PAUSE_SECONDS: float = 120.0  # P16-03: once per case
 const SNAPSHOT_SECONDS: float = 30.0  # P16-04
 ## Everything that holds per-case state. Each may implement host_dropped(peer), host_rekey(old, new),
 ## host_sync_to(peer), host_snapshot(to_pid) and host_restore(snapshot, to_peer).
-const CASE_SYSTEMS: Array[String] = ["Investigation", "InvestigationBoard", "Interrogation", "ForensicsLab", "Casework", "Cctv", "Archive", "Activity", "Leads", "Distractions", "Interruptions", "SupervisorCalls", "OfficeStaff", "CatChase"]
+const CASE_SYSTEMS: Array[String] = ["Investigation", "InvestigationBoard", "Interrogation", "ForensicsLab", "Casework", "MiniGames", "Cctv", "Archive", "Activity", "Leads", "Distractions", "Interruptions", "SupervisorCalls", "OfficeStaff", "CatChase"]
 const DROP_BARKS: Array[String] = [
 	"{name} has left the building. Nobody touch their desk. Nobody touch their lunch.",
 	"We've lost {name}. Not emotionally. Technically. Keep working.",
@@ -48,6 +48,7 @@ var claims: Dictionary = {}  # peer_id -> role id (desk claims in the lobby)
 var roles: Dictionary = {}  # peer_id -> [role ids] for the running case
 var unlock_all: bool = false
 var clock_paused: bool = false  # P16-03
+var clock_rate: float = 1.0  # P33-04: strikes make the case clock run faster
 var clock_left: float = 0.0  # seconds on the case clock while it's paused
 var pause_until_ms: int = 0  # when a pause ends by itself (0 = when the host says so)
 var wait_note: String = ""  # P16-06: why this late joiner is waiting in the office
@@ -261,7 +262,7 @@ func _on_player_returning(id: int, old: int) -> void:
 
 func _sync_case(id: int) -> void:
 	_each(&"host_sync_to", [id])
-	_c_clock.rpc_id(id, time_left(), clock_paused, _pause_left())
+	_c_clock.rpc_id(id, time_left(), clock_paused, _pause_left(), clock_rate)
 	if not is_ghost(id):
 		_c_case_file.rpc_id(id, CaseLibrary.briefing(_current))
 
@@ -273,20 +274,44 @@ func can_hand_over(old: int) -> bool:
 
 func host_hand_over(old: int, to: int) -> bool:
 	## The hold ran out (or they were kicked): a teammate takes the role on top of their own, with its evidence.
-	if not can_hand_over(old) or not Net.players.has(to) or (roles.get(to, []) as Array).is_empty():
+	if not can_hand_over(old) or not to in hand_over_to(old):
 		return false
 	var who := Net.display_name(old)
 	var given: Array = roles[old]
-	roles[to] = (roles[to] as Array) + given
 	roles.erase(old)
+	var helper := _spare_hands(to) if Roles.LEAD in given else 0
+	if helper != 0:  # P33-01: the new Lead gets the manual, so their evidence goes to somebody else
+		roles[helper] = (roles[helper] as Array) + (roles[to] as Array)
+		roles[to] = given
+	else:
+		roles[to] = (roles[to] as Array) + given
 	_each(&"host_rekey", [old, to])
 	Net.host_release_seats([old])
 	_c_roles.rpc(roles)
 	if Session.state == Session.State.INVESTIGATION:
 		_sync_case(to)
-	_c_toast.rpc("%s takes over as %s for %s." % [Net.display_name(to), Roles.display(given), who])
+		if helper != 0:
+			_sync_case(helper)
+	_c_toast.rpc("%s takes over as %s for %s." % [Net.display_name(to), Roles.display(given), who]
+		+ (" %s is now %s." % [Net.display_name(helper), Roles.display(roles[helper])] if helper != 0 else ""))
 	_after_roster_change()
 	return true
+
+
+## P33-01: who may take it. The Lead has the manual, so evidence goes to somebody else as long as there is one.
+func hand_over_to(old: int) -> Array:
+	var team: Array = Net.players.keys().filter(func(p: int) -> bool: return p != old and not (roles.get(p, []) as Array).is_empty())
+	var hands := team.filter(func(p: int) -> bool: return not Roles.LEAD in (roles[p] as Array))
+	return team if Roles.LEAD in roles.get(old, []) or hands.is_empty() else hands
+
+
+## Whoever has the least to do, apart from the new Lead.
+func _spare_hands(but: int) -> int:
+	var best := 0
+	for p: int in roles:
+		if p != but and Net.players.has(p) and (best == 0 or (roles[p] as Array).size() < (roles[best] as Array).size()):
+			best = p
+	return best
 
 
 func waiting_for() -> Array:
@@ -297,7 +322,17 @@ func waiting_for() -> Array:
 # --- P16-03: the case clock ------------------------------------------------------------------------
 
 func time_left() -> float:
-	return clock_left if clock_paused else maxf(0.0, (_deadline_ms - Time.get_ticks_msec()) / 1000.0)
+	## Seconds on the clock, on every peer during a case. With strikes they go by quicker than real ones.
+	return clock_left if clock_paused else maxf(0.0, (_deadline_ms - Time.get_ticks_msec()) / 1000.0 * clock_rate)
+
+
+## P33-04: the same time is left on the clock, it just goes faster from now on.
+func host_set_rate(rate: float) -> void:
+	var left := time_left()
+	clock_rate = rate
+	if not clock_paused:
+		_deadline_ms = Time.get_ticks_msec() + int(left / rate * 1000)
+	_c_clock.rpc(left, clock_paused, _pause_left(), rate)
 
 
 func _pause_left() -> float:
@@ -321,14 +356,14 @@ func host_toggle_pause() -> void:
 
 
 func _pause(seconds: float) -> void:
-	_c_clock.rpc(time_left(), true, seconds)
+	_c_clock.rpc(time_left(), true, seconds, clock_rate)
 
 
 func host_unpause(text: String) -> void:
 	if not clock_paused:
 		return
-	_deadline_ms = Time.get_ticks_msec() + int(clock_left * 1000)
-	_c_clock.rpc(clock_left, false, 0.0)
+	_deadline_ms = Time.get_ticks_msec() + int(clock_left / clock_rate * 1000)
+	_c_clock.rpc(clock_left, false, 0.0, clock_rate)
 	_c_toast.rpc(text)
 
 
@@ -338,8 +373,11 @@ func _after_roster_change() -> void:
 
 
 @rpc("authority", "call_local", "reliable")
-func _c_clock(left: float, paused: bool, pause_s: float) -> void:
+func _c_clock(left: float, paused: bool, pause_s: float, rate: float) -> void:
 	clock_paused = paused
+	clock_rate = rate
+	if not multiplayer.is_server():
+		_deadline_ms = Time.get_ticks_msec() + int(left / rate * 1000)
 	clock_left = left
 	pause_until_ms = Time.get_ticks_msec() + int(pause_s * 1000) if paused and pause_s > 0.0 else 0
 	clock_synced.emit(left)
@@ -418,6 +456,7 @@ func host_resume() -> bool:
 	_c_roles.rpc(roles)
 	Session.host_resume_investigation()
 	_case_seconds = float(s["seconds"])
+	clock_rate = 1.0  # the strikes are counted again below
 	_deadline_ms = Time.get_ticks_msec() + int(float(s["left"]) * 1000)
 	_begin_systems()
 	_pause_used = bool(s["pause_used"])
@@ -771,6 +810,7 @@ func _investigation() -> Investigation:
 
 func _to_investigation() -> void:
 	Session.request_state(Session.State.INVESTIGATION)
+	clock_rate = 1.0
 	_case_seconds = float(_t["investigation"]) if float(_t["investigation"]) > 0.0 else float(_current["timer_seconds"]) * Roles.timer_scale(roles.size())
 	_deadline_ms = Time.get_ticks_msec() + int(_case_seconds * 1000)
 	_begin_systems()
@@ -790,6 +830,9 @@ func _begin_systems() -> void:
 	var work := get_parent().get_node_or_null("Casework") as Casework
 	if work:
 		work.host_begin(_current)  # P25: and what every lab and records job is looking for
+	var games := get_parent().get_node_or_null("MiniGames") as MiniGames
+	if games:
+		games.host_begin(_current)  # P33: and both halves of every mini game
 	var cctv := get_parent().get_node_or_null("Cctv") as Cctv
 	if cctv:
 		cctv.host_begin(_current)  # P12: and the CCTV answer and locker code
@@ -1011,6 +1054,9 @@ func _to_lobby() -> void:
 	var work := get_parent().get_node_or_null("Casework") as Casework
 	if work:
 		work.host_end()
+	var games := get_parent().get_node_or_null("MiniGames") as MiniGames
+	if games:
+		games.host_end()
 	var cctv := get_parent().get_node_or_null("Cctv") as Cctv
 	if cctv:
 		cctv.host_end()
@@ -1107,6 +1153,9 @@ func _c_case_file(b: Dictionary) -> void:
 
 @rpc("authority", "call_local", "reliable")
 func _c_investigation(seconds: float) -> void:
+	if not multiplayer.is_server():
+		clock_rate = 1.0
+		_deadline_ms = Time.get_ticks_msec() + int(seconds * 1000)
 	investigation_started.emit(seconds)
 
 

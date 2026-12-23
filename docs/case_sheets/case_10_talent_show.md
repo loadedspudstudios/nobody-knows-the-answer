@@ -114,7 +114,7 @@ Ventriloquist Monty Sparkle was found under a sandbag on the stage of the cruise
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
 - **[D5] Lift the print: the gold scissors** (lift, Print Compare)  
-  _Dust the handle, then pick the best of three lifts._  
+  _Brush it clean. Tell the Lead what you see._  
   - Lift 1: a blob of buffet → inconclusive, E37: "Prawn cocktail. Tuesday's."  
   - Lift 2: a ribbon: "It's just a ribbon."  
   - Lift 3: a clean thumb ✔ → E17: "Clean lift! It's in Print Compare now."  
@@ -200,8 +200,8 @@ Ventriloquist Monty Sparkle was found under a sandbag on the stage of the cruise
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D8] Cross-reference two logs** (crossref, Surveillance)  
-  _Pick a pair of entries. If they line up, the station prints a MATCH card for the board._  
+- **[D8] Find the fake: lost property** (crossref, Surveillance)  
+  _One thing on the tray isn't real._  
   - Crew card 15 OUT 21:12 + ladder swept: "They line up: that's Barnaby, being tidy."  
   - Hot tub 21:34 + card 01 IN 21:39 (locks 15s): "No match. The tub is on the roof and Duke stays in it."  
   - Card 01 IN 21:39 + thud on the sound desk 21:45 ✔ → E20: "MATCH! Printing a timeline card."  
@@ -210,8 +210,8 @@ Ventriloquist Monty Sparkle was found under a sandbag on the stage of the cruise
   - Cabin 412: ""I'm fine. The trombone's fine. Dr. Holm was marvellous. Please don't call again.""  
   - The engraver on deck 5: ""'DUKE', yes, she ordered it on Monday. I said what if someone else wins? She laughed for ages.""  
   - The bridge: ""Princess Barbara. We changed the clocks at noon. Back one hour. It's all anyone rings about.""  
-- **[D17] Cross-reference: the host's microphone** (crossref, Surveillance) · opens when Lead Investigator pins E01  
-  _The sound desk records every microphone. Which entry goes with it?_  
+- **[D17] Find the fake: the host's microphone** (crossref, Surveillance) · opens when Lead Investigator pins E01  
+  _One thing on the tray isn't real._  
   - Host microphone + hot tub camera 21:34 (locks 15s): "No match. The duck got a different show."  
   - Host microphone + fly loft card 21:39 ✔ → E34: "MATCH! Printing a timeline card."  
   - Host microphone + trombone call 21:38 (locks 15s): "No match. That's another loud noise."  
@@ -286,6 +286,9 @@ Ventriloquist Monty Sparkle was found under a sandbag on the stage of the cruise
   - Do you carry a knife? (locks 20s): "I carry a spoon. It's for the yoghurt."  
   - How many knots do you know? (locks 20s): "Two. Double, and worse."  
   - What on this stage could cut that? ✔ → E35: "Only the big ones. Hang on..."  
+- **[D21] Follow the details: who saw it?** (faces, Witness Statements)  
+  _Somebody saw it happen. Find their face._  
+  - The face that fits ✔ → next hop: "It's Barnaby! You can ring them now."  
 
 - **[J6] Interview: Barnaby, stagehand** (witness, Witness Statements) → E22 (Signed statement: Barnaby)  
   - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
@@ -416,7 +419,7 @@ Gloria Vane had been fixing the talent show for years and taking bets on it. Mon
 **Evidence chains** (pinning the first item opens the task; the other department sees only the kind of task until then)
 
 - Field Investigator pins E12 (Witness: Barnaby, stagehand) → Forensics Specialist gets D16 (Time of death: Monty's last interval) → E33 · reconstruct, waiting card: "The time of death"
-- Lead Investigator pins E01 (Statement: Gloria Vane) → Intelligence Analyst gets D17 (Cross-reference: the host's microphone) → E34 · alibi, waiting card: "Two records to compare"
+- Lead Investigator pins E01 (Statement: Gloria Vane) → Intelligence Analyst gets D17 (Find the fake: the host's microphone) → E34 · alibi, waiting card: "Two records to compare"
 - Forensics Specialist pins E10 (Sandbag 4 and its rope end) → Field Investigator gets D18 (Re-interview: Barnaby, about the rope) → E35 · weapon, waiting card: "One more witness question"
 - Intelligence Analyst pins E06 (Texts: Monty and Gloria) → Lead Investigator gets D19 (Quick word: Gloria Vane, about Monty's texts) → E36 · motive, waiting card: "One more question for a suspect"
 

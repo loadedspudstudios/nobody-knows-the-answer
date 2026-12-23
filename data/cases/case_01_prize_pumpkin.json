@@ -126,7 +126,7 @@
         { "label": "Millbrook Equipment Rental", "reply": "Warrant granted. The rental records reach Intel in about 30 seconds.", "unlocks": "E15", "delay_s": 30 },
         { "label": "The Fair Board's snack budget", "reply": "Denied. 'They've been through enough.'" }
       ] },
-    { "id": "D5", "role": "forensic", "tool": "print_compare", "action": "lift", "model": "PROP_EvDolly", "title": "Lift the print: dolly handle", "prompt": "Dust the handle, then pick the best of three lifts.",
+    { "id": "D5", "role": "forensic", "tool": "print_compare", "action": "lift", "model": "PROP_EvDolly", "title": "Lift the print: dolly handle", "prompt": "Brush it clean. Tell the Lead what you see.",
       "options": [
         { "label": "Lift 1: a full palm, clean ridges", "reply": "Clean lift! It's in Print Compare now.", "unlocks": "E16" },
         { "label": "Lift 2: smeared with pulp", "reply": "Mostly pumpkin. The card smells like autumn.", "inconclusive": "E36" },
@@ -144,7 +144,7 @@
         { "label": "Blood / DNA", "reply": "Pumpkin DNA. Very large pumpkin DNA. The lab says this is not their department.", "retry_s": 45 },
         { "label": "Residue and variety", "reply": "Sample sent. The lab will print the result when it's back.", "unlocks": "E18", "delay_s": 45 }
       ] },
-    { "id": "D8", "role": "intel", "tool": "access_logs", "action": "crossref", "title": "Cross-reference two logs", "prompt": "Pick a pair of entries. If they line up, the station prints a MATCH card for the board.",
+    { "id": "D8", "role": "intel", "tool": "access_logs", "action": "crossref", "title": "Find the fake: lost property", "prompt": "One thing on the tray isn't real.",
       "options": [
         { "label": "Badge 112 IN 22:04 + booth camera 22:50", "reply": "They line up: Wendy went to the booth and fell asleep. Napping isn't stealing.", "retry_s": 15 },
         { "label": "Pass V-07 IN 23:10 + pass V-07 OUT 23:55", "reply": "MATCH! Printing a timeline card.", "unlocks": "E19", "print": true },
@@ -191,7 +191,8 @@
         { "label": "Rinse the pulp off", "reply": "Rinsed, dried and dusted. A clean print is on its way.", "retry_s": 20 },
         { "label": "Bake it", "reply": "It smells wonderful. It proves nothing.", "unlocks": "E16", "delay_s": 30 },
         { "label": "Carve it", "reply": "That's a face now. The lab is proud of it.", "retry_s": 20 }
-      ] }
+      ] },
+    { "id": "D21", "role": "field", "tool": "witness_statements", "action": "faces", "title": "Follow the details: who saw it?", "prompt": "Somebody saw it happen. Find their face.", "options": [{"label": "The face that fits", "reply": "It's Lou! You can ring them now.", "next": true}] }
   ],
   "jobs": [
     { "id": "J1", "kind": "exam", "role": "forensic", "tool": "evidence_exam", "model": "PROP_EvMug", "title": "Guard booth mug: \"World's Okayest Guard\"", "unlocks": "E37", "steps": [
@@ -261,7 +262,7 @@
         { "label": "23:25, home again", "icon": "map", "reply": "Back in bed by half past." }
       ] }
     ] },
-    {"id": "J6", "kind": "witness", "role": "field", "tool": "witness_statements", "title": "Interview: Lou, night janitor", "witness": "E11", "unlocks": "E21", "steps": [
+    {"id": "J6", "after": "D21", "kind": "witness", "role": "field", "tool": "witness_statements", "title": "Interview: Lou, night janitor", "witness": "E11", "unlocks": "E21", "steps": [
       {"type": "approach", "prompt": "Lou has a mop and time for a few questions.", "say": ["Oh. Hello. Nobody ever rings the janitor.", "Yes, this is Lou. I've got a mop on the go.", "All right, all right! I only do floors!"]},
       {"type": "ask", "answer": 1, "options": [{"label": "What do you mop with?", "reply": "A mop."}, {"label": "Where were you standing?", "replies": ["By the taps. I might have missed a bit.", "By the taps. Good view of the food stalls.", "Fine! By the taps! I saw him go right past!"]}, {"label": "Do you like pumpkins?", "reply": "Not on my floor."}]},
       {"type": "ask", "answer": 2, "options": [{"label": "Is it always this quiet?", "reply": "Until eleven. Then the raccoons clock in."}, {"label": "Who won last year?", "reply": "The floor. The floor always wins."}, {"label": "Did you hear anything?", "reply": "A squeak. Left wheel, every time round."}]},

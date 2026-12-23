@@ -116,7 +116,7 @@ Millbrook Zoo had twelve penguins at lunchtime. It now has eleven penguins and a
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
 - **[D5] Lift the print: sprat bucket** (lift, Print Compare)  
-  _Dust the handle, then pick the best of three lifts._  
+  _Brush it clean. Tell the Lead what you see._  
   - Lift 1: a flipper (locks 15s): "Not on file. We should start a file."  
   - Lift 2: a wet mitten → inconclusive, E36: "Keeper's mitten. Smells of duty."  
   - Lift 3: a sticky thumb ✔ → E16: "Clean lift! It's in Print Compare now."  
@@ -199,8 +199,8 @@ Millbrook Zoo had twelve penguins at lunchtime. It now has eleven penguins and a
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D8] Cross-reference two logs** (crossref, Surveillance)  
-  _Pick a pair of entries. If they line up, the station prints a MATCH card for the board._  
+- **[D8] Find the fake: lost property** (crossref, Surveillance)  
+  _One thing on the tray isn't real._  
   - Keeper card OUT 14:36 + ticket 88 IN 14:34 (locks 15s): "No match. They passed each other. He bowed."  
   - Raincoat sale 14:52 + short child OUT 15:05 ✔ → E19: "MATCH! Printing a timeline card."  
   - Keeper card IN 15:50 + main gate OUT 15:05: "No match. That's just a keeper having a bad day."  
@@ -209,8 +209,8 @@ Millbrook Zoo had twelve penguins at lunchtime. It now has eleven penguins and a
   - Millbrook Zoo: ""Zoo. Yes. Twelve. I mean ELEVEN. I mean twelve. Who is this?""  
   - The harbour office: ""There's a queue round the lighthouse. We don't know what for. We've joined it.""  
   - Rex's Royal Ices: ""You're through to Rex's. We're busy. HONK. That was the van.""  
-- **[D17] Cross-reference: whose sprats?** (crossref, Records) · opens when Field Investigator pins E12  
-  _There were sprats by the pool. Find out who buys them._  
+- **[D17] Find the fake: whose sprats?** (crossref, Records) · opens when Field Investigator pins E12  
+  _One thing on the tray isn't real._  
   - Sprat order + Dolly's video (locks 15s): "No match. Flamingos eat shrimp. It's how they stay pink."  
   - Raincoat sale + sprinkle order (locks 15s): "No match. Different kind of sprinkle."  
   - Sprat order + zoo kitchen order ✔ → E33: "MATCH! Printing a card for the board."  
@@ -285,6 +285,9 @@ Millbrook Zoo had twelve penguins at lunchtime. It now has eleven penguins and a
   - The harbour ✔ → E32: "A van, a stool, a queue, a honk. Trail map filed."  
   - Flamingo pond (locks 15s): "Lots of legs. None of them short enough."  
   - The laundry van (locks 15s): "Forty towels. All of them towels."  
+- **[D21] Follow the details: who saw it?** (faces, Witness Statements)  
+  _Somebody saw it happen. Find their face._  
+  - The face that fits ✔ → next hop: "It's Tam! You can ring them now."  
 
 - **[J6] Interview: Tam, gift shop** (witness, Witness Statements) → E21 (Signed statement: Tam, gift shop)  
   - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
@@ -415,7 +418,7 @@ Ice cream sales were down, so Rex Calloway ordered a sign saying 'COME AND MEET 
 **Evidence chains** (pinning the first item opens the task; the other department sees only the kind of task until then)
 
 - Intelligence Analyst pins E04 (Gate and gift shop log) → Field Investigator gets D16 (Last seen trail: Sir Waddles) → E32 · reconstruct, waiting card: "The trail of sightings"
-- Field Investigator pins E12 (Scene photo: the penguin pool) → Intelligence Analyst gets D17 (Cross-reference: whose sprats?) → E33 · identify, waiting card: "Two records to compare"
+- Field Investigator pins E12 (Scene photo: the penguin pool) → Intelligence Analyst gets D17 (Find the fake: whose sprats?) → E33 · identify, waiting card: "Two records to compare"
 - Lead Investigator pins E02 (Statement: Rex Calloway) → Forensics Specialist gets D18 (Lab test: Rex's left shoe) → E34 · alibi, waiting card: "A second sample to test"
 - Forensics Specialist pins E09 (A small yellow raincoat) → Lead Investigator gets D19 (Quick word: Rex Calloway, about the raincoat) → E35 · statement, waiting card: "One more question for a suspect"
 

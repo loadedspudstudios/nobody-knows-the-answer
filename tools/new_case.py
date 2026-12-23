@@ -58,7 +58,7 @@ def add_chains(c, sig):
     first = next(e for e in c["evidence"] if e["id"] == sig["needs"][0]["eid"])
     chains = [{"id": "C1", "kind": "reconstruct", "from": {"role": first["role"], "item": first["id"]}, "to": {"role": sig["role"], "dig": sig["id"]},
                "ask": CHAIN_WAIT[sig["action"]], "result": next(o["unlocks"] for o in sig["options"] if o.get("unlocks"))}]
-    # everybody starts one, and it always goes to the other side of a team of 2
+    # everybody starts one, and it always goes to somebody else, in a team of 3 too
     to = {"field->intel": {"lead": "forensic", "forensic": "field", "intel": "lead"}, "field->forensic": {"lead": "intel", "forensic": "field", "intel": "lead"},
           "intel->field": {"field": "intel", "lead": "forensic", "forensic": "lead"}}[f"{first['role']}->{sig['role']}"]
     n = int(c["evidence"][-1]["id"][1:])
@@ -85,6 +85,9 @@ def add_chains(c, sig):
     c["evidence"].append({"id": eid, "role": "forensic", "tool": "lab_request", "kind": "record", "inconclusive": True, "title": "TODO the smudged lift", "pin": {"piece": "print", "big": "INCONCLUSIVE", "fact": "TODO why it's no use"}, "hidden": True, "body": "TODO what covered the print"})
     c["digs"].append({"id": "D20", "role": "forensic", "tool": "lab_request", "action": "labtest", "title": "TODO how to rescue the smudged lift", "prompt": "TODO one line", "after_inconclusive": lift["id"],
                       "options": [{"label": "TODO choice A (right)", "reply": "TODO reply", "unlocks": next(o["unlocks"] for o in lift["options"] if o.get("unlocks")), "delay_s": 30}] + [{"label": f"TODO choice {x}", "reply": "TODO reply", "retry_s": 20} for x in "BC"]})
+    # P33-05: whoever saw it has to be found before anybody can ring them (J6)
+    c["digs"].append({"id": "D21", "role": "field", "tool": "witness_statements", "action": "faces", "title": "Follow the details: who saw it?", "prompt": "Somebody saw it happen. Find their face.",
+                      "options": [{"label": "The face that fits", "reply": "TODO It's (name)! You can ring them now.", "next": True}]})
     c["chains"] = chains
     for eid, dig in {"E03": "D1", "E09": "D5", "E10": "D6", "E04": "D8", "E14": "D14"}.items():
         next(e for e in c["evidence"] if e["id"] == eid)["leads_from"] = [{"dig": dig, "text": "TODO where to look next"}]
@@ -151,7 +154,7 @@ def add_jobs(c):
         {"id": "J5", "kind": "search", "role": "intel", "tool": "comms_logs", "title": "TODO phone records, GPS or social",
          "unlocks": item("intel", "comms_logs", "record", "slip", "TODO what the search found", type="phone"),
          "steps": [pick("RECORD", "TODO which record?", "text"), pick("ENTRY", "TODO which line matters?", "text")]},
-        witness("J6", "TODO interview the true witness", "E12", "E22"),
+        {**witness("J6", "TODO interview the true witness", "E12", "E22"), "after": "D21"},
         witness("J7", "TODO interview the false witness. Questions 1 and 2 must suit the other false witnesses too", "E30", "E31"),
         {"id": "J8", "kind": "scene", "role": "field", "tool": "scene_photos", "title": "TODO scene visit: three places", "unlocks": "E23",
          "steps": [{"type": "spot", "place": f"TODO place {i}", "scene": scene, "prompt": "What stands out?", "answer": 0, "options": [

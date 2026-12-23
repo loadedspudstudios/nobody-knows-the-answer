@@ -594,7 +594,7 @@
       "action": "lift",
       "model": "PROP_EvPrintCard",
       "title": "Lift the print: the Supervisor's drawer",
-      "prompt": "Dust it quickly, he's coming back. Pick the best of three lifts.",
+      "prompt": "Brush it clean. Tell the Lead what you see.",
       "options": [
         {"label": "Lift 1: a clean wet thumb", "reply": "Clean lift! It's in Print Compare now.", "unlocks": "E17"},
         {"label": "Lift 2: a custard cream", "reply": "It might be a print. It's got ridges.", "inconclusive": "E37"},
@@ -633,8 +633,8 @@
       "role": "intel",
       "tool": "access_logs",
       "action": "crossref",
-      "title": "Cross-reference two logs",
-      "prompt": "Pick a pair of entries. If they line up, the station prints a MATCH card.",
+      "title": "Find the fake: lost property",
+      "prompt": "One thing on the tray isn't real.",
       "options": [
         {"label": "Helpline 17:12 + legs on camera 17:05", "reply": "They line up. The caller and the legs are the same man."},
         {"label": "Badge 32 at 16:10 + front page 19:00", "reply": "No match. He was doing a window. It's still wet.", "retry_s": 15},
@@ -752,6 +752,21 @@
         {"label": "Open the drawer", "reply": "More biscuits. We've been here an hour.", "retry_s": 20}
       ],
       "after_inconclusive": "D5"
+    },
+    {
+      "id": "D21",
+      "role": "field",
+      "tool": "witness_statements",
+      "action": "faces",
+      "title": "Follow the details: who saw it?",
+      "prompt": "Somebody saw it happen. Find their face.",
+      "options": [
+        {
+          "label": "The face that fits",
+          "reply": "It's Sunil! You can ring them now.",
+          "next": true
+        }
+      ]
     }
   ],
   "jobs": [
@@ -946,6 +961,7 @@
     },
     {
       "id": "J6",
+      "after": "D21",
       "kind": "witness",
       "role": "field",
       "tool": "witness_statements",

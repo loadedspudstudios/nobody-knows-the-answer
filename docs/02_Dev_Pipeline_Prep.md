@@ -162,7 +162,7 @@ Plan: Claude keyframes first-pass clips by script on the scripted rig, Josh poli
 # Nobody Knows The Answer — Claude Code rules
 - Engine: Godot 4.7.2, GDScript only, static typing everywhere.
 - Read docs/01_Vertical_Slice_Design.md before touching gameplay.
-- Rule of Three: no player-facing choice has more than 3 options in the slice.
+- Rule of Three: menus and answers never have more than 3 options. Things you search through can be more.
 - Host is authoritative. Never send a client data for a role it doesn't hold.
   Solution and contradiction pairs never leave the host.
 - Case data lives in data/cases/*.json; run tools/validate_cases.py after edits.

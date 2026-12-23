@@ -36,7 +36,6 @@ var _rep_label: Label3D
 var _wall_thumbs: Array[Sprite3D] = []
 var _wall_ribbons: Array[MeshInstance3D] = []
 var _clock_label: Label3D
-var _clock_end_ms: int = 0
 
 
 func _ready() -> void:
@@ -60,6 +59,9 @@ func _ready() -> void:
 	var work := Casework.new()
 	work.name = "Casework"
 	add_child(work)
+	var minis := MiniGames.new()  # P33
+	minis.name = "MiniGames"
+	add_child(minis)
 	var exam := ExamUI.new()
 	exam.name = "ExamUI"
 	add_child(exam)
@@ -93,6 +95,9 @@ func _ready() -> void:
 	var slip := PhoneSlip.new()  # P29-12
 	slip.name = "PhoneSlip"
 	add_child(slip)
+	var book := ManualUI.new()  # P33-03: the Lead's
+	book.name = "ManualUI"
+	add_child(book)
 	var notebook := NotebookUI.new()  # P15-06
 	notebook.name = "NotebookUI"
 	add_child(notebook)
@@ -973,9 +978,6 @@ func _build_dressing() -> void:
 	_clock_label.shaded = false
 	_clock_label.position = Vector3(3.8, 2.33, -D / 2 + 0.192)
 	dress.add_child(_clock_label)
-	director.investigation_started.connect(func(seconds: float) -> void: _clock_end_ms = Time.get_ticks_msec() + int(seconds * 1000))
-	director.results_shown.connect(func(_r: Dictionary) -> void: _clock_end_ms = 0)
-	director.clock_synced.connect(func(left: float) -> void: _clock_end_ms = Time.get_ticks_msec() + int(left * 1000))
 	# A16 plants.
 	for spot: Vector3 in [Vector3(-9.35, 0, 1.9), Vector3(9.3, 0, 4.95), Vector3(9.5, 0, -1.25), Vector3(-9.5, 0, -1.25), Vector3(9.5, 0, 2.65)]:  # P10: the NW plant moved under "HANG IN THERE"
 		var plant := _box(dress, "FloorPlant", Vector3(0.45, 1.2, 0.45), spot + Vector3(0, 0.6, 0), "plant")
@@ -1039,10 +1041,8 @@ func _tape(parent: Node3D, text: String, pos: Vector3, rot_y: float, on_floor: b
 func _process(_delta: float) -> void:
 	if _clock_label == null:
 		return
-	if _clock_end_ms > 0 and Session.state == Session.State.INVESTIGATION:
-		var left := maxi(0, (_clock_end_ms - Time.get_ticks_msec()) / 1000)
-		if director.clock_paused:
-			left = int(director.clock_left)
+	if Session.state == Session.State.INVESTIGATION:
+		var left := int(director.time_left())
 		_clock_label.text = "%02d:%02d" % [left / 60, left % 60]
 	else:
 		_clock_label.text = "--:--" if (Time.get_ticks_msec() / 600) % 2 == 0 else "  :  "

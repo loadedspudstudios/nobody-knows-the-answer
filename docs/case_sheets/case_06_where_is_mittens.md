@@ -113,7 +113,7 @@ Mittens, an orange tabby of considerable size and zero loyalty, has vanished fro
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
 - **[D5] Lift the print: wagon handle** (lift, Print Compare)  
-  _Dust the handle, then pick the best of three lifts. Only a clean lift can be compared._  
+  _Brush it clean. Tell the Lead what you see._  
   - Lift 1: smudged half thumb → inconclusive, E38: "Too smudged to compare. The card is mostly jelly."  
   - Lift 2: small fingers, full ridges ✔ → E18: "Clean lift! It's in Print Compare now."  
   - Lift 3: a perfect paw print: "That's a cat paw. Compelling, but Mittens is not a suspect."  
@@ -198,8 +198,8 @@ Mittens, an orange tabby of considerable size and zero loyalty, has vanished fro
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D8] Cross-reference two logs** (crossref, Surveillance)  
-  _Pick a pair of entries. If the times or names line up, the station prints a MATCH card for the board._  
+- **[D8] Find the fake: lost property** (crossref, Surveillance)  
+  _One thing on the tray isn't real._  
   - Doorbell 07:42 wagon + Kev's ledger 07:50 ✔ → E21: "MATCH! Printing a timeline card."  
   - Doorbell 07:38 sedan + Car wash 07:45 (locks 15s): "They line up, but that's just Dennis going to the car wash. Not a cat crime."  
   - Barb's salmon receipts + app post 09:30: "No match. Unrelated, unless salmon can read."  
@@ -208,8 +208,8 @@ Mittens, an orange tabby of considerable size and zero loyalty, has vanished fro
   - House 4 (Barb): ""Hello? This is Barb. I may have been feeding Mittens. Daily. Twice. I have 40 cans of salmon and nobody to give them to.""  
   - Unknown number (Pham backyard): ""Hi, is this the agency? This is the tree house. I mean, this is NOT the tree house. There's no cat in here. Meow. That was me. Bye.""  
   - House 1 (Hendersons): ""You've reached the Hendersons. If this is about Mittens: please do not feed her, she is on a diet.""  
-- **[D17] Cross-reference: the late newspaper** (crossref, Surveillance) · opens when Field Investigator pins E12  
-  _The paper came at 09:15. When did it leave the depot?_  
+- **[D17] Find the fake: the late newspaper** (crossref, Surveillance) · opens when Field Investigator pins E12  
+  _One thing on the tray isn't real._  
   - Paper depot 07:00 + car wash 07:45 (locks 15s): "No match. Nobody reads at the car wash."  
   - Paper depot 07:00 + Mrs. Ono's paper 09:15 ✔ → E35: "MATCH! Printing a timeline card."  
   - Paper depot 07:00 + reward post 09:30 (locks 15s): "No match. The reward came last. Kevin was ready for it, though."  
@@ -288,6 +288,9 @@ Mittens, an orange tabby of considerable size and zero loyalty, has vanished fro
   - Barb's kitchen (locks 15s): "Forty cans of salmon. Zero cats. One wistful look."  
   - The car wash (locks 15s): "The car is spotless. Mittens would never allow it."  
   - The tree house ✔ → E34: "The wagon tracks stop at a rope ladder. Trail map filed."  
+- **[D21] Follow the details: who saw it?** (faces, Witness Statements)  
+  _Somebody saw it happen. Find their face._  
+  - The face that fits ✔ → next hop: "It's Mrs. Ono! You can ring them now."  
 
 - **[J6] Interview: Mrs. Ono** (witness, Witness Statements) → E23 (Signed statement: Mrs. Ono)  
   - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
@@ -420,7 +423,7 @@ Kev's Pet Finders has a 100% success rate because Kevin hides the pets first. At
 **Evidence chains** (pinning the first item opens the task; the other department sees only the kind of task until then)
 
 - Intelligence Analyst pins E04 (Doorbell camera, house 2) → Field Investigator gets D16 (Last seen trail: Mittens) → E34 · reconstruct, waiting card: "The trail of sightings"
-- Field Investigator pins E12 (Witness: Mrs. Ono, paper route 3 customer) → Intelligence Analyst gets D17 (Cross-reference: the late newspaper) → E35 · alibi, waiting card: "Two records to compare"
+- Field Investigator pins E12 (Witness: Mrs. Ono, paper route 3 customer) → Intelligence Analyst gets D17 (Find the fake: the late newspaper) → E35 · alibi, waiting card: "Two records to compare"
 - Lead Investigator pins E01 (Statement: Kevin Pham) → Forensics Specialist gets D18 (Lab test: Kevin's business card) → E36 · identify, waiting card: "A second sample to test"
 - Forensics Specialist pins E10 (Red wagon (Pham driveway)) → Lead Investigator gets D19 (Quick word: Kevin Pham, about the wagon) → E37 · reconstruct, waiting card: "One more question for a suspect"
 

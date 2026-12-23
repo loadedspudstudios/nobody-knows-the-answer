@@ -47,6 +47,8 @@ func run() -> Dictionary:
 	var want := 0
 	for r: String in mine:
 		want += {Roles.FORENSIC: 2, Roles.INTEL: 3, Roles.FIELD: 4}.get(r, 0)
+	if Roles.FIELD in mine and not jobs.any(func(j: Dictionary) -> bool: return j["id"] == "J6"):
+		want -= 1  # P33: nobody has found that witness yet
 	return {
 		"p25_only_my_departments_jobs": jobs.size() == want and jobs.all(func(j: Dictionary) -> bool: return j["role"] in mine),
 		"p25_no_answers_on_my_computer": clean(jobs),

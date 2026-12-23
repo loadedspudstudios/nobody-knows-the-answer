@@ -116,7 +116,7 @@ The Golden Jackpot at Lucky Lil's Bingo Hall is drawn in secret at 19:00 and cal
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
 - **[D5] Lift the print: the office door** (lift, Print Compare)  
-  _Dust the handle, then pick the best of three lifts._  
+  _Brush it clean. Tell the Lead what you see._  
   - Lift 1: a pink smear → inconclusive, E37: "It might be a print. It's definitely roses."  
   - Lift 2: a soft, shiny thumb ✔ → E17: "Clean lift! It's in Print Compare now."  
   - Lift 3: a heart: "Somebody has drawn a heart. It's Kayleigh. It's to the balls."  
@@ -197,8 +197,8 @@ The Golden Jackpot at Lucky Lil's Bingo Hall is drawn in secret at 19:00 and cal
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D8] Cross-reference two logs** (crossref, Surveillance)  
-  _Pick a pair of entries. If they line up, the station prints a MATCH card._  
+- **[D8] Find the fake: lost property** (crossref, Surveillance)  
+  _One thing on the tray isn't real._  
   - Card 07 OUT 19:06 + Nigel dancing 19:20: "They line up. He went straight to the cone."  
   - Card 12 IN 20:12 + singing 19:10 (locks 15s): "No match. An hour apart, and a different mood."  
   - Card 88 IN 19:24 + the loo log ✔ → E20: "MATCH! Printing a timeline card."  
@@ -282,6 +282,9 @@ The Golden Jackpot at Lucky Lil's Bingo Hall is drawn in secret at 19:00 and cal
   - Did you win anything? (locks 20s): "A ham, once. It changed me."  
   - Why was she peeping at her hand? ✔ → E36: "I thought she'd hurt it. But you know, there was something ON it..."  
   - Who has the seven sugars? (locks 20s): "I've nothing to say about that."  
+- **[D21] Follow the details: who saw it?** (faces, Witness Statements)  
+  _Somebody saw it happen. Find their face._  
+  - The face that fits ✔ → next hop: "It's Beryl from table 4! You can ring them now."  
 
 - **[J6] Interview: Beryl from table 4** (witness, Witness Statements) → E22 (Signed statement: Beryl)  
   - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  

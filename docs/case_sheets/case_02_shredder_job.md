@@ -114,7 +114,7 @@ Papyrus & Sons Paper Co. is $48,000 short ahead of Friday's audit. Last night so
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
 - **[D5] Lift the print: binder rings** (lift, Print Compare)  
-  _Dust the rings, then pick the best of three lifts._  
+  _Brush it clean. Tell the Lead what you see._  
   - Lift 1: shredder dust smear (locks 15s): "Confetti. Beautiful, useless confetti."  
   - Lift 2: a partial pinky → inconclusive, E37: "Too small. Could be anyone's pinky. Could be a raccoon."  
   - Lift 3: full green-inked thumb ✔ → E17: "Clean lift! It's in Print Compare now."  
@@ -195,8 +195,8 @@ Papyrus & Sons Paper Co. is $48,000 short ahead of Friday's audit. Last night so
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D8] Cross-reference two records** (crossref, Records)  
-  _Pick a pair of entries. If they line up, the station prints a MATCH card for the board._  
+- **[D8] Find the fake: lost property** (crossref, Records)  
+  _One thing on the tray isn't real._  
   - Badge 201 OUT 17:31 + Linda's email (locks 15s): "They line up: Linda asked questions, then went home. Not a crime. Usually."  
   - Badge 202 OUT 17:45 + Theo's 'sales calls': "No match. Theo's 'sales calls' appear in no log anywhere."  
   - #8812 deposits + #8812 outgoing payment ✔ → E20: "MATCH! Printing a card for the board."  
@@ -282,6 +282,9 @@ Papyrus & Sons Paper Co. is $48,000 short ahead of Friday's audit. Last night so
   - How's your back? (locks 20s): "Worse. Thank you for asking."  
   - Where did all the shreds go? ✔ → E35: "Hm. Now there's a story..."  
   - Who leaves the most mess? (locks 20s): "Whoever eats at the printer."  
+- **[D21] Follow the details: who saw it?** (faces, Witness Statements)  
+  _Somebody saw it happen. Find their face._  
+  - The face that fits ✔ → next hop: "It's Rosa! You can ring them now."  
 
 - **[J6] Interview: Rosa, cleaning crew** (witness, Witness Statements) → E22 (Signed statement: Rosa, cleaning crew)  
   - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  

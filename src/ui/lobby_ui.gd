@@ -376,6 +376,9 @@ func _fill_case_file(f: CaseFile) -> void:
 	var pic := Control.new()
 	row.add_child(pic)
 	PaperKit.photo(pic, Vector2(10, 6), Vector2(180, 200), 3.0, null, "scene:%s" % b["number"], "the scene")
+	# P33-03: some rules in the manual ask for the weather and the stamp
+	PaperKit.line("Weather: %s" % CaseLibrary.WEATHER[b["weather"]], 22, pic, Vector2(0, 214), true)
+	PaperKit.stamp(p1.get_parent(), Vector2(545 - 16 * str(b["stamp"]).length(), 512), str(b["stamp"]), 7.0)
 	var p2 := f.add_page("Suspects")
 	var i := 0
 	for s: Dictionary in b["suspects"]:
@@ -436,7 +439,8 @@ func _on_investigation(seconds: float) -> void:
 	_timer_title = "CASE TIMER"
 	_refresh_paper_hud()
 	show_toast("You've lost your voice! Use quick calls, request slips and the board." if _director().has_lost_voice(multiplayer.get_unique_id())
-		else "Go to your station and press E. The briefing cards are on the island, and [G] opens the case file.")
+		else ("You have the manual: press [T]. Your team can see the evidence, you can read the rules. Talk to them!" if Roles.LEAD in _director().my_roles()
+		else "Go to your station and press E. The Lead has the manual: tell them what you see. [G] opens the case file."))
 
 
 func _on_clock(left: float) -> void:
@@ -594,6 +598,12 @@ func toggle_reader_data(d: Dictionary) -> void:
 			_reader.add_child(SheetRenderer.build_page(d))
 
 
+## P33-04: the team's strikes, next to the clock they speed up.
+func _strikes() -> String:
+	var n := MiniGames.of(self).strikes if Session.state == Session.State.INVESTIGATION else 0
+	return "\nSTRIKES  " + "✗".repeat(n) + "○".repeat(MiniGames.MAX_STRIKES - n) if n > 0 else ""
+
+
 # --- per-frame + input ----------------------------------------------------------------------
 
 func _process(_delta: float) -> void:
@@ -604,7 +614,9 @@ func _process(_delta: float) -> void:
 		var paused := _director().clock_paused
 		if paused:
 			left = int(_director().clock_left)
-		_timer.text = "%s  %d:%02d%s" % [_timer_title, left / 60, left % 60, "  (PAUSED)" if paused else ""]
+		elif Session.state == Session.State.INVESTIGATION:
+			left = int(_director().time_left())
+		_timer.text = "%s  %d:%02d%s%s" % [_timer_title, left / 60, left % 60, "  (PAUSED)" if paused else "", _strikes()]
 		if Session.state == Session.State.BRIEFING and Time.get_ticks_msec() < _swap_end_ms:
 			_timer.text += "\nSwap roles: look at a teammate, press [F] (%ds)" % ((_swap_end_ms - Time.get_ticks_msec()) / 1000)
 	else:

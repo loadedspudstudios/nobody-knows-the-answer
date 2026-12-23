@@ -113,7 +113,7 @@ The World's Second-Largest Button, four feet across and the pride of the Millbro
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
 - **[D5] Lift the print: trolley handle** (lift, Print Compare)  
-  _Dust the handle, then pick the best of three lifts._  
+  _Brush it clean. Tell the Lead what you see._  
   - Lift 1: gravy → inconclusive, E36: "Definitely gravy. Tuesday's."  
   - Lift 2: a woolly right hand ✔ → E16: "Clean lift! It's in Print Compare now."  
   - Lift 3: a waiter's thumb: "Colin's. He sends his regards."  
@@ -192,8 +192,8 @@ The World's Second-Largest Button, four feet across and the pride of the Millbro
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D8] Cross-reference two logs** (crossref, Surveillance)  
-  _Pick a pair of entries. If they line up, the station prints a MATCH card for the board._  
+- **[D8] Find the fake: lost property** (crossref, Surveillance)  
+  _One thing on the tray isn't real._  
   - Band 14 magnets 21:12 + staff key 3 OUT 21:40 (locks 15s): "No match. Just two people having separate evenings."  
   - Band 22 OUT 21:16 + cafe order screen 21:17 ✔ → E19: "MATCH! Printing a timeline card."  
   - Tour IN 21:01 + tour OUT 21:40: "They line up: one tour, thirty guests, one very full bladder."  
@@ -277,6 +277,9 @@ The World's Second-Largest Button, four feet across and the pride of the Millbro
   - Who folds the napkins? (locks 20s): "Me. They're swans. They're meant to be swans."  
   - What's good here? (locks 20s): "The door. Sorry. Long night."  
   - Is a trolley missing? ✔ → E34: "Not now. But at ten past nine..."  
+- **[D21] Follow the details: who saw it?** (faces, Witness Statements)  
+  _Somebody saw it happen. Find their face._  
+  - The face that fits ✔ → next hop: "It's Colin! You can ring them now."  
 
 - **[J6] Interview: Colin, cafe waiter** (witness, Witness Statements) → E21 (Signed statement: Colin, cafe waiter)  
   - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  

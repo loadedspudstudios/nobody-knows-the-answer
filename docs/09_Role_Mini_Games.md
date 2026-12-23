@@ -1,6 +1,6 @@
 # Role mini games and the Lead's manual
 
-Approved by Josh 2026-12-23. Not built yet: the tasks are Phase 33 in `03_Development_Phases.md`. Where this file and an older doc differ, this one wins once Phase 33 is built.
+Approved by Josh 2026-12-23. The tasks are Phase 33 in `03_Development_Phases.md`. Step 1 is built: the manual (L1), strikes, Lift the print (F1), Find the fake (I1) and Follow the details (D6). Where this file and an older doc differ, this one wins.
 
 The Lead holds the case manual. The other roles have the evidence in front of them, but not the rules for solving it. They describe what they see, the Lead finds the right page and talks them through it, and a right answer earns the clue. The models are Keep Talking and Nobody Explodes (one player sees the bomb, the others read the manual) and Don't Panic! It is Just Turbulence (a pilot in a failing cockpit, guided by a controller with a cryptic manual).
 
@@ -39,7 +39,7 @@ Numbers are starting guesses to tune in playtests.
 | Players | Who does what |
 |---|---|
 | 2 | Lead. The other person covers Forensics, Intelligence and Field |
-| 3 | Lead. The two others share Forensics, Intelligence and Field |
+| 3 | Lead. One has Forensics and Intelligence, one has Field |
 | 4 | One role each |
 
 Whoever covers several roles still gets one set of tasks, mixed from those roles.

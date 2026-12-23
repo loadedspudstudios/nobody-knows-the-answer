@@ -1,0 +1,312 @@
+class_name P33Test
+extends Node
+## Phase 33 checks: both halves of a mini game always lead to one answer, each half only reaches its own role, a strike
+## speeds the clock up, and two players really can solve one by telling each other what they see. --p33_shots takes the
+## pictures. This node exists on every peer, so the clients can talk to whoever is the Lead.
+
+const KINDS: Array[String] = ["lift", "fake", "faces"]
+const SEEDS: int = 120  # per kind and level
+
+var _told: Dictionary = {}  # "dig/try" -> the index the Lead said
+
+
+func _scene() -> Node:
+	return get_tree().current_scene
+
+
+func _d() -> Director:
+	return _scene().get_node("Director") as Director
+
+
+func _inv() -> Investigation:
+	return _scene().get_node("Investigation") as Investigation
+
+
+func _mg() -> MiniGames:
+	return _scene().get_node("MiniGames") as MiniGames
+
+
+func _wait(s: float) -> void:
+	await get_tree().create_timer(s).timeout
+
+
+func _rng(what: String) -> RandomNumberGenerator:
+	var r := RandomNumberGenerator.new()
+	r.seed = what.hash()
+	return r
+
+
+# --- the puzzles themselves ------------------------------------------------------------------
+
+## Follow the manual to the letter, for many layouts: there is always one thing left, and it's the answer.
+func rules() -> Dictionary:
+	var out := {}
+	for kind: String in KINDS:
+		var game := MiniGame.of(kind)
+		var one := true
+		var same := true
+		var needed := true
+		var spread := {}
+		for level: int in 3:
+			for n: int in SEEDS:
+				var key := "%s/%d/%d" % [kind, level, n]
+				var f := {"number": ["odd", "even"][n % 2], "stamp": CaseLibrary.STAMPS[n % 3], "weather": CaseLibrary.WEATHER.keys()[(n / 2) % 3], "victim": "Somebody"}
+				var pages := game.pages(level, _rng(key))
+				var half := game.deal(level, _rng(key + "d"), pages, f)
+				var got := game.left(pages, half["seen"], f)
+				if got != [half["answer"]] or int(half["trap"]) == int(half["answer"]):
+					one = false
+					print("[p33] %s leaves %s, not %d" % [key, got, half["answer"]])
+				same = same and str(game.deal(level, _rng(key + "d"), pages, f)) == str(half)
+				spread[half["answer"]] = true
+				if kind != "fake":  # leaving out any step must leave more than one
+					var page := game.page_for(pages, half["seen"])
+					for k: int in (page["steps"] as Array).size():
+						var less := page.duplicate()
+						less["steps"] = (page["steps"] as Array).filter(func(s: Dictionary) -> bool: return s != page["steps"][k])
+						needed = needed and game.left([less], half["seen"], f).size() > 1
+		out["p33_%s_has_one_answer" % kind] = one
+		out["p33_%s_is_dealt_the_same_again" % kind] = same
+		out["p33_%s_needs_every_step" % kind] = needed and spread.size() >= 4
+	var all_tiers := CaseTiers.all()
+	var harder := true
+	for i: int in range(1, all_tiers.size()):
+		harder = harder and int(all_tiers[i]["mini"][0]) * 3 + int(all_tiers[i]["mini"][1]) >= int(all_tiers[i - 1]["mini"][0]) * 3 + int(all_tiers[i - 1]["mini"][1])
+	out["p33_harder_drawers_have_harder_games"] = harder
+	out["p33_the_lead_only_leads"] = range(2, 5).all(func(n: int) -> bool: return Roles.slots_for(n)[0] == [Roles.LEAD])
+	return out
+
+
+# --- the host, during a case -------------------------------------------------------------------
+
+## Who was sent what so far. Call it before any test borrows a role.
+func private() -> Dictionary:
+	var d := _d()
+	var games := _mg()
+	var ok := not games.views_sent.is_empty()
+	var manuals := {}
+	for v: Dictionary in games.views_sent:
+		ok = ok and v["role"] in d.roles.get(v["peer"], []) and not d.is_ghost(v["peer"])
+		var text := JSON.stringify(v["data"])
+		if v["what"] == "manual":
+			manuals[v["peer"]] = true
+			ok = ok and not ["\"seen\"", "\"answer\"", "\"marks\"", "\"items\"", "\"faces\":["].any(func(s: String) -> bool: return text.contains(s))
+		else:
+			ok = ok and not ["\"rows\"", "\"answer\"", "\"trap\"", "\"steps\"", "\"map\""].any(func(s: String) -> bool: return text.contains(s))
+	return {"p33_each_half_only_goes_to_its_role": ok, "p33_one_player_has_the_manual": manuals.size() == 1}
+
+
+## Put a mini game and its dig back to the start.
+func _fresh(id: String) -> void:
+	var inv := _inv()
+	(_mg()._games[id] as Dictionary).merge({"lock_ms": 0, "done": false, "last": ""}, true)
+	(inv._dig_host[id] as Dictionary).merge({"used": {}, "lock_ms": 0, "done": false, "solved": false, "open": true}, true)
+	for o: Dictionary in inv._digs_by_id[id]["options"]:
+		for k: String in ["unlocks", "inconclusive"]:
+			if o.has(k):
+				inv._unlocked.erase(o[k])
+
+
+func _of_kind(kind: String) -> String:
+	for id: String in _mg()._games:
+		if _mg()._games[id]["kind"] == kind:
+			return id
+	return ""
+
+
+func host_run() -> Dictionary:
+	var out := {}
+	var d := _d()
+	var inv := _inv()
+	var mg := _mg()
+	var held: Array = inv._roles.get(1, [])
+	var was := mg.host_snapshot({})
+	var levels := mg._levels
+	mg.host_deal({"lift": MiniGame.BRUTAL, "fake": MiniGame.EASY, "faces": MiniGame.TRICKY})
+	var id := _of_kind("lift")
+	_fresh(id)
+	var g: Dictionary = mg._games[id]
+	g["try"] = 0
+	mg._lay_out(id)
+	mg.strikes = 0
+	d.host_set_rate(1.0)
+	var other := func() -> int:  # neither the right one nor the smudged one
+		return range(7).filter(func(i: int) -> bool: return not i in [int(g["half"]["answer"]), int(g["half"]["trap"])])[0]
+	inv._roles[1] = [Roles.LEAD]
+	out["p33_the_lead_cannot_answer"] = not mg.host_answer(1, id, 0, int(g["half"]["answer"])) and not g["done"] and mg.strikes == 0
+	inv._roles[1] = [Roles.FORENSIC]
+	inv.request_dig(id, 0)
+	out["p33_no_way_round_the_game"] = (inv._dig_host[id]["used"] as Dictionary).is_empty()
+	var before := str(g["half"])
+	var left := d.time_left()
+	mg.host_answer(1, id, 0, other.call())
+	out["p33_wrong_is_a_strike_and_a_new_table"] = mg.strikes == 1 and int(g["try"]) == 1 and str(g["half"]) != before and int(g["lock_ms"]) > Time.get_ticks_msec()
+	out["p33_a_strike_only_speeds_the_clock_up"] = is_equal_approx(d.clock_rate, 1.1) and absf(d.time_left() - left) < 0.5
+	mg.host_answer(1, id, 1, int(g["half"]["answer"]))
+	var locked: bool = not g["done"]
+	g["lock_ms"] = 0
+	mg.host_answer(1, id, 0, int(g["half"]["answer"]))
+	out["p33_late_and_locked_answers_do_nothing"] = locked and not g["done"] and mg.strikes == 1
+	for i: int in 3:
+		g["lock_ms"] = 0
+		mg.host_answer(1, id, int(g["try"]), other.call())
+	var t0 := d.time_left()
+	await _wait(1.0)
+	var ran := t0 - d.time_left()
+	out["p33_three_strikes_is_the_most"] = mg.strikes == 3 and is_equal_approx(d.clock_rate, 1.3) and ran > 1.2 and ran < 1.75
+	# a saved case comes back with the same table
+	var saved: Dictionary = JSON.parse_string(JSON.stringify(mg.host_snapshot({})))
+	before = str(g["half"])
+	g["try"] = 0
+	mg.strikes = 0
+	d.host_set_rate(1.0)
+	mg.host_restore(saved, {})
+	out["p33_a_saved_case_keeps_table_and_strikes"] = str(g["half"]) == before and mg.strikes == 3 and is_equal_approx(d.clock_rate, 1.3)
+	_fresh(id)
+	mg.host_answer(1, id, int(g["try"]), int(g["half"]["trap"]))
+	out["p33_the_smudged_one_proves_nothing"] = bool(g["done"]) and inv._dig_host[id]["done"] and not inv._dig_host[id]["solved"]
+	_fresh(id)
+	mg.host_answer(1, id, int(g["try"]), int(g["half"]["answer"]))
+	out["p33_the_right_one_solves_the_task"] = bool(g["done"]) and inv._dig_host[id]["solved"]
+	# finding the witness is what lets anybody ring them
+	inv._roles[1] = [Roles.FIELD]
+	var face := _of_kind("faces")
+	var work := _scene().get_node("Casework") as Casework
+	var j: Dictionary = work._jobs.values().filter(func(x: Dictionary) -> bool: return str(x.get("after", "")) == face)[0]
+	var st: Dictionary = work._st[j["id"]]
+	st["open"] = false
+	var steps_was := int(st["step"])
+	work.host_step(1, j["id"], steps_was, 0)
+	var shut := int(st["step"]) == steps_was
+	_fresh(face)
+	mg.host_answer(1, face, int(mg._games[face]["try"]), int(mg._games[face]["half"]["answer"]))
+	out["p33_find_the_witness_then_ring_them"] = shut and st["open"]
+	# the Lead drops out: whoever takes over keeps no evidence role while there is somebody else to have it
+	var roles_was := d.roles
+	d.roles = {101: [Roles.LEAD], 102: [Roles.FORENSIC], 103: [Roles.INTEL], 104: [Roles.FIELD]}
+	var players_was := Net.players
+	Net.players = {101: {}, 102: {}, 103: {}, 104: {}}
+	out["p33_evidence_never_goes_to_the_lead"] = not 101 in d.hand_over_to(103) and 102 in d.hand_over_to(103)
+	var anybody := d.hand_over_to(101).size() == 3
+	d.roles.erase(101)
+	out["p33_a_new_lead_hands_their_evidence_on"] = anybody and d._spare_hands(102) in [103, 104]
+	Net.players = players_was
+	d.roles = roles_was
+	# and leave the office as it was
+	inv._roles[1] = held
+	work.host_sync_to(1)
+	mg.host_deal(levels)
+	mg.host_restore(was, {})
+	mg._c_strikes.rpc(0, "")
+	d.host_set_rate(1.0)
+	return out
+
+
+# --- clients: two people talking -----------------------------------------------------------------
+
+func _lead() -> int:
+	for p: int in _d().roles:
+		if Roles.LEAD in (_d().roles[p] as Array):
+			return p
+	return 0
+
+
+@rpc("any_peer", "call_local", "reliable")
+func _i_see(id: String, attempt: int, kind: String, seen: Dictionary) -> void:
+	## On the Lead's machine: look it up with what the Lead has, which is the manual and the case folder.
+	for ch: Dictionary in _mg().manual:
+		if ch["kind"] == kind:
+			var b := _d().case_public
+			var f := {"number": "odd" if int(b["number"]) % 2 == 1 else "even", "stamp": b["stamp"], "weather": b["weather"]}
+			var got := MiniGame.of(kind).left(ch["pages"], seen, f)
+			_take_that_one.rpc_id(multiplayer.get_remote_sender_id(), id, attempt, got[0] if got.size() == 1 else -1)
+
+
+@rpc("any_peer", "call_local", "reliable")
+func _take_that_one(id: String, attempt: int, index: int) -> void:
+	_told["%s/%d" % [id, attempt]] = index
+
+
+## A client plays every mini game it has by telling the Lead what it sees.
+func play(mine: Array) -> Dictionary:
+	var mg := _mg()
+	var out := {"p33_only_the_lead_has_the_manual": (Roles.LEAD in mine) == (not mg.manual.is_empty()),
+		"p33_only_my_games": mg.games.all(func(g: Dictionary) -> bool: return g["role"] in mine)}
+	if Roles.LEAD in mine:
+		out["p33_the_lead_has_no_evidence"] = mg.games.is_empty()
+		return out
+	var solved := true
+	for g: Dictionary in mg.games.duplicate():
+		var key := "%s/%d" % [g["id"], g["try"]]
+		_i_see.rpc_id(_lead(), g["id"], g["try"], g["kind"], g["seen"])
+		var t := 0.0
+		while not _told.has(key) and t < 5.0:
+			await _wait(0.1)
+			t += 0.1
+		mg.request_answer.rpc_id(1, g["id"], g["try"], int(_told.get(key, -1)))
+		t = 0.0
+		while not mg.mine(g["id"]).get("done", false) and t < 5.0:
+			await _wait(0.1)
+			t += 0.1
+		solved = solved and mg.mine(g["id"]).get("done", false)
+	if not mg.games.is_empty():
+		out["p33_two_halves_solve_it"] = solved
+	return out
+
+
+# --- screenshots: --p33_shots ------------------------------------------------------------------------
+
+func shots(prefix: String, snap: Callable) -> void:
+	var d := _d()
+	var mg := _mg()
+	(_scene().get_node("LobbyUI") as Node).call("_close_resume")
+	d.unlock_all = true
+	Player.find(get_tree(), 1).request_release.rpc_id(1, Vector3(0, 0, -1), false)
+	d._t.merge({"panel": 0.2, "group": 0.2, "briefing": 0.5, "swap": 0.2, "investigation": 900.0, "results": 600.0}, true)
+	d.request_propose(OS.get_environment("CASE") if OS.get_environment("CASE") != "" else "case_01")
+	while Session.state != Session.State.INVESTIGATION:
+		await _wait(0.1)
+	await _wait(0.8)
+	var station := _scene().get_node("StationUI")
+	var book := _scene().get_node("ManualUI") as ManualUI
+	for level: int in 3:
+		mg.host_deal({"lift": level, "fake": level, "faces": level})
+		for kind: String in KINDS:
+			var id := _of_kind(kind)
+			var g := mg.mine(id)
+			station.call("open", g["role"])
+			station.call("_show_tool", g["tool"], id)
+			await _wait(0.4)
+			if kind == "lift":
+				await snap.call("%s_%s_%d_dirty.png" % [prefix, kind, level])
+				for c: Node in station.find_children("*", "Control", true, false):
+					if c is MiniView.Dirty:
+						(c as MiniView.Dirty).clean()
+				await _wait(0.2)
+			await snap.call("%s_%s_%d.png" % [prefix, kind, level])
+			station.call("close")
+		book.open()
+		for ch: int in mg.manual.size():
+			for p: int in (mg.manual[ch]["pages"] as Array).size():
+				book.turn_to(ch, p)
+				await _wait(0.3)
+				await snap.call("%s_manual_%d_%s_%d.png" % [prefix, level, mg.manual[ch]["kind"], p])
+		book.close()
+	# the folder, a strike, and what a solved one looks like
+	var lift := _of_kind("lift")
+	var h: Dictionary = mg._games[lift]
+	station.call("open", Roles.FORENSIC)
+	station.call("_show_tool", h["tool"], lift)
+	mg.host_answer(1, lift, int(h["try"]), range(7).filter(func(i: int) -> bool: return not i in [int(h["half"]["answer"]), int(h["half"]["trap"])])[0])
+	await _wait(0.5)
+	await snap.call(prefix + "_strike.png")
+	h["lock_ms"] = 0
+	mg.host_answer(1, lift, int(h["try"]), int(h["half"]["answer"]))
+	await _wait(0.5)
+	await snap.call(prefix + "_solved.png")
+	station.call("close")
+	await _wait(0.3)
+	await snap.call(prefix + "_hud.png")
+	_scene().get_node("LobbyUI").call("_case_file_key")
+	await _wait(0.6)
+	await snap.call(prefix + "_folder.png")

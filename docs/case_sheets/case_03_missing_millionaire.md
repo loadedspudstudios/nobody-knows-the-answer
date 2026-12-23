@@ -116,7 +116,7 @@ Eccentric shipping millionaire Reginald Vanderhoff vanished from his own 70th bi
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
 - **[D5] Lift the print: yacht wheel** (lift, Print Compare)  
-  _Dust the wheel, then pick the best of three lifts._  
+  _Brush it clean. Tell the Lead what you see._  
   - Lift 1: salty but clean ridges ✔ → E18: "Clean lift! It's in Print Compare now."  
   - Lift 2: a seagull footprint (locks 15s): "A seagull. It also has no alibi, but it can't send email."  
   - Lift 3: sunscreen smear → inconclusive, E38: "SPF 50. Very responsible. Very useless."  
@@ -198,8 +198,8 @@ Eccentric shipping millionaire Reginald Vanderhoff vanished from his own 70th bi
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D8] Cross-reference two logs** (crossref, Surveillance)  
-  _Pick a pair of entries. If they line up, the station prints a MATCH card for the board._  
+- **[D8] Find the fake: lost property** (crossref, Surveillance)  
+  _One thing on the tray isn't real._  
   - Cassandra's call 21:28 + boathouse door 21:20 (locks 15s): "Close in time, but her phone was in the garden, not the boathouse. Sis says hi."  
   - Yacht departs 21:25 + overdue loan notice: "Interesting together, but not a time match."  
   - Yacht at Gull Island 23:05 + ransom email 23:47 ✔ → E21: "MATCH! Printing a timeline card."  
@@ -208,8 +208,8 @@ Eccentric shipping millionaire Reginald Vanderhoff vanished from his own 70th bi
   - Gull Island Marina Cafe: ""A young man in a pastel sweater used our Wi-Fi last night and didn't buy anything. Also there's an old man here yelling about cake.""  
   - Lucky Seven Lending: ""Calling for Percy Vanderhoff. Tell him we're very patient people. Until Friday.""  
   - 'Sis' (from Cassandra's phone): ""Is the cruise still a surprise? Tell Reggie nothing! Oh no. Is he missing? Is the cruise off?""  
-- **[D17] Cross-reference: 23:35 at the side door** (crossref, Surveillance) · opens when Field Investigator pins E14  
-  _Somebody came in wet at 23:35. What else happened just before that?_  
+- **[D17] Find the fake: 23:35 at the side door** (crossref, Surveillance) · opens when Field Investigator pins E14  
+  _One thing on the tray isn't real._  
   - Cassandra's call ends 21:41 + side door 23:35 (locks 15s): "No match. That's just two people being late."  
   - Yacht back at the dock 23:30 + side door 23:35 ✔ → E35: "MATCH! Printing a timeline card."  
   - Catering van 20:10 + side door 23:35 (locks 15s): "No match. The van never moved. Neither did the shrimp."  
@@ -288,6 +288,9 @@ Eccentric shipping millionaire Reginald Vanderhoff vanished from his own 70th bi
   - Wine cellar (locks 15s): "Bottles, dust, and one butler's guilty footprint. No Reginald."  
   - Gull Island ✔ → E34: "The only thing past the dock that a yacht can reach. Trail map filed."  
   - Catering van (locks 15s): "Forty vol-au-vents. None of them Reginald."  
+- **[D21] Follow the details: who saw it?** (faces, Witness Statements)  
+  _Somebody saw it happen. Find their face._  
+  - The face that fits ✔ → next hop: "It's Tyler! You can ring them now."  
 
 - **[J6] Interview: Tyler, valet** (witness, Witness Statements) → E23 (Signed statement: Tyler, valet)  
   - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
@@ -420,7 +423,7 @@ Percy owed $1.8M to Lucky Seven Lending. He left a note luring Reginald to the b
 **Evidence chains** (pinning the first item opens the task; the other department sees only the kind of task until then)
 
 - Intelligence Analyst pins E04 (Boathouse sensors and yacht GPS) → Field Investigator gets D16 (Last seen trail: Reginald) → E34 · reconstruct, waiting card: "The trail of sightings"
-- Field Investigator pins E14 (Witness: Tyler, valet) → Intelligence Analyst gets D17 (Cross-reference: 23:35 at the side door) → E35 · alibi, waiting card: "Two records to compare"
+- Field Investigator pins E14 (Witness: Tyler, valet) → Intelligence Analyst gets D17 (Find the fake: 23:35 at the side door) → E35 · alibi, waiting card: "Two records to compare"
 - Lead Investigator pins E01 (Statement: Percy Vanderhoff) → Forensics Specialist gets D18 (Lab test: the party punch bowl) → E36 · statement, waiting card: "A second sample to test"
 - Forensics Specialist pins E10 (Coat check: Percy's boat shoes) → Lead Investigator gets D19 (Quick word: Percy Vanderhoff, about his shoes) → E37 · identify, waiting card: "One more question for a suspect"
 
