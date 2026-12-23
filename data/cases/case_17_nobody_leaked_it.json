@@ -1080,17 +1080,7 @@
       "title": "What was in slot B7?",
       "unlocks": "E42",
       "steps": [
-        {
-          "type": "profile",
-          "prompt": "People noticed three things about it.",
-          "wanted": ["Upside down", "Weighs nothing", "Rattles like paper"],
-          "answer": 1,
-          "options": [
-            {"label": "A normal tube of crisps", "facts": ["Right way up", "Heavy", "Rattles like crisps"], "reply": "They fall in the right way up."},
-            {"label": "A refilled tube", "facts": ["Upside down", "Weighs nothing", "Rattles like paper"], "reply": "Somebody put it in from the front."},
-            {"label": "A trapped mouse", "facts": ["Upside down", "Weighs nothing", "Bites"], "reply": "There's a different slot for that."}
-          ]
-        }
+        {"type": "fits", "prompt": "People noticed three things about it.", "wanted": ["Upside down", "Weighs nothing", "Rattles like paper"], "done": "A refilled tube", "reply": "Somebody put it in from the front."}
       ]
     }
   ],

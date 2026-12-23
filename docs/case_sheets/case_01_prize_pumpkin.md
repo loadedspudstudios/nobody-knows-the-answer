@@ -300,7 +300,7 @@ Big Bertha, a 1,100 lb Atlantic Giant pumpkin and favorite to win the Millbrook 
   - Search the scene (mini game) finds Produce Pavilion: The podium ("The dust shows a big round gap. Rolled, not carried."); Pie tent, round the back: The bolt in the wall ("A chain hangs off it. Open, not cut."); Food court: Stall 7 ("The back flap is open. Something big is in there.")  
 
 - **[J9] Which cart made the tracks?** (identify, Scene Photos) → E41 (ID report: the cart)  
-  - Lou heard it. The mud kept it. Hay wagon ("Too many wheels. The horse agrees.") / **Pie tent dolly** ✔ ("Squeak. Squeak. That's the one.") / Wheelbarrow ("One wheel can't make two tracks. It tried.")  
+  - Lou heard it. The mud kept it. What fits the description? (mini game) finds **Pie tent dolly**: Two wheels, Narrow tyres, Left wheel squeaks  
 
 ## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)
 

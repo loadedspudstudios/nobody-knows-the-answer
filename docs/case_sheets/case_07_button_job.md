@@ -298,7 +298,7 @@ The World's Second-Largest Button, four feet across and the pride of the Millbro
   - Search the scene (mini game) finds Hall of Buttons: The rope barrier ("Unhooked, and politely put back."); Museum cafe: Table 12 ("No tablecloth. It looks embarrassed."); Car park: The van in bay 9 ("Something beige. Something round.")  
 
 - **[J9] Which van was waiting?** (identify, Scene Photos) → E41 (ID report: the van)  
-  - A guest got stuck behind it. Cafe bread van ("It's bread. All the way down.") / **Plum Knitwear van** ✔ ("The passenger seat has a sweater on.") / Zipper Museum bus ("You have to unzip it to get in.")  
+  - A guest got stuck behind it. What fits the description? (mini game) finds **Plum Knitwear van**: Beige, Low at the back, Wool on the seats  
 
 ## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)
 

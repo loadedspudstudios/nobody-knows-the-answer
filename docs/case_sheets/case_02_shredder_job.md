@@ -303,7 +303,7 @@ Papyrus & Sons Paper Co. is $48,000 short ahead of Friday's audit. Last night so
   - Search the scene (mini game) finds Back stairs: The bottom step ("Confetti. Tiny payroll confetti."); Parking lot: Space 3 ("A drip of mustard, still wet."); Accounting: Under the desk ("A green pen, with a label on it.")  
 
 - **[J9] Whose car was it?** (identify, Scene Photos) → E42 (ID report: the car in the lot)  
-  - Rosa saw it at half past seven. Linda's car ("Very tidy. There's a filing cabinet in it.") / Theo's car ("He said the sticker came with it.") / **Doug's car** ✔ ("You can smell the match.")  
+  - Rosa saw it at half past seven. What fits the description? (mini game) finds **Doug's car**: Big and brown, Grill sticker, Smells of onions  
 
 ## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)
 

@@ -309,7 +309,7 @@ Mittens, an orange tabby of considerable size and zero loyalty, has vanished fro
   - Search the scene (mini game) finds Henderson hedge: The gap in the hedge ("Cat-sized. A big cat, but still."); Pham driveway: The wet tracks ("Two thin lines, going up. None come back."); Pham backyard: Tree house window ("There's something in there.")  
 
 - **[J9] Which wagon rolled past?** (identify, Scene Photos) → E43 (ID report: the wagon)  
-  - The doorbell heard it before it saw it. Trout's golf cart ("It beeps. It's also not allowed. Rule 88.") / Mrs. Ono's cart ("Those are potatoes. We asked them.") / **Kevin's wagon** ✔ ("Wagons don't meow. This one did.")  
+  - The doorbell heard it before it saw it. What fits the description? (mini game) finds **Kevin's wagon**: Red, Blanket on top, Meows  
 
 ## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)
 

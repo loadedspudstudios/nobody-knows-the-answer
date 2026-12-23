@@ -15,7 +15,7 @@ ROOMS = {"interrogation", "forensics", "cctv", "archive"}  # P9-07, must match O
 # P25, P26: the longer jobs (must match src/case/casework.gd and src/ui/pattern_view.gd). kind -> role, the steps it takes
 JOBS = {"exam": ("forensic", ["uv", "photo", "compare"]), "compare": ("forensic", ["ripped", "compare"]), "finance": ("intel", ["pick", "money", "pick"]),
         "cctv": ("intel", ["pick", "camera", "still", "who"]), "search": ("intel", ["record", "message"]),
-        "witness": ("field", ["phone", "ask", "ask", "ask"]), "scene": ("field", ["tape"]), "identify": ("field", ["profile"])}
+        "witness": ("field", ["phone", "ask", "ask", "ask"]), "scene": ("field", ["tape"]), "identify": ("field", ["fits"])}
 JOB_MIX = sorted([*JOBS, "witness"])  # one of each, and two witnesses: one who saw it and one who thinks so
 LOOK_SIZE = {"print": (4, 4), "casing": (3, 3), "shoe": (3, 3), "fabric": (3, 3), "hair": (4, 4), "toolmark": (2, 6), "blood": (3, 3), "dna": (3, 8)}
 JOB_ICONS = {"record", "log", "mugshot", "map", "photo", "text", "post", "email"}
@@ -77,20 +77,17 @@ def check_jobs(c, cid, hidden, unlocked_by):
             if s["type"] == "phone":  # P33: what they say after Phone a witness, by the tone it ended on (friendly, calm, firm)
                 if len(s.get("say", [])) != 3 or any(not 1 <= len(x) <= 60 for x in s["say"]): errs.append(f"{cid}: {sid} needs 3 ways to say hello (1-60)")
             if s["type"] == "ripped" and not (1 <= len(s.get("done", "")) <= 34 and 1 <= len(s.get("reply", "")) <= 60): errs.append(f"{cid}: {sid} needs done (1-34) and reply (1-60)")
+            if s["type"] == "fits":  # P33: What fits the description?, about a thing
+                if len(s.get("wanted", [])) != 3 or any(not 1 <= len(t) <= 20 for t in s["wanted"]) or not 1 <= len(s.get("done", "")) <= 24 or not 1 <= len(s.get("reply", "")) <= 60: errs.append(f"{cid}: {sid} needs 3 wanted lines (1-20), done (1-24) and reply (1-60)")
             if s["type"] == "tape":  # P33: Search the scene, and what the three tapes turn up
                 sp = s.get("spots", [])
                 if len(sp) != 3 or any(set(x) != {"place", "label", "reply"} or not 1 <= len(x["place"]) <= 28 or not 1 <= len(x["label"]) <= 28 or not 1 <= len(x["reply"]) <= 60 for x in sp): errs.append(f"{cid}: {sid} needs 3 spots with a place (1-28), label (1-28) and reply (1-60)")
-            if s["type"] in ("photo", "still", "phone", "ripped", "tape"): continue
+            if s["type"] in ("photo", "still", "phone", "ripped", "tape", "fits"): continue
             o = s.get("options", [])
             if len(o) != 3 or s.get("answer") not in (0, 1, 2): errs.append(f"{cid}: {sid} needs 3 options and an answer 0-2"); continue
-            lab, rep = {"ask": (42, 90), "profile": (24, 60)}.get(s["type"], (34, 60))
+            lab, rep = {"ask": (42, 90)}.get(s["type"], (34, 60))
             if len({x.get("label") for x in o}) != 3 or any(not 1 <= len(x.get("label", "")) <= lab or any(not 1 <= len(r) <= rep for r in x.get("replies", [x.get("reply", "")])) for x in o): errs.append(f"{cid}: {sid} options need different labels (1-{lab}) and replies (1-{rep})")
             if any(len(x.get("replies", [0] * 3)) != 3 for x in o): errs.append(f"{cid}: {sid} replies are one per tone: friendly, calm, firm")
-            if s["type"] == "profile":
-                w = s.get("wanted", [])
-                if len(w) != 3 or any(len(x.get("facts", [])) != 3 for x in o) or any(not 1 <= len(t) <= 20 for t in w + [t for x in o for t in x.get("facts", [])]): errs.append(f"{cid}: {sid} needs 3 wanted lines and 3 facts per profile (1-20)")
-                elif [x["facts"] == w for x in o] != [i == s["answer"] for i in range(3)]: errs.append(f"{cid}: {sid} only the right profile may fit all 3 lines")
-
             if any(len(x.get("sub", "")) > 16 or x.get("icon", "record") not in JOB_ICONS for x in o): errs.append(f"{cid}: {sid} option sub is 16 characters at most and icon one of {sorted(JOB_ICONS)}")
             if s["type"] == "uv" and (len({tuple(x.get("at", [])) for x in o}) != 3 or any(len(x.get("at", [])) != 3 for x in o)): errs.append(f"{cid}: {sid} spots need three different at [x,y,z]")
             if s["type"] == "compare":
@@ -643,6 +640,7 @@ for f, base, c, cid in dealt_cases():
             L.append(f"- **[{j['id']}] {j['title']}** ({j['kind']}, {where}) → {j['unlocks']} ({ev[j['unlocks']]['title']})  ")
             for sp in j["steps"]:
                 if sp["type"] == "phone": L.append("  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  ")
+                elif sp["type"] == "fits": L.append(f"  - {sp['prompt']} What fits the description? (mini game) finds **{sp['done']}**: {', '.join(sp['wanted'])}  ")
                 elif sp["type"] == "tape": L.append("  - Search the scene (mini game) finds " + "; ".join(f"{x['place']}: {x['label']} (\"{x['reply']}\")" for x in sp["spots"]) + "  ")
                 elif sp["type"] == "photo": L.append("  - Photograph it dead centre (a sloppy shot is INCONCLUSIVE; take another)  ")
                 elif sp["type"] == "ripped": L.append(f"  - {sp['prompt']} Put it back together (mini game)  ")

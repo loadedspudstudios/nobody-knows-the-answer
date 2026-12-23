@@ -1081,17 +1081,7 @@
       "title": "What's ticking under the table?",
       "unlocks": "E42",
       "steps": [
-        {
-          "type": "profile",
-          "prompt": "Three things you noticed about it.",
-          "wanted": ["Ticks", "In a biscuit tin", "Taped down"],
-          "answer": 2,
-          "options": [
-            {"label": "A clockwork mouse", "facts": ["Ticks", "Runs about", "Chased by Marmalade"], "reply": "He got it in week one."},
-            {"label": "A biscuit", "facts": ["In a biscuit tin", "Quiet", "Delicious"], "reply": "If it's ticking, don't eat it."},
-            {"label": "A stopwatch", "facts": ["Ticks", "In a biscuit tin", "Taped down"], "reply": "Somebody really doesn't want it to stop."}
-          ]
-        }
+        {"type": "fits", "prompt": "Three things you noticed about it.", "wanted": ["Ticks", "In a biscuit tin", "Taped down"], "done": "A stopwatch", "reply": "Somebody really doesn't want it to stop."}
       ]
     }
   ],

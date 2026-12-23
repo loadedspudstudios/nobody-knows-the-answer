@@ -306,7 +306,7 @@ Barry the Badger, mascot of Mudchester Rovers, came out for the second half and 
   - Search the scene (mini game) finds Players' tunnel: A tape measure ("Extended. Exactly the width of a basket."); Tea hut: A row of hooks ("Visitors' passes, all together, for anyone to take."); The back lane: A lit-up window ("Launderette. One basket. One foot. Snoring.")  
 
 - **[J9] What was under the badger?** (identify, Scene Photos) → E42 (ID report: what moved the badger)  
-  - Three things people noticed on the pitch. A bored child ("Children don't go straight.") / A swan on wheels ("The club did have one. Different story.") / **A line-painting machine** ✔ ("Somebody strapped a badger to it.")  
+  - Three things people noticed on the pitch. What fits the description? (mini game) finds **A line-painting machine**: Goes straight, Leaves a white line, Hums  
 
 ## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)
 

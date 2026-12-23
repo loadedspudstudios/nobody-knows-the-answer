@@ -77,7 +77,7 @@
     { "id": "E39", "role": "forensic", "tool": "lab_request", "kind": "record", "model": "PROP_EvSample", "title": "Lab: hair in the honey lid", "pin": { "piece": "bag", "big": "RHONDA'S HAIR", "fact": "stuck in the honey lid", "prop": "PROP_EvSample" }, "hidden": true, "body": "One curly red hair, stuck under the lid of the honey jar. It's Rhonda Fiske's. She says she never goes behind the bar." },
     { "id": "E40", "role": "intel", "tool": "access_logs", "kind": "photo", "title": "Still: the DJ booth", "pin": { "piece": "photo", "big": "KYLE, 22:05", "fact": "changing Dean's song", "prop": "PROP_CRTMonitor" }, "hidden": true, "body": "A frame from the DJ booth at 22:05. Kyle Brennan is changing Dean's song and giggling. It's mean, but it isn't murder, and he's nowhere near the tea.", "timestamp": "22:05" },
     { "id": "E41", "role": "intel", "tool": "money_records", "kind": "record", "type": "record", "title": "Kyle's duet request", "pin": { "piece": "news", "big": "\"A DUET WITH DEAN\"", "fact": "asked for next week" }, "hidden": true, "body": "Karaoke entry form, handed in tonight. Singer: Kyle Brennan. Partner: Dean Castellano. Song: 'something for two'. Date: next Friday. You don't book a duet with a man you're about to poison." },
-    {"id": "E42", "role": "field", "tool": "scene_photos", "kind": "record", "type": "ident", "title": "ID report: the person in red", "pin": {"piece": "slip", "big": "RHONDA FISKE", "fact": "cardigan, glasses, key"}, "hidden": true, "body": "A red cardigan, glasses pushed up on her head, and a key to the office door. Of everybody in the bar, one person fits all three: Rhonda Fiske, who owns it."}
+    {"id": "E42", "role": "field", "tool": "scene_photos", "kind": "record", "type": "ident", "title": "ID report: the glasses", "pin": {"piece": "slip", "big": "RHONDA'S GLASSES", "fact": "gold chain, bit of tape"}, "hidden": true, "body": "A red frame, a gold chain, and tape on one side. Gary saw no face, but he saw these come out of the office. Of the three pairs in the bar, that's the pair Rhonda Fiske reads the books with."}
   ],
   "contradictions": [
     { "a": "E01", "b": "E04", "kind": "lie", "note": "Rhonda says she never went behind the bar; the camera shows a red cardigan at the tea station (needs DJ Lance's statement to tie the cardigan to Rhonda)." },
@@ -283,8 +283,8 @@
         {"place": "Owner's office", "label": "The desk monitor", "reply": "Something is taped to the screen."}
       ]}
     ] },
-    {"id": "J9", "kind": "identify", "role": "field", "tool": "scene_photos", "title": "Who came out of the office?", "unlocks": "E42", "steps": [
-      {"type": "profile", "prompt": "Gary saw no face. He saw plenty else.", "wanted": ["Red cardigan", "Glasses on her head", "Has the office key"], "answer": 2, "options": [{"label": "Mei, bartender", "facts": ["Black apron", "No glasses", "No key"], "reply": "Not one bit of red. She'd hate it."}, {"label": "Brenda, singer", "facts": ["Red scarf", "Glasses on her head", "No key"], "reply": "That scarf is not a cardigan. She checked."}, {"label": "Rhonda, owner", "facts": ["Red cardigan", "Glasses on her head", "Has the office key"], "reply": "The key is on a very big key ring."}]}
+    {"id": "J9", "kind": "identify", "role": "field", "tool": "scene_photos", "title": "Whose glasses were they?", "unlocks": "E42", "steps": [
+      {"type": "fits", "prompt": "Gary saw no face. He saw plenty else.", "wanted": ["Red frame", "On a gold chain", "Tape on one side"], "done": "Rhonda's glasses", "reply": "She only takes them off to pour tea."}
     ] }
   ],
   "chains": [

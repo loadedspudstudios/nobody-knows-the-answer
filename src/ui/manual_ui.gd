@@ -23,6 +23,8 @@ const WORDS: Dictionary = {
 	"message": ["They have a note made of symbols, glued on coloured paper.", "What was it cut from?", "Ask for the paper as well as the symbol."],
 	"witness": ["They have somebody on the phone who won't stop talking.", "What did they say when they picked up?", "Get a line read out word for word."],
 	"tapes": ["They have a tape of the place as it is now.", "What's written on the tape?", "Go down the list. One thing is different."],
+	"fits": ["They have photos. You have what the witness said, in their own words.", "What are the photos of?", "Rule them out one by one."],
+	"route": ["They have a map without a single time on it.", "How did they get there?", "Have them read out the streets."],
 	"mix": ["They have bottles with symbols, and a flask.", "What shape is the flask?", "Order matters. So do eyebrows."],
 }
 const TAB: Array[Color] = [Color(0.93, 0.56, 0.42), Color(0.55, 0.75, 0.86), Color(0.95, 0.77, 0.36), Color(0.62, 0.78, 0.52), Color(0.80, 0.66, 0.86), Color(0.90, 0.68, 0.72), Color(0.72, 0.72, 0.70), Color(0.86, 0.72, 0.54)]
@@ -302,6 +304,16 @@ class PageArt:
 						MiniArt.thing(self, Rect2(size.x / 2 - 150 + i * 104, 50, 92, 92), ["CLOCK", "PICTURE", "GNOMES"][i], 1)
 				else:
 					MiniArt.thing(self, Rect2(size.x - 66, size.y / 2 - 24, 48, 48), "GNOMES" if which[0] == "BACKYARD" else "CLOCK" if which[0] == "OFFICE" else "FLOWERS", 1)
+			"fits":
+				MiniArt.fit(self, Rect2(size.x / 2 - 130, 30, 260, 150) if big else Rect2(size.x - 104, 8, 88, size.y - 20), which[0], {"color": 1, "top": 0, "dent": -1, "many": 2, "sticker": -1})
+			"route":
+				var o := Vector2(size.x / 2 - 110, 40) if big else Vector2(size.x - 96, 14)
+				var u := 110.0 if big else 38.0
+				for i: int in 3:
+					draw_line(o + Vector2(i * u, 0), o + Vector2(i * u, u), Look.INK, u * 0.12)
+				for i: int in 2:
+					draw_line(o + Vector2(0, i * u), o + Vector2(2 * u, i * u), Look.INK, u * 0.12)
+				draw_polyline(PackedVector2Array([o, o + Vector2(u, 0), o + Vector2(u, u), o + Vector2(2 * u, u)]), Look.RED, u * 0.10)
 			"match":
 				if big:
 					MiniArt.ground(self, Rect2(size.x / 2 - 150, 20, 300, 160), "MUD")

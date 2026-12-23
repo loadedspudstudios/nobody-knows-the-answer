@@ -346,7 +346,7 @@ func _sanitize(j: Dictionary, st: Dictionary) -> Dictionary:
 	if s.has("options"):
 		out["options"] = (s["options"] as Array).map(func(o: Dictionary) -> Dictionary:
 			var po := {"label": o["label"]}
-			for k: String in ["sub", "icon", "at", "look", "facts"]:
+			for k: String in ["sub", "icon", "at", "look"]:
 				if o.has(k):
 					po[k] = o[k]
 			return po)
@@ -360,8 +360,6 @@ func _sanitize(j: Dictionary, st: Dictionary) -> Dictionary:
 				if x["type"] == "still":
 					out.merge(_tape(x, _director()._current))
 			out["shot"] = st["shot"]
-		"profile":
-			out["wanted"] = s["wanted"]
 	return out
 
 

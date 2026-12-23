@@ -303,7 +303,7 @@ Tomorrow is the Millbrook Cheese Roll. Hundreds of people will chase a wheel of 
   - Search the scene (mini game) finds The cellar: An empty stand ("A dent, and a smear of rind. He was lifted."); The hall window: A photo on the sill ("Somebody snapped the ramp at 22:03!"); The ramp: Four thin tracks ("Deep ones. That's no baby.")  
 
 - **[J9] What was last year's cheese?** (identify, Scene Photos) → E42 (ID report: last year's winning wheel)  
-  - A spectator wrote three things down. A small cheddar ("Only fresh ones squeak, and they don't bounce.") / **A painted foam wheel** ✔ ("Oh no. Oh, Fern.") / A very round cat ("You'd have noticed. It would have won.")  
+  - A spectator wrote three things down. What fits the description? (mini game) finds **A painted foam wheel**: Bounces, Light as a cat, Squeaks if squeezed  
 
 ## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)
 

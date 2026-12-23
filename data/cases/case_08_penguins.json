@@ -281,7 +281,7 @@
       ]}
     ] },
     {"id": "J9", "kind": "identify", "role": "field", "tool": "scene_photos", "title": "Who was the short child?", "unlocks": "E41", "steps": [
-      {"type": "profile", "prompt": "The gate measured them on the way out.", "wanted": ["62 cm tall", "No arms showing", "Wet feet"], "answer": 2, "options": [{"label": "A garden gnome", "facts": ["62 cm tall", "Both arms showing", "No feet"], "reply": "He's from the gift shop. He's not leaving."}, {"label": "A boy with a kite", "facts": ["110 cm tall", "Both arms showing", "Dry feet"], "reply": "He's a boy. He showed us his kite."}, {"label": "Sir Waddles", "facts": ["62 cm tall", "No arms showing", "Wet feet"], "reply": "Oh no. Oh, he looks so smart."}]}
+      {"type": "fits", "prompt": "The gate measured them on the way out.", "wanted": ["62 cm tall", "No arms showing", "Wet feet"], "done": "Sir Waddles", "reply": "Oh no. Oh, he looks so smart."}
     ] }
   ],
   "chains": [

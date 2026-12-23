@@ -285,7 +285,7 @@
       ]}
     ] },
     {"id": "J9", "kind": "identify", "role": "field", "tool": "scene_photos", "title": "Which boat was it?", "unlocks": "E43", "steps": [
-      {"type": "profile", "prompt": "A crab fisherman saw one go by.", "wanted": ["White hull", "Goose on the front", "No lights on"], "answer": 1, "options": [{"label": "The harbor patrol", "facts": ["White hull", "Flag on the front", "Too many lights"], "reply": "You could see this one from space."}, {"label": "The Golden Goose", "facts": ["White hull", "Goose on the front", "No lights on"], "reply": "That's a goose. No doubt about it."}, {"label": "The catering dinghy", "facts": ["Pink hull", "Goose on the front", "No lights on"], "reply": "That goose is a pate platter."}]}
+      {"type": "fits", "prompt": "A crab fisherman saw one go by.", "wanted": ["White hull", "Goose on the front", "No lights on"], "done": "The Golden Goose", "reply": "That's a goose. No doubt about it."}
     ] }
   ],
   "chains": [

@@ -1076,17 +1076,7 @@
       "title": "What was last year's cheese?",
       "unlocks": "E42",
       "steps": [
-        {
-          "type": "profile",
-          "prompt": "A spectator wrote three things down.",
-          "wanted": ["Bounces", "Light as a cat", "Squeaks if squeezed"],
-          "answer": 1,
-          "options": [
-            {"label": "A small cheddar", "facts": ["Rolls", "Heavy", "Squeaks if squeezed"], "reply": "Only fresh ones squeak, and they don't bounce."},
-            {"label": "A painted foam wheel", "facts": ["Bounces", "Light as a cat", "Squeaks if squeezed"], "reply": "Oh no. Oh, Fern."},
-            {"label": "A very round cat", "facts": ["Bounces", "Light as a cat", "Scratches"], "reply": "You'd have noticed. It would have won."}
-          ]
-        }
+        {"type": "fits", "prompt": "A spectator wrote three things down.", "wanted": ["Bounces", "Light as a cat", "Squeaks if squeezed"], "done": "A painted foam wheel", "reply": "Oh no. Oh, Fern."}
       ]
     }
   ],

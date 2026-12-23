@@ -24,25 +24,12 @@ func _wait(s: float) -> void:
 	await get_tree().create_timer(s).timeout
 
 
-## A client in Field works out who or what fits, by trying.
+## A client in Field has worked out what fits (P33Test plays it): one report, and it is theirs.
 func play(mine: Array) -> Dictionary:
 	if not Roles.FIELD in mine:
 		return {}
-	var id := ""
-	for j: Dictionary in _work().jobs:
-		if j["kind"] == "identify":
-			id = str(j["id"])
-	var before := _inv().evidence.size()
-	var t0 := Time.get_ticks_msec()
-	while not _work().mine(id).get("done", true) and Time.get_ticks_msec() - t0 < 40000:
-		var j := _work().mine(id)
-		if Time.get_ticks_msec() > int(j["lock_until_ms"]):
-			for i: int in 3:
-				if not (i in (j["now"]["used"] as Array)):
-					_work().request_step.rpc_id(1, id, int(j["step"]), i)
-					break
-		await _wait(0.15)
-	return {"p26_identification_earns_one_report": bool(_work().mine(id).get("done", false)) and _inv().evidence.size() == before + 1}
+	var done := _work().jobs.filter(func(j: Dictionary) -> bool: return j["kind"] == "identify" and j["done"])
+	return {"p26_identification_earns_one_report": done.size() == 1 and _inv().evidence.filter(func(e: Dictionary) -> bool: return e["id"] == done[0]["eid"]).size() == 1}
 
 
 func _jobs(kind: String) -> Array:
@@ -109,18 +96,9 @@ func host_run() -> Dictionary:
 	for kind: String in ["scene", "identify"]:
 		var j: Dictionary = _jobs(kind)[0]
 		var s := work.host_state(j["id"])
-		if kind == "scene":  # P33: Search the scene
-			var g: Dictionary = (_scene().get_node("MiniGames") as MiniGames)._games[j["id"] + "/0"]
-			g["lock_ms"] = 0
-			(_scene().get_node("MiniGames") as MiniGames).host_answer(1, j["id"] + "/0", int(g["try"]), int(g["half"]["answer"]))
-		elif not s["done"]:
-			s["lock_ms"] = 0
-			work.host_step(1, j["id"], int(s["step"]), (int(j["steps"][int(s["step"])]["answer"]) + 1) % 3)
-			var locked := int(s["lock_ms"]) > Time.get_ticks_msec()
-			s["lock_ms"] = 0
-			for i: int in range(int(s["step"]), (j["steps"] as Array).size()):
-				work.host_step(1, j["id"], i, int(j["steps"][i]["answer"]))
-			out["p26_%s_wrong_pick_costs_time" % kind] = locked
+		var g: Dictionary = (_scene().get_node("MiniGames") as MiniGames)._games[j["id"] + "/0"]  # P33: both are mini games now
+		g["lock_ms"] = 0
+		(_scene().get_node("MiniGames") as MiniGames).host_answer(1, j["id"] + "/0", int(g["try"]), int(g["half"]["answer"]))
 		var e: Dictionary = inv._by_id[j["unlocks"]]
 		var marks: Dictionary = inv._sheet_data(e, false)["pin"]
 		out["p26_%s_report" % kind] = bool(s["done"]) and j["unlocks"] in inv.unlocked_ids() and (marks.get("ring", false) if kind == "scene" else marks.get("ticks", []) == j["steps"][0]["wanted"])

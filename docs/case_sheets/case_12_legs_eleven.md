@@ -303,7 +303,7 @@ The Golden Jackpot at Lucky Lil's Bingo Hall is drawn in secret at 19:00 and cal
   - Search the scene (mini game) finds Table 4: A cardigan on a chair ("With a teapot for a head. People have been chatting to it."); The office: A tin, out of place ("Slid just far enough to read what's behind it."); The Palace, backstage: A tiny scarf on a hook ("You've found the smallest scarf in the world. And a ruler.")  
 
 - **[J9] What did they point with?** (identify, Scene Photos) → E42 (ID report: the thing on the easel)  
-  - The Palace crowd wrote three things down. A snooker cue ("Wrong pub, wrong game.") / **A knitting needle** ✔ ("Size four. With teeth marks.") / A bus aerial ("The driver would like that back.")  
+  - The Palace crowd wrote three things down. What fits the description? (mini game) finds **A knitting needle**: Thin and metal, Has a 4 on it, Chewed  
 
 ## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)
 

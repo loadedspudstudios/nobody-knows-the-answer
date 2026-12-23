@@ -1066,17 +1066,7 @@
       "title": "What was under the badger?",
       "unlocks": "E42",
       "steps": [
-        {
-          "type": "profile",
-          "prompt": "Three things people noticed on the pitch.",
-          "wanted": ["Goes straight", "Leaves a white line", "Hums"],
-          "answer": 2,
-          "options": [
-            {"label": "A bored child", "facts": ["Goes round", "Leaves crisps", "Hums"], "reply": "Children don't go straight."},
-            {"label": "A swan on wheels", "facts": ["Goes straight", "Hisses", "White"], "reply": "The club did have one. Different story."},
-            {"label": "A line-painting machine", "facts": ["Goes straight", "Leaves a white line", "Hums"], "reply": "Somebody strapped a badger to it."}
-          ]
-        }
+        {"type": "fits", "prompt": "Three things people noticed on the pitch.", "wanted": ["Goes straight", "Leaves a white line", "Hums"], "done": "A line-painting machine", "reply": "Somebody strapped a badger to it."}
       ]
     }
   ],

@@ -100,8 +100,6 @@ func _build() -> void:
 			_cards(now, row, wide - 360.0)
 		"ask":
 			_ask(now)
-		"profile":
-			_profiles(now)
 		_:
 			_cards(now, self, wide)
 	if str(_v["last"]) != "" and str(now["type"]) != "ask":
@@ -169,27 +167,6 @@ func _ask(now: Dictionary) -> void:
 		b.custom_minimum_size = Vector2((wide - 24.0) / 3.0, 104)
 		b.pressed.connect(send.bind(i))
 		_centred(b, str(now["options"][i]["label"]), 25, Fonts.hand(), Rect2(12, 6, b.custom_minimum_size.x - 24, 90))
-
-
-# --- P26-06: who or what fits --------------------------------------------------------------------
-
-func _profiles(now: Dictionary) -> void:
-	var said := UiKit.hbox(self, 10)
-	for w: String in now["wanted"]:
-		var chip := PanelContainer.new()
-		chip.add_theme_stylebox_override("panel", Look.slab(Look.GOLD, 3, 9, 14, 5, 3))
-		said.add_child(chip)
-		UiKit.label(w, 24, RetroScreen.INK, chip).autowrap_mode = TextServer.AUTOWRAP_OFF
-	var row := UiKit.hbox(self, 12)
-	for i: int in 3:
-		var o: Dictionary = now["options"][i]
-		var b := _pick_button(row, i, now)
-		var w := (wide - 24.0) / 3.0
-		b.custom_minimum_size = Vector2(w, 236)
-		b.pressed.connect(send.bind(i))
-		_centred(b, str(o["label"]), 27, Fonts.bold(), Rect2(10, 8, w - 20, 62))
-		for k: int in 3:
-			_centred(b, str(o["facts"][k]), 23, Fonts.hand(), Rect2(10, 78 + k * 48, w - 20, 44))
 
 
 static func item_of(n: Node, eid: String) -> Dictionary:
