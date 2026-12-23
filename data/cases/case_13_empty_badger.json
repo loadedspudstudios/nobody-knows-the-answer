@@ -537,45 +537,12 @@
   "phone_tips": ["Hello, launderette here. One of the shirts is snoring.", "You want to look at the grass. Not on it. AT it. Don't step on it."],
   "visitor": {"role": "field", "unlocks": "E32", "at": 0.5},
   "digs": [
-    {
-      "id": "D1",
-      "role": "lead",
-      "tool": "suspect_files",
-      "action": "interview",
-      "title": "Quick word: Ron Stubbs",
-      "prompt": "He's writing 'MORE GOALS' on his clipboard. He underlines it.",
+    { "id": "D1", "role": "lead", "tool": "suspect_files", "action": "timeline", "title": "Build the timeline", "prompt": "Put the night in order. The gap says what to ask.",
       "options": [
-        {"label": "WHAT DID YOU TELL THE TEAM?", "reply": "WHAT I ALWAYS TELL THEM. WORD FOR WORD."},
-        {"label": "Do you like the badger?", "reply": "HE GIVES AWAY OUR CORNERS. WITH HIS ELBOWS.", "retry_s": 20},
-        {"label": "Is that gravy?", "reply": "IT'S TACTICS."}
-      ]
-    },
-    {
-      "id": "D2",
-      "role": "lead",
-      "tool": "suspect_files",
-      "action": "interview",
-      "title": "Quick word: Fiona Fang",
-      "prompt": "Her tail is in a sling. She won't say how.",
-      "options": [
-        {"label": "How well do you know Tim?", "reply": "I know his cartwheels. I see them when I shut my eyes."},
-        {"label": "Where do you keep your pass?", "reply": "On the hook, like everybody else. Why? Is it nice, my hook?", "retry_s": 20},
-        {"label": "Can we see the ferret's feet?", "reply": "They're paws. They're velvet. Don't touch."}
-      ]
-    },
-    {
-      "id": "D3",
-      "role": "lead",
-      "tool": "suspect_files",
-      "action": "interview",
-      "title": "Quick word: Walt Mossop",
-      "prompt": "He's looking past you at the penalty spot.",
-      "options": [
-        {"label": "What was on the radio?", "reply": "Songs."},
-        {"label": "How's the pitch?", "reply": "Better. This afternoon she's much better.", "retry_s": 20},
-        {"label": "Seen any ferrets?", "reply": "One. Or thereabouts."}
-      ]
-    },
+        {"label": "WHAT DID YOU TELL THE TEAM?", "reply": "RON STUBBS: WHAT DID YOU TELL THE TEAM?\nWHAT I ALWAYS TELL THEM. WORD FOR WORD."},
+        {"label": "How well do you know Tim?", "reply": "FIONA FANG: How well do you know Tim?\nI know his cartwheels. I see them when I shut my eyes."},
+        {"label": "What was on the radio?", "reply": "WALT MOSSOP: What was on the radio?\nSongs."}
+      ] },
     {
       "id": "D4",
       "role": "lead",
@@ -719,8 +686,8 @@
       "id": "D19",
       "role": "lead",
       "tool": "suspect_files",
-      "action": "interview",
-      "title": "Quick word: Fiona Fang, about the fur",
+      "action": "lie",
+      "title": "Catch the lie: Fiona Fang, about the fur",
       "prompt": "You hold up a tuft of brown fluff. She gasps.",
       "options": [
         {"label": "Are you moulting?", "reply": "I'm in POLYESTER. I don't moult. I pill.", "retry_s": 20},

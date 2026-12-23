@@ -48,27 +48,20 @@ This one is embarrassing. The Nobody Agency keeps a secret list called 'Things W
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D1] Quick word: Rhoda Moss** (interview, Suspect Files)  
-  _She's wiping a leaf. It's one of the real ones._  
-  - How long have you worked here?: "Nineteen years, love. The big fern was a twig."  
-  - What do you think of the list? (locks 20s): "I shouldn't think anybody reads it properly. From the top."  
-  - Which plant's your favourite?: "The one nobody looks at."  
-- **[D2] Quick word: Buck Pane** (interview, Suspect Files)  
-  _He's standing on the bottom rung. He's holding on._  
-  - When do you do the top windows?: "Soon. When it's less windy. Inside."  
-  - What's your view like? (locks 20s): "Shoes. I know everybody's shoes."  
-  - Can you hold a page up?: "I can. I've got no idea what it'd be for. Seventeen down?"  
-- **[D3] Quick word: Vince Crisp** (interview, Suspect Files)  
-  _Something in his jacket goes 'crunch'._  
-  - Come into any money lately?: "How do you KNOW about that? I haven't told my MUM!"  
-  - Why's there mustard on your ear? (locks 20s): "It's a big machine."  
-  - What's in slot B7?: "Nothing. She's been broken a year. I say goodnight to her."  
+- **[D1] Build the timeline** (timeline, Suspect Files)  
+  _Put the night in order. The gap says what to ask._  
+  - How long have you worked here?: "RHODA MOSS: How long have you worked here?
+Nineteen years, love. The big fern was a twig."  
+  - When do you do the top windows?: "BUCK PANE: When do you do the top windows?
+Soon. When it's less windy. Inside."  
+  - Come into any money lately?: "VINCE CRISP: Come into any money lately?
+How do you KNOW about that? I haven't told my MUM!"  
 - **[D4] Warrant request (the Supervisor signs one)** (warrant, Suspect Files)  
   _It's his own office. He sighs, and signs exactly one._  
   - Vince's snack van: "Granted. He's got nine hundred bags of crisps and a trophy."  
   - Buck's ladder: "Granted. It's as good as new. Above rung three it IS new."  
   - The plant cupboard ✔ → E16 after 30s: "Warrant granted. The list reaches Intel in about 30 seconds."  
-- **[D17] Quick word: Vince Crisp, about an email** (interview, Suspect Files) · opens when Intelligence Analyst pins E08  
+- **[D17] Catch the lie: Vince Crisp, about an email** (lie, Suspect Files) · opens when Intelligence Analyst pins E08  
   _You show him the email. He holds it at arm's length._  
   - Did you want more than $900? (locks 20s): "For a CROSSWORD? No! That's loads!"  
   - Is this how you type? ✔ → E34: "Where are the numbers? I can't do it without numbers."  
@@ -423,7 +416,7 @@ Case number 1 has been on that list for nineteen years: 'Who took Rhoda Moss's g
 **Evidence chains** (pinning the first item opens the task; the other department sees only the kind of task until then)
 
 - Field Investigator pins E12 (Witness: Sunil, the cleaner) → Forensics Specialist gets D18 (Lab test: Sunil's sponge) → E35 · identify, waiting card: "Test what was wiped off a desk"
-- Intelligence Analyst pins E08 (Bank slip: The Daily Clue) → Lead Investigator gets D17 (Quick word: Vince Crisp, about an email) → E34 · motive, waiting card: "Ask a suspect about an email"
+- Intelligence Analyst pins E08 (Bank slip: The Daily Clue) → Lead Investigator gets D17 (Catch the lie: Vince Crisp, about an email) → E34 · motive, waiting card: "Ask a suspect about an email"
 - Lead Investigator pins E01 (Statement: Rhoda Moss) → Intelligence Analyst gets D16 (Leak trace: the three typed copies) → E33 · statement, waiting card: "Check who had which copy"
 - Forensics Specialist pins E11 (Lab: the Supervisor's coffee) → Field Investigator gets D19 (Re-interview: Sunil, about number 1) → E36 · statement, waiting card: "Ask who sends the damp letters"
 

@@ -48,27 +48,20 @@ Millbrook Zoo had twelve penguins at lunchtime. It now has eleven penguins and a
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D1] Quick word: Rex Calloway** (interview, Suspect Files)  
-  _Rex offers you a cone. It smells slightly of fish._  
-  - What was ticket 88 for?: "To visit a friend. A short friend."  
-  - What's your best seller? (locks 20s): "Vanilla. Until today. No further questions."  
-  - Can I have sprinkles?: "Take them. Take them all. I'm nervous."  
-- **[D2] Quick word: Nina Patel** (interview, Suspect Files)  
-  _Nina is wringing out a sock. Something in her pocket flaps._  
-  - Did you really count at 14:45? (locks 20s): "I counted... on them being there."  
-  - Does Sir Waddles go to strangers?: "For a sprat, he'd go to France."  
-  - What's in your pocket?: "Lunch. Not mine."  
-- **[D3] Quick word: Dolly Vance** (interview, Suspect Files)  
-  _Dolly answers without looking up._  
-  - Where were you at 15:04?: "On my back, in a flamingo pond. Two million people saw it."  
-  - Would you steal a penguin for views? (locks 20s): "I'd RENT one. I have a brand."  
-  - Can you look at me, please?: "Is this live?"  
+- **[D1] Build the timeline** (timeline, Suspect Files)  
+  _Put the night in order. The gap says what to ask._  
+  - What was ticket 88 for?: "REX CALLOWAY: What was ticket 88 for?
+To visit a friend. A short friend."  
+  - Did you really count at 14:45?: "NINA PATEL: Did you really count at 14:45?
+I counted... on them being there."  
+  - Where were you at 15:04?: "DOLLY VANCE: Where were you at 15:04?
+On my back, in a flamingo pond. Two million people saw it."  
 - **[D4] Warrant request (the judge signs one)** (warrant, Suspect Files)  
   _The judge will sign exactly one warrant today. The records go to Intel._  
   - Harbour pitch permits ✔ → E15 after 30s: "Warrant granted. The permit reaches Intel in about 30 seconds."  
   - Flamingo medical records: "Denied. 'They've suffered enough.'"  
   - The zoo's laundry list: "Granted. Forty towels. No penguins. The judge is disappointed."  
-- **[D19] Quick word: Rex Calloway, about the raincoat** (interview, Suspect Files) · opens when Forensics Specialist pins E09  
+- **[D19] Catch the lie: Rex Calloway, about the raincoat** (lie, Suspect Files) · opens when Forensics Specialist pins E09  
   _Rex would like to sell you a cone instead._  
   - Is it going to rain? (locks 20s): "It might. Somewhere. On somebody short."  
   - Who was the raincoat for? ✔ → E35: "My nephew. You wouldn't know him..."  
@@ -419,7 +412,7 @@ Ice cream sales were down, so Rex Calloway ordered a sign saying 'COME AND MEET 
 - Intelligence Analyst pins E04 (Gate and gift shop log) → Field Investigator gets D16 (Last seen trail: Sir Waddles) → E32 · reconstruct, waiting card: "The trail of sightings"
 - Field Investigator pins E12 (Scene photo: the penguin pool) → Intelligence Analyst gets D17 (Find the fake: whose sprats?) → E33 · identify, waiting card: "Two records to compare"
 - Lead Investigator pins E02 (Statement: Rex Calloway) → Forensics Specialist gets D18 (Lab test: Rex's left shoe) → E34 · alibi, waiting card: "A second sample to test"
-- Forensics Specialist pins E09 (A small yellow raincoat) → Lead Investigator gets D19 (Quick word: Rex Calloway, about the raincoat) → E35 · statement, waiting card: "One more question for a suspect"
+- Forensics Specialist pins E09 (A small yellow raincoat) → Lead Investigator gets D19 (Catch the lie: Rex Calloway, about the raincoat) → E35 · statement, waiting card: "Somebody told a lie"
 
 **Every replay is dealt again** (P20-03): locker code, Archive box, CCTV decoys, suspect order and minigame options, plus:
 

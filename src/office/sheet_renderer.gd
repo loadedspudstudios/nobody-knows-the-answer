@@ -83,7 +83,7 @@ static func build_page(d: Dictionary) -> Control:
 		kind = "print"  # a print always looks like one, also when it came back from the lab
 	var pictured := EvidenceView.has_model(str(d.get("model", ""))) or PageLook.has_picture(type, kind)
 	var words := str(d.get("text", ""))
-	var hand := kind in ["theory", EvidenceType.CLASH, EvidenceType.CHANCE] or type == EvidenceType.TIMELINE and kind == type
+	var hand := kind in ["theory", EvidenceType.CHANCE] or type == EvidenceType.TIMELINE and kind == type
 	var font := Fonts.hand() if hand else Fonts.typed()
 	var room := px.y - (edge.y + 66.0) - (109.0 if d.has("label") else 70.0)
 	room -= Fonts.bold().get_multiline_string_size(str(d.get("title", "")), HORIZONTAL_ALIGNMENT_LEFT, width, 31).y + 7.0

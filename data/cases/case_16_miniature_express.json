@@ -528,45 +528,12 @@
   "phone_tips": ["Hello. I'd like to report a train. It's four inches long and it has woken my budgie.", "Is the railway still for sale? Asking for a burger."],
   "visitor": {"role": "field", "unlocks": "E32", "at": 0.55},
   "digs": [
-    {
-      "id": "D1",
-      "role": "lead",
-      "tool": "suspect_files",
-      "action": "interview",
-      "title": "Quick word: Percy Vane",
-      "prompt": "He's wearing one racing glove. He puts that hand in his pocket.",
+    { "id": "D1", "role": "lead", "tool": "suspect_files", "action": "timeline", "title": "Build the timeline", "prompt": "Put the night in order. The gap says what to ask.",
       "options": [
-        {"label": "How are the club's accounts?", "reply": "Four dollars. And a button."},
-        {"label": "What was Lionel's 'solution'?", "reply": "He wouldn't say. He just made a noise like a till.", "retry_s": 20},
-        {"label": "Do you like cars?", "reply": "WHO SAID CARS?"}
-      ]
-    },
-    {
-      "id": "D2",
-      "role": "lead",
-      "tool": "suspect_files",
-      "action": "interview",
-      "title": "Quick word: Hilda Buckle",
-      "prompt": "The windows shake.",
-      "options": [
-        {"label": "WHAT WAS IN THE TEA?", "reply": "TEA. AND A BIT OF THE ENGINE."},
-        {"label": "DID YOU KILL HIM?", "reply": "NO. I'D HAVE TOLD YOU. I'D HAVE TOLD EVERYBODY.", "retry_s": 20},
-        {"label": "Could we talk more quietly?", "reply": "THIS IS MY QUIET VOICE."}
-      ]
-    },
-    {
-      "id": "D3",
-      "role": "lead",
-      "tool": "suspect_files",
-      "action": "interview",
-      "title": "Quick word: Dr. Owen Tack",
-      "prompt": "He's painting a leaf. He doesn't look up until it's done.",
-      "options": [
-        {"label": "Were you upset about the 'bushes'?", "reply": "Goodness, no. It's on my mug. Do write that down."},
-        {"label": "How long does a tree take?", "reply": "Forty minutes. An oak takes an hour. Why? Who's asking about oaks?", "retry_s": 20},
-        {"label": "Could you open wide?", "reply": "That's my line."}
-      ]
-    },
+        {"label": "How are the club's accounts?", "reply": "PERCY VANE: How are the club's accounts?\nFour dollars. And a button."},
+        {"label": "WHAT WAS IN THE TEA?", "reply": "HILDA BUCKLE: WHAT WAS IN THE TEA?\nTEA. AND A BIT OF THE ENGINE."},
+        {"label": "Were you upset about the 'bushes'?", "reply": "DR. OWEN TACK: Were you upset about the 'bushes'?\nGoodness, no. It's on my mug. Do write that down."}
+      ] },
     {
       "id": "D4",
       "role": "lead",
@@ -713,8 +680,8 @@
       "id": "D19",
       "role": "lead",
       "tool": "suspect_files",
-      "action": "interview",
-      "title": "Quick word: Hilda Buckle, about a bottle",
+      "action": "lie",
+      "title": "Catch the lie: Hilda Buckle, about a bottle",
       "prompt": "You hold up the little brown bottle. She holds up a spanner.",
       "options": [
         {"label": "Will you be a good president?", "reply": "I'VE ORDERED THE HAT.", "retry_s": 20},

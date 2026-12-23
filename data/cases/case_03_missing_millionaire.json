@@ -104,23 +104,11 @@
   ],
   "visitor": {"role": "field", "unlocks": "E33", "at": 0.4},
   "digs": [
-    { "id": "D1", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Quick word: Percy Vanderhoff", "prompt": "Percy's trousers are still damp. He insists it's fashion.",
+    { "id": "D1", "role": "lead", "tool": "suspect_files", "action": "timeline", "title": "Build the timeline", "prompt": "Put the night in order. The gap says what to ask.",
       "options": [
-        { "label": "What do you do for a living?", "reply": "I'm an entrepreneur. I have many ventures. Most of them are 'pending'.", "retry_s": 20 },
-        {"label": "Why is there sand in your punch?", "reply": "Sand? In punch? That's a garnish."},
-        { "label": "Nice sweater. Pastel?", "reply": "Seafoam. Thank you for noticing." }
-      ] },
-    { "id": "D2", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Quick word: Cassandra Vanderhoff", "prompt": "Cassandra keeps checking her phone. It says 'Sis'.",
-      "options": [
-        { "label": "Who did you call at 21:28?", "reply": "My sister! I was in the garden planning Reggie's surprise cruise. Which is ruined now. Thanks, kidnapper." },
-        { "label": "Do you inherit everything?", "reply": "Half goes to the yacht club. The other half to his cat. I get the cake.", "retry_s": 20 },
-        { "label": "What's your favorite cake?", "reply": "The one nobody has cut yet. Somebody cut the cake, please." }
-      ] },
-    { "id": "D3", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Quick word: Mr. Higgins", "prompt": "Mr. Higgins stands perfectly straight. His bag clinks.",
-      "options": [
-        { "label": "What's in the bag?", "reply": "...Three bottles of the 1982. After thirty-one years, a retirement gift. To myself. From the cellar. I am deeply ashamed." },
-        { "label": "Did you see Reginald leave?", "reply": "Master Reginald took a note from his coat at 21:10 and smiled. Then he went toward the garden.", "retry_s": 20 },
-        { "label": "Can you make me a sandwich?", "reply": "I am off duty. But yes." }
+        {"label": "What do you do for a living?", "reply": "PERCY VANDERHOFF: What do you do for a living?\nI'm an entrepreneur. I have many ventures. Most of them are 'pending'."},
+        {"label": "Who did you call at 21:28?", "reply": "CASSANDRA VANDERHOFF: Who did you call at 21:28?\nMy sister! I was in the garden planning Reggie's surprise cruise. Which is ruined now. Thanks, kidnapper."},
+        {"label": "What's in the bag?", "reply": "MR. HIGGINS: What's in the bag?\n...Three bottles of the 1982. After thirty-one years, a retirement gift. To myself. From the cellar. I am deeply ashamed."}
       ] },
     { "id": "D4", "role": "lead", "tool": "suspect_files", "action": "warrant", "title": "Warrant request (the judge signs one)", "prompt": "The judge will sign exactly one warrant today. The records go to Intel.", "single": true,
       "options": [
@@ -182,7 +170,7 @@
         { "label": "Blood / DNA", "reply": "One straw. One very brave guest.", "retry_s": 30 },
         { "label": "How much is missing", "reply": "Sample sent. The lab will print the result when it's back.", "unlocks": "E36", "delay_s": 45 }
       ] },
-    { "id": "D19", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Quick word: Percy Vanderhoff, about his shoes", "prompt": "Percy has put his feet behind a plant.",
+    { "id": "D19", "role": "lead", "tool": "suspect_files", "action": "lie", "title": "Catch the lie: Percy Vanderhoff, about his shoes", "prompt": "Percy has put his feet behind a plant.",
       "options": [
         { "label": "When did you last wear these?", "reply": "Tonight. For dancing. Only dancing...", "unlocks": "E37" },
         { "label": "Can I try them on?", "reply": "They're a forty-three. And damp.", "retry_s": 20 },
@@ -292,7 +280,7 @@
     { "id": "C1", "kind": "reconstruct", "from": {"role": "intel", "item": "E04"}, "to": {"role": "field", "dig": "D16"}, "ask": "The trail of sightings", "result": "E34" },
     { "id": "C2", "kind": "alibi", "from": {"role": "field", "item": "E14"}, "to": {"role": "intel", "dig": "D17"}, "ask": "Two records to compare", "result": "E35" },
     { "id": "C3", "kind": "statement", "from": {"role": "lead", "item": "E01"}, "to": {"role": "forensic", "dig": "D18"}, "ask": "A second sample to test", "result": "E36" },
-    { "id": "C4", "kind": "identify", "from": {"role": "forensic", "item": "E10"}, "to": {"role": "lead", "dig": "D19"}, "ask": "One more question for a suspect", "result": "E37" }
+    { "id": "C4", "kind": "identify", "from": {"role": "forensic", "item": "E10"}, "to": {"role": "lead", "dig": "D19"}, "ask": "Somebody told a lie", "result": "E37" }
   ],
   "two_views": [
     { "id": "V1", "event": "Where was Cassandra at 21:30?", "a": "E12", "b": "E02", "true": "a", "explains": "E06", "note": "Mrs. Pemberton saw Cassandra in the garden; Cassandra says she never left. Her phone log shows a 13-minute call to her sister." },

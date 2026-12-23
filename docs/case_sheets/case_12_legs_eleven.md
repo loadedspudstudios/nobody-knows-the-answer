@@ -48,27 +48,20 @@ The Golden Jackpot at Lucky Lil's Bingo Hall is drawn in secret at 19:00 and cal
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D1] Quick word: Dot Pringle** (interview, Suspect Files)  
-  _Dot doesn't look up. The needles don't stop._  
-  - Did you go anywhere tonight?: "To sleep, a bit. Then to 1961. Then back."  
-  - What are you knitting? (locks 20s): "A balaclava. For a horse. Mind your own."  
-  - Do you like the new pillar?: "What pillar? I see no pillar. I SAW no pillar."  
-- **[D2] Quick word: Nigel Gold** (interview, Suspect Files)  
-  _He checks his teeth in your badge. Twice._  
-  - Who sees the numbers first?: "Me, me. Then the safe. Then me again at half past."  
-  - Do you get on with the Palace? (locks 20s): "Lovely people, lovely people. Terrible curtains."  
-  - Why is your shoe orange?: "Is it? Is it?"  
-- **[D3] Quick word: Kayleigh Finch** (interview, Suspect Files)  
-  _She rattles when she breathes._  
-  - Are all ninety balls here?: "Ninety. Yes. Ninety round things."  
-  - What's the jet ski for? (locks 20s): "Going fast, away from here, over water."  
-  - Which ball is your favourite?: "Not 42! I mean, 42! They're all... please stop."  
+- **[D1] Build the timeline** (timeline, Suspect Files)  
+  _Put the night in order. The gap says what to ask._  
+  - Did you go anywhere tonight?: "DOT PRINGLE: Did you go anywhere tonight?
+To sleep, a bit. Then to 1961. Then back."  
+  - Who sees the numbers first?: "NIGEL GOLD: Who sees the numbers first?
+Me, me. Then the safe. Then me again at half past."  
+  - Are all ninety balls here?: "KAYLEIGH FINCH: Are all ninety balls here?
+Ninety. Yes. Ninety round things."  
 - **[D4] Warrant request (the judge signs one)** (warrant, Suspect Files)  
   _The judge is on her last card and needs one number. She'll sign exactly one._  
   - Nigel's dressing room: "Granted. Forty bottles of mouthwash and a waltz CD."  
   - Dot's knitting bag ✔ → E16 after 30s: "Warrant granted. The list reaches Intel in about 30 seconds."  
   - Kayleigh's egg box: "Denied. The judge says let the girl have her eggs."  
-- **[D17] Quick word: Dot Pringle, about the seat** (interview, Suspect Files) · opens when Intelligence Analyst pins E06  
+- **[D17] Catch the lie: Dot Pringle, about the seat** (lie, Suspect Files) · opens when Intelligence Analyst pins E06  
   _The needles have stopped. That's new._  
   - How do you like your new chair? (locks 20s): "It's a chair. It has legs. So do I."  
   - Do you miss seat 9? ✔ → E34: "Seat what? Who told you about seat 9?"  
@@ -412,7 +405,7 @@ Dot had sat in seat 9 since 1961. Last month the hall put a pillar through it. F
 
 **Evidence chains** (pinning the first item opens the task; the other department sees only the kind of task until then)
 
-- Intelligence Analyst pins E06 (Email: about seat 9) → Lead Investigator gets D17 (Quick word: Dot Pringle, about the seat) → E34 · motive, waiting card: "A question about a chair"
+- Intelligence Analyst pins E06 (Email: about seat 9) → Lead Investigator gets D17 (Catch the lie: Dot Pringle, about the seat) → E34 · motive, waiting card: "A question about a chair"
 - Lead Investigator pins E03 (Statement: Kayleigh Finch) → Forensics Specialist gets D18 (Lab test: Beryl's napkin) → E35 · alibi, waiting card: "A napkin to test"
 - Field Investigator pins E12 (Witness: Beryl from table 4) → Intelligence Analyst gets D16 (Leak trace: the three typed copies) → E33 · identify, waiting card: "Compare the typed copies"
 - Forensics Specialist pins E09 (Print on the number sheet) → Field Investigator gets D19 (Re-interview: Beryl, about the hand) → E36 · alibi, waiting card: "One more witness question"

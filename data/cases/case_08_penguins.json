@@ -100,23 +100,11 @@
   ],
   "visitor": {"role": "field", "unlocks": "E31", "at": 0.35},
   "digs": [
-    { "id": "D1", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Quick word: Rex Calloway", "prompt": "Rex offers you a cone. It smells slightly of fish.",
+    { "id": "D1", "role": "lead", "tool": "suspect_files", "action": "timeline", "title": "Build the timeline", "prompt": "Put the night in order. The gap says what to ask.",
       "options": [
-        {"label": "What was ticket 88 for?", "reply": "To visit a friend. A short friend."},
-        { "label": "What's your best seller?", "reply": "Vanilla. Until today. No further questions.", "retry_s": 20 },
-        { "label": "Can I have sprinkles?", "reply": "Take them. Take them all. I'm nervous." }
-      ] },
-    { "id": "D2", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Quick word: Nina Patel", "prompt": "Nina is wringing out a sock. Something in her pocket flaps.",
-      "options": [
-        { "label": "Did you really count at 14:45?", "reply": "I counted... on them being there.", "retry_s": 20 },
-        { "label": "Does Sir Waddles go to strangers?", "reply": "For a sprat, he'd go to France." },
-        { "label": "What's in your pocket?", "reply": "Lunch. Not mine." }
-      ] },
-    { "id": "D3", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Quick word: Dolly Vance", "prompt": "Dolly answers without looking up.",
-      "options": [
-        { "label": "Where were you at 15:04?", "reply": "On my back, in a flamingo pond. Two million people saw it." },
-        { "label": "Would you steal a penguin for views?", "reply": "I'd RENT one. I have a brand.", "retry_s": 20 },
-        { "label": "Can you look at me, please?", "reply": "Is this live?" }
+        {"label": "What was ticket 88 for?", "reply": "REX CALLOWAY: What was ticket 88 for?\nTo visit a friend. A short friend."},
+        {"label": "Did you really count at 14:45?", "reply": "NINA PATEL: Did you really count at 14:45?\nI counted... on them being there."},
+        {"label": "Where were you at 15:04?", "reply": "DOLLY VANCE: Where were you at 15:04?\nOn my back, in a flamingo pond. Two million people saw it."}
       ] },
     { "id": "D4", "role": "lead", "tool": "suspect_files", "action": "warrant", "single": true, "title": "Warrant request (the judge signs one)", "prompt": "The judge will sign exactly one warrant today. The records go to Intel.",
       "options": [
@@ -178,7 +166,7 @@
         { "label": "Shoe polish", "reply": "None. Not ever.", "retry_s": 30 },
         { "label": "Smell", "reply": "Vanilla, then regret.", "retry_s": 30 }
       ] },
-    { "id": "D19", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Quick word: Rex Calloway, about the raincoat", "prompt": "Rex would like to sell you a cone instead.",
+    { "id": "D19", "role": "lead", "tool": "suspect_files", "action": "lie", "title": "Catch the lie: Rex Calloway, about the raincoat", "prompt": "Rex would like to sell you a cone instead.",
       "options": [
         { "label": "Is it going to rain?", "reply": "It might. Somewhere. On somebody short.", "retry_s": 20 },
         { "label": "Who was the raincoat for?", "reply": "My nephew. You wouldn't know him...", "unlocks": "E35" },
@@ -288,7 +276,7 @@
     { "id": "C1", "kind": "reconstruct", "from": {"role": "intel", "item": "E04"}, "to": {"role": "field", "dig": "D16"}, "ask": "The trail of sightings", "result": "E32" },
     { "id": "C2", "kind": "identify", "from": {"role": "field", "item": "E12"}, "to": {"role": "intel", "dig": "D17"}, "ask": "Two records to compare", "result": "E33" },
     { "id": "C3", "kind": "alibi", "from": {"role": "lead", "item": "E02"}, "to": {"role": "forensic", "dig": "D18"}, "ask": "A second sample to test", "result": "E34" },
-    { "id": "C4", "kind": "statement", "from": {"role": "forensic", "item": "E09"}, "to": {"role": "lead", "dig": "D19"}, "ask": "One more question for a suspect", "result": "E35" }
+    { "id": "C4", "kind": "statement", "from": {"role": "forensic", "item": "E09"}, "to": {"role": "lead", "dig": "D19"}, "ask": "Somebody told a lie", "result": "E35" }
   ],
   "two_views": [
     { "id": "V1", "event": "Did Nina count the penguins at 14:45?", "a": "E01", "b": "E05", "true": "b", "explains": "E23", "note": "Nina says she counted twelve; her card wasn't used between 14:36 and 15:50. Her interview admits she was queueing for ice cream." },

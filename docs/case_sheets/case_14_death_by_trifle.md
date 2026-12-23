@@ -48,27 +48,20 @@ Sir Quentin Bunn, judge of The Nation's Nicest Bake, has been found face down in
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D1] Quick word: Marigold Pudd** (interview, Suspect Files)  
-  _She has put a plate in your hand. You don't know when._  
-  - What do you think of Bruno?: "A lovely loud boy, petal. He'd never plan anything."  
-  - Who taught you to bake? (locks 20s): "My nana. She'd have had something to say about today."  
-  - Is this the evidence?: "No, it's pudding. Eat up. All of it."  
-- **[D2] Quick word: Bruno Flambini** (interview, Suspect Files)  
-  _His moustache has smudged. He pretends it hasn't._  
-  - Did you threaten him?: "I threaten the pastry! I threaten the SKY!"  
-  - What part of Italy? (locks 20s): "The... boot part."  
-  - Why almonds?: "Because is TASTY! Is not a crime to be tasty!"  
-- **[D3] Quick word: Toby Whisk** (interview, Suspect Files)  
-  _He's holding in a burp._  
-  - Where's the tea?: "What tea?"  
-  - How is the big cake? (locks 20s): "Beautiful! From the front! Don't touch it!"  
-  - Did you see Marigold?: "She gave me pudding. I didn't need it. I had it."  
+- **[D1] Build the timeline** (timeline, Suspect Files)  
+  _Put the night in order. The gap says what to ask._  
+  - What do you think of Bruno?: "MARIGOLD PUDD: What do you think of Bruno?
+A lovely loud boy, petal. He'd never plan anything."  
+  - Did you threaten him?: "BRUNO FLAMBINI: Did you threaten him?
+I threaten the pastry! I threaten the SKY!"  
+  - Where's the tea?: "TOBY WHISK: Where's the tea?
+What tea?"  
 - **[D4] Warrant request (the judge signs one)** (warrant, Suspect Files)  
   _A real judge this time. She'll sign exactly one._  
   - Bruno's spice rack: "Granted. It's all paprika. Even the salt."  
   - Marigold's cake tin ✔ → E16 after 30s: "Warrant granted. The list reaches Intel in about 30 seconds."  
   - Toby's stomach: "Denied. That's a medical matter."  
-- **[D19] Quick word: Bruno, about an email** (interview, Suspect Files) · opens when Intelligence Analyst pins E06  
+- **[D19] Catch the lie: Bruno, about an email** (lie, Suspect Files) · opens when Intelligence Analyst pins E06  
   _You show him the email. He looks behind the paper for the rest of it._  
   - Is this your spelling? (locks 20s): "Is my NAME. I think. Somebody has done it very neat."  
   - What's on page 61? (locks 20s): "The good one! The only good one! He never baked that!"  
@@ -428,7 +421,7 @@ Page 61 of Sir Quentin's new book was the lemon drizzle Marigold's nana made up 
 - Field Investigator pins E12 (Witness: Pam, camera 2) → Forensics Specialist gets D16 (Time of death: Sir Quentin's last bite) → E33 · weapon, waiting card: "Work out when he had his last bite"
 - Lead Investigator pins E02 (Statement: Bruno Flambini) → Intelligence Analyst gets D17 (Find the fake: the angry email) → E34 · alibi, waiting card: "Trace an angry email"
 - Forensics Specialist pins E10 (Sir Quentin's head) → Field Investigator gets D18 (Re-interview: Pam, about the bread) → E35 · weapon, waiting card: "One more witness question"
-- Intelligence Analyst pins E06 (Email from 'Chef Bruno') → Lead Investigator gets D19 (Quick word: Bruno, about an email) → E36 · motive, waiting card: "A question about an email"
+- Intelligence Analyst pins E06 (Email from 'Chef Bruno') → Lead Investigator gets D19 (Catch the lie: Bruno, about an email) → E36 · motive, waiting card: "A question about an email"
 
 **Every replay is dealt again** (P20-03): locker code, Archive box, CCTV decoys, suspect order and minigame options, plus:
 

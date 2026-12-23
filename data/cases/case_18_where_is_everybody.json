@@ -539,45 +539,12 @@
   "phone_tips": ["Shh. I'm hiding. Who is this? How did you get this number? Have I won?", "Hello, it's the house next door's cleaner. Is a clock meant to sneeze?"],
   "visitor": {"role": "field", "unlocks": "E32", "at": 0.55},
   "digs": [
-    {
-      "id": "D1",
-      "role": "lead",
-      "tool": "suspect_files",
-      "action": "interview",
-      "title": "Quick word: Barnaby Peek",
-      "prompt": "He looks behind you. Then behind himself.",
+    { "id": "D1", "role": "lead", "tool": "suspect_files", "action": "timeline", "title": "Build the timeline", "prompt": "Put the night in order. The gap says what to ask.",
       "options": [
-        {"label": "Where have you looked?", "reply": "Everywhere! I've looked in the TEAPOT! I've looked in the TOASTER!"},
-        {"label": "Do you want to win?", "reply": "I want to go HOME. And win.", "retry_s": 20},
-        {"label": "What did you see at 14:06?", "reply": "Nothing! My eyes were SHUT! ...Why do you say 14:06?"}
-      ]
-    },
-    {
-      "id": "D2",
-      "role": "lead",
-      "tool": "suspect_files",
-      "action": "interview",
-      "title": "Quick word: Dame Honoria Hush",
-      "prompt": "She holds the trumpet to the wrong ear.",
-      "options": [
-        {"label": "How are you enjoying the final?", "reply": "FORTY dollars, dear. It's been lovely."},
-        {"label": "Is there a clock in the hall?", "reply": "A sundial. It's inside. It says it's Tuesday.", "retry_s": 20},
-        {"label": "Who owns the house next door?", "reply": "My sister. We don't speak. She copied my NAME."}
-      ]
-    },
-    {
-      "id": "D3",
-      "role": "lead",
-      "tool": "suspect_files",
-      "action": "interview",
-      "title": "Quick word: Lottie Count",
-      "prompt": "She blows her whistle before every answer. It's very loud.",
-      "options": [
-        {"label": "How high can you count?", "reply": "I've never had to stop. That's all I'll say."},
-        {"label": "Why not call it off?", "reply": "It's in the rules. Rule 9. I wrote rule 9.", "retry_s": 20},
-        {"label": "How many screws in a sign?", "reply": "Four. I mean, how would I know? Four's just a nice number."}
-      ]
-    },
+        {"label": "What did you see at 14:06?", "reply": "BARNABY PEEK: What did you see at 14:06?\nNothing! My eyes were SHUT! ...Why do you say 14:06?"},
+        {"label": "How are you enjoying the final?", "reply": "DAME HONORIA HUSH: How are you enjoying the final?\nFORTY dollars, dear. It's been lovely."},
+        {"label": "How high can you count?", "reply": "LOTTIE COUNT: How high can you count?\nI've never had to stop. That's all I'll say."}
+      ] },
     {
       "id": "D4",
       "role": "lead",
@@ -726,8 +693,8 @@
       "id": "D19",
       "role": "lead",
       "tool": "suspect_files",
-      "action": "interview",
-      "title": "Quick word: Dame Honoria, about signs",
+      "action": "lie",
+      "title": "Catch the lie: Dame Honoria, about signs",
       "prompt": "You hold up the sign. She puts down the trumpet.",
       "options": [
         {"label": "Is this how you spell it?", "reply": "It's how I spell it. SHE spells it with an A. After a SAINT, she says.", "retry_s": 20},

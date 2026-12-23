@@ -3,7 +3,8 @@ extends RefCounted
 ## Phase 33: one kind of mini game (docs/09_Role_Mini_Games.md). A kind deals two halves that only work together:
 ##
 ##   pages(level, rng)            the Lead's half: pages of rules. Each page: {tab, which, title, steps, foot}
-##   deal(level, rng, pages, facts)  the other role's half and the answer: {seen, answer, trap}
+##   deal(level, rng, pages, facts)  the other role's half and the answer: {seen, answer, trap}. The Lead's own games
+##                                also have {notes}: role -> what that teammate reads out (their case file, last pages)
 ##
 ## `level` is EASY, TRICKY or BRUTAL. The same rng seed always deals the same thing, so nothing has to be saved.
 ## Harder levels add mess, lookalikes and pages. They never add another way of playing.
@@ -61,6 +62,10 @@ static func of(kind: String) -> MiniGame:
 			return RouteGame.new()
 		"judge":
 			return JudgeGame.new()
+		"timeline":
+			return TimelineGame.new()
+		"lie":
+			return LieGame.new()
 		"nerves":
 			return NervesGame.new()
 	return null

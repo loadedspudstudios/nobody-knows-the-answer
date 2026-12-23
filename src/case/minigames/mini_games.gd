@@ -13,7 +13,7 @@ signal manual_changed
 signal strikes_changed
 signal spoiled_changed
 
-const KIND_OF: Dictionary = {"lift": "lift", "crossref": "fake", "faces": "faces", "labtest": "mix", "phone": "wave", "travel": "route", "warrant": "judge"}  # dig action -> mini game
+const KIND_OF: Dictionary = {"lift": "lift", "crossref": "fake", "faces": "faces", "labtest": "mix", "phone": "wave", "travel": "route", "warrant": "judge", "timeline": "timeline", "lie": "lie"}  # dig action -> mini game
 const SECOND_LAB: Array[String] = ["D17", "D18"]  # the labtest a teammate asks for: Run the right test
 const STEP_KIND: Dictionary = {"compare": "match", "uv": "uv", "ripped": "ripped", "money": "money", "camera": "camera", "record": "record", "message": "message", "phone": "witness", "tape": "tapes", "fits": "fits"}  # job step -> mini game
 const WRONG_LOCK_S: float = 8.0
@@ -25,6 +25,7 @@ const CLOCK_RATE: Array[float] = [1.0, 1.1, 1.2, 1.3]  # how fast the case clock
 var games: Array = []  # views, see _view()
 var manual: Array = []  # chapters: [{kind, role, title, pages}]
 var gossip: Dictionary = {}  # P33-15: what this player knows about the judge: role -> which of the three
+var notes: Dictionary = {}  # P33-16: what this player can read out for the Lead: game id -> {kind, sheets: [{head, lines}]}
 var spoiled: Dictionary = {}  # P33-15: the page of the Lead's manual that can't be read right now: {kind, way}
 var scrap: bool = false  # P33-15: the other half of that page is stuck to this player's shoe
 # --- everybody ---
@@ -319,6 +320,24 @@ func _push(id: String) -> void:
 	if is_on(id) or _games[id]["done"]:
 		for p: int in _inv()._holders(_games[id]["role"]):
 			_send(p, id)
+		for p: int in _director().roles:
+			_send_notes(p, id)
+
+
+## P33-16: the Lead's own games are about things only the team knows. Each of them gets what their own roles know.
+func _send_notes(peer: int, id: String) -> void:
+	var g: Dictionary = _games[id]
+	var all: Dictionary = g["half"].get("notes", {})
+	var sheets: Array = []
+	var role := ""
+	for r: String in all:
+		if peer in _inv()._holders(r):
+			role = r
+			sheets.append_array((all[r] as Array).map(func(s: Dictionary) -> Dictionary: return s.merged({"role": r})))
+	if not sheets.is_empty():
+		var v := {} if g["done"] else {"kind": g["kind"], "sheets": sheets}
+		views_sent.append({"peer": peer, "what": "notes", "role": role, "data": v})
+		_c_notes.rpc_id(peer, id, v)
 
 
 func _send(peer: int, id: String) -> void:
@@ -356,6 +375,8 @@ func host_sync_to(peer: int) -> void:
 	for id: String in _games:
 		if (is_on(id) or _games[id]["done"]) and peer in _inv()._holders(_games[id]["role"]):
 			_send(peer, id)
+		if is_on(id):
+			_send_notes(peer, id)
 
 
 func host_snapshot(_to_pid: Dictionary) -> Dictionary:
@@ -385,6 +406,7 @@ func _c_clear() -> void:
 	games = []
 	manual = []
 	gossip = {}
+	notes = {}
 	spoiled = {}
 	scrap = false
 	spoiled_changed.emit()
@@ -408,6 +430,17 @@ func _c_game(v: Dictionary) -> void:
 @rpc("authority", "call_local", "reliable")
 func _c_gossip(knows: Dictionary) -> void:
 	gossip = knows
+
+
+@rpc("authority", "call_local", "reliable")
+func _c_notes(id: String, v: Dictionary) -> void:
+	var was: Dictionary = notes.get(id, {})
+	notes.erase(id)
+	if v.is_empty():
+		return
+	notes[id] = v
+	if str(v["kind"]) == "lie" and was.is_empty() or not was.is_empty() and str(was) != str(v):
+		_director().toast.emit("New in your case file [G]: %s." % ("a statement for the Lead" if str(v["kind"]) == "lie" else "you remember it differently now"))
 
 
 @rpc("authority", "call_local", "reliable")

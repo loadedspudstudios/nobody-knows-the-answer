@@ -48,27 +48,20 @@ Big Bertha, a 1,100 lb Atlantic Giant pumpkin and favorite to win the Millbrook 
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D1] Quick word: Marty Bloom** (interview, Suspect Files)  
-  _Marty is wearing his apron. He says it's a coincidence._  
-  - How do you explain the 23:10 pass scan?: "Passes scan themselves sometimes. Ghosts."  
-  - What's in a Champion Pumpkin Pie? (locks 20s): "Pumpkin. Champion... spirit. It's a figure of speech."  
-  - Can I get a discount?: "Ten percent off for law enforcement. Twenty if you stop asking questions."  
-- **[D2] Quick word: Gordon Pike** (interview, Suspect Files)  
-  _Gordon squints. He might be angry. He might just look like that._  
-  - Why did you call the hotline at 22:30?: "To complain about the 2025 judging. For fourteen minutes. From my kitchen. My wife timed it. She was not pleased."  
-  - Did you want Bertha gone? (locks 20s): "Every year I lose to Bertha. But I want to BEAT her, not steal her. Where's the glory in that?"  
-  - How big is your mustache?: "Award-winning. Unlike my pumpkins."  
-- **[D3] Quick word: Wendy Hale** (interview, Suspect Files)  
-  _Wendy is very, very awake right now. Suspiciously awake._  
-  - Were you asleep on duty?: "...From about 22:50 to 00:40. I had a long day. Please don't tell the Fair Board. I didn't take anything. Except a nap."  
-  - Who has gate passes? (locks 20s): "Staff, exhibitors and vendors. Vendors use the food court gate."  
-  - Rate your patrol out of 10.: "Eleven."  
+- **[D1] Build the timeline** (timeline, Suspect Files)  
+  _Put the night in order. The gap says what to ask._  
+  - How do you explain the 23:10 pass scan?: "MARTY BLOOM: How do you explain the 23:10 pass scan?
+Passes scan themselves sometimes. Ghosts."  
+  - Why did you call the hotline at 22:30?: "GORDON PIKE: Why did you call the hotline at 22:30?
+To complain about the 2025 judging. For fourteen minutes. From my kitchen. My wife timed it. She was not pleased."  
+  - Were you asleep on duty?: "WENDY HALE: Were you asleep on duty?
+...From about 22:50 to 00:40. I had a long day. Please don't tell the Fair Board. I didn't take anything. Except a nap."  
 - **[D4] Warrant request (the judge signs one)** (warrant, Suspect Files)  
   _The judge will sign exactly one warrant today. The records go to Intel._  
   - Pike family phone bills: "Granted, but Intel already has the hotline log. The judge sighs."  
   - Millbrook Equipment Rental ✔ → E15 after 30s: "Warrant granted. The rental records reach Intel in about 30 seconds."  
   - The Fair Board's snack budget: "Denied. 'They've been through enough.'"  
-- **[D19] Quick word: Marty Bloom, about his pass** (interview, Suspect Files) · opens when Intelligence Analyst pins E04  
+- **[D19] Catch the lie: Marty Bloom, about his pass** (lie, Suspect Files) · opens when Intelligence Analyst pins E04  
   _Marty keeps patting his apron pocket._  
   - Do you ever lend out your pass? (locks 20s): "Lend it? Never. Nobody touches the apron..."  
   - Could the scanner be wrong? (locks 20s): "Scanners hate me. They beep. Judgementally."  
@@ -414,7 +407,7 @@ Marty Bloom returned on his vendor pass at 23:10, wheeled Big Bertha on his pie 
 - Field Investigator pins E12 (Scene photo: tracks in the mud) → Intelligence Analyst gets D16 (Getaway route: the three gates) → E32 · identify, waiting card: "The way out"
 - Lead Investigator pins E03 (Statement: Marty Bloom) → Forensics Specialist gets D17 (Lab test: Marty's apron) → E33 · alibi, waiting card: "A second sample to test"
 - Forensics Specialist pins E09 (Dolly found behind the food court) → Field Investigator gets D18 (Re-interview: Lou, about the dolly) → E34 · reconstruct, waiting card: "One more witness question"
-- Intelligence Analyst pins E04 (Fairground pass scanner log) → Lead Investigator gets D19 (Quick word: Marty Bloom, about his pass) → E35 · statement, waiting card: "One more question for a suspect"
+- Intelligence Analyst pins E04 (Fairground pass scanner log) → Lead Investigator gets D19 (Catch the lie: Marty Bloom, about his pass) → E35 · statement, waiting card: "Somebody told a lie"
 
 **Every replay is dealt again** (P20-03): locker code, Archive box, CCTV decoys, suspect order and minigame options, plus:
 

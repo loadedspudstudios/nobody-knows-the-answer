@@ -536,45 +536,12 @@
   ],
   "visitor": {"role": "field", "unlocks": "E32", "at": 0.5},
   "digs": [
-    {
-      "id": "D1",
-      "role": "lead",
-      "tool": "suspect_files",
-      "action": "interview",
-      "title": "Quick word: Marigold Pudd",
-      "prompt": "She has put a plate in your hand. You don't know when.",
+    { "id": "D1", "role": "lead", "tool": "suspect_files", "action": "timeline", "title": "Build the timeline", "prompt": "Put the night in order. The gap says what to ask.",
       "options": [
-        {"label": "What do you think of Bruno?", "reply": "A lovely loud boy, petal. He'd never plan anything."},
-        {"label": "Who taught you to bake?", "reply": "My nana. She'd have had something to say about today.", "retry_s": 20},
-        {"label": "Is this the evidence?", "reply": "No, it's pudding. Eat up. All of it."}
-      ]
-    },
-    {
-      "id": "D2",
-      "role": "lead",
-      "tool": "suspect_files",
-      "action": "interview",
-      "title": "Quick word: Bruno Flambini",
-      "prompt": "His moustache has smudged. He pretends it hasn't.",
-      "options": [
-        {"label": "Did you threaten him?", "reply": "I threaten the pastry! I threaten the SKY!"},
-        {"label": "What part of Italy?", "reply": "The... boot part.", "retry_s": 20},
-        {"label": "Why almonds?", "reply": "Because is TASTY! Is not a crime to be tasty!"}
-      ]
-    },
-    {
-      "id": "D3",
-      "role": "lead",
-      "tool": "suspect_files",
-      "action": "interview",
-      "title": "Quick word: Toby Whisk",
-      "prompt": "He's holding in a burp.",
-      "options": [
-        {"label": "Where's the tea?", "reply": "What tea?"},
-        {"label": "How is the big cake?", "reply": "Beautiful! From the front! Don't touch it!", "retry_s": 20},
-        {"label": "Did you see Marigold?", "reply": "She gave me pudding. I didn't need it. I had it."}
-      ]
-    },
+        {"label": "What do you think of Bruno?", "reply": "MARIGOLD PUDD: What do you think of Bruno?\nA lovely loud boy, petal. He'd never plan anything."},
+        {"label": "Did you threaten him?", "reply": "BRUNO FLAMBINI: Did you threaten him?\nI threaten the pastry! I threaten the SKY!"},
+        {"label": "Where's the tea?", "reply": "TOBY WHISK: Where's the tea?\nWhat tea?"}
+      ] },
     {
       "id": "D4",
       "role": "lead",
@@ -721,8 +688,8 @@
       "id": "D19",
       "role": "lead",
       "tool": "suspect_files",
-      "action": "interview",
-      "title": "Quick word: Bruno, about an email",
+      "action": "lie",
+      "title": "Catch the lie: Bruno, about an email",
       "prompt": "You show him the email. He looks behind the paper for the rest of it.",
       "options": [
         {"label": "Is this your spelling?", "reply": "Is my NAME. I think. Somebody has done it very neat.", "retry_s": 20},

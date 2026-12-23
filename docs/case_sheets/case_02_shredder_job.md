@@ -46,27 +46,20 @@ Papyrus & Sons Paper Co. is $48,000 short ahead of Friday's audit. Last night so
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D1] Quick word: Doug Pruitt** (interview, Suspect Files)  
-  _Doug is sweating. He says the room is warm. It is not._  
-  - Do you have a dog? (locks 20s): "Yes, a beagle named... Rex. Definitely Rex. Not Gus."  
-  - Why does the keycard log say 19:12?: "Keycards make mistakes. Like people. Not me, though."  
-  - Do you like hot dogs?: "I have no feelings about hot dogs. (He is wearing a hot dog tie.)"  
-- **[D2] Quick word: Theo Marsh** (interview, Suspect Files)  
-  _Theo slides a business card across the table. It says 'Top Seller'. He printed it himself._  
-  - Where were you really at 21:00?: "...The Lucky Clover Casino. From 6 to close. I lost my car keys in a bet. Twice. But I didn't touch payroll."  
-  - Who got promoted instead of you? (locks 20s): "Nobody. They just didn't promote me. It's fine. It's FINE."  
-  - What's your best sales tip?: "Never let them see you lose your car keys."  
-- **[D3] Quick word: Linda Crane** (interview, Suspect Files)  
-  _Linda has brought a binder labelled 'THINGS I WARNED PEOPLE ABOUT'._  
-  - What did Doug say about Gus?: "'I'll look into it.' Then he changed the subject to hot dogs. Twice."  
-  - When did you leave? (locks 20s): "17:30. Badge 201. Check the log."  
-  - Is that binder evidence?: "Everything is evidence if you laminate it."  
+- **[D1] Build the timeline** (timeline, Suspect Files)  
+  _Put the night in order. The gap says what to ask._  
+  - Do you have a dog?: "DOUG PRUITT: Do you have a dog?
+Yes, a beagle named... Rex. Definitely Rex. Not Gus."  
+  - Where were you really at 21:00?: "THEO MARSH: Where were you really at 21:00?
+...The Lucky Clover Casino. From 6 to close. I lost my car keys in a bet. Twice. But I didn't touch payroll."  
+  - What did Doug say about Gus?: "LINDA CRANE: What did Doug say about Gus?
+'I'll look into it.' Then he changed the subject to hot dogs. Twice."  
 - **[D4] Warrant request (the judge signs one)** (warrant, Suspect Files)  
   _The judge will sign exactly one warrant today. The records go to Intel._  
   - Rollin' Kitchens customer file ✔ → E16 after 30s: "Warrant granted. The file reaches Intel in about 30 seconds."  
   - Theo's casino tab: "Granted. It's $3,400 and a pair of car keys. Not this case, though."  
   - The office coffee fund: "Denied. 'Leave the coffee fund alone.'"  
-- **[D19] Quick word: Doug Pruitt, about next week** (interview, Suspect Files) · opens when Intelligence Analyst pins E06  
+- **[D19] Catch the lie: Doug Pruitt, about next week** (lie, Suspect Files) · opens when Intelligence Analyst pins E06  
   _Doug has a wall calendar. He is standing in front of it._  
   - Is that a mustard stain? (locks 20s): "It's a brooch."  
   - Do you like parades? (locks 20s): "Who told you about the parade? I mean yes."  
@@ -416,7 +409,7 @@ Doug Pruitt invented employee 'Gus Tavish', paid him $4,000 a month for a year i
 - Field Investigator pins E14 (Scene photo: accounting office) → Intelligence Analyst gets D16 (Leak trace: the audit memo) → E33 · identify, waiting card: "Three copies of one secret"
 - Lead Investigator pins E03 (Statement: Doug Pruitt) → Forensics Specialist gets D17 (Lab test: the payroll keyboard) → E34 · alibi, waiting card: "A second sample to test"
 - Forensics Specialist pins E09 (Reassembled shred strips) → Field Investigator gets D18 (Re-interview: Rosa, about the bins) → E35 · reconstruct, waiting card: "One more witness question"
-- Intelligence Analyst pins E06 (Account #8812 outgoing payment) → Lead Investigator gets D19 (Quick word: Doug Pruitt, about next week) → E36 · motive, waiting card: "One more question for a suspect"
+- Intelligence Analyst pins E06 (Account #8812 outgoing payment) → Lead Investigator gets D19 (Catch the lie: Doug Pruitt, about next week) → E36 · motive, waiting card: "Somebody told a lie"
 
 **Every replay is dealt again** (P20-03): locker code, Archive box, CCTV decoys, suspect order and minigame options, plus:
 

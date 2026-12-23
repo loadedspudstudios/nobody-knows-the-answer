@@ -46,27 +46,20 @@ Tomorrow is the Millbrook Cheese Roll. Hundreds of people will chase a wheel of 
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D1] Quick word: Colin Crumb** (interview, Suspect Files)  
-  _Colin is holding a photo of Gerald as a curd._  
-  - Did you go straight to bed?: "Yes. Well. I went to a slope. A bed is a kind of slope."  
-  - Who inherits Gerald? (locks 20s): "He's a cheese. I'd have shared him out equally."  
-  - Is $6,000 a lot for a cheese?: "It's not enough. It could never be enough."  
-- **[D2] Quick word: Fern Tully** (interview, Suspect Files)  
-  _Fern is doing stretches. For somebody with no knee, she's doing a lot._  
-  - How heavy is a cheese like that?: "Heavy? Oh, very. I'd imagine. I never really noticed."  
-  - Can I see the medals? (locks 20s): "You can hear them. Listen. Lovely."  
-  - What's wrong with the knee?: "It's got a bandage on it. That's how you can tell."  
-- **[D3] Quick word: Reverend Basil Pike** (interview, Suspect Files)  
-  _He brushes crumbs off his notes. There are a lot of crumbs._  
-  - What did you hear at ten?: "A squeak. Going away. I checked my shoes."  
-  - Do you like cheese? (locks 20s): "I like all of God's biscuits."  
-  - How is the roof?: "It's more of an idea than a roof."  
+- **[D1] Build the timeline** (timeline, Suspect Files)  
+  _Put the night in order. The gap says what to ask._  
+  - Did you go straight to bed?: "COLIN CRUMB: Did you go straight to bed?
+Yes. Well. I went to a slope. A bed is a kind of slope."  
+  - How heavy is a cheese like that?: "FERN TULLY: How heavy is a cheese like that?
+Heavy? Oh, very. I'd imagine. I never really noticed."  
+  - What did you hear at ten?: "REVEREND BASIL PIKE: What did you hear at ten?
+A squeak. Going away. I checked my shoes."  
 - **[D4] Warrant request (the mayor signs one)** (warrant, Suspect Files)  
   _The mayor will sign exactly one warrant tonight. The records go to Intel._  
   - Colin's cocoa tin: "Granted. It's cocoa."  
   - Fern's garden shed ✔ → E16 after 30s: "Warrant granted. The list reaches Intel in about 30 seconds."  
   - The vicar's biscuit cupboard: "Denied. He's suffered enough."  
-- **[D17] Quick word: Fern Tully, about the scales** (interview, Suspect Files) · opens when Intelligence Analyst pins E06  
+- **[D17] Catch the lie: Fern Tully, about the scales** (lie, Suspect Files) · opens when Intelligence Analyst pins E06  
   _Fern has stopped stretching._  
   - Are you looking forward to the weigh-in? ✔ → E34: "Why would I look forward to that? What have you heard?"  
   - Do you want a biscuit? (locks 20s): "There aren't any. Ask the vicar."  
@@ -414,7 +407,7 @@ Fern Tully won last year by chasing a wheel of painted foam, which is much slowe
 **Evidence chains** (pinning the first item opens the task; the other department sees only the kind of task until then)
 
 - Field Investigator pins E13 (Scene photo: wheel marks) → Intelligence Analyst gets D16 (Getaway route: the three ways out) → E33 · reconstruct, waiting card: "The way out"
-- Intelligence Analyst pins E06 (Email: new rules this year) → Lead Investigator gets D17 (Quick word: Fern Tully, about the scales) → E34 · motive, waiting card: "One more question for a suspect"
+- Intelligence Analyst pins E06 (Email: new rules this year) → Lead Investigator gets D17 (Catch the lie: Fern Tully, about the scales) → E34 · motive, waiting card: "Somebody told a lie"
 - Lead Investigator pins E03 (Statement: Reverend Basil Pike) → Forensics Specialist gets D18 (Lab test: the pram blanket) → E35 · identify, waiting card: "A second sample to test"
 - Forensics Specialist pins E10 (The cushion they left) → Field Investigator gets D19 (Re-interview: Maureen, about the blanket) → E36 · alibi, waiting card: "One more witness question"
 

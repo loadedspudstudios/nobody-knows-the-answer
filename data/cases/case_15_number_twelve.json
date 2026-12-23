@@ -530,45 +530,12 @@
   ],
   "visitor": {"role": "field", "unlocks": "E32", "at": 0.5},
   "digs": [
-    {
-      "id": "D1",
-      "role": "lead",
-      "tool": "suspect_files",
-      "action": "interview",
-      "title": "Quick word: Sheila Crank",
-      "prompt": "She's breathing hard for somebody who had a bun.",
+    { "id": "D1", "role": "lead", "tool": "suspect_files", "action": "timeline", "title": "Build the timeline", "prompt": "Put the night in order. The gap says what to ask.",
       "options": [
-        {"label": "Where's the bun?", "reply": "I put it down. Somewhere with lights."},
-        {"label": "Who else can drive the 12?", "reply": "Nobody. It's got a trick to it. You have to be firm.", "retry_s": 20},
-        {"label": "Why was the engine on?", "reply": "For the heater. They're old. You'd do the same."}
-      ]
-    },
-    {
-      "id": "D2",
-      "role": "lead",
-      "tool": "suspect_files",
-      "action": "interview",
-      "title": "Quick word: Gavin Slick",
-      "prompt": "He's put a sticker on you. You don't know where.",
-      "options": [
-        {"label": "What's the truck for?", "reply": "Rescuing. It's very moving."},
-        {"label": "Do you want the route?", "reply": "I want what's best for buses. Mine.", "retry_s": 20},
-        {"label": "Are those crumbs on your suit?", "reply": "Business cake."}
-      ]
-    },
-    {
-      "id": "D3",
-      "role": "lead",
-      "tool": "suspect_files",
-      "action": "interview",
-      "title": "Quick word: Enid Bracket",
-      "prompt": "She offers you a barley sugar. The wrapper is already a swan.",
-      "options": [
-        {"label": "Did you hear the bus go?", "reply": "I was at home, dear. It has a lovely engine, though."},
-        {"label": "Are your friends all right?", "reply": "I should think they're having a paddle. A PANIC. A panic.", "retry_s": 20},
-        {"label": "How do you like the council?", "reply": "They've got nice paper."}
-      ]
-    },
+        {"label": "Where's the bun?", "reply": "SHEILA CRANK: Where's the bun?\nI put it down. Somewhere with lights."},
+        {"label": "What's the truck for?", "reply": "GAVIN SLICK: What's the truck for?\nRescuing. It's very moving."},
+        {"label": "Did you hear the bus go?", "reply": "ENID BRACKET: Did you hear the bus go?\nI was at home, dear. It has a lovely engine, though."}
+      ] },
     {
       "id": "D4",
       "role": "lead",
@@ -701,8 +668,8 @@
       "id": "D17",
       "role": "lead",
       "tool": "suspect_files",
-      "action": "interview",
-      "title": "Quick word: Enid Bracket, about letters",
+      "action": "lie",
+      "title": "Catch the lie: Enid Bracket, about letters",
       "prompt": "She has got her reading glasses out. She doesn't need them.",
       "options": [
         {"label": "Do you write to anybody?", "reply": "The King. Now and then. He's very slow.", "retry_s": 20},

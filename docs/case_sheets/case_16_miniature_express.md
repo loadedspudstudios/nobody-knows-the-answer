@@ -46,27 +46,20 @@ Lionel Puffett, president of the Little Wickham Model Railway Club, is dead in t
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D1] Quick word: Percy Vane** (interview, Suspect Files)  
-  _He's wearing one racing glove. He puts that hand in his pocket._  
-  - How are the club's accounts?: "Four dollars. And a button."  
-  - What was Lionel's 'solution'? (locks 20s): "He wouldn't say. He just made a noise like a till."  
-  - Do you like cars?: "WHO SAID CARS?"  
-- **[D2] Quick word: Hilda Buckle** (interview, Suspect Files)  
-  _The windows shake._  
-  - WHAT WAS IN THE TEA?: "TEA. AND A BIT OF THE ENGINE."  
-  - DID YOU KILL HIM? (locks 20s): "NO. I'D HAVE TOLD YOU. I'D HAVE TOLD EVERYBODY."  
-  - Could we talk more quietly?: "THIS IS MY QUIET VOICE."  
-- **[D3] Quick word: Dr. Owen Tack** (interview, Suspect Files)  
-  _He's painting a leaf. He doesn't look up until it's done._  
-  - Were you upset about the 'bushes'?: "Goodness, no. It's on my mug. Do write that down."  
-  - How long does a tree take? (locks 20s): "Forty minutes. An oak takes an hour. Why? Who's asking about oaks?"  
-  - Could you open wide?: "That's my line."  
+- **[D1] Build the timeline** (timeline, Suspect Files)  
+  _Put the night in order. The gap says what to ask._  
+  - How are the club's accounts?: "PERCY VANE: How are the club's accounts?
+Four dollars. And a button."  
+  - WHAT WAS IN THE TEA?: "HILDA BUCKLE: WHAT WAS IN THE TEA?
+TEA. AND A BIT OF THE ENGINE."  
+  - Were you upset about the 'bushes'?: "DR. OWEN TACK: Were you upset about the 'bushes'?
+Goodness, no. It's on my mug. Do write that down."  
 - **[D4] Warrant request (the judge signs one)** (warrant, Suspect Files)  
   _The judge had a train set once. He cries, then signs exactly one._  
   - Hilda's toolbox: "You've got the bottle. There's also half a sandwich."  
   - The dentist's cupboard ✔ → E16 after 30s: "Warrant granted. The list reaches Intel in about 30 seconds."  
   - Percy's gloves: "Granted. They say 'Beige Bullet'. That's a private matter."  
-- **[D19] Quick word: Hilda Buckle, about a bottle** (interview, Suspect Files) · opens when Intelligence Analyst pins E06  
+- **[D19] Catch the lie: Hilda Buckle, about a bottle** (lie, Suspect Files) · opens when Intelligence Analyst pins E06  
   _You hold up the little brown bottle. She holds up a spanner._  
   - Will you be a good president? (locks 20s): "I'VE ORDERED THE HAT."  
   - Is this yours? ✔ → E36: "IT IS NOT. WHERE DID YOU FIND THAT?"  
@@ -430,7 +423,7 @@ Lionel had sold the whole railway to a theme restaurant. The trees were going fo
 - Field Investigator pins E12 (Witness: Mrs. Lamb, downstairs) → Forensics Specialist gets D16 (Time of death: the last biscuit) → E33 · weapon, waiting card: "Work out exactly when he was hit"
 - Lead Investigator pins E02 (Statement: Hilda Buckle) → Intelligence Analyst gets D17 (Find the fake: who changed the settings?) → E34 · statement, waiting card: "See who used the loft computer"
 - Forensics Specialist pins E10 (Lionel's cap) → Field Investigator gets D18 (Re-interview: Mrs. Lamb, about the feet) → E35 · reconstruct, waiting card: "Ask who else went up there"
-- Intelligence Analyst pins E06 (Email: Buckle to Puffett) → Lead Investigator gets D19 (Quick word: Hilda Buckle, about a bottle) → E36 · weapon, waiting card: "Ask a suspect about the bottle"
+- Intelligence Analyst pins E06 (Email: Buckle to Puffett) → Lead Investigator gets D19 (Catch the lie: Hilda Buckle, about a bottle) → E36 · weapon, waiting card: "Ask a suspect about the bottle"
 
 **Every replay is dealt again** (P20-03): locker code, Archive box, CCTV decoys, suspect order and minigame options, plus:
 

@@ -46,27 +46,20 @@ Professor Edmund Shaw, maritime historian, was found dead at the bottom of the l
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D1] Quick word: Nadia Okafor** (interview, Suspect Files)  
-  _Nadia is calm. Very calm. Practiced calm._  
-  - Who was the donor on the phone?: "A donor. A generous one. Anonymous. Very anonymous."  
-  - Is the Captain's Compass real? (locks 20s): "Of course. Our most treasured artifact. Please don't touch the maker's mark."  
-  - Can I have the telescope?: "It's evidence now. Also it was never for sale. Probably."  
-- **[D2] Quick word: Felix Moreau** (interview, Suspect Files)  
-  _Felix adjusts his monocle. It falls out. He puts it back._  
-  - Why did you go up the lighthouse?: "A note said to meet Edmund at the top! I went up at 21:28, nobody there, I came down. I'm twitchy by nature."  
-  - Did you want his discovery? (locks 20s): "I wanted to footnote it to death, not him."  
-  - Why the monocle?: "Brand recognition."  
-- **[D3] Quick word: Vivian Shaw** (interview, Suspect Files)  
-  _Vivian is still in her dancing shoes._  
-  - About the life insurance...: "Bought in 2011, when we got the boat. Everyone has insurance. I have insurance on my dance shoes."  
-  - Where were you at 21:45? (locks 20s): "Doing the worm. Twice. There are witnesses. And a video. And regrets."  
-  - Can you teach me the worm?: "Later. You're working."  
+- **[D1] Build the timeline** (timeline, Suspect Files)  
+  _Put the night in order. The gap says what to ask._  
+  - Who was the donor on the phone?: "NADIA OKAFOR: Who was the donor on the phone?
+A donor. A generous one. Anonymous. Very anonymous."  
+  - Why did you go up the lighthouse?: "FELIX MOREAU: Why did you go up the lighthouse?
+A note said to meet Edmund at the top! I went up at 21:28, nobody there, I came down. I'm twitchy by nature."  
+  - Where were you at 21:45?: "VIVIAN SHAW: Where were you at 21:45?
+Doing the worm. Twice. There are witnesses. And a video. And regrets."  
 - **[D4] Warrant request (the judge signs one)** (warrant, Suspect Files)  
   _The judge will sign exactly one warrant today. The records go to Intel._  
   - Meridian Antiquities emails ✔ → E18 after 30s: "Warrant granted. The emails reach Intel in about 30 seconds."  
   - Vivian's insurance file: "Granted. Intel already has it. The judge says 'read your own files'."  
   - The caterer's shrimp invoice: "Denied. 'We will never know who took the shrimp.'"  
-- **[D19] Quick word: Nadia Okafor, about the consulting** (interview, Suspect Files) · opens when Intelligence Analyst pins E07  
+- **[D19] Catch the lie: Nadia Okafor, about the consulting** (lie, Suspect Files) · opens when Intelligence Analyst pins E07  
   _Nadia has started tidying a desk that is already tidy._  
   - How is Geneva? (locks 20s): "Clean. Expensive. I've heard."  
   - What did you advise them on? ✔ → E38: "Oh, this and that. Mostly this..."  
@@ -426,7 +419,7 @@ Shaw discovered the museum's famous Captain's Compass was a replica. Nadia had s
 - Field Investigator pins E14 (Witness: gala guest) → Forensics Specialist gets D16 (Time of death: the last hour) → E35 · reconstruct, waiting card: "The time of death"
 - Lead Investigator pins E01 (Statement: Nadia Okafor) → Intelligence Analyst gets D17 (Find the fake: the key register) → E36 · statement, waiting card: "Two records to compare"
 - Forensics Specialist pins E11 (Lab: note signed 'F.M.') → Field Investigator gets D18 (Re-interview: Omar, about the note) → E37 · reconstruct, waiting card: "One more witness question"
-- Intelligence Analyst pins E07 (Financial records (subpoenaed)) → Lead Investigator gets D19 (Quick word: Nadia Okafor, about the consulting) → E38 · motive, waiting card: "One more question for a suspect"
+- Intelligence Analyst pins E07 (Financial records (subpoenaed)) → Lead Investigator gets D19 (Catch the lie: Nadia Okafor, about the consulting) → E38 · motive, waiting card: "Somebody told a lie"
 
 **Every replay is dealt again** (P20-03): locker code, Archive box, CCTV decoys, suspect order and minigame options, plus:
 

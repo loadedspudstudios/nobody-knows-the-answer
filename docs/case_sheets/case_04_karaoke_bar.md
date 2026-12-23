@@ -48,27 +48,20 @@ Dean 'The Voice' Castellano, six-time karaoke champion of The Mic Drop, collapse
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D1] Quick word: Rhonda Fiske** (interview, Suspect Files)  
-  _Rhonda is wearing her red cardigan. She says it's her lucky cardigan._  
-  - Who makes Dean's honey tea?: "The bartender. Or someone. Tea makes itself, sometimes."  
-  - How's business? (locks 20s): "Booming. (A supplier calls her phone. She declines it.)"  
-  - Can I get a song request in?: "Not tonight, hon. The machine's still playing 'Bohemian Rhapsody'. We can't turn it off."  
-- **[D2] Quick word: Kyle Brennan** (interview, Suspect Files)  
-  _Kyle is humming. It's 'My Heart Will Go On'._  
-  - Did you change Dean's song?: "...Yes. To the extended version of 'My Heart Will Go On'. Seven minutes. I wanted him to tire out. That's sabotage, not murder!"  
-  - How long were you in the bathroom? (locks 20s): "Long enough. My hands are VERY clean."  
-  - Sing something for us?: "My voice is resting. For next year. When I win. Fairly."  
-- **[D3] Quick word: Mei Lin** (interview, Suspect Files)  
-  _Mei is polishing a glass. Aggressively._  
-  - What was the argument about?: "The BLENDER. It's my blender. He kept it after we broke up. It's a really good blender."  
-  - Did you make Dean's tea? (locks 20s): "No. Rhonda makes it herself. She doesn't let anyone touch the honey."  
-  - Can I have a drink?: "The glasses are all washed. Somebody washed everything. Even the dirty dishes from Tuesday."  
+- **[D1] Build the timeline** (timeline, Suspect Files)  
+  _Put the night in order. The gap says what to ask._  
+  - Who makes Dean's honey tea?: "RHONDA FISKE: Who makes Dean's honey tea?
+The bartender. Or someone. Tea makes itself, sometimes."  
+  - Did you change Dean's song?: "KYLE BRENNAN: Did you change Dean's song?
+...Yes. To the extended version of 'My Heart Will Go On'. Seven minutes. I wanted him to tire out. That's sabotage, not murder!"  
+  - What was the argument about?: "MEI LIN: What was the argument about?
+The BLENDER. It's my blender. He kept it after we broke up. It's a really good blender."  
 - **[D4] Warrant request (the judge signs one)** (warrant, Suspect Files)  
   _The judge will sign exactly one warrant today. The records go to Intel._  
   - Kyle's karaoke practice logs: "Granted. 1,412 hours of 'My Heart Will Go On'. The judge is concerned. Not this case."  
   - Key Person policy application ✔ → E16 after 30s: "Warrant granted. The application reaches Intel in about 30 seconds."  
   - Mei's blender receipt: "Denied. 'Give her the blender back, though.'"  
-- **[D19] Quick word: Rhonda Fiske, about the policy** (interview, Suspect Files) · opens when Intelligence Analyst pins E07  
+- **[D19] Catch the lie: Rhonda Fiske, about the policy** (lie, Suspect Files) · opens when Intelligence Analyst pins E07  
   _Rhonda is smiling the smile she keeps for suppliers._  
   - Is that plant all right? (locks 20s): "What plant? Oh. That plant. It's shy."  
   - Who else is insured? ✔ → E36: "Oh, everybody. Well. Not everybody..."  
@@ -419,7 +412,7 @@ The bar was $90,000 in debt. Three weeks ago Rhonda bought a $500,000 'key perso
 - Field Investigator pins E12 (Witness: DJ Lance) → Forensics Specialist gets D16 (Time of death: when was the poison swallowed?) → E33 · weapon, waiting card: "The time of death"
 - Lead Investigator pins E01 (Statement: Rhonda Fiske) → Intelligence Analyst gets D17 (Find the fake: the staff door) → E34 · alibi, waiting card: "Two records to compare"
 - Forensics Specialist pins E08 (Prints on the honey jar) → Field Investigator gets D18 (Re-interview: Gary, about the honey) → E35 · weapon, waiting card: "One more witness question"
-- Intelligence Analyst pins E07 (Insurance policy and bar finances) → Lead Investigator gets D19 (Quick word: Rhonda Fiske, about the policy) → E36 · motive, waiting card: "One more question for a suspect"
+- Intelligence Analyst pins E07 (Insurance policy and bar finances) → Lead Investigator gets D19 (Catch the lie: Rhonda Fiske, about the policy) → E36 · motive, waiting card: "Somebody told a lie"
 
 **Every replay is dealt again** (P20-03): locker code, Archive box, CCTV decoys, suspect order and minigame options, plus:
 

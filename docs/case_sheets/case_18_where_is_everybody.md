@@ -46,27 +46,20 @@ Three weeks ago, in the World Hide-and-Seek Final, Ollie Oxenfree went to hide. 
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D1] Quick word: Barnaby Peek** (interview, Suspect Files)  
-  _He looks behind you. Then behind himself._  
-  - Where have you looked?: "Everywhere! I've looked in the TEAPOT! I've looked in the TOASTER!"  
-  - Do you want to win? (locks 20s): "I want to go HOME. And win."  
-  - What did you see at 14:06?: "Nothing! My eyes were SHUT! ...Why do you say 14:06?"  
-- **[D2] Quick word: Dame Honoria Hush** (interview, Suspect Files)  
-  _She holds the trumpet to the wrong ear._  
-  - How are you enjoying the final?: "FORTY dollars, dear. It's been lovely."  
-  - Is there a clock in the hall? (locks 20s): "A sundial. It's inside. It says it's Tuesday."  
-  - Who owns the house next door?: "My sister. We don't speak. She copied my NAME."  
-- **[D3] Quick word: Lottie Count** (interview, Suspect Files)  
-  _She blows her whistle before every answer. It's very loud._  
-  - How high can you count?: "I've never had to stop. That's all I'll say."  
-  - Why not call it off? (locks 20s): "It's in the rules. Rule 9. I wrote rule 9."  
-  - How many screws in a sign?: "Four. I mean, how would I know? Four's just a nice number."  
+- **[D1] Build the timeline** (timeline, Suspect Files)  
+  _Put the night in order. The gap says what to ask._  
+  - What did you see at 14:06?: "BARNABY PEEK: What did you see at 14:06?
+Nothing! My eyes were SHUT! ...Why do you say 14:06?"  
+  - How are you enjoying the final?: "DAME HONORIA HUSH: How are you enjoying the final?
+FORTY dollars, dear. It's been lovely."  
+  - How high can you count?: "LOTTIE COUNT: How high can you count?
+I've never had to stop. That's all I'll say."  
 - **[D4] Warrant request (the judge signs one)** (warrant, Suspect Files)  
   _The judge is behind the curtain. You found him. He'll sign exactly one._  
   - Barnaby's magnifying glass: "Granted. It's a frame. There's no glass in it. Oh, Barnaby."  
   - Dame Honoria's trumpet: "Granted. There's a mint in it."  
   - The referee's kitbag ✔ → E16 after 30s: "Warrant granted. The list reaches Intel in about 30 seconds."  
-- **[D19] Quick word: Dame Honoria, about signs** (interview, Suspect Files) · opens when Forensics Specialist pins E10  
+- **[D19] Catch the lie: Dame Honoria, about signs** (lie, Suspect Files) · opens when Forensics Specialist pins E10  
   _You hold up the sign. She puts down the trumpet._  
   - Is this how you spell it? (locks 20s): "It's how I spell it. SHE spells it with an A. After a SAINT, she says."  
   - Did you hear the counting? (locks 20s): "WHAT? ...Yes."  
@@ -427,7 +420,7 @@ The referee is paid by the hour until the last player is found. The house next d
 - Intelligence Analyst pins E04 (House sensor log) → Field Investigator gets D16 (Last seen trail: Ollie Oxenfree) → E33 · reconstruct, waiting card: "Follow his last steps"
 - Field Investigator pins E13 (Photo: the front gate) → Intelligence Analyst gets D17 (Find the fake: the 'I quit' text) → E34 · identify, waiting card: "Find out who sent that message"
 - Lead Investigator pins E01 (Statement: Barnaby Peek) → Forensics Specialist gets D18 (Lab test: Mrs. Tibbs' radio) → E35 · statement, waiting card: "Test the radio from the kitchen"
-- Forensics Specialist pins E10 (The gate sign) → Lead Investigator gets D19 (Quick word: Dame Honoria, about signs) → E36 · alibi, waiting card: "Ask who has been at the gate"
+- Forensics Specialist pins E10 (The gate sign) → Lead Investigator gets D19 (Catch the lie: Dame Honoria, about signs) → E36 · alibi, waiting card: "Ask who has been at the gate"
 
 **Every replay is dealt again** (P20-03): locker code, Archive box, CCTV decoys, suspect order and minigame options, plus:
 

@@ -46,27 +46,20 @@ Barry the Badger, mascot of Mudchester Rovers, came out for the second half and 
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D1] Quick word: Ron Stubbs** (interview, Suspect Files)  
-  _He's writing 'MORE GOALS' on his clipboard. He underlines it._  
-  - WHAT DID YOU TELL THE TEAM?: "WHAT I ALWAYS TELL THEM. WORD FOR WORD."  
-  - Do you like the badger? (locks 20s): "HE GIVES AWAY OUR CORNERS. WITH HIS ELBOWS."  
-  - Is that gravy?: "IT'S TACTICS."  
-- **[D2] Quick word: Fiona Fang** (interview, Suspect Files)  
-  _Her tail is in a sling. She won't say how._  
-  - How well do you know Tim?: "I know his cartwheels. I see them when I shut my eyes."  
-  - Where do you keep your pass? (locks 20s): "On the hook, like everybody else. Why? Is it nice, my hook?"  
-  - Can we see the ferret's feet?: "They're paws. They're velvet. Don't touch."  
-- **[D3] Quick word: Walt Mossop** (interview, Suspect Files)  
-  _He's looking past you at the penalty spot._  
-  - What was on the radio?: "Songs."  
-  - How's the pitch? (locks 20s): "Better. This afternoon she's much better."  
-  - Seen any ferrets?: "One. Or thereabouts."  
+- **[D1] Build the timeline** (timeline, Suspect Files)  
+  _Put the night in order. The gap says what to ask._  
+  - WHAT DID YOU TELL THE TEAM?: "RON STUBBS: WHAT DID YOU TELL THE TEAM?
+WHAT I ALWAYS TELL THEM. WORD FOR WORD."  
+  - How well do you know Tim?: "FIONA FANG: How well do you know Tim?
+I know his cartwheels. I see them when I shut my eyes."  
+  - What was on the radio?: "WALT MOSSOP: What was on the radio?
+Songs."  
 - **[D4] Warrant request (the referee signs one)** (warrant, Suspect Files)  
   _The referee can blow for exactly one search. The list goes to Intel._  
   - The ferret's kit bag: "Granted. Eleven silver medals and a hanky."  
   - The manager's tape deck: "Denied. He's crying. Leave it."  
   - The groundsman's shed ✔ → E16 after 30s: "Warrant granted. The list reaches Intel in about 30 seconds."  
-- **[D19] Quick word: Fiona Fang, about the fur** (interview, Suspect Files) · opens when Forensics Specialist pins E10  
+- **[D19] Catch the lie: Fiona Fang, about the fur** (lie, Suspect Files) · opens when Forensics Specialist pins E10  
   _You hold up a tuft of brown fluff. She gasps._  
   - Are you moulting? (locks 20s): "I'm in POLYESTER. I don't moult. I pill."  
   - Is this yours? ✔ → E36: "Let me see that. No. No! That's OLD ferret!"  
@@ -426,7 +419,7 @@ Forty-three cartwheels a match, and Walt has filled in every hole. At half time 
 - Intelligence Analyst pins E04 (Gate pass log) → Field Investigator gets D16 (Last seen trail: Tim Tansy) → E33 · reconstruct, waiting card: "Follow the badger's last trip"
 - Field Investigator pins E12 (Witness: Poppy, aged 8) → Intelligence Analyst gets D17 (Find the fake: the nameless email) → E34 · statement, waiting card: "Find out who sent the nameless email"
 - Lead Investigator pins E02 (Statement: Fiona Fang) → Forensics Specialist gets D18 (Lab test: Len's glasses) → E35 · identify, waiting card: "A pair of glasses to test"
-- Forensics Specialist pins E10 (The empty badger) → Lead Investigator gets D19 (Quick word: Fiona Fang, about the fur) → E36 · identify, waiting card: "Ask a suspect about some old fur"
+- Forensics Specialist pins E10 (The empty badger) → Lead Investigator gets D19 (Catch the lie: Fiona Fang, about the fur) → E36 · identify, waiting card: "Ask a suspect about some old fur"
 
 **Every replay is dealt again** (P20-03): locker code, Archive box, CCTV decoys, suspect order and minigame options, plus:
 

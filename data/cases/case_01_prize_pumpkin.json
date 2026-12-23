@@ -102,23 +102,11 @@
   ],
   "visitor": {"role": "field", "unlocks": "E31", "at": 0.35},
   "digs": [
-    { "id": "D1", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Quick word: Marty Bloom", "prompt": "Marty is wearing his apron. He says it's a coincidence.",
+    { "id": "D1", "role": "lead", "tool": "suspect_files", "action": "timeline", "title": "Build the timeline", "prompt": "Put the night in order. The gap says what to ask.",
       "options": [
-        {"label": "How do you explain the 23:10 pass scan?", "reply": "Passes scan themselves sometimes. Ghosts."},
-        { "label": "What's in a Champion Pumpkin Pie?", "reply": "Pumpkin. Champion... spirit. It's a figure of speech.", "retry_s": 20 },
-        { "label": "Can I get a discount?", "reply": "Ten percent off for law enforcement. Twenty if you stop asking questions." }
-      ] },
-    { "id": "D2", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Quick word: Gordon Pike", "prompt": "Gordon squints. He might be angry. He might just look like that.",
-      "options": [
-        { "label": "Why did you call the hotline at 22:30?", "reply": "To complain about the 2025 judging. For fourteen minutes. From my kitchen. My wife timed it. She was not pleased." },
-        { "label": "Did you want Bertha gone?", "reply": "Every year I lose to Bertha. But I want to BEAT her, not steal her. Where's the glory in that?", "retry_s": 20 },
-        { "label": "How big is your mustache?", "reply": "Award-winning. Unlike my pumpkins." }
-      ] },
-    { "id": "D3", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Quick word: Wendy Hale", "prompt": "Wendy is very, very awake right now. Suspiciously awake.",
-      "options": [
-        { "label": "Were you asleep on duty?", "reply": "...From about 22:50 to 00:40. I had a long day. Please don't tell the Fair Board. I didn't take anything. Except a nap." },
-        { "label": "Who has gate passes?", "reply": "Staff, exhibitors and vendors. Vendors use the food court gate.", "retry_s": 20 },
-        { "label": "Rate your patrol out of 10.", "reply": "Eleven." }
+        {"label": "How do you explain the 23:10 pass scan?", "reply": "MARTY BLOOM: How do you explain the 23:10 pass scan?\nPasses scan themselves sometimes. Ghosts."},
+        {"label": "Why did you call the hotline at 22:30?", "reply": "GORDON PIKE: Why did you call the hotline at 22:30?\nTo complain about the 2025 judging. For fourteen minutes. From my kitchen. My wife timed it. She was not pleased."},
+        {"label": "Were you asleep on duty?", "reply": "WENDY HALE: Were you asleep on duty?\n...From about 22:50 to 00:40. I had a long day. Please don't tell the Fair Board. I didn't take anything. Except a nap."}
       ] },
     { "id": "D4", "role": "lead", "tool": "suspect_files", "action": "warrant", "title": "Warrant request (the judge signs one)", "prompt": "The judge will sign exactly one warrant today. The records go to Intel.", "single": true,
       "options": [
@@ -180,7 +168,7 @@
         { "label": "How do you get pumpkin out of a mop?", "reply": "You don't. You bury the mop.", "retry_s": 20 },
         { "label": "Do you own a dolly?", "reply": "I own a mop. It's a commitment.", "retry_s": 20 }
       ] },
-    { "id": "D19", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Quick word: Marty Bloom, about his pass", "prompt": "Marty keeps patting his apron pocket.",
+    { "id": "D19", "role": "lead", "tool": "suspect_files", "action": "lie", "title": "Catch the lie: Marty Bloom, about his pass", "prompt": "Marty keeps patting his apron pocket.",
       "options": [
         { "label": "Do you ever lend out your pass?", "reply": "Lend it? Never. Nobody touches the apron...", "retry_s": 20 },
         { "label": "Could the scanner be wrong?", "reply": "Scanners hate me. They beep. Judgementally.", "retry_s": 20 },
@@ -290,7 +278,7 @@
     { "id": "C1", "kind": "identify", "from": {"role": "field", "item": "E12"}, "to": {"role": "intel", "dig": "D16"}, "ask": "The way out", "result": "E32" },
     { "id": "C2", "kind": "alibi", "from": {"role": "lead", "item": "E03"}, "to": {"role": "forensic", "dig": "D17"}, "ask": "A second sample to test", "result": "E33" },
     { "id": "C3", "kind": "reconstruct", "from": {"role": "forensic", "item": "E09"}, "to": {"role": "field", "dig": "D18"}, "ask": "One more witness question", "result": "E34" },
-    { "id": "C4", "kind": "statement", "from": {"role": "intel", "item": "E04"}, "to": {"role": "lead", "dig": "D19"}, "ask": "One more question for a suspect", "result": "E35" }
+    { "id": "C4", "kind": "statement", "from": {"role": "intel", "item": "E04"}, "to": {"role": "lead", "dig": "D19"}, "ask": "Somebody told a lie", "result": "E35" }
   ],
   "two_views": [
     { "id": "V1", "event": "Where was the guard after 22:50?", "a": "E02", "b": "E05", "true": "b", "explains": "E24", "note": "Wendy says she patrolled all night; the booth camera shows her asleep. Her own interview admits the nap." },

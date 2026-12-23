@@ -46,27 +46,20 @@ Auntie Mo's Mystery Sauce has been a secret for forty years. This morning at the
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D1] Quick word: Jasper Quill** (interview, Suspect Files)  
-  _Jasper is peeling an onion. There is no onion on the menu today._  
-  - What's on pitch 9?: "Grass. Mostly grass. Very quiet grass."  
-  - How long have you worked for Mo? (locks 20s): "Six years. Eleven thousand onions."  
-  - Are those tears real?: "Every one."  
-- **[D2] Quick word: Bruno Falk** (interview, Suspect Files)  
-  _Bruno has a very small bit of false beard on his chin._  
-  - Who is Brenda? (locks 20s): "My... other name. For chips."  
-  - Did you leak the recipe?: "I'd marry that sauce. You don't sell your wife to BigBun."  
-  - What's in the notebook?: "'Cinnamon?' with nine question marks."  
-- **[D3] Quick word: Tilly Rooke** (interview, Suspect Files)  
-  _Tilly has brought her own chair._  
-  - What did you do with your copy of the recipe?: "I marked it. In red. Then I sent it back."  
-  - Why do trucks fear you? (locks 20s): "I once gave a glass of water two stars."  
-  - Rate this interview.: "It's undercooked."  
+- **[D1] Build the timeline** (timeline, Suspect Files)  
+  _Put the night in order. The gap says what to ask._  
+  - What's on pitch 9?: "JASPER QUILL: What's on pitch 9?
+Grass. Mostly grass. Very quiet grass."  
+  - Who is Brenda?: "BRUNO FALK: Who is Brenda?
+My... other name. For chips."  
+  - What did you do with your copy of the recipe?: "TILLY ROOKE: What did you do with your copy of the recipe?
+I marked it. In red. Then I sent it back."  
 - **[D4] Warrant request (the judge signs one)** (warrant, Suspect Files)  
   _The judge will sign exactly one warrant today. The records go to Intel._  
   - Pretzel Palace kitchen: "Granted. It's all salt. The judge asks for a pretzel."  
   - Sid's Second-Hand Trucks ✔ → E16 after 30s: "Warrant granted. The sale note reaches Intel in about 30 seconds."  
   - Auntie Mo's spice cupboard: "Denied. Auntie Mo is standing in front of it."  
-- **[D19] Quick word: Jasper Quill, about two initials** (interview, Suspect Files) · opens when Intelligence Analyst pins E08  
+- **[D19] Catch the lie: Jasper Quill, about two initials** (lie, Suspect Files) · opens when Intelligence Analyst pins E08  
   _Jasper is reading a brochure behind a bigger brochure._  
   - What are you humming? (locks 20s): "Nothing. It's a truck song. It's a song about trucks."  
   - Who is J.Q.? ✔ → E36: "J.Q.? Could be anybody..."  
@@ -415,7 +408,7 @@ BigBun promised Jasper Quill his own truck, 'Quill's Grill', for Auntie Mo's rec
 - Field Investigator pins E13 (Scene photo: the BigBun truck) → Intelligence Analyst gets D16 (Leak trace: the three recipe copies) → E33 · identify, waiting card: "Three copies of one secret"
 - Lead Investigator pins E03 (Statement: Jasper Quill) → Forensics Specialist gets D17 (Lab test: Jasper's burnt sleeve) → E34 · alibi, waiting card: "A second sample to test"
 - Forensics Specialist pins E10 (Torn menu from the office bin) → Field Investigator gets D18 (Re-interview: Sandra, about the bin) → E35 · reconstruct, waiting card: "One more witness question"
-- Intelligence Analyst pins E08 (BigBun: promises and payments) → Lead Investigator gets D19 (Quick word: Jasper Quill, about two initials) → E36 · motive, waiting card: "One more question for a suspect"
+- Intelligence Analyst pins E08 (BigBun: promises and payments) → Lead Investigator gets D19 (Catch the lie: Jasper Quill, about two initials) → E36 · motive, waiting card: "Somebody told a lie"
 
 **Every replay is dealt again** (P20-03): locker code, Archive box, CCTV decoys, suspect order and minigame options, plus:
 
