@@ -10,7 +10,7 @@ const ART: Dictionary = {
 	"Oat foam": "foam", "Hot sauce": "sauce", "A single tear": "tear",
 	"The Dart": "PROP_PlaneDart", "The Glider": "PROP_PlaneGlider", "The Brick": "PROP_PlaneBrick",
 	"Thumbs up": "thumb", "You there!": "point", "Hands in the air": "hands",
-	"Good cop": "nice", "Bad cop": "angry", "Say nothing": "silent",
+	"Good cop": "nice", "Friendly": "nice", "Professional": "calm", "Aggressive": "angry", "Bad cop": "angry", "Say nothing": "silent",
 	"CRIMES": "PROP_EvidenceBag", "RECEIPTS": "receipts", "LUNCH": "lunch",
 }
 
@@ -231,9 +231,9 @@ class Art:
 						for i: int in 4:
 							solid.call([Vector2(x - 24 + i * 12, 60), Vector2(x - 24 + i * 12, 22 + absf(i - 1.5) * 7), Vector2(x - 13 + i * 12, 22 + absf(i - 1.5) * 7), Vector2(x - 13 + i * 12, 60)], skin)
 						solid.call([Vector2(x - 24, 54), Vector2(x + 24, 54), Vector2(x + 18, 90), Vector2(x - 18, 90)], skin)
-			"nice", "angry", "silent":
+			"nice", "angry", "silent", "calm":
 				var at := Vector2(100, 76)
-				oval.call(at, 60, 60, {"nice": c["mustard"], "angry": c["coral"], "silent": c["steel"]}[what])
+				oval.call(at, 60, 60, {"nice": c["mustard"], "angry": c["coral"], "silent": c["steel"], "calm": c["mint"]}[what])
 				for s: float in [-1.0, 1.0]:
 					if what == "silent":
 						draw_line(at + Vector2(12 * s, -12), at + Vector2(32 * s, -12), INK, 7, true)
@@ -246,6 +246,11 @@ class Art:
 						for s: float in [-1.0, 1.0]:
 							draw_line(at + Vector2(10 * s, -22), at + Vector2(38 * s, -36), INK, 8, true)
 						draw_arc(at + Vector2(0, 42), 24, PI + 0.3, TAU - 0.3, 20, INK, 7, true)
+					"calm":
+						draw_line(at + Vector2(-24, 22), at + Vector2(24, 22), INK, 7, true)
+						for s: float in [-1.0, 1.0]:  # glasses
+							draw_arc(at + Vector2(22 * s, -10), 17, 0, TAU, 24, INK, 5, true)
+						draw_line(at + Vector2(-5, -10), at + Vector2(5, -10), INK, 5)
 					"silent":
 						draw_line(at + Vector2(-26, 24), at + Vector2(26, 24), INK, 7, true)
 						for i: int in 5:

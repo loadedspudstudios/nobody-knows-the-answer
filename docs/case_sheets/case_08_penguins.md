@@ -39,12 +39,6 @@ Millbrook Zoo had twelve penguins at lunchtime. It now has eleven penguins and a
 - **[E03] Statement: Dolly Vance**  
   I was filming flamingos all afternoon. Penguins? Very last year. I wouldn't be seen dead with a penguin. Unless the light was good. Was the light good?
   *Leads once packed: ask the Intelligence Analyst about Dolly Vance*
-- **[E14] Interview: Rex Calloway (cracked)** · *hidden until unlocked by D1#1, interview S2*  
-  Look, he walked out with me! He held my hand! Flipper. He has his own stool, he has a little hat, and he has bitten nine people and they all came BACK. You can't teach that.
-- **[E23] Interview: Nina Patel (rattled)** · *hidden until unlocked by interview S1*  
-  I didn't count at quarter to three. I went and bought an ice cream. Nobody served me! There was only that big plastic cone, in a paper hat. I waited ten minutes. I said please to it.
-- **[E24] Interview: Dolly Vance (rattled)** · *hidden until unlocked by interview S3*  
-  All right, I love penguins. I have a penguin lamp. When I fell over I saw a yellow raincoat go past with a man in a paper hat, and I thought, that child has beautiful posture.
 - **[E28] Archive: trader file, Rex Calloway** · *hidden until unlocked by archive*  
   Trader file: Rex Calloway. Last winter's warning letter: 'Your sign said COME AND MEET A REAL SNOWMAN. It was your brother. He was very cold.' Rex's reply: 'Next time I'll use a professional.'
 - **[E35] Interview: Rex Calloway, about the raincoat** · *hidden until unlocked by D19#2*  
@@ -54,17 +48,17 @@ Millbrook Zoo had twelve penguins at lunchtime. It now has eleven penguins and a
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D1] Interview: Rex Calloway** (interview, Suspect Files)  
+- **[D1] Quick word: Rex Calloway** (interview, Suspect Files)  
   _Rex offers you a cone. It smells slightly of fish._  
-  - What was ticket 88 for? ✔ → E14: "To visit a friend. A short friend. Oh, NUTS."  
+  - What was ticket 88 for?: "To visit a friend. A short friend."  
   - What's your best seller? (locks 20s): "Vanilla. Until today. No further questions."  
   - Can I have sprinkles?: "Take them. Take them all. I'm nervous."  
-- **[D2] Interview: Nina Patel** (interview, Suspect Files)  
+- **[D2] Quick word: Nina Patel** (interview, Suspect Files)  
   _Nina is wringing out a sock. Something in her pocket flaps._  
   - Did you really count at 14:45? (locks 20s): "I counted... on them being there."  
   - Does Sir Waddles go to strangers?: "For a sprat, he'd go to France."  
   - What's in your pocket?: "Lunch. Not mine."  
-- **[D3] Interview: Dolly Vance** (interview, Suspect Files)  
+- **[D3] Quick word: Dolly Vance** (interview, Suspect Files)  
   _Dolly answers without looking up._  
   - Where were you at 15:04?: "On my back, in a flamingo pond. Two million people saw it."  
   - Would you steal a penguin for views? (locks 20s): "I'd RENT one. I have a brand."  
@@ -74,7 +68,7 @@ Millbrook Zoo had twelve penguins at lunchtime. It now has eleven penguins and a
   - Harbour pitch permits ✔ → E15 after 30s: "Warrant granted. The permit reaches Intel in about 30 seconds."  
   - Flamingo medical records: "Denied. 'They've suffered enough.'"  
   - The zoo's laundry list: "Granted. Forty towels. No penguins. The judge is disappointed."  
-- **[D19] Interview: Rex Calloway, about the raincoat** (interview, Suspect Files) · opens when Forensics Specialist pins E09  
+- **[D19] Quick word: Rex Calloway, about the raincoat** (interview, Suspect Files) · opens when Forensics Specialist pins E09  
   _Rex would like to sell you a cone instead._  
   - Is it going to rain? (locks 20s): "It might. Somewhere. On somebody short."  
   - Who was the raincoat for? ✔ → E35: "My nephew. You wouldn't know him..."  
@@ -243,12 +237,18 @@ Millbrook Zoo had twelve penguins at lunchtime. It now has eleven penguins and a
 
 - **[E11] Witness: Tam, gift shop** · 14:52  
   A man bought our smallest raincoat just before three. Paid in sticky coins. He asked if it came with a longer nose. I thought, poor kid.
-  *Leads once packed: ask Tam one more thing (D12)*
-- **[E21] Witness follow-up: Tam, gift shop** · 14:52 · *hidden until unlocked by D12#2*  
+  *Leads once packed: ask Tam one more thing (J6)*
+- **[E14] Interview: Rex Calloway (cracked)** · *hidden until unlocked by interview S2*  
+  Look, he walked out with me! He held my hand! Flipper. He has his own stool, he has a little hat, and he has bitten nine people and they all came BACK. You can't teach that.
+- **[E21] Signed statement: Tam, gift shop** · 14:52 · *hidden until unlocked by J6*  
   Beard, with sprinkles in. Paper hat. And he had a bucket with him that he kept shushing. No, not the bucket. Something behind the postcard stand. It shushed him back.
+- **[E23] Interview: Nina Patel (rattled)** · *hidden until unlocked by interview S1*  
+  I didn't count at quarter to three. I went and bought an ice cream. Nobody served me! There was only that big plastic cone, in a paper hat. I waited ten minutes. I said please to it.
+- **[E24] Interview: Dolly Vance (rattled)** · *hidden until unlocked by interview S3*  
+  All right, I love penguins. I have a penguin lamp. When I fell over I saw a yellow raincoat go past with a man in a paper hat, and I thought, that child has beautiful posture.
 - **[E29] Witness: Mr. Boggs, bench by the gate** · 15:03  
   That phone girl with the sunglasses went right past my bench at three minutes past three, with a penguin tucked under her arm. Black and white. Didn't wriggle.
-- **[E30] Witness follow-up: Mr. Boggs** · *hidden until unlocked by D15#3*  
+- **[E30] Signed statement: Mr. Boggs** · *hidden until unlocked by J7*  
   It didn't wriggle because it had a zip. And a shoulder strap. My wife had a handbag like that. I called it a penguin too. She's not my wife any more.
 - **[E31] Sealed statement: the vet** · 14:45 · *hidden until unlocked by visitor at the front desk*  
   I saw Nina at the ice cream van from quarter to three, standing in a queue of one. She waited ten whole minutes and nobody served her. Then I needed her for the tortoise until ten to four. It's a slow tortoise.
@@ -257,9 +257,11 @@ Millbrook Zoo had twelve penguins at lunchtime. It now has eleven penguins and a
 
 - **[E12] Scene photo: the penguin pool**  
   Eleven penguins looking the other way. The side gate is open. Beside it: small wet footprints, big shoe prints, and a trail of sprats and rainbow sprinkles.
-  *Leads once packed: look closer at the photos (D13)*
-- **[E22] Enhanced: the main gate** · 15:05 · *hidden until unlocked by D13#3*  
-  ENHANCED. A man in a striped apron holds hands with a very small person in a yellow raincoat. Under the hood: a beak. The man is looking at the sky and whistling.
+  *Leads once packed: go and look round the scene (J8)*
+- **[E22] Close-up: the main gate** · 15:05 · *hidden until unlocked by J8*  
+  A man in a striped apron holds hands with a very small person in a yellow raincoat. Under the hood: a beak. The man is looking at the sky and whistling.
+- **[E41] ID report: the short child** · *hidden until unlocked by J9*  
+  62 centimetres tall, no arms in the sleeves, wet feet. No child in the visitor book fits. One penguin does. He left by the main gate at 15:05, holding a grown-up's hand.
 
 **Location Map**
 
@@ -271,26 +273,11 @@ Millbrook Zoo had twelve penguins at lunchtime. It now has eleven penguins and a
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D12] Re-interview: Tam, gift shop** (reinterview, Witness Statements)  
-  _Tam is folding tiny T-shirts. One question._  
-  - Do you sell many raincoats? (locks 20s): "Only when it rains. It didn't."  
-  - What did the man look like? ✔ → E21: "Hm. He had something in his beard..."  
-  - Do you sell penguins?: "Plush. They've stopped being funny today."  
-- **[D13] Enhance: the main gate** (enhance, Scene Photos)  
-  _Pick a region, then shout ENHANCE until it's clear._  
-  - The turnstile (locks 10s): "ENHANCE... ENHANCE... somebody's scarf. Still turning."  
-  - The balloon seller: "ENHANCE... one balloon is a penguin. Only a balloon."  
-  - The short child ✔ → E22: "ENHANCE... ENHANCE... ENHANCE! Is that a beak?"  
 - **[D14] Alibi travel check** (travel, Location Map)  
   _Pick a route. The map shows how long it takes on foot._  
   - Penguin pool → main gate: "Walk 5 min. With a penguin: 13 min. He stops to look at things."  
   - Flamingo pond → main gate: "Walk 9 min. She was live the whole time."  
   - Main gate → harbour: "Van 15 min. Penguin on foot: Thursday."  
-- **[D15] Re-interview: Mr. Boggs, bench by the gate** (reinterview, Witness Statements)  
-  _Mr. Boggs has fed the pigeons and is ready for one question._  
-  - What colour was the penguin? (locks 20s): "Penguin colour."  
-  - Did it make a noise? (locks 20s): "It jingled."  
-  - Did the penguin have a zip? ✔ → E30: "A zip? Well. Yes, now you..."  
 - **[D16] Last seen trail: Sir Waddles** (trail, Location Map) · opens when Intelligence Analyst pins E04  
   _Three places saw him. Ask Intel what was logged, and when._  
   Sightings in order: Penguin pool → Gift shop → Main gate  
@@ -299,7 +286,27 @@ Millbrook Zoo had twelve penguins at lunchtime. It now has eleven penguins and a
   - Flamingo pond (locks 15s): "Lots of legs. None of them short enough."  
   - The laundry van (locks 15s): "Forty towels. All of them towels."  
 
-## Interrogation Room (Lead interviews 1 of 3 suspects; observer behind the glass sees the tells)
+- **[J6] Interview: Tam, gift shop** (witness, Witness Statements) → E21 (Signed statement: Tam, gift shop)  
+  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Ask: What sells best? ("Snow globes. They're all upside down.") / Is it always busy? ("There's a wasp. We're close.") / **Who was the raincoat for?** ✔ ("A child. He couldn't say how old.")  
+  - Ask: **Did he pay with a card?** ✔ ("Coins. All sticky. All smelling of vanilla.") / Do you like your job? ("I get a discount on keyrings.") / Have you been bitten? ("By Sir Waddles? Everybody has.")  
+  - Ask: Do you sell many raincoats? ("Only when it rains. It didn't.") / **What did the man look like?** ✔ ("Hm. He had something in his beard...") / Do you sell penguins? ("Plush. They've stopped being funny today.")  
+
+- **[J7] Interview: Mr. Boggs, bench by the gate** (witness, Witness Statements) → E30 (Signed statement: Mr. Boggs)  
+  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Ask: **How long did you see it for?** ✔ ("A second or two. She walks fast.") / Have you seen the penguins? ("They're shorter than on television.") / What's in your bag? ("Another bag.")  
+  - Ask: Which animal is best? ("The one with the good sign.") / **Did it move at all?** ✔ ("Not a muscle. Very calm, for a penguin.") / Do you come here often? ("I'm not allowed near the goats.")  
+  - Ask: What colour was the penguin? ("Penguin colour.") / **Did the penguin have a zip?** ✔ ("A zip? Well. Yes, now you...") / Did it make a noise? ("It jingled.")  
+
+- **[J8] Scene visit: Millbrook Zoo** (scene, Scene Photos) → E22 (Close-up: the main gate)  
+  - Penguin pool The feeding rock ("Eleven penguins, all looking at you.") / The slide ("It's for the penguins. It really is.") / **The side gate** ✔ ("On the latch. There's vanilla on it.")  
+  - Gift shop **The coat rack** ✔ ("One gap. The smallest size.") / The postcards ("A wet patch behind the stand. Knee high.") / The snow globes ("It's snowing on a camel.")  
+  - Main gate The turnstile ("Somebody's scarf. Still turning.") / The balloon seller ("One balloon is a penguin. Only a balloon.") / **The short child** ✔ ("Is that a beak?")  
+
+- **[J9] Who was the short child?** (identify, Scene Photos) → E41 (ID report: the short child)  
+  - The gate measured them on the way out. A garden gnome ("He's from the gift shop. He's not leaving.") / A boy with a kite ("He's a boy. He showed us his kite.") / **Sir Waddles** ✔ ("Oh no. Oh, he looks so smart.")  
+
+## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)
 
 Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on another question only bad cop adds 1. Stress 7+ = lawyer, interview over. Stress 4-6 after round 3 = crack.
 
@@ -371,15 +378,15 @@ Ice cream sales were down, so Rex Calloway ordered a sign saying 'COME AND MEET 
 **Same Event, Two Views (host only; strung together they flag ?!)**
 
 - **V1: Did Nina count the penguins at 14:45?** E01 (Statement: Nina Patel, Lead Investigator) vs E05 (Penguin house door log, Intelligence Analyst): **E05 is right**, explained by E23 (Interview: Nina Patel (rattled)). Nina says she counted twelve; her card wasn't used between 14:36 and 15:50. Her interview admits she was queueing for ice cream.
-- **V2: Where was Dolly at 15:03?** E29 (Witness: Mr. Boggs, bench by the gate, Field Investigator) vs E07 (Dolly's live video, Intelligence Analyst): **E07 is right**, explained by E30 (Witness follow-up: Mr. Boggs). Mr. Boggs saw a black and white handbag; Dolly was live on video with the flamingos from 14:40 to 15:31.
+- **V2: Where was Dolly at 15:03?** E29 (Witness: Mr. Boggs, bench by the gate, Field Investigator) vs E07 (Dolly's live video, Intelligence Analyst): **E07 is right**, explained by E30 (Signed statement: Mr. Boggs). Mr. Boggs saw a black and white handbag; Dolly was live on video with the flamingos from 14:40 to 15:31.
 
 **Unreliable witnesses**
 
-- E29 (Witness: Mr. Boggs, bench by the gate): tell E30 via D15 (mistaken_identity). The 'penguin' was a handbag with a zip.
+- E29 (Witness: Mr. Boggs, bench by the gate): tell E30 via J7 (mistaken_identity). The 'penguin' was a handbag with a zip.
 
 **Doubtful mark → verification lead**
 
-- E29 (Witness: Mr. Boggs, bench by the gate) → Field Investigator: Re-interview Mr. Boggs (Witness Statements).
+- E29 (Witness: Mr. Boggs, bench by the gate) → Field Investigator: Call Mr. Boggs (Witness Statements).
 - E07 (Dolly's live video) → Intelligence Analyst: Watch Dolly's live video again (Phone and Email Logs).
 - E01 (Statement: Nina Patel) → Intelligence Analyst: Check the penguin house door log (Camera and Keycard Logs).
 - E05 (Penguin house door log) → Lead Investigator: Ask Nina about the 14:45 count (Suspect Files).
@@ -403,7 +410,7 @@ Ice cream sales were down, so Rex Calloway ordered a sign saying 'COME AND MEET 
 - Intelligence Analyst pins E04 (Gate and gift shop log) → Field Investigator gets D16 (Last seen trail: Sir Waddles) → E32 · reconstruct, waiting card: "The trail of sightings"
 - Field Investigator pins E12 (Scene photo: the penguin pool) → Intelligence Analyst gets D17 (Cross-reference: whose sprats?) → E33 · identify, waiting card: "Two records to compare"
 - Lead Investigator pins E02 (Statement: Rex Calloway) → Forensics Specialist gets D18 (Lab test: Rex's left shoe) → E34 · alibi, waiting card: "A second sample to test"
-- Forensics Specialist pins E09 (A small yellow raincoat) → Lead Investigator gets D19 (Interview: Rex Calloway, about the raincoat) → E35 · statement, waiting card: "One more question for a suspect"
+- Forensics Specialist pins E09 (A small yellow raincoat) → Lead Investigator gets D19 (Quick word: Rex Calloway, about the raincoat) → E35 · statement, waiting card: "One more question for a suspect"
 
 **Every replay is dealt again** (P20-03): locker code, Archive box, CCTV decoys, suspect order and minigame options, plus:
 

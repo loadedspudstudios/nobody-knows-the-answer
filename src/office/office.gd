@@ -11,7 +11,7 @@ const DOOR_H: float = 2.1
 ## P18-11: door spacing follows the 6 m wide rooms (CCTV and the Archive share a wall, so exactly 6 m apart).
 ## P9-01 side rooms: [id, sign, role, wall side x (-1 west, +1 east), door z, locked-door jokes].
 const SIDE_ROOMS: Array[Array] = [
-	["interrogation", "INTERROGATION", Roles.LEAD, -1.0, -3.2, "Locked. The suspects are still practicing their alibis."],
+	["interrogation", "INTERROGATION", Roles.FIELD, -1.0, -3.2, "Locked. The suspects are still practicing their alibis."],
 	["forensics", "FORENSICS LAB", Roles.FORENSIC, -1.0, 3.2, "Locked. Someone microwaved fish in there."],
 	["cctv", "CCTV ROOM", Roles.INTEL, 1.0, -2.2, "Locked. All 40 screens are showing the same pigeon."],
 	["archive", "RECORDS ARCHIVE", "", 1.0, 3.8, "Locked. The filing cabinets have unionized."],
@@ -646,8 +646,14 @@ func _build_desks() -> void:
 		glow.position = Vector3(-0.45, 1.05, 0.0)
 		root.add_child(glow)
 		var plant := Toon.model("PROP_PlantSad" if d["role"] == Roles.FIELD else "PROP_PlantSucculent")
-		plant.position = Vector3(0.66, 0.78, 0.26)
+		plant.position = Vector3(0.66, 0.78, -0.24 if d["role"] == Roles.FIELD else 0.26)
 		root.add_child(plant)
+		if d["role"] == Roles.FIELD:  # P26-02
+			for m: Array in [["PROP_FieldClipboard", Vector3(0.45, 0.78, -0.06), -0.12], ["PROP_StatementPad", Vector3(0.64, 0.78, 0.22), 0.2]]:
+				var paper := Toon.model(m[0])
+				paper.position = m[1]
+				paper.rotation.y = m[2]
+				root.add_child(paper)
 		var monitor: StaticBody3D
 		if d["role"] == "":
 			monitor = StaticBody3D.new()  # P18-14: nobody's computer yet, so it's switched off
@@ -742,22 +748,22 @@ func _add_box_shape(body: StaticBody3D, size: Vector3, color: String) -> void:
 	body.add_child(mesh)
 
 
-func _add_chair(parent: Node3D, n: String, pos: Vector3, rot_y: float) -> void:
+func _add_chair(parent: Node3D, n: String, pos: Vector3, rot_y: float, model: String = "PROP_OfficeChair", up: float = 0.0) -> void:
 	var chair := Seat.new()
 	chair.name = n
-	chair.display_name = "office chair"
+	chair.display_name = "office chair" if model == "PROP_OfficeChair" else "stool"
 	chair.position = pos
 	chair.rotation.y = rot_y
 	var seat_shape := CollisionShape3D.new()
 	var sh := BoxShape3D.new()
-	sh.size = Vector3(0.5, 0.5, 0.5)
+	sh.size = Vector3(0.5, 0.5 + up, 0.5)
 	seat_shape.shape = sh
-	seat_shape.position.y = 0.25
+	seat_shape.position.y = sh.size.y / 2
 	chair.add_child(seat_shape)
-	chair.add_child(Toon.model("PROP_OfficeChair"))
+	chair.add_child(Toon.model(model))
 	var sp := Marker3D.new()
 	sp.name = "SeatPoint"
-	sp.position = Vector3(0, 0.05, 0.05)
+	sp.position = Vector3(0, 0.05 + up, 0.05)
 	sp.rotation.y = PI  # sit facing away from the backrest
 	chair.add_child(sp)
 	parent.add_child(chair)
@@ -1057,11 +1063,13 @@ func _build_doors() -> void:
 
 func _build_observation_window() -> void:
 	## P10-01/P10-04: one-way window between the office and Interrogation Room B. From the room it's a mirror;
-	## from the office it's dark tinted glass you can watch through, and tap (GlassWindow) to warn the Lead.
+	## from the office it's dark tinted glass you can watch through, and tap (GlassWindow) to warn the interviewer.
 	var gw := GlassWindow.new()
 	gw.name = "ObservationWindow"
 	gw.position = Vector3(Interrogation.GLASS_X, Interrogation.GLASS_Y0, Interrogation.GLASS_Z)
 	add_child(gw)
+	# P26-03: a tall stool, so the Lead can sit and watch
+	_add_chair(self, "WatchStool", Vector3(Interrogation.GLASS_X + 0.75, 0, Interrogation.GLASS_Z + 0.35), -PI / 2, "PROP_WatchStool", 0.27)
 
 
 func _build_props() -> void:

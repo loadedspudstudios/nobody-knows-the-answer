@@ -44,26 +44,26 @@
     { "id": "E08", "role": "forensic", "tool": "print_compare", "kind": "print", "model": "PROP_EvPrintCard", "title": "Prints on the side gate latch", "pin": {"piece": "print", "big": "STICKY PRINTS", "fact": "vanilla, probably"}, "matches": "S2", "body": "A sticky set of prints on the penguin house side gate. They smell of vanilla. Compare against the 3 suspect print cards.", "leads_from": [{"dig": "D5", "text": "dust the sprat bucket too"}] },
     { "id": "E09", "role": "forensic", "tool": "evidence_exam", "kind": "photo", "title": "A small yellow raincoat", "pin": {"piece": "bag", "big": "NO ARMS WERE USED", "fact": "wet inside, not outside", "prop": "PROP_CoatRack"}, "body": "A child's raincoat from a bin at the harbour. Wet on the INSIDE. The sleeves were never used. In the pocket, a cloakroom slip: 'Zoo lost property is in the CCTV evidence locker. Code 539.'", "leads_from": [{"dig": "D6", "text": "look closer at the raincoat"}] },
     { "id": "E10", "role": "forensic", "tool": "lab_request", "kind": "lab", "model": "PROP_EvSample", "title": "Lab: tiny feather from the raincoat", "pin": {"piece": "bag", "big": "PENGUIN, MALE, CROSS", "fact": "Sir Waddles, 99 percent", "prop": "PROP_EvSample"}, "delay_s": 45, "body": "One small black feather, penguin, male. Sir Waddles's file says he sheds when he is annoyed. There were forty more in the hood." },
-    { "id": "E11", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness: Tam, gift shop", "pin": {"piece": "quote", "big": "ONE TINY RAINCOAT", "fact": "14:52, paid in coins"}, "body": "A man bought our smallest raincoat just before three. Paid in sticky coins. He asked if it came with a longer nose. I thought, poor kid.", "timestamp": "14:52", "leads_from": [{"dig": "D12", "text": "ask Tam one more thing"}] },
-    { "id": "E12", "role": "field", "tool": "scene_photos", "kind": "photo", "title": "Scene photo: the penguin pool", "pin": {"piece": "photo", "big": "SPRINKLES BY POOL", "fact": "and big shoe prints", "prop": "PROP_PhotoCamera"}, "body": "Eleven penguins looking the other way. The side gate is open. Beside it: small wet footprints, big shoe prints, and a trail of sprats and rainbow sprinkles.", "leads_from": [{"dig": "D13", "text": "look closer at the photos"}] },
+    {"id": "E11", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness: Tam, gift shop", "pin": {"piece": "quote", "big": "ONE TINY RAINCOAT", "fact": "14:52, paid in coins"}, "body": "A man bought our smallest raincoat just before three. Paid in sticky coins. He asked if it came with a longer nose. I thought, poor kid.", "timestamp": "14:52", "leads_from": [{"job": "J6", "text": "ask Tam one more thing"}]},
+    {"id": "E12", "role": "field", "tool": "scene_photos", "kind": "photo", "title": "Scene photo: the penguin pool", "pin": {"piece": "photo", "big": "SPRINKLES BY POOL", "fact": "and big shoe prints", "prop": "PROP_PhotoCamera"}, "body": "Eleven penguins looking the other way. The side gate is open. Beside it: small wet footprints, big shoe prints, and a trail of sprats and rainbow sprinkles.", "leads_from": [{"job": "J8", "text": "go and look round the scene"}]},
     { "id": "E13", "role": "field", "tool": "location_map", "kind": "map", "title": "Zoo and harbour map", "pin": {"piece": "map", "big": "PITCH 2 IS EMPTY", "fact": "van gone since 15:15"}, "body": "Penguin pool, gift shop, main gate: a straight walk, five minutes. Ice cream pitch 2 outside the gate has been empty since 15:15. Note in the margin: 'Trader complaints: Records Archive, PERSONNEL, filed 2 Aug, box PR-33.'", "leads_from": [{"dig": "D14", "text": "check the walking times"}] },
-    { "id": "E14", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Rex Calloway (cracked)", "pin": {"piece": "quote", "big": "HE HAS HIS OWN STOOL", "fact": "sales are up already"}, "hidden": true, "body": "Look, he walked out with me! He held my hand! Flipper. He has his own stool, he has a little hat, and he has bitten nine people and they all came BACK. You can't teach that." },
+    {"id": "E14", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Interview: Rex Calloway (cracked)", "pin": {"piece": "quote", "big": "HE HAS HIS OWN STOOL", "fact": "sales are up already"}, "hidden": true, "body": "Look, he walked out with me! He held my hand! Flipper. He has his own stool, he has a little hat, and he has bitten nine people and they all came BACK. You can't teach that."},
     { "id": "E15", "role": "intel", "tool": "money_records", "kind": "record", "title": "Warrant: harbour pitch permit", "pin": {"piece": "news", "big": "ONE VAN, ONE PENGUIN", "fact": "harbour, from 15:30"}, "hidden": true, "body": "Harbour Pitch Permit, today from 15:30. Trader: R. Calloway. Staff on van: 2. Name of second staff member: 'Mr. S. Waddles'. Box ticked: 'formal wear'." },
     { "id": "E16", "role": "forensic", "tool": "print_compare", "kind": "print", "model": "PROP_EvPrintCard", "title": "Clean lift: sprat bucket", "pin": {"piece": "print", "big": "BUCKET PRINT", "fact": "fishy, but clear"}, "hidden": true, "matches": "S2", "body": "A clean print on the handle of a sprat bucket left by the pool. Compare against the 3 suspect print cards." },
     { "id": "E17", "role": "forensic", "tool": "evidence_exam", "kind": "photo", "title": "Detail: inside the hood", "pin": {"piece": "bag", "big": "A LITTLE PAPER HAT", "fact": "size: penguin", "prop": "PROP_CoatRack"}, "hidden": true, "body": "Folded inside the raincoat's hood is a tiny paper hat, hand-made, with 'ROYAL ICES' on it in crayon. There is a bite out of the brim." },
     { "id": "E18", "role": "forensic", "tool": "lab_request", "kind": "record", "model": "PROP_EvSample", "title": "Lab result: sticky coins", "pin": {"piece": "bag", "big": "WAFER AND SPRAT", "fact": "both, on every coin", "prop": "PROP_EvSample"}, "hidden": true, "body": "The coins from the gift shop till carry vanilla, wafer dust and sprat. The lab says only one kind of person touches all three before three o'clock." },
     { "id": "E19", "role": "intel", "tool": "access_logs", "kind": "match", "title": "MATCH: raincoat, then short child", "pin": {"piece": "slip", "big": "RAINCOAT = CHILD", "fact": "13 minutes apart"}, "hidden": true, "body": "Gift shop sells one tiny raincoat at 14:52.\nMain gate counts one tiny child out at 15:05.\nNobody that small ever came in.", "timestamp": "15:05" },
     { "id": "E20", "role": "intel", "tool": "money_records", "kind": "record", "title": "Royal Ices sales book", "pin": {"piece": "news", "big": "DOWN, DOWN, UP!", "fact": "today 15:40: 61 cones"}, "hidden": true, "body": "Monday 4 cones. Tuesday 3 cones. Wednesday 1 cone, refunded. Today from 15:40: 61 cones. Written beside it: 'HE IS A STAR' and a small drawing of a penguin in a crown." },
-    { "id": "E21", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness follow-up: Tam, gift shop", "pin": {"piece": "quote", "big": "SPRINKLY BEARD", "fact": "and a paper hat"}, "hidden": true, "body": "Beard, with sprinkles in. Paper hat. And he had a bucket with him that he kept shushing. No, not the bucket. Something behind the postcard stand. It shushed him back.", "timestamp": "14:52" },
-    { "id": "E22", "role": "field", "tool": "scene_photos", "kind": "photo", "title": "Enhanced: the main gate", "pin": {"piece": "photo", "big": "THAT'S A BEAK", "fact": "under the yellow hood", "prop": "PROP_DomeCamera"}, "hidden": true, "body": "ENHANCED. A man in a striped apron holds hands with a very small person in a yellow raincoat. Under the hood: a beak. The man is looking at the sky and whistling.", "timestamp": "15:05" },
-    { "id": "E23", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Nina Patel (rattled)", "pin": {"piece": "quote", "big": "I SKIPPED THE COUNT", "fact": "had a cone instead"}, "hidden": true, "body": "I didn't count at quarter to three. I went and bought an ice cream. Nobody served me! There was only that big plastic cone, in a paper hat. I waited ten minutes. I said please to it." },
-    { "id": "E24", "role": "lead", "tool": "suspect_files", "kind": "statement", "title": "Interview: Dolly Vance (rattled)", "pin": {"piece": "quote", "big": "I LOVE PENGUINS", "fact": "please don't post that"}, "hidden": true, "body": "All right, I love penguins. I have a penguin lamp. When I fell over I saw a yellow raincoat go past with a man in a paper hat, and I thought, that child has beautiful posture." },
+    { "id": "E21", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Signed statement: Tam, gift shop", "pin": {"piece": "quote", "big": "SPRINKLY BEARD", "fact": "and a paper hat"}, "hidden": true, "body": "Beard, with sprinkles in. Paper hat. And he had a bucket with him that he kept shushing. No, not the bucket. Something behind the postcard stand. It shushed him back.", "timestamp": "14:52" },
+    {"id": "E22", "role": "field", "tool": "scene_photos", "kind": "photo", "title": "Close-up: the main gate", "pin": {"piece": "photo", "big": "THAT'S A BEAK", "fact": "under the yellow hood", "prop": "PROP_DomeCamera"}, "hidden": true, "body": "A man in a striped apron holds hands with a very small person in a yellow raincoat. Under the hood: a beak. The man is looking at the sky and whistling.", "timestamp": "15:05"},
+    {"id": "E23", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Interview: Nina Patel (rattled)", "pin": {"piece": "quote", "big": "I SKIPPED THE COUNT", "fact": "had a cone instead"}, "hidden": true, "body": "I didn't count at quarter to three. I went and bought an ice cream. Nobody served me! There was only that big plastic cone, in a paper hat. I waited ten minutes. I said please to it."},
+    {"id": "E24", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Interview: Dolly Vance (rattled)", "pin": {"piece": "quote", "big": "I LOVE PENGUINS", "fact": "please don't post that"}, "hidden": true, "body": "All right, I love penguins. I have a penguin lamp. When I fell over I saw a yellow raincoat go past with a man in a paper hat, and I thought, that child has beautiful posture."},
     { "id": "E25", "role": "forensic", "tool": "lab_request", "kind": "record", "model": "PROP_EvSample", "title": "Lab sequence: the wet lining", "pin": {"piece": "bag", "big": "SPRAT AND SUGAR", "fact": "one hand held tight", "prop": "PROP_EvSample"}, "hidden": true, "body": "Pool water, sprat oil and icing sugar, all in one glove-sized patch on the left side. Somebody who sells sweets held a flipper all the way to the gate." },
     { "id": "E26", "role": "intel", "tool": "access_logs", "kind": "record", "title": "CCTV: two Rexes at 15:04", "pin": {"piece": "photo", "big": "ONE REX IS A CONE", "fact": "gate vs. van", "prop": "PROP_CRTMonitor"}, "hidden": true, "body": "At 15:04 Rex is serving at his van on CAM 03 and leaving by the main gate on CAM 02 with a child. The one at the van is a six-foot plastic ice cream cone in his spare hat and apron. It has served two people.", "timestamp": "15:04" },
     { "id": "E27", "role": "intel", "tool": "money_records", "kind": "record", "title": "Locker: a dropped shopping list", "pin": {"piece": "bag", "big": "PENGUIN: YES", "fact": "in Rex's order book", "prop": "PROP_Parcel"}, "hidden": true, "body": "Bagged in the CCTV evidence locker (zoo lost property): a page from a Royal Ices order book. 'Sprats: yes. Stool: yes. Sign: yes. Penguin: PENDING.' The last word has been crossed out and replaced with 'yes'." },
     { "id": "E28", "role": "lead", "tool": "suspect_files", "kind": "record", "title": "Archive: trader file, Rex Calloway", "pin": {"piece": "news", "big": "THE REAL SNOWMAN", "fact": "last winter's warning"}, "hidden": true, "body": "Trader file: Rex Calloway. Last winter's warning letter: 'Your sign said COME AND MEET A REAL SNOWMAN. It was your brother. He was very cold.' Rex's reply: 'Next time I'll use a professional.'" },
     { "id": "E29", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness: Mr. Boggs, bench by the gate", "pin": {"piece": "quote", "big": "PENGUIN UNDER ARM", "fact": "the phone girl, 15:03"}, "body": "That phone girl with the sunglasses went right past my bench at three minutes past three, with a penguin tucked under her arm. Black and white. Didn't wriggle.", "timestamp": "15:03" },
-    { "id": "E30", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Witness follow-up: Mr. Boggs", "pin": {"piece": "quote", "big": "IT HAD A ZIP", "fact": "a handbag, on reflection"}, "hidden": true, "body": "It didn't wriggle because it had a zip. And a shoulder strap. My wife had a handbag like that. I called it a penguin too. She's not my wife any more." },
+    { "id": "E30", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Signed statement: Mr. Boggs", "pin": {"piece": "quote", "big": "IT HAD A ZIP", "fact": "a handbag, on reflection"}, "hidden": true, "body": "It didn't wriggle because it had a zip. And a shoulder strap. My wife had a handbag like that. I called it a penguin too. She's not my wife any more." },
     { "id": "E31", "role": "field", "tool": "witness_statements", "kind": "statement", "title": "Sealed statement: the vet", "pin": {"piece": "quote", "big": "NINA WAS QUEUEING", "fact": "14:45 to 14:55, no cone"}, "hidden": true, "body": "I saw Nina at the ice cream van from quarter to three, standing in a queue of one. She waited ten whole minutes and nobody served her. Then I needed her for the tortoise until ten to four. It's a slow tortoise.", "timestamp": "14:45" },
     { "id": "E32", "role": "field", "tool": "location_map", "kind": "map", "title": "Trail map: pool to harbour", "pin": {"piece": "map", "big": "THE HARBOUR VAN", "fact": "61 cones and a crowd"}, "hidden": true, "body": "The trail: penguin pool, gift shop, main gate, then a small van to the harbour. There's a queue all the way round the lighthouse. Everyone in it has a plaster on one finger.", "timestamp": "15:40" },
     { "id": "E33", "role": "intel", "tool": "money_records", "kind": "match", "title": "MATCH: the sprats by the pool", "pin": {"piece": "slip", "big": "NOT THE ZOO'S SPRATS", "fact": "the zoo only buys herring"}, "hidden": true, "body": "Zoo kitchen: herring, every day, no sprats. The penguins are firm about it.\nRex's Royal Ices: 20 kg of sprats, three days ago.\nThe trail by the pool: sprats." },
@@ -73,7 +73,8 @@
     { "id": "E37", "role": "forensic", "tool": "print_compare", "kind": "print", "model": "PROP_EvMug", "title": "Print on the souvenir mug", "pin": { "piece": "print", "big": "MUG OF SPRATS", "fact": "by the pool. Whose?" }, "hidden": true, "body": "A souvenir penguin mug from beside the pool, full of sprats. Somebody was pouring them out one at a time. One sticky print on the handle.", "matches": "S2", "confidence": 90 },
     { "id": "E38", "role": "forensic", "tool": "lab_request", "kind": "record", "model": "PROP_EvSample", "title": "Lab: thread on the side gate", "pin": { "piece": "bag", "big": "STRIPED APRON", "fact": "caught on the side gate", "prop": "PROP_EvSample" }, "hidden": true, "body": "The thread on the penguin house gate is red and white striped cotton with vanilla ice cream on it. It's from Rex Calloway's apron. He says he's never been inside the zoo." },
     { "id": "E39", "role": "intel", "tool": "access_logs", "kind": "photo", "title": "Still: the gift shop", "pin": { "piece": "photo", "big": "REX, 14:52", "fact": "holding a tiny raincoat", "prop": "PROP_CRTMonitor" }, "hidden": true, "body": "A frame from the gift shop at 14:52. Rex Calloway is measuring a very small raincoat against his knee. He looks pleased with it.", "timestamp": "14:52" },
-    { "id": "E40", "role": "intel", "tool": "money_records", "kind": "record", "type": "record", "title": "Staff file: Nina's requests", "pin": { "piece": "news", "big": "ASKED FIVE TIMES", "fact": "\"can he come home?\"" }, "hidden": true, "body": "Nina Patel has asked five times to take Sir Waddles home for the weekend. Refused five times. She sent a thank-you card every time. She's soft, but she always asks first." }
+    { "id": "E40", "role": "intel", "tool": "money_records", "kind": "record", "type": "record", "title": "Staff file: Nina's requests", "pin": { "piece": "news", "big": "ASKED FIVE TIMES", "fact": "\"can he come home?\"" }, "hidden": true, "body": "Nina Patel has asked five times to take Sir Waddles home for the weekend. Refused five times. She sent a thank-you card every time. She's soft, but she always asks first." },
+    {"id": "E41", "role": "field", "tool": "scene_photos", "kind": "record", "type": "ident", "title": "ID report: the short child", "pin": {"piece": "slip", "big": "SIR WADDLES", "fact": "62 cm tall, no arms"}, "hidden": true, "body": "62 centimetres tall, no arms in the sleeves, wet feet. No child in the visitor book fits. One penguin does. He left by the main gate at 15:05, holding a grown-up's hand."}
   ],
   "contradictions": [
     { "a": "E02", "b": "E04", "kind": "lie", "note": "Rex says he has never been inside the zoo; day ticket 88 went in at 14:34." },
@@ -99,19 +100,19 @@
   ],
   "visitor": {"role": "field", "unlocks": "E31", "at": 0.35},
   "digs": [
-    { "id": "D1", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Interview: Rex Calloway", "prompt": "Rex offers you a cone. It smells slightly of fish.",
+    { "id": "D1", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Quick word: Rex Calloway", "prompt": "Rex offers you a cone. It smells slightly of fish.",
       "options": [
-        { "label": "What was ticket 88 for?", "reply": "To visit a friend. A short friend. Oh, NUTS.", "unlocks": "E14" },
+        {"label": "What was ticket 88 for?", "reply": "To visit a friend. A short friend."},
         { "label": "What's your best seller?", "reply": "Vanilla. Until today. No further questions.", "retry_s": 20 },
         { "label": "Can I have sprinkles?", "reply": "Take them. Take them all. I'm nervous." }
       ] },
-    { "id": "D2", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Interview: Nina Patel", "prompt": "Nina is wringing out a sock. Something in her pocket flaps.",
+    { "id": "D2", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Quick word: Nina Patel", "prompt": "Nina is wringing out a sock. Something in her pocket flaps.",
       "options": [
         { "label": "Did you really count at 14:45?", "reply": "I counted... on them being there.", "retry_s": 20 },
         { "label": "Does Sir Waddles go to strangers?", "reply": "For a sprat, he'd go to France." },
         { "label": "What's in your pocket?", "reply": "Lunch. Not mine." }
       ] },
-    { "id": "D3", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Interview: Dolly Vance", "prompt": "Dolly answers without looking up.",
+    { "id": "D3", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Quick word: Dolly Vance", "prompt": "Dolly answers without looking up.",
       "options": [
         { "label": "Where were you at 15:04?", "reply": "On my back, in a flamingo pond. Two million people saw it." },
         { "label": "Would you steal a penguin for views?", "reply": "I'd RENT one. I have a brand.", "retry_s": 20 },
@@ -153,29 +154,11 @@
         { "label": "The harbour office", "reply": "\"There's a queue round the lighthouse. We don't know what for. We've joined it.\"" },
         { "label": "Rex's Royal Ices", "reply": "\"You're through to Rex's. We're busy. HONK. That was the van.\"" }
       ] },
-    { "id": "D12", "role": "field", "tool": "witness_statements", "action": "reinterview", "title": "Re-interview: Tam, gift shop", "prompt": "Tam is folding tiny T-shirts. One question.",
-      "options": [
-        { "label": "Do you sell many raincoats?", "reply": "Only when it rains. It didn't.", "retry_s": 20 },
-        { "label": "What did the man look like?", "reply": "Hm. He had something in his beard...", "unlocks": "E21" },
-        { "label": "Do you sell penguins?", "reply": "Plush. They've stopped being funny today." }
-      ] },
-    { "id": "D13", "role": "field", "tool": "scene_photos", "action": "enhance", "title": "Enhance: the main gate", "prompt": "Pick a region, then shout ENHANCE until it's clear.",
-      "options": [
-        { "label": "The turnstile", "reply": "ENHANCE... ENHANCE... somebody's scarf. Still turning.", "pos": [0.22, 0.62], "retry_s": 10 },
-        { "label": "The balloon seller", "reply": "ENHANCE... one balloon is a penguin. Only a balloon.", "pos": [0.76, 0.3] },
-        { "label": "The short child", "reply": "ENHANCE... ENHANCE... ENHANCE! Is that a beak?", "pos": [0.5, 0.6], "unlocks": "E22" }
-      ] },
     { "id": "D14", "role": "field", "tool": "location_map", "action": "travel", "repeat": true, "title": "Alibi travel check", "prompt": "Pick a route. The map shows how long it takes on foot.",
       "options": [
         { "label": "Penguin pool → main gate", "reply": "Walk 5 min. With a penguin: 13 min. He stops to look at things." },
         { "label": "Flamingo pond → main gate", "reply": "Walk 9 min. She was live the whole time." },
         { "label": "Main gate → harbour", "reply": "Van 15 min. Penguin on foot: Thursday." }
-      ] },
-    { "id": "D15", "role": "field", "tool": "witness_statements", "action": "reinterview", "title": "Re-interview: Mr. Boggs, bench by the gate", "prompt": "Mr. Boggs has fed the pigeons and is ready for one question.",
-      "options": [
-        { "label": "What colour was the penguin?", "reply": "Penguin colour.", "retry_s": 20 },
-        { "label": "Did it make a noise?", "reply": "It jingled.", "retry_s": 20 },
-        { "label": "Did the penguin have a zip?", "reply": "A zip? Well. Yes, now you...", "unlocks": "E30" }
       ] },
     { "id": "D16", "role": "field", "tool": "location_map", "action": "trail", "needs": [{"eid": "E04", "text": "14:52 gift shop"}, {"eid": "E04", "text": "15:05 main gate OUT"}], "stops": [{"label": "Main gate", "pos": [0.62, 0.48]}, {"label": "Penguin pool", "pos": [0.16, 0.24]}, {"label": "Gift shop", "pos": [0.38, 0.56]}], "order": [1, 2, 0], "title": "Last seen trail: Sir Waddles", "prompt": "Three places saw him. Ask Intel what was logged, and when.",
       "options": [
@@ -195,7 +178,7 @@
         { "label": "Shoe polish", "reply": "None. Not ever.", "retry_s": 30 },
         { "label": "Smell", "reply": "Vanilla, then regret.", "retry_s": 30 }
       ] },
-    { "id": "D19", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Interview: Rex Calloway, about the raincoat", "prompt": "Rex would like to sell you a cone instead.",
+    { "id": "D19", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Quick word: Rex Calloway, about the raincoat", "prompt": "Rex would like to sell you a cone instead.",
       "options": [
         { "label": "Is it going to rain?", "reply": "It might. Somewhere. On somebody short.", "retry_s": 20 },
         { "label": "Who was the raincoat for?", "reply": "My nephew. You wouldn't know him...", "unlocks": "E35" },
@@ -275,6 +258,26 @@
         { "label": "'Can he come home with me?'", "icon": "record", "reply": "Refused. All five times." },
         { "label": "'New whistle'", "icon": "record", "reply": "Refused. Too loud." }
       ] }
+    ] },
+    {"id": "J6", "kind": "witness", "role": "field", "tool": "witness_statements", "title": "Interview: Tam, gift shop", "witness": "E11", "unlocks": "E21", "steps": [
+      {"type": "approach", "prompt": "Tam is folding tiny T-shirts. Three questions.", "say": ["Hi! Welcome to the gift shop! Sorry. Habit.", "Tam, gift shop. Is it about the till?", "Please don't shout, the plushies are listening."]},
+      {"type": "ask", "answer": 2, "options": [{"label": "What sells best?", "reply": "Snow globes. They're all upside down."}, {"label": "Is it always busy?", "reply": "There's a wasp. We're close."}, {"label": "Who was the raincoat for?", "replies": ["A kid, he said. He seemed nice.", "A child. He couldn't say how old.", "He made it up! He measured a penguin toy!"]}]},
+      {"type": "ask", "answer": 0, "options": [{"label": "Did he pay with a card?", "reply": "Coins. All sticky. All smelling of vanilla."}, {"label": "Do you like your job?", "reply": "I get a discount on keyrings."}, {"label": "Have you been bitten?", "reply": "By Sir Waddles? Everybody has."}]},
+      {"type": "ask", "answer": 1, "options": [{"label": "Do you sell many raincoats?", "reply": "Only when it rains. It didn't."}, {"label": "What did the man look like?", "reply": "Hm. He had something in his beard..."}, {"label": "Do you sell penguins?", "reply": "Plush. They've stopped being funny today."}]}
+    ] },
+    {"id": "J7", "kind": "witness", "role": "field", "tool": "witness_statements", "title": "Interview: Mr. Boggs, bench by the gate", "witness": "E29", "unlocks": "E30", "steps": [
+      {"type": "approach", "prompt": "Mr. Boggs has fed the pigeons. He's ready.", "say": ["Hello! Do you want to hear about my day?", "I was right here the whole time.", "I'm telling the zoo about you!"]},
+      {"type": "ask", "answer": 0, "options": [{"label": "How long did you see it for?", "replies": ["Ages! Two seconds!", "A second or two. She walks fast.", "It was quick! She was quick! All right!"]}, {"label": "Have you seen the penguins?", "reply": "They're shorter than on television."}, {"label": "What's in your bag?", "reply": "Another bag."}]},
+      {"type": "ask", "answer": 1, "options": [{"label": "Which animal is best?", "reply": "The one with the good sign."}, {"label": "Did it move at all?", "reply": "Not a muscle. Very calm, for a penguin."}, {"label": "Do you come here often?", "reply": "I'm not allowed near the goats."}]},
+      {"type": "ask", "answer": 1, "options": [{"label": "What colour was the penguin?", "reply": "Penguin colour."}, {"label": "Did the penguin have a zip?", "reply": "A zip? Well. Yes, now you..."}, {"label": "Did it make a noise?", "reply": "It jingled."}]}
+    ] },
+    {"id": "J8", "kind": "scene", "role": "field", "tool": "scene_photos", "title": "Scene visit: Millbrook Zoo", "unlocks": "E22", "steps": [
+      {"type": "spot", "place": "Penguin pool", "scene": "dock", "prompt": "What stands out?", "answer": 2, "options": [{"label": "The feeding rock", "reply": "Eleven penguins, all looking at you.", "pos": [0.52, 0.34]}, {"label": "The slide", "reply": "It's for the penguins. It really is.", "pos": [0.2, 0.62]}, {"label": "The side gate", "reply": "On the latch. There's vanilla on it.", "pos": [0.78, 0.38]}]},
+      {"type": "spot", "place": "Gift shop", "scene": "stalls", "prompt": "What stands out?", "answer": 0, "options": [{"label": "The coat rack", "reply": "One gap. The smallest size.", "pos": [0.52, 0.34]}, {"label": "The postcards", "reply": "A wet patch behind the stand. Knee high.", "pos": [0.8, 0.66]}, {"label": "The snow globes", "reply": "It's snowing on a camel.", "pos": [0.2, 0.62]}]},
+      {"type": "spot", "place": "Main gate", "scene": "gate", "prompt": "What stands out?", "answer": 2, "options": [{"label": "The turnstile", "reply": "Somebody's scarf. Still turning.", "pos": [0.22, 0.62]}, {"label": "The balloon seller", "reply": "One balloon is a penguin. Only a balloon.", "pos": [0.76, 0.3]}, {"label": "The short child", "reply": "Is that a beak?", "pos": [0.5, 0.6]}]}
+    ] },
+    {"id": "J9", "kind": "identify", "role": "field", "tool": "scene_photos", "title": "Who was the short child?", "unlocks": "E41", "steps": [
+      {"type": "profile", "prompt": "The gate measured them on the way out.", "wanted": ["62 cm tall", "No arms showing", "Wet feet"], "answer": 2, "options": [{"label": "A garden gnome", "facts": ["62 cm tall", "Both arms showing", "No feet"], "reply": "He's from the gift shop. He's not leaving."}, {"label": "A boy with a kite", "facts": ["110 cm tall", "Both arms showing", "Dry feet"], "reply": "He's a boy. He showed us his kite."}, {"label": "Sir Waddles", "facts": ["62 cm tall", "No arms showing", "Wet feet"], "reply": "Oh no. Oh, he looks so smart."}]}
     ] }
   ],
   "chains": [
@@ -288,10 +291,10 @@
     { "id": "V2", "event": "Where was Dolly at 15:03?", "a": "E29", "b": "E07", "true": "b", "explains": "E30", "note": "Mr. Boggs saw a black and white handbag; Dolly was live on video with the flamingos from 14:40 to 15:31." }
   ],
   "witness_tells": [
-    { "witness": "E29", "tell": "E30", "dig": "D15", "kind": "mistaken_identity", "note": "The 'penguin' was a handbag with a zip." }
+    { "witness": "E29", "tell": "E30", "job": "J7", "kind": "mistaken_identity", "note": "The 'penguin' was a handbag with a zip." }
   ],
   "verifies": {
-    "E29": {"role": "field", "tool": "witness_statements", "text": "Re-interview Mr. Boggs (Witness Statements)."},
+    "E29": {"role": "field", "tool": "witness_statements", "text": "Call Mr. Boggs (Witness Statements)."},
     "E07": {"role": "intel", "tool": "comms_logs", "text": "Watch Dolly's live video again (Phone and Email Logs)."},
     "E01": {"role": "intel", "tool": "access_logs", "text": "Check the penguin house door log (Camera and Keycard Logs)."},
     "E05": {"role": "lead", "tool": "suspect_files", "text": "Ask Nina about the 14:45 count (Suspect Files)."}
@@ -370,19 +373,19 @@
     ],
     "herrings": [
       { "witness": {"title": "Witness: Hettie, llama rides", "pin": {"piece": "quote", "big": "PENGUIN IN HER CAR", "fact": "the video girl, 15:05"}, "body": "The video girl put that penguin in the boot of a little red car at five past three. Black with a white tummy. She gave it a pat.", "timestamp": "15:05"},
-        "tell": {"title": "Witness follow-up: Hettie", "pin": {"piece": "quote", "big": "IT WAS A TRIPOD BAG", "fact": "black, white label"}, "body": "It had wheels. And three legs, when she opened it. My niece says that's a tripod bag. And that's my niece's car. And I think that was my niece."},
-        "dig": {"title": "Re-interview: Hettie, llama rides", "prompt": "A llama is chewing Hettie's sleeve. One question.", "options": [{"label": "Did the penguin have legs?", "reply": "Three. ...Three?", "tells": true}, {"label": "What's the llama called?", "reply": "Kevin. He's very disappointed in you.", "retry_s": 20}, {"label": "Did she say anything to it?", "reply": "'Get in the boot.' Which is fair.", "retry_s": 20}]},
+        "tell": {"title": "Signed statement: Hettie", "pin": {"piece": "quote", "big": "IT WAS A TRIPOD BAG", "fact": "black, white label"}, "body": "It had wheels. And three legs, when she opened it. My niece says that's a tripod bag. And that's my niece's car. And I think that was my niece."},
+        "interview": {"title": "Interview: Hettie, llama rides", "prompt": "A llama is chewing Hettie's sleeve. Three questions.", "options": [{"label": "Did the penguin have legs?", "reply": "Three. ...Three?", "tells": true}, {"label": "What's the llama called?", "reply": "Kevin. He's very disappointed in you.", "retry_s": 20}, {"label": "Did she say anything to it?", "reply": "'Get in the boot.' Which is fair.", "retry_s": 20}]},
         "view": {"event": "Where was Dolly at 15:05?", "note": "Hettie saw her own niece loading a tripod bag; Dolly was live on video with the flamingos from 14:40 to 15:31."},
         "kind": "mistaken_identity",
         "note": "The 'penguin' was a tripod bag, and Dolly was Hettie's niece.",
-        "verify": "Re-interview Hettie (Witness Statements)." },
+        "verify": "Call Hettie (Witness Statements)." },
       { "witness": {"title": "Witness: Alfie, age 6", "pin": {"piece": "quote", "big": "IT WENT IN A PRAM", "fact": "the sunglasses lady, 15:02"}, "body": "The sunglasses lady had a penguin in a pram! It had a bottle! She said 'who's a good boy' and it burped! It was two minutes past three, I can tell the time now!", "timestamp": "15:02"},
-        "tell": {"title": "Witness follow-up: Alfie", "pin": {"piece": "quote", "big": "MY BABY BROTHER", "fact": "in his penguin suit"}, "body": "It was a bit like my brother. He's got a penguin suit. And it was a bit like our pram. And it was a bit like Mum. Mum has sunglasses."},
-        "dig": {"title": "Re-interview: Alfie, age 6", "prompt": "Alfie is standing on one leg. One question.", "options": [{"label": "What time is it now?", "reply": "The big hand is on the frog.", "retry_s": 20}, {"label": "Whose pram was it?", "reply": "Um. It had my drawing on it.", "tells": true}, {"label": "Do you like penguins?", "reply": "I like the ones that aren't in prams best.", "retry_s": 20}]},
+        "tell": {"title": "Signed statement: Alfie", "pin": {"piece": "quote", "big": "MY BABY BROTHER", "fact": "in his penguin suit"}, "body": "It was a bit like my brother. He's got a penguin suit. And it was a bit like our pram. And it was a bit like Mum. Mum has sunglasses."},
+        "interview": {"title": "Interview: Alfie, age 6", "prompt": "Alfie is standing on one leg. Three questions.", "options": [{"label": "What time is it now?", "reply": "The big hand is on the frog.", "retry_s": 20}, {"label": "Whose pram was it?", "reply": "Um. It had my drawing on it.", "tells": true}, {"label": "Do you like penguins?", "reply": "I like the ones that aren't in prams best.", "retry_s": 20}]},
         "view": {"event": "Where was Dolly at 15:02?", "note": "Alfie saw his own mother pushing his brother; Dolly was live on video with the flamingos from 14:40 to 15:31."},
         "kind": "mistaken_identity",
         "note": "The 'penguin' was Alfie's baby brother in a costume.",
-        "verify": "Re-interview Alfie (Witness Statements)." }
+        "verify": "Call Alfie (Witness Statements)." }
     ]
   }
 }

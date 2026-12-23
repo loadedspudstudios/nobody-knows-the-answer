@@ -3,7 +3,7 @@ extends Node
 ## Phase 25 checks inside the normal autotest: the exam table from sealed bag to match, the camera that can miss, the tape,
 ## the money, and that nobody's computer ever holds an answer. Also the --p25_shots screenshots.
 
-const SECRETS: Array[String] = ["answer", "unlocks", "reply", "who_id", "moment", "miss", "matches", "steps_data"]
+const SECRETS: Array[String] = ["answer", "unlocks", "reply", "who_id", "moment", "miss", "matches", "steps_data", "say", "replies", "hits"]
 
 
 func _scene() -> Node:
@@ -32,7 +32,7 @@ static func clean(x: Variant) -> bool:
 		var d := x as Dictionary
 		if SECRETS.any(func(k: String) -> bool: return d.has(k)):
 			return false
-		if d.has("who") and not str(d["who"]).begins_with("p"):
+		if d.has("who") and not (str(d["who"]).begins_with("p") or d["who"] in ["YOU", "THEM"]):
 			return false
 		return d.values().all(func(v: Variant) -> bool: return clean(v)) and not d.keys().any(func(k: Variant) -> bool: return k is String and (k as String).length() == 2 and (k as String).begins_with("S"))
 	if x is Array:
@@ -46,7 +46,7 @@ func run() -> Dictionary:
 	var jobs := _work().jobs
 	var want := 0
 	for r: String in mine:
-		want += {Roles.FORENSIC: 2, Roles.INTEL: 3}.get(r, 0)
+		want += {Roles.FORENSIC: 2, Roles.INTEL: 3, Roles.FIELD: 4}.get(r, 0)
 	return {
 		"p25_only_my_departments_jobs": jobs.size() == want and jobs.all(func(j: Dictionary) -> bool: return j["role"] in mine),
 		"p25_no_answers_on_my_computer": clean(jobs),
@@ -177,7 +177,8 @@ func _all_views() -> bool:
 		_d()._current = _d()._cases[cid]
 		for j: Dictionary in _d()._cases[cid]["jobs"]:
 			for i: int in (j["steps"] as Array).size():
-				var at := {"step": i, "used": [], "trail": [], "last": "", "good": true, "done": false, "shot": 0.0, "lock_ms": 0, "blurry": false}
+				var at := {"step": i, "used": [], "trail": [], "last": "", "good": true, "done": false, "shot": 0.0, "lock_ms": 0, "blurry": false,
+					"approach": 1, "hits": 0, "log": [], "conf": ""}
 				ok = ok and clean(work._sanitize(j, at))
 	work._jobs = keep[0]
 	work._st = keep[1]

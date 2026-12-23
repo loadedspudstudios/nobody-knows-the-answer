@@ -29,6 +29,9 @@ var no: String = ""  # P24-01: "#14", on a tag in the colour of the department i
 var from: Array = []
 var time: String = ""  # stills: burned into the picture
 var title: String = ""
+var ring: bool = false  # P26-05: somebody put a red ring round the thing that matters
+var ticks: Array = []  # P26-06: the three things that fit
+var ends: Array = []  # P26-08: the two things that clash
 
 
 ## The object, words and picture for a pinned sheet's data. Sheets without `pin` data (theories, selfies, interview
@@ -67,7 +70,11 @@ static func build(d: Dictionary) -> BoardPiece:
 	b.from = (d.get("label", {}) as Dictionary).get("from", [])
 	b.time = str(d.get("stamp", ""))
 	b.title = str(d.get("title", ""))
-	if b.piece == "mug" and b.mug.is_empty():
+	var pin: Dictionary = d.get("pin", {})
+	b.ring = pin.get("ring", false)
+	b.ticks = pin.get("ticks", [])
+	b.ends = pin.get("ends", [])
+	if b.piece in ["mug", "chance"] and b.mug.is_empty():
 		b.mug = random_face(b.big)
 	var frame: Dictionary = (d.get("pin", {}) as Dictionary).get("frame", {})
 	if b.piece == "still" and not frame.is_empty():  # P25-06: the frame itself, with the number tag back on top
@@ -178,6 +185,12 @@ func _draw() -> void:
 			_phone()
 		"strip":
 			_strip()
+		"ident":
+			_ident()
+		"clash":
+			_clash()
+		"chance":
+			_opportunity()
 		"tag":
 			pass
 		_:
@@ -373,6 +386,8 @@ func _photo() -> void:
 	Look.gradient(get_canvas_item(), pic, 12, Color(0.80, 0.68, 0.56), Color(0.52, 0.40, 0.36))
 	Look.gradient(get_canvas_item(), Rect2(pic.position + Vector2(0, 196), Vector2(pic.size.x, 74)), 12, Color(0.50, 0.34, 0.26), Color(0.62, 0.42, 0.30))
 	_picture(pic.grow(-8))
+	if ring:
+		red_ring(self, pic.get_center(), Vector2(126, 104))
 	_outline(_rect(pic, 12), LINE * 0.7)
 	_words(big, Fonts.bold(), Rect2(30, 308, 352, 84), 72, INK, 2 if big.length() > 15 else 1)
 	_words(fact, Fonts.hand(), Rect2(30, 392, 352, 56), 40, PaperKit.STAMP_RED, 1)
@@ -541,6 +556,76 @@ func _strip() -> void:
 	_outline(_rect(BOX, 8))
 	_words(big, Fonts.bold(), Rect2(28, 194, 356, 150), 84, INK, 2)
 	_words(fact, Fonts.bold(), Rect2(28, 350, 356, 98), 46, PaperKit.STAMP_RED)
+
+
+## A quick loop of red marker that doesn't quite meet itself.
+static func red_ring(on: CanvasItem, c: Vector2, r: Vector2, pen: float = 9.0) -> void:
+	var pts := PackedVector2Array()
+	for i: int in 46:
+		var a := -1.1 + i * TAU * 1.06 / 45.0
+		var k := 0.97 + 0.07 * i / 45.0
+		pts.append(c + Vector2(cos(a) * r.x, sin(a) * r.y) * k)
+	on.draw_polyline(pts, Look.RED, pen, true)
+
+
+## P26-06: an identification report. Three things said about it, all three ticked.
+func _ident() -> void:
+	var c := EvidenceType.color(Roles.FIELD)
+	_shape(_rect(BOX), CARD)
+	Look.gradient(get_canvas_item(), Rect2(BOX.position, Vector2(BOX.size.x, 78)), 18, c.lightened(0.12), c)
+	draw_line(Vector2(BOX.position.x, 90), Vector2(BOX.end.x, 90), INK, LINE * 0.7)
+	_words("ID REPORT", Fonts.bold(), Rect2(100, 30, 290, 54), 48, INK, 1)
+	for i: int in ticks.size():
+		var y := 124.0 + i * 58.0
+		draw_polyline(PackedVector2Array([Vector2(38, y), Vector2(54, y + 18), Vector2(84, y - 20)]), Look.GREEN, 12.0, true)
+		_words(str(ticks[i]), Fonts.hand(), Rect2(98, y - 28, 284, 54), 40, INK, 1)
+	draw_line(Vector2(34, 300), Vector2(378, 300), INK, 4.0)
+	_outline(_rect(BOX))
+	_words(big, Fonts.bold(), Rect2(26, 306, 360, 90), 70, INK, 2 if big.length() > 15 else 1)
+	_words(fact, Fonts.hand(), Rect2(26, 396, 360, 54), 40, PaperKit.STAMP_RED, 1)
+
+
+## P26-08: one of the two things that clash: its number in its department's colour, and its big words.
+func clash_end(r: Rect2, end: Dictionary, most: int) -> void:
+	_tint(_rect(r, 12), CARD.lightened(0.3), 0.04)
+	_outline(_rect(r, 12), 4.0)
+	var words := r.grow_individual(-12, -6, -12, -6)
+	if str(end["no"]) != "":
+		var tag := Rect2(r.position + Vector2(10, r.size.y / 2 - 27), Vector2(82, 54))
+		var from_role: Array = end["from"]
+		_tint(_rect(tag, 10), EvidenceType.color(from_role[0]) if not from_role.is_empty() else CARD, 0.05)
+		_outline(_rect(tag, 10), 3.5)
+		_words(str(end["no"]), Fonts.bold(), tag.grow(-3), 42, INK, 1)
+		words = words.grow_individual(-88, 0, 0, 0)
+	_words(str(end["big"]), Fonts.bold(), words, most, INK, 2)
+
+
+func clash_cross(c: Vector2, r: float) -> void:
+	for pen: Array in [[INK, r * 0.95], [Look.RED, r * 0.6]]:
+		for s: float in [-1.0, 1.0]:
+			draw_line(c + Vector2(-r, -r * s), c + Vector2(r, r * s), pen[0], pen[1], true)
+
+
+## Two things that can't both be true.
+func _clash() -> void:
+	_shape(_rect(BOX), Color(0.95, 0.80, 0.76))
+	_words("CAN'T BOTH BE TRUE", Fonts.bold(), Rect2(28, 22, 356, 56), 46, INK, 1)
+	for i: int in mini(2, ends.size()):
+		clash_end(Rect2(30, 84 + i * 208, 352, 152), ends[i], 60)
+	clash_cross(Vector2(206, 264), 34)
+
+
+## Somebody who could have done it.
+func _opportunity() -> void:
+	_shape(_rect(BOX), Look.GOLD)
+	_words("OPPORTUNITY", Fonts.bold(), Rect2(34, 20, 344, 56), 50, INK, 1)
+	var pic := Rect2(92, 82, 228, 216)
+	draw_style_box(RetroScreen.box(Color(0.70, 0.79, 0.82), INK, 4, 12), pic)
+	draw_set_transform(Vector2(206, 178) - Vector2(206, 176) * 0.72, 0.0, Vector2(0.72, 0.72))
+	_face(Vector2(206, 176))
+	draw_set_transform(Vector2.ZERO)
+	_words(big, Fonts.bold(), Rect2(28, 306, 356, 68), 60, INK, 1)
+	_words(fact, Fonts.bold(), Rect2(28, 374, 356, 74), 58, PaperKit.STAMP_RED.darkened(0.1), 1)
 
 
 ## The Lead's theory: a big pink sticky.

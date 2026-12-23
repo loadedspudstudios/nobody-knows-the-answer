@@ -10,18 +10,20 @@ TN = {"suspect_files":"Suspect Files","print_compare":"Print Compare","evidence_
 # P3B: which minigame actions each tool offers
 ACTIONS = {"suspect_files":["interview","warrant"],"print_compare":["lift"],"evidence_exam":["hotspot","death_window"],"lab_request":["labtest"],
            "comms_logs":["phone","crossref","leak"],"money_records":["crossref"],"access_logs":["crossref","getaway"],
-           "witness_statements":["reinterview"],"scene_photos":["enhance"],"location_map":["travel","trail"]}
+           "witness_statements":["reinterview"],"scene_photos":[],"location_map":["travel","trail"]}
 ROOMS = {"interrogation", "forensics", "cctv", "archive"}  # P9-07, must match Office.SIDE_ROOMS
-# P25: lab and records jobs (must match src/case/casework.gd and src/ui/pattern_view.gd). kind -> role, the steps it takes
+# P25, P26: the longer jobs (must match src/case/casework.gd and src/ui/pattern_view.gd). kind -> role, the steps it takes
 JOBS = {"exam": ("forensic", ["uv", "photo", "compare"]), "compare": ("forensic", ["compare"]), "finance": ("intel", ["pick", "pick", "pick"]),
-        "cctv": ("intel", ["pick", "pick", "still", "who"]), "search": ("intel", ["pick", "pick"])}
+        "cctv": ("intel", ["pick", "pick", "still", "who"]), "search": ("intel", ["pick", "pick"]),
+        "witness": ("field", ["approach", "ask", "ask", "ask"]), "scene": ("field", ["spot", "spot", "spot"]), "identify": ("field", ["profile"])}
+JOB_MIX = sorted([*JOBS, "witness"])  # one of each, and two witnesses: one who saw it and one who thinks so
 LOOK_SIZE = {"print": (4, 4), "casing": (3, 3), "shoe": (3, 3), "fabric": (3, 3), "hair": (4, 4), "toolmark": (2, 6), "blood": (3, 3), "dna": (3, 8)}
 JOB_ICONS = {"record", "log", "mugshot", "map", "photo", "text", "post", "email"}
 RECORD_TYPES = {"record", "log", "map", "message", "phone", "bank"}  # what a search may print (EvidenceType)
 def check_jobs(c, cid, hidden, unlocked_by):
     """P25-09: every job is short (3 choices at most, one right), belongs to its department and earns a hidden item."""
     jobs = c.get("jobs", []); by = {e["id"]: e for e in c["evidence"]}; sus = {x["id"]: x["name"] for x in c["suspects"]}
-    if sorted(j.get("kind", "") for j in jobs) != sorted(JOBS): errs.append(f"{cid}: needs one job of each kind: {sorted(JOBS)}"); return
+    if sorted(j.get("kind", "") for j in jobs) != JOB_MIX: errs.append(f"{cid}: needs these jobs: {JOB_MIX}"); return
     if len({j["id"] for j in jobs}) != len(jobs): errs.append(f"{cid}: duplicate job ids")
     for j in jobs:
         jid = f"{j['id']} ({j['kind']})"; role, want = JOBS[j["kind"]]
@@ -35,11 +37,25 @@ def check_jobs(c, cid, hidden, unlocked_by):
             if any(p[k] == e["id"] for p in c["key_links"]): errs.append(f"{cid}: {jid} unlocks key-link item {e['id']}")
         for si, s in enumerate(j["steps"]):
             sid = f"{jid} step {si+1}"
-            if s["type"] != "still" and not 1 <= len(s.get("prompt", "")) <= 60: errs.append(f"{cid}: {sid} prompt must be 1-60 characters")
-            if s["type"] in ("photo", "still"): continue
+            if s["type"] not in ("still", "ask") and not 1 <= len(s.get("prompt", "")) <= 60: errs.append(f"{cid}: {sid} prompt must be 1-60 characters")
+            if s["type"] == "approach":  # P26-02: how they take each of the 3 approaches (friendly, professional, aggressive)
+                if len(s.get("say", [])) != 3 or any(not 1 <= len(x) <= 60 for x in s["say"]): errs.append(f"{cid}: {sid} needs 3 ways to say hello (1-60)")
+            if s["type"] in ("photo", "still", "approach"): continue
             o = s.get("options", [])
             if len(o) != 3 or s.get("answer") not in (0, 1, 2): errs.append(f"{cid}: {sid} needs 3 options and an answer 0-2"); continue
-            if len({x.get("label") for x in o}) != 3 or any(not 1 <= len(x.get("label", "")) <= 34 or not 1 <= len(x.get("reply", "")) <= 60 for x in o): errs.append(f"{cid}: {sid} options need different labels (1-34) and replies (1-60)")
+            lab, rep = {"ask": (42, 90), "spot": (28, 60), "profile": (24, 60)}.get(s["type"], (34, 60))
+            if len({x.get("label") for x in o}) != 3 or any(not 1 <= len(x.get("label", "")) <= lab or any(not 1 <= len(r) <= rep for r in x.get("replies", [x.get("reply", "")])) for x in o): errs.append(f"{cid}: {sid} options need different labels (1-{lab}) and replies (1-{rep})")
+            if any(len(x.get("replies", [0] * 3)) != 3 for x in o): errs.append(f"{cid}: {sid} replies are one per approach: friendly, professional, aggressive")
+            if s["type"] == "spot":
+                if not 1 <= len(s.get("place", "")) <= 28 or s.get("scene") not in CCTV_SCENES: errs.append(f"{cid}: {sid} needs a place (1-28) and a scene from {sorted(CCTV_SCENES)}")
+                ps = [x.get("pos", []) for x in o]
+                if any(len(p) != 2 or not all(0.08 <= v <= 0.92 for v in p) for p in ps): errs.append(f"{cid}: {sid} spots need a pos inside the picture")
+                elif any(abs(p[0] - q[0]) < 0.13 and abs(p[1] - q[1]) < 0.2 for i, p in enumerate(ps) for q in ps[:i]): errs.append(f"{cid}: {sid} has two spots on top of each other")
+            if s["type"] == "profile":
+                w = s.get("wanted", [])
+                if len(w) != 3 or any(len(x.get("facts", [])) != 3 for x in o) or any(not 1 <= len(t) <= 20 for t in w + [t for x in o for t in x.get("facts", [])]): errs.append(f"{cid}: {sid} needs 3 wanted lines and 3 facts per profile (1-20)")
+                elif [x["facts"] == w for x in o] != [i == s["answer"] for i in range(3)]: errs.append(f"{cid}: {sid} only the right profile may fit all 3 lines")
+
             if any(len(x.get("sub", "")) > 16 or x.get("icon", "record") not in JOB_ICONS for x in o): errs.append(f"{cid}: {sid} option sub is 16 characters at most and icon one of {sorted(JOB_ICONS)}")
             if s["type"] == "uv" and (len({tuple(x.get("at", [])) for x in o}) != 3 or any(len(x.get("at", [])) != 3 for x in o)): errs.append(f"{cid}: {sid} spots need three different at [x,y,z]")
             if s["type"] == "compare":
@@ -53,6 +69,12 @@ def check_jobs(c, cid, hidden, unlocked_by):
             if s["test"] != "print" or {x.get("who") for x in s["options"]} != set(sus) or any(sus.get(x.get("who")) != x["label"] for x in s["options"]): errs.append(f"{cid}: {jid} must compare prints with the 3 suspects")
             if e["tool"] != "print_compare" or e.get("matches") != right.get("who"): errs.append(f"{cid}: {jid} finds {right.get('who')}, but {e['id']} matches {e.get('matches')}")
             if not 80 <= e.get("confidence", 0) <= 99: errs.append(f"{cid}: {e['id']} needs a confidence of 80-99")
+        elif j["kind"] == "witness":
+            we = by.get(j.get("witness"), {})
+            if j["tool"] != "witness_statements" or (e["tool"], e["kind"]) != ("witness_statements", "statement"): errs.append(f"{cid}: {jid} must end in a signed statement")
+            if we.get("hidden") or we.get("tool") != "witness_statements": errs.append(f"{cid}: {jid} witness must be a statement Field has from the start")
+        elif j["kind"] == "scene" and (e["tool"] != "scene_photos" or e["kind"] != "photo"): errs.append(f"{cid}: {jid} must bring back a scene photo")
+        elif j["kind"] == "identify" and (e["tool"] != "scene_photos" or e.get("type") != "ident"): errs.append(f"{cid}: {jid} must print an identification report (scene_photos, type ident)")
         elif j["kind"] == "compare" and e["tool"] != "lab_request": errs.append(f"{cid}: {jid} must make a lab report")
         elif j["kind"] == "finance" and e["tool"] != "money_records": errs.append(f"{cid}: {jid} must make a financial record")
         elif j["kind"] == "search" and (e["tool"] != j["tool"] or e.get("type") not in RECORD_TYPES): errs.append(f"{cid}: {jid} must print from its own tab, with a type from {sorted(RECORD_TYPES)}")
@@ -125,10 +147,10 @@ def check_vary(c):
     text = json.dumps({k: x for k, x in c.items() if k != "vary"}, ensure_ascii=False)
     if len(v.get("herrings", [])) < 2: errs.append(f"{cid}: vary needs 2+ herrings besides the false witness in the case")
     for i, h in enumerate(v.get("herrings", [])):
-        if set(h) != {"witness", "tell", "dig", "view", "kind", "note", "verify"}: errs.append(f"{cid}: vary herring {i+1} needs witness, tell, dig, view, kind, note and verify"); continue
-        if any(k not in h[p] for p, ks in (("witness", ("title", "pin", "body", "timestamp")), ("tell", ("title", "pin", "body")), ("dig", ("title", "prompt", "options")), ("view", ("event", "note"))) for k in ks):
+        if set(h) != {"witness", "tell", "interview", "view", "kind", "note", "verify"}: errs.append(f"{cid}: vary herring {i+1} needs witness, tell, interview, view, kind, note and verify"); continue
+        if any(k not in h[p] for p, ks in (("witness", ("title", "pin", "body", "timestamp")), ("tell", ("title", "pin", "body")), ("interview", ("title", "prompt", "options")), ("view", ("event", "note"))) for k in ks):
             errs.append(f"{cid}: vary herring {i+1} leaves part of the old false witness behind")
-        elif sum(bool(o.get("tells")) for o in h["dig"]["options"]) != 1: errs.append(f"{cid}: vary herring {i+1} needs exactly one question with tells: true")
+        elif sum(bool(o.get("tells")) for o in h["interview"]["options"]) != 1: errs.append(f"{cid}: vary herring {i+1} needs exactly one question with tells: true")
     if len(v.get("details", [])) < 2: errs.append(f"{cid}: vary needs 2+ details")
     for d in v.get("details", []):
         f, p = d.get("find", ""), d.get("pool", [])
@@ -213,7 +235,7 @@ for f, base, c, cid in dealt_cases():
         for i, o in enumerate(g["options"]):
             if not o.get("label") or not o.get("reply"): errs.append(f"{cid}: {gid} option {i} needs label + reply")
             if len(o["label"]) > 60: errs.append(f"{cid}: {gid} option {i} label too long")
-            if g["action"] in ("hotspot", "enhance") and not (isinstance(o.get("pos"), list) and len(o["pos"]) == 2): errs.append(f"{cid}: {gid} option {i} needs pos [x,y]")
+            if g["action"] == "hotspot" and not (isinstance(o.get("pos"), list) and len(o["pos"]) == 2): errs.append(f"{cid}: {gid} option {i} needs pos [x,y]")
             if o.get("next") and o.get("unlocks"): errs.append(f"{cid}: {gid} option {i} can't both unlock and open the next hop")
             u = o.get("unlocks")
             if u:
@@ -271,9 +293,9 @@ for f, base, c, cid in dealt_cases():
     if cond == "short_paper" and max(key_roles.count(r) for r in ROLES) > 2: errs.append(f"{cid}: one role holds more than 2 key-link items, but there are only 2 sheets each")
     # P20-05: nothing left over from the template
     if "TODO" in json.dumps(c): errs.append(f"{cid}: still has {json.dumps(c).count('TODO')} TODOs")
-    # P10-06: the Interrogation Room script. One interview per case: the Lead picks 1 of 3 suspects, then 3 rounds
+    # P10-06: the Interrogation Room script. One interview per case: Field (P26-03) picks 1 of 3 suspects, then 3 rounds
     # of stance + 1 of 3 questions. Each suspect has one sore question per round (the observer's tell points at it)
-    # and cracks into a hidden Lead statement.
+    # and cracks into a hidden Field statement.
     iv = c.get("interrogation")
     if iv is not None:
         if "interrogation" not in rooms: errs.append(f"{cid}: has an interrogation script but rooms doesn't list interrogation")
@@ -291,7 +313,7 @@ for f, base, c, cid in dealt_cases():
                     if not isinstance(r.get(k), str) or not r[k]: errs.append(f"{cid}: interrogation {sid} round {i+1} needs {k}")
             if not sc.get("crack_line"): errs.append(f"{cid}: interrogation {sid} needs a crack_line")
             ck = sc.get("crack")
-            if ck not in hidden or ev_role(c, ck) != "lead": errs.append(f"{cid}: interrogation {sid} cracks into {ck}, which must be a hidden Lead item")
+            if ck not in hidden or ev_role(c, ck) != "field": errs.append(f"{cid}: interrogation {sid} cracks into {ck}, which must be a hidden Field item")
             else: unlocked_by.setdefault(ck, []).append(f"interview {sid}")
     # P11-06: the Forensics Lab sequence (microscope 1 of 3 -> UV sweep 1 of 3 -> 3 reagents in order).
     lab = c.get("forensics_lab")
@@ -462,7 +484,7 @@ for f, base, c, cid in dealt_cases():
         ex = v.get("explains")
         if ex in (v["a"], v["b"]) or not reachable(ex): errs.append(f"{cid}: two_views {vid} explaining item {ex} must be a third item that exists and can be reached")
     # P15-05: unreliable witnesses. A visible Field witness statement with a reliability tell (a hidden Field item)
-    # that one of their digs uncovers; the witness is the wrong side of a two_views pair.
+    # that the interview with them uncovers; the witness is the wrong side of a two_views pair.
     wt = c.get("witness_tells", [])
     if len(wt) < 1: errs.append(f"{cid}: needs at least 1 witness_tells entry")
     for w in wt:
@@ -470,7 +492,8 @@ for f, base, c, cid in dealt_cases():
         if we is None or we.get("hidden") or (we["role"], we["tool"]) != ("field", "witness_statements"): errs.append(f"{cid}: witness_tells witness {w.get('witness')} must be a visible Field witness statement"); continue
         te = next((e for e in c["evidence"] if e["id"] == w.get("tell")), None)
         if te is None or not te.get("hidden") or te["role"] != "field": errs.append(f"{cid}: witness_tells tell {w.get('tell')} must be a hidden Field item")
-        if w.get("dig") not in dg or not any(o.get("unlocks") == w.get("tell") for o in dg[w["dig"]]["options"]): errs.append(f"{cid}: witness_tells dig {w.get('dig')} must exist and unlock {w.get('tell')}")
+        wj = jb.get(w.get("job"), {})
+        if (wj.get("kind"), wj.get("witness"), wj.get("unlocks")) != ("witness", w["witness"], w.get("tell")): errs.append(f"{cid}: witness_tells job {w.get('job')} must be the interview with {w['witness']} and unlock {w.get('tell')}")
         if not w.get("kind") or not w.get("note"): errs.append(f"{cid}: witness_tells {w['witness']} needs kind + note")
         if not any(v.get(v.get("true") == "a" and "b" or "a") == w["witness"] and v.get("explains") == w.get("tell") for v in tv):
             errs.append(f"{cid}: witness {w['witness']} must be the wrong side of a two_views pair explained by its tell")
@@ -540,13 +563,14 @@ for f, base, c, cid in dealt_cases():
             where = "exam table in the Forensics Lab" if j["kind"] == "exam" else TN[j["tool"]]
             L.append(f"- **[{j['id']}] {j['title']}** ({j['kind']}, {where}) → {j['unlocks']} ({ev[j['unlocks']]['title']})  ")
             for sp in j["steps"]:
-                if sp["type"] == "photo": L.append("  - Photograph it dead centre (a sloppy shot is INCONCLUSIVE; take another)  ")
+                if sp["type"] == "approach": L.append("  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  ")
+                elif sp["type"] == "photo": L.append("  - Photograph it dead centre (a sloppy shot is INCONCLUSIVE; take another)  ")
                 elif sp["type"] == "still": L.append(f"  - Tape {sp['window'][0]}-{sp['window'][1]}, {sp['feed']['place']}: capture between {sp['moment'][0]} and {sp['moment'][1]}  ")
-                else: L.append(f"  - {sp['prompt']} " + " / ".join((f"**{o['label']}** ✔" if i == sp["answer"] else o["label"]) + f" (\"{o['reply']}\")" for i, o in enumerate(sp["options"])) + "  ")
+                else: L.append(f"  - {sp.get('place', sp.get('prompt', 'Ask:'))} " + " / ".join((f"**{o['label']}** ✔" if i == sp["answer"] else o["label"]) + f" (\"{o.get('reply') or o['replies'][1]}\")" for i, o in enumerate(sp["options"])) + "  ")
             L.append("")
     iv = c.get("interrogation")
     if iv:
-        L += ["## Interrogation Room (Lead interviews 1 of 3 suspects; observer behind the glass sees the tells)", "",
+        L += ["## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)", "",
               "Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on another question only bad cop adds 1. "
               "Stress 7+ = lawyer, interview over. Stress 4-6 after round 3 = crack.", ""]
         for sid, sc in iv["suspects"].items():
@@ -588,7 +612,7 @@ for f, base, c, cid in dealt_cases():
     for v in c.get("two_views", []):
         right = v[v["true"]]; wrong = v["b" if v["true"] == "a" else "a"]
         L.append(f"- **{v['id']}: {v['event']}** {wrong} ({ev[wrong]['title']}, {ROLES[ev[wrong]['role']]}) vs {right} ({ev[right]['title']}, {ROLES[ev[right]['role']]}): **{right} is right**, explained by {v['explains']} ({ev[v['explains']]['title']}). {v['note']}")
-    L += ["", "**Unreliable witnesses**", ""] + [f"- {w['witness']} ({ev[w['witness']]['title']}): tell {w['tell']} via {w['dig']} ({w['kind']}). {w['note']}" for w in c.get("witness_tells", [])]
+    L += ["", "**Unreliable witnesses**", ""] + [f"- {w['witness']} ({ev[w['witness']]['title']}): tell {w['tell']} via {w['job']} ({w['kind']}). {w['note']}" for w in c.get("witness_tells", [])]
     L += ["", "**Doubtful mark → verification lead**", ""] + [f"- {k} ({ev[k]['title']}) → {ROLES[v['role']]}: {v['text']}" for k, v in c.get("verifies", {}).items()]
     L += ["", "**Key links (score bonus)**", ""] + [f"- **{p.get('answers', '?').upper()}:** {p['a']} ({ev[p['a']]['title']}, {ROLES[ev[p['a']]['role']]}) —{p['type']}→ {p['b']} ({ev[p['b']]['title']}, {ROLES[ev[p['b']]['role']]})" for p in c["key_links"]]
     L += ["", "**Designed handoffs (information that only makes sense when two roles talk)**", ""] + [f"- {ROLES[h['from']]} → {ROLES[h['to']]}: {h['clue']}" for h in c["handoffs"]]

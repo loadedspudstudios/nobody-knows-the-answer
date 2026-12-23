@@ -39,12 +39,6 @@ Mittens, an orange tabby of considerable size and zero loyalty, has vanished fro
 - **[E03] Statement: Barb Kowalski**  
   I haven't seen Mittens in weeks. I certainly don't feed her. She's on a diet. I respect that. I respect the Hendersons. I respect diets.
   *Leads once packed: ask the Intelligence Analyst about Barb Kowalski*
-- **[E16] Interview: Kevin Pham (cracked)** · *hidden until unlocked by D1#2, interview S1*  
-  Okay, FINE. I have a tree house. There's a cushion in it. And tuna. The tuna is for ME. I am a growing boy. The cushion is also for me. I like orange cushions. That meow you heard was also me.
-- **[E25] Interview: Dennis Trout (rattled)** · *hidden until unlocked by interview S2*  
-  Fine. I washed my car at 07:30. A violation. While I was rinsing, a red wagon rolled past toward the Pham backyard. It meowed. That's a noise violation. I wrote it down.
-- **[E26] Interview: Barb Kowalski (rattled)** · *hidden until unlocked by interview S3*  
-  I DO feed Mittens. Every morning at 7:30. This morning she never came. At 7:40 that boy went past with his wagon and a can opener round his neck. Mittens followed the tuna. They always follow the tuna.
 - **[E37] Interview: Kevin Pham, about the wagon** · *hidden until unlocked by D19#3*  
   That's not cat fur, it's cushion fur. I was moving a cushion. It meowed because the road was bumpy. The cushion's name is Cushion.
 
@@ -52,17 +46,17 @@ Mittens, an orange tabby of considerable size and zero loyalty, has vanished fro
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D1] Interview: Kevin Pham** (interview, Suspect Files)  
+- **[D1] Quick word: Kevin Pham** (interview, Suspect Files)  
   _Kevin sits down and slides a business card across the table. Ask one question at a time._  
   - Where exactly did you deliver papers? (locks 20s): "Houses! Doors! The usual! (He checks a crayon map drawn on his hand. It is smudged.)"  
-  - Why does your wagon smell like tuna? ✔ → E16: "Because... wagons... like tuna? Lots of wagons do. OKAY FINE."  
+  - Why does your wagon smell like tuna?: "Because... wagons... like tuna? Lots of wagons do."  
   - What's your rate for finding cats?: "Fifty dollars, cash, no questions. Fifty-five if the cat is on a diet. Diet cats are harder."  
-- **[D2] Interview: Dennis Trout** (interview, Suspect Files)  
+- **[D2] Quick word: Dennis Trout** (interview, Suspect Files)  
   _Dennis taps his clipboard. He has brought a copy of the HOA rules. All 212._  
   - Did you wash your car this morning?: "I... was at Sudsy's at 07:45. Every Saturday. Please don't tell the HOA. I AM the HOA. This is a crisis."  
   - Do you dislike Mittens? (locks 20s): "She sleeps on my hood every morning. Rule 31: no animals on vehicles. She has read the rules. She does not care."  
   - How many rules is too many?: "There is no such number."  
-- **[D3] Interview: Barb Kowalski** (interview, Suspect Files)  
+- **[D3] Quick word: Barb Kowalski** (interview, Suspect Files)  
   _Barb's cardigan has 14 cats on it. She insists it's 'a pattern'._  
   - Do you feed Mittens?: "...Twice a day. Gourmet Salmon Supreme. She's on a diet and I'm a monster. But I haven't seen her since Friday. I'm worried sick."  
   - Where were you at 07:40? (locks 20s): "Watering my petunias. The petunias can confirm. They won't, but they could."  
@@ -72,7 +66,7 @@ Mittens, an orange tabby of considerable size and zero loyalty, has vanished fro
   - Copy Cat Print Shop orders ✔ → E17 after 30s: "Warrant granted. The print shop records reach Intel in about 30 seconds."  
   - Sudsy's Car Wash member list: "Granted, but Intel already has the loyalty card. The judge says 'you're welcome' sarcastically."  
   - The Hendersons' cat food budget: "Denied. The judge says 'that's just mean'."  
-- **[D19] Interview: Kevin Pham, about the wagon** (interview, Suspect Files) · opens when Forensics Specialist pins E10  
+- **[D19] Quick word: Kevin Pham, about the wagon** (interview, Suspect Files) · opens when Forensics Specialist pins E10  
   _Kevin is sitting on the wagon. All of it._  
   - Is that thing licensed? (locks 20s): "It's an Official Vehicle. It says so."  
   - Who makes your stickers? (locks 20s): "My sister. I pay her in cookies."  
@@ -242,16 +236,22 @@ Mittens, an orange tabby of considerable size and zero loyalty, has vanished fro
 
 - **[E12] Witness: Mrs. Ono, paper route 3 customer** · 09:15  
   My paper always comes at 7 o'clock. Today it came at 9:15. The boy was out of breath and smelled strongly of tuna.
-  *Leads once packed: ask Mrs. Ono one more thing (D12)*
+  *Leads once packed: ask Mrs. Ono one more thing (J6)*
 - **[E13] Witness: Lily Henderson, age 6**  
   Mittens sleeps on Mr. Trout's car every morning. Mr. Trout yells 'SHOO' but she does not shoo. Also Miss Barb gives her fish when Mom isn't looking.
-- **[E23] Witness follow-up: Mrs. Ono** · 09:15 · *hidden until unlocked by D12#1*  
+- **[E16] Interview: Kevin Pham (cracked)** · *hidden until unlocked by interview S1*  
+  Okay, FINE. I have a tree house. There's a cushion in it. And tuna. The tuna is for ME. I am a growing boy. The cushion is also for me. I like orange cushions. That meow you heard was also me.
+- **[E23] Signed statement: Mrs. Ono** · 09:15 · *hidden until unlocked by J6*  
   He didn't come from the paper depot. He came from the Pham backyard, pulling an empty wagon, with a can opener on a string around his neck like a medal.
+- **[E25] Interview: Dennis Trout (rattled)** · *hidden until unlocked by interview S2*  
+  Fine. I washed my car at 07:30. A violation. While I was rinsing, a red wagon rolled past toward the Pham backyard. It meowed. That's a noise violation. I wrote it down.
+- **[E26] Interview: Barb Kowalski (rattled)** · *hidden until unlocked by interview S3*  
+  I DO feed Mittens. Every morning at 7:30. This morning she never came. At 7:40 that boy went past with his wagon and a can opener round his neck. Mittens followed the tuna. They always follow the tuna.
 - **[E30] Archive: lost-pet reports** · *hidden until unlocked by archive*  
   Neighborhood Watch lost-pet reports, filed 30 Sep. Garcia dog: lost Tuesday on paper route 3, found Wednesday by Kev's Pet Finders. Pemberton parrot: lost Monday on paper route 3, found Tuesday by Kev's Pet Finders. Watch captain's note: 'Suspicious? He's nine.'
 - **[E31] Witness: Mr. Delgado, house 5, jogger** · 07:40  
   At 7:40 I saw Barb Kowalski carry an orange cat into her house! Round, orange, wriggling a bit. Bold as brass!
-- **[E32] Witness follow-up: Mr. Delgado** · *hidden until unlocked by D15#2*  
+- **[E32] Signed statement: Mr. Delgado** · *hidden until unlocked by J7*  
   I don't jog with my contacts in. Everything orange is a cat without my contacts. Barb's salmon tins come in an orange box... Now I think about it, the cat was quite square.
 - **[E33] Sealed statement: Barb Kowalski's sister** · 07:35 · *hidden until unlocked by visitor at the front desk*  
   Barb rang me at 07:35 and we talked until ten past eight, same as every morning. She kept putting the phone down to call 'Mittens! Breakfast!' out of the window. No cat came. She was very cut up about it. I had to hear about it for half an hour.
@@ -260,9 +260,11 @@ Mittens, an orange tabby of considerable size and zero loyalty, has vanished fro
 
 - **[E14] Scene photos: Maple Court**  
   Empty tuna can under the Henderson hedge. Thin wagon-wheel tracks in the dew leading toward the Pham house. A tree house in the Pham backyard with a 'NO GROWNUPS' sign.
-  *Leads once packed: look closer at the photos (D13)*
-- **[E24] Enhanced: tree house window** · *hidden until unlocked by D13#1*  
-  ENHANCED. Two green eyes and an orange tail in the tree house window. Above it, a cardboard sign: 'KEV'S PET HOTEL (SECRET)'.
+  *Leads once packed: go and look round the scene (J8)*
+- **[E24] Close-up: tree house window** · *hidden until unlocked by J8*  
+  Two green eyes and an orange tail in the tree house window. Above it, a cardboard sign: 'KEV'S PET HOTEL (SECRET)'.
+- **[E43] ID report: the wagon** · *hidden until unlocked by J9*  
+  Red, a blanket over the top, and a meow. Three wheeled things went down Maple Court this morning. Only one of them answered to 'puss puss': Kevin Pham's paper wagon.
 
 **Location Map**
 
@@ -274,26 +276,11 @@ Mittens, an orange tabby of considerable size and zero loyalty, has vanished fro
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D12] Re-interview: Mrs. Ono** (reinterview, Witness Statements)  
-  _Mrs. Ono has agreed to one more question. Maybe two. Choose wisely._  
-  - Which way did the paperboy come from? ✔ → E23: "Oh! Now that you mention it..."  
-  - Was anything else late today? (locks 20s): "My husband. Every day. Since 1987."  
-  - Do YOU smell like tuna?: "Young person, I will be calling your supervisor."  
-- **[D13] Enhance: Pham backyard photo** (enhance, Scene Photos)  
-  _Pick a region, then shout ENHANCE until it's clear._  
-  - Tree house window ✔ → E24: "ENHANCE... ENHANCE... ENHANCE! There's something in there."  
-  - The hedge: "ENHANCE... ENHANCE... it's a pixelated pigeon."  
-  - The garage door (locks 10s): "ENHANCE... it is a garage. It remains a garage."  
 - **[D14] Alibi travel check** (travel, Location Map)  
   _Pick a route. The map shows walking, bike and car times._  
   - Hendersons' hedge → Pham tree house: "Walk 1 min. Wagon 2 min (with a cat in it, 3)."  
   - Pham house → end of paper route 3: "Bike 15 min. Starting 07:00, the route should be done by 07:15, not 09:15."  
   - Trout house → Sudsy's Car Wash: "Drive 6 min. Left 07:38, there by 07:44. The 07:45 loyalty swipe checks out."  
-- **[D15] Re-interview: Mr. Delgado, house 5** (reinterview, Witness Statements)  
-  _Mr. Delgado is jogging on the spot. Ask quickly._  
-  - How far do you jog? (locks 20s): "Four houses. Then I walk back. Then I lie down."  
-  - Do you jog with your contacts in? ✔ → E32: "Contacts? While jogging? Well..."  
-  - Does Barb own a cat? (locks 20s): "Not officially."  
 - **[D16] Last seen trail: Mittens** (trail, Location Map) · opens when Intelligence Analyst pins E04  
   _Three places saw Mittens. Ask Intel what the doorbell camera saw, and when._  
   Sightings in order: The car hood → The hedge → Past house 2  
@@ -302,7 +289,27 @@ Mittens, an orange tabby of considerable size and zero loyalty, has vanished fro
   - The car wash (locks 15s): "The car is spotless. Mittens would never allow it."  
   - The tree house ✔ → E34: "The wagon tracks stop at a rope ladder. Trail map filed."  
 
-## Interrogation Room (Lead interviews 1 of 3 suspects; observer behind the glass sees the tells)
+- **[J6] Interview: Mrs. Ono** (witness, Witness Statements) → E23 (Signed statement: Mrs. Ono)  
+  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Ask: **What did you see from the door?** ✔ ("The boy, his wagon, and no hurry at all.") / What's in the paper today? ("I don't know. It was late.") / Do you have a cat? ("I have a husband.")  
+  - Ask: Is it a nice street? ("It has 212 rules, dear.") / **Did he have anything with him?** ✔ ("That wagon. It was empty. He kept checking.") / Do you read the comics? ("Only for the crime.")  
+  - Ask: Was anything else late today? ("My husband. Every day. Since 1987.") / Do YOU smell like tuna? ("Young person, I will be calling your supervisor.") / **Which way did the paperboy come from?** ✔ ("Oh! Now that you mention it...")  
+
+- **[J7] Interview: Mr. Delgado, house 5** (witness, Witness Statements) → E32 (Signed statement: Mr. Delgado)  
+  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Ask: Do you like Saturdays? ("It's a rule. Rule 40.") / **How well could you see it?** ✔ ("Well enough. It went by fast.") / Who has the best lawn? ("I'm not allowed to say.")  
+  - Ask: What time do you get up? ("Before the birds. They hate it.") / Do you own a wagon? ("Do I look nine?") / **Did it meow?** ✔ ("No. Not once. Very quiet cat.")  
+  - Ask: How far do you jog? ("Four houses. Then I walk back. Then I lie down.") / Does Barb own a cat? ("Not officially.") / **Do you jog with your contacts in?** ✔ ("Contacts? While jogging? Well...")  
+
+- **[J8] Scene visit: Maple Court** (scene, Scene Photos) → E24 (Close-up: tree house window)  
+  - Henderson hedge **The gap in the hedge** ✔ ("Cat-sized. A big cat, but still.") / A garden gnome ("He saw everything. He's saying nothing.") / The bird bath ("Empty. The birds have moved out.")  
+  - Pham driveway The basketball hoop ("One sock. Good shot.") / **The wet tracks** ✔ ("Two thin lines, going up. None come back.") / A lemonade stand ("Closed. Under investigation. Not by us.")  
+  - Pham backyard **Tree house window** ✔ ("There's something in there.") / The swing ("It's a swing. Whee.") / The garage door ("It is a garage. It remains a garage.")  
+
+- **[J9] Which wagon rolled past?** (identify, Scene Photos) → E43 (ID report: the wagon)  
+  - The doorbell heard it before it saw it. Trout's golf cart ("It beeps. It's also not allowed. Rule 88.") / Mrs. Ono's cart ("Those are potatoes. We asked them.") / **Kevin's wagon** ✔ ("Wagons don't meow. This one did.")  
+
+## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)
 
 Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on another question only bad cop adds 1. Stress 7+ = lawyer, interview over. Stress 4-6 after round 3 = crack.
 
@@ -375,15 +382,15 @@ Kev's Pet Finders has a 100% success rate because Kevin hides the pets first. At
 **Same Event, Two Views (host only; strung together they flag ?!)**
 
 - **V1: Did Dennis wash his car this morning?** E02 (Statement: Dennis Trout, Lead Investigator) vs E05 (Sudsy's Car Wash loyalty card, Intelligence Analyst): **E05 is right**, explained by E25 (Interview: Dennis Trout (rattled)). Dennis says he didn't; his car wash card says every Saturday at 07:45. His interview admits it.
-- **V2: Who carried Mittens off at 07:40?** E31 (Witness: Mr. Delgado, house 5, jogger, Field Investigator) vs E04 (Doorbell camera, house 2, Intelligence Analyst): **E04 is right**, explained by E32 (Witness follow-up: Mr. Delgado). Mr. Delgado wasn't wearing his contacts and saw Barb's orange box of salmon tins; the doorbell camera shows a meowing red wagon at 07:42.
+- **V2: Who carried Mittens off at 07:40?** E31 (Witness: Mr. Delgado, house 5, jogger, Field Investigator) vs E04 (Doorbell camera, house 2, Intelligence Analyst): **E04 is right**, explained by E32 (Signed statement: Mr. Delgado). Mr. Delgado wasn't wearing his contacts and saw Barb's orange box of salmon tins; the doorbell camera shows a meowing red wagon at 07:42.
 
 **Unreliable witnesses**
 
-- E31 (Witness: Mr. Delgado, house 5, jogger): tell E32 via D15 (eyesight). Mr. Delgado jogs without his contacts; the 'cat' was a box of salmon tins.
+- E31 (Witness: Mr. Delgado, house 5, jogger): tell E32 via J7 (eyesight). Mr. Delgado jogs without his contacts; the 'cat' was a box of salmon tins.
 
 **Doubtful mark → verification lead**
 
-- E31 (Witness: Mr. Delgado, house 5, jogger) → Field Investigator: Re-interview Mr. Delgado (Witness Statements).
+- E31 (Witness: Mr. Delgado, house 5, jogger) → Field Investigator: Call Mr. Delgado (Witness Statements).
 - E04 (Doorbell camera, house 2) → Intelligence Analyst: Re-check the doorbell camera (Camera and Keycard Logs).
 - E02 (Statement: Dennis Trout) → Intelligence Analyst: Check the car wash loyalty card (Camera and Keycard Logs).
 - E05 (Sudsy's Car Wash loyalty card) → Lead Investigator: Ask Dennis about his Saturday mornings (Suspect Files).
@@ -407,7 +414,7 @@ Kev's Pet Finders has a 100% success rate because Kevin hides the pets first. At
 - Intelligence Analyst pins E04 (Doorbell camera, house 2) → Field Investigator gets D16 (Last seen trail: Mittens) → E34 · reconstruct, waiting card: "The trail of sightings"
 - Field Investigator pins E12 (Witness: Mrs. Ono, paper route 3 customer) → Intelligence Analyst gets D17 (Cross-reference: the late newspaper) → E35 · alibi, waiting card: "Two records to compare"
 - Lead Investigator pins E01 (Statement: Kevin Pham) → Forensics Specialist gets D18 (Lab test: Kevin's business card) → E36 · identify, waiting card: "A second sample to test"
-- Forensics Specialist pins E10 (Red wagon (Pham driveway)) → Lead Investigator gets D19 (Interview: Kevin Pham, about the wagon) → E37 · reconstruct, waiting card: "One more question for a suspect"
+- Forensics Specialist pins E10 (Red wagon (Pham driveway)) → Lead Investigator gets D19 (Quick word: Kevin Pham, about the wagon) → E37 · reconstruct, waiting card: "One more question for a suspect"
 
 **Every replay is dealt again** (P20-03): locker code, Archive box, CCTV decoys, suspect order and minigame options, plus:
 

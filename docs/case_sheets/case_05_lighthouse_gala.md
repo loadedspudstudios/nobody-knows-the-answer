@@ -39,12 +39,6 @@ Professor Edmund Shaw, maritime historian, was found dead at the bottom of the l
 - **[E03] Statement: Vivian Shaw**  
   I was in the ballroom all night. Edmund hated dancing, so I danced for both of us. Yes, I know about the life insurance. Everyone has life insurance.
   *Leads once packed: ask the Intelligence Analyst about Vivian Shaw*
-- **[E17] Interview: Nadia Okafor (cracked)** · *hidden until unlocked by D1#1, interview S3*  
-  I may have stepped out of my office. Briefly. To check on the lighthouse. Because I care about lighthouses. A normal amount. The phone call was... also brief. And imaginary.
-- **[E26] Interview: Felix Moreau (rattled)** · *hidden until unlocked by interview S1*  
-  I did go up, at 21:20, to tell Edmund his shipwreck dating was wrong. We argued about footnotes. He was alive when I left at 21:35. On the way down I passed nobody, but I heard keys jingling below. A lot of keys.
-- **[E27] Interview: Vivian Shaw (rattled)** · *hidden until unlocked by interview S2*  
-  At dinner Edmund told me the Compass in the case was a fake. He was going to confront 'the person responsible' tonight. He said 'she'll have to explain the replica.' I thought he meant the gift shop.
 - **[E38] Interview: Nadia Okafor, about the consulting** · *hidden until unlocked by D19#2*  
   I consulted. On packaging. It was one box. Small, round, very well padded. Compass-sized. I mean small-sized. It was mostly a box about boxes.
 
@@ -52,17 +46,17 @@ Professor Edmund Shaw, maritime historian, was found dead at the bottom of the l
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D1] Interview: Nadia Okafor** (interview, Suspect Files)  
+- **[D1] Quick word: Nadia Okafor** (interview, Suspect Files)  
   _Nadia is calm. Very calm. Practiced calm._  
-  - Who was the donor on the phone? ✔ → E17: "A donor. A generous one. Anonymous. Very anonymous. Fine. There was no call."  
+  - Who was the donor on the phone?: "A donor. A generous one. Anonymous. Very anonymous."  
   - Is the Captain's Compass real? (locks 20s): "Of course. Our most treasured artifact. Please don't touch the maker's mark."  
   - Can I have the telescope?: "It's evidence now. Also it was never for sale. Probably."  
-- **[D2] Interview: Felix Moreau** (interview, Suspect Files)  
+- **[D2] Quick word: Felix Moreau** (interview, Suspect Files)  
   _Felix adjusts his monocle. It falls out. He puts it back._  
   - Why did you go up the lighthouse?: "A note said to meet Edmund at the top! I went up at 21:28, nobody there, I came down. I'm twitchy by nature."  
   - Did you want his discovery? (locks 20s): "I wanted to footnote it to death, not him."  
   - Why the monocle?: "Brand recognition."  
-- **[D3] Interview: Vivian Shaw** (interview, Suspect Files)  
+- **[D3] Quick word: Vivian Shaw** (interview, Suspect Files)  
   _Vivian is still in her dancing shoes._  
   - About the life insurance...: "Bought in 2011, when we got the boat. Everyone has insurance. I have insurance on my dance shoes."  
   - Where were you at 21:45? (locks 20s): "Doing the worm. Twice. There are witnesses. And a video. And regrets."  
@@ -72,7 +66,7 @@ Professor Edmund Shaw, maritime historian, was found dead at the bottom of the l
   - Meridian Antiquities emails ✔ → E18 after 30s: "Warrant granted. The emails reach Intel in about 30 seconds."  
   - Vivian's insurance file: "Granted. Intel already has it. The judge says 'read your own files'."  
   - The caterer's shrimp invoice: "Denied. 'We will never know who took the shrimp.'"  
-- **[D19] Interview: Nadia Okafor, about the consulting** (interview, Suspect Files) · opens when Intelligence Analyst pins E07  
+- **[D19] Quick word: Nadia Okafor, about the consulting** (interview, Suspect Files) · opens when Intelligence Analyst pins E07  
   _Nadia has started tidying a desk that is already tidy._  
   - How is Geneva? (locks 20s): "Clean. Expensive. I've heard."  
   - What did you advise them on? ✔ → E38: "Oh, this and that. Mostly this..."  
@@ -248,14 +242,20 @@ Professor Edmund Shaw, maritime historian, was found dead at the bottom of the l
 
 - **[E13] Witness: Omar, gala bartender** · 21:28  
   That professor with the monocle went up the lighthouse around 9:30 looking twitchy. Came back down five minutes later looking even twitchier.
-  *Leads once packed: ask Omar one more thing (D12)*
+  *Leads once packed: ask Omar one more thing (J6)*
 - **[E14] Witness: gala guest**  
   Vivian never left the dance floor. The shrimp came out at 21:35 and she danced through that too. She did the worm at 9:45. Twice. Nobody could look away.
-- **[E24] Witness follow-up: Omar, gala bartender** · 21:40 · *hidden until unlocked by D12#1*  
+- **[E17] Interview: Nadia Okafor (cracked)** · *hidden until unlocked by interview S3*  
+  I may have stepped out of my office. Briefly. To check on the lighthouse. Because I care about lighthouses. A normal amount. The phone call was... also brief. And imaginary.
+- **[E24] Signed statement: Omar, gala bartender** · 21:40 · *hidden until unlocked by J6*  
   After the professor came down, around 9:40, the director went up the staff corridor. She had a key ring the size of a donut. She came back without her shrimp.
+- **[E26] Interview: Felix Moreau (rattled)** · *hidden until unlocked by interview S1*  
+  I did go up, at 21:20, to tell Edmund his shipwreck dating was wrong. We argued about footnotes. He was alive when I left at 21:35. On the way down I passed nobody, but I heard keys jingling below. A lot of keys.
+- **[E27] Interview: Vivian Shaw (rattled)** · *hidden until unlocked by interview S2*  
+  At dinner Edmund told me the Compass in the case was a fake. He was going to confront 'the person responsible' tonight. He said 'she'll have to explain the replica.' I thought he meant the gift shop.
 - **[E32] Witness: Captain Hal, retired keeper** · 21:40  
   Nobody went up that lighthouse after the professor came down. I watched that door from the bar like a hawk, half nine till ten.
-- **[E33] Witness follow-up: Captain Hal** · *hidden until unlocked by D15#2*  
+- **[E33] Signed statement: Captain Hal** · *hidden until unlocked by J7*  
   Like a hawk. A hawk that dozes. The gala punch is very strong. Also my stool faced the ballroom, not the door. I watch doors with my ears, mostly.
 - **[E34] Sealed statement: the gala caterer** · 21:40 · *hidden until unlocked by visitor at the front desk*  
   Dr. Moreau was at my shrimp table from 21:40 until they stopped the music. He was explaining footnotes to the shrimp. I couldn't get to the cocktail sauce. I have never wanted a man to leave a table more.
@@ -266,9 +266,11 @@ Professor Edmund Shaw, maritime historian, was found dead at the bottom of the l
 
 - **[E15] Scene photos: lighthouse**  
   Body at the foot of the spiral stairs. Telescope display case unlocked, telescope's brass end cap dented. A folded note in Shaw's jacket pocket.
-  *Leads once packed: look closer at the photos (D13)*
-- **[E25] Enhanced: lighthouse top landing** · *hidden until unlocked by D13#2*  
-  ENHANCED. A museum lanyard snagged on the railing at the top: 'N. OKAFOR - DIRECTOR - ALL ACCESS'.
+  *Leads once packed: go and look round the scene (J8)*
+- **[E25] Close-up: lighthouse top landing** · *hidden until unlocked by J8*  
+  A museum lanyard snagged on the railing at the top: 'N. OKAFOR - DIRECTOR - ALL ACCESS'.
+- **[E44] ID report: the big key ring** · *hidden until unlocked by J9*  
+  A ring the size of a donut, one old iron key and a blue ribbon. Omar's description fits the director's own set. The iron key is the one for the lighthouse.
 
 **Location Map**
 
@@ -278,33 +280,38 @@ Professor Edmund Shaw, maritime historian, was found dead at the bottom of the l
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D12] Re-interview: Omar, gala bartender** (reinterview, Witness Statements)  
-  _Omar is restocking the champagne. One more question._  
-  - Did anyone else go up after the professor? ✔ → E24: "Actually, yes..."  
-  - Best drink at the gala? (locks 20s): "The 'Shipwreck'. It's rum and regret."  
-  - Who took the shrimp?: "I don't want to talk about the shrimp."  
-- **[D13] Enhance: lighthouse photo** (enhance, Scene Photos)  
-  _Pick a region, then shout ENHANCE until it's clear._  
-  - The display case (locks 10s): "ENHANCE... ENHANCE... it's unlocked. We knew that."  
-  - The top landing ✔ → E25: "ENHANCE... ENHANCE... ENHANCE! Something caught on the railing."  
-  - The window: "ENHANCE... a pixelated seagull. Not a pigeon. Professional upgrade."  
 - **[D14] Alibi travel check** (travel, Location Map)  
   _Pick a route on the museum plan._  
   - Director's Office → lighthouse door: "Walk 2 min down the staff corridor."  
   - Ballroom → lighthouse door: "Walk 4 min, past the gallery and the bar."  
   - Lighthouse top → foot of the stairs: "Walk 1 min. Falling is faster. Not recommended."  
-- **[D15] Re-interview: Captain Hal, retired keeper** (reinterview, Witness Statements)  
-  _The Captain has one more sea story in him. Steer it._  
-  - Ever seen a ghost in the lighthouse? (locks 20s): "Twice. Both times it was a seagull."  
-  - Which way was your stool facing? ✔ → E33: "Facing? Well now..."  
-  - Did you know Edmund? (locks 20s): "Good man. Terrible at knots."  
 - **[D18] Re-interview: Omar, about the note** (reinterview, Witness Statements) · opens when Forensics Specialist pins E11  
   _Omar is polishing a glass that is already clean._  
   - How many shrimp are left? (locks 20s): "One. Nobody wants to be the one."  
   - Can you do a trick with that tray? (locks 20s): "I could. Before the punch."  
   - Who gave the professor a note? ✔ → E37: "Ah. That was me. Sort of..."  
 
-## Interrogation Room (Lead interviews 1 of 3 suspects; observer behind the glass sees the tells)
+- **[J6] Interview: Omar, gala bartender** (witness, Witness Statements) → E24 (Signed statement: Omar, gala bartender)  
+  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Ask: How's the champagne? ("Flat. Like the speeches.") / Who tips best? ("The dead fish exhibit.") / **What could you see from the bar?** ✔ ("The staff corridor, and the lighthouse door.")  
+  - Ask: **Who used the staff corridor?** ✔ ("Staff. One of them in rather a hurry.") / Did the jazz band ever stop? ("They took one break. For shrimp.") / Is that a real bow tie? ("It clips on. Tell nobody.")  
+  - Ask: Best drink at the gala? ("The 'Shipwreck'. It's rum and regret.") / **Did anyone else go up?** ✔ ("Actually, yes...") / Who took the shrimp? ("I don't want to talk about the shrimp.")  
+
+- **[J7] Interview: Captain Hal, retired keeper** (witness, Witness Statements) → E33 (Signed statement: Captain Hal)  
+  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Ask: **Did you ever look away?** ✔ ("Once or twice. It's a long half hour.") / Do you like museums? ("I like the chairs.") / Did you know the professor? ("He corrected my name tag.")  
+  - Ask: What's your favourite boat? ("A dry one.") / **How was the punch?** ✔ ("Strong. I've had three. Or it's had me.") / Is it always this windy? ("That's the accordion.")  
+  - Ask: Ever seen a ghost in the lighthouse? ("Twice. Both times it was a seagull.") / **Which way was your stool facing?** ✔ ("Facing? Well now...") / Did you know Edmund? ("Good man. Terrible at knots.")  
+
+- **[J8] Scene visit: Harbor Museum** (scene, Scene Photos) → E25 (Close-up: lighthouse top landing)  
+  - Gallery The visitor book ("'Too many anchors.' Five stars.") / A stuffed gull ("It has a better view than any of us.") / **The compass case** ✔ ("No scratches. Somebody had a key.")  
+  - Foot of the stairs **The telescope case** ✔ ("Unlocked. Neatly, too.") / A single shrimp ("Nobody will ever explain this.") / The fire bucket ("Full of sand and old gum.")  
+  - Lighthouse The lamp room ("Bright. Extremely bright. Ow.") / **The top landing** ✔ ("Something is caught on the railing.") / The window ("A seagull. A step up from pigeons.")  
+
+- **[J9] Whose keys were they?** (identify, Scene Photos) → E44 (ID report: the big key ring)  
+  - Omar heard them before he saw them. The caterer's ("That IS a donut. It's a bit stale.") / **The director's** ✔ ("The iron one opens the lighthouse.") / Captain Hal's ("His opens a boat. The boat sank.")  
+
+## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)
 
 Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on another question only bad cop adds 1. Stress 7+ = lawyer, interview over. Stress 4-6 after round 3 = crack.
 
@@ -377,15 +384,15 @@ Shaw discovered the museum's famous Captain's Compass was a replica. Nadia had s
 **Same Event, Two Views (host only; strung together they flag ?!)**
 
 - **V1: Did Felix go up the lighthouse?** E02 (Statement: Felix Moreau, Lead Investigator) vs E13 (Witness: Omar, gala bartender, Field Investigator): **E13 is right**, explained by E26 (Interview: Felix Moreau (rattled)). Felix says he never went near it; the bartender saw him go up at 9:30 and come down five minutes later. Felix's interview admits it.
-- **V2: Did anyone go up the lighthouse after Felix came down?** E32 (Witness: Captain Hal, retired keeper, Field Investigator) vs E04 (Lighthouse door log, Intelligence Analyst): **E04 is right**, explained by E33 (Witness follow-up: Captain Hal). Captain Hal dozed off facing the ballroom; the door log shows the director's master key going in at 21:41.
+- **V2: Did anyone go up the lighthouse after Felix came down?** E32 (Witness: Captain Hal, retired keeper, Field Investigator) vs E04 (Lighthouse door log, Intelligence Analyst): **E04 is right**, explained by E33 (Signed statement: Captain Hal). Captain Hal dozed off facing the ballroom; the door log shows the director's master key going in at 21:41.
 
 **Unreliable witnesses**
 
-- E32 (Witness: Captain Hal, retired keeper): tell E33 via D15 (asleep_wrong_way). Captain Hal dozed off on punch with his back to the door.
+- E32 (Witness: Captain Hal, retired keeper): tell E33 via J7 (asleep_wrong_way). Captain Hal dozed off on punch with his back to the door.
 
 **Doubtful mark → verification lead**
 
-- E32 (Witness: Captain Hal, retired keeper) → Field Investigator: Re-interview Captain Hal (Witness Statements).
+- E32 (Witness: Captain Hal, retired keeper) → Field Investigator: Call Captain Hal (Witness Statements).
 - E04 (Lighthouse door log) → Intelligence Analyst: Re-check the lighthouse door log (Camera and Keycard Logs).
 - E02 (Statement: Felix Moreau) → Intelligence Analyst: Check the lighthouse door log for guest passes (Camera and Keycard Logs).
 - E13 (Witness: Omar, gala bartender) → Lead Investigator: Ask Felix about the lighthouse (Suspect Files).
@@ -409,7 +416,7 @@ Shaw discovered the museum's famous Captain's Compass was a replica. Nadia had s
 - Field Investigator pins E14 (Witness: gala guest) → Forensics Specialist gets D16 (Time of death: the last hour) → E35 · reconstruct, waiting card: "The time of death"
 - Lead Investigator pins E01 (Statement: Nadia Okafor) → Intelligence Analyst gets D17 (Cross-reference: the key register) → E36 · statement, waiting card: "Two records to compare"
 - Forensics Specialist pins E11 (Lab: note signed 'F.M.') → Field Investigator gets D18 (Re-interview: Omar, about the note) → E37 · reconstruct, waiting card: "One more witness question"
-- Intelligence Analyst pins E07 (Financial records (subpoenaed)) → Lead Investigator gets D19 (Interview: Nadia Okafor, about the consulting) → E38 · motive, waiting card: "One more question for a suspect"
+- Intelligence Analyst pins E07 (Financial records (subpoenaed)) → Lead Investigator gets D19 (Quick word: Nadia Okafor, about the consulting) → E38 · motive, waiting card: "One more question for a suspect"
 
 **Every replay is dealt again** (P20-03): locker code, Archive box, CCTV decoys, suspect order and minigame options, plus:
 

@@ -41,11 +41,12 @@ def herring(c, h):
     for e in c["evidence"]:
         if e["id"] == w["witness"]: e.update(h["witness"])
         elif e["id"] == w["tell"]: e.update(h["tell"])
-    for g in c["digs"]:
-        if g["id"] == w["dig"]:
-            g.update(h["dig"])
-            for o in g["options"]:
-                if o.pop("tells", False): o["unlocks"] = w["tell"]
+    for j in c["jobs"]:  # P26: they are one of the Field department's interviews
+        if j["id"] == w["job"]:
+            say, ask = j["steps"][0], j["steps"][-1]
+            j["title"], say["prompt"] = h["interview"]["title"], h["interview"]["prompt"]
+            ask["answer"] = [bool(o.get("tells")) for o in h["interview"]["options"]].index(True)
+            ask["options"] = [{"label": o["label"], "reply": o["reply"]} for o in h["interview"]["options"]]
     for v in c["two_views"]:
         if v["explains"] == w["tell"]: v.update(h["view"])
     c["verifies"][w["witness"]]["text"] = h["verify"]

@@ -18,7 +18,7 @@ static func inset(t: String) -> Vector4:
 	match t:
 		EvidenceType.BANK, EvidenceType.PHONE, EvidenceType.LOG:
 			return Vector4(48, 24, 48, 24)
-		EvidenceType.LAB, EvidenceType.TIMELINE, EvidenceType.SAMPLE:
+		EvidenceType.LAB, EvidenceType.TIMELINE, EvidenceType.SAMPLE, EvidenceType.IDENT, EvidenceType.CLASH, EvidenceType.CHANCE:
 			return Vector4(28, BAND + 16, 28, 24)
 		EvidenceType.PRINT:
 			return Vector4(46, 40, 28, 24)
@@ -43,6 +43,12 @@ func _draw() -> void:
 			_tractor(GREEN_BAR if type == EvidenceType.BANK else BLUE_BAR, type != EvidenceType.LOG)
 		EvidenceType.LAB:
 			_band(lab_color(str(d.get("title", ""))), "LAB REPORT")
+		EvidenceType.IDENT:
+			_band(EvidenceType.color(Roles.FIELD), "ID REPORT", false)
+		EvidenceType.CLASH:
+			_band(Look.RED, "CAN'T BOTH BE TRUE", false)
+		EvidenceType.CHANCE:
+			_band(Look.ORANGE, "WHO COULD HAVE DONE IT", false)
 		EvidenceType.SAMPLE:
 			for i: int in int(size.x / 34.0) + 2:  # a red striped evidence seal
 				draw_colored_polygon(PackedVector2Array([Vector2(i * 34 - 34, BAND), Vector2(i * 34 - 17, BAND), Vector2(i * 34 + 17, 0), Vector2(i * 34, 0)]), Look.RED)
@@ -87,10 +93,12 @@ static func paper(t: String) -> Color:
 	return PaperKit.PAPER
 
 
-func _band(c: Color, words: String) -> void:
+func _band(c: Color, words: String, flask_too: bool = true) -> void:
 	Look.gradient(get_canvas_item(), Rect2(0, 0, size.x, BAND), 0, c.lightened(0.12), c)
 	draw_line(Vector2(0, BAND), Vector2(size.x, BAND), Look.INK, 4.0)
 	draw_string(Fonts.bold(), Vector2(28, 37), words, HORIZONTAL_ALIGNMENT_LEFT, -1, 32, Color.WHITE)
+	if not flask_too:
+		return
 	# a little flask, so nobody has to read it
 	var at := Vector2(size.x - 48, 8)
 	var flask := PackedVector2Array([at + Vector2(9, 0), at + Vector2(17, 0), at + Vector2(17, 12), at + Vector2(28, 34), at + Vector2(-2, 34), at + Vector2(9, 12)])

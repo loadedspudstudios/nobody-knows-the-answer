@@ -84,13 +84,14 @@ def add_chains(c, sig):
     c["digs"].append({"id": "D20", "role": "forensic", "tool": "lab_request", "action": "labtest", "title": "TODO how to rescue the smudged lift", "prompt": "TODO one line", "after_inconclusive": lift["id"],
                       "options": [{"label": "TODO choice A (right)", "reply": "TODO reply", "unlocks": next(o["unlocks"] for o in lift["options"] if o.get("unlocks")), "delay_s": 30}] + [{"label": f"TODO choice {x}", "reply": "TODO reply", "retry_s": 20} for x in "BC"]})
     c["chains"] = chains
-    for eid, dig in {"E03": "D1", "E09": "D5", "E10": "D6", "E04": "D8", "E12": "D12", "E13": "D13", "E14": "D14"}.items():
+    for eid, dig in {"E03": "D1", "E09": "D5", "E10": "D6", "E04": "D8", "E14": "D14"}.items():
         next(e for e in c["evidence"] if e["id"] == eid)["leads_from"] = [{"dig": dig, "text": "TODO where to look next"}]
-    next(e for e in c["evidence"] if e["id"] == "E08")["leads_from"] = [{"job": "J3", "text": "TODO where to look next"}]
+    for eid, job in {"E08": "J3", "E12": "J6", "E13": "J8"}.items():
+        next(e for e in c["evidence"] if e["id"] == eid)["leads_from"] = [{"job": job, "text": "TODO where to look next"}]
 
 
 def add_jobs(c):
-    """P25: the five longer jobs of Forensics and Intelligence, each with the hidden item it earns."""
+    """P25, P26: the longer jobs of Forensics, Intelligence and Field, each with the hidden item it earns."""
     names = [(s["id"], s["name"]) for s in c["suspects"]]
     culprit = [i for i, _ in names].index(c["solution"]["who"])
     n = max(int(e["id"][1:]) for e in c["evidence"])
@@ -113,6 +114,15 @@ def add_jobs(c):
 
     def suspects(extra):
         return [{"label": name, **extra(i, sid), "reply": "TODO reply"} for i, (sid, name) in enumerate(names)]
+
+    def witness(jid, title, statement, unlocks):
+        def ask(n):
+            o = [{"label": f"TODO question {n}{x}" + (" (useful)" if x == "A" else ""), "reply": "TODO reply"} for x in "ABC"]
+            if n == 1:
+                o[0] = {"label": o[0]["label"], "replies": ["TODO friendly: kind, keeps something back", "TODO professional: the facts", "TODO aggressive: blurts it out, cross"]}
+            return {"type": "ask", "answer": 0, "options": o}
+        return {"id": jid, "kind": "witness", "role": "field", "tool": "witness_statements", "title": title[:44], "witness": statement, "unlocks": unlocks,
+                "steps": [{"type": "approach", "prompt": "TODO what are they busy with?", "say": ["TODO hello, friendly", "TODO hello, professional", "TODO hello, aggressive"]}, ask(1), ask(2), ask(3)]}
 
     prints = [[1, 14, 1, 0], [2, -10, 0, 0], [0, -14, 2, 30]]
     c["jobs"] = [
@@ -139,6 +149,16 @@ def add_jobs(c):
         {"id": "J5", "kind": "search", "role": "intel", "tool": "comms_logs", "title": "TODO phone records, GPS or social",
          "unlocks": item("intel", "comms_logs", "record", "slip", "TODO what the search found", type="phone"),
          "steps": [pick("RECORD", "TODO which record?", "text"), pick("ENTRY", "TODO which line matters?", "text")]},
+        witness("J6", "TODO interview the true witness", "E12", "E22"),
+        witness("J7", "TODO interview the false witness. Questions 1 and 2 must suit the other false witnesses too", "E30", "E31"),
+        {"id": "J8", "kind": "scene", "role": "field", "tool": "scene_photos", "title": "TODO scene visit: three places", "unlocks": "E23",
+         "steps": [{"type": "spot", "place": f"TODO place {i}", "scene": scene, "prompt": "What stands out?", "answer": 0, "options": [
+             {"label": f"TODO spot {x}" + (" (right)" if x == "A" else ""), "reply": "TODO reply", "pos": pos} for x, pos in zip("ABC", ([0.2, 0.6], [0.5, 0.35], [0.8, 0.65]))]}
+             for i, scene in enumerate(("room", "hall", "street"), 1)]},
+        {"id": "J9", "kind": "identify", "role": "field", "tool": "scene_photos", "title": "TODO who or what fits the description?",
+         "unlocks": item("field", "scene_photos", "record", "slip", "TODO who or what it was, and which three things gave it away", type="ident"),
+         "steps": [{"type": "profile", "prompt": "TODO who described it?", "wanted": ["TODO line 1", "TODO line 2", "TODO line 3"], "answer": 0, "options": [
+             {"label": f"TODO profile {x}", "facts": ["TODO line 1", "TODO line 2" if x != "B" else "TODO other 2", "TODO line 3" if x != "C" else "TODO other 3"], "reply": "TODO reply"} for x in "ABC"]}]},
     ]
 
 

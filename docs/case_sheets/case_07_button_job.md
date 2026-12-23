@@ -39,12 +39,6 @@ The World's Second-Largest Button, four feet across and the pride of the Millbro
 - **[E03] Statement: Pearl Ostrander**  
   I led the torchlight tour. I dust that button every night and say goodnight to it. Somebody once asked to borrow it. The loan form is in the Records Archive: FINANCIAL, filed 12 Jun, box F-21. We said no.
   *Leads once packed: ask the Intelligence Analyst about Pearl Ostrander*
-- **[E14] Interview: Vera Plum (cracked)** · *hidden until unlocked by D1#1, interview S2*  
-  Fine! It's not stolen, it's SEWN ON. Do you know how long a buttonhole that size takes? Eleven days! I asked nicely. They sent me a LEAFLET. You can have it back at half past ten.
-- **[E23] Interview: Harold Finch (rattled)** · *hidden until unlocked by interview S1*  
-  I stayed. All right? I stayed until half past nine. I bought magnets. I bought a TEA TOWEL. While I hid behind the postcards, a round table went by on its own with a needle sticking up behind it.
-- **[E24] Interview: Pearl Ostrander (rattled)** · *hidden until unlocked by interview S3*  
-  I should have said. That knitting lady came last Tuesday with a tape measure. She measured the button twice and stroked it once. I thought it was love. I know love when I see it.
 - **[E35] Interview: Vera Plum, about the judging** · *hidden until unlocked by D19#1*  
   Rule four. It must do up. Well, it does up. It didn't do up at nine o'clock last night, and now it does. Beautifully. That's all I'm saying about rule four.
 
@@ -52,17 +46,17 @@ The World's Second-Largest Button, four feet across and the pride of the Millbro
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D1] Interview: Vera Plum** (interview, Suspect Files)  
+- **[D1] Quick word: Vera Plum** (interview, Suspect Files)  
   _Vera is knitting. She doesn't look down. She doesn't blink either._  
-  - What did you do between 21:08 and 21:16? ✔ → E14: "Do? I. Purl. One. Oh, bother it."  
+  - What did you do between 21:08 and 21:16?: "Do? I. Purl. One. I was on my stool."  
   - How is the cardigan coming along? (locks 20s): "It's big. It's beige. It's behind schedule."  
   - Could you knit me a hat?: "Yes. By Thursday. What size is your head?"  
-- **[D2] Interview: Harold Finch** (interview, Suspect Files)  
+- **[D2] Quick word: Harold Finch** (interview, Suspect Files)  
   _Harold does up a zip whenever he is nervous. He is nearly out of zips._  
   - What's in the paper bag? (locks 20s): "Nothing. Magnets. NOTHING."  
   - Why come to a button museum at all?: "To gloat. It takes longer than you'd think."  
   - Zip or button?: "How DARE you. Zip. Always zip. Mostly zip."  
-- **[D3] Interview: Pearl Ostrander** (interview, Suspect Files)  
+- **[D3] Quick word: Pearl Ostrander** (interview, Suspect Files)  
   _Pearl whispers. Lean in._  
   - Is the museum selling the button?: "The board talked about it. I hid the paperwork behind the toggles. That's all I hid."  
   - Who else loves that button? (locks 20s): "People come. They measure it. They sigh."  
@@ -72,7 +66,7 @@ The World's Second-Largest Button, four feet across and the pride of the Millbro
   - Zipper Museum visitor numbers: "Granted. Four. Four visitors. The judge asks you to be kind."  
   - The planetarium's star list: "Denied. 'It's stars.'"  
   - Millbrook Van Hire ✔ → E15 after 30s: "Warrant granted. The hire records reach Intel in about 30 seconds."  
-- **[D19] Interview: Vera Plum, about the judging** (interview, Suspect Files) · opens when Intelligence Analyst pins E07  
+- **[D19] Quick word: Vera Plum, about the judging** (interview, Suspect Files) · opens when Intelligence Analyst pins E07  
   _Vera is counting stitches. Out loud. At you._  
   - Does the cardigan do up yet? ✔ → E35: "It does now. Since last night..."  
   - Who is the judge? (locks 20s): "A man with a ruler. He has never laughed."  
@@ -237,12 +231,18 @@ The World's Second-Largest Button, four feet across and the pride of the Millbro
 
 - **[E11] Witness: Colin, cafe waiter** · 21:15  
   About quarter past nine a big round table rolled past me with a tablecloth on, heading for the terrace. I said excuse me. We don't own any round tables.
-  *Leads once packed: ask Colin one more thing (D12)*
-- **[E21] Witness follow-up: Colin, cafe waiter** · 21:15 · *hidden until unlocked by D12#2*  
+  *Leads once packed: ask Colin one more thing (J6)*
+- **[E14] Interview: Vera Plum (cracked)** · *hidden until unlocked by interview S2*  
+  Fine! It's not stolen, it's SEWN ON. Do you know how long a buttonhole that size takes? Eleven days! I asked nicely. They sent me a LEAFLET. You can have it back at half past ten.
+- **[E21] Signed statement: Colin, cafe waiter** · 21:15 · *hidden until unlocked by J6*  
   Someone was pushing it, bent right down. Two knitting needles in the hair. I thought the table was humming. Tables don't hum, do they? No. She was humming.
+- **[E23] Interview: Harold Finch (rattled)** · *hidden until unlocked by interview S1*  
+  I stayed. All right? I stayed until half past nine. I bought magnets. I bought a TEA TOWEL. While I hid behind the postcards, a round table went by on its own with a needle sticking up behind it.
+- **[E24] Interview: Pearl Ostrander (rattled)** · *hidden until unlocked by interview S3*  
+  I should have said. That knitting lady came last Tuesday with a tape measure. She measured the button twice and stroked it once. I thought it was love. I know love when I see it.
 - **[E29] Witness: Nigel, cloakroom attendant** · 21:12  
   That zip fellow was up on the roof by the skylight at about ten past nine. I couldn't see him, but I heard zips. Lots of zips. Up, down, up, down.
-- **[E30] Witness follow-up: Nigel** · *hidden until unlocked by D15#2*  
+- **[E30] Signed statement: Nigel** · *hidden until unlocked by J7*  
   The scouts camp on the roof on Museum Night, don't they. Tents have zips. Sleeping bags have zips. It smelled of marshmallows. I may have been unfair to the man.
 - **[E31] Sealed statement: a tour guest** · 21:10 · *hidden until unlocked by visitor at the front desk*  
   I was on the torchlight tour. Pearl never left us, from nine until twenty to ten. I know because I needed the toilet from ten past. She whispered for forty minutes without breathing in.
@@ -253,9 +253,11 @@ The World's Second-Largest Button, four feet across and the pride of the Millbro
 
 - **[E12] Scene photo: Hall of Buttons**  
   An empty pedestal. One set of thin wheel tracks in the floor polish leads toward the cafe. The skylight above is shut, and a spider has built a home on its handle.
-  *Leads once packed: look closer at the photos (D13)*
-- **[E22] Enhanced: the car park** · *hidden until unlocked by D13#3*  
-  ENHANCED. Through the back window of the van in bay 9: a beige sleeve the size of a canoe, and something round and flat under a tablecloth.
+  *Leads once packed: go and look round the scene (J8)*
+- **[E22] Close-up: the car park** · *hidden until unlocked by J8*  
+  Through the back window of the van in bay 9: a beige sleeve the size of a canoe, and something round and flat under a tablecloth.
+- **[E41] ID report: the van** · *hidden until unlocked by J9*  
+  Beige, wool on every seat, and so low at the back that it scraped on the way out. Of the three vans in the car park, that is the one from Plum Knitwear. Something heavy was in it.
 
 **Location Map**
 
@@ -265,33 +267,38 @@ The World's Second-Largest Button, four feet across and the pride of the Millbro
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D12] Re-interview: Colin, cafe waiter** (reinterview, Witness Statements)  
-  _Colin has a tray of soup and one spare minute._  
-  - What soup is it? (locks 20s): "Minestrone. One bowl is missing."  
-  - Who was pushing the table? ✔ → E21: "Pushing? Now you say it..."  
-  - Do tables often leave?: "Not on their own. Not usually."  
-- **[D13] Enhance: view from the terrace** (enhance, Scene Photos)  
-  _Pick a region, then shout ENHANCE until it's clear._  
-  - The fountain (locks 10s): "ENHANCE... a duck. Off duty."  
-  - The ticket booth: "ENHANCE... ENHANCE... 'Back in 5 minutes'. The sign is from 2009."  
-  - The van in bay 9 ✔ → E22: "ENHANCE... ENHANCE... ENHANCE! Something beige. Something round."  
 - **[D14] Alibi travel check** (travel, Location Map)  
   _Pick a route. The map shows how long it takes on foot._  
   - Cafe stool → Hall of Buttons: "Walk 1 min. Tiptoe 2 min. Rolling a button back: 4 min."  
   - Gift shop → skylight: "Walk 6 min, then a ladder. Nobody at the till at 21:12 makes that."  
   - Planetarium → Hall of Buttons: "Walk 5 min. With thirty guests holding hands in the dark: never."  
-- **[D15] Re-interview: Nigel, cloakroom attendant** (reinterview, Witness Statements)  
-  _Nigel is guarding three hundred coats. He'll take one question._  
-  - Which coat is Mr. Finch's? (locks 20s): "The one with the zips. All zips. No coat."  
-  - Was anyone else on the roof? ✔ → E30: "Only the scouts. With their tents. And their... oh."  
-  - Is this my coat? (locks 20s): "No."  
 - **[D18] Re-interview: Colin, about the trolley** (reinterview, Witness Statements) · opens when Forensics Specialist pins E09  
   _Colin counts trolleys to relax._  
   - Who folds the napkins? (locks 20s): "Me. They're swans. They're meant to be swans."  
   - What's good here? (locks 20s): "The door. Sorry. Long night."  
   - Is a trolley missing? ✔ → E34: "Not now. But at ten past nine..."  
 
-## Interrogation Room (Lead interviews 1 of 3 suspects; observer behind the glass sees the tells)
+- **[J6] Interview: Colin, cafe waiter** (witness, Witness Statements) → E21 (Signed statement: Colin, cafe waiter)  
+  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Ask: What's good here? ("The view of other cafes.") / **How big was the table?** ✔ ("Four feet across. Bigger than any of ours.") / Do you like buttons? ("I like zips. Don't tell the museum.")  
+  - Ask: How long have you worked here? ("Since the good spoons.") / Where do lost tables go? ("I've never had to ask before.") / **Did it make any noise?** ✔ ("It hummed. Then it bumped the pie stand.")  
+  - Ask: **Who was pushing the table?** ✔ ("Pushing? Now you say it...") / What soup is it? ("Minestrone. One bowl is missing.") / Do tables often leave? ("Not on their own. Not usually.")  
+
+- **[J7] Interview: Nigel, cloakroom attendant** (witness, Witness Statements) → E30 (Signed statement: Nigel)  
+  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Ask: Is this your first Museum Night? ("And the last.") / Did you have the soup? ("The soup had me.") / **How far away was he?** ✔ ("Across the way. With a lot of coats between.")  
+  - Ask: **Did you see his face?** ✔ ("It was more of a general shape.") / What's your favourite button? ("Lift, going up.") / Did you buy anything? ("A magnet. It's stuck to me.")  
+  - Ask: **Was anyone else on the roof?** ✔ ("Only the scouts. With their tents. And their... oh.") / Which coat is Mr. Finch's? ("The one with the zips. All zips. No coat.") / Is this my coat? ("No.")  
+
+- **[J8] Scene visit: Button Museum** (scene, Scene Photos) → E22 (Close-up: the car park)  
+  - Hall of Buttons The skylight ("Shut. A spider lives on the handle.") / **The rope barrier** ✔ ("Unhooked, and politely put back.") / The donation box ("Eleven buttons and a zip.")  
+  - Museum cafe The cake stand ("Somebody bumped it. Hard.") / The till ("It says 'table 40'. There isn't one.") / **Table 12** ✔ ("No tablecloth. It looks embarrassed.")  
+  - Car park The fountain ("A duck. Off duty.") / The ticket booth ("'Back in 5 minutes.' It's from 2009.") / **The van in bay 9** ✔ ("Something beige. Something round.")  
+
+- **[J9] Which van was waiting?** (identify, Scene Photos) → E41 (ID report: the van)  
+  - A guest got stuck behind it. Cafe bread van ("It's bread. All the way down.") / **Plum Knitwear van** ✔ ("The passenger seat has a sweater on.") / Zipper Museum bus ("You have to unzip it to get in.")  
+
+## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)
 
 Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on another question only bad cop adds 1. Stress 7+ = lawyer, interview over. Stress 4-6 after round 3 = crack.
 
@@ -363,15 +370,15 @@ Vera Plum's World's Largest Cardigan had to have a working button by 10 a.m., an
 **Same Event, Two Views (host only; strung together they flag ?!)**
 
 - **V1: Was Harold still at the museum after 20:00?** E01 (Statement: Harold Finch, Lead Investigator) vs E05 (Gift shop till camera, Intelligence Analyst): **E05 is right**, explained by E23 (Interview: Harold Finch (rattled)). Harold says he left at eight; the till camera shows him buying button souvenirs at 21:12. His interview admits the tea towel.
-- **V2: Where was Harold Finch at 21:12?** E29 (Witness: Nigel, cloakroom attendant, Field Investigator) vs E05 (Gift shop till camera, Intelligence Analyst): **E05 is right**, explained by E30 (Witness follow-up: Nigel). Nigel heard scouts zipping up their tents on the roof; Harold was at the gift shop till.
+- **V2: Where was Harold Finch at 21:12?** E29 (Witness: Nigel, cloakroom attendant, Field Investigator) vs E05 (Gift shop till camera, Intelligence Analyst): **E05 is right**, explained by E30 (Signed statement: Nigel). Nigel heard scouts zipping up their tents on the roof; Harold was at the gift shop till.
 
 **Unreliable witnesses**
 
-- E29 (Witness: Nigel, cloakroom attendant): tell E30 via D15 (overheard). The zips were the scouts' tents.
+- E29 (Witness: Nigel, cloakroom attendant): tell E30 via J7 (overheard). The zips were the scouts' tents.
 
 **Doubtful mark → verification lead**
 
-- E29 (Witness: Nigel, cloakroom attendant) → Field Investigator: Re-interview Nigel (Witness Statements).
+- E29 (Witness: Nigel, cloakroom attendant) → Field Investigator: Call Nigel (Witness Statements).
 - E05 (Gift shop till camera) → Lead Investigator: Ask Harold what's in the bag (Suspect Files).
 - E01 (Statement: Harold Finch) → Intelligence Analyst: Check the gift shop till camera (Camera and Keycard Logs).
 - E02 (Statement: Vera Plum) → Intelligence Analyst: Check the museum door log (Camera and Keycard Logs).
@@ -395,7 +402,7 @@ Vera Plum's World's Largest Cardigan had to have a working button by 10 a.m., an
 - Field Investigator pins E12 (Scene photo: Hall of Buttons) → Intelligence Analyst gets D16 (Getaway route: the three ways out) → E32 · reconstruct, waiting card: "The way out"
 - Lead Investigator pins E02 (Statement: Vera Plum) → Forensics Specialist gets D17 (Lab test: the workshop stool) → E33 · alibi, waiting card: "A second sample to test"
 - Forensics Specialist pins E09 (Cafe trolley from the terrace) → Field Investigator gets D18 (Re-interview: Colin, about the trolley) → E34 · reconstruct, waiting card: "One more witness question"
-- Intelligence Analyst pins E07 (Email: World Record Office to V. Plum) → Lead Investigator gets D19 (Interview: Vera Plum, about the judging) → E35 · motive, waiting card: "One more question for a suspect"
+- Intelligence Analyst pins E07 (Email: World Record Office to V. Plum) → Lead Investigator gets D19 (Quick word: Vera Plum, about the judging) → E35 · motive, waiting card: "One more question for a suspect"
 
 **Every replay is dealt again** (P20-03): locker code, Archive box, CCTV decoys, suspect order and minigame options, plus:
 

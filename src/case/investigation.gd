@@ -19,6 +19,7 @@ const PRINT_SECONDS: float = 3.0
 const FINAL_HOLD_SECONDS: float = 3.0
 const BAG_SECONDS: float = 1.5  # P24-03: a department's own label printer is quicker than the big one
 const MAX_THEORY_CHARS: int = 140
+const CHANCES: Array[String] = ["Had a way in", "Was there", "No alibi"]  # P26-08
 const PAPER_LINES: Array[String] = [
 	"SUPERVISOR: Paper doesn't grow on trees. Well. It does. But not OUR trees.",
 ]
@@ -59,6 +60,8 @@ var _chains: Dictionary = {}  # P24-06: chain id -> chain, straight from the cas
 var _chain_of_dig: Dictionary = {}  # dig_id -> chain
 var _chain_of_item: Dictionary = {}  # evidence_id -> the chain it came out of
 var _bag_busy_until: int = 0
+var _signed: Dictionary = {}  # P26-02: evidence_id -> how sure the witness was when they signed
+var _checks: Dictionary = {}  # P26-04: evidence_id -> what came of asking a teammate whether it's true
 var _compares_host: Dictionary = {}  # P16-02: evidence_id -> {suspect_index: bool}, so a rejoiner keeps their results
 
 
@@ -97,6 +100,8 @@ func host_begin(case_data: Dictionary, roles: Dictionary, on_submit: Callable) -
 	_unlock_due = {}
 	_printed = {}
 	_compares_host = {}
+	_signed = {}
+	_checks = {}
 	_numbers = {}
 	_bag_busy_until = 0
 	_print_busy_until = 0
@@ -171,6 +176,8 @@ func _sanitize(e: Dictionary) -> Dictionary:
 		out["body"] = "Sample bagged and labelled. Send it to the lab to get a result."
 	else:
 		out["pin"] = e.get("pin", {})  # P24-03: the packing screen shows the thing itself
+	if out["type"] == EvidenceType.STATEMENT and e["role"] == Roles.FIELD:
+		out["state"] = _state(e, "")  # P26-04
 	return out
 
 
@@ -388,6 +395,145 @@ func request_theory(text: String) -> void:
 		return
 	_enqueue({"title": "THEORY", "text": text, "kind": "theory", "stamp": "", "eid": "", "pby": Net.display_name(peer)})  # theory cards print free
 	Activity.note(self, peer, "theory")
+
+
+## P26-08: two things on the board that can't both be right, picked by the red string between them. The card says what
+## the string says. Nobody is told whether the Lead is right.
+@rpc("any_peer", "call_local", "reliable")
+func request_clash(sid: String) -> void:
+	if _open():
+		host_clash(_sender(), sid)
+
+
+func host_clash(peer: int, sid: String) -> bool:
+	var board := board_node()
+	if not _may_card(peer) or board == null or not board.strings.has(sid) or board.strings[sid]["t"] != "contradicts":
+		return false
+	var ends: Array = []
+	for k: String in ["a", "b"]:
+		var iid: String = board.strings[sid][k]
+		if not board.items.has(iid):
+			return false
+		ends.append(InvestigationBoard.short_of(board.items[iid]["d"]).merged({"iid": iid}))
+	_card(peer, EvidenceType.CLASH, "%s\n\ncan't be true if\n\n%s" % [_line_of(ends[0]), _line_of(ends[1])], {"piece": "clash", "big": "THESE CLASH", "fact": "", "ends": ends})
+	return true
+
+
+static func _line_of(end: Dictionary) -> String:
+	return "%s %s" % [end["no"], end["big"]] if end["no"] != "" else str(end["big"])
+
+
+## P26-08: somebody who could have done it, and why the Lead thinks so.
+@rpc("any_peer", "call_local", "reliable")
+func request_chance(suspect: int, reason: int) -> void:
+	if _open():
+		host_chance(_sender(), suspect, reason)
+
+
+func host_chance(peer: int, suspect: int, reason: int) -> bool:
+	var list: Array = _case["suspects"]
+	if not _may_card(peer) or suspect < 0 or suspect >= list.size() or reason < 0 or reason >= CHANCES.size():
+		return false
+	var s: Dictionary = list[suspect]
+	_card(peer, EvidenceType.CHANCE, "%s.\n%s." % [s["name"], CHANCES[reason]], {"piece": "chance", "big": str(s["name"]).to_upper(), "fact": CHANCES[reason]}, {"mug": s.get("mug", {})})
+	return true
+
+
+## P26-07: the TIMELINE as it hangs right now, on one sheet of the Lead's paper.
+@rpc("any_peer", "call_local", "reliable")
+func request_timeline() -> void:
+	if _open():
+		host_timeline(_sender())
+
+
+func host_timeline(peer: int) -> bool:
+	var board := board_node()
+	if not _may_card(peer) or board == null:
+		return false
+	var row := board.timeline_row()
+	if row.size() < 2:
+		_c_toast.rpc_id(peer, "Pin two things with a time on them in the TIMELINE first.")
+		return false
+	if int(paper[Roles.LEAD]) <= 0:
+		_c_toast.rpc_id(peer, PAPER_LINES[0])
+		return false
+	paper[Roles.LEAD] = int(paper[Roles.LEAD]) - 1
+	_c_paper.rpc(paper)
+	var lines := row.map(func(d: Dictionary) -> String: return "%s  %s" % [d["time"], _line_of(d)])
+	_card(peer, EvidenceType.TIMELINE, "\n".join(lines), {"piece": "strip", "big": "%d THINGS, IN ORDER" % row.size(), "fact": "%s to %s" % [row[0]["time"], row.back()["time"]]})
+	return true
+
+
+func _may_card(peer: int) -> bool:
+	return _active() and Roles.LEAD in _roles.get(peer, []) and _station_ok(Roles.LEAD)
+
+
+func _card(peer: int, type: String, text: String, pin: Dictionary, more: Dictionary = {}) -> void:
+	_enqueue({"title": EvidenceType.NAMES[type], "text": text, "kind": type, "type": type, "stamp": "", "eid": "", "role": Roles.NAMES[Roles.LEAD],
+		"pby": Net.display_name(peer), "pin": pin}.merged(more))
+	Activity.note(self, peer, "theory")
+
+
+## P26-04: Field wants to know whether one line of a statement is true. It goes to Intelligence or Forensics as a slip.
+@rpc("any_peer", "call_local", "reliable")
+func request_check(evidence_id: String, line: int, to_role: String) -> void:
+	if _open():
+		host_check(_sender(), evidence_id, line, to_role)
+
+
+func host_check(peer: int, evidence_id: String, line: int, to_role: String) -> bool:
+	var e: Dictionary = _by_id.get(evidence_id, {})
+	if e.is_empty() or e["role"] != Roles.FIELD or EvidenceType.of(e) != EvidenceType.STATEMENT or not (e["role"] in _roles.get(peer, [])) or not _visible(e):
+		return false
+	var lines := lines_of(e["body"])
+	if line < 0 or line >= lines.size() or not (to_role in [Roles.INTEL, Roles.FORENSIC]) or str(_checks.get(evidence_id, "")) in [EvidenceType.CHECKING] or not _station_ok(e["role"]):
+		return false
+	var leads := _office().get_node("Leads") as Leads
+	if leads.host_check_slip(peer, evidence_id, lines[line], to_role) == "":
+		return false
+	_set_check(evidence_id, EvidenceType.CHECKING)
+	return true
+
+
+## A teammate answered: with a page of theirs, or with nothing.
+func host_checked(evidence_id: String, with: String) -> void:
+	_set_check(evidence_id, EvidenceType.NO_CHECK if with == "" else "%s: #%d" % [EvidenceType.CHECKED, int(_numbers.get(with, 0))])
+
+
+func _set_check(evidence_id: String, state: String) -> void:
+	_checks[evidence_id] = state
+	_push_state(evidence_id)
+
+
+func host_signed(evidence_id: String, sure: String) -> void:
+	_signed[evidence_id] = sure
+
+
+func _push_state(evidence_id: String) -> void:
+	var e: Dictionary = _by_id[evidence_id]
+	for p: int in _holders(e["role"]):
+		_c_state.rpc_id(p, evidence_id, _state(e, ""))
+
+
+func _state(e: Dictionary, who: String) -> String:
+	return EvidenceType.state_of(e.merged({"chain": true}) if _chain_of_item.has(e["id"]) else e, _compares_host.get(e["id"], {}), who, str(_signed.get(e["id"], "")), str(_checks.get(e["id"], "")))
+
+
+## What somebody said, in at most three pieces, each one a thing you could check.
+static func lines_of(body: String) -> PackedStringArray:
+	var all: PackedStringArray = []
+	var join := false  # "Mr." doesn't end a sentence
+	for m: RegExMatch in RegEx.create_from_string("[^.!?\n]+[.!?'\"”]*").search_all(body):
+		var t := m.get_string().strip_edges()
+		if join and not all.is_empty():
+			all[-1] += " " + t
+		elif t.length() > 2:
+			all.append(t)
+		join = ["Mr.", "Mrs.", "Ms.", "Dr.", "No.", "St."].any(func(s: String) -> bool: return t.ends_with(s))
+	var by_size := Array(all)
+	by_size.sort_custom(func(a: String, b: String) -> bool: return a.length() > b.length())
+	var keep := by_size.slice(0, 3)
+	return PackedStringArray(Array(all).filter(func(t: String) -> bool: return t in keep).slice(0, 3))
 
 
 @rpc("any_peer", "call_local", "reliable")
@@ -760,6 +906,7 @@ func host_snapshot(_to_pid: Dictionary) -> Dictionary:
 	return {
 		"paper": paper.duplicate(), "queue": _queue.duplicate(true), "labs": labs_left, "due": due, "digs": dig_copy,
 		"unlocked": _unlocked.keys(), "printed": _printed.keys(), "numbers": _numbers.duplicate(), "compares": _compares_host.duplicate(true), "sheets": sheets,
+		"signed": _signed.duplicate(), "checks": _checks.duplicate(),
 	}
 
 
@@ -783,6 +930,8 @@ func host_restore(s: Dictionary, _to_peer: Dictionary) -> void:
 		_printed[eid] = true
 	_numbers = s.get("numbers", {})
 	_compares_host = s["compares"]
+	_signed = s.get("signed", {})
+	_checks = s.get("checks", {})
 	for n: Node in get_tree().get_nodes_in_group("sheets"):
 		n.queue_free()  # the fresh briefing cards: the snapshot has the ones that were really lying around
 	for sh: Dictionary in s["sheets"]:
@@ -833,7 +982,7 @@ func _sheet_data(e: Dictionary, lab_result: bool) -> Dictionary:
 func _label(e: Dictionary, who: String) -> Dictionary:
 	var ch: Dictionary = _chain_of_item.get(e["id"], {})
 	var from: Array = [e["role"]] if ch.is_empty() else [ch["from"]["role"], e["role"]]
-	return {"from": from, "by": "", "state": EvidenceType.state_of(e if ch.is_empty() else e.merged({"chain": true}), _compares_host.get(e["id"], {}), who)}
+	return {"from": from, "by": "", "state": _state(e, who)}
 
 
 ## The suspect somebody has already matched this print to ("" if nobody has).
@@ -974,6 +1123,15 @@ func _c_unlock(e: Dictionary) -> void:
 	evidence.append(e)
 	_director().toast.emit("NEW EVIDENCE: %s" % e["title"])
 	evidence_changed.emit()
+
+
+## P26-04: what has been done about something this player already has.
+@rpc("authority", "call_local", "reliable")
+func _c_state(evidence_id: String, state: String) -> void:
+	for x: Dictionary in evidence:
+		if x["id"] == evidence_id:
+			x["state"] = state
+	lab_changed.emit(evidence_id)
 
 
 @rpc("authority", "call_local", "reliable")

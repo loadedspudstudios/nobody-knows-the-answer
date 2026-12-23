@@ -71,13 +71,17 @@ static func _herring(c: Dictionary, h: Dictionary) -> void:
 			e.merge(h["witness"], true)
 		elif e["id"] == w["tell"]:
 			e.merge(h["tell"], true)
-	for g: Dictionary in c["digs"]:
-		if g["id"] == w["dig"]:
-			g.merge(h["dig"], true)
-			for o: Dictionary in g["options"]:
+	for j: Dictionary in c["jobs"]:  # P26: they are one of the Field department's interviews
+		if j["id"] == w["job"]:
+			var iv: Dictionary = h["interview"]
+			var ask: Dictionary = (j["steps"] as Array).back()
+			j["title"] = iv["title"]
+			j["steps"][0]["prompt"] = iv["prompt"]
+			ask["options"] = []
+			for o: Dictionary in iv["options"]:
 				if o.get("tells", false):
-					o.erase("tells")
-					o["unlocks"] = w["tell"]
+					ask["answer"] = (ask["options"] as Array).size()
+				(ask["options"] as Array).append({"label": o["label"], "reply": o["reply"]})
 	for v: Dictionary in c["two_views"]:
 		if v["explains"] == w["tell"]:
 			v.merge(h["view"], true)

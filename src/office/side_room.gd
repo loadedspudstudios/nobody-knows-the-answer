@@ -354,7 +354,7 @@ func _build_feature() -> void:
 # --- Phase 10: Interrogation Room B ---------------------------------------------------
 
 ## Table centre, in the room's frame. The interview runs along X: the suspect faces the one-way window's wall,
-## the Lead sits with their back to it. Offset toward the window (local +Z) so the glass sees both faces.
+## Field sits with their back to it. Offset toward the window (local +Z) so the glass sees both faces.
 const IV_TABLE: Vector3 = Vector3(3.6, 0, 0.7)
 var on_air_label: Label3D
 var _on_air_light: OmniLight3D
@@ -377,7 +377,7 @@ func _build_interrogation() -> void:
 	table.add_child(col)
 	table.add_child(Toon.model("PROP_MetalTable"))
 	dressing.add_child(table)
-	# On the table (table frame: long axis X, the Lead's side is +Z after the yaw... kept simple in room space).
+	# On the table (table frame: long axis X, Field's side is +Z after the yaw... kept simple in room space).
 	_on_table("PROP_TapeRecorder", Vector3(-0.15, 0, -0.35), 0.4)
 	_on_table("PROP_Handcuffs", Vector3(0.1, 0, 0.35), -0.3)
 	_on_table("PROP_CaseFolder", Vector3(-0.2, 0, 0.1), PI / 2 + 0.15)
@@ -389,7 +389,7 @@ func _build_interrogation() -> void:
 		photo.add_child(pic)
 		photo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		dressing.add_child(photo)
-	# Chairs: the suspect's on the far side facing -X (toward the mirror wall), the Lead's facing +X.
+	# Chairs: the suspect's on the far side facing -X (toward the mirror wall), Field's facing +X.
 	var suspect_chair := _static_prop("PROP_PaddedChair", t + Vector3(0.75, 0, 0), -PI / 2, Vector3(0.5, 0.9, 0.5))
 	_static_prop("PROP_PaddedChair", t + Vector3(-0.78, 0, 0), PI / 2, Vector3(0.5, 0.9, 0.5))
 	stand_in = SuspectStandIn.new()

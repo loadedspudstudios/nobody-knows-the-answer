@@ -83,7 +83,7 @@ static func build_page(d: Dictionary) -> Control:
 		kind = "print"  # a print always looks like one, also when it came back from the lab
 	var pictured := EvidenceView.has_model(str(d.get("model", ""))) or PageLook.has_picture(type, kind)
 	var words := str(d.get("text", ""))
-	var hand := kind == "theory"
+	var hand := kind in ["theory", EvidenceType.CLASH, EvidenceType.CHANCE] or type == EvidenceType.TIMELINE and kind == type
 	var font := Fonts.hand() if hand else Fonts.typed()
 	var room := px.y - (edge.y + 66.0) - (109.0 if d.has("label") else 70.0)
 	room -= Fonts.bold().get_multiline_string_size(str(d.get("title", "")), HORIZONTAL_ALIGNMENT_LEFT, width, 31).y + 7.0
@@ -113,6 +113,7 @@ static func build_page(d: Dictionary) -> Control:
 		elif type == EvidenceType.PHOTO:  # the whole width: this page IS the photo
 			var scene := Scene.new()
 			scene.pic = pic
+			scene.ring = (d.get("pin", {}) as Dictionary).get("ring", false)
 			scene.size = Vector2(slot.custom_minimum_size.x, tall - 4.0)
 			slot.add_child(scene)
 		else:
@@ -123,7 +124,7 @@ static func build_page(d: Dictionary) -> Control:
 	if kind == "selfie":
 		box.add_child(_selfie(d))
 	room = 235.0 - 40.0 if wide else room - (tall + 7.0 if pictured else 0.0)
-	var body := PaperKit.write(words, fit(words, font, width, room, 28 if hand else 20), box, not hand)
+	var body := PaperKit.write(words, fit(words, font, width, room, (28 if kind == "theory" else 40) if hand else 20), box, not hand)
 	body.name = "Body"
 	body.custom_minimum_size = Vector2(width, 0)
 	if wide and kind != "theory":
@@ -183,6 +184,7 @@ static func _selfie(d: Dictionary) -> Control:
 class Scene:
 	extends Control
 	var pic: Texture2D
+	var ring: bool = false  # P26-05
 
 	func _draw() -> void:
 		draw_style_box(RetroScreen.box(Color(0.99, 0.975, 0.94), Look.INK, 3, 4), Rect2(Vector2.ZERO, size))
@@ -192,6 +194,8 @@ class Scene:
 		if pic:
 			var s := pic.get_size() * minf(r.size.x / pic.get_width(), r.size.y / pic.get_height()) * 0.96
 			draw_texture_rect(pic, Rect2(r.get_center() - s / 2, s), false)
+		if ring:
+			BoardPiece.red_ring(self, r.get_center(), Vector2(r.size.y * 0.62, r.size.y * 0.45), 6.0)
 
 
 ## P24-02: a frame off a security tape: grey, lined, and with the time burned into it.

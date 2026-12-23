@@ -628,15 +628,32 @@ Every department's evidence goes through one chain: receive, discover, capture, 
 | ID | Task | Owner | Size |
 |---|---|---|---|
 | P26-01 ✅ | **[J]** Q22: move the Interrogation Room from the Lead to the Field Investigator, with the Lead behind the glass. **Josh, 2026-12-21: yes (A)** | J | S |
-| P26-02 | Witness interviews: witness stand-ins (art list B29) in the Interrogation Room or by phone at the Field desk. Approach (Friendly / Professional / Aggressive), then 3 rounds of 1 of 3 questions; answers depend on the approach. Prints a signed statement with confidence and verification status | C | L |
-| P26-03 | Suspect interviews move to Field (per Q22); the Lead takes the observer side of the glass, gets the tells and taps the glass. Still one suspect interview per case | C | M |
-| P26-04 | Needs verification: Field marks a statement line, which becomes a lead for Intelligence or Forensics | C | S |
-| P26-05 | Location inspection: point-and-click scene views (3 views, 3 hotspots each) produce a location report and an annotated photo. Extends P3B-11 | C | M |
-| P26-06 | Witness and vehicle identification: compare a description against 3 profiles; prints an identification report | C | S |
-| P26-07 | Lead timeline: drag timestamped items into the TIMELINE section in order; the Lead can print a timeline sheet snapshot | C | S |
-| P26-08 | Lead card types (3): Theory, Contradiction (red X, placed across two strung items, prints a contradiction report), Opportunity (who had access). Relationships stay strings | C | M |
-| P26-09 | Content for cases 001 to 006 (witness scripts, scenes, IDs), validator, autotest | C | M |
+| P26-02 ✅ | Witness interviews: witness stand-ins (art list B29) in the Interrogation Room or by phone at the Field desk. Approach (Friendly / Professional / Aggressive), then 3 rounds of 1 of 3 questions; answers depend on the approach. Prints a signed statement with confidence and verification status | C | L |
+| P26-03 ✅ | Suspect interviews move to Field (per Q22); the Lead takes the observer side of the glass, gets the tells and taps the glass. Still one suspect interview per case | C | M |
+| P26-04 ✅ | Needs verification: Field marks a statement line, which becomes a lead for Intelligence or Forensics | C | S |
+| P26-05 ✅ | Location inspection: point-and-click scene views (3 views, 3 hotspots each) produce a location report and an annotated photo. Extends P3B-11 | C | M |
+| P26-06 ✅ | Witness and vehicle identification: compare a description against 3 profiles; prints an identification report | C | S |
+| P26-07 ✅ | Lead timeline: drag timestamped items into the TIMELINE section in order; the Lead can print a timeline sheet snapshot | C | S |
+| P26-08 ✅ | Lead card types (3): Theory, Contradiction (red X, placed across two strung items, prints a contradiction report), Opportunity (who had access). Relationships stay strings | C | M |
+| P26-09 ✅ | Content for cases 001 to 006 (witness scripts, scenes, IDs), validator, autotest | C | M |
 | P26-10 | Playtest: does Field feel like a detective and the Lead like a strategist? | J | S |
+
+**How it was built (P26-02 to P26-09):**
+
+- **Four more jobs for Field** (J6 to J9, on the `Casework` engine from Phase 25), in all ten cases: two witness calls, one scene visit, one identification. They replace the old re-interview and photo enhance minigames (D12, D13, D15).
+- **Witness calls** (J6, J7) happen by phone at the Field desk, so there are no witness stand-ins in the Interrogation Room. Pick an approach, then ask 1 of 3 questions, three times. The last question has to be the right one; the others decide how sure the witness is when they sign:
+  - Friendly: always signs if the last question is right, but only ever HALF SURE.
+  - Professional: all three right is SURE, the last and one other is HALF SURE.
+  - Aggressive: only two questions, both have to be right, and then they're SURE.
+  - Otherwise they won't sign, and you ring again after 10 seconds. Nobody loses a statement for good.
+- **Suspect interviews** (P26-03): the Interrogation Room belongs to Field, on Field's paper. The Lead is told when somebody is in the chair and has a stool at the glass. With 2 or 3 players the Lead and Field are the same person, so somebody else watches.
+- **Is it true?** (P26-04): every statement says NOT CHECKED. Field picks one line and asks Intelligence or Forensics. Whatever they send back shows on the statement (`CHECKED: #4`, or nothing found). It never says whether the line is true.
+- **Scene visit** (J8, `SceneView`): three places, three things to look at in each. The report names what was found in the first two places; the photo of the third has a red ring round it, on the page and on the board. Nine warm pictures drawn in code, the same nine places the cameras know.
+- **Identification** (J9): three things somebody said, three profiles, one that fits all three. Prints an ID REPORT with three ticks.
+- **Lead cards** (Theory Cards tab, P26-07 and P26-08): Theory (as before), Contradiction (pick one of the red strings on the board; the card has both things with a red X between them and hangs itself on its string), Opportunity (suspect, then had a way in / was there / no alibi) and the timeline as it hangs right now (1 sheet). Cards repeat what the board already says. They never tell the Lead whether they're right, and carry no stamps or question marks (P29-13).
+- **What the Lead still has of their own:** suspect files, one "Quick word" question by phone per suspect (nobody confesses to it any more) and the warrant. What a suspect says when they crack now goes to Field. In cases 001, 004 and 008 the personnel file from the Archive still goes to the Lead.
+- Models: PROP_WatchStool, PROP_FieldClipboard, PROP_StatementPad ([plans and renders](img/p26_models.jpg)).
+- Pictures: [Field](img/p26_field.jpg), [Lead](img/p26_lead.jpg), [pages and board](img/p26_pages.jpg). To take them: `-- --host --screenshot=/tmp/x --p26_shots` (`CASE=case_05 --unlock_all` for another case, `PART=jobs` or `PART=cards` for half of them). Checks: `src/dev/p26_test.gd` inside the autotest.
 
 ### Phase 27: The board where the truth lives
 

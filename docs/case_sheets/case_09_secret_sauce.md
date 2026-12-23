@@ -39,12 +39,6 @@ Auntie Mo's Mystery Sauce has been a secret for forty years. This morning at the
 - **[E03] Statement: Jasper Quill**  
   I love Auntie Mo like an aunt. I went home at eight on Friday and I never came back. I don't have a computer. I barely have a spoon. What would I even do with my own truck? Paint it red, probably.
   *Leads once packed: ask the Intelligence Analyst about Jasper Quill*
-- **[E15] Interview: Jasper Quill (cracked)** · *hidden until unlocked by D1#1, interview S3*  
-  It WAS a lunch menu! It just had a bit extra! They said I could pick the colour of the truck. Do you know how long I've peeled onions? I cry at WEDDINGS now and people think I'm nice.
-- **[E24] Interview: Bruno Falk (rattled)** · *hidden until unlocked by interview S1*  
-  Fine! I was Brenda! I ate six portions behind a hedge until half past ten. It's VERY good sauce. I'd never sell it to BigBun. A lad fell into my hedge, singing. He smelled of onions.
-- **[E25] Interview: Tilly Rooke (rattled)** · *hidden until unlocked by interview S2*  
-  I kept my copy. I corrected it. Auntie Mo types every copy by hand, and every copy is wrong in its own way. I sent mine back with a mark out of ten. Three.
 - **[E36] Interview: Jasper Quill, about two initials** · *hidden until unlocked by D19#2*  
   It could be anybody. Jenny Quince. John Quiche. There are loads of us. Them. There are loads of them. Is the truck all right? Has it got a cover on?
 
@@ -52,17 +46,17 @@ Auntie Mo's Mystery Sauce has been a secret for forty years. This morning at the
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D1] Interview: Jasper Quill** (interview, Suspect Files)  
+- **[D1] Quick word: Jasper Quill** (interview, Suspect Files)  
   _Jasper is peeling an onion. There is no onion on the menu today._  
-  - What's on pitch 9? ✔ → E15: "Grass. Mostly grass. And my entire future."  
+  - What's on pitch 9?: "Grass. Mostly grass. Very quiet grass."  
   - How long have you worked for Mo? (locks 20s): "Six years. Eleven thousand onions."  
   - Are those tears real?: "Every one."  
-- **[D2] Interview: Bruno Falk** (interview, Suspect Files)  
+- **[D2] Quick word: Bruno Falk** (interview, Suspect Files)  
   _Bruno has a very small bit of false beard on his chin._  
   - Who is Brenda? (locks 20s): "My... other name. For chips."  
   - Did you leak the recipe?: "I'd marry that sauce. You don't sell your wife to BigBun."  
   - What's in the notebook?: "'Cinnamon?' with nine question marks."  
-- **[D3] Interview: Tilly Rooke** (interview, Suspect Files)  
+- **[D3] Quick word: Tilly Rooke** (interview, Suspect Files)  
   _Tilly has brought her own chair._  
   - What did you do with your copy of the recipe?: "I marked it. In red. Then I sent it back."  
   - Why do trucks fear you? (locks 20s): "I once gave a glass of water two stars."  
@@ -72,7 +66,7 @@ Auntie Mo's Mystery Sauce has been a secret for forty years. This morning at the
   - Pretzel Palace kitchen: "Granted. It's all salt. The judge asks for a pretzel."  
   - Sid's Second-Hand Trucks ✔ → E16 after 30s: "Warrant granted. The sale note reaches Intel in about 30 seconds."  
   - Auntie Mo's spice cupboard: "Denied. Auntie Mo is standing in front of it."  
-- **[D19] Interview: Jasper Quill, about two initials** (interview, Suspect Files) · opens when Intelligence Analyst pins E08  
+- **[D19] Quick word: Jasper Quill, about two initials** (interview, Suspect Files) · opens when Intelligence Analyst pins E08  
   _Jasper is reading a brochure behind a bigger brochure._  
   - What are you humming? (locks 20s): "Nothing. It's a truck song. It's a song about trucks."  
   - Who is J.Q.? ✔ → E36: "J.Q.? Could be anybody..."  
@@ -241,12 +235,18 @@ Auntie Mo's Mystery Sauce has been a secret for forty years. This morning at the
 
 - **[E12] Witness: Sandra, night baker** · 22:15  
   I bake next door. The kitchen office light was on at quarter past ten and somebody was typing. Tap. Tap. Tap. One finger at a time. Then a little cheer.
-  *Leads once packed: ask Sandra one more thing (D12)*
-- **[E22] Witness follow-up: Sandra, night baker** · 22:31 · *hidden until unlocked by D12#2*  
+  *Leads once packed: ask Sandra one more thing (J6)*
+- **[E15] Interview: Jasper Quill (cracked)** · *hidden until unlocked by interview S3*  
+  It WAS a lunch menu! It just had a bit extra! They said I could pick the colour of the truck. Do you know how long I've peeled onions? I cry at WEDDINGS now and people think I'm nice.
+- **[E22] Signed statement: Sandra, night baker** · 22:31 · *hidden until unlocked by J6*  
   He came out singing. 'My own truck, my own truck.' Spiky hair, sticking up in the moonlight. I waved a baguette at him and he jumped into a hedge.
+- **[E24] Interview: Bruno Falk (rattled)** · *hidden until unlocked by interview S1*  
+  Fine! I was Brenda! I ate six portions behind a hedge until half past ten. It's VERY good sauce. I'd never sell it to BigBun. A lad fell into my hedge, singing. He smelled of onions.
+- **[E25] Interview: Tilly Rooke (rattled)** · *hidden until unlocked by interview S2*  
+  I kept my copy. I corrected it. Auntie Mo types every copy by hand, and every copy is wrong in its own way. I sent mine back with a mark out of ten. Three.
 - **[E30] Witness: Dale, rally parking** · 22:20  
   That critic was creeping round the back of the kitchen at twenty past ten. Black outfit, enormous hat, stood dead still when my torch hit her. Guilty as anything.
-- **[E31] Witness follow-up: Dale** · *hidden until unlocked by D15#3*  
+- **[E31] Signed statement: Dale** · *hidden until unlocked by J7*  
   I went back to look. She's still there. She's a parasol. Folded up, black cover. In fairness she's chained to a table, so I'd say she's a guilty sort of parasol.
 - **[E32] Sealed statement: Mrs. Falk** · 21:30 · *hidden until unlocked by visitor at the front desk*  
   Bruno told me he was asleep. I followed him. He sat in a hedge from half past nine until twenty-five to eleven, eating chips with his eyes shut. I've never seen him so happy. Not at the wedding.
@@ -257,9 +257,11 @@ Auntie Mo's Mystery Sauce has been a secret for forty years. This morning at the
 
 - **[E13] Scene photo: the BigBun truck**  
   A recipe card is taped up inside BigBun's hatch. Line three reads 'a pinch of smoked papirka'. There is a leek printed in the corner. The chef is hiding behind a bun.
-  *Leads once packed: look closer at the photos (D13)*
-- **[E23] Enhanced: the office window** · 22:13 · *hidden until unlocked by D13#3*  
-  ENHANCED. Through the office window: a computer screen with a big green leek on it, a wall clock at 22:13, and a burnt sleeve reaching for the keyboard.
+  *Leads once packed: go and look round the scene (J8)*
+- **[E23] Close-up: the office window** · 22:13 · *hidden until unlocked by J8*  
+  Through the office window: a computer screen with a big green leek on it, a wall clock at 22:13, and a burnt sleeve reaching for the keyboard.
+- **[E42] ID report: the singer** · *hidden until unlocked by J9*  
+  Spiky hair, burnt sleeves, and a song about a truck. Two other people were near the kitchen that night. Only one had something to sing about: Jasper Quill, the prep cook.
 
 **Location Map**
 
@@ -269,33 +271,38 @@ Auntie Mo's Mystery Sauce has been a secret for forty years. This morning at the
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D12] Re-interview: Sandra, night baker** (reinterview, Witness Statements)  
-  _Sandra is holding a tray of rolls and a grudge._  
-  - Can I have a roll? (locks 20s): "No."  
-  - Did you see who came out? ✔ → E22: "See him? I HEARD him first..."  
-  - What time do you start?: "Before you go to bed. Think about that."  
-- **[D13] Enhance: the rally kitchen at night** (enhance, Scene Photos)  
-  _Pick a region, then shout ENHANCE until it's clear._  
-  - The hedge (locks 10s): "ENHANCE... a man. With chips. Leave him be."  
-  - The bakery: "ENHANCE... ENHANCE... Sandra, looking directly at the camera."  
-  - The office window ✔ → E23: "ENHANCE... ENHANCE... ENHANCE! Is that a leek?"  
 - **[D14] Alibi travel check** (travel, Location Map)  
   _Pick a route. The map shows how long it takes on foot._  
   - Pretzel Palace → rally kitchen: "Walk 25 min. She posted from table 6 every ten minutes."  
   - The hedge → rally kitchen: "Walk 2 min. But he'd have to put the chips down."  
   - Bus stop → rally kitchen: "Walk 4 min. Leaving a coat behind: 3."  
-- **[D15] Re-interview: Dale, rally parking** (reinterview, Witness Statements)  
-  _Dale has a torch, a vest and one minute._  
-  - Did she say anything? (locks 20s): "Not a word. Cold."  
-  - How big was the hat? (locks 20s): "About six feet. Across."  
-  - Is she still there? ✔ → E31: "Funny you ask..."  
 - **[D18] Re-interview: Sandra, about the bin** (reinterview, Witness Statements) · opens when Forensics Specialist pins E10  
   _Sandra is hitting some dough. It deserved it._  
   - What did you hear after the typing? ✔ → E35: "Tearing. And then talking..."  
   - What's in the oven? (locks 20s): "Bread. It's a bakery."  
   - Do you know any leeks? (locks 20s): "Not socially."  
 
-## Interrogation Room (Lead interviews 1 of 3 suspects; observer behind the glass sees the tells)
+- **[J6] Interview: Sandra, night baker** (witness, Witness Statements) → E22 (Signed statement: Sandra, night baker)  
+  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Ask: **How well do you hear next door?** ✔ ("Every word. It's a thin wall.") / What are you baking? ("Regret. And rolls.") / Do you ever sleep? ("I've read about it.")  
+  - Ask: Do you like the sauce? ("It's better than some people.") / **How did the typing sound?** ✔ ("Two fingers. Then a cheer. Then nothing.") / Who's your favourite? ("The oven.")  
+  - Ask: Can I have a roll? ("No.") / What time do you start? ("Before you go to bed. Think about that.") / **Did you see who came out?** ✔ ("See him? I HEARD him first...")  
+
+- **[J7] Interview: Dale, rally parking** (witness, Witness Statements) → E31 (Signed statement: Dale)  
+  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Ask: Is it always this busy? ("It's a field.") / **How close did you get?** ✔ ("Not very. It didn't seem polite.") / What did you eat? ("One of everything. Slowly.")  
+  - Ask: How many stars for the rally? ("Two. The moon was good.") / Do you like sauce? ("I like to know where it's been.") / **Did she say hello back?** ✔ ("Never said a word. Typical critic.")  
+  - Ask: Did she say anything? ("Not a word. Cold.") / How big was the hat? ("About six feet. Across.") / **Is she still there?** ✔ ("Funny you ask...")  
+
+- **[J8] Scene visit: the food truck rally** (scene, Scene Photos) → E23 (Close-up: the office window)  
+  - Kitchen office **The keyboard** ✔ ("Orange fingerprints. Two fingers' worth.") / The wall planner ("Friday says 'NOTHING'. Underlined.") / The apron hook ("One apron short. One burnt sleeve left.")  
+  - Rally path The hedge ("Two dents. A big one and a thin one.") / **The office bin** ✔ ("Strips of paper. One has a leek on it.") / A parasol ("Chained up. It looks guilty.")  
+  - Rally kitchen, night The other hedge ("A man. With chips. Leave him be.") / The bakery ("Sandra, looking right at the camera.") / **The office window** ✔ ("Is that a leek?")  
+
+- **[J9] Who jumped in the hedge?** (identify, Scene Photos) → E42 (ID report: the singer)  
+  - Sandra waved a baguette at him. Bruno, rival ("He was already in the hedge.") / **Jasper, prep cook** ✔ ("He still knows all the words.") / Dale, parking ("He only whistles. It's about parking.")  
+
+## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)
 
 Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on another question only bad cop adds 1. Stress 7+ = lawyer, interview over. Stress 4-6 after round 3 = crack.
 
@@ -367,15 +374,15 @@ BigBun promised Jasper Quill his own truck, 'Quill's Grill', for Auntie Mo's rec
 **Same Event, Two Views (host only; strung together they flag ?!)**
 
 - **V1: Was Bruno asleep by nine on Friday?** E01 (Statement: Bruno Falk, Lead Investigator) vs E05 (Auntie Mo's hatch camera, Intelligence Analyst): **E05 is right**, explained by E24 (Interview: Bruno Falk (rattled)). Bruno says he was asleep; the hatch camera shows 'Brenda' buying six portions at 21:20. His interview admits it.
-- **V2: Where was Tilly at 22:20?** E30 (Witness: Dale, rally parking, Field Investigator) vs E07 (Tilly Rooke's live pretzel review, Intelligence Analyst): **E07 is right**, explained by E31 (Witness follow-up: Dale). Dale shone his torch at a folded parasol; Tilly was posting about a pretzel from table 6.
+- **V2: Where was Tilly at 22:20?** E30 (Witness: Dale, rally parking, Field Investigator) vs E07 (Tilly Rooke's live pretzel review, Intelligence Analyst): **E07 is right**, explained by E31 (Signed statement: Dale). Dale shone his torch at a folded parasol; Tilly was posting about a pretzel from table 6.
 
 **Unreliable witnesses**
 
-- E30 (Witness: Dale, rally parking): tell E31 via D15 (mistaken_identity). The 'critic' was a folded parasol.
+- E30 (Witness: Dale, rally parking): tell E31 via J7 (mistaken_identity). The 'critic' was a folded parasol.
 
 **Doubtful mark → verification lead**
 
-- E30 (Witness: Dale, rally parking) → Field Investigator: Re-interview Dale (Witness Statements).
+- E30 (Witness: Dale, rally parking) → Field Investigator: Call Dale (Witness Statements).
 - E07 (Tilly Rooke's live pretzel review) → Intelligence Analyst: Check where the posts came from (Phone and Email Logs).
 - E01 (Statement: Bruno Falk) → Intelligence Analyst: Check the hatch camera for Friday (Camera and Keycard Logs).
 - E05 (Auntie Mo's hatch camera) → Lead Investigator: Ask Bruno who Brenda is (Suspect Files).
@@ -399,7 +406,7 @@ BigBun promised Jasper Quill his own truck, 'Quill's Grill', for Auntie Mo's rec
 - Field Investigator pins E13 (Scene photo: the BigBun truck) → Intelligence Analyst gets D16 (Leak trace: the three recipe copies) → E33 · identify, waiting card: "Three copies of one secret"
 - Lead Investigator pins E03 (Statement: Jasper Quill) → Forensics Specialist gets D17 (Lab test: Jasper's burnt sleeve) → E34 · alibi, waiting card: "A second sample to test"
 - Forensics Specialist pins E10 (Torn menu from the office bin) → Field Investigator gets D18 (Re-interview: Sandra, about the bin) → E35 · reconstruct, waiting card: "One more witness question"
-- Intelligence Analyst pins E08 (BigBun: promises and payments) → Lead Investigator gets D19 (Interview: Jasper Quill, about two initials) → E36 · motive, waiting card: "One more question for a suspect"
+- Intelligence Analyst pins E08 (BigBun: promises and payments) → Lead Investigator gets D19 (Quick word: Jasper Quill, about two initials) → E36 · motive, waiting card: "One more question for a suspect"
 
 **Every replay is dealt again** (P20-03): locker code, Archive box, CCTV decoys, suspect order and minigame options, plus:
 

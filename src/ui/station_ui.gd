@@ -24,21 +24,24 @@ var _dig: Dictionary = {}  # P3B: the minigame open in the viewer
 var _dig_lock_label: Label
 var _job: String = ""  # P25: the lab or records job open in the viewer
 var _dust: Dictionary = {}  # dig_id -> 0..1 dusting progress (lift)
-var _enhance: Dictionary = {}  # dig_id -> {"index": int, "step": int}
+var _check_line: int = -1  # P26-04: the line of a statement picked to be checked (-1 none, -2 not checking)
+var _card: String = "theory"  # P26-08: the kind of card the Lead is making
+var _chance: Array = [-1, -1]  # suspect, reason
 var _inbox_btn: Button  # P14-02/03: leads + request slips
 var _last_item: Dictionary = {}  # the last evidence item viewed (a slip answer prints it)
 var _compose: Dictionary = {}  # P14-03 slip being written: {to, kind, subject, board}
 const ACTION_VERB: Dictionary = {
 	"interview": "Ask", "reinterview": "Ask", "warrant": "Request", "lift": "Use", "hotspot": "Inspect",
-	"labtest": "Run", "crossref": "Compare", "phone": "Dial", "enhance": "Enhance", "travel": "Check",
+	"labtest": "Run", "crossref": "Compare", "phone": "Dial", "travel": "Check",
 	"trail": "Follow", "getaway": "Check", "leak": "Compare", "death_window": "Time",
 }
 
 
-const JOB_ICON: Dictionary = {"exam": "print", "compare": "lab", "finance": "record", "cctv": "photo", "search": "log"}
+const JOB_ICON: Dictionary = {"exam": "print", "compare": "lab", "finance": "record", "cctv": "photo", "search": "log",
+	"witness": "statement", "scene": "photo", "identify": "mugshot"}
 const DIG_ICON: Dictionary = {  # the picture on a task card without a model
 	"interview": "statement", "reinterview": "statement", "warrant": "record", "lift": "print", "hotspot": "photo",
-	"labtest": "lab", "crossref": "match", "phone": "log", "enhance": "photo", "travel": "map",
+	"labtest": "lab", "crossref": "match", "phone": "log", "travel": "map",
 	"trail": "map", "getaway": "log", "leak": "email", "death_window": "lab",
 }
 
@@ -168,6 +171,7 @@ func _show_tool(tool: String, keep_dig: String = "") -> void:
 	_item = {}
 	_dig = {}
 	_search = ""
+	_check_line = -2
 	_zoom = 0
 	for b: Node in _tabs.get_children():
 		(b as Button).button_pressed = b.get_meta("tool") == tool
@@ -188,7 +192,10 @@ func _show_tool(tool: String, keep_dig: String = "") -> void:
 	if tool == "inbox" or tool == "compose":
 		UiKit.label("Leads point at something that can change the board. Request slips are questions from teammates." if tool == "inbox" else "Ask another station a question. Works without a microphone.", 19, UiKit.INK, _list)
 	elif tool == "theory" or tool == "accusation":
-		UiKit.label("Pick one answer in each row, then hold the button. Everyone sees FINAL ANSWER? while you hold." if tool == "accusation" else "Write a theory. Theory cards print free.", 19, UiKit.INK, _list)
+		if tool == "accusation":
+			UiKit.label("Pick one answer in each row, then hold the button. Everyone sees FINAL ANSWER? while you hold.", 19, UiKit.INK, _list)
+		else:
+			_card_list()
 	else:
 		var items := _items(tool)
 		if items.is_empty():
@@ -200,6 +207,7 @@ func _show_tool(tool: String, keep_dig: String = "") -> void:
 				_item = e
 				_dig = {}
 				_job = ""
+				_check_line = -2
 				_refresh_viewer())
 		if not items.is_empty():
 			_item = items[0]
@@ -285,7 +293,7 @@ func _view_job() -> void:
 
 
 func _card_note(e: Dictionary) -> String:
-	var note := str(e["kind"]).capitalize()
+	var note := (str(e["state"]).left(1) + str(e["state"]).substr(1).to_lower()) if e.has("state") else str(e["kind"]).capitalize()
 	if e.has("timestamp"):
 		note += "  ·  %s" % e["timestamp"]
 	var board := get_tree().get_first_node_in_group("board") as InvestigationBoard
@@ -338,8 +346,13 @@ func _refresh_viewer() -> void:
 			_item = e
 	_last_item = _item
 	UiKit.label(str(_item["title"]), 28, UiKit.INK, _viewer)
+	var under: PackedStringArray = []
+	if _item.has("state"):
+		under.append(str(_item["state"]))
 	if _item.has("timestamp"):
-		UiKit.label("Time: %s" % _item["timestamp"], 19, Color(0.6, 0.2, 0.2), _viewer)
+		under.append("Time: %s" % _item["timestamp"])
+	if not under.is_empty():
+		UiKit.label("   ".join(under), 21, Color(0.6, 0.2, 0.2), _viewer)
 	var logs := _tool in ["comms_logs", "money_records", "access_logs"]
 	var into: Control = _viewer
 	var wide := 762.0
@@ -356,6 +369,9 @@ func _refresh_viewer() -> void:
 		into.add_child(pic)
 		PaperKit.photo(pic, Vector2(6, 8), Vector2(172, 160), -2.0, null, str(_item["kind"]))
 		wide = 560.0
+	if _check_line > -2 and _item.has("state"):
+		_view_check(into, wide)
+		return
 	var text := RichTextLabel.new()
 	text.bbcode_enabled = true
 	text.fit_content = true
@@ -375,6 +391,11 @@ func _refresh_viewer() -> void:
 	var printable: bool = _item["kind"] != "lab" or _inv().labs.get(_item["id"], {}).get("state", "") == "done"
 	var b := _btn("Pack it (1 sheet)", func() -> void: _pack_ui().open(_item), row, true)  # P24-03
 	b.disabled = not printable or int(_inv().paper.get(role, 0)) <= 0
+	if _item.has("state"):  # P26-04
+		var ask := _btn("Is it true?", func() -> void:
+			_check_line = -1
+			_refresh_viewer(), row)
+		ask.disabled = str(_item["state"]).ends_with(EvidenceType.CHECKING)
 	# P15-08: is it on the board, who put it there? "Find on board" points at it.
 	var board := get_tree().get_first_node_in_group("board") as InvestigationBoard
 	if board:
@@ -497,8 +518,36 @@ func _process(_delta: float) -> void:
 
 # --- Lead: theory cards + accusation ----------------------------------------------------
 
+const CARDS: Array[Array] = [["theory", "Theory", "write it yourself", "text"], ["clash", "Contradiction", "these can't both be true", "match"],
+	["chance", "Opportunity", "who could have done it?", "mugshot"], ["timeline", "Print the timeline", "1 sheet", "log"]]
+
+
+## P26-08: three kinds of card, and the timeline sheet (P26-07).
+func _card_list() -> void:
+	for c: Array in CARDS:
+		var b := RetroScreen.card(_list, "", c[3], c[1], c[2])
+		b.set_meta("id", c[0])
+		b.pressed.connect(func() -> void:
+			_card = c[0]
+			_refresh_viewer())
+
+
 func _view_theory() -> void:
-	UiKit.label("Theory card", 26, UiKit.INK, _viewer)
+	for b: Node in _list.get_children():
+		if b is Button:
+			(b as Button).button_pressed = b.get_meta("id", "") == _card
+	var board := get_tree().get_first_node_in_group("board") as InvestigationBoard
+	match _card:
+		"clash":
+			_view_clash(board)
+			return
+		"chance":
+			_view_chance()
+			return
+		"timeline":
+			_view_timeline(board)
+			return
+	UiKit.label("Theory card", 28, UiKit.INK, _viewer)
 	var edit := TextEdit.new()
 	edit.custom_minimum_size = Vector2(762, 160)
 	edit.placeholder_text = "e.g. Marty came back at 23:10 with the dolly."
@@ -509,6 +558,137 @@ func _view_theory() -> void:
 		if edit.text.strip_edges() != "":
 			_inv().request_theory.rpc_id(1, edit.text.left(Investigation.MAX_THEORY_CHARS))
 			edit.text = "", _viewer)
+
+
+## P26-08: the red strings on the board, newest first. The card repeats what the string says; it doesn't say who's right.
+func _view_clash(board: InvestigationBoard) -> void:
+	UiKit.label("Which two can't both be true?", 28, UiKit.INK, _viewer)
+	var list := board.clashes() if board else []
+	if list.is_empty():
+		UiKit.label("Run a red string between two things on the board first.", 25, UiKit.INK, _viewer)
+	for c: Dictionary in list:
+		var b := Button.new()
+		b.theme_type_variation = &"CardButton"
+		b.custom_minimum_size = Vector2(762, 104)
+		b.tooltip_text = "Print it (free)"
+		_viewer.add_child(b)
+		var pic := ClashRow.new()
+		pic.ends = [c["a"], c["b"]]
+		pic.size = b.custom_minimum_size
+		pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		b.add_child(pic)
+		b.pressed.connect(func() -> void: _print_card(func() -> void: _inv().request_clash.rpc_id(1, str(c["sid"]))))
+	if not list.is_empty():
+		UiKit.label("Pick one to print it (free). Pinned, it hangs on its string.", 21, UiKit.INK, _viewer)
+
+
+func _view_chance() -> void:
+	UiKit.label("Who could have done it?", 28, UiKit.INK, _viewer)
+	var faces := Control.new()
+	faces.custom_minimum_size = Vector2(762, 236)
+	_viewer.add_child(faces)
+	var names := _inv().suspects
+	for i: int in names.size():
+		var b := PickCard.make(faces, Rect2(i * 257, 0, 246, 236), str(names[i]), func() -> void:
+			_chance[0] = i
+			_refresh_viewer())
+		b.show_face(_mug_of(str(names[i])))
+		b.choose(_chance[0] == i)
+	var row := UiKit.hbox(_viewer, 11)
+	for i: int in Investigation.CHANCES.size():
+		var b := _btn(Investigation.CHANCES[i], func() -> void:
+			_chance[1] = i
+			_refresh_viewer(), row)
+		b.toggle_mode = true
+		b.button_pressed = _chance[1] == i
+		b.custom_minimum_size = Vector2(246, 58)
+		b.add_theme_font_size_override("font_size", 24)
+	var ready: bool = _chance[0] >= 0 and _chance[1] >= 0
+	var out := _btn("Print it (free)", func() -> void:
+		var pick := _chance
+		_chance = [-1, -1]
+		_print_card(func() -> void: _inv().request_chance.rpc_id(1, pick[0], pick[1]))
+		_refresh_viewer(), _viewer, true)
+	out.custom_minimum_size = Vector2(246, 50)
+	out.disabled = not ready
+
+
+## The booking photo everybody was given, off the board or the floor.
+func _mug_of(who: String) -> Dictionary:
+	var board := get_tree().get_first_node_in_group("board") as InvestigationBoard
+	var seen: Array = board.items.values().map(func(it: Dictionary) -> Dictionary: return it["d"]) if board else []
+	for s: Node in get_tree().get_nodes_in_group("sheets"):
+		seen.append((s as Sheet).data)
+	for d: Dictionary in seen:
+		if str(d.get("kind", "")) == "mugshot" and str(d.get("title", "")).ends_with(who):
+			return d.get("mug", {})
+	return BoardPiece.random_face(who)
+
+
+func _view_timeline(board: InvestigationBoard) -> void:
+	UiKit.label("The night so far", 28, UiKit.INK, _viewer)
+	var row := board.timeline_row() if board else []
+	if row.size() < 2:
+		UiKit.label("Pin two things with a time on them in the TIMELINE first.", 25, UiKit.INK, _viewer)
+		return
+	var out := RetroScreen.terminal(_viewer)
+	for d: Dictionary in row.slice(-9):
+		RetroScreen.print_line(out, "%s  %s" % [d["time"], Investigation._line_of(d)], 27)
+	var b := _btn("Print it (1 sheet)", func() -> void: _print_card(func() -> void: _inv().request_timeline.rpc_id(1)), _viewer, true)
+	b.custom_minimum_size = Vector2(246, 50)
+	b.disabled = int(_inv().paper.get(role, 0)) <= 0
+
+
+func _print_card(send: Callable) -> void:
+	send.call()
+	Sfx.play_ui(get_tree(), "click")
+
+
+## Two things and the red cross between them.
+class ClashRow:
+	extends BoardPiece
+
+	func _draw() -> void:
+		for i: int in 2:
+			var r := Rect2(12 + i * (size.x / 2 + 26), 12, size.x / 2 - 50, size.y - 24)
+			clash_end(r, ends[i], 34)
+		clash_cross(size / 2, 24)
+
+
+# --- Field: is it true? (P26-04) --------------------------------------------------------
+
+func _view_check(into: Control, wide: float) -> void:
+	var col := UiKit.vbox(into, 8)
+	UiKit.label("Which part?", 25, UiKit.INK, col)
+	var lines := Investigation.lines_of(str(_item["body"]))
+	for i: int in lines.size():
+		var b := Button.new()
+		b.theme_type_variation = &"CardButton"
+		b.toggle_mode = true
+		b.button_pressed = _check_line == i
+		b.text = lines[i]
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		b.custom_minimum_size = Vector2(wide, 62)
+		b.add_theme_font_size_override("font_size", 21)
+		b.pressed.connect(func() -> void:
+			_check_line = i
+			_refresh_viewer())
+		col.add_child(b)
+	UiKit.label("Who can check it?", 25, UiKit.INK, _viewer)
+	var row := UiKit.hbox(_viewer, 10)
+	var eid := str(_item["id"])
+	var line := _check_line
+	for r: String in [Roles.INTEL, Roles.FORENSIC]:
+		var b := _btn("Ask %s" % ("Intelligence" if r == Roles.INTEL else "Forensics"), func() -> void:
+			_inv().request_check.rpc_id(1, eid, line, r)
+			_check_line = -2
+			_refresh_viewer(), row, true)
+		b.custom_minimum_size = Vector2(230, 52)
+		b.disabled = line < 0 or not r in _leads().slip_targets(multiplayer.get_unique_id())
+	_btn("Never mind", func() -> void:
+		_check_line = -2
+		_refresh_viewer(), row).custom_minimum_size = Vector2(150, 52)
 
 
 func _view_accusation() -> void:
@@ -590,7 +770,7 @@ func _view_dig() -> void:
 	var usable := func(i: int) -> bool:
 		return not done and not locked and (g.get("repeat", false) or not replies.has(i))
 	match str(g["action"]):
-		"hotspot", "enhance":
+		"hotspot":
 			_dig_photo(g, usable)
 		"lift":
 			_dig_lift(g, usable)
@@ -625,8 +805,8 @@ func _dig_buttons(g: Dictionary, usable: Callable) -> void:
 
 
 func _dig_photo(g: Dictionary, usable: Callable) -> void:
-	## Hotspot: click one of three marked spots. Enhance: pick a region, then press ENHANCE three times.
-	if g["action"] == "hotspot" and EvidenceView.has_model(str(g.get("model", ""))):
+	## Click one of three marked spots.
+	if EvidenceView.has_model(str(g.get("model", ""))):
 		var mat := _exam_mat(str(g["model"]))
 		for i: int in (g["options"] as Array).size():
 			var o: Dictionary = g["options"][i]
@@ -638,7 +818,6 @@ func _dig_photo(g: Dictionary, usable: Callable) -> void:
 			pin.pressed.connect(_pick.bind(i))
 			mat.pin(pin, Vector3(float(at[0]), float(at[1]), float(at[2])))
 		return
-	var enh: Dictionary = _enhance.get(g["id"], {})
 	var photo := ColorRect.new()
 	photo.color = Color(0.72, 0.77, 0.82)
 	photo.custom_minimum_size = Vector2(762, 270)
@@ -652,36 +831,14 @@ func _dig_photo(g: Dictionary, usable: Callable) -> void:
 		var o: Dictionary = g["options"][i]
 		var pos: Array = o.get("pos", [0.5, 0.5])
 		var b := Button.new()
-		var chosen: bool = enh.get("index", -1) == i
-		b.text = ("◎ " if g["action"] == "hotspot" else "▢ ") + str(o["label"])
-		if chosen:
-			b.text = "▣ %s  (x%d)" % [o["label"], int(pow(2, int(enh.get("step", 0))))]
+		b.text = "◎ " + str(o["label"])
 		b.disabled = not usable.call(i)
 		b.position = Vector2(float(pos[0]) * 762.0 - 95.0, float(pos[1]) * 270.0 - 18.0)
 		b.size = Vector2(190, 36)
 		b.clip_text = true
 		b.tooltip_text = str(o["label"])
-		b.pressed.connect(func() -> void:
-			if g["action"] == "hotspot":
-				_pick(i)
-			else:
-				_enhance[g["id"]] = {"index": i, "step": 0}
-				_refresh_viewer())
+		b.pressed.connect(_pick.bind(i))
 		photo.add_child(b)
-	if g["action"] == "enhance" and enh.has("index"):
-		var step: int = enh.get("step", 0)
-		var eb := _btn("ENHANCE! (%d/3)" % (step + 1), func() -> void:
-			var nstep := step + 1
-			if nstep >= 3:
-				_enhance.erase(g["id"])
-				_pick(int(enh["index"]))
-			else:
-				_enhance[g["id"]] = {"index": enh["index"], "step": nstep}
-				_refresh_viewer(), _viewer)
-		eb.custom_minimum_size = Vector2(260, 48)
-		eb.disabled = not usable.call(int(enh["index"]))
-	elif g["action"] == "enhance":
-		UiKit.label("Pick a region on the photo first.", 19, Color(0.3, 0.3, 0.35), _viewer)
 
 
 func _dig_lift(g: Dictionary, usable: Callable) -> void:
@@ -743,7 +900,7 @@ func _view_inbox() -> void:
 		_viewer.add_child(card)
 		var v := UiKit.vbox(card, 6)
 		UiKit.label("To the %s, from %s (%s)" % [Roles.NAMES[s["to_role"]], s["from"], s["from_role"]], 18, Color(0.4, 0.4, 0.45), v)
-		UiKit.label("%s  Subject: %s" % [Leads.KINDS[int(s["kind"])], s["subject"]], 19, UiKit.INK, v).custom_minimum_size = Vector2(722, 0)
+		UiKit.label("%s  %s" % [Leads.kind_text(int(s["kind"])), s["subject"]], 19, UiKit.INK, v).custom_minimum_size = Vector2(722, 0)
 		var row := UiKit.hbox(v, 8)
 		var sid: String = s["id"]
 		var answer: Dictionary = _last_item if not _last_item.is_empty() and _last_item.get("role", "") == s["to_role"] else {}
@@ -847,7 +1004,7 @@ func _choice(row: HBoxContainer, text: String, on: bool, cb: Callable) -> void:
 	row.add_child(b)
 
 
-## The camera still behind an ENHANCE: a blocky dusk scene with a viewfinder, the same for every case.
+## The picture behind a hotspot exam of something with no model: a blocky dusk scene with a viewfinder, the same for every case.
 class StillFrame:
 	extends Control
 

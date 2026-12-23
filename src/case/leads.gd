@@ -25,8 +25,10 @@ const MAX_LEADS: int = 3
 const LEAD_AFTER_S: float = 60.0
 const MAX_SLIPS: int = 3  # open slips per target role (Rule of Three)
 const KINDS: Array[String] = ["Where was someone?", "Who touched something?", "Why would someone?"]
+const CHECK: int = 3  # P26-04: Field asks whether a line of a statement is true. Not on the slip form: it comes from the statement
 const ASK_TEXT: Array[String] = ["where was %s?", "what did %s touch?", "why would %s do it?"]
 const ROOM_TEXT: Dictionary = {
+	"glass": "Field has a suspect in the chair. Watch through the glass and knock on the right question.",
 	"interrogation": "Interrogation Room B is free. Interview a suspect (one interview per case).",
 	"forensics": "The Forensics Lab sample is still waiting on the bench.",
 	"cctv": "The CCTV tapes haven't been scrubbed yet.",
@@ -163,7 +165,7 @@ func candidates(peer: int) -> Array:
 	for sid: String in _slips:
 		var s: Dictionary = _slips[sid]
 		if s["to_role"] in held:
-			out.append({"key": "slip:" + sid, "kind": "request", "text": "Answer %s's request slip: %s (%s)" % [s["from"], KINDS[int(s["kind"])], s["subject"]], "tool": "", "dig": ""})
+			out.append({"key": "slip:" + sid, "kind": "request", "text": "Answer %s's request slip: %s (%s)" % [s["from"], kind_text(int(s["kind"])), s["subject"]], "tool": "", "dig": ""})
 	# 1b. P24-05: what an item they packed points at.
 	out.append_array(follow_ups(peer))
 	# 2. An item they earned (unlocked) but haven't printed, while they still have paper.
@@ -270,8 +272,10 @@ func _room_tasks(held: Array) -> Array:
 	var o := get_parent()
 	var out: Array = []
 	var iv := o.get_node_or_null("Interrogation") as Interrogation
-	if "interrogation" in rooms and Roles.LEAD in held and iv and iv.suspect_index < 0 and iv.host_result() == "":
+	if "interrogation" in rooms and Roles.FIELD in held and iv and iv.suspect_index < 0 and iv.host_result() == "":
 		out.append("interrogation")
+	if "interrogation" in rooms and Roles.LEAD in held and not Roles.FIELD in held and iv and iv.suspect_index >= 0 and iv.host_result() == "":
+		out.append("glass")  # P26-03
 	var lab := o.get_node_or_null("ForensicsLab") as ForensicsLab
 	if "forensics" in rooms and _case.has("forensics_lab") and Roles.FORENSIC in held and lab and lab.host_step() < 3:
 		out.append("forensics")
@@ -389,8 +393,21 @@ func host_slip(peer: int, to_role: String, kind: int, subject: String) -> String
 	if not _active() or _roles_of(peer).is_empty() or not (to_role in slip_targets(peer)) or kind < 0 or kind >= KINDS.size():
 		return ""
 	var label := _subject_label(subject)
-	if label == "":
+	return "" if label == "" else _send_slip(peer, to_role, kind, label, "")
+
+
+## P26-04: "Is this true?", with the line itself. The answer goes back onto the statement.
+func host_check_slip(peer: int, eid: String, line: String, to_role: String) -> String:
+	if not _active() or not (Roles.FIELD in _roles_of(peer)) or not (to_role in slip_targets(peer)):
 		return ""
+	return _send_slip(peer, to_role, CHECK, "“%s”" % line, eid)
+
+
+static func kind_text(kind: int) -> String:
+	return "Is this true?" if kind == CHECK else KINDS[kind]
+
+
+func _send_slip(peer: int, to_role: String, kind: int, label: String, eid: String) -> String:
 	var open := _slips.values().filter(func(s: Dictionary) -> bool: return s["to_role"] == to_role).size()
 	if open >= MAX_SLIPS:
 		_inv()._c_toast.rpc_id(peer, "The %s already has %d slips waiting. Give them a minute." % [Roles.NAMES[to_role], MAX_SLIPS])
@@ -398,12 +415,12 @@ func host_slip(peer: int, to_role: String, kind: int, subject: String) -> String
 	var mine: Array = _roles_of(peer)
 	var sid := "R%d" % _next
 	_next += 1
-	_slips[sid] = {"id": sid, "from_peer": peer, "from": Net.display_name(peer), "from_role": Roles.NAMES[mine[0]], "to_role": to_role, "kind": kind, "subject": label}
+	_slips[sid] = {"id": sid, "from_peer": peer, "from": Net.display_name(peer), "from_role": Roles.NAMES[mine[0]], "to_role": to_role, "kind": kind, "subject": label, "eid": eid}
 	Activity.note(self, peer, "request")
 	_inv()._c_toast.rpc_id(peer, "Request slip sent to the %s." % Roles.NAMES[to_role])
 	for p: int in _holders(to_role):
 		_send_slips(p)
-		_inv()._c_toast.rpc_id(p, "📨 Request slip from %s: %s (%s)" % [Net.display_name(peer), KINDS[kind], label])
+		_inv()._c_toast.rpc_id(p, "📨 Request slip from %s: %s (%s)" % [Net.display_name(peer), kind_text(kind), label])
 	_c_lamps.rpc(_lamp_counts())
 	return sid
 
@@ -438,6 +455,8 @@ func host_answer(peer: int, slip_id: String, evidence_id: String) -> bool:
 			return false
 		reply = "printed '%s'" % e["title"]
 	_slips.erase(slip_id)
+	if str(s.get("eid", "")) != "":
+		_inv().host_checked(str(s["eid"]), evidence_id)
 	Activity.note(self, peer, "request_answered")
 	Activity.tally(self, peer, "answered")
 	Activity.note(self, int(s["from_peer"]), "request_answered")

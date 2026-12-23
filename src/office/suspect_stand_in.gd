@@ -3,7 +3,7 @@ extends Node3D
 ## P10-02: the suspect in the interview chair. Built from the case's public suspect list (names only):
 ## each name always maps to the same mugshot cosmetics. Sits, fidgets, and bobs when answering.
 ## The fidget is the same on every screen except behind the glass, where stress makes it worse (a tell only
-## the observer's client shows; the Lead's client never learns the stress).
+## the observer's client shows; the interviewer's client never learns the stress).
 
 var _visual: Node3D
 var _anim: AnimationPlayer

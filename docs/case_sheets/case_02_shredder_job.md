@@ -39,12 +39,6 @@ Papyrus & Sons Paper Co. is $48,000 short ahead of Friday's audit. Last night so
 - **[E03] Statement: Doug Pruitt**  
   I left at 17:00 sharp, like always. I don't even know how the payroll software works. Home address: 14 Elm Street.
   *Leads once packed: ask the Intelligence Analyst about Doug Pruitt*
-- **[E15] Interview: Doug Pruitt (cracked)** · *hidden until unlocked by D1#2, interview S3*  
-  Fine. I came back at 19:12. To shred. Recreationally. It's relaxing. Who is Gus? Gus is my dog. I mean Gus is an employee. A very good employee. Who is a dog.
-- **[E24] Interview: Linda Crane (rattled)** · *hidden until unlocked by interview S1*  
-  I kept a photocopy of the payroll page before it went missing. Gus Tavish's home address is 14 Elm Street. I didn't push it because I wasn't sure whose house that was. Now I think I am.
-- **[E25] Interview: Theo Marsh (rattled)** · *hidden until unlocked by interview S2*  
-  I wasn't making sales calls, I was at the Lucky Dice. I drove back for my phone around 19:20 and the shredder was running in accounting. Doug's car was in the lot. Doug never stays late. Doug barely stays on time.
 - **[E36] Interview: Doug Pruitt, about next week** · *hidden until unlocked by D19#3*  
   I've booked Monday off. And every day after Monday. It's a dental thing. The dentist asked me to bring two hundred buns.
 
@@ -52,17 +46,17 @@ Papyrus & Sons Paper Co. is $48,000 short ahead of Friday's audit. Last night so
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D1] Interview: Doug Pruitt** (interview, Suspect Files)  
+- **[D1] Quick word: Doug Pruitt** (interview, Suspect Files)  
   _Doug is sweating. He says the room is warm. It is not._  
   - Do you have a dog? (locks 20s): "Yes, a beagle named... Rex. Definitely Rex. Not Gus."  
-  - Why does the keycard log say 19:12? ✔ → E15: "Keycards make mistakes. Like people. Like me, right now. Okay."  
+  - Why does the keycard log say 19:12?: "Keycards make mistakes. Like people. Not me, though."  
   - Do you like hot dogs?: "I have no feelings about hot dogs. (He is wearing a hot dog tie.)"  
-- **[D2] Interview: Theo Marsh** (interview, Suspect Files)  
+- **[D2] Quick word: Theo Marsh** (interview, Suspect Files)  
   _Theo slides a business card across the table. It says 'Top Seller'. He printed it himself._  
   - Where were you really at 21:00?: "...The Lucky Clover Casino. From 6 to close. I lost my car keys in a bet. Twice. But I didn't touch payroll."  
   - Who got promoted instead of you? (locks 20s): "Nobody. They just didn't promote me. It's fine. It's FINE."  
   - What's your best sales tip?: "Never let them see you lose your car keys."  
-- **[D3] Interview: Linda Crane** (interview, Suspect Files)  
+- **[D3] Quick word: Linda Crane** (interview, Suspect Files)  
   _Linda has brought a binder labelled 'THINGS I WARNED PEOPLE ABOUT'._  
   - What did Doug say about Gus?: "'I'll look into it.' Then he changed the subject to hot dogs. Twice."  
   - When did you leave? (locks 20s): "17:30. Badge 201. Check the log."  
@@ -72,7 +66,7 @@ Papyrus & Sons Paper Co. is $48,000 short ahead of Friday's audit. Last night so
   - Rollin' Kitchens customer file ✔ → E16 after 30s: "Warrant granted. The file reaches Intel in about 30 seconds."  
   - Theo's casino tab: "Granted. It's $3,400 and a pair of car keys. Not this case, though."  
   - The office coffee fund: "Denied. 'Leave the coffee fund alone.'"  
-- **[D19] Interview: Doug Pruitt, about next week** (interview, Suspect Files) · opens when Intelligence Analyst pins E06  
+- **[D19] Quick word: Doug Pruitt, about next week** (interview, Suspect Files) · opens when Intelligence Analyst pins E06  
   _Doug has a wall calendar. He is standing in front of it._  
   - Is that a mustard stain? (locks 20s): "It's a brooch."  
   - Do you like parades? (locks 20s): "Who told you about the parade? I mean yes."  
@@ -240,14 +234,20 @@ Papyrus & Sons Paper Co. is $48,000 short ahead of Friday's audit. Last night so
 
 - **[E11] Witness: Rosa, cleaning crew** · 19:30  
   The manager's car was in the lot around 7:30. Space 3. It has a bumper sticker that says 'I'd rather be grilling'.
-  *Leads once packed: ask Rosa one more thing (D12)*
+  *Leads once packed: ask Rosa one more thing (J6)*
 - **[E12] Witness: Lucky Clover Casino bartender** · 18:00  
   Theo? He was here from 6 p.m. to close. Lost his car keys in a bet. Then won them back. Then lost them again.
-- **[E22] Witness follow-up: Rosa, cleaning crew** · 19:30 · *hidden until unlocked by D12#1*  
+- **[E15] Interview: Doug Pruitt (cracked)** · *hidden until unlocked by interview S3*  
+  Fine. I came back at 19:12. To shred. Recreationally. It's relaxing. Who is Gus? Gus is my dog. I mean Gus is an employee. A very good employee. Who is a dog.
+- **[E22] Signed statement: Rosa, cleaning crew** · 19:30 · *hidden until unlocked by J6*  
   Mr. Pruitt was in accounting at 7:30, feeding the shredder like it owed him money. He told me to skip his office tonight. He never tells me to skip anything.
+- **[E24] Interview: Linda Crane (rattled)** · *hidden until unlocked by interview S1*  
+  I kept a photocopy of the payroll page before it went missing. Gus Tavish's home address is 14 Elm Street. I didn't push it because I wasn't sure whose house that was. Now I think I am.
+- **[E25] Interview: Theo Marsh (rattled)** · *hidden until unlocked by interview S2*  
+  I wasn't making sales calls, I was at the Lucky Dice. I drove back for my phone around 19:20 and the shredder was running in accounting. Doug's car was in the lot. Doug never stays late. Doug barely stays on time.
 - **[E30] Witness: Mr. Fenwick, guard next door** · 19:10  
   Ms. Crane's car was in your lot at ten past seven, lights on, engine running. Space 1, I'd swear to it. I watch that lot every night.
-- **[E31] Witness follow-up: Mr. Fenwick** · *hidden until unlocked by D15#2*  
+- **[E31] Signed statement: Mr. Fenwick** · *hidden until unlocked by J7*  
   Space 1, counting from the street end. Oh, you count from the door end? Then my space 1 is your space 3. Also I was watching the game on my phone. Overtime. Big overtime.
 - **[E32] Sealed statement: Linda Crane's neighbor** · 17:50 · *hidden until unlocked by visitor at the front desk*  
   Linda's car pulled into her driveway at ten to six and stayed there all night. I know because it was blocking my bins. I left a note on it at eight and another at nine. Both notes were still there in the morning. So was the car.
@@ -258,9 +258,11 @@ Papyrus & Sons Paper Co. is $48,000 short ahead of Friday's audit. Last night so
 
 - **[E14] Scene photo: accounting office**  
   Overflowing shredder, payroll binder rings empty on the floor, a green pen under the desk. Beside the shredder, a printed memo: 'The audit is on Firday.' A sticky note on the monitor: 'Lost and found is in the CCTV locker, code 582. STOP ASKING. - D.'
-  *Leads once packed: look closer at the photo (D13)*
-- **[E23] Enhanced: green pen under the desk** · *hidden until unlocked by D13#2*  
-  ENHANCED. The green pen under the desk has a label-maker sticker: 'D. PRUITT - DO NOT TOUCH - THIS MEANS YOU, THEO'.
+  *Leads once packed: go and look round the scene (J8)*
+- **[E23] Close-up: green pen under the desk** · *hidden until unlocked by J8*  
+  The green pen under the desk has a label-maker sticker: 'D. PRUITT - DO NOT TOUCH - THIS MEANS YOU, THEO'.
+- **[E42] ID report: the car in the lot** · *hidden until unlocked by J9*  
+  Big, brown, a sticker that says 'I'd rather be grilling', and a strong smell of onions. Rosa's description fits one car on the staff list: Doug Pruitt's.
 
 **Location Map**
 
@@ -270,33 +272,38 @@ Papyrus & Sons Paper Co. is $48,000 short ahead of Friday's audit. Last night so
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D12] Re-interview: Rosa, cleaning crew** (reinterview, Witness Statements)  
-  _Rosa is on her break. She'll give you one more question._  
-  - Did you see anyone inside? ✔ → E22: "Yes. Let me tell you..."  
-  - What's the worst office to clean? (locks 20s): "Sales. Theo leaves lottery tickets everywhere."  
-  - Can you clean my desk?: "No."  
-- **[D13] Enhance: accounting office photo** (enhance, Scene Photos)  
-  _Pick a region, then shout ENHANCE until it's clear._  
-  - The shredder (locks 10s): "ENHANCE... ENHANCE... it's full. Very full. Emotionally unavailable."  
-  - Under the desk ✔ → E23: "ENHANCE... ENHANCE... ENHANCE! There's a label on that pen."  
-  - The window: "ENHANCE... a pixelated pigeon. It's judging you."  
 - **[D14] Alibi travel check** (travel, Location Map)  
   _Pick a route. The map shows walking, bike and car times._  
   - Office → 14 Elm Street: "Drive 8 min. Out at 17:00, home by 17:08, back for 19:12 with time to spare."  
   - Office → Lucky Clover Casino: "Drive 20 min. Theo left at 17:45 and the bartender has him by 18:00. It checks out."  
   - Parking space 3 → accounting office: "Walk 1 min."  
-- **[D15] Re-interview: Mr. Fenwick, guard next door** (reinterview, Witness Statements)  
-  _Fenwick has five minutes before his next lap._  
-  - Did you see the driver? (locks 20s): "Nope. Tinted windows. Very mysterious car."  
-  - Which end do you count the spaces from? ✔ → E31: "The street end. Everybody does. Don't they?"  
-  - Do you like Ms. Crane? (locks 20s): "She brings me muffins. Bran. I don't like bran."  
 - **[D18] Re-interview: Rosa, about the bins** (reinterview, Witness Statements) · opens when Forensics Specialist pins E09  
   _Rosa has emptied every bin in this building. Twice._  
   - How's your back? (locks 20s): "Worse. Thank you for asking."  
   - Where did all the shreds go? ✔ → E35: "Hm. Now there's a story..."  
   - Who leaves the most mess? (locks 20s): "Whoever eats at the printer."  
 
-## Interrogation Room (Lead interviews 1 of 3 suspects; observer behind the glass sees the tells)
+- **[J6] Interview: Rosa, cleaning crew** (witness, Witness Statements) → E22 (Signed statement: Rosa, cleaning crew)  
+  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Ask: What do you clean first? ("The coffee machine. Out of pity.") / Do they pay you well? ("They pay me in pens.") / **Which floor were you on?** ✔ ("Second. Right outside accounting.")  
+  - Ask: **Were the lights on?** ✔ ("One. Accounting. And a lot of humming.") / Do you like your boss? ("I like his bins. They're honest.") / What's on your trolley? ("Everything. And a sandwich.")  
+  - Ask: What's the worst office to clean? ("Sales. Theo leaves lottery tickets everywhere.") / **Did you see anyone inside?** ✔ ("Yes. Let me tell you...") / Can you clean my desk? ("No.")  
+
+- **[J7] Interview: Mr. Fenwick, guard next door** (witness, Witness Statements) → E31 (Signed statement: Mr. Fenwick)  
+  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Ask: **How long did you look?** ✔ ("A second or so. I was busy.") / Do you know everyone here? ("By their shoes.") / Do you work every evening? ("It feels like it.")  
+  - Ask: What did you have for lunch? ("That's between me and the fridge.") / **Did she say anything?** ✔ ("No. Which isn't like her, now I think of it.") / Can you spell your name? ("Yes.")  
+  - Ask: Did you see the driver? ("Nope. Tinted windows. Very mysterious car.") / **Which end do you count the spaces from?** ✔ ("The street end. Everybody does. Don't they?") / Do you like Ms. Crane? ("She brings me muffins. Bran. I don't like bran.")  
+
+- **[J8] Scene visit: the accounting office** (scene, Scene Photos) → E23 (Close-up: green pen under the desk)  
+  - Back stairs The banister ("Very clean. Rosa was here.") / A lost glove ("It's been here since spring. It has a name now.") / **The bottom step** ✔ ("Confetti. Tiny payroll confetti.")  
+  - Parking lot **Space 3** ✔ ("A drip of mustard, still wet.") / Space 2 ("One dice-shaped air freshener.") / The bike rack ("One wheel. No bike. A different case.")  
+  - Accounting The shredder ("Full. Emotionally unavailable.") / **Under the desk** ✔ ("A green pen, with a label on it.") / The window ("A pigeon. It's judging you.")  
+
+- **[J9] Whose car was it?** (identify, Scene Photos) → E42 (ID report: the car in the lot)  
+  - Rosa saw it at half past seven. Linda's car ("Very tidy. There's a filing cabinet in it.") / Theo's car ("He said the sticker came with it.") / **Doug's car** ✔ ("You can smell the match.")  
+
+## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)
 
 Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on another question only bad cop adds 1. Stress 7+ = lawyer, interview over. Stress 4-6 after round 3 = crack.
 
@@ -368,15 +375,15 @@ Doug Pruitt invented employee 'Gus Tavish', paid him $4,000 a month for a year i
 **Same Event, Two Views (host only; strung together they flag ?!)**
 
 - **V1: Where was Theo after 18:00?** E02 (Statement: Theo Marsh, Lead Investigator) vs E12 (Witness: Lucky Clover Casino bartender, Field Investigator): **E12 is right**, explained by E25 (Interview: Theo Marsh (rattled)). Theo says he worked late; the casino bartender says he was there from 18:00. Theo's own interview admits the casino.
-- **V2: Was Linda Crane's car in the lot at 19:10?** E30 (Witness: Mr. Fenwick, guard next door, Field Investigator) vs E04 (Building keycard log, Intelligence Analyst): **E04 is right**, explained by E31 (Witness follow-up: Mr. Fenwick). Fenwick counts spaces from the other end: his 'space 1' is space 3, Doug's. Linda's badge left at 17:31 and never came back.
+- **V2: Was Linda Crane's car in the lot at 19:10?** E30 (Witness: Mr. Fenwick, guard next door, Field Investigator) vs E04 (Building keycard log, Intelligence Analyst): **E04 is right**, explained by E31 (Signed statement: Mr. Fenwick). Fenwick counts spaces from the other end: his 'space 1' is space 3, Doug's. Linda's badge left at 17:31 and never came back.
 
 **Unreliable witnesses**
 
-- E30 (Witness: Mr. Fenwick, guard next door): tell E31 via D15 (wrong_spot). Fenwick counts parking spaces from the street end and was watching the game.
+- E30 (Witness: Mr. Fenwick, guard next door): tell E31 via J7 (wrong_spot). Fenwick counts parking spaces from the street end and was watching the game.
 
 **Doubtful mark → verification lead**
 
-- E30 (Witness: Mr. Fenwick, guard next door) → Field Investigator: Re-interview Mr. Fenwick (Witness Statements).
+- E30 (Witness: Mr. Fenwick, guard next door) → Field Investigator: Call Mr. Fenwick (Witness Statements).
 - E04 (Building keycard log) → Intelligence Analyst: Re-check the keycard log (Camera and Keycard Logs).
 - E02 (Statement: Theo Marsh) → Field Investigator: Ask around about where Theo spent the evening (Witness Statements).
 - E12 (Witness: Lucky Clover Casino bartender) → Lead Investigator: Ask Theo where he really was (Suspect Files).
@@ -400,7 +407,7 @@ Doug Pruitt invented employee 'Gus Tavish', paid him $4,000 a month for a year i
 - Field Investigator pins E14 (Scene photo: accounting office) → Intelligence Analyst gets D16 (Leak trace: the audit memo) → E33 · identify, waiting card: "Three copies of one secret"
 - Lead Investigator pins E03 (Statement: Doug Pruitt) → Forensics Specialist gets D17 (Lab test: the payroll keyboard) → E34 · alibi, waiting card: "A second sample to test"
 - Forensics Specialist pins E09 (Reassembled shred strips) → Field Investigator gets D18 (Re-interview: Rosa, about the bins) → E35 · reconstruct, waiting card: "One more witness question"
-- Intelligence Analyst pins E06 (Account #8812 outgoing payment) → Lead Investigator gets D19 (Interview: Doug Pruitt, about next week) → E36 · motive, waiting card: "One more question for a suspect"
+- Intelligence Analyst pins E06 (Account #8812 outgoing payment) → Lead Investigator gets D19 (Quick word: Doug Pruitt, about next week) → E36 · motive, waiting card: "One more question for a suspect"
 
 **Every replay is dealt again** (P20-03): locker code, Archive box, CCTV decoys, suspect order and minigame options, plus:
 
