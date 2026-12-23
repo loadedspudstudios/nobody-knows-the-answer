@@ -1,0 +1,1403 @@
+{
+  "id": "case_18",
+  "number": "018",
+  "title": "Where Is Everybody?",
+  "type": "Missing person",
+  "category": "missing",
+  "difficulty": 6,
+  "est_minutes": 10,
+  "timer_seconds": 600,
+  "special_condition": "One of you has lost their voice",
+  "condition": "muted",
+  "unlock_reputation": 60,
+  "timeline": {"start": "13:00", "end": "16:00"},
+  "briefing": {
+    "summary": "Three weeks ago, in the World Hide-and-Seek Final, Ollie Oxenfree went to hide. He's very good. Nobody has seen him since. The seeker has lost eleven pounds. The referee says it's still the first round. Somebody made sure he'd never be found, and it wasn't Ollie.",
+    "victim": "Ollie Oxenfree, five times World Hide-and-Seek Champion",
+    "location": "Hollow Hall, a big old house with too many cupboards",
+    "time_window": "Went to hide 14:00, three weeks ago. Still hiding."
+  },
+  "suspects": [
+    {
+      "id": "S1",
+      "name": "Barnaby Peek",
+      "mug": {"skin": 1, "hair": "spiky", "hair_color": "red", "hat": "none", "face": "none", "glasses": "none", "top": "gold"},
+      "occupation": "The seeker. Second place, five times.",
+      "id_tag": "Players' band 2",
+      "look": "Yellow tracksuit, magnifying glass, hasn't slept"
+    },
+    {
+      "id": "S2",
+      "name": "Dame Honoria Hush",
+      "mug": {"skin": 0, "hair": "bun", "hair_color": "grey", "hat": "none", "face": "none", "glasses": "monocle", "top": "coral"},
+      "occupation": "Owns Hollow Hall",
+      "id_tag": "House key 1",
+      "look": "Purple gown, ear trumpet, rents the hall by the hour"
+    },
+    {
+      "id": "S3",
+      "name": "Lottie Count",
+      "mug": {"skin": 2, "hair": "bob", "hair_color": "black", "hat": "visor", "face": "none", "glasses": "none", "top": "charcoal"},
+      "occupation": "Referee and official counter",
+      "id_tag": "Officials' band 9",
+      "look": "Striped shirt, whistle, says every number out loud"
+    }
+  ],
+  "methods": [
+    {"id": "M1", "label": "Swapped the signs, so he hid next door"},
+    {"id": "M2", "label": "Locked him in the old trunk"},
+    {"id": "M3", "label": "Told him the game was cancelled"}
+  ],
+  "motives": [
+    {"id": "W1", "label": "To get paid by the hour"},
+    {"id": "W2", "label": "To win the trophy at last"},
+    {"id": "W3", "label": "To sell tickets to a haunted house"}
+  ],
+  "solution": {
+    "who": "S3",
+    "how": "M1",
+    "why": "W1",
+    "explanation": "The referee is paid by the hour until the last player is found. The house next door is called Hallow Hall. At 13:20 Lottie Count swapped the two signs with a screwdriver. Ollie's taxi dropped him at the wrong gate, he slipped into the wrong house and hid beautifully. At 14:04 she left a tape doing her counting and went and swapped the signs back. That was 504 hours ago. Ollie is in a grandfather clock next door. He thinks he's winning. He is."
+  },
+  "evidence": [
+    {
+      "id": "E01",
+      "role": "lead",
+      "tool": "suspect_files",
+      "kind": "statement",
+      "title": "Statement: Barnaby Peek",
+      "pin": {"piece": "quote", "big": "MY EYES WERE SHUT", "fact": "all the way to 1,000"},
+      "body": "I did it properly! Nose to the wall, eyes shut, till she got to a thousand! I'd never peek! It's only my NAME! He always wins. Five years. I just want to hold the cup. Just once. Just the handle.",
+      "leads_from": [{"ask": "intel", "kind": 0, "who": "S1"}]
+    },
+    {
+      "id": "E02",
+      "role": "lead",
+      "tool": "suspect_files",
+      "kind": "statement",
+      "title": "Statement: Dame Honoria Hush",
+      "pin": {"piece": "quote", "big": "SPEAK UP, DEAR", "fact": "she has the bill ready"},
+      "body": "WHAT? Yes, they're all still here. It's forty dollars an hour for the hall, and three weeks is a lot of hours. I'm not complaining. The roof's back on. Is he the ginger one? I thought that was the cat.",
+      "leads_from": [{"ask": "intel", "kind": 0, "who": "S2"}]
+    },
+    {
+      "id": "E03",
+      "role": "lead",
+      "tool": "suspect_files",
+      "kind": "statement",
+      "title": "Statement: Lottie Count",
+      "pin": {"piece": "quote", "big": "COUNTING TO 1,000", "fact": "at the tree, out loud"},
+      "body": "One: I stood at the oak tree. Two: I shut my eyes. Three: I counted to one thousand, out loud, without stopping, from 14:00 to 14:20. Everybody heard me. Four: that's all.",
+      "leads_from": [{"ask": "intel", "kind": 0, "who": "S3"}]
+    },
+    {
+      "id": "E04",
+      "role": "intel",
+      "tool": "access_logs",
+      "kind": "log",
+      "title": "House sensor log",
+      "pin": {"piece": "slip", "big": "TRUNK ROOM, 14:12", "fact": "band 2, eleven minutes"},
+      "body": "13:19 ladder shed OPEN\n13:52 taxi stops at the gate, one player out\n13:58 a doorbell, one ring, not one of ours\n14:12 trunk room OPEN, players' band 2\n14:23 trunk room SHUT, players' band 2",
+      "timestamp": "14:12",
+      "leads_from": [{"dig": "D8", "text": "line up two of the logs"}]
+    },
+    {
+      "id": "E05",
+      "role": "intel",
+      "tool": "access_logs",
+      "kind": "log",
+      "title": "Garden camera",
+      "pin": {"piece": "slip", "big": "SOMEBODY PEEKED", "fact": "14:06, over a hedge"},
+      "body": "14:06 a yellow tracksuit takes one hand off its eyes. 14:07 it tiptoes after a man in a green hat. 14:11 the man in the green hat waters a rose. He's the gardener. The tracksuit goes indoors and sits on something.",
+      "timestamp": "14:06"
+    },
+    {
+      "id": "E06",
+      "role": "intel",
+      "tool": "comms_logs",
+      "kind": "email",
+      "title": "Text from Ollie's phone",
+      "pin": {"piece": "slip", "big": "'I QUIT. BYE.'", "fact": "the day after"},
+      "body": "To everybody, day two, 09:00: 'I QUIT. DO NOT LOOK FOR ME. I AM NOT HIDING, I HAVE GONE HOME. BYE. FROM OLLIE.' His phone was found in the lost property box. His home was found with nobody in it."
+    },
+    {
+      "id": "E07",
+      "role": "intel",
+      "tool": "comms_logs",
+      "kind": "log",
+      "title": "Walkie-talkie log",
+      "pin": {"piece": "slip", "big": "A HEDGE. A PERSON?", "fact": "14:12 to 14:50"},
+      "body": "14:12 a player's radio asks control if a hedge is a person. 14:14 asks if a hedge can be two people. This goes on every two minutes until 14:50. Control stopped answering at 14:16.",
+      "timestamp": "14:12"
+    },
+    {
+      "id": "E08",
+      "role": "intel",
+      "tool": "money_records",
+      "kind": "record",
+      "title": "The Final: running costs",
+      "pin": {"piece": "news", "big": "ALL PAID HOURLY", "fact": "504 hours so far"},
+      "body": "Hall hire, $40 an hour. Referee, $38 an hour. Seeker's sandwiches, $9 an hour. All 'until the last player is found'. A note: 'Old complaints: Records Archive, WITNESS STATEMENTS, 30 Jul, box W-73.'",
+      "leads_from": [{"job": "J3", "text": "see who has spent it already"}]
+    },
+    {
+      "id": "E09",
+      "role": "forensic",
+      "tool": "print_compare",
+      "kind": "print",
+      "model": "PROP_EvPrintCard",
+      "title": "Print on the old trunk",
+      "pin": {"piece": "print", "big": "PEEK'S BOTH HANDS", "fact": "on the lid, pressing down"},
+      "matches": "S1",
+      "body": "Two hands, flat on the lid, pressing down hard. The sort of prints you leave if you're keeping something in. Or having a sit down. Compare against the 3 suspect print cards.",
+      "leads_from": [{"dig": "D5", "text": "dust the back of the gate sign"}]
+    },
+    {
+      "id": "E10",
+      "role": "forensic",
+      "tool": "evidence_exam",
+      "kind": "photo",
+      "title": "The gate sign",
+      "pin": {"piece": "bag", "big": "'HOLLOW HALL'", "fact": "a bit wonky", "prop": "PROP_EvidenceBag"},
+      "body": "The sign off the front gate. One corner's cleaner than the others. There's a leaf stuck behind it. Tied to the post is a lost property ticket: 'CCTV evidence locker, code 285'.",
+      "leads_from": [{"dig": "D6", "text": "look closer at the sign"}]
+    },
+    {
+      "id": "E11",
+      "role": "forensic",
+      "tool": "lab_request",
+      "kind": "lab",
+      "model": "PROP_EvSample",
+      "title": "Lab: hair from the trunk",
+      "pin": {"piece": "bag", "big": "GINGER, LIKE OLLIE", "fact": "there's a lot of it", "prop": "PROP_EvSample"},
+      "delay_s": 45,
+      "body": "The trunk is full of short ginger hairs. Ollie is ginger. There's a dent in the cushion, about the size of somebody curled up very small. The lid's been shut on it. It's still a bit warm."
+    },
+    {
+      "id": "E12",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Witness: Mrs. Tibbs, cook",
+      "pin": {"piece": "quote", "big": "I HEARD HER COUNTING", "fact": "same cough every time"},
+      "body": "I had the window open. 'Two hundred and six, ahem, two hundred and seven.' Lovely clear voice. She coughed every time she got to 206. I was making a flan. She got to 206 four times.",
+      "timestamp": "14:15",
+      "leads_from": [{"job": "J6", "text": "ask Mrs. Tibbs about the cough"}]
+    },
+    {
+      "id": "E13",
+      "role": "field",
+      "tool": "scene_photos",
+      "kind": "photo",
+      "title": "Photo: the front gate",
+      "pin": {"piece": "photo", "big": "TWO SETS OF HOLES", "fact": "and a ladder's feet", "prop": "PROP_CamcorderTripod"},
+      "body": "The gatepost, taken this morning. The sign's on with four new screws in four old holes. There are two little square dents in the mud, a ladder's width apart. Somebody's been up it more than once.",
+      "timestamp": "15:10",
+      "leads_from": [{"job": "J8", "text": "go and look round the grounds"}]
+    },
+    {
+      "id": "E14",
+      "role": "field",
+      "tool": "location_map",
+      "kind": "map",
+      "title": "Postman's map",
+      "pin": {"piece": "map", "big": "TWO BIG HOUSES", "fact": "the names don't half match"},
+      "body": "The lane has two big houses on it. The one on the left is Hollow Hall. The one on the right is Hallow Hall. It's empty for the summer. They're 2 minutes apart. Under it the postman has written 'EVERY. SINGLE. DAY.'",
+      "leads_from": [{"dig": "D14", "text": "check the walking times"}]
+    },
+    {
+      "id": "E15",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Interview: Lottie Count (rattled)",
+      "pin": {"piece": "quote", "big": "'FOUR MINUTES!'", "fact": "and she has"},
+      "hidden": true,
+      "body": "I'm not SAYING anything! That's ONE thing I'm not saying! Do you know what they paid me LAST year? He was found in four MINUTES! Four! I'd bought a new WHISTLE!"
+    },
+    {
+      "id": "E16",
+      "role": "intel",
+      "tool": "money_records",
+      "kind": "record",
+      "title": "Warrant: the referee's kitbag",
+      "pin": {"piece": "news", "big": "A TAPE, 20 MINUTES", "fact": "and a brochure"},
+      "hidden": true,
+      "body": "Spare whistles, a tape player, a screwdriver 'for the scoreboard', and a brochure for a very nice cruise with one cabin circled. It's paid for up to deck three. There's no scoreboard."
+    },
+    {
+      "id": "E17",
+      "role": "forensic",
+      "tool": "print_compare",
+      "kind": "print",
+      "model": "PROP_EvPrintCard",
+      "title": "Clean lift: the back of the sign",
+      "pin": {"piece": "print", "big": "INK ON THE THUMB", "fact": "scoring pen, maybe"},
+      "hidden": true,
+      "matches": "S3",
+      "body": "One thumb, in blue ink, on the back of the sign. It's hers. She also signed it 'approved' on the morning, front and back, because she's thorough. Compare against the 3 suspect print cards."
+    },
+    {
+      "id": "E18",
+      "role": "forensic",
+      "tool": "evidence_exam",
+      "kind": "photo",
+      "title": "Detail: behind the sign",
+      "pin": {"piece": "bag", "big": "A HOLLY LEAF", "fact": "there's no holly here", "prop": "PROP_EvidenceBag"},
+      "hidden": true,
+      "body": "A dry holly leaf, pressed flat between the sign and the post. There's no holly at Hollow Hall. Mrs. Tibbs is quite bitter about it at Christmas."
+    },
+    {
+      "id": "E19",
+      "role": "forensic",
+      "tool": "lab_request",
+      "kind": "record",
+      "model": "PROP_EvSample",
+      "title": "Lab result: Ollie's 'I quit' text",
+      "pin": {"piece": "bag", "big": "HIS THUMBS ARE HUGE", "fact": "he types 'jk djt'", "prop": "PROP_EvSample"},
+      "hidden": true,
+      "body": "The text is spelled perfectly. Ollie's last forty texts aren't. The last one before the match says 'bzck by tex mim'. The lab thinks it means 'back by tea, Mum'."
+    },
+    {
+      "id": "E20",
+      "role": "intel",
+      "tool": "access_logs",
+      "kind": "match",
+      "title": "MATCH: trunk room and radio",
+      "pin": {"piece": "slip", "big": "HE WAS SITTING ON IT", "fact": "radio, eating a sandwich"},
+      "hidden": true,
+      "body": "Band 2 is in the trunk room from 14:12.\nThe hedge questions start at 14:12, from the same room.\nYou can hear a sandwich. You can also hear purring.",
+      "timestamp": "14:12"
+    },
+    {
+      "id": "E21",
+      "role": "intel",
+      "tool": "money_records",
+      "kind": "record",
+      "title": "Receipt: haunted tours",
+      "pin": {"piece": "news", "big": "TICKETS: 0 SOLD", "fact": "she printed 5,000"},
+      "hidden": true,
+      "body": "Dame Honoria printed 5,000 tickets for 'The House Where He Vanished'. They were printed last week. She's sold none. She spelled it 'Vanshed'. If this was the plan, she only thought of it afterwards."
+    },
+    {
+      "id": "E22",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Signed statement: Mrs. Tibbs",
+      "pin": {"piece": "quote", "big": "IT'S THE CAT'S BED", "fact": "Marmalade. He's huge."},
+      "hidden": true,
+      "body": "Nobody goes in that trunk but Marmalade. He's ginger, he's enormous, and he's slept in it for nine years. If you'd shut a man in there you'd have heard him. If you'd shut him in with Marmalade you'd have heard him in France."
+    },
+    {
+      "id": "E23",
+      "role": "field",
+      "tool": "scene_photos",
+      "kind": "photo",
+      "title": "Close-up: the sign next door",
+      "pin": {"piece": "photo", "big": "IT SAYS 'HALLOW'", "fact": "one screw's upside down", "prop": "PROP_CamcorderTripod"},
+      "hidden": true,
+      "body": "The other gate, two minutes away. A gap in the holly, a sign saying 'HALLOW HALL', and four new screws. There's a yellow taxi receipt in the hedge, for one passenger, 'very quiet, tipped well'.",
+      "timestamp": "15:20"
+    },
+    {
+      "id": "E24",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Interview: Barnaby Peek (rattled)",
+      "pin": {"piece": "quote", "big": "CHASED A GARDENER", "fact": "for most of a day"},
+      "hidden": true,
+      "body": "I PEEKED! All right? I peeked at two hundred and I saw a man creeping about and I followed him! He was WEEDING! I sat on a box and cried! I've not been able to look at a hedge since!"
+    },
+    {
+      "id": "E25",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Interview: Dame Honoria (rattled)",
+      "pin": {"piece": "quote", "big": "I HEAR PERFECTLY", "fact": "the trumpet is for show"},
+      "hidden": true,
+      "body": "Oh, all right. I can hear. I've always been able to hear. You'd be amazed what people tell you if they think you can't. Nobody's told me THIS, though. I'd have charged for it."
+    },
+    {
+      "id": "E26",
+      "role": "forensic",
+      "tool": "lab_request",
+      "kind": "record",
+      "model": "PROP_EvSample",
+      "title": "Lab sequence: under the screws",
+      "pin": {"piece": "bag", "big": "TWO KINDS OF PAINT", "fact": "green gate, blue gate", "prop": "PROP_EvSample"},
+      "hidden": true,
+      "body": "There's green paint in the thread of these screws, and under the green there's blue. Our gate is green. These screws have been in somebody else's gate, and then they came back."
+    },
+    {
+      "id": "E27",
+      "role": "intel",
+      "tool": "access_logs",
+      "kind": "record",
+      "title": "CCTV: two Lotties at 14:11",
+      "pin": {"piece": "photo", "big": "ONE IS A SCARECROW", "fact": "the oak vs. the lane", "prop": "PROP_CRTMonitor"},
+      "hidden": true,
+      "body": "At 14:11 Lottie is at the oak tree on CAM 01 and out in the lane on CAM 03 with something flat under her arm. The one at the oak tree is a scarecrow in a visor. It's still counting.",
+      "timestamp": "14:11"
+    },
+    {
+      "id": "E28",
+      "role": "intel",
+      "tool": "money_records",
+      "kind": "record",
+      "title": "Locker: a tiny flag",
+      "pin": {"piece": "bag", "big": "'YOU ARE HERE'", "fact": "from his pocket", "prop": "PROP_Parcel"},
+      "hidden": true,
+      "body": "Bagged in the CCTV evidence locker: a paper flag he plants when he's found a good spot. On the back he's written 'grandfather clock, best one yet, they'll NEVER look here'. There's no grandfather clock at Hollow Hall."
+    },
+    {
+      "id": "E29",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Archive: last year's final",
+      "pin": {"piece": "quote", "big": "OVER IN 4 MINUTES", "fact": "'the referee wept'"},
+      "hidden": true,
+      "body": "Statement of a spectator, filed 30 Jul: 'It was over in four minutes. He'd sneezed. Everyone was happy except three: the seeker, the lady who owned the tent, and the referee, who asked if we could start again.'"
+    },
+    {
+      "id": "E30",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Witness: Dirk, the gardener",
+      "pin": {"piece": "quote", "big": "PEEK SAT ON HIM", "fact": "thump, thump, 14:12"},
+      "body": "I looked in at the window at twelve minutes past two. Barnaby Peek was sitting on that trunk, eating a sandwich, and something INSIDE it was going thump, thump, thump. He patted the lid. He PATTED it.",
+      "timestamp": "14:12"
+    },
+    {
+      "id": "E31",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Signed statement: Dirk",
+      "pin": {"piece": "quote", "big": "IT WAS PURRING", "fact": "and it wanted ham"},
+      "hidden": true,
+      "body": "I've had a think. It wasn't so much 'thump' as 'prrrump'. And he was passing bits of ham in through the hole. And a tail came out. I don't think Ollie's got a tail."
+    },
+    {
+      "id": "E32",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Sealed statement: the taxi driver",
+      "pin": {"piece": "quote", "big": "I WENT BY THE SIGN", "fact": "'I can read, you know'"},
+      "hidden": true,
+      "body": "I dropped a quiet fella at eight minutes to two, at the gate that said HOLLOW HALL. There was holly all round it. He said 'perfect' and put a finger to his lips. I've not told anyone. He asked me not to."
+    },
+    {
+      "id": "E33",
+      "role": "field",
+      "tool": "location_map",
+      "kind": "map",
+      "title": "Trail map: Ollie's last walk",
+      "pin": {"piece": "map", "big": "THE HOUSE NEXT DOOR", "fact": "nobody has looked"},
+      "hidden": true,
+      "body": "Taxi, gate, one ring at a doorbell that isn't ours. He followed the sign, checked if anyone was in, and slipped inside. For three weeks we've been searching the only house he was never in.",
+      "timestamp": "13:58"
+    },
+    {
+      "id": "E34",
+      "role": "intel",
+      "tool": "access_logs",
+      "kind": "match",
+      "title": "MATCH: the 'I quit' text",
+      "pin": {"piece": "slip", "big": "SENT FROM THE OFFICE", "fact": "day two, 09:00"},
+      "hidden": true,
+      "body": "The text was sent at 09:00 from the officials' tent.\nIn the tent's book at 09:00: all three of them, for bacon rolls.\nThe phone was in lost property. It wasn't locked. His password is 'boo'.",
+      "timestamp": "09:00"
+    },
+    {
+      "id": "E35",
+      "role": "forensic",
+      "tool": "lab_request",
+      "kind": "record",
+      "title": "Lab result: Mrs. Tibbs' radio",
+      "pin": {"piece": "bag", "big": "206, AHEM, 207", "fact": "the same cough, exactly", "prop": "PROP_EvSample"},
+      "hidden": true,
+      "body": "The kitchen radio records everything by mistake. The cough at 206 is the same cough four times over, right down to a robin in the background. Nobody can cough twice the same. The robin certainly can't."
+    },
+    {
+      "id": "E36",
+      "role": "lead",
+      "tool": "suspect_files",
+      "kind": "statement",
+      "title": "Interview: Dame Honoria, about signs",
+      "pin": {"piece": "quote", "big": "SHE SAW A LADDER", "fact": "'I thought: free repairs'"},
+      "hidden": true,
+      "body": "Somebody was up a ladder at my gate that morning. And again after lunch. I didn't say anything. If you say something they send you a bill. It was a stripy sort of person. Or it was the ladder that was stripy."
+    },
+    {
+      "id": "E37",
+      "role": "forensic",
+      "tool": "lab_request",
+      "kind": "record",
+      "inconclusive": true,
+      "title": "Smudged lift: the sign",
+      "pin": {"piece": "print", "big": "INCONCLUSIVE", "fact": "a snail got there first"},
+      "hidden": true,
+      "body": "A long silver smear with one ridge in it. The snail is helping us with our enquiries. He's taking his time."
+    },
+    {
+      "id": "E38",
+      "role": "forensic",
+      "tool": "print_compare",
+      "kind": "print",
+      "model": "PROP_EvMug",
+      "title": "Print on the sandwich mug",
+      "pin": {"piece": "print", "big": "PEEK, AND SOME CAT", "fact": "tears, tea, ham"},
+      "hidden": true,
+      "matches": "S1",
+      "confidence": 96,
+      "body": "A mug from the top of the trunk. One clean print, a lot of tears, and a very big paw. They'd shared it."
+    },
+    {
+      "id": "E39",
+      "role": "forensic",
+      "tool": "lab_request",
+      "kind": "record",
+      "model": "PROP_EvSample",
+      "title": "Lab: marks on the screws",
+      "pin": {"piece": "bag", "big": "OFF AND ON, TWICE", "fact": "same screwdriver", "prop": "PROP_EvSample"},
+      "hidden": true,
+      "body": "The four screws have been undone twice, by the same small screwdriver, a little to the left each time. Someone took this sign down, and somebody put it back. It was the same somebody."
+    },
+    {
+      "id": "E40",
+      "role": "intel",
+      "tool": "access_logs",
+      "kind": "photo",
+      "title": "Still: the trunk room",
+      "pin": {"piece": "photo", "big": "BARNABY, 14:15", "fact": "and a large ginger tail", "prop": "PROP_CRTMonitor"},
+      "hidden": true,
+      "body": "A frame from the trunk room at 14:15. Barnaby Peek is sitting on the trunk, crying into a walkie-talkie. There's a hole in the side of it. There's a tail coming out of the hole.",
+      "timestamp": "14:15"
+    },
+    {
+      "id": "E41",
+      "role": "intel",
+      "tool": "comms_logs",
+      "kind": "log",
+      "type": "message",
+      "title": "Search: count_to_1000",
+      "pin": {"piece": "slip", "big": "A RECORDING, LOOPED", "fact": "played from 14:04"},
+      "hidden": true,
+      "body": "A sound file on the scoreboard laptop: 'count_to_1000_FINAL_final'. It's 5 minutes long, it goes round and round, and it started at 14:04. Anyone at the officials' table could've pressed it. One of them was meant to be counting."
+    },
+    {
+      "id": "E42",
+      "role": "field",
+      "tool": "scene_photos",
+      "kind": "record",
+      "type": "ident",
+      "title": "ID report: the ticking tin",
+      "pin": {"piece": "slip", "big": "A STOPWATCH, TAPED", "fact": "it has never been stopped"},
+      "hidden": true,
+      "body": "Found under the officials' table: a stopwatch in a biscuit tin with tape over the button. It says 504 hours and it's still going. On the lid: 'DO NOT STOP. $38 x ???' and a drawing of a boat."
+    }
+  ],
+  "contradictions": [
+    {
+      "a": "E01",
+      "b": "E05",
+      "kind": "red_herring",
+      "note": "Barnaby says his eyes were shut; he peeked at 14:06 and followed the gardener. He sat on a cat."
+    },
+    {
+      "a": "E03",
+      "b": "E41",
+      "kind": "lie",
+      "note": "Lottie counted to a thousand without stopping. From 14:04 a recording did it for her, over and over."
+    },
+    {"a": "E06", "b": "E19", "kind": "forgery", "note": "The 'I quit' text is spelled perfectly. Ollie has never spelled anything perfectly."},
+    {
+      "a": "E09",
+      "b": "E11",
+      "kind": "linked_fact",
+      "note": "Barnaby's hands on the lid and ginger hairs inside. It's bad for Barnaby. It's worse for the cat."
+    }
+  ],
+  "key_links": [
+    {"a": "E03", "b": "E41", "type": "contradicts", "answers": "who"},
+    {"a": "E14", "b": "E39", "type": "linked", "answers": "how"},
+    {"a": "E08", "b": "E42", "type": "supports", "answers": "why"}
+  ],
+  "handoffs": [
+    {"from": "intel", "to": "lead", "clue": "Band 2 only means something once Lead reads out that it's Barnaby's. That's the trouble."},
+    {"from": "field", "to": "forensic", "clue": "Two houses with one letter between them is a joke until Forensics looks at the screws."},
+    {"from": "intel", "to": "field", "clue": "Everyone's paid by the hour, so Field has to find who's been keeping count."},
+    {"from": "forensic", "to": "intel", "clue": "The locker code is on the ticket tied to the gatepost."},
+    {"from": "intel", "to": "field", "clue": "The costs sheet names the Archive box; last year's complaint lands with Field."}
+  ],
+  "phone_tips": ["Shh. I'm hiding. Who is this? How did you get this number? Have I won?", "Hello, it's the house next door's cleaner. Is a clock meant to sneeze?"],
+  "visitor": {"role": "field", "unlocks": "E32", "at": 0.55},
+  "digs": [
+    {
+      "id": "D1",
+      "role": "lead",
+      "tool": "suspect_files",
+      "action": "interview",
+      "title": "Quick word: Barnaby Peek",
+      "prompt": "He looks behind you. Then behind himself.",
+      "options": [
+        {"label": "Where have you looked?", "reply": "Everywhere! I've looked in the TEAPOT! I've looked in the TOASTER!"},
+        {"label": "Do you want to win?", "reply": "I want to go HOME. And win.", "retry_s": 20},
+        {"label": "What did you see at 14:06?", "reply": "Nothing! My eyes were SHUT! ...Why do you say 14:06?"}
+      ]
+    },
+    {
+      "id": "D2",
+      "role": "lead",
+      "tool": "suspect_files",
+      "action": "interview",
+      "title": "Quick word: Dame Honoria Hush",
+      "prompt": "She holds the trumpet to the wrong ear.",
+      "options": [
+        {"label": "How are you enjoying the final?", "reply": "FORTY dollars, dear. It's been lovely."},
+        {"label": "Is there a clock in the hall?", "reply": "A sundial. It's inside. It says it's Tuesday.", "retry_s": 20},
+        {"label": "Who owns the house next door?", "reply": "My sister. We don't speak. She copied my NAME."}
+      ]
+    },
+    {
+      "id": "D3",
+      "role": "lead",
+      "tool": "suspect_files",
+      "action": "interview",
+      "title": "Quick word: Lottie Count",
+      "prompt": "She blows her whistle before every answer. It's very loud.",
+      "options": [
+        {"label": "How high can you count?", "reply": "I've never had to stop. That's all I'll say."},
+        {"label": "Why not call it off?", "reply": "It's in the rules. Rule 9. I wrote rule 9.", "retry_s": 20},
+        {"label": "How many screws in a sign?", "reply": "Four. I mean, how would I know? Four's just a nice number."}
+      ]
+    },
+    {
+      "id": "D4",
+      "role": "lead",
+      "tool": "suspect_files",
+      "action": "warrant",
+      "single": true,
+      "title": "Warrant request (the judge signs one)",
+      "prompt": "The judge is behind the curtain. You found him. He'll sign exactly one.",
+      "options": [
+        {"label": "Barnaby's magnifying glass", "reply": "Granted. It's a frame. There's no glass in it. Oh, Barnaby."},
+        {"label": "Dame Honoria's trumpet", "reply": "Granted. There's a mint in it."},
+        {"label": "The referee's kitbag", "reply": "Warrant granted. The list reaches Intel in about 30 seconds.", "unlocks": "E16", "delay_s": 30}
+      ]
+    },
+    {
+      "id": "D5",
+      "role": "forensic",
+      "tool": "print_compare",
+      "action": "lift",
+      "model": "PROP_EvPrintCard",
+      "title": "Lift the print: the back of the sign",
+      "prompt": "Turn it over and dust it, then pick the best of three lifts.",
+      "options": [
+        {"label": "Lift 1: a holly shape", "reply": "That's not a finger. Interesting, though."},
+        {"label": "Lift 2: a long silver smear", "reply": "It might be a print. It might be a snail.", "inconclusive": "E37"},
+        {"label": "Lift 3: a thumb in blue ink", "reply": "Clean lift! It's in Print Compare now.", "unlocks": "E17"}
+      ]
+    },
+    {
+      "id": "D6",
+      "role": "forensic",
+      "tool": "evidence_exam",
+      "action": "hotspot",
+      "title": "Examine: the gate sign",
+      "prompt": "Click the spot that matters.",
+      "options": [
+        {"label": "The second O", "reply": "It's an O. Look at it for long enough and it's an A.", "retry_s": 10, "pos": [0.3, 0.72]},
+        {"label": "The bottom edge", "reply": "Snails. They've been voting.", "retry_s": 10, "pos": [0.62, 0.24]},
+        {"label": "The gap at the back", "reply": "Something flat is stuck in there. Detail note added.", "unlocks": "E18", "pos": [0.75, 0.62]}
+      ]
+    },
+    {
+      "id": "D7",
+      "role": "forensic",
+      "tool": "lab_request",
+      "action": "labtest",
+      "model": "PROP_EvSample",
+      "title": "Lab test: Ollie's phone",
+      "prompt": "Pick one test. The wrong test wastes the lab's time.",
+      "options": [
+        {"label": "Compare his spelling", "reply": "Sample sent. The lab will print the result when it's back.", "unlocks": "E19", "delay_s": 45},
+        {"label": "Battery", "reply": "One percent. It's been one percent for three weeks. Respect.", "retry_s": 45},
+        {"label": "Ringtone", "reply": "It's silence. He's a professional.", "retry_s": 45}
+      ]
+    },
+    {
+      "id": "D8",
+      "role": "intel",
+      "tool": "access_logs",
+      "action": "crossref",
+      "title": "Cross-reference two logs",
+      "prompt": "Pick a pair of entries. If they line up, the station prints a MATCH card.",
+      "options": [
+        {"label": "Trunk room 14:12 + hedge questions 14:12", "reply": "MATCH! Printing a timeline card.", "unlocks": "E20", "print": true},
+        {"label": "Taxi 13:52 + trunk room 14:12", "reply": "No match. He never got that far. Hang on. He never got that far?", "retry_s": 15},
+        {"label": "Peeking 14:06 + gardener on camera 14:07", "reply": "They line up. Same hedge. One of them had a trowel."}
+      ]
+    },
+    {
+      "id": "D11",
+      "role": "intel",
+      "tool": "comms_logs",
+      "action": "phone",
+      "repeat": true,
+      "title": "Phone trace: numbers from the logs",
+      "prompt": "Dial a number. You can call each one.",
+      "options": [
+        {"label": "Ollie's mum", "reply": "\"He's hiding, love. He was three weeks late being born.\""},
+        {"label": "The cruise company", "reply": "\"We can't discuss the booking. It's a lovely cabin. She counted the portholes.\""},
+        {"label": "The number next door", "reply": "It rings and rings. Then somebody whispers \"shh\" and hangs up."}
+      ]
+    },
+    {
+      "id": "D14",
+      "role": "field",
+      "tool": "location_map",
+      "action": "travel",
+      "repeat": true,
+      "title": "Alibi travel check",
+      "prompt": "Pick a route. The map shows how long it takes on foot.",
+      "options": [
+        {"label": "Oak tree → trunk room", "reply": "3 min. Less if you're following a gardener."},
+        {"label": "Oak tree → our gate → the gate next door", "reply": "4 min, and 5 for the ladder, each way."},
+        {"label": "Kitchen → oak tree", "reply": "2 min. But you can hear it from the kitchen. You can hear it from space."}
+      ]
+    },
+    {
+      "id": "D16",
+      "role": "field",
+      "tool": "location_map",
+      "action": "trail",
+      "title": "Last seen trail: Ollie Oxenfree",
+      "prompt": "He left three traces before he vanished. Ask Intel what was logged, and when.",
+      "needs": [{"eid": "E04", "text": "13:52 taxi stops at the gate, one player out"}, {"eid": "E04", "text": "13:58 a doorbell, one ring, not one of ours"}],
+      "stops": [{"label": "A strange bell", "pos": [0.62, 0.62]}, {"label": "The gate sign", "pos": [0.42, 0.4]}, {"label": "The taxi", "pos": [0.18, 0.24]}],
+      "order": [2, 1, 0],
+      "options": [
+        {"label": "The old trunk", "reply": "One cat. He'd like you to close the lid.", "pos": [0.14, 0.84], "retry_s": 15},
+        {
+          "label": "Next door",
+          "reply": "There's a second house. There's been a second house all along. Trail map filed.",
+          "pos": [0.86, 0.76],
+          "unlocks": "E33"
+        },
+        {"label": "The lake", "reply": "Ducks. You ask them to come out one at a time.", "pos": [0.84, 0.14], "retry_s": 15}
+      ]
+    },
+    {
+      "id": "D17",
+      "role": "intel",
+      "tool": "access_logs",
+      "action": "crossref",
+      "title": "Trace it: the 'I quit' text",
+      "prompt": "It went out on day two at 09:00. Line it up with another log.",
+      "options": [
+        {"label": "09:00 text + the tent's bacon book", "reply": "They line up! Printing a card.", "unlocks": "E34", "print": true},
+        {"label": "09:00 text + Ollie's home alarm", "reply": "No match. Nobody has been home. His plant's in a bad way.", "retry_s": 15},
+        {"label": "09:00 text + the hedge questions", "reply": "No match. That was day one. There were more hedges on day two.", "retry_s": 15}
+      ]
+    },
+    {
+      "id": "D18",
+      "role": "forensic",
+      "tool": "lab_request",
+      "action": "labtest",
+      "model": "PROP_EvSample",
+      "title": "Lab test: Mrs. Tibbs' radio",
+      "prompt": "It records everything by mistake. Field borrowed it. One test.",
+      "options": [
+        {"label": "Flan", "reply": "There's flan in the speaker. That's not a clue.", "retry_s": 30},
+        {"label": "What station is it on?", "reply": "All of them, slightly.", "retry_s": 30},
+        {"label": "Listen to that cough", "reply": "Again. Again. Hold on. Play it again. Sample sent.", "unlocks": "E35", "delay_s": 45}
+      ]
+    },
+    {
+      "id": "D19",
+      "role": "lead",
+      "tool": "suspect_files",
+      "action": "interview",
+      "title": "Quick word: Dame Honoria, about signs",
+      "prompt": "You hold up the sign. She puts down the trumpet.",
+      "options": [
+        {"label": "Is this how you spell it?", "reply": "It's how I spell it. SHE spells it with an A. After a SAINT, she says.", "retry_s": 20},
+        {"label": "Did you hear the counting?", "reply": "WHAT? ...Yes.", "retry_s": 20},
+        {"label": "Has anyone been at your gate?", "reply": "Now, I did see something. I assumed it was free.", "unlocks": "E36"}
+      ]
+    },
+    {
+      "id": "D20",
+      "role": "forensic",
+      "tool": "lab_request",
+      "action": "labtest",
+      "model": "PROP_EvPrintCard",
+      "title": "Clean it up: the back of the sign",
+      "prompt": "The lift had a snail on it. The lab knows three ways to rescue it.",
+      "options": [
+        {"label": "Move the snail, then dust", "reply": "He's fine. He's got a lettuce. A clean print is on its way.", "unlocks": "E17", "delay_s": 30},
+        {"label": "Wait for the snail", "reply": "He's stopped for lunch.", "retry_s": 20},
+        {"label": "Question the snail", "reply": "He's gone back inside.", "retry_s": 20}
+      ],
+      "after_inconclusive": "D5"
+    }
+  ],
+  "jobs": [
+    {
+      "id": "J1",
+      "kind": "exam",
+      "role": "forensic",
+      "tool": "evidence_exam",
+      "title": "Mug from the top of the old trunk",
+      "unlocks": "E38",
+      "model": "PROP_EvMug",
+      "steps": [
+        {
+          "type": "uv",
+          "prompt": "Turn the mug. Shine the lamp. Click the print.",
+          "answer": 2,
+          "options": [
+            {"label": "Smear A", "at": [-0.086, 0.07, 0.0], "reply": "Tears."},
+            {"label": "Smear B", "at": [-0.028, 0.045, 0.058], "reply": "Ham."},
+            {"label": "Fingerprint", "at": [-0.028, 0.085, -0.058], "reply": "Ridges! That's a fingerprint. Next to a paw."}
+          ]
+        },
+        {"type": "photo", "prompt": "Put the print in the middle, then click."},
+        {
+          "type": "compare",
+          "test": "print",
+          "prompt": "Whose print is it?",
+          "answer": 0,
+          "options": [
+            {"label": "Barnaby Peek", "look": [2, -11, 0, 0], "reply": "Ridge for ridge. It's a match.", "who": "S1"},
+            {"label": "Dame Honoria Hush", "look": [0, -14, 2, 30], "reply": "Look at the middle. It turns the wrong way.", "who": "S2"},
+            {"label": "Lottie Count", "look": [1, 10, 1, 0], "reply": "Not even close. Different hand.", "who": "S3"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J2",
+      "kind": "compare",
+      "role": "forensic",
+      "tool": "lab_request",
+      "title": "What's happened to these screws?",
+      "unlocks": "E39",
+      "steps": [
+        {
+          "type": "compare",
+          "test": "toolmark",
+          "prompt": "Which mark matches the screw heads?",
+          "answer": 1,
+          "options": [
+            {"label": "Thirty years of rain", "look": [18, 46, 18], "reply": "Rust doesn't slip to the left."},
+            {"label": "A small screwdriver, twice", "look": [12, 12, 12, 12, 12], "reply": "In, out, in, out. Always slipping left."},
+            {"label": "A very strong snail", "look": [40, 40], "reply": "He says no."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J3",
+      "kind": "finance",
+      "role": "intel",
+      "tool": "money_records",
+      "title": "Who has spent the money already?",
+      "unlocks": "E21",
+      "steps": [
+        {
+          "type": "pick",
+          "head": "ACCOUNT",
+          "prompt": "Three people on hourly pay. Follow the odd one.",
+          "answer": 0,
+          "options": [
+            {"label": "Dame Honoria's account", "sub": "- $210", "reply": "She's been to a printer. Look closer."},
+            {"label": "Barnaby's account", "sub": "- $4,536", "reply": "Sandwiches. He's shared them with somebody."},
+            {"label": "Lottie's account", "sub": "$19,152", "reply": "Not one cent spent here. She's patient."}
+          ]
+        },
+        {
+          "type": "pick",
+          "head": "TRANSACTION",
+          "prompt": "Which entry looks odd?",
+          "answer": 1,
+          "options": [
+            {"label": "Roof tiles", "sub": "- $90", "reply": "It did need them."},
+            {"label": "5,000 tickets, printed", "sub": "- $95", "reply": "Tickets? For what?"},
+            {"label": "Batteries, ear trumpet", "sub": "- $25", "reply": "It doesn't take batteries."}
+          ]
+        },
+        {
+          "type": "pick",
+          "head": "OWNER",
+          "prompt": "When did she order them?",
+          "answer": 1,
+          "options": [
+            {"label": "Before the final", "icon": "mugshot", "reply": "No. Look at the date."},
+            {"label": "Last week", "icon": "mugshot", "reply": "So it wasn't the plan. It was just a bad idea."},
+            {"label": "In 1870", "icon": "mugshot", "reply": "They're not that old. The spelling is, though."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J4",
+      "kind": "cctv",
+      "role": "intel",
+      "tool": "access_logs",
+      "title": "Who's in the trunk room?",
+      "unlocks": "E40",
+      "steps": [
+        {
+          "type": "pick",
+          "head": "BUILDING",
+          "prompt": "Where do we look?",
+          "answer": 0,
+          "options": [
+            {"label": "Hollow Hall", "icon": "map", "reply": "That's the one."},
+            {"label": "The officials' tent", "icon": "map", "reply": "Bacon rolls. A laptop. A tin that ticks."},
+            {"label": "The lane", "icon": "map", "reply": "A taxi, going away."}
+          ]
+        },
+        {
+          "type": "pick",
+          "head": "CAMERA",
+          "prompt": "Which camera?",
+          "answer": 1,
+          "options": [
+            {"label": "Kitchen", "icon": "photo", "reply": "A flan, cooling. A radio with a red light on."},
+            {"label": "Trunk room", "icon": "photo", "reply": "That's the one."},
+            {"label": "Suit of armour", "icon": "photo", "reply": "It's empty. Barnaby's checked. Twice a day."}
+          ]
+        },
+        {
+          "type": "still",
+          "head": "TAPE",
+          "prompt": "Scrub the tape. Capture somebody.",
+          "window": ["14:05", "14:25"],
+          "moment": ["14:14", "14:17"],
+          "miss": "A trunk. It breathes.",
+          "feed": {
+            "cam": "CAM 06",
+            "place": "Trunk room",
+            "scene": "room",
+            "tracks": [
+              {"who": "S1", "from": "14:14", "to": "14:17", "path": [[0.3, 0.5], [0.6, 0.7]]},
+              {"who": "X1", "from": "14:20", "to": "14:24", "path": [[0.9, 0.7], [0.1, 0.7]]}
+            ]
+          }
+        },
+        {
+          "type": "who",
+          "head": "NAME",
+          "prompt": "Who is it?",
+          "answer": 0,
+          "options": [
+            {"label": "Barnaby Peek", "icon": "mugshot", "reply": "That's them. Print it."},
+            {"label": "Dame Honoria Hush", "icon": "mugshot", "reply": "No. Look at the clothes."},
+            {"label": "Lottie Count", "icon": "mugshot", "reply": "No. Wrong shape entirely."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J5",
+      "kind": "search",
+      "role": "intel",
+      "tool": "comms_logs",
+      "title": "What's on the scoreboard laptop?",
+      "unlocks": "E41",
+      "steps": [
+        {
+          "type": "pick",
+          "head": "PHONE",
+          "prompt": "Which folder?",
+          "answer": 1,
+          "options": [
+            {"label": "'Rules'", "icon": "log", "reply": "There are nine. Number nine's in a different pen."},
+            {"label": "'Sounds'", "icon": "log", "reply": "A whistle, a gong and one long file."},
+            {"label": "'Holiday'", "icon": "log", "reply": "It's only pictures of boats. Everybody likes boats."}
+          ]
+        },
+        {
+          "type": "pick",
+          "head": "CALL",
+          "prompt": "Which file is odd?",
+          "answer": 1,
+          "options": [
+            {"label": "whistle_loud", "icon": "log", "reply": "It's just a whistle. Ow."},
+            {"label": "count_to_1000_FINAL_final", "icon": "log", "reply": "Why would you need a recording of that?"},
+            {"label": "gong", "icon": "log", "reply": "Nobody's allowed the gong."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J6",
+      "kind": "witness",
+      "role": "field",
+      "tool": "witness_statements",
+      "title": "Interview: Mrs. Tibbs, cook",
+      "unlocks": "E22",
+      "witness": "E12",
+      "steps": [
+        {
+          "type": "approach",
+          "prompt": "Mrs. Tibbs has a flan for you. It's not a choice.",
+          "say": [
+            "Sit down, love. You're thin. Everyone's thin.",
+            "Mrs. Tibbs. Cook. Forty years. I know every cupboard.",
+            "You'll not SHOUT in my KITCHEN! Eat your FLAN!"
+          ]
+        },
+        {
+          "type": "ask",
+          "answer": 2,
+          "options": [
+            {"label": "Is Ollie in the oven?", "reply": "People keep asking that."},
+            {"label": "Do you like hide-and-seek?", "reply": "I'm sick of finding legs in the larder."},
+            {
+              "label": "What about the old trunk?",
+              "replies": ["What about it? It's got somebody in it.", "Oh, he's in there. He's always in there.", "Don't you TOUCH that trunk! He BITES!"]
+            }
+          ]
+        },
+        {
+          "type": "ask",
+          "answer": 0,
+          "options": [
+            {"label": "Who's in the trunk?", "reply": "His lordship. Fat, ginger, thinks he owns the place."},
+            {"label": "What's in the flan?", "reply": "Everything that was in the fridge."},
+            {"label": "Did you look for Ollie?", "reply": "I looked in the biscuits. The biscuits were gone."}
+          ]
+        },
+        {
+          "type": "ask",
+          "answer": 2,
+          "options": [
+            {"label": "Would you hide in a trunk?", "reply": "I'd hide in France."},
+            {"label": "How loud was the counting?", "reply": "I've gone off numbers."},
+            {"label": "Does his lordship eat ham?", "reply": "He'd eat you if you'd got ham in your pocket. That's Marmalade for you."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J7",
+      "kind": "witness",
+      "role": "field",
+      "tool": "witness_statements",
+      "title": "Interview: Dirk, the gardener",
+      "unlocks": "E31",
+      "witness": "E30",
+      "steps": [
+        {
+          "type": "approach",
+          "prompt": "Dirk stands very still. You talk to a tree first.",
+          "say": [
+            "Oh! You found me. I wasn't even playing.",
+            "Dirk. Lawns, roses, hedges. Two of the hedges are people.",
+            "He FOLLOWED me! For NINE HOURS! I've got NERVES now!"
+          ]
+        },
+        {
+          "type": "ask",
+          "answer": 1,
+          "options": [
+            {"label": "Did he say anything?", "reply": "'There, there.' And then he cried a bit."},
+            {
+              "label": "How well could you see in?",
+              "replies": ["It was a bit steamy. I had to rub it.", "Through ivy. With one eye.", "I was HIDING! From BARNABY! What do YOU think?"]
+            },
+            {"label": "Which hedges are people?", "reply": "I'm not allowed to say. It's still round one."}
+          ]
+        },
+        {
+          "type": "ask",
+          "answer": 0,
+          "options": [
+            {"label": "What did it sound like?", "reply": "A thump. A sort of... rolling thump. Like a small motorbike."},
+            {"label": "What was in the sandwich?", "reply": "Ham. I could smell it. We could both smell it."},
+            {"label": "Did you open the trunk?", "reply": "I've got a rule about trunks."}
+          ]
+        },
+        {
+          "type": "ask",
+          "answer": 1,
+          "options": [
+            {"label": "Is Ollie a friend of yours?", "reply": "I've never seen him. Nobody has. That's how good he is."},
+            {"label": "Was he feeding it?", "reply": "Yes! Through a little hole! And a sort of furry... oh, no."},
+            {"label": "Do you like cats?", "reply": "I'm more of a hedge man."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J8",
+      "kind": "scene",
+      "role": "field",
+      "tool": "scene_photos",
+      "title": "Scene visit: tent, tree, next door",
+      "unlocks": "E23",
+      "steps": [
+        {
+          "type": "spot",
+          "place": "The officials' tent",
+          "scene": "hall",
+          "prompt": "What stands out?",
+          "answer": 2,
+          "options": [
+            {"label": "A plate of bacon rolls", "reply": "Fresh. They have them every day. For three weeks.", "pos": [0.2, 0.62]},
+            {"label": "A rule book", "reply": "Rule 9 is still wet.", "pos": [0.52, 0.34]},
+            {"label": "A tin that ticks", "reply": "There's a hum, and a tick, and some tape.", "pos": [0.8, 0.66]}
+          ]
+        },
+        {
+          "type": "spot",
+          "place": "The oak tree",
+          "scene": "garden",
+          "prompt": "What stands out?",
+          "answer": 0,
+          "options": [
+            {"label": "A scarecrow in a visor", "reply": "From the house you'd think somebody was standing here.", "pos": [0.22, 0.36]},
+            {"label": "A robin", "reply": "You've heard that robin before. Exactly that robin.", "pos": [0.5, 0.7]},
+            {"label": "A loudspeaker", "reply": "For the crowd. There is no crowd. They went home.", "pos": [0.78, 0.4]}
+          ]
+        },
+        {
+          "type": "spot",
+          "place": "The lane",
+          "scene": "gate",
+          "prompt": "What stands out?",
+          "answer": 2,
+          "options": [
+            {"label": "A postman", "reply": "He's sitting on the kerb. He's had enough.", "pos": [0.3, 0.72]},
+            {"label": "A hedge", "reply": "You ask if it's a person. It isn't.", "pos": [0.6, 0.2]},
+            {"label": "Another gate", "reply": "Another sign. HALLOW HALL. Read it again.", "pos": [0.82, 0.64]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J9",
+      "kind": "identify",
+      "role": "field",
+      "tool": "scene_photos",
+      "title": "What's ticking under the table?",
+      "unlocks": "E42",
+      "steps": [
+        {
+          "type": "profile",
+          "prompt": "Three things you noticed about it.",
+          "wanted": ["Ticks", "In a biscuit tin", "Taped down"],
+          "answer": 2,
+          "options": [
+            {"label": "A clockwork mouse", "facts": ["Ticks", "Runs about", "Chased by Marmalade"], "reply": "He got it in week one."},
+            {"label": "A biscuit", "facts": ["In a biscuit tin", "Quiet", "Delicious"], "reply": "If it's ticking, don't eat it."},
+            {"label": "A stopwatch", "facts": ["Ticks", "In a biscuit tin", "Taped down"], "reply": "Somebody really doesn't want it to stop."}
+          ]
+        }
+      ]
+    }
+  ],
+  "chains": [
+    {
+      "id": "C1",
+      "kind": "reconstruct",
+      "from": {"role": "intel", "item": "E04"},
+      "to": {"role": "field", "dig": "D16"},
+      "ask": "Follow his last steps",
+      "result": "E33"
+    },
+    {
+      "id": "C2",
+      "kind": "identify",
+      "from": {"role": "field", "item": "E13"},
+      "to": {"role": "intel", "dig": "D17"},
+      "ask": "Find out who sent that message",
+      "result": "E34"
+    },
+    {
+      "id": "C3",
+      "kind": "statement",
+      "from": {"role": "lead", "item": "E01"},
+      "to": {"role": "forensic", "dig": "D18"},
+      "ask": "Test the radio from the kitchen",
+      "result": "E35"
+    },
+    {
+      "id": "C4",
+      "kind": "alibi",
+      "from": {"role": "forensic", "item": "E10"},
+      "to": {"role": "lead", "dig": "D19"},
+      "ask": "Ask who has been at the gate",
+      "result": "E36"
+    }
+  ],
+  "two_views": [
+    {
+      "id": "V1",
+      "event": "What did Barnaby do during the count?",
+      "a": "E01",
+      "b": "E05",
+      "true": "b",
+      "explains": "E24",
+      "note": "Barnaby says his eyes were shut; the garden camera has him peeking at 14:06 and following a gardener. His interview admits it."
+    },
+    {
+      "id": "V2",
+      "event": "What was in the trunk at 14:12?",
+      "a": "E30",
+      "b": "E07",
+      "true": "b",
+      "explains": "E31",
+      "note": "Dirk saw a tail in the end; the radio has somebody asking about hedges and passing round ham from 14:12 to 14:50."
+    }
+  ],
+  "witness_tells": [{"witness": "E30", "tell": "E31", "job": "J7", "kind": "mistaken_identity", "note": "What Barnaby was sitting on was a cat."}],
+  "verifies": {
+    "E30": {"role": "field", "tool": "witness_statements", "text": "Find Dirk. Try the hedges (Witness Statements)."},
+    "E07": {"role": "intel", "tool": "comms_logs", "text": "Play the radio log again (Comms)."},
+    "E01": {"role": "intel", "tool": "access_logs", "text": "Check the garden camera (Surveillance)."},
+    "E05": {"role": "lead", "tool": "suspect_files", "text": "Ask Barnaby about gardeners (Suspect Files)."},
+    "E11": {"role": "field", "tool": "witness_statements", "text": "Ask the cook who sleeps in there (Witness Statements)."}
+  },
+  "reliability": {
+    "untrue": [
+      {"item": "E01", "kind": "lie", "truth": "Peeked at 14:06 and followed a gardener", "by": "E05"},
+      {"item": "E03", "kind": "lie", "truth": "A looped tape did the counting", "by": "E41"},
+      {"item": "E06", "kind": "forgery", "truth": "Ollie can't spell. This text can", "by": "E19"},
+      {"item": "E11", "kind": "mistake", "truth": "It's cat hair. The cat is enormous", "by": "E22"},
+      {"item": "E30", "kind": "mistake", "truth": "It was a cat, and it wanted ham", "by": "E31"}
+    ],
+    "half": ["E17", "E34"]
+  },
+  "frame": {
+    "who": "S1",
+    "how": "M2",
+    "why": "W2",
+    "items": ["E01", "E04", "E09", "E11", "E30"],
+    "cleared_by": ["E20", "E22", "E31", "E40"],
+    "note": "Barnaby lied about peeking, his band opened the trunk room, his hands are on the lid, there's ginger hair inside and a witness heard thumping. He's come second five times. He was sitting on a cat."
+  },
+  "rooms": ["interrogation", "forensics", "cctv", "archive"],
+  "interrogation": {
+    "questions": [
+      ["What were you doing at ten past two?", "How long can this go on?", "Who's been up a ladder lately?"],
+      ["Do you want him to be found?", "What did you think of last year's final?", "What's next door?"],
+      ["How are you being paid?", "Where would YOU hide?", "What have you got planned after this?"]
+    ],
+    "suspects": {
+      "S1": {
+        "crack": "E24",
+        "crack_line": "I PEEKED! At two HUNDRED! He was WEEDING!",
+        "rounds": [
+          {
+            "sore": 0,
+            "tell": "He puts both hands over his eyes. He opens two fingers.",
+            "lie": "Nose to the wall! Eyes shut! I didn't see any roses!",
+            "calm": "It can't! It can't go on! I've run out of cupboards!"
+          },
+          {
+            "sore": 0,
+            "tell": "He checks under his chair.",
+            "lie": "Yes! No! I want to find him! ME! Nobody else!",
+            "calm": "A house. I'm only allowed to look in this one. It's rule 9."
+          },
+          {
+            "sore": 2,
+            "tell": "His eyes fill up at 'after this'.",
+            "lie": "I'd get a cat! No reason! I just think I'd like a cat!",
+            "calm": "In a trunk. No! Not a trunk! Why did I say trunk!"
+          }
+        ]
+      },
+      "S2": {
+        "crack": "E25",
+        "crack_line": "Of course I can HEAR! I've always been able to HEAR!",
+        "rounds": [
+          {
+            "sore": 2,
+            "tell": "She answers 'ladder' before you've finished saying it.",
+            "lie": "WHAT? A LADDER? I DIDN'T HEAR A THING, DEAR.",
+            "calm": "As long as it likes, dear. It's forty an hour."
+          },
+          {
+            "sore": 2,
+            "tell": "Her trumpet droops at 'next door'.",
+            "lie": "There's nothing next door! There's a cheap COPY next door!",
+            "calm": "Last year they used a tent. It blew away. Ha."
+          },
+          {
+            "sore": 0,
+            "tell": "She looks at her roof and smiles.",
+            "lie": "PAID? WHAT? PARDON? ...In advance would be nice.",
+            "calm": "In the bath, dear. Nobody ever looks."
+          }
+        ]
+      },
+      "S3": {
+        "crack": "E15",
+        "crack_line": "He was found in four MINUTES last year! FOUR!",
+        "rounds": [
+          {
+            "sore": 0,
+            "tell": "She gets to 206 in her head, and coughs.",
+            "lie": "Counting! Out loud! All of it! In order!",
+            "calm": "Rule 9: 'until the last player is found'. It's very clear."
+          },
+          {
+            "sore": 1,
+            "tell": "The whistle falls out of her mouth at 'last year'.",
+            "lie": "It was fine. It was short. Short can be fine. It was TOO SHORT.",
+            "calm": "Of course I do. Eventually. There's no rush."
+          },
+          {
+            "sore": 2,
+            "tell": "She counts something on her fingers. Portholes, maybe.",
+            "lie": "After? I haven't planned anything! It's not till the 14th!",
+            "calm": "By the hour. We all are. Ask anybody. Ask ALL of them."
+          }
+        ]
+      }
+    }
+  },
+  "forensics_lab": {
+    "sample": "The holly leaf from the sign",
+    "microscope": {
+      "prompt": "Under the lens: a shiny leaf with seven spikes. Which reference matches?",
+      "options": ["Hollow Hall's oak", "Marmalade", "Next door's hedge"],
+      "answer": 2
+    },
+    "uv": {
+      "prompt": "Sweep the UV lamp over the leaf. Swab the stain that matters.",
+      "spots": [
+        {"label": "Snail (glows silver)", "pos": [0.7, 0.35]},
+        {"label": "Blue gate paint (glows violet)", "pos": [0.25, 0.65]},
+        {"label": "Flan (glows, and hums)", "pos": [0.45, 0.85]}
+      ],
+      "answer": 1
+    },
+    "reagents": {
+      "prompt": "Manual, page 32: 'Developer never goes first. Dye goes straight after buffer.'",
+      "options": ["Buffer", "Dye", "Developer"],
+      "order": [0, 1, 2]
+    },
+    "readout": "HOLLY, INK, PAINT",
+    "unlocks": "E26"
+  },
+  "cctv": {
+    "window": ["14:00", "14:30"],
+    "cast": {
+      "S1": {"look": "yellow tracksuit, magnifying glass", "color": "gold", "hat": "hair"},
+      "S2": {"look": "long gown, ear trumpet", "color": "coral", "hat": "hair"},
+      "S3": {"look": "striped shirt, whistle", "color": "charcoal", "hat": "cap"},
+      "X1": {"look": "gardener in a green hat", "color": "plant", "hat": "cap"}
+    },
+    "feeds": [
+      {
+        "cam": "CAM 01",
+        "place": "The oak tree",
+        "scene": "garden",
+        "tracks": [
+          {"who": "S3", "from": "14:00", "to": "14:20", "path": [[0.5, 0.6], [0.5, 0.6]]},
+          {"who": "S1", "from": "14:00", "to": "14:06", "path": [[0.2, 0.7], [0.3, 0.7]]}
+        ]
+      },
+      {
+        "cam": "CAM 02",
+        "place": "The kitchen garden",
+        "scene": "stalls",
+        "tracks": [
+          {"who": "X1", "from": "14:01", "to": "14:13", "path": [[0.1, 0.7], [0.8, 0.8]]},
+          {"who": "S2", "from": "14:20", "to": "14:27", "path": [[0.9, 0.6], [0.3, 0.7]]},
+          {"who": "X1", "from": "14:20", "to": "14:28", "path": [[0.2, 0.8], [0.6, 0.8]]}
+        ]
+      },
+      {"cam": "CAM 03", "place": "The lane", "scene": "street", "tracks": [{"who": "S3", "from": "14:08", "to": "14:16", "path": [[0.1, 0.8], [0.8, 0.7]]}]}
+    ],
+    "marks": ["14:03", "14:11", "14:22"],
+    "answer": {"mark": 1, "who": "S3"},
+    "unlocks": "E27",
+    "locker": {"code": "285", "clue": "E10", "unlocks": "E28"}
+  },
+  "archive": {"aisle": "witness", "date": "30 Jul", "box": "W-73", "boxes": ["W-37", "W-73", "W-77"], "clue": "E08", "unlocks": "E29"},
+  "vary": {
+    "details": [
+      {"find": "Marmalade", "pool": ["Marmalade", "Biscuit", "Sir Fluff"]},
+      {"find": "Mrs. Tibbs", "pool": ["Mrs. Tibbs", "Mrs. Figg", "Mrs. Dabney"]},
+      {"find": "$38", "pool": ["$38", "$42", "$36"]}
+    ],
+    "herrings": [
+      {
+        "witness": {
+          "title": "Witness: Peggy, birdwatcher",
+          "pin": {"piece": "quote", "big": "PEEK HID A BODY", "fact": "in the lake, 14:12"},
+          "body": "Twelve minutes past two, through my binoculars. Yellow tracksuit, up to the knees in the lake, pushing something under the water. It was ginger. It said 'quack', but they do, at the end.",
+          "timestamp": "14:12"
+        },
+        "tell": {
+          "title": "Signed statement: Peggy",
+          "pin": {"piece": "quote", "big": "IT WAS A DUCK", "fact": "he was yellow. So was I."},
+          "body": "I'd got my binoculars the wrong way round, and it was a duck, and it was pushing itself. They do that. The yellow was a canoe. I'm quite new to birds."
+        },
+        "interview": {
+          "title": "Interview: Peggy, birdwatcher",
+          "prompt": "Peggy watches you through binoculars. You're very near.",
+          "options": [
+            {"label": "Which bird is that?", "reply": "Brown.", "retry_s": 20},
+            {"label": "Did it come back up?", "reply": "Yes. It'd got a fish. ...Oh, it'd got a FISH.", "tells": true},
+            {"label": "Can you see Ollie?", "reply": "I can see everything. I just don't know what it is.", "retry_s": 20}
+          ]
+        },
+        "view": {
+          "event": "What was in the trunk at 14:12?",
+          "note": "Peggy saw a duck having lunch; the radio has somebody asking about hedges from a sandwich-filled room from 14:12 to 14:50."
+        },
+        "kind": "mistaken_identity",
+        "note": "The 'body' was a duck. The 'tracksuit' was a canoe.",
+        "verify": "Call Peggy (Witness Statements).",
+        "truth": "It was a duck beside a yellow canoe"
+      },
+      {
+        "witness": {
+          "title": "Witness: Wilf, ice cream van",
+          "pin": {"piece": "quote", "big": "PEEK BOUGHT ROPE", "fact": "and laughed, 14:12"},
+          "body": "He came to my van at twelve minutes past two and asked if I'd got any rope. I said I do cones. He laughed like a drain and said 'then I'll use sauce'. Barnaby Peek, that was. In yellow.",
+          "timestamp": "14:12"
+        },
+        "tell": {
+          "title": "Signed statement: Wilf",
+          "pin": {"piece": "quote", "big": "STRAWBERRY ROPE", "fact": "and a boy called Ben"},
+          "body": "It's a sweet. It's called a strawberry rope. And he was seven. He was called Ben. He did have a yellow top on. I need to get my eyes tested, and my ears."
+        },
+        "interview": {
+          "title": "Interview: Wilf, ice cream van",
+          "prompt": "Wilf gives you a cone. There's a fly in it. It's his now.",
+          "options": [
+            {"label": "How tall was he?", "reply": "Up to the hatch. He had to jump. ...Grown-ups don't jump, do they?", "tells": true},
+            {"label": "Any chocolate ones left?", "reply": "There's been no crowd for three weeks. There's ONLY chocolate ones left.", "retry_s": 20},
+            {"label": "Did you see Ollie?", "reply": "If I had I wouldn't say. I'm rooting for him.", "retry_s": 20}
+          ]
+        },
+        "view": {
+          "event": "What was in the trunk at 14:12?",
+          "note": "Wilf sold a sweet to a boy called Ben; the radio has somebody asking about hedges from 14:12 to 14:50."
+        },
+        "kind": "mistaken_identity",
+        "note": "The 'rope' was a sweet and the customer was seven.",
+        "verify": "Call Wilf (Witness Statements).",
+        "truth": "He sold a sweet to a boy called Ben"
+      }
+    ]
+  }
+}

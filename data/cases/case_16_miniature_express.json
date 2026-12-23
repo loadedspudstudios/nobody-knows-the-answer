@@ -1,0 +1,1376 @@
+{
+  "id": "case_16",
+  "number": "016",
+  "title": "Murder on the Miniature Express",
+  "type": "Murder",
+  "category": "murder",
+  "difficulty": 6,
+  "est_minutes": 10,
+  "timer_seconds": 600,
+  "special_condition": "none",
+  "unlock_reputation": 60,
+  "timeline": {"start": "17:30", "end": "22:00"},
+  "briefing": {
+    "summary": "Lionel Puffett, president of the Little Wickham Model Railway Club, is dead in the club loft. The door was locked from the inside. The key was in his pocket. There was nobody up there with him except 212 plastic commuters, and they're not talking.",
+    "victim": "Lionel Puffett, 70, club president, whistle on a string",
+    "location": "The locked loft, Little Wickham Model Railway Club",
+    "time_window": "Locked himself in 20:30. Found 21:20."
+  },
+  "suspects": [
+    {
+      "id": "S1",
+      "name": "Percy Vane",
+      "mug": {"skin": 0, "hair": "bald", "hair_color": "brown", "hat": "none", "face": "none", "glasses": "round", "top": "khaki"},
+      "occupation": "Club treasurer",
+      "id_tag": "Loft key 1",
+      "look": "Beige cardigan, bicycle clips, jumps when spoken to"
+    },
+    {
+      "id": "S2",
+      "name": "Hilda Buckle",
+      "mug": {"skin": 2, "hair": "bun", "hair_color": "grey", "hat": "cap", "face": "brows", "glasses": "none", "top": "navy"},
+      "occupation": "Vice president, wants to be president",
+      "id_tag": "Loft key 2",
+      "look": "Boiler suit, oil can, voice like a station announcement"
+    },
+    {
+      "id": "S3",
+      "name": "Dr. Owen Tack",
+      "mug": {"skin": 1, "hair": "short", "hair_color": "grey", "hat": "none", "face": "brows", "glasses": "monocle", "top": "brown"},
+      "occupation": "Dentist. Makes the club's tiny trees.",
+      "id_tag": "Loft key 3",
+      "look": "Tweed jacket, tweezers, moss in his eyebrows"
+    }
+  ],
+  "methods": [
+    {"id": "M1", "label": "A very heavy train off the top shelf"},
+    {"id": "M2", "label": "Something in his tea"},
+    {"id": "M3", "label": "A live wire on the signal box"}
+  ],
+  "motives": [
+    {"id": "W1", "label": "He was selling the railway"},
+    {"id": "W2", "label": "To be the next president"},
+    {"id": "W3", "label": "He called the trees 'bushes'"}
+  ],
+  "solution": {
+    "who": "S3",
+    "how": "M1",
+    "why": "W1",
+    "explanation": "Lionel had sold the whole railway to a theme restaurant. The trees were going for eleven dollars a kilo. Dr. Tack had made all eleven thousand by hand. At 18:18 he filled the Miniature Express with dental lead, typed one extra train into the timetable, and went home. At 20:47, with everybody somewhere else, the heaviest train in the world came round the top shelf bend at full speed, right on time. The tea was a decoy. The 'bushes' joke was from 1998, and he'd laughed."
+  },
+  "evidence": [
+    {
+      "id": "E01",
+      "role": "lead",
+      "tool": "suspect_files",
+      "kind": "statement",
+      "title": "Statement: Percy Vane",
+      "pin": {"piece": "quote", "big": "AT HOME ALL EVENING", "fact": "counting the biscuit tin"},
+      "body": "I was at home. All evening. Counting the biscuit money. It comes to four dollars. It always comes to four dollars. Lionel said he'd found 'a solution' to the money. He was smiling. I didn't care for it.",
+      "leads_from": [{"ask": "intel", "kind": 0, "who": "S1"}]
+    },
+    {
+      "id": "E02",
+      "role": "lead",
+      "tool": "suspect_files",
+      "kind": "statement",
+      "title": "Statement: Hilda Buckle",
+      "pin": {"piece": "quote", "big": "I SHOUTED AT HIM", "fact": "'and I'd do it again'"},
+      "body": "I SHOUTED AT HIM AT SEVEN. I SHALL BE PRESIDENT NOW, AND I'M SORRY, IN THAT ORDER. I made him his tea at quarter to eight, as I always do. He always says it tastes of oil. IT DOES.",
+      "leads_from": [{"ask": "intel", "kind": 0, "who": "S2"}]
+    },
+    {
+      "id": "E03",
+      "role": "lead",
+      "tool": "suspect_files",
+      "kind": "statement",
+      "title": "Statement: Dr. Owen Tack",
+      "pin": {"piece": "quote", "big": "NOT UP THERE TODAY", "fact": "surgery, then home"},
+      "body": "I haven't been up to the loft since Sunday. I had patients until seven and then I went home to a very small oak. Poor Lionel. He used to call my trees 'bushes'. We'd laugh. Everybody knows about the bushes.",
+      "leads_from": [{"ask": "intel", "kind": 0, "who": "S3"}]
+    },
+    {
+      "id": "E04",
+      "role": "intel",
+      "tool": "access_logs",
+      "kind": "log",
+      "title": "Loft door log",
+      "pin": {"piece": "slip", "big": "KEY 2 AT 20:44", "fact": "three minutes before"},
+      "body": "From the loft computer:\n20:18 Key 3 IN\n20:29 Key 3 OUT\n20:44 Key 2 IN\n20:46 Key 2 OUT\n22:30 Key 0 IN, bolted from inside",
+      "timestamp": "20:44",
+      "leads_from": [{"dig": "D8", "text": "line up two of the logs"}]
+    },
+    {
+      "id": "E05",
+      "role": "intel",
+      "tool": "access_logs",
+      "kind": "log",
+      "title": "Slot car club camera",
+      "pin": {"piece": "slip", "big": "PERCY, RACING", "fact": "19:30 to 21:05"},
+      "body": "19:30 a man in a beige cardigan takes off his bicycle clips and puts on racing gloves. 20:47 he's winning. 21:05 he looks at the clock, says a very bad word and pedals off.",
+      "timestamp": "19:30"
+    },
+    {
+      "id": "E06",
+      "role": "intel",
+      "tool": "comms_logs",
+      "kind": "email",
+      "title": "Email: Buckle to Puffett",
+      "pin": {"piece": "slip", "big": "'OVER MY DEAD BODY'", "fact": "'or, failing that, yours'"},
+      "body": "Hilda Buckle, 19:12: 'I HAVE HEARD ABOUT THE SALE. OVER MY DEAD BODY, LIONEL. OR, FAILING THAT, YOURS. YOUR TEA IS ON THE LADDER. YOURS SINCERELY.'"
+    },
+    {
+      "id": "E07",
+      "role": "intel",
+      "tool": "comms_logs",
+      "kind": "log",
+      "title": "Radio quiz call sheet",
+      "pin": {"piece": "slip", "big": "CALLER 4, ON AIR", "fact": "20:35 to 21:10"},
+      "body": "'Gauge Night', live on Wickham FM. 20:35 caller 4 comes on to answer one question about axles. 21:10 caller 4 is still answering it. The sheet says 'loud' and 'will not hang up'.",
+      "timestamp": "20:35"
+    },
+    {
+      "id": "E08",
+      "role": "intel",
+      "tool": "money_records",
+      "kind": "record",
+      "title": "Letter: Choo-Choo Burger",
+      "pin": {"piece": "news", "big": "$80,000 FOR THE LOT", "fact": "trees by the kilo"},
+      "body": "A theme restaurant is buying the entire railway. '1 village, 1 viaduct, 212 commuters. Greenery at $11 a kilo.' It's countersigned by L. Puffett. Someone has put it back in the envelope the wrong way round.",
+      "leads_from": [{"job": "J3", "text": "see who has been shopping lately"}]
+    },
+    {
+      "id": "E09",
+      "role": "forensic",
+      "tool": "print_compare",
+      "kind": "print",
+      "model": "PROP_EvPrintCard",
+      "title": "Print on the teacup",
+      "pin": {"piece": "print", "big": "BUCKLE'S HAND", "fact": "oil, and a lot of it"},
+      "matches": "S2",
+      "body": "A big oily hand, right round the cup. She made the tea. She says so. She'd say so to a stadium. Compare against the 3 suspect print cards.",
+      "leads_from": [{"dig": "D5", "text": "dust the timetable keyboard"}]
+    },
+    {
+      "id": "E10",
+      "role": "forensic",
+      "tool": "evidence_exam",
+      "kind": "photo",
+      "title": "Lionel's cap",
+      "pin": {"piece": "bag", "big": "DENTED FROM ABOVE", "fact": "one sharp corner", "prop": "PROP_EvidenceBag"},
+      "body": "The president's cap has one deep square dent in the top. There's a green crumb in it, and a scratch of gold paint. The box he kept it in is marked 'CCTV evidence locker, code 527'.",
+      "leads_from": [{"dig": "D6", "text": "look closer at the cap"}]
+    },
+    {
+      "id": "E11",
+      "role": "forensic",
+      "tool": "lab_request",
+      "kind": "lab",
+      "model": "PROP_EvSample",
+      "title": "Lab: the tea",
+      "pin": {"piece": "bag", "big": "SLEEPING DROPS", "fact": "enough for a horse", "prop": "PROP_EvSample"},
+      "delay_s": 45,
+      "body": "There are sleeping drops in this tea. A lot. A little brown bottle was found in Hilda Buckle's toolbox, wiped so clean that it squeaks."
+    },
+    {
+      "id": "E12",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Witness: Mrs. Lamb, downstairs",
+      "pin": {"piece": "quote", "big": "A TRAIN AT 20:47", "fact": "then one big bump"},
+      "body": "They stop the trains at eight. It's in the lease. But at 20:47 one went round, a slow heavy one, and it made my teeth buzz. Then a bump. Then he didn't say 'mind the doors'. He always says it.",
+      "timestamp": "20:47",
+      "leads_from": [{"job": "J6", "text": "ask Mrs. Lamb about that train"}]
+    },
+    {
+      "id": "E13",
+      "role": "field",
+      "tool": "scene_photos",
+      "kind": "photo",
+      "title": "Photo: the loft floor",
+      "pin": {"piece": "photo", "big": "THE EXPRESS CRASHED", "fact": "14 commuters down", "prop": "PROP_CamcorderTripod"},
+      "body": "The Miniature Express is lying in the middle of the village green, a long way from any track. Fourteen commuters have fallen over. A tiny oak has been stood back up. By somebody. Or it never fell.",
+      "timestamp": "21:25",
+      "leads_from": [{"job": "J8", "text": "go and look round the loft"}]
+    },
+    {
+      "id": "E14",
+      "role": "field",
+      "tool": "location_map",
+      "kind": "map",
+      "title": "Plan of the layout",
+      "pin": {"piece": "map", "big": "ONE VERY TIGHT BEND", "fact": "right above his chair"},
+      "body": "The top shelf runs over the president's chair with one tight bend. 'SLOW!' is written on it. The surgery is 9 minutes off, the slot car club 14. On the back: 'Records Archive, FINANCIAL, 12 Jun, box F-21'.",
+      "leads_from": [{"dig": "D14", "text": "check the walking times"}]
+    },
+    {
+      "id": "E15",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Interview: Dr. Owen Tack (rattled)",
+      "pin": {"piece": "quote", "big": "BY THE KILO", "fact": "'who weighs a wood?'"},
+      "hidden": true,
+      "body": "Bushes was a JOKE. I laughed. I had it put on a mug. But by the KILO? Who... I read that somewhere. In a magazine. In my own waiting room."
+    },
+    {
+      "id": "E16",
+      "role": "intel",
+      "tool": "money_records",
+      "kind": "record",
+      "title": "Warrant: the surgery cupboard",
+      "pin": {"piece": "news", "big": "TWO LEAD APRONS", "fact": "there should be nine"},
+      "hidden": true,
+      "body": "A dentist needs lead aprons for the X-rays. There are nine hooks and two aprons. The nurse says seven went 'to be cleaned'. The cleaner says he has never cleaned an apron that heavy, and he'd remember."
+    },
+    {
+      "id": "E17",
+      "role": "forensic",
+      "tool": "print_compare",
+      "kind": "print",
+      "model": "PROP_EvPrintCard",
+      "title": "Clean lift: the keyboard",
+      "pin": {"piece": "print", "big": "TWEEZER HANDS", "fact": "but he fixes it on Sundays"},
+      "hidden": true,
+      "matches": "S3",
+      "body": "A light neat fingertip on the keys 2, 4 and 7. It's his. He does mend the keyboard on Sundays. The lab can't tell you which Sunday. Compare against the 3 suspect print cards."
+    },
+    {
+      "id": "E18",
+      "role": "forensic",
+      "tool": "evidence_exam",
+      "kind": "photo",
+      "title": "Detail: the green crumb",
+      "pin": {"piece": "bag", "big": "ONE TINY LEAF", "fact": "glued on by hand", "prop": "PROP_EvidenceBag"},
+      "hidden": true,
+      "body": "A leaf the size of a full stop, with a vein drawn on it. There are eleven thousand trees up here, so it could have come off any of them. It could also have come off a sleeve."
+    },
+    {
+      "id": "E19",
+      "role": "forensic",
+      "tool": "lab_request",
+      "kind": "record",
+      "model": "PROP_EvSample",
+      "title": "Lab result: the sleeping drops",
+      "pin": {"piece": "bag", "big": "STILL ON THE SPOON", "fact": "he never drank it", "prop": "PROP_EvSample"},
+      "hidden": true,
+      "body": "There are drops in the tea, but there's no tea in Lionel. The cup is full to the line. Whatever happened to him up there, he was wide awake for it."
+    },
+    {
+      "id": "E20",
+      "role": "intel",
+      "tool": "access_logs",
+      "kind": "match",
+      "title": "MATCH: 20:47 and the quiz",
+      "pin": {"piece": "slip", "big": "CALLER 4 WAS HILDA", "fact": "on air till 21:10"},
+      "hidden": true,
+      "body": "The recording has a voice shouting 'AXLES' from 20:35.\nThe number is Hilda Buckle's kitchen.\nAt 20:44 she was on the radio, at length.",
+      "timestamp": "20:44"
+    },
+    {
+      "id": "E21",
+      "role": "intel",
+      "tool": "money_records",
+      "kind": "record",
+      "title": "Receipt: the chemist's",
+      "pin": {"piece": "news", "big": "DROPS, FOR A PATIENT", "fact": "on a dentist's form"},
+      "hidden": true,
+      "body": "Little Wickham Chemist, yesterday: one bottle of sleeping drops, on a dental form, 'for a nervous patient'. The chemist remembers the eyebrows. She thought they were ill."
+    },
+    {
+      "id": "E22",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Signed statement: Mrs. Lamb",
+      "pin": {"piece": "quote", "big": "NOBODY WAS UP THERE", "fact": "just his chair, creaking"},
+      "hidden": true,
+      "body": "I know everyone's feet. There was one pair up there at 20:47, and it was his, and they were up on the desk. Nobody else came or went. The train did it on its own."
+    },
+    {
+      "id": "E23",
+      "role": "field",
+      "tool": "scene_photos",
+      "kind": "photo",
+      "title": "Close-up: the loft clock",
+      "pin": {"piece": "photo", "big": "IT'S ON RAILWAY TIME", "fact": "two hours fast", "prop": "PROP_CamcorderTripod"},
+      "hidden": true,
+      "body": "The loft computer takes its time from the station clock on the layout. The station clock says 23:31. The photo was taken at 21:31. Every line in that door log is two hours out.",
+      "timestamp": "21:31"
+    },
+    {
+      "id": "E24",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Interview: Percy Vane (rattled)",
+      "pin": {"piece": "quote", "big": "HE RACES SLOT CARS", "fact": "as 'The Beige Bullet'"},
+      "hidden": true,
+      "body": "They're CARS! On a TRACK! It's the same THING! No, it isn't, I know it isn't! If they find out I like CARS I'll never hold the biscuit tin again!"
+    },
+    {
+      "id": "E25",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Interview: Hilda Buckle (rattled)",
+      "pin": {"piece": "quote", "big": "SHE LOST THE QUIZ", "fact": "it was a trick question"},
+      "hidden": true,
+      "body": "THE ANSWER WAS SIX AXLES. THEY SAID FOUR. I DISCUSSED IT WITH THEM FOR THIRTY-FIVE MINUTES. I HAVE BEEN BANNED FROM THE RADIO."
+    },
+    {
+      "id": "E26",
+      "role": "forensic",
+      "tool": "lab_request",
+      "kind": "record",
+      "model": "PROP_EvSample",
+      "title": "Lab sequence: the gold paint",
+      "pin": {"piece": "bag", "big": "FROM THE EXPRESS", "fact": "engine number 1", "prop": "PROP_EvSample"},
+      "hidden": true,
+      "body": "The scratch on the cap is gold paint from the front of the Miniature Express. It weighs two pounds. Two pounds wouldn't dent a hat like this. Something about that train isn't right."
+    },
+    {
+      "id": "E27",
+      "role": "intel",
+      "tool": "access_logs",
+      "kind": "record",
+      "title": "CCTV: two Tacks at 18:21",
+      "pin": {"piece": "photo", "big": "ONE IS A SKELETON", "fact": "surgery vs. ladder", "prop": "PROP_CRTMonitor"},
+      "hidden": true,
+      "body": "At 18:21 Dr. Tack is in his surgery window on CAM 02 and on the loft ladder on CAM 01 with a very heavy bag. The one in the window is the waiting room skeleton in tweed. It has better posture.",
+      "timestamp": "18:21"
+    },
+    {
+      "id": "E28",
+      "role": "intel",
+      "tool": "money_records",
+      "kind": "record",
+      "title": "Locker: Lionel's whistle",
+      "pin": {"piece": "bag", "big": "A NOTE: 'TELL OWEN'", "fact": "crossed out", "prop": "PROP_Parcel"},
+      "hidden": true,
+      "body": "Bagged in the CCTV evidence locker: a whistle and a to-do list. 'Sell railway. Buy hat. Tell Percy. Tell Hilda. Tell Owen about the trees.' The last one's crossed out, and next to it: 'coward'."
+    },
+    {
+      "id": "E29",
+      "role": "intel",
+      "tool": "money_records",
+      "kind": "record",
+      "title": "Archive: the 1998 minutes",
+      "pin": {"piece": "news", "big": "HE LAUGHED TOO", "fact": "'bushes', and a mug"},
+      "hidden": true,
+      "body": "Club accounts, 12 Jun 1998: 'One mug, printed BUSHES, for Dr. Tack, at his own request. $4.' Under it, in his writing: 'Best joke Lionel ever made.'"
+    },
+    {
+      "id": "E30",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Witness: Col, chip shop",
+      "pin": {"piece": "quote", "big": "SHE WENT UP AT 20:45", "fact": "with a cup in her hand"},
+      "body": "I saw Hilda Buckle on the loft stairs at quarter to nine with a cup of tea. Boiler suit, cap, the lot. You can see right in from the fryer. She looked like murder.",
+      "timestamp": "20:45"
+    },
+    {
+      "id": "E31",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Signed statement: Col",
+      "pin": {"piece": "quote", "big": "MY CLOCK'S BROKEN", "fact": "it's always quarter to 9"},
+      "hidden": true,
+      "body": "She'd got the tea, so it was tea time, so it was before eight. My clock says quarter to nine. It has said quarter to nine since the flood. It's been a very long shift."
+    },
+    {
+      "id": "E32",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Sealed statement: the quiz host",
+      "pin": {"piece": "quote", "big": "SHE WOULDN'T HANG UP", "fact": "from 20:35, live"},
+      "hidden": true,
+      "body": "I've got caller 4 on tape from 20:35 until we cut the line at 21:10. She was in her kitchen. You can hear a kettle, and you can hear the kettle give up."
+    },
+    {
+      "id": "E33",
+      "role": "forensic",
+      "tool": "evidence_exam",
+      "kind": "photo",
+      "title": "Time of death: 20:47",
+      "pin": {"piece": "bag", "big": "HIT, NOT DRUGGED", "fact": "the tea was untouched", "prop": "PROP_EvSample"},
+      "hidden": true,
+      "body": "He was well until 20:47. The cup is full, the biscuit's been bitten once, and his watch stopped under something heavy. It stopped with no one else in a locked room.",
+      "timestamp": "20:47"
+    },
+    {
+      "id": "E34",
+      "role": "intel",
+      "tool": "access_logs",
+      "kind": "match",
+      "title": "MATCH: the 18:20 log-in",
+      "pin": {"piece": "slip", "big": "TYPED AS 'GUEST'", "fact": "for nine minutes"},
+      "hidden": true,
+      "body": "Somebody logged into the loft computer as 'guest' and typed for nine minutes.\nTaking off two hours, that's 18:20 to 18:29.\nAll three key holders know the password. It's 'choochoo'.",
+      "timestamp": "18:20"
+    },
+    {
+      "id": "E35",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Witness follow-up: Mrs. Lamb, on feet",
+      "pin": {"piece": "quote", "big": "TWO SETS, EARLIER", "fact": "one of them was heavy"},
+      "hidden": true,
+      "body": "There were feet before tea, too. One went up heavy and came down light, about twenty past six. Then boots, about quarter to seven, up and down. That one was Hilda. She salutes the engine every night."
+    },
+    {
+      "id": "E36",
+      "role": "lead",
+      "tool": "suspect_files",
+      "kind": "statement",
+      "title": "Interview: Hilda Buckle, about the bottle",
+      "pin": {"piece": "quote", "big": "'THAT'S NOT MINE'", "fact": "'I SLEEP LIKE A LOG'"},
+      "hidden": true,
+      "body": "DROPS? ME? I'M ASLEEP BY TEN PAST TEN. That toolbox lives under the ladder with NO LOCK ON IT. I've had a sandwich stolen, a spanner, and now I've had something PUT IN."
+    },
+    {
+      "id": "E37",
+      "role": "forensic",
+      "tool": "lab_request",
+      "kind": "record",
+      "inconclusive": true,
+      "title": "Smudged lift: the keyboard",
+      "pin": {"piece": "print", "big": "INCONCLUSIVE", "fact": "crumbs in the O"},
+      "hidden": true,
+      "body": "A fingertip, or a crumb, or a commuter. The lab has put the commuter back."
+    },
+    {
+      "id": "E38",
+      "role": "forensic",
+      "tool": "print_compare",
+      "kind": "print",
+      "model": "PROP_EvMug",
+      "title": "Print on the racing mug",
+      "pin": {"piece": "print", "big": "PERCY'S OTHER LIFE", "fact": "'1st: Beige Bullet'"},
+      "hidden": true,
+      "matches": "S1",
+      "confidence": 94,
+      "body": "A winner's mug from the slot car club, still warm at five past nine. One clean print, and a tiny flag. He kissed it. You can tell."
+    },
+    {
+      "id": "E39",
+      "role": "forensic",
+      "tool": "lab_request",
+      "kind": "record",
+      "model": "PROP_EvSample",
+      "title": "Lab: the tiny coal wagons",
+      "pin": {"piece": "bag", "big": "FULL OF DENTAL LEAD", "fact": "under a layer of moss", "prop": "PROP_EvSample"},
+      "hidden": true,
+      "body": "Six little wagons, all packed with cut-up sheet lead and covered with moss so that nobody would notice. It's very neat, patient work. The train weighed eleven kilos."
+    },
+    {
+      "id": "E40",
+      "role": "intel",
+      "tool": "access_logs",
+      "kind": "photo",
+      "title": "Still: the loft ladder",
+      "pin": {"piece": "photo", "big": "HILDA, 18:45", "fact": "with a duster", "prop": "PROP_CRTMonitor"},
+      "hidden": true,
+      "body": "A frame from the ladder at 18:45. Hilda Buckle is coming down with a duster over her shoulder, saluting something at the top. She has no cup. It's the only time she went up.",
+      "timestamp": "18:45"
+    },
+    {
+      "id": "E41",
+      "role": "intel",
+      "tool": "comms_logs",
+      "kind": "log",
+      "type": "message",
+      "title": "Search: the timetable file",
+      "pin": {"piece": "slip", "big": "'22:47 EXPRESS'", "fact": "added today, by a guest"},
+      "hidden": true,
+      "body": "The last change to tonight's timetable. One new line, in railway time: '22:47 Miniature Express. Top shelf. Full speed. Do not stop.' It runs by itself. The spelling is perfect."
+    },
+    {
+      "id": "E42",
+      "role": "field",
+      "tool": "scene_photos",
+      "kind": "record",
+      "type": "ident",
+      "title": "ID report: the little signs",
+      "pin": {"piece": "slip", "big": "'SOLD' ON EVERY TREE", "fact": "11,000 of them"},
+      "hidden": true,
+      "body": "Tiny, white, on a stick, says 'SOLD'. Lionel had stuck them all over the forest that afternoon. One's been snapped in half and trodden into the carpet by a smart shoe."
+    }
+  ],
+  "contradictions": [
+    {"a": "E01", "b": "E05", "kind": "red_herring", "note": "Percy says he was counting biscuit money; he was across town, winning at slot cars."},
+    {"a": "E03", "b": "E27", "kind": "lie", "note": "Dr. Tack hadn't been up since Sunday. At 18:21 he's on the ladder with a very heavy bag."},
+    {"a": "E11", "b": "E19", "kind": "linked_fact", "note": "There are drops in the cup and none in Lionel. Somebody wanted us to look at the tea."},
+    {
+      "a": "E04",
+      "b": "E07",
+      "kind": "witness_conflict",
+      "note": "The loft log has Hilda's key in the door at 20:44. The radio has her in her kitchen from 20:35."
+    }
+  ],
+  "key_links": [
+    {"a": "E03", "b": "E39", "type": "linked", "answers": "who"},
+    {"a": "E12", "b": "E41", "type": "linked", "answers": "how"},
+    {"a": "E08", "b": "E42", "type": "supports", "answers": "why"}
+  ],
+  "handoffs": [
+    {"from": "intel", "to": "lead", "clue": "Key 2 only means something once Lead reads out that it's Hilda's. And the clock still has to be right."},
+    {"from": "field", "to": "intel", "clue": "A train at 20:47 means nothing until Intel opens the timetable."},
+    {"from": "forensic", "to": "field", "clue": "A full cup means the tea didn't do it, so Field has to ask what did."},
+    {"from": "forensic", "to": "intel", "clue": "The locker code is on the president's cap box."},
+    {"from": "field", "to": "intel", "clue": "The note on the back of the layout plan names the Archive box."}
+  ],
+  "phone_tips": ["Hello. I'd like to report a train. It's four inches long and it has woken my budgie.", "Is the railway still for sale? Asking for a burger."],
+  "visitor": {"role": "field", "unlocks": "E32", "at": 0.55},
+  "digs": [
+    {
+      "id": "D1",
+      "role": "lead",
+      "tool": "suspect_files",
+      "action": "interview",
+      "title": "Quick word: Percy Vane",
+      "prompt": "He's wearing one racing glove. He puts that hand in his pocket.",
+      "options": [
+        {"label": "How are the club's accounts?", "reply": "Four dollars. And a button."},
+        {"label": "What was Lionel's 'solution'?", "reply": "He wouldn't say. He just made a noise like a till.", "retry_s": 20},
+        {"label": "Do you like cars?", "reply": "WHO SAID CARS?"}
+      ]
+    },
+    {
+      "id": "D2",
+      "role": "lead",
+      "tool": "suspect_files",
+      "action": "interview",
+      "title": "Quick word: Hilda Buckle",
+      "prompt": "The windows shake.",
+      "options": [
+        {"label": "WHAT WAS IN THE TEA?", "reply": "TEA. AND A BIT OF THE ENGINE."},
+        {"label": "DID YOU KILL HIM?", "reply": "NO. I'D HAVE TOLD YOU. I'D HAVE TOLD EVERYBODY.", "retry_s": 20},
+        {"label": "Could we talk more quietly?", "reply": "THIS IS MY QUIET VOICE."}
+      ]
+    },
+    {
+      "id": "D3",
+      "role": "lead",
+      "tool": "suspect_files",
+      "action": "interview",
+      "title": "Quick word: Dr. Owen Tack",
+      "prompt": "He's painting a leaf. He doesn't look up until it's done.",
+      "options": [
+        {"label": "Were you upset about the 'bushes'?", "reply": "Goodness, no. It's on my mug. Do write that down."},
+        {"label": "How long does a tree take?", "reply": "Forty minutes. An oak takes an hour. Why? Who's asking about oaks?", "retry_s": 20},
+        {"label": "Could you open wide?", "reply": "That's my line."}
+      ]
+    },
+    {
+      "id": "D4",
+      "role": "lead",
+      "tool": "suspect_files",
+      "action": "warrant",
+      "single": true,
+      "title": "Warrant request (the judge signs one)",
+      "prompt": "The judge had a train set once. He cries, then signs exactly one.",
+      "options": [
+        {"label": "Hilda's toolbox", "reply": "You've got the bottle. There's also half a sandwich."},
+        {"label": "The dentist's cupboard", "reply": "Warrant granted. The list reaches Intel in about 30 seconds.", "unlocks": "E16", "delay_s": 30},
+        {"label": "Percy's gloves", "reply": "Granted. They say 'Beige Bullet'. That's a private matter."}
+      ]
+    },
+    {
+      "id": "D5",
+      "role": "forensic",
+      "tool": "print_compare",
+      "action": "lift",
+      "model": "PROP_EvPrintCard",
+      "title": "Lift the print: the timetable keyboard",
+      "prompt": "Dust the keys, then pick the best of three lifts.",
+      "options": [
+        {"label": "Lift 1: a crumb with ridges", "reply": "It might be a print. It might be shortbread.", "inconclusive": "E37"},
+        {"label": "Lift 2: a tiny shoe", "reply": "A commuter has walked across it. On strike, perhaps."},
+        {"label": "Lift 3: a neat little fingertip", "reply": "Clean lift! It's in Print Compare now.", "unlocks": "E17"}
+      ]
+    },
+    {
+      "id": "D6",
+      "role": "forensic",
+      "tool": "evidence_exam",
+      "action": "hotspot",
+      "title": "Examine: the president's cap",
+      "prompt": "Click the spot that matters.",
+      "options": [
+        {"label": "The bottom of the dent", "reply": "There's something green down there. Detail note added.", "unlocks": "E18", "pos": [0.3, 0.72]},
+        {"label": "The badge", "reply": "'PRESIDENT'. He made it himself.", "retry_s": 10, "pos": [0.62, 0.24]},
+        {"label": "The sweatband", "reply": "He sweated. He was a passionate man.", "retry_s": 10, "pos": [0.75, 0.62]}
+      ]
+    },
+    {
+      "id": "D7",
+      "role": "forensic",
+      "tool": "lab_request",
+      "action": "labtest",
+      "model": "PROP_EvSample",
+      "title": "Lab test: the full teacup",
+      "prompt": "Pick one test. The wrong test wastes the lab's time.",
+      "options": [
+        {"label": "Oil", "reply": "Yes. About a third.", "retry_s": 45},
+        {"label": "How much did he drink?", "reply": "Sample sent. The lab will print the result when it's back.", "unlocks": "E19", "delay_s": 45},
+        {"label": "Whose tea is it?", "reply": "It says 'LIONEL' on it. In oil.", "retry_s": 45}
+      ]
+    },
+    {
+      "id": "D8",
+      "role": "intel",
+      "tool": "access_logs",
+      "action": "crossref",
+      "title": "Cross-reference two logs",
+      "prompt": "Pick a pair of entries. If they line up, the station prints a MATCH card.",
+      "options": [
+        {"label": "Slot car camera 20:47 + 'home all evening'", "reply": "They line up, and he wasn't. That's Percy's secret. Not ours."},
+        {"label": "20:47 + caller 4 on Gauge Night", "reply": "MATCH! Printing a timeline card.", "unlocks": "E20", "print": true},
+        {"label": "Key 2 at 20:44 + the letter", "reply": "No match. One of these clocks is up to something.", "retry_s": 15}
+      ]
+    },
+    {
+      "id": "D11",
+      "role": "intel",
+      "tool": "comms_logs",
+      "action": "phone",
+      "repeat": true,
+      "title": "Phone trace: numbers from the logs",
+      "prompt": "Dial a number. You can call each one.",
+      "options": [
+        {"label": "Choo-Choo Burger", "reply": "\"We're putting a fryer in the tunnel. It's going to be so tasteful.\""},
+        {"label": "Wickham FM", "reply": "\"Caller 4? We've had the window replaced.\""},
+        {"label": "The surgery", "reply": "\"Doctor's out. Do you have a tooth? Is it a big one?\""}
+      ]
+    },
+    {
+      "id": "D14",
+      "role": "field",
+      "tool": "location_map",
+      "action": "travel",
+      "repeat": true,
+      "title": "Alibi travel check",
+      "prompt": "Pick a route. The map shows how long it takes on foot.",
+      "options": [
+        {"label": "Slot car club → loft", "reply": "14 min. 6 by bicycle, if nobody's watching."},
+        {"label": "Hilda's kitchen → loft", "reply": "4 min. But she'd have to hang up."},
+        {"label": "Surgery → loft", "reply": "9 min. More if you're carrying something heavy."}
+      ]
+    },
+    {
+      "id": "D16",
+      "role": "forensic",
+      "tool": "evidence_exam",
+      "action": "death_window",
+      "model": "PROP_EvSample",
+      "title": "Time of death: the last biscuit",
+      "prompt": "Pick the window that fits all three. Ask Field what was heard downstairs.",
+      "needs": [{"eid": "E12", "text": "at 20:47 one went round"}],
+      "clues": [
+        {"icon": "temp", "big": "QUARTER DEGREE COOL", "fact": "half an hour, measured at 21:20"},
+        {"icon": "watch", "big": "STOPPED AT 22:47", "fact": "railway time, like everything here"},
+        {"icon": "meal", "big": "ONE BITE OF BISCUIT", "fact": "the tea is still full"}
+      ],
+      "options": [
+        {"label": "19:45 to 19:55", "reply": "He wrote in the log at half past eight. In capitals.", "from": "19:45", "to": "19:55", "retry_s": 15},
+        {"label": "20:40 to 20:50", "reply": "Temperature, biscuit and watch all agree. Exam note added.", "from": "20:40", "to": "20:50", "unlocks": "E33"},
+        {"label": "22:40 to 22:50", "reply": "That's what his watch says. We were already here. We waved.", "from": "22:40", "to": "22:50", "retry_s": 15}
+      ]
+    },
+    {
+      "id": "D17",
+      "role": "intel",
+      "tool": "access_logs",
+      "action": "crossref",
+      "title": "Trace it: who changed the settings?",
+      "prompt": "Somebody was on the loft computer today. Line it up with another log.",
+      "options": [
+        {"label": "'Guest' + the timetable save", "reply": "They line up! Printing a card.", "unlocks": "E34", "print": true},
+        {"label": "'Guest' + slot car camera", "reply": "No match. His hands were full of car.", "retry_s": 15},
+        {"label": "Password list + anything", "reply": "The password is 'choochoo'. It has always been 'choochoo'.", "retry_s": 15}
+      ]
+    },
+    {
+      "id": "D18",
+      "role": "field",
+      "tool": "witness_statements",
+      "action": "reinterview",
+      "title": "Re-interview: Mrs. Lamb, about the feet",
+      "prompt": "Mrs. Lamb points at the ceiling with her knitting.",
+      "options": [
+        {"label": "Do you like trains?", "reply": "I like it when they stop.", "retry_s": 20},
+        {"label": "Did you hear anyone earlier?", "reply": "Earlier? Oh, it was like a bus station. Let me think...", "unlocks": "E35"},
+        {"label": "Is that a budgie?", "reply": "He's having a lie down.", "retry_s": 20}
+      ]
+    },
+    {
+      "id": "D19",
+      "role": "lead",
+      "tool": "suspect_files",
+      "action": "interview",
+      "title": "Quick word: Hilda Buckle, about a bottle",
+      "prompt": "You hold up the little brown bottle. She holds up a spanner.",
+      "options": [
+        {"label": "Will you be a good president?", "reply": "I'VE ORDERED THE HAT.", "retry_s": 20},
+        {"label": "Is this yours?", "reply": "IT IS NOT. WHERE DID YOU FIND THAT?", "unlocks": "E36"},
+        {"label": "Did you like Lionel?", "reply": "I SHOUTED AT HIM EVERY DAY FOR THIRTY YEARS. WHAT DO YOU THINK?", "retry_s": 20}
+      ]
+    },
+    {
+      "id": "D20",
+      "role": "forensic",
+      "tool": "lab_request",
+      "action": "labtest",
+      "model": "PROP_EvPrintCard",
+      "title": "Clean it up: the timetable keyboard",
+      "prompt": "The lift was mostly crumbs. The lab knows three ways to rescue it.",
+      "options": [
+        {"label": "Turn it upside down", "reply": "Two biscuits, a commuter and a sheep.", "retry_s": 20},
+        {"label": "Hoover it", "reply": "You've hoovered up the letter E.", "retry_s": 20},
+        {"label": "Tape the key, peel it slowly", "reply": "There it is. A clean print is on its way.", "unlocks": "E17", "delay_s": 30}
+      ],
+      "after_inconclusive": "D5"
+    }
+  ],
+  "jobs": [
+    {
+      "id": "J1",
+      "kind": "exam",
+      "role": "forensic",
+      "tool": "evidence_exam",
+      "title": "Winner's mug from the slot car club",
+      "unlocks": "E38",
+      "model": "PROP_EvMug",
+      "steps": [
+        {
+          "type": "uv",
+          "prompt": "Turn the mug. Shine the lamp. Click the print.",
+          "answer": 1,
+          "options": [
+            {"label": "Smear A", "at": [-0.086, 0.07, 0.0], "reply": "Victory milk."},
+            {"label": "Fingerprint", "at": [-0.028, 0.085, -0.058], "reply": "Ridges! That's a fingerprint."},
+            {"label": "Smear B", "at": [-0.028, 0.045, 0.058], "reply": "A kiss. He kissed the mug."}
+          ]
+        },
+        {"type": "photo", "prompt": "Put the print in the middle, then click."},
+        {
+          "type": "compare",
+          "test": "print",
+          "prompt": "Whose print is it?",
+          "answer": 0,
+          "options": [
+            {"label": "Percy Vane", "look": [2, -11, 0, 0], "reply": "Ridge for ridge. It's a match.", "who": "S1"},
+            {"label": "Hilda Buckle", "look": [1, 16, 1, 0], "reply": "Look at the middle. It turns the wrong way.", "who": "S2"},
+            {"label": "Dr. Owen Tack", "look": [0, -16, 2, 30], "reply": "Not even close. Different hand.", "who": "S3"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J2",
+      "kind": "compare",
+      "role": "forensic",
+      "tool": "lab_request",
+      "title": "What's in the little coal wagons?",
+      "unlocks": "E39",
+      "steps": [
+        {
+          "type": "compare",
+          "test": "casing",
+          "prompt": "Under the moss, something grey. Match the cut edge.",
+          "answer": 1,
+          "options": [
+            {"label": "Real coal", "look": [2, 1, 0], "reply": "Coal doesn't bend."},
+            {"label": "Sheet lead from an apron", "look": [1, 0, 2], "reply": "Soft, grey and very, very heavy."},
+            {"label": "Chewing gum", "look": [0, 2, 1], "reply": "It's grey. It's not eleven kilos of grey."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J3",
+      "kind": "finance",
+      "role": "intel",
+      "tool": "money_records",
+      "title": "Who has been to the chemist?",
+      "unlocks": "E21",
+      "steps": [
+        {
+          "type": "pick",
+          "head": "ACCOUNT",
+          "prompt": "Somebody bought something this week. Follow it.",
+          "answer": 2,
+          "options": [
+            {"label": "Hilda's account", "sub": "- $9", "reply": "Oil. She drinks it, probably."},
+            {"label": "Percy's account", "sub": "- $16", "reply": "Tiny racing gloves. Ah."},
+            {"label": "Dental surgery account", "sub": "- $140", "reply": "Lots of little things. Look closer."}
+          ]
+        },
+        {
+          "type": "pick",
+          "head": "TRANSACTION",
+          "prompt": "Which entry looks odd?",
+          "answer": 1,
+          "options": [
+            {"label": "Moss, 2 bags", "sub": "- $8", "reply": "For the trees. A normal week."},
+            {"label": "Drops, 1 bottle", "sub": "- $14", "reply": "For what? He uses needles."},
+            {"label": "Stickers: 'I WAS BRAVE'", "sub": "- $5", "reply": "He gives himself one too."}
+          ]
+        },
+        {
+          "type": "pick",
+          "head": "OWNER",
+          "prompt": "Which patient was it for?",
+          "answer": 0,
+          "options": [
+            {"label": "There's no name on it", "icon": "mugshot", "reply": "'A nervous patient.' There were no patients."},
+            {"label": "Percy Vane", "icon": "mugshot", "reply": "He's nervous, but his teeth are lovely."},
+            {"label": "The skeleton", "icon": "mugshot", "reply": "No gums. Not a candidate."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J4",
+      "kind": "cctv",
+      "role": "intel",
+      "tool": "access_logs",
+      "title": "Who really went up in the evening?",
+      "unlocks": "E40",
+      "steps": [
+        {
+          "type": "pick",
+          "head": "BUILDING",
+          "prompt": "Where do we look?",
+          "answer": 1,
+          "options": [
+            {"label": "Slot car club", "icon": "map", "reply": "Tiny cars. Big feelings."},
+            {"label": "Railway club", "icon": "map", "reply": "That's the one."},
+            {"label": "Chip shop", "icon": "map", "reply": "A clock. It says quarter to nine. It always does."}
+          ]
+        },
+        {
+          "type": "pick",
+          "head": "CAMERA",
+          "prompt": "Which camera?",
+          "answer": 2,
+          "options": [
+            {"label": "Biscuit cupboard", "icon": "photo", "reply": "Four dollars. And a button."},
+            {"label": "The green", "icon": "photo", "reply": "Fourteen commuters, lying down."},
+            {"label": "Loft ladder", "icon": "photo", "reply": "That's the one."}
+          ]
+        },
+        {
+          "type": "still",
+          "head": "TAPE",
+          "prompt": "Scrub the tape. Capture somebody.",
+          "window": ["18:35", "18:55"],
+          "moment": ["18:44", "18:47"],
+          "miss": "A ladder. It creaks at nobody.",
+          "feed": {
+            "cam": "CAM 03",
+            "place": "Loft ladder",
+            "scene": "hall",
+            "tracks": [
+              {"who": "S2", "from": "18:44", "to": "18:47", "path": [[0.8, 0.3], [0.3, 0.8]]},
+              {"who": "X1", "from": "18:50", "to": "18:54", "path": [[0.1, 0.8], [0.9, 0.8]]}
+            ]
+          }
+        },
+        {
+          "type": "who",
+          "head": "NAME",
+          "prompt": "Who is it?",
+          "answer": 1,
+          "options": [
+            {"label": "Percy Vane", "icon": "mugshot", "reply": "No. Look at the clothes."},
+            {"label": "Hilda Buckle", "icon": "mugshot", "reply": "That's them. Print it."},
+            {"label": "Dr. Owen Tack", "icon": "mugshot", "reply": "No. Wrong shape entirely."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J5",
+      "kind": "search",
+      "role": "intel",
+      "tool": "comms_logs",
+      "title": "What was the loft computer doing today?",
+      "unlocks": "E41",
+      "steps": [
+        {
+          "type": "pick",
+          "head": "PHONE",
+          "prompt": "Which file?",
+          "answer": 1,
+          "options": [
+            {"label": "'Commuters: names'", "icon": "log", "reply": "There are 212. They've all got names. That's Kevin."},
+            {"label": "'Tonight's timetable'", "icon": "log", "reply": "Saved today. By 'guest'."},
+            {"label": "'Hats'", "icon": "log", "reply": "He was going to buy such a big one."}
+          ]
+        },
+        {
+          "type": "pick",
+          "head": "CALL",
+          "prompt": "Which line is odd?",
+          "answer": 2,
+          "options": [
+            {"label": "21:58 Last train, stop", "icon": "log", "reply": "That's in the lease."},
+            {"label": "21:30 Milk train", "icon": "log", "reply": "It's got real milk in it. It's horrible."},
+            {"label": "22:47 Express, full speed", "icon": "log", "reply": "After the last train? On the top shelf?"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J6",
+      "kind": "witness",
+      "role": "field",
+      "tool": "witness_statements",
+      "title": "Interview: Mrs. Lamb, downstairs",
+      "unlocks": "E22",
+      "witness": "E12",
+      "steps": [
+        {
+          "type": "approach",
+          "prompt": "Mrs. Lamb has cotton wool in one ear.",
+          "say": ["Come in, dear. Mind the budgie.", "Mrs. Lamb, flat 1. I've got a copy of the lease.", "DON'T you stamp! I get enough STAMPING!"]
+        },
+        {
+          "type": "ask",
+          "answer": 2,
+          "options": [
+            {"label": "How long have you lived here?", "reply": "Since before trains. The little ones."},
+            {"label": "Is the budgie all right?", "reply": "He says 'mind the doors' now."},
+            {
+              "label": "What did it sound like?",
+              "replies": ["A sort of rumble. Not one of the usual ones.", "Slow at first. Then fast. Then the bump.", "Like a FRIDGE! Like a FRIDGE going round a CORNER!"]
+            }
+          ]
+        },
+        {
+          "type": "ask",
+          "answer": 1,
+          "options": [
+            {"label": "Who won the quiz?", "reply": "Nobody. Somebody was shouting."},
+            {"label": "Was anyone up there with him?", "reply": "That's the thing. I'd know. I know all their feet."},
+            {"label": "Did you like Mr. Puffett?", "reply": "He gave me a ticket once. For my own ceiling."}
+          ]
+        },
+        {
+          "type": "ask",
+          "answer": 0,
+          "options": [
+            {"label": "How many feet did you hear?", "reply": "Two. Both his. And they weren't even on the floor."},
+            {"label": "What does the lease say?", "reply": "'No trains after eight and no lions.'"},
+            {"label": "Do they pay you?", "reply": "Four dollars. And a button."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J7",
+      "kind": "witness",
+      "role": "field",
+      "tool": "witness_statements",
+      "title": "Interview: Col, chip shop",
+      "unlocks": "E31",
+      "witness": "E30",
+      "steps": [
+        {
+          "type": "approach",
+          "prompt": "Col is frying something. It isn't clear what.",
+          "say": ["All right? Large? Go on. Large.", "Col. Col's Plaice. I see the whole street from here.", "You're frightening the HADDOCK!"]
+        },
+        {
+          "type": "ask",
+          "answer": 1,
+          "options": [
+            {"label": "Did she say anything?", "reply": "You can't hear through glass. Well, you can hear HER."},
+            {
+              "label": "What time do you make it now?",
+              "replies": ["Quarter to nine, mate. Same as before.", "Quarter to nine. Hm. Long day.", "It's QUARTER to NINE! Like it ALWAYS is!"]
+            },
+            {"label": "Is this cod?", "reply": "It's a fish. Let's not spoil it."}
+          ]
+        },
+        {
+          "type": "ask",
+          "answer": 2,
+          "options": [
+            {"label": "What was she wearing?", "reply": "Boiler suit. Same as every day since 1990."},
+            {"label": "Any salt?", "reply": "It's in the sea."},
+            {"label": "When does she make the tea?", "reply": "Quarter to eight. You could set your clock by... huh."}
+          ]
+        },
+        {
+          "type": "ask",
+          "answer": 0,
+          "options": [
+            {"label": "When did you last wind that clock?", "reply": "Wind it? You WIND it?"},
+            {"label": "Did you see a dentist?", "reply": "I'm fine. It doesn't hurt if I don't chew."},
+            {"label": "Were there other people?", "reply": "A man with a really heavy bag. But that was hours back."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J8",
+      "kind": "scene",
+      "role": "field",
+      "tool": "scene_photos",
+      "title": "Scene visit: chair, ladder, station",
+      "unlocks": "E23",
+      "steps": [
+        {
+          "type": "spot",
+          "place": "The president's chair",
+          "scene": "room",
+          "prompt": "What stands out?",
+          "answer": 1,
+          "options": [
+            {"label": "A bitten biscuit", "reply": "One bite. He had plans for the rest.", "pos": [0.2, 0.62]},
+            {"label": "Under the desk", "reply": "Two slipper prints on TOP of the desk. He was relaxing.", "pos": [0.52, 0.34]},
+            {"label": "A tiny vicar", "reply": "He's seen worse.", "pos": [0.8, 0.66]}
+          ]
+        },
+        {
+          "type": "spot",
+          "place": "The bottom of the ladder",
+          "scene": "hall",
+          "prompt": "What stands out?",
+          "answer": 0,
+          "options": [
+            {"label": "An open toolbox", "reply": "No lock. Anyone could put anything in it.", "pos": [0.22, 0.36]},
+            {"label": "A sandwich", "reply": "Half. The other half is a cold case.", "pos": [0.5, 0.7]},
+            {"label": "A fire bucket", "reply": "Sand, and one very small beach.", "pos": [0.78, 0.4]}
+          ]
+        },
+        {
+          "type": "spot",
+          "place": "The model village",
+          "scene": "garden",
+          "prompt": "What stands out?",
+          "answer": 2,
+          "options": [
+            {"label": "A tiny pub", "reply": "It's open. There's a tiny fight.", "pos": [0.3, 0.72]},
+            {"label": "A tiny police station", "reply": "It's shut. Typical.", "pos": [0.6, 0.2]},
+            {"label": "The station clock", "reply": "It says 23:31. You check your watch. It doesn't.", "pos": [0.82, 0.64]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J9",
+      "kind": "identify",
+      "role": "field",
+      "tool": "scene_photos",
+      "title": "What's stuck all over the forest?",
+      "unlocks": "E42",
+      "steps": [
+        {
+          "type": "profile",
+          "prompt": "Three things about them, from the photo.",
+          "wanted": ["Tiny and white", "On a stick", "Says 'SOLD'"],
+          "answer": 2,
+          "options": [
+            {"label": "Cocktail sticks", "facts": ["Tiny", "On a stick", "Has an olive"], "reply": "There's a party in the tiny town hall. Not these."},
+            {"label": "Model snowmen", "facts": ["Tiny and white", "Has a hat", "Smiling"], "reply": "Wrong season. It's always June up here."},
+            {"label": "'Sold' signs", "facts": ["Tiny and white", "On a stick", "Says 'SOLD'"], "reply": "One for every tree. All eleven thousand."}
+          ]
+        }
+      ]
+    }
+  ],
+  "chains": [
+    {
+      "id": "C1",
+      "kind": "weapon",
+      "from": {"role": "field", "item": "E12"},
+      "to": {"role": "forensic", "dig": "D16"},
+      "ask": "Work out exactly when he was hit",
+      "result": "E33"
+    },
+    {
+      "id": "C2",
+      "kind": "statement",
+      "from": {"role": "lead", "item": "E02"},
+      "to": {"role": "intel", "dig": "D17"},
+      "ask": "See who used the loft computer",
+      "result": "E34"
+    },
+    {
+      "id": "C3",
+      "kind": "reconstruct",
+      "from": {"role": "forensic", "item": "E10"},
+      "to": {"role": "field", "dig": "D18"},
+      "ask": "Ask who else went up there",
+      "result": "E35"
+    },
+    {
+      "id": "C4",
+      "kind": "weapon",
+      "from": {"role": "intel", "item": "E06"},
+      "to": {"role": "lead", "dig": "D19"},
+      "ask": "Ask a suspect about the bottle",
+      "result": "E36"
+    }
+  ],
+  "two_views": [
+    {
+      "id": "V1",
+      "event": "Where was Percy at 20:47?",
+      "a": "E01",
+      "b": "E05",
+      "true": "b",
+      "explains": "E24",
+      "note": "Percy says he was at home; the slot car camera has him winning until 21:05. His interview admits it."
+    },
+    {
+      "id": "V2",
+      "event": "Where was Hilda at 20:45?",
+      "a": "E30",
+      "b": "E07",
+      "true": "b",
+      "explains": "E31",
+      "note": "Col's clock has said quarter to nine since the flood. Caller 4 was on the radio from 20:35 to 21:10."
+    }
+  ],
+  "witness_tells": [{"witness": "E30", "tell": "E31", "job": "J7", "kind": "wrong_hour", "note": "Col's clock has been stopped at quarter to nine for years."}],
+  "verifies": {
+    "E30": {"role": "field", "tool": "witness_statements", "text": "Call Col (Witness Statements)."},
+    "E07": {"role": "intel", "tool": "comms_logs", "text": "Ring Wickham FM (Comms)."},
+    "E01": {"role": "intel", "tool": "access_logs", "text": "Check the slot car camera (Surveillance)."},
+    "E05": {"role": "lead", "tool": "suspect_files", "text": "Ask Percy about his gloves (Suspect Files)."},
+    "E04": {"role": "field", "tool": "scene_photos", "text": "Is that clock right? Look at it (Scene Photos)."}
+  },
+  "reliability": {
+    "untrue": [
+      {"item": "E01", "kind": "lie", "truth": "Winning at slot cars across town", "by": "E05"},
+      {"item": "E03", "kind": "lie", "truth": "On the loft ladder with a heavy bag, 18:21", "by": "E27"},
+      {"item": "E04", "kind": "mistake", "truth": "The loft clock is two hours fast", "by": "E23"},
+      {"item": "E11", "kind": "forgery", "truth": "The drops were planted. He never drank any", "by": "E21"},
+      {"item": "E30", "kind": "mistake", "truth": "He saw her at tea time, by a broken clock", "by": "E31"}
+    ],
+    "half": ["E18", "E34"]
+  },
+  "frame": {
+    "who": "S2",
+    "how": "M2",
+    "why": "W1",
+    "items": ["E02", "E04", "E06", "E09", "E11", "E30"],
+    "cleared_by": ["E19", "E20", "E23", "E31"],
+    "note": "Hilda wanted his job, threatened him in writing, made the tea, had the bottle, opened the loft at 20:44 and was seen on the stairs. The tea was never drunk, the bottle was planted, the clock is two hours fast and she was on live radio. Only the motive is right, and it belongs to somebody quieter."
+  },
+  "rooms": ["interrogation", "forensics", "cctv", "archive"],
+  "interrogation": {
+    "questions": [
+      ["Where were you at 20:47?", "Who types up the timetable?", "What did you want to happen to the railway?"],
+      ["Did you know about the sale?", "When did you last go up to the loft?", "Who'd want to put Lionel to sleep?"],
+      ["How heavy is a model train?", "Is this your bottle?", "What will you do with the trees?"]
+    ],
+    "suspects": {
+      "S1": {
+        "crack": "E24",
+        "crack_line": "They're CARS! On a TRACK! It's the same THING!",
+        "rounds": [
+          {
+            "sore": 0,
+            "tell": "His thumb presses an invisible button at '20:47'.",
+            "lie": "At home! Vroom! I mean, hmm! At home!",
+            "calm": "The timetable? Anybody can. The password's a bit famous."
+          },
+          {
+            "sore": 0,
+            "tell": "He relaxes when you say 'loft'. It's 'sale' that got him.",
+            "lie": "Sale? What sale? I'd have had to find a bigger TIN!",
+            "calm": "Not for a week. I've been... elsewhere. In the evenings."
+          },
+          {
+            "sore": 1,
+            "tell": "He looks at the bottle, then at Hilda's toolbox, then at the floor.",
+            "lie": "I've never seen it! I've seen the box! Everyone uses that box!",
+            "calm": "A model train? Two pounds. A car's only six ounces, and it handles better."
+          }
+        ]
+      },
+      "S2": {
+        "crack": "E25",
+        "crack_line": "SIX! IT'S SIX AXLES! I'LL SAY IT TILL I DIE!",
+        "rounds": [
+          {
+            "sore": 0,
+            "tell": "She goes a darker red at '20:47'.",
+            "lie": "I WAS BUSY. I WAS WINNING. IT WAS A TRICK QUESTION.",
+            "calm": "I WANTED IT TO RUN ON TIME. IS THAT A CRIME?"
+          },
+          {
+            "sore": 1,
+            "tell": "She looks up at the ladder and salutes.",
+            "lie": "EVERY NIGHT AT QUARTER TO SEVEN. I GIVE HER A DUST.",
+            "calm": "I READ IT ON HIS DESK. THEN I SHOUTED. YOU'LL HAVE HEARD."
+          },
+          {
+            "sore": 1,
+            "tell": "She sniffs the bottle and looks insulted.",
+            "lie": "IF I WANTED HIM ASLEEP I'D HAVE LET PERCY READ HIM THE ACCOUNTS.",
+            "calm": "THE TREES STAY. THE TREES ARE VERY GOOD."
+          }
+        ]
+      },
+      "S3": {
+        "crack": "E15",
+        "crack_line": "By the KILO? Who WEIGHS a WOOD?",
+        "rounds": [
+          {
+            "sore": 1,
+            "tell": "The tweezers stop at 'timetable'. They start again.",
+            "lie": "I've no head for computers. I mend the odd key. On Sundays.",
+            "calm": "At home, with an oak. It'll vouch for me."
+          },
+          {
+            "sore": 0,
+            "tell": "He puts his brush down very gently at 'sale'.",
+            "lie": "I hadn't heard. How would I? Nobody told me. He never told me.",
+            "calm": "On Sunday, as I've said. Twice now, I think."
+          },
+          {
+            "sore": 2,
+            "tell": "He counts something under his breath. It takes a while.",
+            "lie": "The trees? I expect somebody will... find a scale for them.",
+            "calm": "Two pounds, the big one. If it's empty."
+          }
+        ]
+      }
+    }
+  },
+  "forensics_lab": {
+    "sample": "Moss from the coal wagon",
+    "microscope": {"prompt": "Under the lens: grey dust between the green. Which reference matches?", "options": ["Biscuit", "Sheet lead", "Budgie"], "answer": 1},
+    "uv": {
+      "prompt": "Sweep the UV lamp over the wagon. Swab the stain that matters.",
+      "spots": [
+        {"label": "Engine oil (glows dull brown)", "pos": [0.7, 0.35]},
+        {"label": "Tree glue (glows pale green)", "pos": [0.25, 0.65]},
+        {"label": "Tea (glows sadly)", "pos": [0.45, 0.85]}
+      ],
+      "answer": 1
+    },
+    "reagents": {
+      "prompt": "Manual, page 13: 'Developer never goes first. Dye goes straight after buffer.'",
+      "options": ["Buffer", "Developer", "Dye"],
+      "order": [0, 2, 1]
+    },
+    "readout": "MOSS, GLUE, LEAD",
+    "unlocks": "E26"
+  },
+  "cctv": {
+    "window": ["18:05", "18:50"],
+    "cast": {
+      "S1": {"look": "beige cardigan, bicycle clips", "color": "khaki", "hat": "none"},
+      "S2": {"look": "boiler suit, oil can", "color": "navy", "hat": "cap"},
+      "S3": {"look": "tweed jacket, mossy", "color": "mustard", "hat": "glasses"},
+      "X1": {"look": "budgie owner in slippers", "color": "coral", "hat": "hair"}
+    },
+    "feeds": [
+      {
+        "cam": "CAM 01",
+        "place": "Loft ladder",
+        "scene": "hall",
+        "tracks": [
+          {"who": "S3", "from": "18:19", "to": "18:29", "path": [[0.2, 0.8], [0.6, 0.4], [0.3, 0.8]]},
+          {"who": "X1", "from": "18:06", "to": "18:13", "path": [[0.9, 0.8], [0.2, 0.8]]}
+        ]
+      },
+      {
+        "cam": "CAM 02",
+        "place": "Surgery window",
+        "scene": "room",
+        "tracks": [{"who": "S3", "from": "18:07", "to": "18:40", "path": [[0.5, 0.5], [0.5, 0.5]]}]
+      },
+      {
+        "cam": "CAM 03",
+        "place": "The street",
+        "scene": "street",
+        "tracks": [
+          {"who": "S1", "from": "18:31", "to": "18:36", "path": [[0.1, 0.8], [0.9, 0.7]]},
+          {"who": "S2", "from": "18:38", "to": "18:44", "path": [[0.9, 0.8], [0.2, 0.7]]}
+        ]
+      }
+    ],
+    "marks": ["18:09", "18:21", "18:33"],
+    "answer": {"mark": 1, "who": "S3"},
+    "unlocks": "E27",
+    "locker": {"code": "527", "clue": "E10", "unlocks": "E28"}
+  },
+  "archive": {"aisle": "financial", "date": "12 Jun", "box": "F-21", "boxes": ["F-12", "F-21", "F-27"], "clue": "E14", "unlocks": "E29"},
+  "vary": {
+    "details": [
+      {"find": "Choo-Choo Burger", "pool": ["Choo-Choo Burger", "Pizza Junction", "Taco Terminal"]},
+      {"find": "$80,000", "pool": ["$80,000", "$95,000", "$72,000"]},
+      {"find": "budgie", "pool": ["budgie", "parrot", "canary"]}
+    ],
+    "herrings": [
+      {
+        "witness": {
+          "title": "Witness: Gwen, bus stop",
+          "pin": {"piece": "quote", "big": "HILDA ON THE ROOF", "fact": "with a spanner, 20:45"},
+          "body": "Quarter to nine, I'm at the bus stop, and there's Hilda Buckle on the club ROOF. Boiler suit, cap, arm up in the air like THIS. She didn't move a muscle. Waiting for him, she was.",
+          "timestamp": "20:45"
+        },
+        "tell": {
+          "title": "Signed statement: Gwen",
+          "pin": {"piece": "quote", "big": "IT'S A WEATHERVANE", "fact": "it's a train driver"},
+          "body": "It's a metal man. He's been up there since 1970. He points at the rain. I've been waving at him for years. I thought she was being rude."
+        },
+        "interview": {
+          "title": "Interview: Gwen, bus stop",
+          "prompt": "Gwen has been waiting for a bus since Tuesday.",
+          "options": [
+            {"label": "Which bus is it?", "reply": "The 12. It's late.", "retry_s": 20},
+            {"label": "Did she turn round at all?", "reply": "Only when the wind... only when the wind changed. Oh dear.", "tells": true},
+            {"label": "Was it raining?", "reply": "He said it would.", "retry_s": 20}
+          ]
+        },
+        "view": {"event": "Where was Hilda at 20:45?", "note": "Gwen saw the weathervane; caller 4 was on the radio from 20:35 to 21:10."},
+        "kind": "mistaken_identity",
+        "note": "The figure on the roof was a weathervane.",
+        "verify": "Call Gwen (Witness Statements).",
+        "truth": "It was the weathervane, a metal driver"
+      },
+      {
+        "witness": {
+          "title": "Witness: Nev, night bus",
+          "pin": {"piece": "quote", "big": "I HEARD HER DO IT", "fact": "'he's finished!', 20:45"},
+          "body": "I had my window down. Quarter to nine, loud as a foghorn: 'HE'S WRONG AND HE'S FINISHED!' It was Hilda Buckle. You could've heard her in Spain. I nearly hit a duck.",
+          "timestamp": "20:45"
+        },
+        "tell": {
+          "title": "Signed statement: Nev",
+          "pin": {"piece": "quote", "big": "IT WAS MY RADIO", "fact": "and he was a quiz host"},
+          "body": "It was coming out of my dashboard. She was on the radio, shouting at the quiz man about axles. I turned the radio down and she got quieter. That should've told me."
+        },
+        "interview": {
+          "title": "Interview: Nev, night bus",
+          "prompt": "Nev is still holding a steering wheel. It isn't attached.",
+          "options": [
+            {"label": "What happened when you drove away?", "reply": "She got... she stayed just as loud. All the way to Ashby. Oh.", "tells": true},
+            {"label": "How's the duck?", "reply": "He's fine. He's shaken.", "retry_s": 20},
+            {"label": "Did you see a dentist?", "reply": "Is it that obvious?", "retry_s": 20}
+          ]
+        },
+        "view": {"event": "Where was Hilda at 20:45?", "note": "Nev heard her on his own radio; caller 4 was on air from 20:35 to 21:10."},
+        "kind": "overheard",
+        "note": "He heard Hilda on the radio, shouting at a quiz host.",
+        "verify": "Call Nev (Witness Statements).",
+        "truth": "He heard her on the radio, on air"
+      }
+    ]
+  }
+}

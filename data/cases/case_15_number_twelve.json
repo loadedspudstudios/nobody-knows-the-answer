@@ -1,0 +1,1396 @@
+{
+  "id": "case_15",
+  "number": "015",
+  "title": "The Number 12 Is Late",
+  "type": "Theft",
+  "category": "theft",
+  "difficulty": 5,
+  "est_minutes": 12,
+  "timer_seconds": 765,
+  "special_condition": "none",
+  "unlock_reputation": 40,
+  "timeline": {"start": "09:30", "end": "13:30"},
+  "briefing": {
+    "summary": "The Number 12 bus is late. It's now three hours late. It was parked outside the depot with its engine running and the whole Thursday Club asleep on the top deck. Then it wasn't. Someone has stolen a double-decker bus and fourteen sleeping pensioners.",
+    "victim": "One red double-decker, and the Thursday Club (asleep)",
+    "location": "The bus depot, Station Road",
+    "time_window": "Last seen 10:24. The gap where it used to be: 10:36."
+  },
+  "suspects": [
+    {
+      "id": "S1",
+      "name": "Sheila Crank",
+      "mug": {"skin": 2, "hair": "bob", "hair_color": "black", "hat": "cap", "face": "none", "glasses": "shades", "top": "navy"},
+      "occupation": "Driver of the 12 for thirty years",
+      "id_tag": "Depot fob 12",
+      "look": "Driver's jacket, huge sunglasses, never once been early"
+    },
+    {
+      "id": "S2",
+      "name": "Gavin Slick",
+      "mug": {"skin": 0, "hair": "slick", "hair_color": "brown", "hat": "none", "face": "none", "glasses": "none", "top": "steel"},
+      "occupation": "Owner of GoGo Coaches, the rivals",
+      "id_tag": "Depot fob 90",
+      "look": "Shiny grey suit, shinier hair, sticker on everything"
+    },
+    {
+      "id": "S3",
+      "name": "Enid Bracket",
+      "mug": {"skin": 1, "hair": "curly", "hair_color": "grey", "hat": "none", "face": "none", "glasses": "round", "top": "red"},
+      "occupation": "Thursday Club chairwoman, 79",
+      "id_tag": "Senior pass 0079",
+      "look": "Red coat, headscarf, handbag like a brick"
+    }
+  ],
+  "methods": [
+    {"id": "M1", "label": "Drove it off in the driver's spare hat"},
+    {"id": "M2", "label": "Towed it away with a rescue truck"},
+    {"id": "M3", "label": "Let off the brake and rolled it downhill"}
+  ],
+  "motives": [
+    {"id": "W1", "label": "To take everybody to the seaside"},
+    {"id": "W2", "label": "To steal the Number 12's route"},
+    {"id": "W3", "label": "To turn it into a café"}
+  ],
+  "solution": {
+    "who": "S3",
+    "how": "M1",
+    "why": "W1",
+    "explanation": "Thirty-one times Enid asked the council for a day trip, and thirty-one times they said the 12 doesn't go to the seaside. Enid drove tanks in 1965. At 10:31 she put on the driver's spare hat, checked her mirrors and took the Thursday Club to Sandy Bottom. Then she remembered she'd left the gas on, and got the 11:48 train home. The others are still there. They've had chips. They're not coming back."
+  },
+  "evidence": [
+    {
+      "id": "E01",
+      "role": "lead",
+      "tool": "suspect_files",
+      "kind": "statement",
+      "title": "Statement: Sheila Crank",
+      "pin": {"piece": "quote", "big": "JUST GOT A BUN", "fact": "two minutes, tops"},
+      "body": "I popped in for a bun. Two minutes. Three. The keys were in it because the heater only works with the keys in it. The Thursday Club get cold. They were all snoring. It's like a choir.",
+      "leads_from": [{"ask": "intel", "kind": 0, "who": "S1"}]
+    },
+    {
+      "id": "E02",
+      "role": "lead",
+      "tool": "suspect_files",
+      "kind": "statement",
+      "title": "Statement: Gavin Slick",
+      "pin": {"piece": "quote", "big": "AT MY DESK ALL DAY", "fact": "working. In a suit."},
+      "body": "I was at my desk all morning. I've got a lovely desk. I'm sorry about your little bus. If the 12 can't cope, GoGo Coaches would be THRILLED to take over that route. Here's a sticker.",
+      "leads_from": [{"ask": "intel", "kind": 0, "who": "S2"}]
+    },
+    {
+      "id": "E03",
+      "role": "lead",
+      "tool": "suspect_files",
+      "kind": "statement",
+      "title": "Statement: Enid Bracket",
+      "pin": {"piece": "quote", "big": "I MISSED THE BUS", "fact": "slept in, for once"},
+      "body": "I missed it, dear. Slept right in. I got to the stop at eleven and there was no bus and no Doreen. I've been at home ever since, worried sick. Can I put the kettle on? I think I left something on already.",
+      "leads_from": [{"ask": "intel", "kind": 0, "who": "S3"}]
+    },
+    {
+      "id": "E04",
+      "role": "intel",
+      "tool": "access_logs",
+      "kind": "log",
+      "title": "Depot fob log",
+      "pin": {"piece": "slip", "big": "TRUCK OUT, 10:20", "fact": "fob 90, the rescue truck"},
+      "body": "10:02 Fob 90 key cupboard IN\n10:05 Fob 90 key cupboard OUT\n10:20 GoGo rescue truck OUT, towing kit on board\n10:24 Fob 12 snack bar\n11:05 GoGo rescue truck IN",
+      "timestamp": "10:20",
+      "leads_from": [{"dig": "D8", "text": "line up two of the logs"}]
+    },
+    {
+      "id": "E05",
+      "role": "intel",
+      "tool": "access_logs",
+      "kind": "log",
+      "title": "Arcade camera",
+      "pin": {"piece": "slip", "big": "A DRIVER, DANCING", "fact": "10:25 to 11:02"},
+      "body": "10:25 a navy jacket and sunglasses step onto the dance machine. 10:40 she's on the hard level. 11:02 she gets a perfect score and nobody is there to see it. There's a bun on the machine, untouched.",
+      "timestamp": "10:25"
+    },
+    {
+      "id": "E06",
+      "role": "intel",
+      "tool": "comms_logs",
+      "kind": "email",
+      "title": "Council inbox: day trips",
+      "pin": {"piece": "slip", "big": "NO, SAYS THE COUNCIL", "fact": "for the 31st time"},
+      "body": "To the Thursday Club: 'Thank you for your 31st letter. Again: the Number 12 does not go to the seaside. It goes to the big Tesco and back. Kindly stop drawing us pictures of donkeys.'"
+    },
+    {
+      "id": "E07",
+      "role": "intel",
+      "tool": "comms_logs",
+      "kind": "log",
+      "title": "Phone log: the rescue truck",
+      "pin": {"piece": "slip", "big": "ON HOLD FOR AN HOUR", "fact": "10:15 to 11:20"},
+      "body": "10:15 a phone in the GoGo rescue truck rings the council. It's on hold for 65 minutes. All of it was near the park. The council's note says: 'Caller hummed along. Children in background.'",
+      "timestamp": "10:15"
+    },
+    {
+      "id": "E08",
+      "role": "intel",
+      "tool": "money_records",
+      "kind": "record",
+      "title": "Account: GoGo Coaches",
+      "pin": {"piece": "news", "big": "40 NEW '12' STICKERS", "fact": "printed last week"},
+      "body": "GoGo Coaches have already printed forty bus stickers that say 'THE NEW NUMBER 12'. $310. A note: 'For last year's row at the bus stop see the Records Archive, WITNESS STATEMENTS, 14 Aug, box W-61.'",
+      "leads_from": [{"job": "J3", "text": "see who else bought something for a trip"}]
+    },
+    {
+      "id": "E09",
+      "role": "forensic",
+      "tool": "print_compare",
+      "kind": "print",
+      "model": "PROP_EvPrintCard",
+      "title": "Print in the key cupboard",
+      "pin": {"piece": "print", "big": "SLICK'S FINGERS", "fact": "right by hook 12"},
+      "matches": "S2",
+      "body": "Four fingers and a thumb, a bit greasy, next to hook 12. He was in here at ten with a sheet of stickers. Hook 12 now says 'GoGo'. Compare against the 3 suspect print cards.",
+      "leads_from": [{"dig": "D5", "text": "dust the driver's locker"}]
+    },
+    {
+      "id": "E10",
+      "role": "forensic",
+      "tool": "evidence_exam",
+      "kind": "photo",
+      "title": "The driver's locker",
+      "pin": {"piece": "bag", "big": "SPARE HAT: GONE", "fact": "mint wrapper: here", "prop": "PROP_EvidenceBag"},
+      "body": "The spare driver's hat isn't on its peg. There's a barley sugar wrapper on the floor, folded into a tiny swan. The lost property tag says 'CCTV evidence locker, code 638'.",
+      "leads_from": [{"dig": "D6", "text": "look closer at the locker"}]
+    },
+    {
+      "id": "E11",
+      "role": "forensic",
+      "tool": "lab_request",
+      "kind": "lab",
+      "model": "PROP_EvSample",
+      "title": "Lab: oil on the road",
+      "pin": {"piece": "bag", "big": "IT STARTED WARM", "fact": "no wheelspin, very tidy", "prop": "PROP_EvSample"},
+      "delay_s": 45,
+      "body": "Warm oil, one neat patch. The engine was running when it left. No skid marks. The bus pulled away smoothly, on somebody's or something's command."
+    },
+    {
+      "id": "E12",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Witness: Mo, the bun shop",
+      "pin": {"piece": "quote", "big": "THE 12 WENT PAST", "fact": "slowly, with a signal"},
+      "body": "I looked up and the 12 was going past. Very slowly. It was signalling. I've been here twenty years and I've never seen the 12 signal. I thought, 'good for her'.",
+      "timestamp": "10:32",
+      "leads_from": [{"job": "J6", "text": "ask Mo what else went past"}]
+    },
+    {
+      "id": "E13",
+      "role": "field",
+      "tool": "scene_photos",
+      "kind": "photo",
+      "title": "Photo: the roundabout",
+      "pin": {"piece": "photo", "big": "SAND ON THE ROAD", "fact": "three exits, one mess", "prop": "PROP_CamcorderTripod"},
+      "body": "Wide tyre marks go twice round the roundabout, then off at the coast sign. The flower bed is untouched. There's a barley sugar wrapper in the road. Somebody took a bus round here and enjoyed it.",
+      "timestamp": "11:20",
+      "leads_from": [{"job": "J8", "text": "go and look round the depot"}]
+    },
+    {
+      "id": "E14",
+      "role": "field",
+      "tool": "location_map",
+      "kind": "map",
+      "title": "Bus map from the shelter",
+      "pin": {"piece": "map", "big": "A PENCIL LINE", "fact": "past the end of the map"},
+      "body": "A route map from the bus shelter. In pencil, somebody has carried the Number 12 past the big Tesco, off the edge of the paper, and drawn a donkey. Sandy Bottom is 41 minutes away. The depot stop is 1 minute from the lockers.",
+      "leads_from": [{"dig": "D14", "text": "check the travel times"}]
+    },
+    {
+      "id": "E15",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Interview: Enid Bracket (cracked)",
+      "pin": {"piece": "quote", "big": "DOREEN'S NEVER BEEN", "fact": "eighty-one, no sea"},
+      "hidden": true,
+      "body": "Doreen is eighty-one and she's never seen the sea! It's forty-one minutes! I asked them NICELY! I drew them a DONKEY! ...The bus? What bus, dear?"
+    },
+    {
+      "id": "E16",
+      "role": "intel",
+      "tool": "money_records",
+      "kind": "record",
+      "title": "Warrant: Enid's handbag",
+      "pin": {"piece": "news", "big": "A LIST: 14 BUCKETS", "fact": "and a mirror on a stick"},
+      "hidden": true,
+      "body": "A folded list: 'buckets x14, flask, Doreen's pills, chips'. A tiny mirror on a stick. An army photo from 1965 of a girl sitting on a tank, looking left, looking right, looking left again."
+    },
+    {
+      "id": "E17",
+      "role": "forensic",
+      "tool": "print_compare",
+      "kind": "print",
+      "model": "PROP_EvPrintCard",
+      "title": "Clean lift: the locker door",
+      "pin": {"piece": "print", "big": "BARLEY SUGAR THUMB", "fact": "small and very firm"},
+      "hidden": true,
+      "matches": "S3",
+      "body": "A small thumb, sticky with barley sugar, pressed hard. Whoever this is, they shut doors properly. Compare against the 3 suspect print cards."
+    },
+    {
+      "id": "E18",
+      "role": "forensic",
+      "tool": "evidence_exam",
+      "kind": "photo",
+      "title": "Detail: the empty peg",
+      "pin": {"piece": "bag", "big": "ONE GREY CURL", "fact": "smells of violets", "prop": "PROP_EvidenceBag"},
+      "hidden": true,
+      "body": "A single tight grey curl on the peg where the hat was, held with half a can of hairspray. It could stop a bullet. The driver's hair is black."
+    },
+    {
+      "id": "E19",
+      "role": "forensic",
+      "tool": "lab_request",
+      "kind": "record",
+      "model": "PROP_EvSample",
+      "title": "Lab result: the paint flake",
+      "pin": {"piece": "bag", "big": "CASTLE PAINT", "fact": "off a bouncy castle", "prop": "PROP_EvSample"},
+      "hidden": true,
+      "body": "The flake on the rescue truck's hook isn't bus paint. It's rubber, bright pink, from a bouncy castle. That truck has not towed a bus. It has towed a turret."
+    },
+    {
+      "id": "E20",
+      "role": "intel",
+      "tool": "access_logs",
+      "kind": "match",
+      "title": "MATCH: pass 0079 at Sandy Bottom",
+      "pin": {"piece": "slip", "big": "PASS 0079, 11:48", "fact": "a train, from the seaside"},
+      "hidden": true,
+      "body": "Senior pass 0079 beeps at Sandy Bottom station at 11:48, one single to town.\nIt never beeped going the other way.\nSo how did it get there?",
+      "timestamp": "11:48"
+    },
+    {
+      "id": "E21",
+      "role": "intel",
+      "tool": "money_records",
+      "kind": "record",
+      "title": "Receipt: the seaside shop",
+      "pin": {"piece": "news", "big": "14 BUCKETS, SPADES", "fact": "a week ago, by post"},
+      "hidden": true,
+      "body": "Sandy Bottom Beach Goods: fourteen buckets, fourteen spades, one windbreak. Paid by postal order. The order form is in beautiful handwriting and says 'NO PLASTIC FORKS, THANK YOU'."
+    },
+    {
+      "id": "E22",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Signed statement: Mo",
+      "pin": {"piece": "quote", "big": "THE HAT WAS TOO BIG", "fact": "down over the glasses"},
+      "hidden": true,
+      "body": "The hat was right down on the driver's nose, and the seat was as far forward as it goes. All I could see was a hat and two gloves at ten to two. Thirty years, and Sheila's never had both hands on the wheel."
+    },
+    {
+      "id": "E23",
+      "role": "field",
+      "tool": "scene_photos",
+      "kind": "photo",
+      "title": "Close-up: the depot mirror",
+      "pin": {"piece": "photo", "big": "SHE CHECKED IT TWICE", "fact": "10:31, no truck about", "prop": "PROP_CamcorderTripod"},
+      "hidden": true,
+      "body": "The depot's big round mirror and the photo a tourist took of it. The bus is pulling out. There's nothing in front of it and nothing towing it. The cab window has a doily in it.",
+      "timestamp": "10:31"
+    },
+    {
+      "id": "E24",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Interview: Sheila Crank (rattled)",
+      "pin": {"piece": "quote", "big": "PERFECT SCORE", "fact": "nobody saw it"},
+      "hidden": true,
+      "body": "I was on the dance machine! Forty minutes! I got a PERFECT and there was nobody there! I'd have told somebody, but then I'd have had to tell somebody!"
+    },
+    {
+      "id": "E25",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Interview: Gavin Slick (rattled)",
+      "pin": {"piece": "quote", "big": "IT WAS A CASTLE", "fact": "his little girl is six"},
+      "hidden": true,
+      "body": "I wasn't at my desk. I was in the park with a bouncy castle on the truck. She's six today. I've got a reputation! If people hear I'm nice, I'm finished!"
+    },
+    {
+      "id": "E26",
+      "role": "forensic",
+      "tool": "lab_request",
+      "kind": "record",
+      "model": "PROP_EvSample",
+      "title": "Lab sequence: the wrapper swans",
+      "pin": {"piece": "bag", "big": "SAME SWAN", "fact": "locker and roundabout", "prop": "PROP_EvSample"},
+      "hidden": true,
+      "body": "Two swans folded from the same bag of barley sugars by the same careful fingers. The lab has tried to fold one for an hour. The lab has made a sort of pig."
+    },
+    {
+      "id": "E27",
+      "role": "intel",
+      "tool": "access_logs",
+      "kind": "record",
+      "title": "CCTV: two Enids at 10:31",
+      "pin": {"piece": "photo", "big": "ONE IS A DONKEY", "fact": "the stop vs. the lockers", "prop": "PROP_CRTMonitor"},
+      "hidden": true,
+      "body": "At 10:31 Enid is by the drivers' lockers on CAM 01 and sitting at the bus stop on CAM 02. The one at the stop is a stuffed donkey in a headscarf. A man has told it about his knee.",
+      "timestamp": "10:31"
+    },
+    {
+      "id": "E28",
+      "role": "intel",
+      "tool": "money_records",
+      "kind": "record",
+      "title": "Locker: a driving licence",
+      "pin": {"piece": "bag", "big": "TANKS, 1965", "fact": "and 'buses, if needed'", "prop": "PROP_Parcel"},
+      "hidden": true,
+      "body": "Bagged in the CCTV evidence locker: a driving licence in a crochet cover. It covers tanks, tractors and 'buses, if needed'. The name has been rubbed away by love."
+    },
+    {
+      "id": "E29",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Archive: the row at the stop",
+      "pin": {"piece": "quote", "big": "'THEN I'LL DRIVE IT'", "fact": "said by a small lady"},
+      "hidden": true,
+      "body": "Statement of a passenger, filed 14 Aug: 'The man said the bus couldn't go any further. A small lady stood up and said she'd drive it herself. We all laughed. She didn't.'"
+    },
+    {
+      "id": "E30",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Witness: Trev, traffic warden",
+      "pin": {"piece": "quote", "big": "SLICK TOWED IT", "fact": "10:40, down Mill Lane"},
+      "body": "I saw the GoGo truck go down Mill Lane at twenty to eleven with something huge on the back. Big, square, lots of windows. I said 'that's the 12, that is'. I wrote it a ticket.",
+      "timestamp": "10:40"
+    },
+    {
+      "id": "E31",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Signed statement: Trev",
+      "pin": {"piece": "quote", "big": "IT HAD A SLIDE", "fact": "and a flag on top"},
+      "hidden": true,
+      "body": "I've looked at my ticket. Under 'vehicle' I've put 'castle, pink, wobbly'. I don't know why that didn't bother me at the time. I've had a hard week."
+    },
+    {
+      "id": "E32",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Sealed statement: chip shop, seaside",
+      "pin": {"piece": "quote", "big": "14 CHIPS, 1 COFFEE", "fact": "a bus on the sand"},
+      "hidden": true,
+      "body": "Fourteen bags of chips and a black coffee for the driver. Tiny woman. Parked it in one go, right on the front, and put the handbrake on so hard we all felt it."
+    },
+    {
+      "id": "E33",
+      "role": "intel",
+      "tool": "access_logs",
+      "kind": "log",
+      "title": "Route card: the coast road",
+      "pin": {"piece": "slip", "big": "OFF TO THE SEASIDE", "fact": "the 12 has never been"},
+      "hidden": true,
+      "body": "Of three ways out, only the coast road fits. The bridge camera has a double-decker at 10:44, on its own wheels, under the limit, with its wipers going. It wasn't raining.",
+      "timestamp": "10:44"
+    },
+    {
+      "id": "E34",
+      "role": "lead",
+      "tool": "suspect_files",
+      "kind": "statement",
+      "title": "Interview: Enid Bracket, about letters",
+      "pin": {"piece": "quote", "big": "WHAT LETTERS, DEAR?", "fact": "she corrects the spelling"},
+      "hidden": true,
+      "body": "I don't know anything about any letters. How many did you say? Thirty? It was thirty-ONE. I'd imagine. If somebody did it properly."
+    },
+    {
+      "id": "E35",
+      "role": "forensic",
+      "tool": "lab_request",
+      "kind": "record",
+      "title": "Lab result: gloves on the bun counter",
+      "pin": {"piece": "bag", "big": "VIOLETS AND DIESEL", "fact": "worn this morning", "prop": "PROP_EvSample"},
+      "hidden": true,
+      "body": "Lilac wool gloves, left by the bun shop till. They smell of violets, and under that, diesel. The fingers are worn just where you'd hold a very big wheel."
+    },
+    {
+      "id": "E36",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Witness follow-up: Mo, about the locker",
+      "pin": {"piece": "quote", "big": "THE WRONG SHEILA", "fact": "'ever so small today'"},
+      "hidden": true,
+      "body": "Sheila came out of the locker door in her hat and I said 'morning Sheila' and she said 'it is, dear'. Sheila calls me 'Mo'. And Sheila's six foot one."
+    },
+    {
+      "id": "E37",
+      "role": "forensic",
+      "tool": "lab_request",
+      "kind": "record",
+      "inconclusive": true,
+      "title": "Smudged lift: the locker door",
+      "pin": {"piece": "print", "big": "INCONCLUSIVE", "fact": "sticky, minty, both"},
+      "hidden": true,
+      "body": "There are thirty years of barley sugar on this door. One of these smears matters. The lab can't say which one."
+    },
+    {
+      "id": "E38",
+      "role": "forensic",
+      "tool": "print_compare",
+      "kind": "print",
+      "model": "PROP_EvMug",
+      "title": "Print on the arcade mug",
+      "pin": {"piece": "print", "big": "SHEILA, LEVEL HARD", "fact": "10:40, still steaming"},
+      "hidden": true,
+      "matches": "S1",
+      "confidence": 95,
+      "body": "A mug from the top of the dance machine, with one clean print and a very small puddle. Whoever put it there was jumping."
+    },
+    {
+      "id": "E39",
+      "role": "forensic",
+      "tool": "lab_request",
+      "kind": "record",
+      "model": "PROP_EvSample",
+      "title": "Lab: the marks at the stop",
+      "pin": {"piece": "bag", "big": "NO HOOK, NO CHAIN", "fact": "it left by itself", "prop": "PROP_EvSample"},
+      "hidden": true,
+      "body": "Two fat tyre marks, neat as a ruler. If it had been towed, the back ones would drag. If it had rolled, they'd wander. This bus was driven, and by somebody proud of it."
+    },
+    {
+      "id": "E40",
+      "role": "intel",
+      "tool": "access_logs",
+      "kind": "photo",
+      "title": "Still: the locker corridor",
+      "pin": {"piece": "photo", "big": "ENID, 10:29", "fact": "with a hat under her arm", "prop": "PROP_CRTMonitor"},
+      "hidden": true,
+      "body": "A frame from the locker corridor at 10:29. Enid Bracket is walking toward the buses. She has a driver's hat under one arm and a face like somebody about to invade France.",
+      "timestamp": "10:29"
+    },
+    {
+      "id": "E41",
+      "role": "intel",
+      "tool": "comms_logs",
+      "kind": "log",
+      "type": "message",
+      "title": "Texts: the Thursday Club",
+      "pin": {"piece": "slip", "big": "'BRING A TOWEL'", "fact": "Enid, last night"},
+      "hidden": true,
+      "body": "21:14 Enid: 'BRING A TOWEL' 21:15 Doreen: 'to Tesco?' 21:16 Enid: 'BRING A TOWEL DOREEN' 21:20 Reg: 'is it on' 21:20 Enid: 'IT IS ON REG. DELETE THIS'"
+    },
+    {
+      "id": "E42",
+      "role": "field",
+      "tool": "scene_photos",
+      "kind": "record",
+      "type": "ident",
+      "title": "ID report: what Trev saw",
+      "pin": {"piece": "slip", "big": "A BOUNCY CASTLE", "fact": "not a bus at all"},
+      "hidden": true,
+      "body": "Big, square, windows, flag. It's Castle Party Hire's 'Princess Fortress', and it went to the park at 10:40 for a girl who is six. It's still there. Her dad's on it."
+    }
+  ],
+  "contradictions": [
+    {"a": "E03", "b": "E20", "kind": "lie", "note": "Enid missed the bus and stayed home. Her pass got on a train at the seaside at 11:48."},
+    {"a": "E01", "b": "E05", "kind": "red_herring", "note": "Sheila says two minutes for a bun; she was on the dance machine for thirty-seven."},
+    {
+      "a": "E02",
+      "b": "E04",
+      "kind": "linked_fact",
+      "note": "Gavin was at his desk. His rescue truck wasn't. It looks bad until you see what was on the hook."
+    },
+    {"a": "E30", "b": "E13", "kind": "witness_conflict", "note": "Trev saw the bus towed down Mill Lane; the wide tracks go the other way, to the coast."}
+  ],
+  "key_links": [
+    {"a": "E03", "b": "E20", "type": "contradicts", "answers": "who"},
+    {"a": "E10", "b": "E22", "type": "linked", "answers": "how"},
+    {"a": "E06", "b": "E14", "type": "supports", "answers": "why"}
+  ],
+  "handoffs": [
+    {"from": "intel", "to": "lead", "clue": "Fob 90 only means something once Lead reads out that it's Gavin's. It'll mean too much."},
+    {"from": "forensic", "to": "field", "clue": "A missing hat is a small thing until Field finds somebody who saw it drive past."},
+    {"from": "intel", "to": "field", "clue": "Thirty-one letters about the seaside fit a pencil line on a map Field is holding."},
+    {"from": "forensic", "to": "intel", "clue": "The locker code is on the lost property tag."},
+    {"from": "intel", "to": "field", "clue": "The account note names the Archive box; the old row lands with Field."}
+  ],
+  "phone_tips": [
+    "Hello? I'm on the top deck. It's lovely up here. Where are we supposed to be?",
+    "This is Doreen. I'm not allowed to say where I am. I'll say this, though. It's WET."
+  ],
+  "visitor": {"role": "field", "unlocks": "E32", "at": 0.5},
+  "digs": [
+    {
+      "id": "D1",
+      "role": "lead",
+      "tool": "suspect_files",
+      "action": "interview",
+      "title": "Quick word: Sheila Crank",
+      "prompt": "She's breathing hard for somebody who had a bun.",
+      "options": [
+        {"label": "Where's the bun?", "reply": "I put it down. Somewhere with lights."},
+        {"label": "Who else can drive the 12?", "reply": "Nobody. It's got a trick to it. You have to be firm.", "retry_s": 20},
+        {"label": "Why was the engine on?", "reply": "For the heater. They're old. You'd do the same."}
+      ]
+    },
+    {
+      "id": "D2",
+      "role": "lead",
+      "tool": "suspect_files",
+      "action": "interview",
+      "title": "Quick word: Gavin Slick",
+      "prompt": "He's put a sticker on you. You don't know where.",
+      "options": [
+        {"label": "What's the truck for?", "reply": "Rescuing. It's very moving."},
+        {"label": "Do you want the route?", "reply": "I want what's best for buses. Mine.", "retry_s": 20},
+        {"label": "Are those crumbs on your suit?", "reply": "Business cake."}
+      ]
+    },
+    {
+      "id": "D3",
+      "role": "lead",
+      "tool": "suspect_files",
+      "action": "interview",
+      "title": "Quick word: Enid Bracket",
+      "prompt": "She offers you a barley sugar. The wrapper is already a swan.",
+      "options": [
+        {"label": "Did you hear the bus go?", "reply": "I was at home, dear. It has a lovely engine, though."},
+        {"label": "Are your friends all right?", "reply": "I should think they're having a paddle. A PANIC. A panic.", "retry_s": 20},
+        {"label": "How do you like the council?", "reply": "They've got nice paper."}
+      ]
+    },
+    {
+      "id": "D4",
+      "role": "lead",
+      "tool": "suspect_files",
+      "action": "warrant",
+      "single": true,
+      "title": "Warrant request (the judge signs one)",
+      "prompt": "The judge gets the Number 12 to work. She's furious. She'll sign exactly one.",
+      "options": [
+        {"label": "Gavin's sticker drawer", "reply": "Granted. It's stickers."},
+        {"label": "Sheila's locker", "reply": "You've been in it. It has one sock."},
+        {"label": "Enid's handbag", "reply": "Warrant granted. The list reaches Intel in about 30 seconds.", "unlocks": "E16", "delay_s": 30}
+      ]
+    },
+    {
+      "id": "D5",
+      "role": "forensic",
+      "tool": "print_compare",
+      "action": "lift",
+      "model": "PROP_EvPrintCard",
+      "title": "Lift the print: the locker door",
+      "prompt": "Dust the handle, then pick the best of three lifts.",
+      "options": [
+        {"label": "Lift 1: a sticker", "reply": "'GoGo!' it says. No."},
+        {"label": "Lift 2: a small, firm thumb", "reply": "Clean lift! It's in Print Compare now.", "unlocks": "E17"},
+        {"label": "Lift 3: thirty years of sticky", "reply": "It might be a print. It's certainly a sweet.", "inconclusive": "E37"}
+      ]
+    },
+    {
+      "id": "D6",
+      "role": "forensic",
+      "tool": "evidence_exam",
+      "action": "hotspot",
+      "title": "Examine: the driver's locker",
+      "prompt": "Click the spot that matters.",
+      "options": [
+        {"label": "The sock", "reply": "There's always one.", "retry_s": 10, "pos": [0.3, 0.72]},
+        {"label": "The mirror", "reply": "It has been turned down. A long way down.", "retry_s": 10, "pos": [0.62, 0.24]},
+        {"label": "The empty peg", "reply": "Something grey is caught on it. Detail note added.", "unlocks": "E18", "pos": [0.75, 0.62]}
+      ]
+    },
+    {
+      "id": "D7",
+      "role": "forensic",
+      "tool": "lab_request",
+      "action": "labtest",
+      "model": "PROP_EvSample",
+      "title": "Lab test: pink paint flake",
+      "prompt": "It's off the rescue truck's hook. Pick one test.",
+      "options": [
+        {"label": "What is it off?", "reply": "Sample sent. The lab will print the result when it's back.", "unlocks": "E19", "delay_s": 45},
+        {"label": "Is it pink?", "reply": "It's pink.", "retry_s": 45},
+        {"label": "How fast was it going?", "reply": "It's a flake. It's not going anywhere.", "retry_s": 45}
+      ]
+    },
+    {
+      "id": "D8",
+      "role": "intel",
+      "tool": "access_logs",
+      "action": "crossref",
+      "title": "Cross-reference two logs",
+      "prompt": "Pick a pair of entries. If they line up, the station prints a MATCH card.",
+      "options": [
+        {"label": "Truck out 10:20 + council call 10:15", "reply": "They overlap. Same truck, same flute music."},
+        {"label": "Fob 12 at 10:24 + truck in 11:05", "reply": "No match. Different people, different buns.", "retry_s": 15},
+        {"label": "Station gate log + every pass in the file", "reply": "MATCH! Printing a timeline card.", "unlocks": "E20", "print": true}
+      ]
+    },
+    {
+      "id": "D11",
+      "role": "intel",
+      "tool": "comms_logs",
+      "action": "phone",
+      "repeat": true,
+      "title": "Phone trace: numbers from the logs",
+      "prompt": "Dial a number. You can call each one.",
+      "options": [
+        {"label": "The council", "reply": "\"You are number... one... in the queue.\" It's been saying that since 2009."},
+        {"label": "Castle Party Hire", "reply": "\"One fortress, back by six. He asked for the big slide. For himself.\""},
+        {"label": "The Thursday Club phone", "reply": "\"We can't come to the phone. We are asleep on a bus.\" You can hear seagulls."}
+      ]
+    },
+    {
+      "id": "D14",
+      "role": "field",
+      "tool": "location_map",
+      "action": "travel",
+      "repeat": true,
+      "title": "Alibi travel check",
+      "prompt": "Pick a route. The map shows how long it takes.",
+      "options": [
+        {"label": "Arcade → bus stop", "reply": "1 min. But the machine says level hard, right through."},
+        {"label": "Park → depot", "reply": "14 min in a truck. 30 with a turret on."},
+        {"label": "Depot → Sandy Bottom", "reply": "41 min by bus. There's no other way there before noon."}
+      ]
+    },
+    {
+      "id": "D16",
+      "role": "intel",
+      "tool": "access_logs",
+      "action": "getaway",
+      "title": "Getaway route: the three ways out",
+      "prompt": "Which way did the 12 go? Ask Field which way the tyre marks turn.",
+      "needs": [{"eid": "E13", "text": "off at the coast sign"}],
+      "options": [
+        {
+          "label": "Mill Lane",
+          "reply": "Trev's ticket says 'castle'. Leave it. Leave Trev.",
+          "card": "GoGo truck, 10:40",
+          "cam": "Something large and pink",
+          "retry_s": 15
+        },
+        {
+          "label": "Station Hill",
+          "reply": "If it rolled down here there'd be no Post Office.",
+          "card": "Nothing since the milk",
+          "cam": "A man with a very slow dog",
+          "retry_s": 15
+        },
+        {
+          "label": "Coast road",
+          "reply": "Camera, clock and tyre marks agree. Route card filed.",
+          "card": "No fob. Bridge camera, 10:44",
+          "cam": "A bus, signalling to nobody",
+          "unlocks": "E33"
+        }
+      ]
+    },
+    {
+      "id": "D17",
+      "role": "lead",
+      "tool": "suspect_files",
+      "action": "interview",
+      "title": "Quick word: Enid Bracket, about letters",
+      "prompt": "She has got her reading glasses out. She doesn't need them.",
+      "options": [
+        {"label": "Do you write to anybody?", "reply": "The King. Now and then. He's very slow.", "retry_s": 20},
+        {"label": "Did somebody send thirty letters?", "reply": "Thirty? Who told you thirty?", "unlocks": "E34"},
+        {"label": "Do you like donkeys?", "reply": "Who doesn't? Who have you been talking to?", "retry_s": 20}
+      ]
+    },
+    {
+      "id": "D18",
+      "role": "forensic",
+      "tool": "lab_request",
+      "action": "labtest",
+      "model": "PROP_EvSample",
+      "title": "Lab test: a pair of lilac gloves",
+      "prompt": "Field found them on the bun counter. One test.",
+      "options": [
+        {"label": "Size", "reply": "Small. Very small. That's all we've got.", "retry_s": 30},
+        {"label": "Fashion", "reply": "They're very good gloves.", "retry_s": 30},
+        {"label": "What have they been holding?", "reply": "Two smells, one on top of the other. Sample sent.", "unlocks": "E35", "delay_s": 45}
+      ]
+    },
+    {
+      "id": "D19",
+      "role": "field",
+      "tool": "witness_statements",
+      "action": "reinterview",
+      "title": "Re-interview: Mo, about the lockers",
+      "prompt": "Mo slides you a bun. It has your name on it, spelled wrong.",
+      "options": [
+        {"label": "How much is the bun?", "reply": "To you? One badge.", "retry_s": 20},
+        {"label": "Who came out of the locker door?", "reply": "Only Sheila. She was in a funny mood, though...", "unlocks": "E36"},
+        {"label": "Who drives better, Sheila or Gavin?", "reply": "Whoever's not driving. They're usually lovely.", "retry_s": 20}
+      ]
+    },
+    {
+      "id": "D20",
+      "role": "forensic",
+      "tool": "lab_request",
+      "action": "labtest",
+      "model": "PROP_EvPrintCard",
+      "title": "Clean it up: the locker door",
+      "prompt": "Thirty years of sweets. The lab knows three ways to rescue it.",
+      "options": [
+        {"label": "Warm water, one layer at a time", "reply": "1998... 2011... today! A clean print is on its way.", "unlocks": "E17", "delay_s": 30},
+        {"label": "Lick it", "reply": "Barley sugar. We knew that.", "retry_s": 20},
+        {"label": "Ask the door", "reply": "The door has nothing to add.", "retry_s": 20}
+      ],
+      "after_inconclusive": "D5"
+    }
+  ],
+  "jobs": [
+    {
+      "id": "J1",
+      "kind": "exam",
+      "role": "forensic",
+      "tool": "evidence_exam",
+      "title": "Mug from the dance machine",
+      "unlocks": "E38",
+      "model": "PROP_EvMug",
+      "steps": [
+        {
+          "type": "uv",
+          "prompt": "Turn the mug. Shine the lamp. Click the print.",
+          "answer": 2,
+          "options": [
+            {"label": "Smear A", "at": [-0.086, 0.07, 0.0], "reply": "Tea, going up."},
+            {"label": "Smear B", "at": [-0.028, 0.045, 0.058], "reply": "Tea, coming down."},
+            {"label": "Fingerprint", "at": [-0.028, 0.085, -0.058], "reply": "Ridges! That's a fingerprint."}
+          ]
+        },
+        {"type": "photo", "prompt": "Put the print in the middle, then click."},
+        {
+          "type": "compare",
+          "test": "print",
+          "prompt": "Whose print is it?",
+          "answer": 0,
+          "options": [
+            {"label": "Sheila Crank", "look": [1, 15, 1, 0], "reply": "Ridge for ridge. It's a match.", "who": "S1"},
+            {"label": "Gavin Slick", "look": [0, -8, 2, 30], "reply": "Look at the middle. It turns the wrong way.", "who": "S2"},
+            {"label": "Enid Bracket", "look": [2, -9, 0, 0], "reply": "Not even close. Different hand.", "who": "S3"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J2",
+      "kind": "compare",
+      "role": "forensic",
+      "tool": "lab_request",
+      "title": "How did the bus leave?",
+      "unlocks": "E39",
+      "steps": [
+        {
+          "type": "compare",
+          "test": "toolmark",
+          "prompt": "Which marks match the ones at the stop?",
+          "answer": 1,
+          "options": [
+            {"label": "Towed by a truck", "look": [18, 46, 18], "reply": "The back wheels would drag. They don't."},
+            {"label": "Driven, carefully", "look": [12, 12, 12, 12, 12], "reply": "Straight, even, and a signal. Somebody's proud of this."},
+            {"label": "Rolled down the hill", "look": [40, 40], "reply": "It'd be in the Post Office."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J3",
+      "kind": "finance",
+      "role": "intel",
+      "tool": "money_records",
+      "title": "Who bought things for the beach?",
+      "unlocks": "E21",
+      "steps": [
+        {
+          "type": "pick",
+          "head": "ACCOUNT",
+          "prompt": "Somebody was planning a day out. Follow it.",
+          "answer": 2,
+          "options": [
+            {"label": "Sheila's account", "sub": "- $12", "reply": "All in small coins. For a machine."},
+            {"label": "Gavin's account", "sub": "- $85", "reply": "One day's hire of something wobbly."},
+            {"label": "Thursday Club kitty", "sub": "- $58", "reply": "That's not for bingo. Look closer."}
+          ]
+        },
+        {
+          "type": "pick",
+          "head": "TRANSACTION",
+          "prompt": "Which entry looks odd?",
+          "answer": 1,
+          "options": [
+            {"label": "Tea bags, 400", "sub": "- $11", "reply": "A normal week."},
+            {"label": "Beach Goods, by post", "sub": "- $44", "reply": "Fourteen of WHAT?"},
+            {"label": "A card for Reg", "sub": "- $3", "reply": "He had a birthday. He slept through it."}
+          ]
+        },
+        {
+          "type": "pick",
+          "head": "OWNER",
+          "prompt": "Who signed the order?",
+          "answer": 1,
+          "options": [
+            {"label": "Doreen", "icon": "mugshot", "reply": "She only signs with a kiss."},
+            {"label": "Somebody with lovely handwriting", "icon": "mugshot", "reply": "Not one blot. Sign of a planner."},
+            {"label": "The donkey", "icon": "mugshot", "reply": "It can't hold a pen. It's stuffed."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J4",
+      "kind": "cctv",
+      "role": "intel",
+      "tool": "access_logs",
+      "title": "Who was in the locker corridor?",
+      "unlocks": "E40",
+      "steps": [
+        {
+          "type": "pick",
+          "head": "BUILDING",
+          "prompt": "Where do we look?",
+          "answer": 1,
+          "options": [
+            {"label": "The arcade", "icon": "map", "reply": "Lights. Feet. More lights."},
+            {"label": "The depot", "icon": "map", "reply": "That's the one."},
+            {"label": "The park", "icon": "map", "reply": "A pink tower. It's leaning."}
+          ]
+        },
+        {
+          "type": "pick",
+          "head": "CAMERA",
+          "prompt": "Which camera?",
+          "answer": 0,
+          "options": [
+            {"label": "Locker corridor", "icon": "photo", "reply": "That's the one."},
+            {"label": "Bus wash", "icon": "photo", "reply": "Wet. Empty. A rubber duck."},
+            {"label": "Bus stop", "icon": "photo", "reply": "A lady on the bench. She has very long ears."}
+          ]
+        },
+        {
+          "type": "still",
+          "head": "TAPE",
+          "prompt": "Scrub the tape. Capture somebody.",
+          "window": ["10:22", "10:42"],
+          "moment": ["10:28", "10:31"],
+          "miss": "A corridor. A mop with a hat on.",
+          "feed": {
+            "cam": "CAM 09",
+            "place": "Locker corridor",
+            "scene": "hall",
+            "tracks": [
+              {"who": "S3", "from": "10:28", "to": "10:31", "path": [[0.1, 0.6], [0.9, 0.7]]},
+              {"who": "X1", "from": "10:34", "to": "10:39", "path": [[0.9, 0.6], [0.2, 0.6]]}
+            ]
+          }
+        },
+        {
+          "type": "who",
+          "head": "NAME",
+          "prompt": "Who is it?",
+          "answer": 2,
+          "options": [
+            {"label": "Sheila Crank", "icon": "mugshot", "reply": "No. Look at the clothes."},
+            {"label": "Gavin Slick", "icon": "mugshot", "reply": "No. Wrong shape entirely."},
+            {"label": "Enid Bracket", "icon": "mugshot", "reply": "That's them. Print it."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J5",
+      "kind": "search",
+      "role": "intel",
+      "tool": "comms_logs",
+      "title": "What's the Thursday Club up to?",
+      "unlocks": "E41",
+      "steps": [
+        {
+          "type": "pick",
+          "head": "PHONE",
+          "prompt": "Whose messages?",
+          "answer": 0,
+          "options": [
+            {"label": "Enid Bracket", "icon": "log", "reply": "To thirteen people. All in capitals."},
+            {"label": "Sheila Crank", "icon": "log", "reply": "A photo of a high score. Sent to nobody."},
+            {"label": "Gavin Slick", "icon": "log", "reply": "'daddy is on his way pumpkin'. Oh."}
+          ]
+        },
+        {
+          "type": "pick",
+          "head": "CALL",
+          "prompt": "Which one is odd?",
+          "answer": 1,
+          "options": [
+            {"label": "18:02, everybody", "icon": "log", "reply": "'WHO HAS MY GOOD FLASK'"},
+            {"label": "21:14, everybody", "icon": "log", "reply": "'BRING A TOWEL'"},
+            {"label": "08:55, Reg", "icon": "log", "reply": "'WAKE UP REG'"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J6",
+      "kind": "witness",
+      "role": "field",
+      "tool": "witness_statements",
+      "title": "Interview: Mo, the bun shop",
+      "unlocks": "E22",
+      "witness": "E12",
+      "steps": [
+        {
+          "type": "approach",
+          "prompt": "Mo has a queue. It's one man. He's been here since seven.",
+          "say": ["Morning! Iced, plain, or sad?", "Mo. Mo's Buns. Corner window, best view in town.", "Buy a BUN or get OUT! ...Sorry. Bad morning."]
+        },
+        {
+          "type": "ask",
+          "answer": 1,
+          "options": [
+            {"label": "Did Sheila buy a bun?", "reply": "Yes. She ran off with it. In time to music."},
+            {
+              "label": "Who was driving the bus?",
+              "replies": ["Sheila. It's always Sheila.", "Well, the hat was. I saw the hat.", "HOW should I KNOW! It was a HAT!"]
+            },
+            {"label": "Do buses usually signal?", "reply": "I had to look up what it meant."}
+          ]
+        },
+        {
+          "type": "ask",
+          "answer": 0,
+          "options": [
+            {"label": "How did the driver look?", "reply": "Low. Very low. And ever so upright."},
+            {"label": "What's in a sad bun?", "reply": "Nothing. That's why it's sad."},
+            {"label": "Did you wave?", "reply": "I did. Sheila never waves. This one nodded."}
+          ]
+        },
+        {
+          "type": "ask",
+          "answer": 2,
+          "options": [
+            {"label": "Were the passengers awake?", "reply": "No! One of them had a rubber ring on, though."},
+            {"label": "Is that man all right?", "reply": "He's deciding."},
+            {"label": "What was wrong with the hat?", "reply": "It was on her nose! It was sitting on her glasses!"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J7",
+      "kind": "witness",
+      "role": "field",
+      "tool": "witness_statements",
+      "title": "Interview: Trev, traffic warden",
+      "unlocks": "E31",
+      "witness": "E30",
+      "steps": [
+        {
+          "type": "approach",
+          "prompt": "Trev has given your car a ticket. You came on foot.",
+          "say": ["Afternoon. You can't stand there.", "Trev Nudge, badge 41. I write down everything I see.", "I'll book you for SHOUTING! That's sixty POUNDS!"]
+        },
+        {
+          "type": "ask",
+          "answer": 0,
+          "options": [
+            {
+              "label": "What time was this?",
+              "replies": ["Twenty to eleven. It's on the ticket.", "10:40. I'd been up since four.", "I DON'T sleep! There's too much PARKING!"]
+            },
+            {"label": "Do you like your job?", "reply": "I've never been so loved."},
+            {"label": "Did it stop?", "reply": "It couldn't. It was bouncing."}
+          ]
+        },
+        {
+          "type": "ask",
+          "answer": 1,
+          "options": [
+            {"label": "Did you see the driver?", "reply": "Man in a suit. Party hat. Singing."},
+            {"label": "How did it move?", "reply": "Sort of... side to side. Up and down. Like a jelly."},
+            {"label": "Which way did it go?", "reply": "To the park. Where buses go. To... play."}
+          ]
+        },
+        {
+          "type": "ask",
+          "answer": 1,
+          "options": [
+            {"label": "Is that ticket for me?", "reply": "It's for the pavement. You're on it."},
+            {"label": "What did you write for 'vehicle'?", "reply": "'Castle, pink, wob...' Hang on. Let me read that again."},
+            {"label": "Was it raining?", "reply": "Only children. Falling off the back."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J8",
+      "kind": "scene",
+      "role": "field",
+      "tool": "scene_photos",
+      "title": "Scene visit: stop, lockers, shed",
+      "unlocks": "E23",
+      "steps": [
+        {
+          "type": "spot",
+          "place": "The bus stop",
+          "scene": "street",
+          "prompt": "What stands out?",
+          "answer": 1,
+          "options": [
+            {"label": "A bus-shaped gap", "reply": "It's very big. It's very sad.", "pos": [0.2, 0.62]},
+            {"label": "A donkey in a headscarf", "reply": "Stuffed. Somebody left it here to look like a person.", "pos": [0.52, 0.34]},
+            {"label": "A timetable", "reply": "Fiction.", "pos": [0.8, 0.66]}
+          ]
+        },
+        {
+          "type": "spot",
+          "place": "The locker room",
+          "scene": "room",
+          "prompt": "What stands out?",
+          "answer": 2,
+          "options": [
+            {"label": "One sock", "reply": "Sheila's. It's a long story.", "pos": [0.22, 0.36]},
+            {"label": "A mop", "reply": "It has a hat on. It's not THE hat.", "pos": [0.5, 0.7]},
+            {"label": "A seat cushion, missing", "reply": "There's a square with no dust. Somebody wanted to be taller.", "pos": [0.78, 0.4]}
+          ]
+        },
+        {
+          "type": "spot",
+          "place": "The big round mirror",
+          "scene": "lot",
+          "prompt": "What stands out?",
+          "answer": 0,
+          "options": [
+            {"label": "A tourist with a camera", "reply": "He photographs mirrors. Bless him. He was here at 10:31!", "pos": [0.3, 0.72]},
+            {"label": "A pigeon", "reply": "It has seen the whole thing. It wants a bun.", "pos": [0.6, 0.2]},
+            {"label": "A sticker", "reply": "'GoGo!' He got the mirror too.", "pos": [0.82, 0.64]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J9",
+      "kind": "identify",
+      "role": "field",
+      "tool": "scene_photos",
+      "title": "What was on the back of the truck?",
+      "unlocks": "E42",
+      "steps": [
+        {
+          "type": "profile",
+          "prompt": "Trev's ticket has three clues on it.",
+          "wanted": ["Big and square", "Has windows", "Wobbles"],
+          "answer": 1,
+          "options": [
+            {"label": "The Number 12 bus", "facts": ["Big and square", "Has windows", "Smells of soup"], "reply": "Buses don't wobble. Not that much."},
+            {"label": "A bouncy castle", "facts": ["Big and square", "Has windows", "Wobbles"], "reply": "Somebody's having a birthday."},
+            {"label": "A very large jelly", "facts": ["Wobbles", "No windows", "Strawberry"], "reply": "You're hungry. Have a bun."}
+          ]
+        }
+      ]
+    }
+  ],
+  "chains": [
+    {
+      "id": "C1",
+      "kind": "reconstruct",
+      "from": {"role": "field", "item": "E13"},
+      "to": {"role": "intel", "dig": "D16"},
+      "ask": "Which way did it turn?",
+      "result": "E33"
+    },
+    {
+      "id": "C2",
+      "kind": "motive",
+      "from": {"role": "intel", "item": "E06"},
+      "to": {"role": "lead", "dig": "D17"},
+      "ask": "Ask somebody about their letters",
+      "result": "E34"
+    },
+    {
+      "id": "C3",
+      "kind": "identify",
+      "from": {"role": "lead", "item": "E01"},
+      "to": {"role": "forensic", "dig": "D18"},
+      "ask": "Test what was left by the buns",
+      "result": "E35"
+    },
+    {
+      "id": "C4",
+      "kind": "identify",
+      "from": {"role": "forensic", "item": "E10"},
+      "to": {"role": "field", "dig": "D19"},
+      "ask": "Ask who used the lockers",
+      "result": "E36"
+    }
+  ],
+  "two_views": [
+    {
+      "id": "V1",
+      "event": "Where was Sheila at half past ten?",
+      "a": "E01",
+      "b": "E05",
+      "true": "b",
+      "explains": "E24",
+      "note": "Sheila says two minutes for a bun; the arcade camera has her dancing until 11:02. Her interview admits it."
+    },
+    {
+      "id": "V2",
+      "event": "What was Gavin towing at 10:40?",
+      "a": "E30",
+      "b": "E07",
+      "true": "b",
+      "explains": "E31",
+      "note": "Trev's own ticket says 'castle'. Gavin was on hold near the park from 10:15 to 11:20, with children in the background."
+    }
+  ],
+  "witness_tells": [{"witness": "E30", "tell": "E31", "job": "J7", "kind": "mistaken_identity", "note": "The 'bus' on the truck was a pink bouncy castle."}],
+  "verifies": {
+    "E30": {"role": "field", "tool": "witness_statements", "text": "Call Trev (Witness Statements)."},
+    "E07": {"role": "intel", "tool": "comms_logs", "text": "Ring the council. Take a flask (Comms)."},
+    "E01": {"role": "intel", "tool": "access_logs", "text": "Check the arcade camera (Surveillance)."},
+    "E05": {"role": "lead", "tool": "suspect_files", "text": "Ask Sheila where the bun went (Suspect Files)."}
+  },
+  "reliability": {
+    "untrue": [
+      {"item": "E01", "kind": "lie", "truth": "On the dance machine, for 37 minutes", "by": "E05"},
+      {"item": "E02", "kind": "lie", "truth": "In the park, with a bouncy castle", "by": "E07"},
+      {"item": "E03", "kind": "lie", "truth": "On a train back from the seaside at 11:48", "by": "E20"},
+      {"item": "E30", "kind": "mistake", "truth": "It was a castle. It had a slide", "by": "E31"}
+    ],
+    "half": ["E34", "E28"]
+  },
+  "frame": {
+    "who": "S2",
+    "how": "M2",
+    "why": "W2",
+    "items": ["E02", "E04", "E08", "E09", "E30"],
+    "cleared_by": ["E19", "E20", "E31"],
+    "note": "A rival who wants the route, with a rescue truck out at the right minute, his fingers by hook 12, his stickers already printed and a warden who saw him tow it. He was taking a bouncy castle to a birthday party, and he'd rather go to prison than say so."
+  },
+  "rooms": ["interrogation", "forensics", "cctv", "archive"],
+  "interrogation": {
+    "questions": [
+      ["Where were you at half past ten?", "Can you drive a bus?", "What did you have for lunch?"],
+      ["What do you think of the Number 12's route?", "Who are the Thursday Club?", "Have you been near the lockers?"],
+      ["Would you like to go to the seaside?", "What's in your pockets?", "What should happen to whoever did it?"]
+    ],
+    "suspects": {
+      "S1": {
+        "crack": "E24",
+        "crack_line": "I got a PERFECT! On HARD! And nobody SAW!",
+        "rounds": [
+          {
+            "sore": 0,
+            "tell": "Her left foot starts tapping at 'half past ten'.",
+            "lie": "Bun! Two minutes! It was a very chewy bun!",
+            "calm": "Can I drive one? Thirty years. You just have to be firm."
+          },
+          {
+            "sore": 0,
+            "tell": "She looks sad when you say 'route'.",
+            "lie": "I love it! Tesco and back! Who'd want more than Tesco and back?",
+            "calm": "They're lovely. They snore in tune."
+          },
+          {
+            "sore": 1,
+            "tell": "She jingles.",
+            "lie": "Nothing! Forty coins! For the... parking!",
+            "calm": "They should bring it back with a full tank, that's all."
+          }
+        ]
+      },
+      "S2": {
+        "crack": "E25",
+        "crack_line": "It was a CASTLE! She's SIX! All right? I'm NICE!",
+        "rounds": [
+          {
+            "sore": 0,
+            "tell": "He wipes icing off his tie at 'half past ten'.",
+            "lie": "At my desk! My desk has a flag on it! Never mind why!",
+            "calm": "I own forty buses. I've never sat in one."
+          },
+          {
+            "sore": 2,
+            "tell": "A sticker falls out of his sleeve.",
+            "lie": "Lockers? I was in the key cupboard, for stickers! Just stickers!",
+            "calm": "The Thursday Club? Old people. Future customers. Hello!"
+          },
+          {
+            "sore": 0,
+            "tell": "His face goes soft at 'seaside'. He puts it back.",
+            "lie": "I hate the seaside! I hate fun! I've got a reputation!",
+            "calm": "Prison. Or a sticker."
+          }
+        ]
+      },
+      "S3": {
+        "crack": "E15",
+        "crack_line": "Doreen has never SEEN the SEA!",
+        "rounds": [
+          {
+            "sore": 2,
+            "tell": "She checks an invisible mirror at 'lunch'.",
+            "lie": "A sandwich, dear. At home. No chips. Who said chips?",
+            "calm": "Can I drive a bus? At my age? What a thing to ask a lady."
+          },
+          {
+            "sore": 2,
+            "tell": "Her handbag shuts itself.",
+            "lie": "Lockers? What would I want with a locker, dear? I've got a handbag.",
+            "calm": "The Thursday Club are my friends. Fourteen of us. Thirteen today."
+          },
+          {
+            "sore": 0,
+            "tell": "There's sand in her shoe. It makes a noise.",
+            "lie": "The seaside? It's very far. It's forty-one minutes. I'd imagine.",
+            "calm": "I should think a nice warm drink, dear. Whoever they are."
+          }
+        ]
+      }
+    }
+  },
+  "forensics_lab": {
+    "sample": "The wrapper from the roundabout",
+    "microscope": {
+      "prompt": "Under the lens: tiny sharp folds, done by hand. Which reference matches?",
+      "options": ["A chewed ticket", "A GoGo sticker", "A folded paper swan"],
+      "answer": 2
+    },
+    "uv": {
+      "prompt": "Sweep the UV lamp over the wrapper. Swab the stain that matters.",
+      "spots": [
+        {"label": "Bus oil (glows dull brown)", "pos": [0.7, 0.35]},
+        {"label": "Hairspray (glows icy white)", "pos": [0.25, 0.65]},
+        {"label": "Bun (glows, for some reason)", "pos": [0.45, 0.85]}
+      ],
+      "answer": 1
+    },
+    "reagents": {
+      "prompt": "Manual, page 24: 'Developer never goes first. Dye goes straight after buffer.'",
+      "options": ["Dye", "Buffer", "Developer"],
+      "order": [1, 0, 2]
+    },
+    "readout": "SUGAR, VIOLETS, SAND",
+    "unlocks": "E26"
+  },
+  "cctv": {
+    "window": ["10:20", "10:45"],
+    "cast": {
+      "S1": {"look": "navy driver's jacket, huge sunglasses", "color": "navy", "hat": "sunglasses"},
+      "S2": {"look": "shiny suit, shinier hair", "color": "steel", "hat": "none"},
+      "S3": {"look": "big coat, headscarf, handbag", "color": "coral", "hat": "hair"},
+      "X1": {"look": "man with a very slow dog", "color": "khaki", "hat": "cap"}
+    },
+    "feeds": [
+      {
+        "cam": "CAM 01",
+        "place": "Locker corridor",
+        "scene": "hall",
+        "tracks": [
+          {"who": "S3", "from": "10:28", "to": "10:33", "path": [[0.1, 0.7], [0.9, 0.7]]},
+          {"who": "X1", "from": "10:39", "to": "10:44", "path": [[0.9, 0.6], [0.2, 0.6]]}
+        ]
+      },
+      {
+        "cam": "CAM 02",
+        "place": "The bus stop",
+        "scene": "street",
+        "tracks": [
+          {"who": "S3", "from": "10:20", "to": "10:36", "path": [[0.5, 0.6], [0.5, 0.6]]},
+          {"who": "X1", "from": "10:21", "to": "10:27", "path": [[0.1, 0.8], [0.8, 0.8]]}
+        ]
+      },
+      {
+        "cam": "CAM 03",
+        "place": "The arcade",
+        "scene": "stalls",
+        "tracks": [{"who": "S1", "from": "10:25", "to": "10:45", "path": [[0.4, 0.6], [0.6, 0.6]]}]
+      }
+    ],
+    "marks": ["10:23", "10:31", "10:41"],
+    "answer": {"mark": 1, "who": "S3"},
+    "unlocks": "E27",
+    "locker": {"code": "638", "clue": "E10", "unlocks": "E28"}
+  },
+  "archive": {"aisle": "witness", "date": "14 Aug", "box": "W-61", "boxes": ["W-16", "W-61", "W-66"], "clue": "E08", "unlocks": "E29"},
+  "vary": {
+    "details": [
+      {"find": "Doreen", "pool": ["Doreen", "Gladys", "Winnie"]},
+      {"find": "$310", "pool": ["$310", "$275", "$440"]},
+      {"find": "Mill Lane", "pool": ["Mill Lane", "Duck Lane", "Church Lane"]}
+    ],
+    "herrings": [
+      {
+        "witness": {
+          "title": "Witness: Bev, dog groomer",
+          "pin": {"piece": "quote", "big": "SLICK HID IT", "fact": "sheet over it, 10:40"},
+          "body": "Twenty to eleven, that Gavin's pulling a big sheet over something as big as a house. Behind the trees in the park. Hiding it! I saw him put a FINGER to his LIPS.",
+          "timestamp": "10:40"
+        },
+        "tell": {
+          "title": "Signed statement: Bev",
+          "pin": {"piece": "quote", "big": "IT WAS A SURPRISE", "fact": "for a very small girl"},
+          "body": "Then he pulled the sheet off and thirty kids screamed. It was a castle. He was crying. I've cut that man's dog's hair for years and I didn't know he had a face."
+        },
+        "interview": {
+          "title": "Interview: Bev, dog groomer",
+          "prompt": "Bev is holding a wet dog. It's holding her back.",
+          "options": [
+            {"label": "Is that dog all right?", "reply": "He's a cat person.", "retry_s": 20},
+            {"label": "How big was it?", "reply": "As big as a bus! That's how I knew it was a bus!", "retry_s": 20},
+            {"label": "Why would he shush people?", "reply": "So nobody would... spoil... oh, the balloons. There were BALLOONS.", "tells": true}
+          ]
+        },
+        "view": {"event": "What was Gavin towing at 10:40?", "note": "Bev saw a birthday surprise; the truck's phone was on hold near the park from 10:15 to 11:20."},
+        "kind": "mistaken_identity",
+        "note": "The 'hidden bus' was a surprise bouncy castle.",
+        "verify": "Call Bev (Witness Statements).",
+        "truth": "He was hiding a birthday surprise"
+      },
+      {
+        "witness": {
+          "title": "Witness: Norris, bus fan",
+          "pin": {"piece": "quote", "big": "SLICK DROVE THE 12", "fact": "past me, 10:40"},
+          "body": "I know my buses. Twenty to eleven, Number 12, Gavin Slick at the wheel, big as you like. I ticked it in my book. I've seen that bus 4,000 times.",
+          "timestamp": "10:40"
+        },
+        "tell": {
+          "title": "Signed statement: Norris",
+          "pin": {"piece": "quote", "big": "IT WAS A PICTURE", "fact": "on the side of a truck"},
+          "body": "It's a poster. It's a photo of Gavin in a bus, on the side of his own truck. I've ticked a poster. I've had to cross it out. It's the worst day of my life."
+        },
+        "interview": {
+          "title": "Interview: Norris, bus fan",
+          "prompt": "Norris has a notebook for you to admire.",
+          "options": [
+            {"label": "Did the wheels go round?", "reply": "They... no. No, the wheels didn't go round.", "tells": true},
+            {"label": "What's your favourite bus?", "reply": "How long have you got?", "retry_s": 20},
+            {"label": "Did he wave?", "reply": "He's always waving. On all of them. He never gets tired.", "retry_s": 20}
+          ]
+        },
+        "view": {
+          "event": "What was Gavin towing at 10:40?",
+          "note": "Norris ticked off a poster on the side of Gavin's truck; its phone was on hold near the park from 10:15 to 11:20."
+        },
+        "kind": "mistaken_identity",
+        "note": "The 'bus' was a poster on the side of a truck.",
+        "verify": "Call Norris (Witness Statements).",
+        "truth": "It was a poster of Gavin in a bus"
+      }
+    ]
+  }
+}

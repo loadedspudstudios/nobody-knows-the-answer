@@ -166,7 +166,7 @@ func _advance(line: String) -> void:
 
 
 func _fail(seconds: float, line: String, foam: bool) -> void:
-	_lock_ms = Time.get_ticks_msec() + int(seconds * _director().lab_scale() * Assist.factor(self, "lab") * 1000)  # P14-04
+	_lock_ms = Time.get_ticks_msec() + int(seconds * _director().wait_scale() * Assist.factor(self, "lab") * 1000)  # P14-04
 	_last = line
 	if foam:
 		_c_foam.rpc()

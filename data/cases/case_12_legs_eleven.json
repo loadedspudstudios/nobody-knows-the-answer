@@ -1,0 +1,1375 @@
+{
+  "id": "case_12",
+  "number": "012",
+  "title": "Legs Eleven Has Leaked",
+  "type": "Corporate espionage",
+  "category": "espionage",
+  "difficulty": 4,
+  "est_minutes": 14,
+  "timer_seconds": 840,
+  "special_condition": "none",
+  "unlock_reputation": 30,
+  "timeline": {"start": "18:30", "end": "21:30"},
+  "briefing": {
+    "summary": "The Golden Jackpot at Lucky Lil's Bingo Hall is drawn in secret at 19:00 and called out loud at 20:30. Tonight a rival hall across the road read out all six numbers at 20:10. In the right order. With the rhymes.",
+    "victim": "Lucky Lil's Bingo Hall (and 212 very cross grandparents)",
+    "location": "Lucky Lil's Bingo Hall, Marine Parade",
+    "time_window": "Numbers drawn 19:00. Read out by the wrong hall at 20:10."
+  },
+  "suspects": [
+    {
+      "id": "S1",
+      "name": "Dot Pringle",
+      "mug": {"skin": 0, "hair": "curly", "hair_color": "grey", "hat": "none", "face": "none", "glasses": "round", "top": "mustard"},
+      "occupation": "Player, 84, every night since 1961",
+      "id_tag": "Member card 88",
+      "look": "Mustard cardigan, knitting bag, a stare that can stop a bus"
+    },
+    {
+      "id": "S2",
+      "name": "Nigel Gold",
+      "mug": {"skin": 1, "hair": "slick", "hair_color": "black", "hat": "none", "face": "brows", "glasses": "none", "top": "gold"},
+      "occupation": "Bingo caller",
+      "id_tag": "Staff card 07",
+      "look": "Gold jacket, very white teeth, says everything twice"
+    },
+    {
+      "id": "S3",
+      "name": "Kayleigh Finch",
+      "mug": {"skin": 2, "hair": "bun", "hair_color": "red", "hat": "cap", "face": "none", "glasses": "none", "top": "blue"},
+      "occupation": "Looks after the balls",
+      "id_tag": "Staff card 12",
+      "look": "Blue overalls, polishing cloth, pockets that rattle"
+    }
+  ],
+  "methods": [
+    {"id": "M1", "label": "Knitted them into a scarf"},
+    {"id": "M2", "label": "Whispered them into a hearing aid"},
+    {"id": "M3", "label": "Winked them from the stage"}
+  ],
+  "motives": [
+    {"id": "W1", "label": "To get a lucky seat back"},
+    {"id": "W2", "label": "To pay for a jet ski"},
+    {"id": "W3", "label": "To be famous at the other hall"}
+  ],
+  "solution": {
+    "who": "S1",
+    "how": "M1",
+    "why": "W1",
+    "explanation": "Dot had sat in seat 9 since 1961. Last month the hall put a pillar through it. Full House Palace across the road offered her THEIR seat 9, with a cushion, for one small favour. At 19:24 she used card 88 to visit the office 'for the loo', read the number sheet, and knitted all six numbers into a scarf: plain for one, purl for ten. A nice young man from the Palace collected it at ten to eight. He was cold."
+  },
+  "evidence": [
+    {
+      "id": "E01",
+      "role": "lead",
+      "tool": "suspect_files",
+      "kind": "statement",
+      "title": "Statement: Dot Pringle",
+      "pin": {"piece": "quote", "big": "NEVER LEFT MY SEAT", "fact": "from six until now"},
+      "body": "I sat down at six and I have not got up since. I'm eighty-four. When I sit, I stay sat. I had a cup of tea and I did some knitting. Is that a crime? Is it? Speak up.",
+      "leads_from": [{"ask": "intel", "kind": 0, "who": "S1"}]
+    },
+    {
+      "id": "E02",
+      "role": "lead",
+      "tool": "suspect_files",
+      "kind": "statement",
+      "title": "Statement: Nigel Gold",
+      "pin": {"piece": "quote", "big": "WARMING UP MY VOICE", "fact": "in the dressing room"},
+      "body": "I was in my dressing room, in my dressing room, warming up my voice. 'Two little ducks.' 'Two little ducks.' From quarter past seven until eight. Until eight.",
+      "leads_from": [{"ask": "intel", "kind": 0, "who": "S2"}]
+    },
+    {
+      "id": "E03",
+      "role": "lead",
+      "tool": "suspect_files",
+      "kind": "statement",
+      "title": "Statement: Kayleigh Finch",
+      "pin": {"piece": "quote", "big": "POLISHING THE BALLS", "fact": "all ninety. Nearly."},
+      "body": "I was down in the ball room polishing. Ninety balls, one at a time. I love them all the same. Except 42. I don't want to talk about 42. Nobody has asked about 42, have they?",
+      "leads_from": [{"ask": "intel", "kind": 0, "who": "S3"}]
+    },
+    {
+      "id": "E04",
+      "role": "intel",
+      "tool": "access_logs",
+      "kind": "log",
+      "title": "Office door card log",
+      "pin": {"piece": "slip", "big": "CARD 88 WENT IN", "fact": "19:24, out 19:31"},
+      "body": "19:00 Card 07 IN (the draw)\n19:06 Card 07 OUT\n19:24 Card 88 IN\n19:31 Card 88 OUT\n20:12 Card 12 IN (to scream)",
+      "timestamp": "19:24",
+      "leads_from": [{"dig": "D8", "text": "line up two of the logs"}]
+    },
+    {
+      "id": "E05",
+      "role": "intel",
+      "tool": "access_logs",
+      "kind": "log",
+      "title": "Car park camera",
+      "pin": {"piece": "slip", "big": "NIGEL, DANCING", "fact": "19:20 to 19:55"},
+      "body": "19:20 a gold jacket is waltzing round the car park with a traffic cone. 19:41 he dips the cone. 19:55 he kisses its hand. It does not have a hand.",
+      "timestamp": "19:20"
+    },
+    {
+      "id": "E06",
+      "role": "intel",
+      "tool": "comms_logs",
+      "kind": "email",
+      "title": "Email: about seat 9",
+      "pin": {"piece": "slip", "big": "SEAT 9 IS A PILLAR", "fact": "sorry, says the hall"},
+      "body": "From the hall to D. Pringle, last month: 'We are sorry, but seat 9 is now holding up the roof.' Her reply is one line long. It says: 'You will be.'"
+    },
+    {
+      "id": "E07",
+      "role": "intel",
+      "tool": "comms_logs",
+      "kind": "log",
+      "title": "Ball room phone log",
+      "pin": {"piece": "slip", "big": "KAYLEIGH, SINGING", "fact": "to the balls, 19:10-20:00"},
+      "body": "19:10 the ball room phone was left off the hook. The switchboard heard one woman singing lullabies until 20:00. The switchboard has asked for a copy.",
+      "timestamp": "19:10"
+    },
+    {
+      "id": "E08",
+      "role": "intel",
+      "tool": "money_records",
+      "kind": "record",
+      "title": "Account: K. Finch",
+      "pin": {"piece": "news", "big": "JET SKI, HALF PAID", "fact": "$2,900 to go"},
+      "body": "Payments from Kayleigh Finch to 'Dave's Jet Skis', every month. She lives forty miles from the sea. A note: 'Old staff problems are in the Records Archive, PERSONNEL, 3 Mar, box K-17.'",
+      "leads_from": [{"job": "J3", "text": "find out who else got a treat"}]
+    },
+    {
+      "id": "E09",
+      "role": "forensic",
+      "tool": "print_compare",
+      "kind": "print",
+      "model": "PROP_EvPrintCard",
+      "title": "Print on the number sheet",
+      "pin": {"piece": "print", "big": "A THUMB WITH LANOLIN", "fact": "soft, like a sheep"},
+      "matches": "S1",
+      "body": "One clean thumb on the corner of the number sheet. It's coated in wool grease. The sheet itself is in the 'CCTV evidence locker, code 361', in case it leaks again. Compare against the 3 suspect cards.",
+      "leads_from": [{"dig": "D5", "text": "dust the office door handle"}]
+    },
+    {
+      "id": "E10",
+      "role": "forensic",
+      "tool": "evidence_exam",
+      "kind": "photo",
+      "title": "The office biscuit tin",
+      "pin": {"piece": "bag", "big": "MOVED, NOT EATEN", "fact": "somebody wanted a view", "prop": "PROP_EvidenceBag"},
+      "body": "The tin was slid three inches to the left. Behind it is the number sheet. There's a wisp of something mustard-coloured caught on the lid.",
+      "leads_from": [{"dig": "D6", "text": "look closer at the tin"}]
+    },
+    {
+      "id": "E11",
+      "role": "forensic",
+      "tool": "lab_request",
+      "kind": "lab",
+      "model": "PROP_EvSample",
+      "title": "Lab: the drinks from table 4",
+      "pin": {"piece": "bag", "big": "TEA. JUST TEA.", "fact": "the lab feels silly", "prop": "PROP_EvSample"},
+      "delay_s": 45,
+      "body": "Four cups. All tea. One has seven sugars in it. The lab would like to meet that person, and possibly their dentist."
+    },
+    {
+      "id": "E12",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Witness: Beryl from table 4",
+      "pin": {"piece": "quote", "big": "KNITTING LIKE MAD", "fact": "looking at her hand"},
+      "body": "Dot came back from the loo and knitted like her chair was on fire. She kept peeping at the back of her hand. Six rows she did. I said 'who's that for?' She said 'a cold boy'.",
+      "timestamp": "19:35",
+      "leads_from": [{"job": "J6", "text": "ask Beryl about the cold boy"}]
+    },
+    {
+      "id": "E13",
+      "role": "field",
+      "tool": "scene_photos",
+      "kind": "photo",
+      "title": "Photo: the rival's stage",
+      "pin": {"piece": "photo", "big": "THEIR NUMBER SHEET", "fact": "a typed copy, on an easel", "prop": "PROP_CamcorderTripod"},
+      "body": "Full House Palace had a typed copy on show. It reads 'THE GOLDEN JACKPTO, 6 NUMBERS'. Somebody typed that slip on purpose. There's a woolly thread on the easel.",
+      "timestamp": "20:15",
+      "leads_from": [{"job": "J8", "text": "go and look round the hall"}]
+    },
+    {
+      "id": "E14",
+      "role": "field",
+      "tool": "location_map",
+      "kind": "map",
+      "title": "Seating plan, both halls",
+      "pin": {"piece": "map", "big": "SEAT 9 HAS A CUSHION", "fact": "across the road"},
+      "body": "At Lucky Lil's, seat 9 is a concrete pillar. At Full House Palace, 2 minutes over the road, seat 9 has a new velvet cushion and a card that says 'RESERVED: D.P.' The car park is 1 minute from both.",
+      "leads_from": [{"dig": "D14", "text": "check the walking times"}]
+    },
+    {
+      "id": "E15",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Interview: Dot Pringle (cracked)",
+      "pin": {"piece": "quote", "big": "I'D DO IT AGAIN", "fact": "sixty years, that seat"},
+      "hidden": true,
+      "body": "Sixty years I sat there! I had it WARM! They put a PILLAR in it! I gave that boy a scarf and I'd give him a pair of mittens too!"
+    },
+    {
+      "id": "E16",
+      "role": "intel",
+      "tool": "money_records",
+      "kind": "record",
+      "title": "Warrant: Dot's knitting bag",
+      "pin": {"piece": "news", "big": "FIVE MORE 'PATTERNS'", "fact": "all of them numbers"},
+      "hidden": true,
+      "body": "Needles, mints, a bus pass, and five more scarves in rows of plain and purl. Tucked in the side: a velvet sample and a note that says 'this red or the other red?'"
+    },
+    {
+      "id": "E17",
+      "role": "forensic",
+      "tool": "print_compare",
+      "kind": "print",
+      "model": "PROP_EvPrintCard",
+      "title": "Clean lift: the door handle",
+      "pin": {"piece": "print", "big": "THE SAME SOFT THUMB", "fact": "smells of sheep"},
+      "hidden": true,
+      "matches": "S1",
+      "body": "A perfect thumb, shiny with wool grease. Whoever opened this door has been knitting for about seventy years. Compare against the 3 suspect cards."
+    },
+    {
+      "id": "E18",
+      "role": "forensic",
+      "tool": "evidence_exam",
+      "kind": "photo",
+      "title": "Detail: the wisp on the lid",
+      "pin": {"piece": "bag", "big": "MUSTARD WOOL", "fact": "double knit", "prop": "PROP_EvidenceBag"},
+      "hidden": true,
+      "body": "Real wool, double knit, mustard. It was pulled off a cuff when somebody leaned over the biscuits. They didn't take a biscuit. That takes willpower."
+    },
+    {
+      "id": "E19",
+      "role": "forensic",
+      "tool": "lab_request",
+      "kind": "record",
+      "model": "PROP_EvSample",
+      "title": "Lab result: ink on the tin",
+      "pin": {"piece": "bag", "big": "PEN, OFF A HAND", "fact": "six smudged numbers", "prop": "PROP_EvSample"},
+      "hidden": true,
+      "body": "Blue pen, mixed with hand cream. Somebody wrote on the back of their hand, then leaned on the tin. You can just read '11'."
+    },
+    {
+      "id": "E20",
+      "role": "intel",
+      "tool": "access_logs",
+      "kind": "match",
+      "title": "MATCH: card 88 and the loo queue",
+      "pin": {"piece": "slip", "big": "CARD 88 = NO LOO", "fact": "19:24, queue was empty"},
+      "hidden": true,
+      "body": "Office door, card 88, in at 19:24.\nLoo attendant's log: 'nobody since seven, very peaceful'.\nShe wasn't in the loo.",
+      "timestamp": "19:24"
+    },
+    {
+      "id": "E21",
+      "role": "intel",
+      "tool": "money_records",
+      "kind": "record",
+      "title": "Receipt: one velvet cushion",
+      "pin": {"piece": "news", "big": "FOR SEAT 9", "fact": "paid by the Palace"},
+      "hidden": true,
+      "body": "Full House Palace, last week: one velvet cushion, one brass number 9, one card saying 'RESERVED'. Delivery note: 'She wants the darker red.'"
+    },
+    {
+      "id": "E22",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Signed statement: Beryl",
+      "pin": {"piece": "quote", "big": "A BOY IN A BOW TIE", "fact": "took the scarf at 19:50"},
+      "hidden": true,
+      "body": "A lad in a Palace bow tie came to the table at ten to eight. Dot wrapped the scarf round his neck herself. It was only six rows long. He looked like a parcel."
+    },
+    {
+      "id": "E23",
+      "role": "field",
+      "tool": "scene_photos",
+      "kind": "photo",
+      "title": "Close-up: the Palace coat hook",
+      "pin": {"piece": "photo", "big": "A VERY SHORT SCARF", "fact": "hung up with great care", "prop": "PROP_CamcorderTripod"},
+      "hidden": true,
+      "body": "A photo from behind their stage. One coat hook. One tiny mustard scarf. Under it a ruler, a pencil, and a book called 'Knitting For Beginners, Quickly'.",
+      "timestamp": "20:05"
+    },
+    {
+      "id": "E24",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Interview: Nigel Gold (rattled)",
+      "pin": {"piece": "quote", "big": "THE CONE IS \"SUE\"", "fact": "dance contest, Sunday"},
+      "hidden": true,
+      "body": "All right, I was dancing. I was dancing. The contest is on Sunday and my partner did her hip. Sue is a very good listener. A very good listener."
+    },
+    {
+      "id": "E25",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Interview: Kayleigh Finch (rattled)",
+      "pin": {"piece": "quote", "big": "42 IS AN EGG", "fact": "she lost the real one"},
+      "hidden": true,
+      "body": "I dropped it! It rolled under the drinks machine in June! I painted an EGG! It's been an egg since June and nobody has noticed! Please don't call 42!"
+    },
+    {
+      "id": "E26",
+      "role": "forensic",
+      "tool": "lab_request",
+      "kind": "record",
+      "model": "PROP_EvSample",
+      "title": "Lab sequence: the easel thread",
+      "pin": {"piece": "bag", "big": "SAME SHEEP", "fact": "the tin, the easel", "prop": "PROP_EvSample"},
+      "hidden": true,
+      "body": "The thread on the rival's easel and the wisp on our biscuit tin came off the same ball of wool. Possibly the same sheep. The lab has named her Barbara."
+    },
+    {
+      "id": "E27",
+      "role": "intel",
+      "tool": "access_logs",
+      "kind": "record",
+      "title": "CCTV: two Dots at 19:26",
+      "pin": {"piece": "photo", "big": "ONE'S A CARDIGAN", "fact": "office vs. table 4", "prop": "PROP_CRTMonitor"},
+      "hidden": true,
+      "body": "At 19:26 Dot is in the office corridor on CAM 01 and sitting at table 4 on CAM 02. The one at table 4 is her cardigan on a chair with a teapot for a head. Four people have said hello to it.",
+      "timestamp": "19:26"
+    },
+    {
+      "id": "E28",
+      "role": "intel",
+      "tool": "money_records",
+      "kind": "record",
+      "title": "Locker: the number sheet",
+      "pin": {"piece": "bag", "big": "SIX NUMBERS, IN PEN", "fact": "and a crumb", "prop": "PROP_Parcel"},
+      "hidden": true,
+      "body": "Bagged in the CCTV evidence locker: the real sheet from the 19:00 draw. The staples are fine. Nobody copied it by machine. Somebody just looked at it, hard."
+    },
+    {
+      "id": "E29",
+      "role": "lead",
+      "tool": "suspect_files",
+      "kind": "record",
+      "title": "Archive: the 1974 incident",
+      "pin": {"piece": "slip", "big": "LIFE BAN, LIFTED", "fact": "she wouldn't leave"},
+      "hidden": true,
+      "body": "Personnel file, 3 Mar: 'Miss D. Pringle was asked to move from seat 9 for a fire drill. She declined. There was an actual fire. She declined again.'"
+    },
+    {
+      "id": "E30",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Witness: Ron, car park attendant",
+      "pin": {"piece": "quote", "big": "NIGEL PASSED A NOTE", "fact": "to a stranger, 19:40"},
+      "body": "I saw the gold jacket in the car park at twenty to eight. He leaned right in, whispered, and handed something to a thin fella in orange. Very cosy. That's spying, that is.",
+      "timestamp": "19:40"
+    },
+    {
+      "id": "E31",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Signed statement: Ron",
+      "pin": {"piece": "quote", "big": "IT WAS A CONE", "fact": "a traffic cone"},
+      "hidden": true,
+      "body": "Right. So I went and had a look, and the thin fella in orange is a cone. It's one of mine. I've been counting it every night. I never said goodnight to it before. I do now."
+    },
+    {
+      "id": "E32",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Sealed statement: the bus driver",
+      "pin": {"piece": "quote", "big": "SHE ASKED THE WAY", "fact": "to the Palace, last week"},
+      "hidden": true,
+      "body": "An old lady in mustard got on my bus last Tuesday and asked to go across the road. Across the road! I took her. She paid for the bow-tie lad too. They talked about cushions."
+    },
+    {
+      "id": "E33",
+      "role": "intel",
+      "tool": "comms_logs",
+      "kind": "email",
+      "title": "Leak trace: Dot's copy",
+      "pin": {"piece": "slip", "big": "'JACKPTO' IS HERS", "fact": "the pretty one, for fans"},
+      "hidden": true,
+      "body": "Three copies, three slips. Lil gave the 'JACKPTO' one to Dot last year as a souvenir template, with a ribbon on. The one on the rival's easel says 'JACKPTO'. Nobody else ever had it."
+    },
+    {
+      "id": "E34",
+      "role": "lead",
+      "tool": "suspect_files",
+      "kind": "statement",
+      "title": "Interview: Dot Pringle, about seat 9",
+      "pin": {"piece": "quote", "big": "IT'S JUST A SEAT", "fact": "'I hardly think of it'"},
+      "hidden": true,
+      "body": "It's just a chair, dear. I hardly think of it. Third row, on the aisle, near the radiator, view of the clock, smells of toast. Why? Has somebody said something about it?"
+    },
+    {
+      "id": "E35",
+      "role": "forensic",
+      "tool": "lab_request",
+      "kind": "record",
+      "title": "Lab result: Beryl's napkin",
+      "pin": {"piece": "bag", "big": "PLAIN 1, PURL 10", "fact": "a sum in blue pen", "prop": "PROP_EvSample"},
+      "hidden": true,
+      "body": "Somebody did a sum on this napkin and wiped their hand with it. It says 'plain = 1, purl = 10'. The lab thought it was a phone number. The lab rang it."
+    },
+    {
+      "id": "E36",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Witness follow-up: Beryl, about the hand",
+      "pin": {"piece": "quote", "big": "NUMBERS ON HER HAND", "fact": "in blue pen"},
+      "hidden": true,
+      "body": "Now you mention it, she had writing on the back of her hand. I thought it was shopping. Who needs eleven of anything?"
+    },
+    {
+      "id": "E37",
+      "role": "forensic",
+      "tool": "lab_request",
+      "kind": "record",
+      "inconclusive": true,
+      "title": "Smudged lift: the handle",
+      "pin": {"piece": "print", "big": "INCONCLUSIVE", "fact": "mostly hand cream"},
+      "hidden": true,
+      "body": "A big smear of rose hand cream. There's a print in there somewhere, having a lovely time."
+    },
+    {
+      "id": "E38",
+      "role": "forensic",
+      "tool": "print_compare",
+      "kind": "print",
+      "model": "PROP_EvMug",
+      "title": "Print on the honey mug",
+      "pin": {"piece": "print", "big": "NIGEL, AND A CONE", "fact": "parked by bay 12"},
+      "hidden": true,
+      "matches": "S2",
+      "confidence": 94,
+      "body": "A mug of honey and lemon from the car park. One clean print, and a ring of orange plastic where it stood on something pointy."
+    },
+    {
+      "id": "E39",
+      "role": "forensic",
+      "tool": "lab_request",
+      "kind": "record",
+      "model": "PROP_EvSample",
+      "title": "Lab: the scarf stitches",
+      "pin": {"piece": "bag", "big": "THE SCARF COUNTS", "fact": "plain 1, purl 10", "prop": "PROP_EvSample"},
+      "hidden": true,
+      "body": "It's not a pattern, it's a list. Row one: one purl, one plain. That's eleven. Six rows, six numbers. The lab is a bit in love with whoever did this."
+    },
+    {
+      "id": "E40",
+      "role": "intel",
+      "tool": "access_logs",
+      "kind": "photo",
+      "title": "Still: the office corridor",
+      "pin": {"piece": "photo", "big": "DOT, 19:31", "fact": "not a loo in sight", "prop": "PROP_CRTMonitor"},
+      "hidden": true,
+      "body": "A frame from the office corridor at 19:31. Dot Pringle is walking out of the office, writing on the back of her own hand, at quite a speed.",
+      "timestamp": "19:31"
+    },
+    {
+      "id": "E41",
+      "role": "intel",
+      "tool": "comms_logs",
+      "kind": "log",
+      "type": "message",
+      "title": "Texts: Dot and the Palace",
+      "pin": {"piece": "slip", "big": "'IS IT THE DARK RED'", "fact": "Dot, 18:47"},
+      "hidden": true,
+      "body": "18:47 Dot: 'IS IT THE DARK RED' 18:48 Palace: 'yes mrs pringle' 18:49 Dot: 'AND BY THE RADIATOR' 18:50 'yes mrs pringle' 18:52 Dot: 'SEND THE BOY'"
+    },
+    {
+      "id": "E42",
+      "role": "field",
+      "tool": "scene_photos",
+      "kind": "record",
+      "type": "ident",
+      "title": "ID report: the thing on the easel",
+      "pin": {"piece": "slip", "big": "A KNITTING NEEDLE", "fact": "size 4, slightly bent"},
+      "hidden": true,
+      "body": "Long, thin, metal, a 4 on the end. The Palace used it to point at the numbers. It has teeth marks. Somebody chews it when they count."
+    }
+  ],
+  "contradictions": [
+    {"a": "E01", "b": "E04", "kind": "lie", "note": "Dot says she never left her seat; her card opened the office door at 19:24."},
+    {"a": "E02", "b": "E05", "kind": "red_herring", "note": "Nigel says he was in his dressing room; he was in the car park, waltzing with a cone."},
+    {
+      "a": "E12",
+      "b": "E13",
+      "kind": "linked_fact",
+      "note": "Beryl saw frantic knitting right after the 'loo'; there's a woolly thread on the rival's easel."
+    },
+    {"a": "E01", "b": "E12", "kind": "witness_conflict", "note": "Dot never got up. Beryl says she came back from the loo."}
+  ],
+  "key_links": [
+    {"a": "E01", "b": "E04", "type": "contradicts", "answers": "who"},
+    {"a": "E12", "b": "E39", "type": "linked", "answers": "how"},
+    {"a": "E06", "b": "E14", "type": "supports", "answers": "why"}
+  ],
+  "handoffs": [
+    {"from": "intel", "to": "lead", "clue": "Card 88 only means something once Lead reads out that it's Dot's."},
+    {"from": "field", "to": "forensic", "clue": "Six rows of knitting is just a scarf until Forensics counts the stitches."},
+    {"from": "intel", "to": "field", "clue": "The email about seat 9 is only funny until Field finds a cushion on somebody else's."},
+    {"from": "forensic", "to": "intel", "clue": "The locker code is written on the report about the number sheet."},
+    {"from": "intel", "to": "lead", "clue": "The account note names the Archive box; the old file lands with Lead."}
+  ],
+  "phone_tips": [
+    "Is this the bingo police? My numbers came up but in the wrong building.",
+    "Ooh, hello. You want to look at who's got a new cushion. I'll say no more. It's red."
+  ],
+  "visitor": {"role": "field", "unlocks": "E32", "at": 0.45},
+  "digs": [
+    {
+      "id": "D1",
+      "role": "lead",
+      "tool": "suspect_files",
+      "action": "interview",
+      "title": "Quick word: Dot Pringle",
+      "prompt": "Dot doesn't look up. The needles don't stop.",
+      "options": [
+        {"label": "Did you go anywhere tonight?", "reply": "To sleep, a bit. Then to 1961. Then back."},
+        {"label": "What are you knitting?", "reply": "A balaclava. For a horse. Mind your own.", "retry_s": 20},
+        {"label": "Do you like the new pillar?", "reply": "What pillar? I see no pillar. I SAW no pillar."}
+      ]
+    },
+    {
+      "id": "D2",
+      "role": "lead",
+      "tool": "suspect_files",
+      "action": "interview",
+      "title": "Quick word: Nigel Gold",
+      "prompt": "He checks his teeth in your badge. Twice.",
+      "options": [
+        {"label": "Who sees the numbers first?", "reply": "Me, me. Then the safe. Then me again at half past."},
+        {"label": "Do you get on with the Palace?", "reply": "Lovely people, lovely people. Terrible curtains.", "retry_s": 20},
+        {"label": "Why is your shoe orange?", "reply": "Is it? Is it?"}
+      ]
+    },
+    {
+      "id": "D3",
+      "role": "lead",
+      "tool": "suspect_files",
+      "action": "interview",
+      "title": "Quick word: Kayleigh Finch",
+      "prompt": "She rattles when she breathes.",
+      "options": [
+        {"label": "Are all ninety balls here?", "reply": "Ninety. Yes. Ninety round things."},
+        {"label": "What's the jet ski for?", "reply": "Going fast, away from here, over water.", "retry_s": 20},
+        {"label": "Which ball is your favourite?", "reply": "Not 42! I mean, 42! They're all... please stop."}
+      ]
+    },
+    {
+      "id": "D4",
+      "role": "lead",
+      "tool": "suspect_files",
+      "action": "warrant",
+      "single": true,
+      "title": "Warrant request (the judge signs one)",
+      "prompt": "The judge is on her last card and needs one number. She'll sign exactly one.",
+      "options": [
+        {"label": "Nigel's dressing room", "reply": "Granted. Forty bottles of mouthwash and a waltz CD."},
+        {"label": "Dot's knitting bag", "reply": "Warrant granted. The list reaches Intel in about 30 seconds.", "unlocks": "E16", "delay_s": 30},
+        {"label": "Kayleigh's egg box", "reply": "Denied. The judge says let the girl have her eggs."}
+      ]
+    },
+    {
+      "id": "D5",
+      "role": "forensic",
+      "tool": "print_compare",
+      "action": "lift",
+      "model": "PROP_EvPrintCard",
+      "title": "Lift the print: the office door",
+      "prompt": "Dust the handle, then pick the best of three lifts.",
+      "options": [
+        {"label": "Lift 1: a pink smear", "reply": "It might be a print. It's definitely roses.", "inconclusive": "E37"},
+        {"label": "Lift 2: a soft, shiny thumb", "reply": "Clean lift! It's in Print Compare now.", "unlocks": "E17"},
+        {"label": "Lift 3: a heart", "reply": "Somebody has drawn a heart. It's Kayleigh. It's to the balls."}
+      ]
+    },
+    {
+      "id": "D6",
+      "role": "forensic",
+      "tool": "evidence_exam",
+      "action": "hotspot",
+      "title": "Examine: the biscuit tin",
+      "prompt": "Click the spot that matters.",
+      "options": [
+        {"label": "The custard creams", "reply": "All there. This was no ordinary thief.", "retry_s": 10, "pos": [0.3, 0.72]},
+        {"label": "The edge of the lid", "reply": "Something mustard is caught on it. Detail note added.", "unlocks": "E18", "pos": [0.62, 0.24]},
+        {"label": "The picture of a castle", "reply": "It's a nice castle.", "retry_s": 10, "pos": [0.75, 0.62]}
+      ]
+    },
+    {
+      "id": "D7",
+      "role": "forensic",
+      "tool": "lab_request",
+      "action": "labtest",
+      "model": "PROP_EvSample",
+      "title": "Lab test: a blue smudge",
+      "prompt": "Pick one test. The wrong test wastes the lab's time.",
+      "options": [
+        {"label": "Ink and hand cream", "reply": "Sample sent. The lab will print the result when it's back.", "unlocks": "E19", "delay_s": 45},
+        {"label": "Biscuit age", "reply": "Two years. That's not a clue, that's a warning.", "retry_s": 45},
+        {"label": "Fingernail sparkle", "reply": "None. The lab checked its own. Also none.", "retry_s": 45}
+      ]
+    },
+    {
+      "id": "D8",
+      "role": "intel",
+      "tool": "access_logs",
+      "action": "crossref",
+      "title": "Cross-reference two logs",
+      "prompt": "Pick a pair of entries. If they line up, the station prints a MATCH card.",
+      "options": [
+        {"label": "Card 07 OUT 19:06 + Nigel dancing 19:20", "reply": "They line up. He went straight to the cone."},
+        {"label": "Card 12 IN 20:12 + singing 19:10", "reply": "No match. An hour apart, and a different mood.", "retry_s": 15},
+        {"label": "Card 88 IN 19:24 + the loo log", "reply": "MATCH! Printing a timeline card.", "unlocks": "E20", "print": true}
+      ]
+    },
+    {
+      "id": "D11",
+      "role": "intel",
+      "tool": "comms_logs",
+      "action": "phone",
+      "repeat": true,
+      "title": "Phone trace: numbers from the logs",
+      "prompt": "Dial a number. You can call each one.",
+      "options": [
+        {"label": "Dave's Jet Skis", "reply": "\"Nice girl. She practises on a bench.\""},
+        {"label": "Full House Palace", "reply": "\"We got them from a knitted source. A TRUSTED source. I said trusted.\""},
+        {"label": "The wool shop", "reply": "\"Mustard, double knit? One customer. She doesn't buy it, she takes it.\""}
+      ]
+    },
+    {
+      "id": "D14",
+      "role": "field",
+      "tool": "location_map",
+      "action": "travel",
+      "repeat": true,
+      "title": "Alibi travel check",
+      "prompt": "Pick a route. The map shows how long it takes on foot.",
+      "options": [
+        {"label": "Table 4 → office", "reply": "1 min. 1 min for Dot as well, when nobody is looking."},
+        {"label": "Car park → office", "reply": "3 min. 9 min if you're waltzing."},
+        {"label": "Ball room → office", "reply": "2 min, up a stair that sings when you step on it."}
+      ]
+    },
+    {
+      "id": "D16",
+      "role": "intel",
+      "tool": "comms_logs",
+      "action": "leak",
+      "title": "Leak trace: the three typed copies",
+      "prompt": "Lil has given out three typed copies, each with its own slip. Ask Field what the rival's easel says.",
+      "needs": [{"eid": "E13", "text": "JACKPTO"}],
+      "options": [
+        {
+          "label": "Nigel",
+          "reply": "Nigel's copy is laminated. He sleeps under it.",
+          "copy": "THE GOLDEN JACKPOT, 6 NUMBRES. Keep it under your hat.",
+          "retry_s": 15
+        },
+        {
+          "label": "Dot",
+          "reply": "That's the one on the rival's easel. Copy history attached.",
+          "copy": "THE GOLDEN JACKPTO, 6 NUMBERS. Keep it under your hat.",
+          "unlocks": "E33"
+        },
+        {
+          "label": "Kayleigh",
+          "reply": "Kayleigh's has a ball wrapped in it. It isn't 42.",
+          "copy": "THE GOLDEN JACKPOT, 6 NUMBERS. Keep it under your hta.",
+          "retry_s": 15
+        }
+      ]
+    },
+    {
+      "id": "D17",
+      "role": "lead",
+      "tool": "suspect_files",
+      "action": "interview",
+      "title": "Quick word: Dot Pringle, about the seat",
+      "prompt": "The needles have stopped. That's new.",
+      "options": [
+        {"label": "How do you like your new chair?", "reply": "It's a chair. It has legs. So do I.", "retry_s": 20},
+        {"label": "Do you miss seat 9?", "reply": "Seat what? Who told you about seat 9?", "unlocks": "E34"},
+        {"label": "Have you had a win lately?", "reply": "Not since the war. Any war.", "retry_s": 20}
+      ]
+    },
+    {
+      "id": "D18",
+      "role": "forensic",
+      "tool": "lab_request",
+      "action": "labtest",
+      "model": "PROP_EvSample",
+      "title": "Lab test: Beryl's napkin",
+      "prompt": "Field brought a napkin from table 4. One test.",
+      "options": [
+        {"label": "Sugar", "reply": "Seven sugars. We've found that person.", "retry_s": 30},
+        {"label": "Blue pen", "reply": "There's writing under the tea! Sample sent.", "unlocks": "E35", "delay_s": 45},
+        {"label": "Tears", "reply": "Only when the numbers were read out.", "retry_s": 30}
+      ]
+    },
+    {
+      "id": "D19",
+      "role": "field",
+      "tool": "witness_statements",
+      "action": "reinterview",
+      "title": "Re-interview: Beryl, about the hand",
+      "prompt": "Beryl has moved to a better chair to tell you this.",
+      "options": [
+        {"label": "Did you win anything?", "reply": "A ham, once. It changed me.", "retry_s": 20},
+        {"label": "Why was she peeping at her hand?", "reply": "I thought she'd hurt it. But you know, there was something ON it...", "unlocks": "E36"},
+        {"label": "Who has the seven sugars?", "reply": "I've nothing to say about that.", "retry_s": 20}
+      ]
+    },
+    {
+      "id": "D20",
+      "role": "forensic",
+      "tool": "lab_request",
+      "action": "labtest",
+      "model": "PROP_EvPrintCard",
+      "title": "Clean it up: the door handle",
+      "prompt": "The lift was mostly roses. The lab knows three ways to rescue it.",
+      "options": [
+        {"label": "Wipe off the hand cream", "reply": "Off it came. A clean print is on its way.", "unlocks": "E17", "delay_s": 30},
+        {"label": "Use it on your own hands", "reply": "Lovely. Not helpful. Lovely, though.", "retry_s": 20},
+        {"label": "Polish the handle", "reply": "Oh no. No no no.", "retry_s": 20}
+      ],
+      "after_inconclusive": "D5"
+    }
+  ],
+  "jobs": [
+    {
+      "id": "J1",
+      "kind": "exam",
+      "role": "forensic",
+      "tool": "evidence_exam",
+      "title": "Car park mug: honey and lemon",
+      "unlocks": "E38",
+      "model": "PROP_EvMug",
+      "steps": [
+        {
+          "type": "uv",
+          "prompt": "Turn the mug. Shine the lamp. Click the print.",
+          "answer": 2,
+          "options": [
+            {"label": "Smear A", "at": [-0.086, 0.07, 0.0], "reply": "Honey. The lab has licked it."},
+            {"label": "Smear B", "at": [-0.028, 0.045, 0.058], "reply": "Toothpaste. So much toothpaste."},
+            {"label": "Fingerprint", "at": [-0.028, 0.085, -0.058], "reply": "Ridges! That's a fingerprint."}
+          ]
+        },
+        {"type": "photo", "prompt": "Put the print in the middle, then click."},
+        {
+          "type": "compare",
+          "test": "print",
+          "prompt": "Whose print is it?",
+          "answer": 1,
+          "options": [
+            {"label": "Dot Pringle", "look": [0, -8, 2, 30], "reply": "Look at the middle. It turns the wrong way.", "who": "S1"},
+            {"label": "Nigel Gold", "look": [2, -11, 0, 0], "reply": "Ridge for ridge. It's a match.", "who": "S2"},
+            {"label": "Kayleigh Finch", "look": [1, 11, 1, 0], "reply": "Not even close. Different hand.", "who": "S3"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J2",
+      "kind": "compare",
+      "role": "forensic",
+      "tool": "lab_request",
+      "title": "What is this scarf doing?",
+      "unlocks": "E39",
+      "steps": [
+        {
+          "type": "compare",
+          "test": "fabric",
+          "prompt": "Which stitch chart matches the scarf?",
+          "answer": 2,
+          "options": [
+            {"label": "A tea cosy", "look": [0, 1, 2], "reply": "Tea cosies have a hole. For the tea."},
+            {"label": "A horse's hat", "look": [2, 0, 1], "reply": "She lied about the horse."},
+            {"label": "A list of numbers", "look": [1, 2, 0], "reply": "Plain is one. Purl is ten. Oh, that's clever."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J3",
+      "kind": "finance",
+      "role": "intel",
+      "tool": "money_records",
+      "title": "Who bought somebody a present?",
+      "unlocks": "E21",
+      "steps": [
+        {
+          "type": "pick",
+          "head": "ACCOUNT",
+          "prompt": "Somebody got a very nice gift. Follow it.",
+          "answer": 1,
+          "options": [
+            {"label": "Kayleigh's account", "sub": "$41", "reply": "All jet ski. She's down to her last sandwich."},
+            {"label": "Full House Palace", "sub": "- $75", "reply": "A gift for a player? Look closer."},
+            {"label": "Nigel's account", "sub": "$310", "reply": "Teeth, mostly."}
+          ]
+        },
+        {
+          "type": "pick",
+          "head": "TRANSACTION",
+          "prompt": "Which entry looks odd?",
+          "answer": 2,
+          "options": [
+            {"label": "Stage curtains", "sub": "- $12", "reply": "That explains the curtains."},
+            {"label": "Bow ties, six", "sub": "- $18", "reply": "One for each lad."},
+            {"label": "Velvet cushion, 1", "sub": "- $45", "reply": "Just ONE cushion?"}
+          ]
+        },
+        {
+          "type": "pick",
+          "head": "OWNER",
+          "prompt": "Who picked the colour?",
+          "answer": 0,
+          "options": [
+            {"label": "A lady with initials D.P.", "icon": "mugshot", "reply": "She sent the first one back."},
+            {"label": "Nigel Gold", "icon": "mugshot", "reply": "He'd have picked gold."},
+            {"label": "Barbara the sheep", "icon": "mugshot", "reply": "She wasn't asked."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J4",
+      "kind": "cctv",
+      "role": "intel",
+      "tool": "access_logs",
+      "title": "Who is in the office corridor?",
+      "unlocks": "E40",
+      "steps": [
+        {
+          "type": "pick",
+          "head": "BUILDING",
+          "prompt": "Where do we look?",
+          "answer": 0,
+          "options": [
+            {"label": "Lucky Lil's", "icon": "map", "reply": "That's the one."},
+            {"label": "Full House Palace", "icon": "map", "reply": "They've got a camera, but it's a drawing."},
+            {"label": "The bus stop", "icon": "map", "reply": "A man asleep. Two men asleep."}
+          ]
+        },
+        {
+          "type": "pick",
+          "head": "CAMERA",
+          "prompt": "Which camera?",
+          "answer": 1,
+          "options": [
+            {"label": "The stage", "icon": "photo", "reply": "Glitter. Just falling, all night."},
+            {"label": "Office corridor", "icon": "photo", "reply": "That's the one."},
+            {"label": "Drinks machine", "icon": "photo", "reply": "An egg-sized shadow. Hm."}
+          ]
+        },
+        {
+          "type": "still",
+          "head": "TAPE",
+          "prompt": "Scrub the tape. Capture somebody.",
+          "window": ["19:20", "19:40"],
+          "moment": ["19:30", "19:33"],
+          "miss": "A corridor. A mop, thinking.",
+          "feed": {
+            "cam": "CAM 05",
+            "place": "Office corridor",
+            "scene": "hall",
+            "tracks": [
+              {"who": "S1", "from": "19:30", "to": "19:33", "path": [[0.8, 0.6], [0.1, 0.7]]},
+              {"who": "X1", "from": "19:35", "to": "19:39", "path": [[0.2, 0.6], [0.9, 0.6]]}
+            ]
+          }
+        },
+        {
+          "type": "who",
+          "head": "NAME",
+          "prompt": "Who is it?",
+          "answer": 0,
+          "options": [
+            {"label": "Dot Pringle", "icon": "mugshot", "reply": "That's them. Print it."},
+            {"label": "Nigel Gold", "icon": "mugshot", "reply": "No. Look at the clothes."},
+            {"label": "Kayleigh Finch", "icon": "mugshot", "reply": "No. Wrong shape entirely."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J5",
+      "kind": "search",
+      "role": "intel",
+      "tool": "comms_logs",
+      "title": "Who's been texting the Palace?",
+      "unlocks": "E41",
+      "steps": [
+        {
+          "type": "pick",
+          "head": "PHONE",
+          "prompt": "Whose messages?",
+          "answer": 0,
+          "options": [
+            {"label": "Dot Pringle", "icon": "log", "reply": "She types in capitals. All of it."},
+            {"label": "Nigel Gold", "icon": "log", "reply": "Voice notes. To a cone."},
+            {"label": "Kayleigh Finch", "icon": "log", "reply": "Just photos of eggs."}
+          ]
+        },
+        {
+          "type": "pick",
+          "head": "CALL",
+          "prompt": "Which one is odd?",
+          "answer": 1,
+          "options": [
+            {"label": "18:35, her grandson", "icon": "log", "reply": "'NO I WILL NOT PRESS THE BLUE BUTTON.'"},
+            {"label": "18:47, the Palace", "icon": "log", "reply": "'IS IT THE DARK RED'"},
+            {"label": "19:10, Beryl", "icon": "log", "reply": "'SAVE ME A SCONE'"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J6",
+      "kind": "witness",
+      "role": "field",
+      "tool": "witness_statements",
+      "title": "Interview: Beryl from table 4",
+      "unlocks": "E22",
+      "witness": "E12",
+      "steps": [
+        {
+          "type": "approach",
+          "prompt": "Beryl has a scone in each hand.",
+          "say": ["Hello, love. Is that scone going spare?", "Beryl. Table four. I see everything and I say most of it.", "I'm no grass! I'm NOT! Well, go on then!"]
+        },
+        {
+          "type": "ask",
+          "answer": 1,
+          "options": [
+            {"label": "Did you see the draw?", "reply": "Nobody sees the draw. That's the draw of it."},
+            {
+              "label": "Who was the scarf for?",
+              "replies": ["Some lad. I couldn't say, dear.", "A cold boy, she said. He wasn't one of ours.", "A SPY! In a BOW TIE! I've been waiting to say that!"]
+            },
+            {"label": "Is Dot good at bingo?", "reply": "She's good at staring."}
+          ]
+        },
+        {
+          "type": "ask",
+          "answer": 0,
+          "options": [
+            {"label": "When did he come?", "reply": "Just before my third scone. So, ten to eight."},
+            {"label": "How long have you known her?", "reply": "Since before you could get decimal money."},
+            {"label": "What's the prize?", "reply": "A cruise. To the other side of the bay."}
+          ]
+        },
+        {
+          "type": "ask",
+          "answer": 2,
+          "options": [
+            {"label": "Did he have cold hands?", "reply": "I didn't hold them. I'd have liked to."},
+            {"label": "Would you like a scarf?", "reply": "I've got eleven. She's always 'practising'."},
+            {"label": "How long was the scarf?", "reply": "That's the thing. It would've been short on a hamster."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J7",
+      "kind": "witness",
+      "role": "field",
+      "tool": "witness_statements",
+      "title": "Interview: Ron, car park attendant",
+      "unlocks": "E31",
+      "witness": "E30",
+      "steps": [
+        {
+          "type": "approach",
+          "prompt": "Ron has a torch, a flask and a theory.",
+          "say": ["Evening. Mind the puddle. That's Alan.", "Ron. Bay one to bay sixty. I know every car by its cough.", "I'm not MAKING IT UP! I've got a TORCH!"]
+        },
+        {
+          "type": "ask",
+          "answer": 1,
+          "options": [
+            {"label": "Which bay were they in?", "reply": "Twelve. It's always twelve."},
+            {
+              "label": "How good was your view?",
+              "replies": ["Good enough. It was dim. It was romantic.", "Thirty yards, one lamp. Half a lamp.", "It was DARK! The torch is DECORATIVE!"]
+            },
+            {"label": "Do you play bingo?", "reply": "I'm not allowed. I shout 'house' at cars."}
+          ]
+        },
+        {
+          "type": "ask",
+          "answer": 2,
+          "options": [
+            {"label": "Did they drive off?", "reply": "Neither of them had a car. That should've been a clue."},
+            {"label": "What did he whisper?", "reply": "'Two little ducks.' Twice."},
+            {"label": "What did the thin man look like?", "reply": "Orange. White stripe. Very good posture."}
+          ]
+        },
+        {
+          "type": "ask",
+          "answer": 0,
+          "options": [
+            {"label": "Did he have any legs?", "reply": "He had a... base. A square... oh, for heaven's sake."},
+            {"label": "Was he tall?", "reply": "Up to the caller's belt."},
+            {"label": "Is the puddle really called Alan?", "reply": "He was here before me."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J8",
+      "kind": "scene",
+      "role": "field",
+      "tool": "scene_photos",
+      "title": "Scene visit: table 4, tin, Palace",
+      "unlocks": "E23",
+      "steps": [
+        {
+          "type": "spot",
+          "place": "Table 4",
+          "scene": "hall",
+          "prompt": "What stands out?",
+          "answer": 1,
+          "options": [
+            {"label": "Four bingo cards", "reply": "All losing. Somebody drew a face on one.", "pos": [0.2, 0.62]},
+            {"label": "A cardigan on a chair", "reply": "With a teapot for a head. People have been chatting to it.", "pos": [0.52, 0.34]},
+            {"label": "Seven sugar papers", "reply": "A cry for help.", "pos": [0.8, 0.66]}
+          ]
+        },
+        {
+          "type": "spot",
+          "place": "The office",
+          "scene": "room",
+          "prompt": "What stands out?",
+          "answer": 0,
+          "options": [
+            {"label": "A tin, out of place", "reply": "Slid just far enough to read what's behind it.", "pos": [0.22, 0.36]},
+            {"label": "A safe", "reply": "Locked. The key is in it. But locked.", "pos": [0.5, 0.7]},
+            {"label": "A cactus", "reply": "It saw everything. It's saying nothing.", "pos": [0.78, 0.4]}
+          ]
+        },
+        {
+          "type": "spot",
+          "place": "The Palace, backstage",
+          "scene": "stage",
+          "prompt": "What stands out?",
+          "answer": 2,
+          "options": [
+            {"label": "A curtain", "reply": "They weren't lying about the curtains.", "pos": [0.3, 0.72]},
+            {"label": "A bow tie", "reply": "Clip-on. Of course.", "pos": [0.6, 0.2]},
+            {"label": "A tiny scarf on a hook", "reply": "You've found the smallest scarf in the world. And a ruler.", "pos": [0.82, 0.64]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J9",
+      "kind": "identify",
+      "role": "field",
+      "tool": "scene_photos",
+      "title": "What did they point with?",
+      "unlocks": "E42",
+      "steps": [
+        {
+          "type": "profile",
+          "prompt": "The Palace crowd wrote three things down.",
+          "wanted": ["Thin and metal", "Has a 4 on it", "Chewed"],
+          "answer": 1,
+          "options": [
+            {"label": "A snooker cue", "facts": ["Long", "Wooden", "Chewed"], "reply": "Wrong pub, wrong game."},
+            {"label": "A knitting needle", "facts": ["Thin and metal", "Has a 4 on it", "Chewed"], "reply": "Size four. With teeth marks."},
+            {"label": "A bus aerial", "facts": ["Thin and metal", "Bent", "Has a flag"], "reply": "The driver would like that back."}
+          ]
+        }
+      ]
+    }
+  ],
+  "chains": [
+    {
+      "id": "C1",
+      "kind": "motive",
+      "from": {"role": "intel", "item": "E06"},
+      "to": {"role": "lead", "dig": "D17"},
+      "ask": "A question about a chair",
+      "result": "E34"
+    },
+    {
+      "id": "C2",
+      "kind": "alibi",
+      "from": {"role": "lead", "item": "E03"},
+      "to": {"role": "forensic", "dig": "D18"},
+      "ask": "A napkin to test",
+      "result": "E35"
+    },
+    {
+      "id": "C3",
+      "kind": "identify",
+      "from": {"role": "field", "item": "E12"},
+      "to": {"role": "intel", "dig": "D16"},
+      "ask": "Compare the typed copies",
+      "result": "E33"
+    },
+    {
+      "id": "C4",
+      "kind": "alibi",
+      "from": {"role": "forensic", "item": "E09"},
+      "to": {"role": "field", "dig": "D19"},
+      "ask": "One more witness question",
+      "result": "E36"
+    }
+  ],
+  "two_views": [
+    {
+      "id": "V1",
+      "event": "Where was Nigel at half past seven?",
+      "a": "E02",
+      "b": "E05",
+      "true": "b",
+      "explains": "E24",
+      "note": "Nigel says he was in his dressing room; the car park camera has him with a cone until 19:55. His interview admits it."
+    },
+    {
+      "id": "V2",
+      "event": "Who did Nigel meet in the car park?",
+      "a": "E30",
+      "b": "E05",
+      "true": "b",
+      "explains": "E31",
+      "note": "Ron confesses that the thin man in orange was a traffic cone; the camera shows Nigel dancing with it."
+    }
+  ],
+  "witness_tells": [{"witness": "E30", "tell": "E31", "job": "J7", "kind": "mistaken_identity", "note": "The 'thin man in orange' was a traffic cone."}],
+  "verifies": {
+    "E30": {"role": "field", "tool": "witness_statements", "text": "Call Ron (Witness Statements)."},
+    "E05": {"role": "lead", "tool": "suspect_files", "text": "Ask Nigel where he really was (Suspect Files)."},
+    "E02": {"role": "intel", "tool": "access_logs", "text": "Check the car park camera (Surveillance)."}
+  },
+  "reliability": {
+    "untrue": [
+      {"item": "E01", "kind": "lie", "truth": "In the office at 19:24, very much not sat", "by": "E04"},
+      {"item": "E02", "kind": "lie", "truth": "Waltzing round the car park with a cone", "by": "E05"},
+      {"item": "E30", "kind": "mistake", "truth": "The secret contact was a traffic cone", "by": "E31"}
+    ],
+    "half": ["E34", "E25"]
+  },
+  "rooms": ["interrogation", "forensics", "cctv", "archive"],
+  "interrogation": {
+    "questions": [
+      ["Where were you at twenty past seven?", "Who can get into the office?", "What did you do straight after the draw?"],
+      ["What do you think of Full House Palace?", "Does anyone here owe you anything?", "How did you feel about the new pillar?"],
+      ["Who saw the sheet with the numbers on?", "What would you do with the jackpot?", "What do you do with your hands when you're nervous?"]
+    ],
+    "suspects": {
+      "S1": {
+        "crack": "E15",
+        "crack_line": "Sixty YEARS! I had it WARM! They put a PILLAR in it!",
+        "rounds": [
+          {
+            "sore": 0,
+            "tell": "She drops a stitch at 'twenty past seven'. She never drops a stitch.",
+            "lie": "Sat! I was sat! Ask my cardigan!",
+            "calm": "The office? Anyone with a card and a good excuse, dear."
+          },
+          {
+            "sore": 2,
+            "tell": "The needles go off like a machine gun at 'pillar'.",
+            "lie": "What pillar? I like pillars! I LOVE a pillar!",
+            "calm": "The Palace? Common. Warm, though. So I've heard."
+          },
+          {
+            "sore": 0,
+            "tell": "She slides the back of her hand under the table.",
+            "lie": "Numbers? I can't see numbers. I'm eighty-four.",
+            "calm": "When I'm nervous? I've never been nervous. I knit."
+          }
+        ]
+      },
+      "S2": {
+        "crack": "E24",
+        "crack_line": "Her name is SUE! Her name is SUE and she's a very good listener!",
+        "rounds": [
+          {
+            "sore": 2,
+            "tell": "He looks at the car park every time you say 'after'.",
+            "lie": "I warmed up my voice! My voice! For forty minutes!",
+            "calm": "I can get in, I can get in. I do the draw."
+          },
+          {
+            "sore": 0,
+            "tell": "His teeth stop shining for a second.",
+            "lie": "The Palace? I've never danced there! I mean, never BEEN there!",
+            "calm": "The pillar? I bow to it. It's only polite."
+          },
+          {
+            "sore": 2,
+            "tell": "His hands are holding something that isn't there. It's cone-shaped.",
+            "lie": "I hold a microphone! A microphone! A big, orange microphone!",
+            "calm": "The jackpot? New shoes. New shoes."
+          }
+        ]
+      },
+      "S3": {
+        "crack": "E25",
+        "crack_line": "It's an EGG! 42 is an EGG!",
+        "rounds": [
+          {
+            "sore": 2,
+            "tell": "Something in her pocket cracks.",
+            "lie": "After the draw I counted them! Ninety! Exactly ninety round things!",
+            "calm": "Twenty past seven? Singing. They like the one about the boat."
+          },
+          {
+            "sore": 1,
+            "tell": "She looks at the drinks machine and sighs.",
+            "lie": "Nobody owes me anything! Nothing round, anyway!",
+            "calm": "The Palace use plastic balls. I can't even look at them."
+          },
+          {
+            "sore": 0,
+            "tell": "She rattles the word 'numbers' right out of you.",
+            "lie": "The sheet? I didn't look! I only saw it wasn't 42!",
+            "calm": "I'd buy the rest of the jet ski. The front."
+          }
+        ]
+      }
+    }
+  },
+  "forensics_lab": {
+    "sample": "The thread from the easel",
+    "microscope": {
+      "prompt": "Under the lens: crinkly fibres with a waxy shine. Which reference matches?",
+      "options": ["Traffic cone", "Mustard wool", "Gold jacket"],
+      "answer": 1
+    },
+    "uv": {
+      "prompt": "Sweep the UV lamp over the thread. Swab the stain left by the hand.",
+      "spots": [
+        {"label": "Tea (glows dull brown)", "pos": [0.7, 0.35]},
+        {"label": "Hand cream (glows soft pink)", "pos": [0.25, 0.65]},
+        {"label": "Glitter (glows, obviously)", "pos": [0.45, 0.85]}
+      ],
+      "answer": 1
+    },
+    "reagents": {
+      "prompt": "Manual, page 20: 'Developer never goes first. Dye goes straight after buffer.'",
+      "options": ["Developer", "Dye", "Buffer"],
+      "order": [2, 1, 0]
+    },
+    "readout": "WOOL, INK, CREAM",
+    "unlocks": "E26"
+  },
+  "cctv": {
+    "window": ["19:10", "20:00"],
+    "cast": {
+      "S1": {"look": "mustard cardigan, knitting bag", "color": "mustard", "hat": "glasses"},
+      "S2": {"look": "gold jacket, a lot of teeth", "color": "gold", "hat": "none"},
+      "S3": {"look": "blue overalls, rattling pockets", "color": "blue", "hat": "cap"},
+      "X1": {"look": "tea lady with a trolley", "color": "red", "hat": "paper"}
+    },
+    "feeds": [
+      {
+        "cam": "CAM 01",
+        "place": "Office corridor",
+        "scene": "hall",
+        "tracks": [
+          {"who": "S1", "from": "19:24", "to": "19:31", "path": [[0.1, 0.8], [0.5, 0.5], [0.5, 0.5]]},
+          {"who": "X1", "from": "19:12", "to": "19:18", "path": [[0.9, 0.85], [0.3, 0.85]]},
+          {"who": "X1", "from": "19:41", "to": "19:48", "path": [[0.3, 0.85], [0.9, 0.85]]}
+        ]
+      },
+      {"cam": "CAM 02", "place": "Table 4", "scene": "room", "tracks": [{"who": "S1", "from": "19:20", "to": "19:34", "path": [[0.4, 0.6], [0.4, 0.6]]}]},
+      {
+        "cam": "CAM 03",
+        "place": "Car park",
+        "scene": "lot",
+        "tracks": [
+          {"who": "S2", "from": "19:20", "to": "19:55", "path": [[0.2, 0.6], [0.7, 0.7], [0.3, 0.8], [0.8, 0.6]]},
+          {"who": "S3", "from": "19:13", "to": "19:17", "path": [[0.1, 0.8], [0.6, 0.8]]}
+        ]
+      }
+    ],
+    "marks": ["19:15", "19:26", "19:44"],
+    "answer": {"mark": 1, "who": "S1"},
+    "unlocks": "E27",
+    "locker": {"code": "361", "clue": "E09", "unlocks": "E28"}
+  },
+  "archive": {"aisle": "personnel", "date": "3 Mar", "box": "K-17", "boxes": ["K-17", "K-19", "K-71"], "clue": "E08", "unlocks": "E29"},
+  "vary": {
+    "details": [
+      {"find": "Barbara", "pool": ["Barbara", "Sheila", "Princess"]},
+      {"find": "$2,900", "pool": ["$2,900", "$3,400", "$1,850"]},
+      {"find": "Beryl", "pool": ["Beryl", "Mavis", "Edna"]}
+    ],
+    "herrings": [
+      {
+        "witness": {
+          "title": "Witness: Sandra, coat check",
+          "pin": {"piece": "quote", "big": "NIGEL SANG THEM", "fact": "out loud, 19:40"},
+          "body": "I heard the caller by the back door at twenty to eight singing the numbers. 'Two! Two! Three! Two! Two! Three!' Six of them. I wrote them on my arm.",
+          "timestamp": "19:40"
+        },
+        "tell": {
+          "title": "Signed statement: Sandra",
+          "pin": {"piece": "quote", "big": "IT WAS A WALTZ", "fact": "two, two, three"},
+          "body": "My sister says that's how you count a waltz. I've got a waltz on my arm. It's in permanent pen."
+        },
+        "interview": {
+          "title": "Interview: Sandra, coat check",
+          "prompt": "Sandra holds out her arm like evidence.",
+          "options": [
+            {"label": "Whose coat is that?", "reply": "Mine now. It's been here since March.", "retry_s": 20},
+            {"label": "Did he call any big numbers?", "reply": "No. Nothing over three. ...That's not bingo, is it?", "tells": true},
+            {"label": "Can he sing?", "reply": "He can sing twice.", "retry_s": 20}
+          ]
+        },
+        "view": {"event": "Who did Nigel meet in the car park?", "note": "Sandra heard a man counting a waltz; the car park camera shows Nigel dancing until 19:55."},
+        "kind": "overheard",
+        "note": "'Two, two, three' is a waltz, not a jackpot.",
+        "verify": "Call Sandra (Witness Statements).",
+        "truth": "He was counting out a waltz"
+      },
+      {
+        "witness": {
+          "title": "Witness: Keith from the chip van",
+          "pin": {"piece": "quote", "big": "NIGEL BRIBED A MAN", "fact": "bowed and paid, 19:40"},
+          "body": "Twenty to eight, gold jacket, back of the car park. He bows to a fella, right down, and presses something into his hand. That's a bribe. I've had bribes. I know the bow.",
+          "timestamp": "19:40"
+        },
+        "tell": {
+          "title": "Signed statement: Keith",
+          "pin": {"piece": "quote", "big": "IT'S A DANCE MOVE", "fact": "and that's my cone"},
+          "body": "It's called a dip. He showed me. He did it to me. I've got a bad back now and I have never felt so special."
+        },
+        "interview": {
+          "title": "Interview: Keith from the chip van",
+          "prompt": "Keith offers you a chip. It's a clue. It's a chip.",
+          "options": [
+            {"label": "Did the man take the money?", "reply": "He didn't have hands, now I picture it.", "tells": true},
+            {"label": "Salt and vinegar?", "reply": "You're learning.", "retry_s": 20},
+            {"label": "How many bribes have you had?", "reply": "One. It was a haddock.", "retry_s": 20}
+          ]
+        },
+        "view": {"event": "Who did Nigel meet in the car park?", "note": "Keith saw a waltz dip; the car park camera shows Nigel dancing with a cone until 19:55."},
+        "kind": "mistaken_identity",
+        "note": "The 'bribe' was a dance move, done to a cone.",
+        "verify": "Call Keith (Witness Statements).",
+        "truth": "He was dipping a traffic cone"
+      }
+    ]
+  }
+}

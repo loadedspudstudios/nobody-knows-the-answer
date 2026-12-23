@@ -4,6 +4,8 @@ extends Node
 ## its own room, the case drawers and the Supervisor's blinds work and look the same on every client.
 ## Also the --layout_shots screenshots.
 
+const LETTERS: Array = ["A", "B", "C", "D", "E", "F"]
+
 var _seen: Dictionary = {}  # peer -> what that client sees
 
 
@@ -35,7 +37,7 @@ func _views() -> Array:
 
 @rpc("authority", "reliable")
 func _ask() -> void:
-	_answer.rpc_id(1, [["A", "B", "C"].filter(func(l: String) -> bool: return _drawer(l).open), _sup().blinds])
+	_answer.rpc_id(1, [LETTERS.filter(func(l: String) -> bool: return _drawer(l).open), _sup().blinds])
 
 
 @rpc("any_peer", "reliable")
@@ -76,8 +78,9 @@ func host_run() -> Dictionary:
 	out["fifth_desk_is_free"] = not (o.get_node("OpenDesk/Computer") is RoleDesk) and o.get_node("LunchPlacard") is Fixture
 	# P18-13: one drawer per difficulty; every case has a folder; a shut drawer hands nothing out.
 	var found: Array = []
-	for i: int in 3:
-		for f: CaseFolder in _drawer("ABC"[i]).folders:
+	for i: int in LETTERS.size():
+		out["p32_three_to_five_cases_in_" + LETTERS[i]] = _drawer(LETTERS[i]).folders.filter(func(f: CaseFolder) -> bool: return not f.summary().is_empty()).size() in [3, 4, 5]
+		for f: CaseFolder in _drawer(LETTERS[i]).folders:
 			var s := f.summary()
 			if not s.is_empty():
 				found.append(s["id"])
@@ -90,8 +93,17 @@ func host_run() -> Dictionary:
 	await _wait(CaseDrawer.SLIDE_S + 0.1)
 	out["drawer_opens"] = a.open and is_equal_approx(a.position.z, a._home_z + CaseDrawer.PULL) and a.folders[0].collision_layer == 1
 	out["drawer_seen_by_clients"] = await _everyone_sees(["A"], SupervisorRoom.Blinds.SHUT)
-	for i: int in 3:
-		if _drawer("ABC"[i]).folders.size() < d.catalog.filter(func(c: Dictionary) -> bool: return int(c["difficulty"]) == i + 1).size():
+	# P32-02: the drawer under it would be hidden, so one shuts the other; a neighbour stays as it is.
+	_drawer("D").host_set_open(true)
+	await _wait(0.2)
+	out["p32_bottom_drawer_shuts_the_top_one"] = await _everyone_sees(["D"], SupervisorRoom.Blinds.SHUT)
+	a.host_set_open(true)
+	_drawer("E").host_set_open(true)
+	await _wait(0.2)
+	out["p32_neighbours_stay_open"] = await _everyone_sees(["A", "E"], SupervisorRoom.Blinds.SHUT)
+	_drawer("E").host_set_open(false)
+	for i: int in LETTERS.size():
+		if _drawer(LETTERS[i]).folders.size() < d.catalog.filter(func(c: Dictionary) -> bool: return int(c["difficulty"]) == i + 1).size():
 			out["drawer_too_small"] = false
 	# P18-16: the blinds follow the phone, a knock, a printer jam and the fire drill.
 	var dist := o.get_node("Distractions") as Distractions
@@ -143,6 +155,7 @@ func shots(prefix: String, snap: Callable) -> void:
 		["island", Vector3(0.4, 0.05, 3.1), Vector3(0, 0.75, 0)],
 		["island_back", Vector3(-2.2, 0.05, -2.6), Vector3(0, 0.8, 0)],
 		["drawer", Vector3(-0.75, 0.05, 1.75), Vector3(-0.95, 0.7, 0.9)],
+		["drawer_low", Vector3(0.95, 0.05, 1.85), Vector3(0.95, 0.3, 0.95)],
 		["forensics", Vector3(-4.2, 0.05, 4.6), Vector3(-7.4, 1.0, 2.6)],
 		["open_desk", Vector3(7.1, 0.05, 3.6), Vector3(6.2, 0.85, 2.45)],
 		["intel", Vector3(4.2, 0.05, -0.2), Vector3(7.6, 1.0, -2.4)],
@@ -160,8 +173,11 @@ func shots(prefix: String, snap: Callable) -> void:
 				_drawer("A").host_set_open(false)
 			"drawer":
 				_drawer("A").host_set_open(true)
-			"forensics":
+			"drawer_low":
 				_drawer("A").host_set_open(false)
+				_drawer("F").host_set_open(true)
+			"forensics":
+				_drawer("F").host_set_open(false)
 			"sup_peek":
 				sup.host_knock()
 			"sup_open", "sup_close", "sup_west":

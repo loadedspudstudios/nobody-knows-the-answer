@@ -27,7 +27,7 @@ const TOOLS: Dictionary = {
 	FIELD: [["witness_statements", "Witness Statements"], ["scene_photos", "Scene Photos"], ["location_map", "Location Map"]],
 }
 const STATIONS: Dictionary = {LEAD: "Case Island", FORENSIC: "Lab Bench", INTEL: "Intel Computer", FIELD: "Field Desk"}
-const PAPER_PER_ROLE: int = 4
+const PAPER_PER_ROLE: int = 4  # P32-01: the last three drawers get less (CaseTiers)
 const PAPER_SHORTAGE: int = 2  # P20-06
 ## P14-06: party-size tuning. A player holding two roles works two stations, so smaller parties get a little more
 ## time. Starting values; retune from the busy % in the playtest log (tools/busy_report.py).

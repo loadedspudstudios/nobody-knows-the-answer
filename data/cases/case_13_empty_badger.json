@@ -1,0 +1,1389 @@
+{
+  "id": "case_13",
+  "number": "013",
+  "title": "Nobody Is In The Badger",
+  "type": "Missing person",
+  "category": "missing",
+  "difficulty": 5,
+  "est_minutes": 12,
+  "timer_seconds": 750,
+  "special_condition": "none",
+  "unlock_reputation": 40,
+  "timeline": {"start": "14:30", "end": "17:30"},
+  "briefing": {
+    "summary": "Barry the Badger, mascot of Mudchester Rovers, came out for the second half and walked in perfectly straight lines. On his third lap his head fell off. There was nobody inside. There has been nobody inside since half time. The badger is still going.",
+    "victim": "Tim Tansy, 52, who has been Barry since 2009",
+    "location": "The Mudhole, home of Mudchester Rovers",
+    "time_window": "Last cartwheel 15:29. Head fell off 16:20."
+  },
+  "suspects": [
+    {
+      "id": "S1",
+      "name": "Ron Stubbs",
+      "mug": {"skin": 1, "hair": "none", "hair_color": "grey", "hat": "cap", "face": "brows", "glasses": "none", "top": "navy"},
+      "occupation": "Rovers' manager",
+      "id_tag": "Gate pass 11",
+      "look": "Long coat, clipboard, shouts even when he's whispering"
+    },
+    {
+      "id": "S2",
+      "name": "Fiona Fang",
+      "mug": {"skin": 0, "hair": "curly", "hair_color": "red", "hat": "none", "face": "none", "glasses": "none", "top": "brown"},
+      "occupation": "Freddie the Ferret, the rival mascot",
+      "id_tag": "Gate pass 44",
+      "look": "Brown ferret suit, tail in a sling, competitive eyes"
+    },
+    {
+      "id": "S3",
+      "name": "Walt Mossop",
+      "mug": {"skin": 2, "hair": "short", "hair_color": "grey", "hat": "straw", "face": "walrus", "glasses": "none", "top": "plant"},
+      "occupation": "Groundsman for 40 years",
+      "id_tag": "Gate pass 02",
+      "look": "Green wellies, tape measure, speaks only to the pitch"
+    }
+  ],
+  "methods": [
+    {"id": "M1", "label": "Wheeled him out in the laundry basket"},
+    {"id": "M2", "label": "Shut him in the roller shed"},
+    {"id": "M3", "label": "Put him on the wrong bus"}
+  ],
+  "motives": [
+    {"id": "W1", "label": "To save the grass from cartwheels"},
+    {"id": "W2", "label": "To win the Mascot Grand National"},
+    {"id": "W3", "label": "To keep the team tactics secret"}
+  ],
+  "solution": {
+    "who": "S3",
+    "how": "M1",
+    "why": "W1",
+    "explanation": "Forty-three cartwheels a match, and Walt has filled in every hole. At half time he put on the lost-property ferret suit, borrowed Fiona's pass off its hook, told Tim there was a free massage in the laundry basket, and wheeled him to the launderette down the lane. Then he buckled the empty badger onto his line-painting machine and sent it out in nice straight lines. Tim was found at six, asleep, on a warm wash."
+  },
+  "evidence": [
+    {
+      "id": "E01",
+      "role": "lead",
+      "tool": "suspect_files",
+      "kind": "statement",
+      "title": "Statement: Ron Stubbs",
+      "pin": {"piece": "quote", "big": "GIVING THE TEAM TALK", "fact": "all of half time"},
+      "body": "I WAS GIVING THE TEAM TALK. ALL FIFTEEN MINUTES. I SAID 'KICK IT THAT WAY'. That badger waves his arms about and gives away our corners. I'VE SAID SO. IN WRITING.",
+      "leads_from": [{"ask": "intel", "kind": 0, "who": "S1"}]
+    },
+    {
+      "id": "E02",
+      "role": "lead",
+      "tool": "suspect_files",
+      "kind": "statement",
+      "title": "Statement: Fiona Fang",
+      "pin": {"piece": "quote", "big": "CHEERING FOR BARRY", "fact": "cheering, very bravely"},
+      "body": "I was in the tunnel the whole of half time, cheering. Being Freddie is my life. Barry and I are great friends. He has won the Mascot Grand National eleven times and I'm happy for him. Eleven times.",
+      "leads_from": [{"ask": "intel", "kind": 0, "who": "S2"}]
+    },
+    {
+      "id": "E03",
+      "role": "lead",
+      "tool": "suspect_files",
+      "kind": "statement",
+      "title": "Statement: Walt Mossop",
+      "pin": {"piece": "quote", "big": "IN MY SHED", "fact": "radio on, door shut"},
+      "body": "I was in my shed for half time with the radio on. I didn't see a soul. I like it that way. The grass doesn't shout. The grass doesn't do cartwheels.",
+      "leads_from": [{"ask": "intel", "kind": 0, "who": "S3"}]
+    },
+    {
+      "id": "E04",
+      "role": "intel",
+      "tool": "access_logs",
+      "kind": "log",
+      "title": "Gate pass log",
+      "pin": {"piece": "slip", "big": "PASS 44, LAUNDRY", "fact": "15:36 in, 15:41 out"},
+      "body": "15:31 badger seen, players' tunnel\n15:36 Pass 44 laundry room IN\n15:41 Pass 44 back lane gate OUT\n15:58 Pass 44 back lane gate IN\n16:01 line machine starts",
+      "timestamp": "15:36",
+      "leads_from": [{"dig": "D8", "text": "line up two of the logs"}]
+    },
+    {
+      "id": "E05",
+      "role": "intel",
+      "tool": "access_logs",
+      "kind": "log",
+      "title": "Tunnel camera",
+      "pin": {"piece": "slip", "big": "FERRET WITH BASKET", "fact": "15:39, and a manager"},
+      "body": "15:33 to 15:55 the manager is behind the pie stand, eating pies with his eyes shut. 15:39 a brown ferret pushes a very full laundry basket the other way. The ferret is not cheering.",
+      "timestamp": "15:39"
+    },
+    {
+      "id": "E06",
+      "role": "intel",
+      "tool": "comms_logs",
+      "kind": "email",
+      "title": "Email: 'A Blade Of Grass'",
+      "pin": {"piece": "slip", "big": "43 HOLES A MATCH", "fact": "no name on it"},
+      "body": "To the chairman, 23:14 last night: 'Forty-three cartwheels. Forty-three holes. It feels everything, you know. If you won't stop him somebody else will.' Signed, 'A Blade Of Grass'."
+    },
+    {
+      "id": "E07",
+      "role": "intel",
+      "tool": "comms_logs",
+      "kind": "log",
+      "title": "Dressing room phone log",
+      "pin": {"piece": "slip", "big": "A SAD, LONG CALL", "fact": "15:34 to 15:52"},
+      "body": "15:34 the phone in the away dressing room rings the Mascot Helpline. The call lasts 18 minutes. The helpline has a rule about names. Its note says: 'Caller cried into own tail.'",
+      "timestamp": "15:34"
+    },
+    {
+      "id": "E08",
+      "role": "intel",
+      "tool": "money_records",
+      "kind": "record",
+      "title": "Bookmaker's ledger",
+      "pin": {"piece": "news", "big": "FANG, TO WIN", "fact": "$5,000, Grand National"},
+      "body": "The Mascot Grand National is tomorrow. F. Fang has put $90 on herself to win, at 50 to 1, 'if the badger is unwell'. A note: 'Last season's fight is in the Records Archive, WITNESS STATEMENTS, 9 Apr, box W-52.'",
+      "leads_from": [{"job": "J3", "text": "see who else spent money this week"}]
+    },
+    {
+      "id": "E09",
+      "role": "forensic",
+      "tool": "print_compare",
+      "kind": "print",
+      "model": "PROP_EvPrintCard",
+      "title": "Print on the basket handle",
+      "pin": {"piece": "print", "big": "FANG'S HAND", "fact": "fresh today"},
+      "matches": "S2",
+      "body": "A neat handprint on the laundry basket, small, with a bit of brown fluff in it. Visitors do their washing here before a match. Compare against the 3 suspect print cards.",
+      "leads_from": [{"dig": "D5", "text": "dust inside the ferret head"}]
+    },
+    {
+      "id": "E10",
+      "role": "forensic",
+      "tool": "evidence_exam",
+      "kind": "photo",
+      "title": "The empty badger",
+      "pin": {"piece": "bag", "big": "FERRET FUR INSIDE", "fact": "brown, and quite a lot", "prop": "PROP_EvidenceBag"},
+      "body": "The badger suit, still warm from the engine. There's brown ferret fur down the front and a strap across the belly. In the pocket is a ticket for the 'CCTV evidence locker, code 853'.",
+      "leads_from": [{"dig": "D6", "text": "look closer at the badger"}]
+    },
+    {
+      "id": "E11",
+      "role": "forensic",
+      "tool": "lab_request",
+      "kind": "lab",
+      "model": "PROP_EvSample",
+      "title": "Lab: the half-time tea",
+      "pin": {"piece": "bag", "big": "NORMAL TEA", "fact": "terrible, but normal", "prop": "PROP_EvSample"},
+      "delay_s": 45,
+      "body": "Tim's flask from the tunnel. The lab checked it for sleeping powder. There is none. He fell asleep all by himself. The lab is jealous."
+    },
+    {
+      "id": "E12",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Witness: Poppy, aged 8",
+      "pin": {"piece": "quote", "big": "BARRY WENT STRAIGHT", "fact": "he never goes straight"},
+      "body": "He came out after half time and he didn't do ANY cartwheels. He just went up and down and up and down. And there was white stuff coming out of his bottom.",
+      "timestamp": "16:05",
+      "leads_from": [{"job": "J6", "text": "ask Poppy what else she saw"}]
+    },
+    {
+      "id": "E13",
+      "role": "field",
+      "tool": "scene_photos",
+      "kind": "photo",
+      "title": "Photo: the back lane",
+      "pin": {"piece": "photo", "big": "WHEELS AND A BOOT", "fact": "heading for the shops", "prop": "PROP_CamcorderTripod"},
+      "body": "Four small wheel marks go down the back lane toward the shops. Something heavy was on board. Between the wheels is one big flat footprint, the sort with ridges. Ferrets have paws.",
+      "timestamp": "16:40",
+      "leads_from": [{"job": "J8", "text": "go and look round the ground"}]
+    },
+    {
+      "id": "E14",
+      "role": "field",
+      "tool": "location_map",
+      "kind": "map",
+      "title": "Map of the pitch",
+      "pin": {"piece": "map", "big": "43 LITTLE FLAGS", "fact": "one for every hole"},
+      "body": "A hand-drawn map of the pitch with 43 tiny flags on it. Each flag has a date and a name. One is called Susan. The back lane launderette is 3 minutes from the tunnel. Somebody has measured it.",
+      "leads_from": [{"dig": "D14", "text": "check the walking times"}]
+    },
+    {
+      "id": "E15",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Interview: Walt Mossop (cracked)",
+      "pin": {"piece": "quote", "big": "HE HURT SUSAN", "fact": "'left goal, by the post'"},
+      "hidden": true,
+      "body": "She was coming up lovely, Susan. By the left post. He landed on her with BOTH FEET. I'm not saying I did anything. I'm saying she's resting now."
+    },
+    {
+      "id": "E16",
+      "role": "intel",
+      "tool": "money_records",
+      "kind": "record",
+      "title": "Warrant: the groundsman's shed",
+      "pin": {"piece": "news", "big": "A FERRET ON A HOOK", "fact": "lost property, 2016"},
+      "hidden": true,
+      "body": "A second ferret suit on a hook, damp, with grass seed in the feet. A radio with no batteries in it. A pair of wellies missing. A sign that says 'PLEASE KEEP OFF' facing inwards."
+    },
+    {
+      "id": "E17",
+      "role": "forensic",
+      "tool": "print_compare",
+      "kind": "print",
+      "model": "PROP_EvPrintCard",
+      "title": "Clean lift: inside the ferret head",
+      "pin": {"piece": "print", "big": "NOT FANG'S THUMB", "fact": "big, with a green edge"},
+      "hidden": true,
+      "matches": "S3",
+      "body": "A big square thumb from inside the spare ferret's head. Grass stain in the ridges. Compare against the 3 suspect print cards."
+    },
+    {
+      "id": "E18",
+      "role": "forensic",
+      "tool": "evidence_exam",
+      "kind": "photo",
+      "title": "Detail: the belly strap",
+      "pin": {"piece": "bag", "big": "A BUCKLE, OILED", "fact": "off a machine", "prop": "PROP_EvidenceBag"},
+      "hidden": true,
+      "body": "The strap isn't from a costume. It's from a line-painting machine, and it has been oiled every Sunday for years. The badger was buckled on with real care."
+    },
+    {
+      "id": "E19",
+      "role": "forensic",
+      "tool": "lab_request",
+      "kind": "record",
+      "model": "PROP_EvSample",
+      "title": "Lab result: the brown fur",
+      "pin": {"piece": "bag", "big": "SEVEN YEARS OLD", "fact": "mothballs and mud", "prop": "PROP_EvSample"},
+      "hidden": true,
+      "body": "This fur is seven years old and smells of mothballs. Freddie's suit was new in August. There are two ferrets. The lab had to sit down."
+    },
+    {
+      "id": "E20",
+      "role": "intel",
+      "tool": "access_logs",
+      "kind": "match",
+      "title": "MATCH: pass 44 and the hook",
+      "pin": {"piece": "slip", "big": "PASS 44 WAS BORROWED", "fact": "hung on the tea hut hook"},
+      "hidden": true,
+      "body": "Pass 44 into the laundry at 15:36.\nTea hut log, 15:32: 'visitors' passes on the hook, one gone'.\nAnybody could have had it.",
+      "timestamp": "15:36"
+    },
+    {
+      "id": "E21",
+      "role": "intel",
+      "tool": "money_records",
+      "kind": "record",
+      "title": "Receipt: 43 little flags",
+      "pin": {"piece": "news", "big": "PAID IN COINS", "fact": "and one bag of seed"},
+      "hidden": true,
+      "body": "Mudchester Garden Centre: 43 small flags, one pen, one bag of 'Healing Mix'. Paid in coins. The till note says 'he told me all their names'."
+    },
+    {
+      "id": "E22",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Signed statement: Poppy",
+      "pin": {"piece": "quote", "big": "GREEN FEET", "fact": "the ferret had wellies"},
+      "hidden": true,
+      "body": "The ferret with the basket had green welly boots on. And it walked like my grandad. And it said 'mind the grass' to the basket."
+    },
+    {
+      "id": "E23",
+      "role": "field",
+      "tool": "scene_photos",
+      "kind": "photo",
+      "title": "Close-up: the launderette",
+      "pin": {"piece": "photo", "big": "TIM, WARM WASH", "fact": "asleep since four", "prop": "PROP_CamcorderTripod"},
+      "hidden": true,
+      "body": "Through the launderette window: a laundry basket, a man in badger pants, and a sign on him that says 'DELICATE'. He's smiling. It says 40 degrees.",
+      "timestamp": "16:58"
+    },
+    {
+      "id": "E24",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Interview: Ron Stubbs (rattled)",
+      "pin": {"piece": "quote", "big": "PIES. ELEVEN PIES.", "fact": "the talk is on a tape"},
+      "hidden": true,
+      "body": "ALL RIGHT. IT'S A TAPE. I press play and I go and have a pie. It's the only time nobody asks me anything. They've never noticed. We've WON with that tape."
+    },
+    {
+      "id": "E25",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Interview: Fiona Fang (rattled)",
+      "pin": {"piece": "quote", "big": "I RANG THE HELPLINE", "fact": "'press 2 for ferrets'"},
+      "hidden": true,
+      "body": "I wasn't cheering. I was on the phone. Eleven years I've come second to a BADGER. I don't want him gone, I want to BEAT him! Who am I if there's no badger?"
+    },
+    {
+      "id": "E26",
+      "role": "forensic",
+      "tool": "lab_request",
+      "kind": "record",
+      "model": "PROP_EvSample",
+      "title": "Lab sequence: the machine paint",
+      "pin": {"piece": "bag", "big": "PAINT ON ONE BOOT", "fact": "same boot, same day", "prop": "PROP_EvSample"},
+      "hidden": true,
+      "body": "Pitch paint, grass and welly rubber. One boot trod in the paint, then in the lane, then in the launderette. Its owner wiped it carefully every time they crossed the grass."
+    },
+    {
+      "id": "E27",
+      "role": "intel",
+      "tool": "access_logs",
+      "kind": "record",
+      "title": "CCTV: two ferrets at 15:39",
+      "pin": {"piece": "photo", "big": "ONLY ONE IS FREDDIE", "fact": "tunnel vs. dressing room", "prop": "PROP_CRTMonitor"},
+      "hidden": true,
+      "body": "At 15:39 there's a ferret in the tunnel with a basket and a ferret in the away dressing room with a phone. The one with the phone has its tail in a sling. The other has no sling, and a tape measure.",
+      "timestamp": "15:39"
+    },
+    {
+      "id": "E28",
+      "role": "intel",
+      "tool": "money_records",
+      "kind": "record",
+      "title": "Locker: Tim's whistle",
+      "pin": {"piece": "bag", "big": "'BACK SOON, MASSAGE'", "fact": "a note, in Tim's writing", "prop": "PROP_Parcel"},
+      "hidden": true,
+      "body": "Bagged in the CCTV evidence locker: Tim's whistle with a note round it. 'Back soon. Free massage in the laundry basket! The ferret says I've earned it.'"
+    },
+    {
+      "id": "E29",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Archive: last season's fight",
+      "pin": {"piece": "quote", "big": "FANG VS. BADGER", "fact": "over a sack race"},
+      "hidden": true,
+      "body": "Statement of a steward, filed 9 Apr: 'The ferret bit the badger. The badger bit the ferret. Then they cried and shared an ice cream. The only person still cross was the man with the rake.'"
+    },
+    {
+      "id": "E30",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Witness: Len, turnstile 4",
+      "pin": {"piece": "quote", "big": "FANG TOOK HIM", "fact": "down the lane, 15:42"},
+      "body": "I saw Fiona Fang shove that basket out of the back gate at eighteen minutes to four. It was her all right. I'd know that ferret anywhere. There was a badger's foot sticking out.",
+      "timestamp": "15:42"
+    },
+    {
+      "id": "E31",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Signed statement: Len",
+      "pin": {"piece": "quote", "big": "I SAW A FERRET", "fact": "never saw a face"},
+      "hidden": true,
+      "body": "When I say 'her' I mean 'the ferret'. I didn't see a face. It was a ferret's face. And now you say it, the tail wasn't in a sling, and she'd got ever so tall."
+    },
+    {
+      "id": "E32",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Sealed statement: launderette lady",
+      "pin": {"piece": "quote", "big": "IT PAID IN COINS", "fact": "and wiped its feet"},
+      "hidden": true,
+      "body": "A ferret came in, wiped its feet for a full minute, put the basket on a warm wash and paid in coins. Lovely manners. Very big hands. Told my pot plant it was doing well."
+    },
+    {
+      "id": "E33",
+      "role": "field",
+      "tool": "location_map",
+      "kind": "map",
+      "title": "Trail map: Tim's last trip",
+      "pin": {"piece": "map", "big": "TO THE LAUNDERETTE", "fact": "3 minutes, one way"},
+      "hidden": true,
+      "body": "Tunnel, laundry room, back lane gate, and then a launderette with its lights on. The machine started at 16:01, three minutes after the gate opened again. Whoever it was came straight back.",
+      "timestamp": "15:44"
+    },
+    {
+      "id": "E34",
+      "role": "intel",
+      "tool": "access_logs",
+      "kind": "match",
+      "title": "MATCH: the nameless email",
+      "pin": {"piece": "slip", "big": "FROM THE TEA HUT PC", "fact": "23:14, screen still warm"},
+      "hidden": true,
+      "body": "The nameless email went out at 23:14.\nTea hut alarm: opened 23:02, shut 23:20.\nKeys: the manager, the groundsman, the tea lady. The keyboard has mud in it, but so does everything."
+    },
+    {
+      "id": "E35",
+      "role": "forensic",
+      "tool": "lab_request",
+      "kind": "record",
+      "title": "Lab result: Len's glasses",
+      "pin": {"piece": "bag", "big": "STRONG AS A WINDOW", "fact": "he'd left them at home", "prop": "PROP_EvSample"},
+      "hidden": true,
+      "body": "These glasses were on Len's kitchen table at quarter to four. Without them, says the lab, a ferret, a bear and a settee are all the same thing."
+    },
+    {
+      "id": "E36",
+      "role": "lead",
+      "tool": "suspect_files",
+      "kind": "statement",
+      "title": "Interview: Fiona Fang, about the fur",
+      "pin": {"piece": "quote", "big": "MY FUR IS NEW", "fact": "'August. It cost a bomb.'"},
+      "hidden": true,
+      "body": "Brown? Old? That's not mine! Mine's from August, it's got a zip and everything. The old Freddie went in your lost property in 2016. He had grass seed in his feet when I last saw him. I thought that was sad."
+    },
+    {
+      "id": "E37",
+      "role": "forensic",
+      "tool": "lab_request",
+      "kind": "record",
+      "inconclusive": true,
+      "title": "Smudged lift: the ferret head",
+      "pin": {"piece": "print", "big": "INCONCLUSIVE", "fact": "sweat, fluff, pie"},
+      "hidden": true,
+      "body": "It could be a thumb. It could be a pie. The lab says the inside of any ferret looks like this."
+    },
+    {
+      "id": "E38",
+      "role": "forensic",
+      "tool": "print_compare",
+      "kind": "print",
+      "model": "PROP_EvMug",
+      "title": "Print on the pie mug",
+      "pin": {"piece": "print", "big": "RON WAS WITH A PIE", "fact": "gravy at 15:50"},
+      "hidden": true,
+      "matches": "S1",
+      "confidence": 95,
+      "body": "A mug of gravy from behind the pie stand. One clean print, lots of crumbs, and a lipstick kiss on the pie poster next to it."
+    },
+    {
+      "id": "E39",
+      "role": "forensic",
+      "tool": "lab_request",
+      "kind": "record",
+      "model": "PROP_EvSample",
+      "title": "Lab: the lane wheel marks",
+      "pin": {"piece": "bag", "big": "ONE BADGER HEAVY", "fact": "not a bus, not a roller", "prop": "PROP_EvSample"},
+      "hidden": true,
+      "body": "Four small hard wheels, sunk deep: a laundry basket with about one badger's worth of man in it. It went out heavy and came back empty."
+    },
+    {
+      "id": "E40",
+      "role": "intel",
+      "tool": "access_logs",
+      "kind": "photo",
+      "title": "Still: the tea hut path",
+      "pin": {"piece": "photo", "big": "WALT, 15:34", "fact": "not in his shed", "prop": "PROP_CRTMonitor"},
+      "hidden": true,
+      "body": "A frame from the tea hut path at 15:34. Walt Mossop is walking away from the hook with something flat in one hand and a ferret's head under his arm. He's going round the grass, not over it.",
+      "timestamp": "15:34"
+    },
+    {
+      "id": "E41",
+      "role": "intel",
+      "tool": "comms_logs",
+      "kind": "log",
+      "type": "message",
+      "title": "Texts: Tim and his wife",
+      "pin": {"piece": "slip", "big": "'FREE MASSAGE!'", "fact": "Tim, 15:37"},
+      "hidden": true,
+      "body": "15:37 Tim: 'free massage!!' 15:37 'who from' 15:38 Tim: 'the ferret' 15:38 'which ferret' 15:39 Tim: 'the nice one' 15:40 'tim' 15:44 'TIM'"
+    },
+    {
+      "id": "E42",
+      "role": "field",
+      "tool": "scene_photos",
+      "kind": "record",
+      "type": "ident",
+      "title": "ID report: what moved the badger",
+      "pin": {"piece": "slip", "big": "A LINE PAINTER", "fact": "not a man at all"},
+      "hidden": true,
+      "body": "It goes straight, it leaves a white line and it hums. Under the badger was the pitch's own line-painting machine. Only one person at the club knows how to start it. He won't say who."
+    }
+  ],
+  "contradictions": [
+    {"a": "E01", "b": "E05", "kind": "red_herring", "note": "Ron says he was giving the team talk; he was behind the pie stand. The team got a tape."},
+    {
+      "a": "E04",
+      "b": "E09",
+      "kind": "linked_fact",
+      "note": "Pass 44 opened the laundry and Fiona's hand is on the basket. It looks bad. Passes hang on a hook, and she did her washing at noon."
+    },
+    {
+      "a": "E02",
+      "b": "E05",
+      "kind": "witness_conflict",
+      "note": "Fiona says she was cheering in the tunnel; the tunnel camera shows a ferret, and it isn't cheering."
+    },
+    {
+      "a": "E03",
+      "b": "E40",
+      "kind": "lie",
+      "note": "Walt never left his shed. At 15:34 he's leaving the tea hut with somebody else's pass and a ferret's head."
+    }
+  ],
+  "key_links": [
+    {"a": "E03", "b": "E40", "type": "contradicts", "answers": "who"},
+    {"a": "E13", "b": "E39", "type": "linked", "answers": "how"},
+    {"a": "E06", "b": "E14", "type": "linked", "answers": "why"}
+  ],
+  "handoffs": [
+    {"from": "intel", "to": "lead", "clue": "Pass 44 only means something once Lead reads out that it's Fiona's. And even then."},
+    {"from": "field", "to": "forensic", "clue": "A deep wheel mark is just mud until Forensics says what rolled over it."},
+    {"from": "intel", "to": "field", "clue": "The nameless email about 43 holes fits a map Field is holding."},
+    {"from": "forensic", "to": "intel", "clue": "The locker code is on the ticket in the badger's pocket."},
+    {"from": "intel", "to": "field", "clue": "The ledger note names the Archive box; the old fight lands with Field."}
+  ],
+  "phone_tips": ["Hello, launderette here. One of the shirts is snoring.", "You want to look at the grass. Not on it. AT it. Don't step on it."],
+  "visitor": {"role": "field", "unlocks": "E32", "at": 0.5},
+  "digs": [
+    {
+      "id": "D1",
+      "role": "lead",
+      "tool": "suspect_files",
+      "action": "interview",
+      "title": "Quick word: Ron Stubbs",
+      "prompt": "He's writing 'MORE GOALS' on his clipboard. He underlines it.",
+      "options": [
+        {"label": "WHAT DID YOU TELL THE TEAM?", "reply": "WHAT I ALWAYS TELL THEM. WORD FOR WORD."},
+        {"label": "Do you like the badger?", "reply": "HE GIVES AWAY OUR CORNERS. WITH HIS ELBOWS.", "retry_s": 20},
+        {"label": "Is that gravy?", "reply": "IT'S TACTICS."}
+      ]
+    },
+    {
+      "id": "D2",
+      "role": "lead",
+      "tool": "suspect_files",
+      "action": "interview",
+      "title": "Quick word: Fiona Fang",
+      "prompt": "Her tail is in a sling. She won't say how.",
+      "options": [
+        {"label": "How well do you know Tim?", "reply": "I know his cartwheels. I see them when I shut my eyes."},
+        {"label": "Where do you keep your pass?", "reply": "On the hook, like everybody else. Why? Is it nice, my hook?", "retry_s": 20},
+        {"label": "Can we see the ferret's feet?", "reply": "They're paws. They're velvet. Don't touch."}
+      ]
+    },
+    {
+      "id": "D3",
+      "role": "lead",
+      "tool": "suspect_files",
+      "action": "interview",
+      "title": "Quick word: Walt Mossop",
+      "prompt": "He's looking past you at the penalty spot.",
+      "options": [
+        {"label": "What was on the radio?", "reply": "Songs."},
+        {"label": "How's the pitch?", "reply": "Better. This afternoon she's much better.", "retry_s": 20},
+        {"label": "Seen any ferrets?", "reply": "One. Or thereabouts."}
+      ]
+    },
+    {
+      "id": "D4",
+      "role": "lead",
+      "tool": "suspect_files",
+      "action": "warrant",
+      "single": true,
+      "title": "Warrant request (the referee signs one)",
+      "prompt": "The referee can blow for exactly one search. The list goes to Intel.",
+      "options": [
+        {"label": "The ferret's kit bag", "reply": "Granted. Eleven silver medals and a hanky."},
+        {"label": "The manager's tape deck", "reply": "Denied. He's crying. Leave it."},
+        {"label": "The groundsman's shed", "reply": "Warrant granted. The list reaches Intel in about 30 seconds.", "unlocks": "E16", "delay_s": 30}
+      ]
+    },
+    {
+      "id": "D5",
+      "role": "forensic",
+      "tool": "print_compare",
+      "action": "lift",
+      "model": "PROP_EvPrintCard",
+      "title": "Lift the print: inside the ferret head",
+      "prompt": "It's warm in there. Dust it, then pick the best of three lifts.",
+      "options": [
+        {"label": "Lift 1: a small velvet paw", "reply": "That's the ferret. The actual costume. It has paws."},
+        {"label": "Lift 2: a damp brown blur", "reply": "It might be a print. It might be lunch.", "inconclusive": "E37"},
+        {"label": "Lift 3: a big square thumb", "reply": "Clean lift! It's in Print Compare now.", "unlocks": "E17"}
+      ]
+    },
+    {
+      "id": "D6",
+      "role": "forensic",
+      "tool": "evidence_exam",
+      "action": "hotspot",
+      "title": "Examine: the empty badger",
+      "prompt": "Click the spot that matters.",
+      "options": [
+        {"label": "The strap round the belly", "reply": "That's not off a costume. Detail note added.", "unlocks": "E18", "pos": [0.3, 0.72]},
+        {"label": "The smile", "reply": "It has never stopped smiling. That's the worst part.", "retry_s": 10, "pos": [0.62, 0.24]},
+        {"label": "The tail", "reply": "It's a tail. It's a good one.", "retry_s": 10, "pos": [0.75, 0.62]}
+      ]
+    },
+    {
+      "id": "D7",
+      "role": "forensic",
+      "tool": "lab_request",
+      "action": "labtest",
+      "model": "PROP_EvSample",
+      "title": "Lab test: the brown fur",
+      "prompt": "Pick one test. The wrong test wastes the lab's time.",
+      "options": [
+        {"label": "Species", "reply": "'Polyester'. It roams the high street in great herds.", "retry_s": 45},
+        {"label": "Age", "reply": "Sample sent. The lab will print the result when it's back.", "unlocks": "E19", "delay_s": 45},
+        {"label": "Feelings", "reply": "Mixed.", "retry_s": 45}
+      ]
+    },
+    {
+      "id": "D8",
+      "role": "intel",
+      "tool": "access_logs",
+      "action": "crossref",
+      "title": "Cross-reference two logs",
+      "prompt": "Pick a pair of entries. If they line up, the station prints a MATCH card.",
+      "options": [
+        {"label": "Helpline call 15:34 + ferret on camera 15:39", "reply": "They overlap. Same ferret, two places? The station says 'hm'."},
+        {"label": "Pass 44 IN 15:36 + the tea hut hook", "reply": "MATCH! Printing a timeline card.", "unlocks": "E20", "print": true},
+        {"label": "Line machine 16:01 + pies until 15:55", "reply": "No match. He was still on the gravy.", "retry_s": 15}
+      ]
+    },
+    {
+      "id": "D11",
+      "role": "intel",
+      "tool": "comms_logs",
+      "action": "phone",
+      "repeat": true,
+      "title": "Phone trace: numbers from the logs",
+      "prompt": "Dial a number. You can call each one.",
+      "options": [
+        {"label": "The Mascot Helpline", "reply": "\"We don't give names. We do say 'there, there'. There, there.\""},
+        {"label": "The bookmaker", "reply": "\"She bets on herself every year. It's the nicest thing in my book.\""},
+        {"label": "The garden centre", "reply": "\"Healing Mix? For lawns that have been through something. One regular.\""}
+      ]
+    },
+    {
+      "id": "D14",
+      "role": "field",
+      "tool": "location_map",
+      "action": "travel",
+      "repeat": true,
+      "title": "Alibi travel check",
+      "prompt": "Pick a route. The map shows how long it takes on foot.",
+      "options": [
+        {"label": "Pie stand → laundry room", "reply": "4 min. 9 with gravy."},
+        {"label": "Shed → tea hut → laundry room", "reply": "3 min, if you go round the grass. He always goes round the grass."},
+        {"label": "Dressing room → launderette", "reply": "5 min. You can't bring the phone."}
+      ]
+    },
+    {
+      "id": "D16",
+      "role": "field",
+      "tool": "location_map",
+      "action": "trail",
+      "title": "Last seen trail: Tim Tansy",
+      "prompt": "Three places saw a badger. Ask Intel what the gate log says, and when.",
+      "needs": [{"eid": "E04", "text": "15:31 badger seen, players' tunnel"}, {"eid": "E04", "text": "15:41 Pass 44 back lane gate OUT"}],
+      "stops": [{"label": "Back lane gate", "pos": [0.62, 0.5]}, {"label": "Players' tunnel", "pos": [0.2, 0.24]}, {"label": "Laundry room", "pos": [0.4, 0.6]}],
+      "order": [1, 2, 0],
+      "options": [
+        {"label": "The away bus", "reply": "A packed lunch and forty shin pads. No Tim.", "pos": [0.84, 0.14], "retry_s": 15},
+        {"label": "The roller shed", "reply": "One roller. It's asleep too.", "pos": [0.14, 0.84], "retry_s": 15},
+        {"label": "The launderette", "reply": "It's the only thing down the lane with its lights on. Trail map filed.", "pos": [0.86, 0.78], "unlocks": "E33"}
+      ]
+    },
+    {
+      "id": "D17",
+      "role": "intel",
+      "tool": "access_logs",
+      "action": "crossref",
+      "title": "Trace it: the nameless email",
+      "prompt": "'A Blade Of Grass' wrote to the chairman. Line it up with another log.",
+      "options": [
+        {"label": "The grass", "reply": "No match. The grass has no email. We checked.", "retry_s": 15},
+        {"label": "23:14 email + the tea hut alarm", "reply": "They line up! Printing a card.", "unlocks": "E34", "print": true},
+        {"label": "Helpline call + the email", "reply": "No match. Different day, different tears.", "retry_s": 15}
+      ]
+    },
+    {
+      "id": "D18",
+      "role": "forensic",
+      "tool": "lab_request",
+      "action": "labtest",
+      "model": "PROP_EvSample",
+      "title": "Lab test: Len's glasses",
+      "prompt": "Field found these on Len's kitchen table. One test.",
+      "options": [
+        {"label": "Fingerprints", "reply": "All Len. So much Len.", "retry_s": 30},
+        {"label": "How strong are they?", "reply": "The lab put them on and fell off the chair. Sample sent.", "unlocks": "E35", "delay_s": 45},
+        {"label": "Are they stylish?", "reply": "No. The lab was unanimous.", "retry_s": 30}
+      ]
+    },
+    {
+      "id": "D19",
+      "role": "lead",
+      "tool": "suspect_files",
+      "action": "interview",
+      "title": "Quick word: Fiona Fang, about the fur",
+      "prompt": "You hold up a tuft of brown fluff. She gasps.",
+      "options": [
+        {"label": "Are you moulting?", "reply": "I'm in POLYESTER. I don't moult. I pill.", "retry_s": 20},
+        {"label": "Is this yours?", "reply": "Let me see that. No. No! That's OLD ferret!", "unlocks": "E36"},
+        {"label": "Do you want a hanky?", "reply": "I've got one. It's full.", "retry_s": 20}
+      ]
+    },
+    {
+      "id": "D20",
+      "role": "forensic",
+      "tool": "lab_request",
+      "action": "labtest",
+      "model": "PROP_EvPrintCard",
+      "title": "Clean it up: inside the ferret head",
+      "prompt": "The lift was a damp blur. The lab knows three ways to rescue it.",
+      "options": [
+        {"label": "Blow-dry the ferret", "reply": "It's twice the size now. It's looking at us.", "retry_s": 20},
+        {"label": "Shake it", "reply": "A pie came out.", "retry_s": 20},
+        {"label": "Freeze it, then dust", "reply": "Lovely and crisp. A clean print is on its way.", "unlocks": "E17", "delay_s": 30}
+      ],
+      "after_inconclusive": "D5"
+    }
+  ],
+  "jobs": [
+    {
+      "id": "J1",
+      "kind": "exam",
+      "role": "forensic",
+      "tool": "evidence_exam",
+      "title": "Mug of gravy from the pie stand",
+      "unlocks": "E38",
+      "model": "PROP_EvMug",
+      "steps": [
+        {
+          "type": "uv",
+          "prompt": "Turn the mug. Shine the lamp. Click the print.",
+          "answer": 0,
+          "options": [
+            {"label": "Fingerprint", "at": [-0.028, 0.085, -0.058], "reply": "Ridges! That's a fingerprint."},
+            {"label": "Smear A", "at": [-0.086, 0.07, 0.0], "reply": "Gravy."},
+            {"label": "Smear B", "at": [-0.028, 0.045, 0.058], "reply": "Older gravy."}
+          ]
+        },
+        {"type": "photo", "prompt": "Put the print in the middle, then click."},
+        {
+          "type": "compare",
+          "test": "print",
+          "prompt": "Whose print is it?",
+          "answer": 0,
+          "options": [
+            {"label": "Ron Stubbs", "look": [0, -14, 2, 30], "reply": "Ridge for ridge. It's a match.", "who": "S1"},
+            {"label": "Fiona Fang", "look": [1, 8, 1, 0], "reply": "Look at the middle. It turns the wrong way.", "who": "S2"},
+            {"label": "Walt Mossop", "look": [2, -12, 0, 0], "reply": "Not even close. Different hand.", "who": "S3"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J2",
+      "kind": "compare",
+      "role": "forensic",
+      "tool": "lab_request",
+      "title": "What rolled down the lane?",
+      "unlocks": "E39",
+      "steps": [
+        {
+          "type": "compare",
+          "test": "toolmark",
+          "prompt": "What left these four marks?",
+          "answer": 1,
+          "options": [
+            {"label": "The team bus", "look": [40, 40], "reply": "Bigger. Much bigger. With a horn."},
+            {"label": "A laundry basket, loaded", "look": [12, 12, 12, 12, 12], "reply": "Small hard wheels, sunk right in."},
+            {"label": "The pitch roller", "look": [18, 46, 18], "reply": "One wide flat stripe. No."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J3",
+      "kind": "finance",
+      "role": "intel",
+      "tool": "money_records",
+      "title": "Who bought 43 of something?",
+      "unlocks": "E21",
+      "steps": [
+        {
+          "type": "pick",
+          "head": "ACCOUNT",
+          "prompt": "Somebody bought a lot of one thing. Follow it.",
+          "answer": 1,
+          "options": [
+            {"label": "Fiona's account", "sub": "- $90", "reply": "One bet. On herself. Bless her."},
+            {"label": "Grounds account", "sub": "- $31", "reply": "That's a lot of coins. Look closer."},
+            {"label": "Manager's account", "sub": "- $64", "reply": "Pies. Eleven."}
+          ]
+        },
+        {
+          "type": "pick",
+          "head": "TRANSACTION",
+          "prompt": "Which entry looks odd?",
+          "answer": 2,
+          "options": [
+            {"label": "Paint, white", "sub": "- $9", "reply": "For lines. He likes lines."},
+            {"label": "Batteries", "sub": "$0", "reply": "He never bought any. Interesting."},
+            {"label": "43 little flags", "sub": "- $22", "reply": "One for every what?"}
+          ]
+        },
+        {
+          "type": "pick",
+          "head": "OWNER",
+          "prompt": "Who paid?",
+          "answer": 0,
+          "options": [
+            {"label": "W. Mossop, in coins", "icon": "mugshot", "reply": "He counted them out twice."},
+            {"label": "The badger", "icon": "mugshot", "reply": "No pockets. Well, one."},
+            {"label": "The ferret", "icon": "mugshot", "reply": "She bought a hanky."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J4",
+      "kind": "cctv",
+      "role": "intel",
+      "tool": "access_logs",
+      "title": "Who went to the tea hut?",
+      "unlocks": "E40",
+      "steps": [
+        {
+          "type": "pick",
+          "head": "BUILDING",
+          "prompt": "Where do we look?",
+          "answer": 2,
+          "options": [
+            {"label": "The away bus", "icon": "map", "reply": "Forty people, all asleep."},
+            {"label": "Pie stand", "icon": "map", "reply": "One man. Eyes shut. Happy."},
+            {"label": "Tea hut", "icon": "map", "reply": "That's the one."}
+          ]
+        },
+        {
+          "type": "pick",
+          "head": "CAMERA",
+          "prompt": "Which camera?",
+          "answer": 0,
+          "options": [
+            {"label": "Path by the hook", "icon": "photo", "reply": "That's the one."},
+            {"label": "Urn", "icon": "photo", "reply": "It's steaming. It's always steaming."},
+            {"label": "Biscuit shelf", "icon": "photo", "reply": "Empty. A crime for another day."}
+          ]
+        },
+        {
+          "type": "still",
+          "head": "TAPE",
+          "prompt": "Scrub the tape. Capture somebody.",
+          "window": ["15:28", "15:48"],
+          "moment": ["15:33", "15:36"],
+          "miss": "A path. A hook, swinging.",
+          "feed": {
+            "cam": "CAM 06",
+            "place": "Tea hut path",
+            "scene": "garden",
+            "tracks": [
+              {"who": "S3", "from": "15:33", "to": "15:36", "path": [[0.2, 0.5], [0.9, 0.7]]},
+              {"who": "X1", "from": "15:40", "to": "15:46", "path": [[0.9, 0.6], [0.2, 0.6]]}
+            ]
+          }
+        },
+        {
+          "type": "who",
+          "head": "NAME",
+          "prompt": "Who is it?",
+          "answer": 2,
+          "options": [
+            {"label": "Ron Stubbs", "icon": "mugshot", "reply": "No. Look at the clothes."},
+            {"label": "Fiona Fang", "icon": "mugshot", "reply": "No. Wrong shape entirely."},
+            {"label": "Walt Mossop", "icon": "mugshot", "reply": "That's them. Print it."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J5",
+      "kind": "search",
+      "role": "intel",
+      "tool": "comms_logs",
+      "title": "Who was Tim texting?",
+      "unlocks": "E41",
+      "steps": [
+        {
+          "type": "pick",
+          "head": "PHONE",
+          "prompt": "Whose messages?",
+          "answer": 2,
+          "options": [
+            {"label": "Ron Stubbs", "icon": "log", "reply": "HE TEXTS LIKE THIS."},
+            {"label": "Fiona Fang", "icon": "log", "reply": "Nothing. She was busy on another line."},
+            {"label": "Tim Tansy", "icon": "log", "reply": "Quite a few, just before he vanished."}
+          ]
+        },
+        {
+          "type": "pick",
+          "head": "CALL",
+          "prompt": "Which one is odd?",
+          "answer": 1,
+          "options": [
+            {"label": "15:02, his wife", "icon": "log", "reply": "'good luck out there badger boy'"},
+            {"label": "15:37, his wife", "icon": "log", "reply": "'free massage!!'"},
+            {"label": "15:20, the club", "icon": "log", "reply": "'pls stop waving at the ref'"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J6",
+      "kind": "witness",
+      "role": "field",
+      "tool": "witness_statements",
+      "title": "Interview: Poppy, aged 8",
+      "unlocks": "E22",
+      "witness": "E12",
+      "steps": [
+        {
+          "type": "approach",
+          "prompt": "Poppy has a foam hand and a list of complaints.",
+          "say": ["Hello! Are you a real detective? Where's your hat?", "Poppy Jenkins, Block C, Row 2. I've got a good memory.", "I'm EIGHT! I'm telling my MUM!"]
+        },
+        {
+          "type": "ask",
+          "answer": 1,
+          "options": [
+            {"label": "Did you like the match?", "reply": "It was nil nil. In EVERYTHING."},
+            {
+              "label": "Did you see the ferret?",
+              "replies": ["Yes. It was a bit big.", "Yes. By the gate. It had a basket.", "YES! It had a BASKET and it was HUGE!"]
+            },
+            {"label": "Who's your favourite player?", "reply": "The badger. Before."}
+          ]
+        },
+        {
+          "type": "ask",
+          "answer": 2,
+          "options": [
+            {"label": "Did it wave?", "reply": "No. Freddie always waves. That's rude."},
+            {"label": "What was in the basket?", "reply": "Washing. And a foot."},
+            {"label": "What was it wearing on its feet?", "reply": "Not paws. Paws are velvet. These were..."}
+          ]
+        },
+        {
+          "type": "ask",
+          "answer": 0,
+          "options": [
+            {"label": "Can you draw how it walked?", "reply": "Like my grandad! Like this! Ow, my back, mind the grass!"},
+            {"label": "How tall is Freddie?", "reply": "Up to here. This one was up to HERE."},
+            {"label": "Do you want to be a detective?", "reply": "No, I want to be a badger."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J7",
+      "kind": "witness",
+      "role": "field",
+      "tool": "witness_statements",
+      "title": "Interview: Len, turnstile 4",
+      "unlocks": "E31",
+      "witness": "E30",
+      "steps": [
+        {
+          "type": "approach",
+          "prompt": "Len is telling a coat stand to show its ticket.",
+          "say": ["Afternoon! Is that you, Brian?", "Len. Turnstile four. Nobody gets past me. Except today.", "There's NOTHING wrong with my EYES! Who SAID that?"]
+        },
+        {
+          "type": "ask",
+          "answer": 1,
+          "options": [
+            {"label": "How many people came in?", "reply": "Four hundred. Or one, four hundred times."},
+            {
+              "label": "How do you know it was Fiona?",
+              "replies": ["She waved! No, she didn't. That was a flag.", "Brown, furry, big ears. Stands to reason.", "Because it was a FERRET! How many are there?"]
+            },
+            {"label": "Is the coat stand all right?", "reply": "He's being very difficult."}
+          ]
+        },
+        {
+          "type": "ask",
+          "answer": 1,
+          "options": [
+            {"label": "Which way did she go?", "reply": "Down the lane. Round the grass, now I think."},
+            {"label": "What about her tail?", "reply": "What about it? It was just hanging there, normal."},
+            {"label": "Do you like badgers?", "reply": "I thought that was a panda. For nine years."}
+          ]
+        },
+        {
+          "type": "ask",
+          "answer": 2,
+          "options": [
+            {"label": "Have you got your glasses?", "reply": "They're at home, having a rest."},
+            {"label": "What time is it?", "reply": "That's a dartboard. It says twenty."},
+            {"label": "Did you see a face?", "reply": "Course I did! It had whiskers and... oh, I see what you mean."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J8",
+      "kind": "scene",
+      "role": "field",
+      "tool": "scene_photos",
+      "title": "Scene visit: tunnel, tea hut, lane",
+      "unlocks": "E23",
+      "steps": [
+        {
+          "type": "spot",
+          "place": "Players' tunnel",
+          "scene": "hall",
+          "prompt": "What stands out?",
+          "answer": 0,
+          "options": [
+            {"label": "A tape measure", "reply": "Extended. Exactly the width of a basket.", "pos": [0.2, 0.62]},
+            {"label": "Eleven pie cases", "reply": "Not the crime. A crime, though.", "pos": [0.52, 0.34]},
+            {"label": "A tape deck", "reply": "'KICK IT THAT WAY. KICK IT THAT WAY.'", "pos": [0.8, 0.66]}
+          ]
+        },
+        {
+          "type": "spot",
+          "place": "Tea hut",
+          "scene": "room",
+          "prompt": "What stands out?",
+          "answer": 1,
+          "options": [
+            {"label": "An urn", "reply": "Still boiling. Since 1988.", "pos": [0.22, 0.36]},
+            {"label": "A row of hooks", "reply": "Visitors' passes, all together, for anyone to take.", "pos": [0.5, 0.7]},
+            {"label": "A biscuit", "reply": "You're on duty.", "pos": [0.78, 0.4]}
+          ]
+        },
+        {
+          "type": "spot",
+          "place": "The back lane",
+          "scene": "street",
+          "prompt": "What stands out?",
+          "answer": 2,
+          "options": [
+            {"label": "A lost sock", "reply": "Orphaned.", "pos": [0.3, 0.72]},
+            {"label": "A puddle", "reply": "It has been stepped round, not in.", "pos": [0.6, 0.2]},
+            {"label": "A lit-up window", "reply": "Launderette. One basket. One foot. Snoring.", "pos": [0.82, 0.64]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J9",
+      "kind": "identify",
+      "role": "field",
+      "tool": "scene_photos",
+      "title": "What was under the badger?",
+      "unlocks": "E42",
+      "steps": [
+        {
+          "type": "profile",
+          "prompt": "Three things people noticed on the pitch.",
+          "wanted": ["Goes straight", "Leaves a white line", "Hums"],
+          "answer": 2,
+          "options": [
+            {"label": "A bored child", "facts": ["Goes round", "Leaves crisps", "Hums"], "reply": "Children don't go straight."},
+            {"label": "A swan on wheels", "facts": ["Goes straight", "Hisses", "White"], "reply": "The club did have one. Different story."},
+            {"label": "A line-painting machine", "facts": ["Goes straight", "Leaves a white line", "Hums"], "reply": "Somebody strapped a badger to it."}
+          ]
+        }
+      ]
+    }
+  ],
+  "chains": [
+    {
+      "id": "C1",
+      "kind": "reconstruct",
+      "from": {"role": "intel", "item": "E04"},
+      "to": {"role": "field", "dig": "D16"},
+      "ask": "Follow the badger's last trip",
+      "result": "E33"
+    },
+    {
+      "id": "C2",
+      "kind": "statement",
+      "from": {"role": "field", "item": "E12"},
+      "to": {"role": "intel", "dig": "D17"},
+      "ask": "Find out who sent the nameless email",
+      "result": "E34"
+    },
+    {
+      "id": "C3",
+      "kind": "identify",
+      "from": {"role": "lead", "item": "E02"},
+      "to": {"role": "forensic", "dig": "D18"},
+      "ask": "A pair of glasses to test",
+      "result": "E35"
+    },
+    {
+      "id": "C4",
+      "kind": "identify",
+      "from": {"role": "forensic", "item": "E10"},
+      "to": {"role": "lead", "dig": "D19"},
+      "ask": "Ask a suspect about some old fur",
+      "result": "E36"
+    }
+  ],
+  "two_views": [
+    {
+      "id": "V1",
+      "event": "Where was Ron at half time?",
+      "a": "E01",
+      "b": "E05",
+      "true": "b",
+      "explains": "E24",
+      "note": "Ron says he gave the team talk; the camera has him behind the pie stand until 15:55. His interview admits it."
+    },
+    {
+      "id": "V2",
+      "event": "Who pushed the basket at 15:42?",
+      "a": "E30",
+      "b": "E07",
+      "true": "b",
+      "explains": "E31",
+      "note": "Len never saw a face; the helpline call ran until 15:52, with somebody crying into their own tail."
+    }
+  ],
+  "witness_tells": [{"witness": "E30", "tell": "E31", "job": "J7", "kind": "eyesight", "note": "Len saw a ferret suit, not Fiona, and his glasses were at home."}],
+  "verifies": {
+    "E30": {"role": "field", "tool": "witness_statements", "text": "Call Len (Witness Statements)."},
+    "E07": {"role": "intel", "tool": "comms_logs", "text": "Ring the Mascot Helpline (Comms)."},
+    "E01": {"role": "intel", "tool": "access_logs", "text": "Check the tunnel camera (Surveillance)."},
+    "E05": {"role": "lead", "tool": "suspect_files", "text": "Ask Ron about the tape (Suspect Files)."},
+    "E09": {"role": "forensic", "tool": "print_compare", "text": "Fresh, but when? Ask what she washed (Print Compare)."}
+  },
+  "reliability": {
+    "untrue": [
+      {"item": "E01", "kind": "lie", "truth": "Behind the pie stand with eleven pies", "by": "E05"},
+      {"item": "E02", "kind": "lie", "truth": "On the phone, crying into her tail", "by": "E07"},
+      {"item": "E03", "kind": "lie", "truth": "Out of his shed, with a ferret's head", "by": "E40"},
+      {"item": "E30", "kind": "mistake", "truth": "He saw a ferret suit, not a face", "by": "E31"}
+    ],
+    "half": ["E34", "E25"]
+  },
+  "frame": {
+    "who": "S2",
+    "how": "M1",
+    "why": "W2",
+    "items": ["E04", "E08", "E09", "E30"],
+    "cleared_by": ["E17", "E31", "E40"],
+    "note": "Fiona's pass, Fiona's handprint, Fiona's bet and a witness who swears it was Fiona. All she did was wash her costume at noon and cry down a phone."
+  },
+  "rooms": ["interrogation", "forensics", "cctv", "archive"],
+  "interrogation": {
+    "questions": [
+      ["Where were you at half time?", "Who can start the line machine?", "When did you last see the badger?"],
+      ["What do you think of cartwheels?", "Have you ever worn a costume?", "What would you win if he stayed lost?"],
+      ["Where do you keep your gate pass?", "What's down the back lane?", "Would you like him back?"]
+    ],
+    "suspects": {
+      "S1": {
+        "crack": "E24",
+        "crack_line": "IT'S A TAPE! THE TEAM TALK'S A TAPE!",
+        "rounds": [
+          {
+            "sore": 0,
+            "tell": "He goes quiet at 'half time'. He never goes quiet.",
+            "lie": "TEAM TALK. VERY LONG. VERY LIVE.",
+            "calm": "THE LINE MACHINE? WALT'S. WON'T LET ME TOUCH IT."
+          },
+          {
+            "sore": 2,
+            "tell": "He wipes his mouth when you say 'win'.",
+            "lie": "WIN? NOTHING! I'M NOT EVEN HUNGRY!",
+            "calm": "CARTWHEELS ARE FINE. ON A TUESDAY. SOMEWHERE ELSE."
+          },
+          {
+            "sore": 1,
+            "tell": "A pie case falls out of his coat.",
+            "lie": "THE LANE? THERE'S NO PIE SHOP DOWN THERE. I'VE CHECKED.",
+            "calm": "MY PASS IS ON MY COAT. IT'S SEWN ON. MUM DID IT."
+          }
+        ]
+      },
+      "S2": {
+        "crack": "E25",
+        "crack_line": "I don't want him GONE! I want to BEAT him!",
+        "rounds": [
+          {
+            "sore": 0,
+            "tell": "Her good hand holds the end of her tail at 'half time'.",
+            "lie": "Cheering! Woo! Like that! For fifteen minutes!",
+            "calm": "I can't start a machine. I can't even sit down in this."
+          },
+          {
+            "sore": 2,
+            "tell": "She breathes in when you say 'win'.",
+            "lie": "It's not about winning! It's about winning FAIRLY! Once!",
+            "calm": "Cartwheels? He's very good. He's very, very good."
+          },
+          {
+            "sore": 2,
+            "tell": "She looks at the door every time you say 'back'.",
+            "lie": "Him? Back? I hadn't thought! I've thought of nothing else!",
+            "calm": "On the hook in the tea hut. Everybody's is."
+          }
+        ]
+      },
+      "S3": {
+        "crack": "E15",
+        "crack_line": "He landed on SUSAN! With BOTH FEET!",
+        "rounds": [
+          {
+            "sore": 1,
+            "tell": "He looks at his hands when you mention the machine.",
+            "lie": "Anybody could. If they knew her. If she trusted them.",
+            "calm": "Half time? Shed. Radio. Songs."
+          },
+          {
+            "sore": 0,
+            "tell": "A vein comes up at 'cartwheels'. It's green.",
+            "lie": "I've no view on cartwheels. None. Forty-three of them.",
+            "calm": "I wore a tie once. Didn't care for it."
+          },
+          {
+            "sore": 2,
+            "tell": "He starts to smile, and stops it.",
+            "lie": "Course I'd like him back. In a chair. Sitting still.",
+            "calm": "The lane? Hedges. I've nothing against hedges."
+          }
+        ]
+      }
+    }
+  },
+  "forensics_lab": {
+    "sample": "Paint from the badger's boots",
+    "microscope": {
+      "prompt": "Under the lens: white flakes with something green. Which reference matches?",
+      "options": ["Icing sugar", "Pitch-marking paint", "Ferret"],
+      "answer": 1
+    },
+    "uv": {
+      "prompt": "Sweep the UV lamp over the badger. Swab the stain on the strap.",
+      "spots": [
+        {"label": "Gravy (glows dark orange)", "pos": [0.7, 0.35]},
+        {"label": "Tears (glows blue)", "pos": [0.25, 0.65]},
+        {"label": "Machine oil (glows pale yellow)", "pos": [0.45, 0.85]}
+      ],
+      "answer": 2
+    },
+    "reagents": {
+      "prompt": "Manual, page 6: 'Developer never goes first. Dye goes straight after buffer.'",
+      "options": ["Developer", "Buffer", "Dye"],
+      "order": [1, 2, 0]
+    },
+    "readout": "PAINT, GRASS, RUBBER",
+    "unlocks": "E26"
+  },
+  "cctv": {
+    "window": ["15:28", "16:10"],
+    "cast": {
+      "S1": {"look": "long navy coat, clipboard", "color": "navy", "hat": "cap"},
+      "S2": {"look": "brown ferret suit, tail in a sling", "color": "khaki", "hat": "hair"},
+      "S3": {"look": "green wellies, straw hat", "color": "plant", "hat": "paper"},
+      "X1": {"look": "tea lady with an urn", "color": "red", "hat": "paper"}
+    },
+    "feeds": [
+      {
+        "cam": "CAM 01",
+        "place": "Players' tunnel",
+        "scene": "hall",
+        "tracks": [
+          {"who": "S2", "from": "15:38", "to": "15:41", "path": [[0.9, 0.7], [0.1, 0.7]]},
+          {"who": "S1", "from": "15:30", "to": "15:34", "path": [[0.1, 0.8], [0.8, 0.6]]},
+          {"who": "X1", "from": "15:55", "to": "16:02", "path": [[0.2, 0.8], [0.8, 0.8]]}
+        ]
+      },
+      {
+        "cam": "CAM 02",
+        "place": "Away dressing room",
+        "scene": "room",
+        "tracks": [{"who": "S2", "from": "15:34", "to": "15:52", "path": [[0.5, 0.6], [0.5, 0.6]]}]
+      },
+      {
+        "cam": "CAM 03",
+        "place": "The pitch",
+        "scene": "garden",
+        "tracks": [
+          {"who": "S3", "from": "15:56", "to": "16:06", "path": [[0.1, 0.8], [0.8, 0.8]]},
+          {"who": "X1", "from": "15:30", "to": "15:35", "path": [[0.9, 0.6], [0.3, 0.6]]}
+        ]
+      }
+    ],
+    "marks": ["15:32", "15:39", "15:58"],
+    "answer": {"mark": 1, "who": "S2"},
+    "unlocks": "E27",
+    "locker": {"code": "853", "clue": "E10", "unlocks": "E28"}
+  },
+  "archive": {"aisle": "witness", "date": "9 Apr", "box": "W-52", "boxes": ["W-25", "W-52", "W-55"], "clue": "E08", "unlocks": "E29"},
+  "vary": {
+    "details": [
+      {"find": "Susan", "pool": ["Susan", "Margaret", "Little Dave"]},
+      {"find": "$90", "pool": ["$90", "$75", "$120"]},
+      {"find": "Mudchester", "pool": ["Mudchester", "Sludgeford", "Bogminster"]}
+    ],
+    "herrings": [
+      {
+        "witness": {
+          "title": "Witness: Carol, burger van",
+          "pin": {"piece": "quote", "big": "FANG HAD HIS HEAD", "fact": "out the back, 15:42"},
+          "body": "I saw that Fiona by the bins at eighteen minutes to four with the badger's HEAD. She was holding it up and laughing at it. Cold, that is. I gave her extra onions.",
+          "timestamp": "15:42"
+        },
+        "tell": {
+          "title": "Signed statement: Carol",
+          "pin": {"piece": "quote", "big": "IT WAS A PANDA", "fact": "kids' party, not a crime"},
+          "body": "It was a panda. It was for a birthday. And it wasn't Fiona, it was a man called Clive, and he wasn't laughing, he had hiccups. He did like the onions."
+        },
+        "interview": {
+          "title": "Interview: Carol, burger van",
+          "prompt": "Carol is turning onions like they owe her money.",
+          "options": [
+            {"label": "How much is a burger?", "reply": "For you? Information.", "retry_s": 20},
+            {"label": "Was the head black and white?", "reply": "Yes! With little round ears and... badgers have stripes, don't they.", "tells": true},
+            {"label": "What did Fiona order?", "reply": "She never spoke. Just hiccuped.", "retry_s": 20}
+          ]
+        },
+        "view": {
+          "event": "Who pushed the basket at 15:42?",
+          "note": "Carol saw a man with a panda's head; the helpline call from the away dressing room ran until 15:52."
+        },
+        "kind": "mistaken_identity",
+        "note": "The 'badger's head' was a panda's, and so was Clive.",
+        "verify": "Call Carol (Witness Statements).",
+        "truth": "It was Clive with a panda's head"
+      },
+      {
+        "witness": {
+          "title": "Witness: Gus, linesman",
+          "pin": {"piece": "quote", "big": "FANG CONFESSED", "fact": "on her phone, 15:42"},
+          "body": "I walked past the back gate at eighteen minutes to four and I heard Fiona Fang say 'the badger is finished'. Clear as a whistle. I raised my flag.",
+          "timestamp": "15:42"
+        },
+        "tell": {
+          "title": "Signed statement: Gus",
+          "pin": {"piece": "quote", "big": "IT WAS THE RADIO", "fact": "a nature programme"},
+          "body": "It was coming out of somebody's radio. 'The badger is finished with his supper.' It's a lovely programme. I listened to the end. He goes to bed."
+        },
+        "interview": {
+          "title": "Interview: Gus, linesman",
+          "prompt": "Gus raises a flag before every answer.",
+          "options": [
+            {"label": "Was she offside?", "reply": "Everybody's offside. If you look hard enough.", "retry_s": 20},
+            {"label": "Did you see her?", "reply": "I saw the gate. I was running sideways.", "retry_s": 20},
+            {"label": "What did the voice say next?", "reply": "'...with his supper, and now he waddles home.' Oh. OH.", "tells": true}
+          ]
+        },
+        "view": {"event": "Who pushed the basket at 15:42?", "note": "Gus heard a nature programme; the helpline call from the away dressing room ran until 15:52."},
+        "kind": "overheard",
+        "note": "'The badger is finished' was a nature programme.",
+        "verify": "Call Gus (Witness Statements).",
+        "truth": "It was a radio show about badgers"
+      }
+    ]
+  }
+}

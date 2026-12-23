@@ -577,11 +577,14 @@ func _build_board_wall() -> void:
 func _build_island() -> void:
 	var island := _box(self, "CentralIsland", Vector3(3.0, 0.95, 1.4), Vector3(0, 0.475, 0), "wood")
 	_swap_visual(island, "PROP_Island", Vector3(0, -0.475, 0))
-	# P18-13: three drawers, one per difficulty, with the folders inside.
-	for i: int in CaseDrawer.TIERS.size():
-		var d := CaseDrawer.make(i, Vector3(-0.95 + i * 0.95, 0.13 - 0.475, 0.3925))
+	# P18-13, P32-02: six drawers, one per difficulty tier, with the folders inside: A to C on top, D to F below.
+	for i: int in CaseTiers.count():
+		var d := CaseDrawer.make(i, CaseDrawer.place(i, 0.475))
 		island.add_child(d)
 		_drawers.append(d)
+		if i >= CaseDrawer.COLUMNS:
+			d.partner = _drawers[i - CaseDrawer.COLUMNS]
+			d.partner.partner = d
 	_label(island, "CASE FILES", Vector3(0, 0.0, -0.676), 28, PI)
 	# A03: the angled "OPEN CASES" sign and the label maker that caused all this.
 	var sign := Node3D.new()

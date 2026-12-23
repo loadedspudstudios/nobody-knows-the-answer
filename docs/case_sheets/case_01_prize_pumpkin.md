@@ -1,6 +1,6 @@
 # Case 001: The Purloined Prize Pumpkin
 
-**Category:** theft · **Type:** Theft · **Difficulty:** ★☆☆ · **Est.:** 10 min · **Timer:** 12:00 · **Special:** Tutorial case: every role has one obvious lead · **Unlock:** 0 rep
+**Category:** theft · **Type:** Theft · **Difficulty:** ★☆☆☆☆☆ (A, easy) · **Est.:** 10 min · **Timer:** 12:00 · **Special:** Tutorial case: every role has one obvious lead · **Unlock:** 0 rep
 
 ## Briefing (everyone sees this)
 

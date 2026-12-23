@@ -722,7 +722,18 @@ func condition() -> String:
 
 
 func paper_max() -> int:
-	return Roles.PAPER_SHORTAGE if condition() == "short_paper" else Roles.PAPER_PER_ROLE
+	var sheets := int(tier()["paper"])
+	return mini(sheets, Roles.PAPER_SHORTAGE) if condition() == "short_paper" else sheets
+
+
+## P32-01: the rules of the drawer this case came out of. Everybody knows them: they are on the folder.
+func tier() -> Dictionary:
+	return CaseTiers.of(int(case_public.get("difficulty", 1)))
+
+
+## P32-01: how long a wrong pick or a lab job takes, on top of the test clock.
+func wait_scale() -> float:
+	return lab_scale() * float(tier()["wait"])
 
 
 ## P20-06: whoever holds the hoarse role can't use voice or typed chat until the case is over. Never when alone.
@@ -820,22 +831,33 @@ func _finish_case(solved: bool, reason: String, correct: Dictionary, chosen: Dic
 	var assist := get_parent().get_node_or_null("Assist") as Assist
 	if assist:
 		assist.host_clear()
+	# P32-05: a lost case from the last drawers keeps its answer. Nothing that hints at it leaves the host.
+	var sealed := CaseTiers.sealed(int(_current["difficulty"]), solved)
+	var right := correct.values().count(true)
+	if sealed != "":
+		correct = {}
+	if sealed == "none":
+		parts.merge({"total": int(parts["time"]) + int(parts["paper"]), "links": 0, "calls": 0, "key_found": 0, "calls_right": 0, "calls_wrong": 0}, true)
 	var score: int = parts["total"]
-	var rep: int = score / 10
+	var rep := int(score / 10 * (float(tier()["rep"]) if solved else 1.0))
 	var gold := solved and score >= 90
 	var filed := _file_record(solved, reason, correct, chosen, left, parts, gold, rep, team, act)
 	var result := {
 		"number": _current["number"], "title": _current["title"], "solved": solved, "reason": reason,
 		"solution": CaseLibrary.solution_text(_current), "score": score, "rep": rep,
 		"reputation": _agency.reputation, "team": team,
-		"correct": correct, "chosen": chosen, "parts": parts, "gold": gold,
+		"correct": correct, "chosen": chosen, "parts": parts, "gold": gold, "sealed": sealed, "difficulty": int(_current["difficulty"]),
 	}.merged(filed)
+	if sealed != "":
+		result["solution"] = {}
+		if sealed == "count" and not chosen.is_empty():
+			result["right"] = right
 	Session.request_state(Session.State.RESULTS)
 	_continues = {}
 	_deadline_ms = Time.get_ticks_msec() + int(_t["results"] * 1000)
 	var with_recap := result.merged({"recap": _investigation().recap()})  # P27-05
 	for p: int in [1] + Array(multiplayer.get_peers()):
-		_c_results.rpc_id(p, result if is_ghost(p) else with_recap)
+		_c_results.rpc_id(p, result if is_ghost(p) or sealed != "" else with_recap)
 
 
 # --- P21: the record, titles and the team photo ----------------------------------------------------
@@ -880,11 +902,12 @@ func _file_record(solved: bool, reason: String, correct: Dictionary, chosen: Dic
 			"name": Net.display_name(p), "tag": PlayerIdentity.tag(Net.pid_of(p)), "roles": roles[p], "look": Net._info(p).get("cosmetics", {}),
 			"title": id if id != "" else str(Net._info(p).get("title", "")), "earned": id, "pose": _rng.randi_range(0, 2),
 		})
-	var line := CaseRecords.worst_mistake(_current, solved, correct, chosen, left / lab_scale(), parts, sums, paper_left)
+	var sealed := CaseTiers.sealed(int(_current["difficulty"]), solved)
+	var line := "Nobody knows what they got wrong. That's the worst part." if sealed != "" else CaseRecords.worst_mistake(_current, solved, correct, chosen, left / lab_scale(), parts, sums, paper_left)
 	_record_id = _agency.record({
 		"case_id": _current["id"], "number": _current["number"], "title": _current["title"], "category": _current.get("category", ""),
 		"solved": solved, "gold": gold, "score": parts["total"], "team": team, "seconds": maxf(0.0, _case_seconds - left) / lab_scale(),
-		"reason": reason, "mistake": line, "chosen": chosen, "correct": correct, "people": people,
+		"reason": reason, "mistake": line, "chosen": chosen, "correct": correct, "people": people, "sealed": sealed,
 	}, rep)
 	agency_public = _agency.public()
 	Net._broadcast_roster()
@@ -895,7 +918,8 @@ func _file_record(solved: bool, reason: String, correct: Dictionary, chosen: Dic
 
 func _count_the_ending(counts: Dictionary, solved: bool, correct: Dictionary, gold: bool, left: float, accuser: int) -> void:
 	if counts.has(accuser):
-		counts[accuser]["wrong_who"] = 0 if correct.get("who", false) else 1
+		var kept := CaseTiers.sealed(int(_current["difficulty"]), solved) != ""  # P32-05: this title would name an innocent
+		counts[accuser]["wrong_who"] = 0 if kept or correct.get("who", false) else 1
 		counts[accuser]["gold"] = 1 if gold else 0
 		counts[accuser]["last_minute"] = 1 if solved and left < 60.0 * lab_scale() else 0
 	if solved:

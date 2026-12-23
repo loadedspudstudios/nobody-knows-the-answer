@@ -57,7 +57,7 @@ static func briefing(c: Dictionary) -> Dictionary:
 		"number": c["number"], "title": c["title"], "summary": c["briefing"]["summary"],
 		"victim": c["briefing"]["victim"], "location": c["briefing"]["location"],
 		"time_window": c["briefing"]["time_window"], "suspects": suspects,
-		"timer_seconds": int(c["timer_seconds"]),
+		"timer_seconds": int(c["timer_seconds"]), "difficulty": int(c["difficulty"]),
 	}
 	for k: String in ["condition", "muted_role"]:  # P20-06
 		if c.has(k):
@@ -84,4 +84,4 @@ static func solution_text(c: Dictionary) -> Dictionary:
 
 
 static func stars(difficulty: int) -> String:
-	return "★".repeat(difficulty) + "☆".repeat(maxi(0, 3 - difficulty))
+	return "★".repeat(difficulty) + "☆".repeat(maxi(0, CaseTiers.count() - difficulty))

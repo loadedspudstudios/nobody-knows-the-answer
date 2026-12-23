@@ -247,6 +247,7 @@ func _context() -> Dictionary:
 	var i := _interruptions()
 	return {
 		"total": _total_s / _scale(), "peers": peers, "open": open, "idle": idle, "progress": team_progress(), "mood": mood,
+		"gap": float(_director().tier()["gap"]), "mercy": bool(_director().tier()["mercy"]),  # P32-01
 		"leads": peers.filter(func(p: int) -> bool: return Roles.LEAD in _director().roles[p]),
 		"team_open": drill_until_ms > 0 or stations_locked() or (i != null and i.power_out()) or (_chase() != null and _chase().active),
 	}

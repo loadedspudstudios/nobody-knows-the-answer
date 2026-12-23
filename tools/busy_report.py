@@ -7,6 +7,9 @@ Default path is Godot's user:// folder for this project on Windows:
 Prints busy % per role and party size, the longest idle gaps, and how many cases met the Phase 14 exit test
 (everyone busy 80%+ of the timer, nobody idle longer than 90 s). Use it to retune Roles.PARTY_TIMER and the
 role pairings at 2 and 3 players.
+
+P32-06: also the real win rate per drawer and per case, next to the drawer's target in data/case_tiers.json. First tries
+only: a team that has seen a case before would make it look easier than it is.
 """
 import json, os, sys, glob
 from collections import defaultdict
@@ -44,6 +47,21 @@ def main():
     for n in sorted(passed):
         ok, total = passed[n]
         print(f"{n} players: exit test met in {ok} of {total} cases")
+    win_rates(rows)
+
+
+def win_rates(rows):
+    root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
+    tiers = {t["tier"]: t for t in json.load(open(os.path.join(root, "case_tiers.json"), encoding="utf-8"))}
+    cases = {c["id"]: c for c in (json.load(open(f, encoding="utf-8")) for f in glob.glob(os.path.join(root, "cases", "*.json")))}
+    first = {}
+    for r in rows:
+        if r.get("case") in cases: first.setdefault(r["case"], bool(r.get("solved")))
+    print("\nSolved on the first try, against the drawer's target:")
+    for n, t in tiers.items():
+        got = {c: won for c, won in first.items() if cases[c]["difficulty"] == n}
+        done = f"{100 * sum(got.values()) / len(got):.0f}% of {len(got)}" if got else "not played"
+        print(f"  {t['letter']} {t['name']:<11} {done:>12}   target {t['solve_target']}%   " + ", ".join(f"{cases[c]['number']} {'solved' if w else 'lost'}" for c, w in sorted(got.items())))
 
 
 if __name__ == "__main__":

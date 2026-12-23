@@ -259,7 +259,7 @@ func host_pick(peer: int, aisle: int, shelf: int, box: int) -> void:
 		_c_box.rpc(false)
 	else:
 		picks_seen += 1
-		_lock_ms[peer] = Time.get_ticks_msec() + int(WRONG_LOCK_S * _director().lab_scale() * Assist.factor(self, "archive") * 1000)  # P14-04
+		_lock_ms[peer] = Time.get_ticks_msec() + int(WRONG_LOCK_S * _director().wait_scale() * Assist.factor(self, "archive") * 1000)  # P14-04
 		var h := absi(hash([_gag_seed, aisle, shelf, box]))
 		if h % 3 == 0:
 			gags_seen += 1

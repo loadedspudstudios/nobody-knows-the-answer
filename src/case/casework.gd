@@ -207,7 +207,7 @@ func _in_place(peer: int, j: Dictionary) -> bool:
 
 func _wrong(j: Dictionary, st: Dictionary, reply: String, seconds: float) -> void:
 	var task := "lab" if j["kind"] == "exam" else "station:" + str(j["role"])
-	st["lock_ms"] = Time.get_ticks_msec() + int(seconds * _director().lab_scale() * Assist.factor(self, task) * 1000)
+	st["lock_ms"] = Time.get_ticks_msec() + int(seconds * _director().wait_scale() * Assist.factor(self, task) * 1000)
 	st["last"] = reply
 	st["good"] = false
 

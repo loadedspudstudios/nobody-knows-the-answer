@@ -1,6 +1,6 @@
 # Case 005: The Lighthouse Gala
 
-**Category:** murder · **Type:** Murder · **Difficulty:** ★★★ · **Est.:** 15 min · **Timer:** 16:00 · **Special:** Planted evidence: one clue was forged to frame a suspect · **Unlock:** 20 rep
+**Category:** murder · **Type:** Murder · **Difficulty:** ★★★☆☆☆ (C, tricky) · **Est.:** 15 min · **Timer:** 16:00 · **Special:** Planted evidence: one clue was forged to frame a suspect · **Unlock:** 20 rep
 
 ## Briefing (everyone sees this)
 

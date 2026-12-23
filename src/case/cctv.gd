@@ -164,7 +164,7 @@ func host_code(peer: int, code: String) -> void:
 		_inv()._unlock(str(lk["unlocks"]), false)
 	else:
 		_code_last = "BZZT. Wrong code. The keypad sulks for a few seconds."
-		_code_lock_ms = Time.get_ticks_msec() + int(CODE_LOCK_S * _director().lab_scale() * Assist.factor(self, "cctv") * 1000)
+		_code_lock_ms = Time.get_ticks_msec() + int(CODE_LOCK_S * _director().wait_scale() * Assist.factor(self, "cctv") * 1000)
 		_c_buzz.rpc()
 	var room := _room()
 	if room:
@@ -173,7 +173,7 @@ func host_code(peer: int, code: String) -> void:
 
 
 func _fail() -> void:
-	_lock_ms = Time.get_ticks_msec() + int(WRONG_LOCK_S * _director().lab_scale() * Assist.factor(self, "cctv") * 1000)  # P14-04
+	_lock_ms = Time.get_ticks_msec() + int(WRONG_LOCK_S * _director().wait_scale() * Assist.factor(self, "cctv") * 1000)  # P14-04
 
 
 func _name(sid: String) -> String:

@@ -1,0 +1,1389 @@
+{
+  "id": "case_11",
+  "number": "011",
+  "title": "The Big Cheese Has Rolled",
+  "type": "Theft",
+  "category": "theft",
+  "difficulty": 4,
+  "est_minutes": 14,
+  "timer_seconds": 840,
+  "special_condition": "none",
+  "unlock_reputation": 25,
+  "timeline": {"start": "20:30", "end": "23:30"},
+  "briefing": {
+    "summary": "Tomorrow is the Millbrook Cheese Roll. Hundreds of people will chase a wheel of cheese down a hill, for reasons nobody can remember. Tonight the cheese is gone. It weighs 40 kilos and is called Gerald. Somebody has left a cushion in its place.",
+    "victim": "Gerald, a 40 kg wheel of Double Millbrook",
+    "location": "The cheese cellar under Millbrook village hall",
+    "time_window": "Gerald last seen 21:15. Cushion found 22:40."
+  },
+  "suspects": [
+    {
+      "id": "S1",
+      "name": "Colin Crumb",
+      "mug": {"skin": 1, "hair": "bald", "hair_color": "brown", "hat": "paper", "face": "walrus", "glasses": "none", "top": "offwhite"},
+      "occupation": "Cheesemaker, and Gerald's dad",
+      "id_tag": "Cellar tag 02",
+      "look": "White hat, floury hands, cries when anyone says 'grated'"
+    },
+    {
+      "id": "S2",
+      "name": "Fern Tully",
+      "mug": {"skin": 2, "hair": "bun", "hair_color": "red", "hat": "none", "face": "none", "glasses": "none", "top": "red"},
+      "occupation": "Three-time cheese-rolling champion",
+      "id_tag": "Cellar tag 05",
+      "look": "Red tracksuit, three medals, one enormous knee bandage"
+    },
+    {
+      "id": "S3",
+      "name": "Reverend Basil Pike",
+      "mug": {"skin": 0, "hair": "short", "hair_color": "grey", "hat": "none", "face": "brows", "glasses": "round", "top": "charcoal"},
+      "occupation": "Vicar, judge and holder of the whistle",
+      "id_tag": "Cellar tag 08",
+      "look": "Black coat, silver whistle, biscuit crumbs in his collar"
+    }
+  ],
+  "methods": [
+    {"id": "M1", "label": "Wheeled it out in a pram"},
+    {"id": "M2", "label": "Rolled it down the hill in the dark"},
+    {"id": "M3", "label": "Drove it off in the milk float"}
+  ],
+  "motives": [
+    {"id": "W1", "label": "To hide that her winning cheese was foam"},
+    {"id": "W2", "label": "For the insurance money"},
+    {"id": "W3", "label": "To mend the church roof"}
+  ],
+  "solution": {
+    "who": "S2",
+    "how": "M1",
+    "why": "W1",
+    "explanation": "Fern Tully won last year by chasing a wheel of painted foam, which is much slower than cheese. This year the committee bought scales, and every cheese would be weighed at dawn, old champions included. No Gerald, no weigh-in. At 21:52 she let herself into the cellar with tag 05, tucked Gerald into her niece's pram with a blanket, and pushed him out past the duck pond, singing him a lullaby."
+  },
+  "evidence": [
+    {
+      "id": "E01",
+      "role": "lead",
+      "tool": "suspect_files",
+      "kind": "statement",
+      "title": "Statement: Colin Crumb",
+      "pin": {"piece": "quote", "big": "I WAS IN BED", "fact": "by nine, with cocoa"},
+      "body": "I went to bed at nine with a cocoa. I didn't hear a thing. Gerald is my finest work. I turned him every day for two years. I read to him. He liked the ones about boats.",
+      "leads_from": [{"ask": "intel", "kind": 0, "who": "S1"}]
+    },
+    {
+      "id": "E02",
+      "role": "lead",
+      "tool": "suspect_files",
+      "kind": "statement",
+      "title": "Statement: Fern Tully",
+      "pin": {"piece": "quote", "big": "HOME WITH MY KNEE", "fact": "on ice since eight"},
+      "body": "I was at home with my knee on ice from eight o'clock. I haven't been down to the cellar all week. I can't do stairs. I'm a champion, I need my knee. Both of them, really.",
+      "leads_from": [{"ask": "intel", "kind": 0, "who": "S2"}]
+    },
+    {
+      "id": "E03",
+      "role": "lead",
+      "tool": "suspect_files",
+      "kind": "statement",
+      "title": "Statement: Reverend Basil Pike",
+      "pin": {"piece": "quote", "big": "COUNTING BISCUITS", "fact": "for the big day"},
+      "body": "I was in the hall kitchen counting biscuits for tomorrow. Four hundred. Then three hundred and ninety. I heard a squeaking noise go past at about ten. I assumed it was me.",
+      "leads_from": [{"ask": "intel", "kind": 0, "who": "S3"}]
+    },
+    {
+      "id": "E04",
+      "role": "intel",
+      "tool": "access_logs",
+      "kind": "log",
+      "title": "Cheese cellar tag log",
+      "pin": {"piece": "slip", "big": "TAG 05 WENT IN", "fact": "21:52, out 22:03"},
+      "body": "21:10 Tag 02 IN\n21:15 Tag 02 OUT\n21:52 Tag 05 IN\n22:03 Tag 05 OUT\n22:40 Tag 08 IN (reported the cushion)",
+      "timestamp": "21:52",
+      "leads_from": [{"dig": "D8", "text": "line up two of the logs"}]
+    },
+    {
+      "id": "E05",
+      "role": "intel",
+      "tool": "access_logs",
+      "kind": "log",
+      "title": "Practice hill camera",
+      "pin": {"piece": "slip", "big": "COLIN ON THE HILL", "fact": "21:30 to 22:20"},
+      "body": "21:30 a man in a white paper hat walks up the practice hill with a smaller cheese. He rolls it. He chases it. He falls over. He does this eleven times. 22:20 he bows to nobody.",
+      "timestamp": "21:30"
+    },
+    {
+      "id": "E06",
+      "role": "intel",
+      "tool": "comms_logs",
+      "kind": "email",
+      "title": "Email: new rules this year",
+      "pin": {"piece": "slip", "big": "SCALES AT DAWN", "fact": "every cheese weighed"},
+      "body": "From the committee, 19:40: 'We have bought scales! Every wheel gets weighed at dawn, and so does last year's winner in the trophy case. Just for fun!' Fern Tully replied at 19:41: 'what do you mean, fun'."
+    },
+    {
+      "id": "E07",
+      "role": "intel",
+      "tool": "comms_logs",
+      "kind": "log",
+      "title": "Vicarage phone log",
+      "pin": {"piece": "slip", "big": "BASIL AND A BAKER", "fact": "call, 21:45 to 22:10"},
+      "body": "21:45 Rev. Pike calls the bakery from the hall kitchen. The call lasts twenty-five minutes. The baker's notes say: 'He read me every biscuit.'",
+      "timestamp": "21:45"
+    },
+    {
+      "id": "E08",
+      "role": "intel",
+      "tool": "money_records",
+      "kind": "record",
+      "title": "Insurance: one cheese",
+      "pin": {"piece": "news", "big": "GERALD, INSURED", "fact": "$6,000, by Colin"},
+      "body": "Policy for 'Gerald (cheese)', $6,000, taken out in spring by Colin Crumb. Under 'reason' he has written 'love'. A note: 'Last year's odd complaint is in the Records Archive, WITNESS STATEMENTS, 21 May, box W-34.'",
+      "leads_from": [{"job": "J3", "text": "find out who paid for something odd"}]
+    },
+    {
+      "id": "E09",
+      "role": "forensic",
+      "tool": "print_compare",
+      "kind": "print",
+      "model": "PROP_EvPrintCard",
+      "title": "Prints on the cellar door",
+      "pin": {"piece": "print", "big": "ONE BIG HAND", "fact": "chalky, and in a hurry"},
+      "matches": "S2",
+      "body": "A clear handprint on the inside of the cellar door, in chalk. The kind of chalk you use for gripping things. Compare against the 3 suspect print cards.",
+      "leads_from": [{"dig": "D5", "text": "dust the cushion's zip"}]
+    },
+    {
+      "id": "E10",
+      "role": "forensic",
+      "tool": "evidence_exam",
+      "kind": "photo",
+      "title": "The cushion they left",
+      "pin": {"piece": "bag", "big": "WHITE WOOLLY FLUFF", "fact": "not from the cellar", "prop": "PROP_EvidenceBag"},
+      "body": "A round yellow cushion, about the size of Gerald. Stuck to it: white fluff from a baby blanket and a smear of rind. A tag inside reads 'Village hall lost property: CCTV evidence locker, code 274.'",
+      "leads_from": [{"dig": "D6", "text": "look closer at the cushion"}]
+    },
+    {
+      "id": "E11",
+      "role": "forensic",
+      "tool": "lab_request",
+      "kind": "lab",
+      "model": "PROP_EvSample",
+      "title": "Lab: crumbs on the step",
+      "pin": {"piece": "bag", "big": "REAL CHEESE", "fact": "a very good one", "prop": "PROP_EvSample"},
+      "delay_s": 45,
+      "body": "Double Millbrook, two years old, nutty, with a long finish. The lab ate the sample. The lab is sorry. The lab would do it again."
+    },
+    {
+      "id": "E12",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Witness: Maureen, dog walker",
+      "pin": {"piece": "quote", "big": "A PRAM AT TEN", "fact": "squeaking, no baby noise"},
+      "body": "A pram went by me at about ten, squeaking like mad. I leaned over to see the baby. It had a blanket right up. It was very round and very pale. I said 'aah'. You have to.",
+      "timestamp": "22:04",
+      "leads_from": [{"job": "J6", "text": "ask Maureen about whoever pushed it"}]
+    },
+    {
+      "id": "E13",
+      "role": "field",
+      "tool": "scene_photos",
+      "kind": "photo",
+      "title": "Scene photo: wheel marks",
+      "pin": {"piece": "photo", "big": "FOUR SMALL WHEELS", "fact": "deep, all the way", "prop": "PROP_CamcorderTripod"},
+      "body": "Four thin wheel tracks run from the cellar ramp toward the duck pond. They're very deep for a baby. There's a lolly stick at the corner, and one bootee.",
+      "timestamp": "22:30",
+      "leads_from": [{"job": "J8", "text": "go and look round the scene"}]
+    },
+    {
+      "id": "E14",
+      "role": "field",
+      "tool": "location_map",
+      "kind": "map",
+      "title": "Village map",
+      "pin": {"piece": "map", "big": "ALL DOWNHILL", "fact": "hall to pond, 4 minutes"},
+      "body": "The hall is at the top. The duck pond is 4 minutes away, all downhill. The practice hill is 12 minutes the other way. Fern Tully's house is behind the pond. The milk float has had no wheels since June.",
+      "leads_from": [{"dig": "D14", "text": "check the walking times"}]
+    },
+    {
+      "id": "E15",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Interview: Fern Tully (cracked)",
+      "pin": {"piece": "quote", "big": "IT WAS FOAM", "fact": "she only saw the back"},
+      "hidden": true,
+      "body": "You don't know what it's like! A real one does seventy miles an hour! I was never going to catch THAT! Foam is KINDER! Foam WAITS for you!"
+    },
+    {
+      "id": "E16",
+      "role": "intel",
+      "tool": "money_records",
+      "kind": "record",
+      "title": "Warrant: Fern's shed",
+      "pin": {"piece": "news", "big": "CHEESE-COLOUR PAINT", "fact": "'Mature Cheddar', matt"},
+      "hidden": true,
+      "body": "A tin of paint in 'Mature Cheddar'. A saw with white crumbs on it. Three practice wheels, light enough to juggle. A birthday card to a pram."
+    },
+    {
+      "id": "E17",
+      "role": "forensic",
+      "tool": "print_compare",
+      "kind": "print",
+      "model": "PROP_EvPrintCard",
+      "title": "Clean lift: the cushion zip",
+      "pin": {"piece": "print", "big": "CHALKY THUMB", "fact": "did the zip up neatly"},
+      "hidden": true,
+      "matches": "S2",
+      "body": "One clean thumb on the zip, chalk in every ridge. Compare against the 3 suspect print cards."
+    },
+    {
+      "id": "E18",
+      "role": "forensic",
+      "tool": "evidence_exam",
+      "kind": "photo",
+      "title": "Detail: under the fluff",
+      "pin": {"piece": "bag", "big": "A RED THREAD", "fact": "shiny, stretchy", "prop": "PROP_EvidenceBag"},
+      "hidden": true,
+      "body": "A single red thread is caught in the piping. It's stretchy and it smells of the hill. Whoever plumped this cushion was dressed for running."
+    },
+    {
+      "id": "E19",
+      "role": "forensic",
+      "tool": "lab_request",
+      "kind": "record",
+      "model": "PROP_EvSample",
+      "title": "Lab result: the chalk",
+      "pin": {"piece": "bag", "big": "GRIP CHALK", "fact": "for people who grab", "prop": "PROP_EvSample"},
+      "hidden": true,
+      "body": "Sports chalk, the sort climbers and cheese-chasers use. There are eleven serious cheese-chasers in the country. One of them lives behind the pond."
+    },
+    {
+      "id": "E20",
+      "role": "intel",
+      "tool": "access_logs",
+      "kind": "match",
+      "title": "MATCH: tag 05 and the squeak",
+      "pin": {"piece": "slip", "big": "TAG 05 = THE SQUEAK", "fact": "out 22:03, pram 22:04"},
+      "hidden": true,
+      "body": "Cellar tag 05 out at 22:03.\nA pram squeaks past Maureen at 22:04.\nThe ramp is one minute long.",
+      "timestamp": "22:04"
+    },
+    {
+      "id": "E21",
+      "role": "intel",
+      "tool": "money_records",
+      "kind": "record",
+      "title": "Receipt: something big and light",
+      "pin": {"piece": "news", "big": "ONE BIG FOAM BLOCK", "fact": "paid by F. Tully"},
+      "hidden": true,
+      "body": "Millbrook Upholstery, last April: one block of firm foam, 'as round as you can'. Paid by F. Tully. The shop asked what it was for. She said 'a chair for a wheel'."
+    },
+    {
+      "id": "E22",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Signed statement: Maureen",
+      "pin": {"piece": "quote", "big": "RED LEGS, CLINKING", "fact": "pushed with one leg"},
+      "hidden": true,
+      "body": "Whoever was pushing had red legs and clinked with every step. Limping, but fast. I've never seen anybody limp that fast. She was singing it 'Row, Row, Row Your Boat'."
+    },
+    {
+      "id": "E23",
+      "role": "field",
+      "tool": "scene_photos",
+      "kind": "photo",
+      "title": "Close-up: the ramp at ten",
+      "pin": {"piece": "photo", "big": "NOT A BABY", "fact": "22:03 on the hall clock", "prop": "PROP_CamcorderTripod"},
+      "hidden": true,
+      "body": "Blurry, from the hall window: a pram on the ramp, a blanket, and under the blanket something round, yellow and forty kilos. The hall clock says 22:03.",
+      "timestamp": "22:03"
+    },
+    {
+      "id": "E24",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Interview: Colin Crumb (rattled)",
+      "pin": {"piece": "quote", "big": "I PRACTISE AT NIGHT", "fact": "he always wanted to win"},
+      "hidden": true,
+      "body": "All right, I wasn't in bed. I was on the practice hill. I make them, but I've never caught one. Not once. Forty years. I fell over eleven times and it was the best night of my life."
+    },
+    {
+      "id": "E25",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Interview: Rev. Pike (rattled)",
+      "pin": {"piece": "quote", "big": "I ATE THE BISCUITS", "fact": "ten. Maybe thirty."},
+      "hidden": true,
+      "body": "There were four hundred. There are not four hundred now. I rang the baker to confess and he made me read out every one. I heard the squeak. I thought it was my conscience."
+    },
+    {
+      "id": "E26",
+      "role": "forensic",
+      "tool": "lab_request",
+      "kind": "record",
+      "model": "PROP_EvSample",
+      "title": "Lab sequence: the rind smear",
+      "pin": {"piece": "bag", "big": "WRAPPED WARM", "fact": "wool, chalk, cheese", "prop": "PROP_EvSample"},
+      "hidden": true,
+      "body": "Rind pressed into baby wool, with sports chalk on top. Somebody hugged the cheese, lifted it with their knees, and tucked it in."
+    },
+    {
+      "id": "E27",
+      "role": "intel",
+      "tool": "access_logs",
+      "kind": "record",
+      "title": "CCTV: two Ferns at 21:58",
+      "pin": {"piece": "photo", "big": "ONE'S A SCARECROW", "fact": "cellar ramp vs. garden", "prop": "PROP_CRTMonitor"},
+      "hidden": true,
+      "body": "At 21:58 Fern is in the cellar on CAM 01 and sitting in her garden with a bag of ice on CAM 03. The one in the garden is a scarecrow in a tracksuit. A crow is sitting on its knee. Fern would have screamed.",
+      "timestamp": "21:58"
+    },
+    {
+      "id": "E28",
+      "role": "intel",
+      "tool": "money_records",
+      "kind": "record",
+      "title": "Locker: a trophy label",
+      "pin": {"piece": "bag", "big": "LAST YEAR'S WHEEL", "fact": "'do not lift'", "prop": "PROP_Parcel"},
+      "hidden": true,
+      "body": "Bagged in the CCTV evidence locker (village hall lost property): the old card from the trophy case. 'WINNING WHEEL. PLEASE DO NOT LIFT.' The last three words are in different handwriting."
+    },
+    {
+      "id": "E29",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Archive: the odd complaint",
+      "pin": {"piece": "quote", "big": "IT BOUNCED", "fact": "over a hedge, twice"},
+      "hidden": true,
+      "body": "Statement of a Mr. Pugh, spectator, filed 21 May: 'Last year's cheese bounced over my hedge. Then it bounced back. I have eaten cheese for sixty years. It does not bounce.'"
+    },
+    {
+      "id": "E30",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Witness: Trevor, night fisherman",
+      "pin": {"piece": "quote", "big": "VICAR HUGGED IT", "fact": "by the pond, 22:05"},
+      "body": "I saw the vicar by the pond at five past ten, all in black, hugging something big and round. He didn't move for an hour. Guilt, that is. Or a bad back.",
+      "timestamp": "22:05"
+    },
+    {
+      "id": "E31",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Signed statement: Trevor",
+      "pin": {"piece": "quote", "big": "IT WAS A BIN", "fact": "with a lid on"},
+      "hidden": true,
+      "body": "I went over to forgive him. It's a bin. It's a black bin with a round lid. I'd already told it some quite personal things."
+    },
+    {
+      "id": "E32",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Sealed statement: the baker",
+      "pin": {"piece": "quote", "big": "ALL 390 BISCUITS", "fact": "on the phone till 22:10"},
+      "hidden": true,
+      "body": "The vicar was on the phone to me from quarter to ten until ten past. I could hear the hall kettle. He read me every biscuit by name. Please don't tell him I put the phone down for some of it.",
+      "timestamp": "21:45"
+    },
+    {
+      "id": "E33",
+      "role": "intel",
+      "tool": "access_logs",
+      "kind": "log",
+      "title": "Route card: the cellar ramp",
+      "pin": {"piece": "slip", "big": "DOWN THE RAMP", "fact": "the only way with wheels"},
+      "hidden": true,
+      "body": "Of three ways out, only the cellar ramp fits: tag 05, a pram on the camera, and wheel tracks toward the duck pond. The front steps would have woken the whole village, and Gerald.",
+      "timestamp": "22:03"
+    },
+    {
+      "id": "E34",
+      "role": "lead",
+      "tool": "suspect_files",
+      "kind": "statement",
+      "title": "Interview: Fern Tully, about the scales",
+      "pin": {"piece": "quote", "big": "SCALES ARE RUDE", "fact": "'you don't weigh a lady'"},
+      "hidden": true,
+      "body": "I've got nothing against scales. I just think a cheese deserves its privacy. What if it's shy? Did they say which cheeses? Did they say ALL of the cheeses?"
+    },
+    {
+      "id": "E35",
+      "role": "forensic",
+      "tool": "lab_request",
+      "kind": "record",
+      "title": "Lab result: the pram blanket",
+      "pin": {"piece": "bag", "big": "YELLOW PAINT, OLD", "fact": "'Mature Cheddar', matt", "prop": "PROP_EvSample"},
+      "hidden": true,
+      "body": "Two yellows on this blanket. One is real rind, fresh tonight. The other is dried paint, about a year old, and very cheerful. This pram has carried a cheese before. Not a real one."
+    },
+    {
+      "id": "E36",
+      "role": "field",
+      "tool": "witness_statements",
+      "kind": "statement",
+      "title": "Witness follow-up: Maureen, about the blanket",
+      "pin": {"piece": "quote", "big": "TULLY ON THE LABEL", "fact": "sewn on, in blue"},
+      "hidden": true,
+      "body": "There was a name sewn on the blanket, in blue thread. 'TULLY'. I thought, what a big baby for a Tully. They're usually wiry."
+    },
+    {
+      "id": "E37",
+      "role": "forensic",
+      "tool": "lab_request",
+      "kind": "record",
+      "inconclusive": true,
+      "title": "Smudged lift: the zip",
+      "pin": {"piece": "print", "big": "INCONCLUSIVE", "fact": "half chalk, half brie"},
+      "hidden": true,
+      "body": "A cloud of chalk with something soft in the middle. The lab says brie. The lab says it knows brie."
+    },
+    {
+      "id": "E38",
+      "role": "forensic",
+      "tool": "print_compare",
+      "kind": "print",
+      "model": "PROP_EvMug",
+      "title": "Print on the cocoa mug",
+      "pin": {"piece": "print", "big": "COCOA AT THE HILL", "fact": "still warm at 22:20"},
+      "hidden": true,
+      "matches": "S1",
+      "confidence": 95,
+      "body": "A mug of cocoa from the top of the practice hill, still warm. It says 'WORLD'S CHEESIEST DAD'. Whoever drank it was up a hill all evening."
+    },
+    {
+      "id": "E39",
+      "role": "forensic",
+      "tool": "lab_request",
+      "kind": "record",
+      "model": "PROP_EvSample",
+      "title": "Lab: tyre marks",
+      "pin": {"piece": "bag", "big": "PRAM, NOT FLOAT", "fact": "thin wheels, one wobbly", "prop": "PROP_EvSample"},
+      "hidden": true,
+      "body": "The tracks are from a pram with one wobbly wheel. Not a milk float, not a wheelbarrow. The wobble leaves a little wiggle every metre, like a worm with a plan."
+    },
+    {
+      "id": "E40",
+      "role": "intel",
+      "tool": "access_logs",
+      "kind": "photo",
+      "title": "Still: the duck pond path",
+      "pin": {"piece": "photo", "big": "FERN, 22:07", "fact": "a pram and a limp", "prop": "PROP_CRTMonitor"},
+      "hidden": true,
+      "body": "A frame from the pond path at 22:07. Fern Tully is pushing a pram downhill and leaning back like somebody walking a very large dog.",
+      "timestamp": "22:07"
+    },
+    {
+      "id": "E41",
+      "role": "intel",
+      "tool": "comms_logs",
+      "kind": "log",
+      "type": "message",
+      "title": "Texts: Fern and her sister",
+      "pin": {"piece": "slip", "big": "BORROWED A PRAM", "fact": "Fern, 20:12"},
+      "hidden": true,
+      "body": "20:12 Fern: 'can i borrow the pram' 20:13 'the baby's in it' 20:13 Fern: 'after that' 20:14 'why' 20:20 Fern: 'shopping'"
+    },
+    {
+      "id": "E42",
+      "role": "field",
+      "tool": "scene_photos",
+      "kind": "record",
+      "type": "ident",
+      "title": "ID report: last year's winning wheel",
+      "pin": {"piece": "slip", "big": "PAINTED FOAM", "fact": "not cheese at all"},
+      "hidden": true,
+      "body": "Bounces, weighs less than a cat, and squeaks when you squeeze it. The wheel in the trophy case is foam, painted yellow. Whoever caught it last year knew. You'd know. You'd have it in your arms."
+    }
+  ],
+  "contradictions": [
+    {"a": "E02", "b": "E04", "kind": "lie", "note": "Fern says she was home on ice from eight; her tag went into the cellar at 21:52."},
+    {
+      "a": "E01",
+      "b": "E05",
+      "kind": "red_herring",
+      "note": "Colin says he was in bed; he was on the practice hill, chasing his own cheese. Embarrassing, not criminal."
+    },
+    {"a": "E12", "b": "E13", "kind": "linked_fact", "note": "Maureen saw a heavy pram at ten; the tracks from the ramp are four small wheels, very deep."},
+    {"a": "E02", "b": "E40", "kind": "lie", "note": "Fern can't do stairs. At 22:07 she's pushing a pram downhill at speed."}
+  ],
+  "key_links": [
+    {"a": "E02", "b": "E04", "type": "contradicts", "answers": "who"},
+    {"a": "E10", "b": "E13", "type": "linked", "answers": "how"},
+    {"a": "E06", "b": "E42", "type": "supports", "answers": "why"}
+  ],
+  "handoffs": [
+    {"from": "intel", "to": "lead", "clue": "Tag 05 only means something once Lead reads out that it's Fern's."},
+    {"from": "forensic", "to": "field", "clue": "White baby-blanket fluff on the cushion means nothing until Field has a pram."},
+    {"from": "intel", "to": "field", "clue": "The dawn weigh-in is only a motive once Field finds out what last year's cheese was made of."},
+    {"from": "forensic", "to": "intel", "clue": "The locker code is on the tag inside the cushion."},
+    {"from": "intel", "to": "field", "clue": "The insurance note names the Archive box; the complaint lands with Field."}
+  ],
+  "phone_tips": [
+    "Hello, is that the cheese people? Is it still tomorrow? I've bought special shoes.",
+    "This is the duck pond. Well, I live near it. The ducks have gone very quiet and very round."
+  ],
+  "visitor": {"role": "field", "unlocks": "E32", "at": 0.4},
+  "digs": [
+    {
+      "id": "D1",
+      "role": "lead",
+      "tool": "suspect_files",
+      "action": "interview",
+      "title": "Quick word: Colin Crumb",
+      "prompt": "Colin is holding a photo of Gerald as a curd.",
+      "options": [
+        {"label": "Did you go straight to bed?", "reply": "Yes. Well. I went to a slope. A bed is a kind of slope."},
+        {"label": "Who inherits Gerald?", "reply": "He's a cheese. I'd have shared him out equally.", "retry_s": 20},
+        {"label": "Is $6,000 a lot for a cheese?", "reply": "It's not enough. It could never be enough."}
+      ]
+    },
+    {
+      "id": "D2",
+      "role": "lead",
+      "tool": "suspect_files",
+      "action": "interview",
+      "title": "Quick word: Fern Tully",
+      "prompt": "Fern is doing stretches. For somebody with no knee, she's doing a lot.",
+      "options": [
+        {"label": "How heavy is a cheese like that?", "reply": "Heavy? Oh, very. I'd imagine. I never really noticed."},
+        {"label": "Can I see the medals?", "reply": "You can hear them. Listen. Lovely.", "retry_s": 20},
+        {"label": "What's wrong with the knee?", "reply": "It's got a bandage on it. That's how you can tell."}
+      ]
+    },
+    {
+      "id": "D3",
+      "role": "lead",
+      "tool": "suspect_files",
+      "action": "interview",
+      "title": "Quick word: Reverend Basil Pike",
+      "prompt": "He brushes crumbs off his notes. There are a lot of crumbs.",
+      "options": [
+        {"label": "What did you hear at ten?", "reply": "A squeak. Going away. I checked my shoes."},
+        {"label": "Do you like cheese?", "reply": "I like all of God's biscuits.", "retry_s": 20},
+        {"label": "How is the roof?", "reply": "It's more of an idea than a roof."}
+      ]
+    },
+    {
+      "id": "D4",
+      "role": "lead",
+      "tool": "suspect_files",
+      "action": "warrant",
+      "single": true,
+      "title": "Warrant request (the mayor signs one)",
+      "prompt": "The mayor will sign exactly one warrant tonight. The records go to Intel.",
+      "options": [
+        {"label": "Colin's cocoa tin", "reply": "Granted. It's cocoa."},
+        {"label": "Fern's garden shed", "reply": "Warrant granted. The list reaches Intel in about 30 seconds.", "unlocks": "E16", "delay_s": 30},
+        {"label": "The vicar's biscuit cupboard", "reply": "Denied. He's suffered enough."}
+      ]
+    },
+    {
+      "id": "D5",
+      "role": "forensic",
+      "tool": "print_compare",
+      "action": "lift",
+      "model": "PROP_EvPrintCard",
+      "title": "Lift the print: the cushion zip",
+      "prompt": "Dust the zip, then pick the best of three lifts.",
+      "options": [
+        {"label": "Lift 1: a soft white cloud", "reply": "It might be a print. It might be brie.", "inconclusive": "E37"},
+        {"label": "Lift 2: a duck's foot", "reply": "A duck was here. It has an alibi."},
+        {"label": "Lift 3: a chalky thumb", "reply": "Clean lift! It's in Print Compare now.", "unlocks": "E17"}
+      ]
+    },
+    {
+      "id": "D6",
+      "role": "forensic",
+      "tool": "evidence_exam",
+      "action": "hotspot",
+      "title": "Examine: the cushion",
+      "prompt": "Click the spot that matters.",
+      "options": [
+        {"label": "The button in the middle", "reply": "It's a button. It's nice.", "retry_s": 10, "pos": [0.3, 0.72]},
+        {"label": "The piping round the edge", "reply": "Something red is caught in there. Detail note added.", "unlocks": "E18", "pos": [0.62, 0.24]},
+        {"label": "The label", "reply": "'Do not tumble dry.' Good advice for anyone.", "retry_s": 10, "pos": [0.75, 0.62]}
+      ]
+    },
+    {
+      "id": "D7",
+      "role": "forensic",
+      "tool": "lab_request",
+      "action": "labtest",
+      "model": "PROP_EvSample",
+      "title": "Lab test: dust from the door",
+      "prompt": "Pick one test. The wrong test wastes the lab's time.",
+      "options": [
+        {"label": "Chalk type", "reply": "Sample sent. The lab will print the result when it's back.", "unlocks": "E19", "delay_s": 45},
+        {"label": "Cheese type", "reply": "It's a door.", "retry_s": 45},
+        {"label": "Holy water", "reply": "The lab would like you to go home.", "retry_s": 45}
+      ]
+    },
+    {
+      "id": "D8",
+      "role": "intel",
+      "tool": "access_logs",
+      "action": "crossref",
+      "title": "Cross-reference two logs",
+      "prompt": "Pick a pair of entries. If they line up, the station prints a MATCH card.",
+      "options": [
+        {"label": "Tag 02 OUT 21:15 + Colin on the hill 21:30", "reply": "They line up. He walked there with a cheese."},
+        {"label": "Tag 08 IN 22:40 + baker's call 21:45", "reply": "No match. He'd hung up by then.", "retry_s": 15},
+        {"label": "Tag 05 OUT 22:03 + pram seen 22:04", "reply": "MATCH! Printing a timeline card.", "unlocks": "E20", "print": true}
+      ]
+    },
+    {
+      "id": "D11",
+      "role": "intel",
+      "tool": "comms_logs",
+      "action": "phone",
+      "repeat": true,
+      "title": "Phone trace: numbers from the logs",
+      "prompt": "Dial a number. You can call each one.",
+      "options": [
+        {"label": "The bakery", "reply": "\"I'm not allowed to talk about biscuits any more. Doctor's orders.\""},
+        {"label": "Fern's sister", "reply": "\"She said it was for shopping. It came back smelling of cheese. So, yes?\""},
+        {"label": "The scales company", "reply": "\"Forty-kilo model, yes. We also do one for hamsters.\""}
+      ]
+    },
+    {
+      "id": "D14",
+      "role": "field",
+      "tool": "location_map",
+      "action": "travel",
+      "repeat": true,
+      "title": "Alibi travel check",
+      "prompt": "Pick a route. The map shows how long it takes on foot.",
+      "options": [
+        {"label": "Practice hill → cellar", "reply": "12 min, uphill, holding a cheese and your dignity."},
+        {"label": "Hall kitchen → cellar", "reply": "1 min. But his voice was on the phone in the kitchen."},
+        {"label": "Fern's house → cellar", "reply": "5 min up, 4 min down. Less with wheels."}
+      ]
+    },
+    {
+      "id": "D16",
+      "role": "intel",
+      "tool": "access_logs",
+      "action": "getaway",
+      "title": "Getaway route: the three ways out",
+      "prompt": "Which way did Gerald leave? Ask Field where the wheel tracks go.",
+      "needs": [{"eid": "E13", "text": "toward the duck pond"}],
+      "options": [
+        {
+          "label": "Front steps",
+          "reply": "Fourteen steps. Gerald would have woken Wales.",
+          "card": "No tag after 21:15",
+          "cam": "A cat, looking at a mat",
+          "retry_s": 15
+        },
+        {
+          "label": "Cellar ramp",
+          "reply": "Tag, camera and tracks all agree. Route card filed.",
+          "card": "Tag 05 out, 22:03",
+          "cam": "A pram with its blanket up",
+          "unlocks": "E33"
+        },
+        {
+          "label": "Kitchen hatch",
+          "reply": "It's 30 cm wide. The vicar has tried.",
+          "card": "Tag 08 in, 22:40",
+          "cam": "A hand, taking a biscuit",
+          "retry_s": 15
+        }
+      ]
+    },
+    {
+      "id": "D17",
+      "role": "lead",
+      "tool": "suspect_files",
+      "action": "interview",
+      "title": "Quick word: Fern Tully, about the scales",
+      "prompt": "Fern has stopped stretching.",
+      "options": [
+        {"label": "Are you looking forward to the weigh-in?", "reply": "Why would I look forward to that? What have you heard?", "unlocks": "E34"},
+        {"label": "Do you want a biscuit?", "reply": "There aren't any. Ask the vicar.", "retry_s": 20},
+        {"label": "Does the knee hurt?", "reply": "Only when somebody's looking.", "retry_s": 20}
+      ]
+    },
+    {
+      "id": "D18",
+      "role": "forensic",
+      "tool": "lab_request",
+      "action": "labtest",
+      "model": "PROP_EvSample",
+      "title": "Lab test: the pram blanket",
+      "prompt": "Field found a pram. The lab has the blanket. One test.",
+      "options": [
+        {"label": "Milk", "reply": "There's no milk. There's no baby.", "retry_s": 30},
+        {"label": "Yellow marks", "reply": "Two yellows. Interesting. Sample sent.", "unlocks": "E35", "delay_s": 45},
+        {"label": "Lullabies", "reply": "You can't test for that. We tried.", "retry_s": 30}
+      ]
+    },
+    {
+      "id": "D19",
+      "role": "field",
+      "tool": "witness_statements",
+      "action": "reinterview",
+      "title": "Re-interview: Maureen, about the blanket",
+      "prompt": "Maureen's dog has fallen asleep on your foot.",
+      "options": [
+        {"label": "Was the baby smiling?", "reply": "It didn't have a face, dear. I didn't like to say.", "retry_s": 20},
+        {"label": "Is your dog a witness?", "reply": "He's asleep. He's always asleep.", "retry_s": 20},
+        {"label": "Did you see a name anywhere?", "reply": "Now you mention it, there was a label...", "unlocks": "E36"}
+      ]
+    },
+    {
+      "id": "D20",
+      "role": "forensic",
+      "tool": "lab_request",
+      "action": "labtest",
+      "model": "PROP_EvPrintCard",
+      "title": "Clean it up: the cushion zip",
+      "prompt": "The lift was a mess. The lab knows three ways to rescue it.",
+      "options": [
+        {"label": "Toast it", "reply": "The lab has had lunch now, thank you.", "retry_s": 20},
+        {"label": "Blow the chalk off gently", "reply": "Off it went. A clean print is on its way.", "unlocks": "E17", "delay_s": 30},
+        {"label": "Add a cracker", "reply": "That's not science. It was nice, though.", "retry_s": 20}
+      ],
+      "after_inconclusive": "D5"
+    }
+  ],
+  "jobs": [
+    {
+      "id": "J1",
+      "kind": "exam",
+      "role": "forensic",
+      "tool": "evidence_exam",
+      "title": "Practice hill mug: \"Cheesiest Dad\"",
+      "unlocks": "E38",
+      "model": "PROP_EvMug",
+      "steps": [
+        {
+          "type": "uv",
+          "prompt": "Turn the mug. Shine the lamp. Click the print.",
+          "answer": 1,
+          "options": [
+            {"label": "Smear A", "at": [-0.086, 0.07, 0.0], "reply": "Cocoa. Lots of cocoa."},
+            {"label": "Fingerprint", "at": [-0.028, 0.085, -0.058], "reply": "Ridges! That's a fingerprint."},
+            {"label": "Smear B", "at": [-0.028, 0.045, 0.058], "reply": "Mud, from falling over."}
+          ]
+        },
+        {"type": "photo", "prompt": "Put the print in the middle, then click."},
+        {
+          "type": "compare",
+          "test": "print",
+          "prompt": "Whose print is it?",
+          "answer": 0,
+          "options": [
+            {"label": "Colin Crumb", "look": [2, -8, 0, 0], "reply": "Ridge for ridge. It's a match.", "who": "S1"},
+            {"label": "Fern Tully", "look": [1, 10, 1, 0], "reply": "Look at the middle. It turns the wrong way.", "who": "S2"},
+            {"label": "Reverend Basil Pike", "look": [0, -12, 2, 30], "reply": "Not even close. Different hand.", "who": "S3"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J2",
+      "kind": "compare",
+      "role": "forensic",
+      "tool": "lab_request",
+      "title": "Wheel marks on the ramp",
+      "unlocks": "E39",
+      "steps": [
+        {
+          "type": "compare",
+          "test": "toolmark",
+          "prompt": "What left four thin tracks?",
+          "answer": 1,
+          "options": [
+            {"label": "A milk float", "look": [12, 12, 12, 12, 12], "reply": "Too fat. And it has no wheels."},
+            {"label": "A pram, one wobbly wheel", "look": [40, 40], "reply": "There's the wobble, every metre."},
+            {"label": "A wheelbarrow", "look": [18, 46, 18], "reply": "One wheel. You're three short."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J3",
+      "kind": "finance",
+      "role": "intel",
+      "tool": "money_records",
+      "title": "Who bought something odd last April?",
+      "unlocks": "E21",
+      "steps": [
+        {
+          "type": "pick",
+          "head": "ACCOUNT",
+          "prompt": "Somebody bought a very strange thing. Follow it.",
+          "answer": 1,
+          "options": [
+            {"label": "Colin's account", "sub": "$6,000", "reply": "That's love, not foam."},
+            {"label": "Fern's account", "sub": "- $45", "reply": "An upholstery shop? Look closer."},
+            {"label": "The church roof", "sub": "$3.20", "reply": "And a button."}
+          ]
+        },
+        {
+          "type": "pick",
+          "head": "TRANSACTION",
+          "prompt": "Which entry looks odd?",
+          "answer": 1,
+          "options": [
+            {"label": "Knee bandage", "sub": "- $4", "reply": "Fair enough."},
+            {"label": "Millbrook Upholstery", "sub": "- $41", "reply": "A block of WHAT?"},
+            {"label": "Medal polish", "sub": "- $9", "reply": "She does love those medals."}
+          ]
+        },
+        {
+          "type": "pick",
+          "head": "OWNER",
+          "prompt": "Who picked it up?",
+          "answer": 1,
+          "options": [
+            {"label": "Gerald", "icon": "mugshot", "reply": "He's a cheese."},
+            {"label": "F. Tully", "icon": "mugshot", "reply": "Signed for it with a flourish."},
+            {"label": "The vicar", "icon": "mugshot", "reply": "He was counting something."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J4",
+      "kind": "cctv",
+      "role": "intel",
+      "tool": "access_logs",
+      "title": "Who is on the pond path?",
+      "unlocks": "E40",
+      "steps": [
+        {
+          "type": "pick",
+          "head": "BUILDING",
+          "prompt": "Where do we look?",
+          "answer": 0,
+          "options": [
+            {"label": "Duck pond", "icon": "map", "reply": "That's the one."},
+            {"label": "Church roof", "icon": "map", "reply": "There isn't enough of it."},
+            {"label": "Practice hill", "icon": "map", "reply": "A man in a paper hat, falling over."}
+          ]
+        },
+        {
+          "type": "pick",
+          "head": "CAMERA",
+          "prompt": "Which camera?",
+          "answer": 2,
+          "options": [
+            {"label": "Bench", "icon": "photo", "reply": "A bin. It looks sad."},
+            {"label": "Ducks", "icon": "photo", "reply": "They're not talking."},
+            {"label": "Pond path", "icon": "photo", "reply": "That's the one."}
+          ]
+        },
+        {
+          "type": "still",
+          "head": "TAPE",
+          "prompt": "Scrub the tape. Capture somebody.",
+          "window": ["21:55", "22:15"],
+          "moment": ["22:06", "22:09"],
+          "miss": "A path. A duck on it.",
+          "feed": {
+            "cam": "CAM 07",
+            "place": "Pond path",
+            "scene": "garden",
+            "tracks": [
+              {"who": "S2", "from": "22:06", "to": "22:09", "path": [[0.1, 0.5], [0.8, 0.75]]},
+              {"who": "X1", "from": "21:57", "to": "22:02", "path": [[0.9, 0.6], [0.2, 0.6]]}
+            ]
+          }
+        },
+        {
+          "type": "who",
+          "head": "NAME",
+          "prompt": "Who is it?",
+          "answer": 1,
+          "options": [
+            {"label": "Colin Crumb", "icon": "mugshot", "reply": "No. Look at the clothes."},
+            {"label": "Fern Tully", "icon": "mugshot", "reply": "That's them. Print it."},
+            {"label": "Reverend Basil Pike", "icon": "mugshot", "reply": "No. Wrong shape entirely."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J5",
+      "kind": "search",
+      "role": "intel",
+      "tool": "comms_logs",
+      "title": "Who borrowed a pram?",
+      "unlocks": "E41",
+      "steps": [
+        {
+          "type": "pick",
+          "head": "PHONE",
+          "prompt": "Whose messages?",
+          "answer": 1,
+          "options": [
+            {"label": "The vicar", "icon": "log", "reply": "One long call. All biscuits."},
+            {"label": "Fern Tully", "icon": "log", "reply": "A few to her sister tonight."},
+            {"label": "Colin Crumb", "icon": "log", "reply": "He texts the cheese. It never answers."}
+          ]
+        },
+        {
+          "type": "pick",
+          "head": "CALL",
+          "prompt": "Which one is odd?",
+          "answer": 1,
+          "options": [
+            {"label": "19:41, the committee", "icon": "log", "reply": "'What do you mean, fun.' Hm. But no."},
+            {"label": "20:12, her sister", "icon": "log", "reply": "'can i borrow the pram'"},
+            {"label": "20:40, a physio", "icon": "log", "reply": "'It's the other knee now.'"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J6",
+      "kind": "witness",
+      "role": "field",
+      "tool": "witness_statements",
+      "title": "Interview: Maureen, dog walker",
+      "unlocks": "E22",
+      "witness": "E12",
+      "steps": [
+        {
+          "type": "approach",
+          "prompt": "Maureen is holding a lead. The dog is lying down.",
+          "say": ["Oh, hello! Isn't it exciting? Poor Gerald.", "Maureen. Walk at ten, every night, rain or shine.", "I didn't touch the baby! I only LOOKED!"]
+        },
+        {
+          "type": "ask",
+          "answer": 1,
+          "options": [
+            {"label": "What breed is the dog?", "reply": "He's a rug, mostly."},
+            {
+              "label": "Who was pushing the pram?",
+              "replies": ["Nobody I'd want to accuse, dear.", "Somebody sporty. Quick on their feet.", "An athlete! In red! There, I said it!"]
+            },
+            {"label": "Do you like cheese?", "reply": "It doesn't like me."}
+          ]
+        },
+        {
+          "type": "ask",
+          "answer": 2,
+          "options": [
+            {"label": "Was it raining?", "reply": "Only on the dog."},
+            {"label": "How old was the baby?", "reply": "Mature, I'd say."},
+            {"label": "Was there any other noise?", "reply": "Squeak, squeak, clink. Squeak, squeak, clink."}
+          ]
+        },
+        {
+          "type": "ask",
+          "answer": 0,
+          "options": [
+            {"label": "What do you think was clinking?", "reply": "Like a drawer full of spoons. Or, now you say it..."},
+            {"label": "Where do you live?", "reply": "Behind the dog."},
+            {"label": "Did the baby cry?", "reply": "Not a peep. Very well aged. Behaved, I mean."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J7",
+      "kind": "witness",
+      "role": "field",
+      "tool": "witness_statements",
+      "title": "Interview: Trevor, night fisherman",
+      "unlocks": "E31",
+      "witness": "E30",
+      "steps": [
+        {
+          "type": "approach",
+          "prompt": "Trevor has caught a boot. He's pleased with it.",
+          "say": ["Evening. Quiet. The fish are cheese people.", "Trevor. Peg nine. I saw what I saw.", "Keep your voice down! You'll upset the boot!"]
+        },
+        {
+          "type": "ask",
+          "answer": 0,
+          "options": [
+            {
+              "label": "How far away were you?",
+              "replies": ["Quite far. It was a lovely calm shape.", "Across the pond. Forty metres.", "MILES away! It was DARK! All right?"]
+            },
+            {"label": "What are you fishing for?", "reply": "Compliments."},
+            {"label": "Is that your boot?", "reply": "It is now."}
+          ]
+        },
+        {
+          "type": "ask",
+          "answer": 1,
+          "options": [
+            {"label": "Do you know the vicar?", "reply": "He christened my boat. It sank."},
+            {"label": "Did he say anything?", "reply": "Not one word. I did all the talking."},
+            {"label": "Any ducks about?", "reply": "They don't like me. I don't know why."}
+          ]
+        },
+        {
+          "type": "ask",
+          "answer": 1,
+          "options": [
+            {"label": "Was he wearing his collar?", "reply": "I couldn't see. I felt judged, though."},
+            {"label": "Did he have a lid?", "reply": "A lid? Why would a vicar... oh. Oh dear."},
+            {"label": "Did you offer him a boot?", "reply": "I've only got the one."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J8",
+      "kind": "scene",
+      "role": "field",
+      "tool": "scene_photos",
+      "title": "Scene visit: ramp, cellar, pond",
+      "unlocks": "E23",
+      "steps": [
+        {
+          "type": "spot",
+          "place": "The cellar",
+          "scene": "room",
+          "prompt": "What stands out?",
+          "answer": 0,
+          "options": [
+            {"label": "An empty stand", "reply": "A dent, and a smear of rind. He was lifted.", "pos": [0.2, 0.62]},
+            {"label": "Forty jars of chutney", "reply": "Forty innocent jars.", "pos": [0.52, 0.34]},
+            {"label": "A mouse", "reply": "It's furious. It had plans.", "pos": [0.8, 0.66]}
+          ]
+        },
+        {
+          "type": "spot",
+          "place": "The hall window",
+          "scene": "hall",
+          "prompt": "What stands out?",
+          "answer": 2,
+          "options": [
+            {"label": "A biscuit tin", "reply": "Three crumbs and a sorry note.", "pos": [0.22, 0.36]},
+            {"label": "A clock", "reply": "It works. Good to know.", "pos": [0.5, 0.7]},
+            {"label": "A photo on the sill", "reply": "Somebody snapped the ramp at 22:03!", "pos": [0.78, 0.4]}
+          ]
+        },
+        {
+          "type": "spot",
+          "place": "The ramp",
+          "scene": "street",
+          "prompt": "What stands out?",
+          "answer": 2,
+          "options": [
+            {"label": "A lolly stick", "reply": "Strawberry.", "pos": [0.3, 0.72]},
+            {"label": "A bootee", "reply": "Size nought. Never worn.", "pos": [0.6, 0.2]},
+            {"label": "Four thin tracks", "reply": "Deep ones. That's no baby.", "pos": [0.82, 0.64]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "J9",
+      "kind": "identify",
+      "role": "field",
+      "tool": "scene_photos",
+      "title": "What was last year's cheese?",
+      "unlocks": "E42",
+      "steps": [
+        {
+          "type": "profile",
+          "prompt": "A spectator wrote three things down.",
+          "wanted": ["Bounces", "Light as a cat", "Squeaks if squeezed"],
+          "answer": 1,
+          "options": [
+            {"label": "A small cheddar", "facts": ["Rolls", "Heavy", "Squeaks if squeezed"], "reply": "Only fresh ones squeak, and they don't bounce."},
+            {"label": "A painted foam wheel", "facts": ["Bounces", "Light as a cat", "Squeaks if squeezed"], "reply": "Oh no. Oh, Fern."},
+            {"label": "A very round cat", "facts": ["Bounces", "Light as a cat", "Scratches"], "reply": "You'd have noticed. It would have won."}
+          ]
+        }
+      ]
+    }
+  ],
+  "chains": [
+    {
+      "id": "C1",
+      "kind": "reconstruct",
+      "from": {"role": "field", "item": "E13"},
+      "to": {"role": "intel", "dig": "D16"},
+      "ask": "The way out",
+      "result": "E33"
+    },
+    {
+      "id": "C2",
+      "kind": "motive",
+      "from": {"role": "intel", "item": "E06"},
+      "to": {"role": "lead", "dig": "D17"},
+      "ask": "One more question for a suspect",
+      "result": "E34"
+    },
+    {
+      "id": "C3",
+      "kind": "identify",
+      "from": {"role": "lead", "item": "E03"},
+      "to": {"role": "forensic", "dig": "D18"},
+      "ask": "A second sample to test",
+      "result": "E35"
+    },
+    {
+      "id": "C4",
+      "kind": "alibi",
+      "from": {"role": "forensic", "item": "E10"},
+      "to": {"role": "field", "dig": "D19"},
+      "ask": "One more witness question",
+      "result": "E36"
+    }
+  ],
+  "two_views": [
+    {
+      "id": "V1",
+      "event": "Where was Colin at ten?",
+      "a": "E01",
+      "b": "E05",
+      "true": "b",
+      "explains": "E24",
+      "note": "Colin says he was in bed; the hill camera has him falling over until 22:20. His interview admits it."
+    },
+    {
+      "id": "V2",
+      "event": "Where was Rev. Pike at 22:05?",
+      "a": "E30",
+      "b": "E07",
+      "true": "b",
+      "explains": "E31",
+      "note": "Trevor confessed to a bin; Rev. Pike was reading biscuits down the phone until 22:10."
+    }
+  ],
+  "witness_tells": [{"witness": "E30", "tell": "E31", "job": "J7", "kind": "mistaken_identity", "note": "The 'vicar' was a black bin with a round lid."}],
+  "verifies": {
+    "E30": {"role": "field", "tool": "witness_statements", "text": "Call Trevor (Witness Statements)."},
+    "E07": {"role": "intel", "tool": "comms_logs", "text": "Ring the bakery (Comms)."},
+    "E01": {"role": "intel", "tool": "access_logs", "text": "Check the hill camera (Surveillance)."},
+    "E05": {"role": "lead", "tool": "suspect_files", "text": "Ask Colin where he really was (Suspect Files)."}
+  },
+  "reliability": {
+    "untrue": [
+      {"item": "E02", "kind": "lie", "truth": "In the cellar at 21:52, on both knees", "by": "E04"},
+      {"item": "E01", "kind": "lie", "truth": "Chasing his own cheese up a hill", "by": "E05"},
+      {"item": "E30", "kind": "mistake", "truth": "The vicar was a bin", "by": "E31"}
+    ],
+    "half": ["E24", "E34"]
+  },
+  "rooms": ["interrogation", "forensics", "cctv", "archive"],
+  "interrogation": {
+    "questions": [
+      ["Where were you at ten o'clock?", "Who has a tag for the cellar?", "What do you know about the squeaking?"],
+      ["What did you think of last year's race?", "How heavy is Gerald, would you say?", "Were you pleased about the new scales?"],
+      ["Who needs the money?", "What would you do with a cheese that size?", "Did you leave the cushion?"]
+    ],
+    "suspects": {
+      "S1": {
+        "crack": "E24",
+        "crack_line": "FINE! I was on the HILL! I just wanted to CATCH one!",
+        "rounds": [
+          {
+            "sore": 0,
+            "tell": "His knees are green. He hides them at 'ten o'clock'.",
+            "lie": "In bed! With cocoa! On a hill! In a bed, on a hill!",
+            "calm": "My tag's on my belt. It smells of rind."
+          },
+          {
+            "sore": 0,
+            "tell": "He sighs so hard at 'last year's race' that his hat moves.",
+            "lie": "I only watch! I've never tried it! Nobody's ever tried it alone!",
+            "calm": "Forty kilos exactly. He was a chubby curd."
+          },
+          {
+            "sore": 1,
+            "tell": "He makes a small rolling movement with his hands.",
+            "lie": "I'd chase... cherish it. I'd cherish it.",
+            "calm": "A cushion? For my Gerald? He'd have hated that."
+          }
+        ]
+      },
+      "S2": {
+        "crack": "E15",
+        "crack_line": "Foam is KINDER! Foam WAITS for you!",
+        "rounds": [
+          {
+            "sore": 2,
+            "tell": "She clinks when you mention the squeaking.",
+            "lie": "What squeaking? It's my knee. It's a squeaky knee.",
+            "calm": "I've got a tag. We've all got tags. I like tags."
+          },
+          {
+            "sore": 2,
+            "tell": "The word 'scales' makes her sit on her medals.",
+            "lie": "I LOVE scales! Fish have them! Lovely!",
+            "calm": "It was a race. I won. That's what they're for."
+          },
+          {
+            "sore": 1,
+            "tell": "She starts rocking an invisible pram.",
+            "lie": "I'd put it back! I mean, I'd put it... on a cracker!",
+            "calm": "A cushion sounds thoughtful. Whoever did that is nice."
+          }
+        ]
+      },
+      "S3": {
+        "crack": "E25",
+        "crack_line": "Thirty! I ate THIRTY! May I be forgiven, and may I have a drink of water!",
+        "rounds": [
+          {
+            "sore": 0,
+            "tell": "A crumb falls out of his sleeve at 'ten o'clock'.",
+            "lie": "In the kitchen, not eating anything!",
+            "calm": "I've a tag, yes. I used it at twenty to eleven."
+          },
+          {
+            "sore": 1,
+            "tell": "He looks guilty when you say 'heavy'.",
+            "lie": "I've not put on any weight! It's the coat!",
+            "calm": "Last year? I blew my whistle and closed my eyes."
+          },
+          {
+            "sore": 0,
+            "tell": "He pats an empty tin whenever money comes up.",
+            "lie": "The roof fund is fine! It's mostly buttons, but it's fine!",
+            "calm": "I'd say grace. Then I'd need a very big knife."
+          }
+        ]
+      }
+    }
+  },
+  "forensics_lab": {
+    "sample": "The rind on the cushion",
+    "microscope": {
+      "prompt": "Under the lens: curly fibres with cheese pressed into them. Which reference matches?",
+      "options": ["Baby blanket wool", "Milk float rubber", "Vicar's coat"],
+      "answer": 0
+    },
+    "uv": {
+      "prompt": "Sweep the UV lamp over the cushion. Swab the stain left by the hands.",
+      "spots": [
+        {"label": "Sports chalk (glows bright white)", "pos": [0.7, 0.35]},
+        {"label": "Biscuit (glows warm brown)", "pos": [0.25, 0.65]},
+        {"label": "Duck (glows, somehow)", "pos": [0.45, 0.85]}
+      ],
+      "answer": 0
+    },
+    "reagents": {
+      "prompt": "Manual, page 33: 'Developer never goes first. Dye goes straight after buffer.'",
+      "options": ["Developer", "Buffer", "Dye"],
+      "order": [1, 2, 0]
+    },
+    "readout": "CHEESE, CHALK, WOOL",
+    "unlocks": "E26"
+  },
+  "cctv": {
+    "window": ["21:30", "22:20"],
+    "cast": {
+      "S1": {"look": "white hat, floury apron", "color": "offwhite", "hat": "paper"},
+      "S2": {"look": "red tracksuit, clinking medals", "color": "red", "hat": "hair"},
+      "S3": {"look": "black coat, silver whistle", "color": "charcoal", "hat": "glasses"},
+      "X1": {"look": "dog walker with a sleepy dog", "color": "plant", "hat": "cap"}
+    },
+    "feeds": [
+      {
+        "cam": "CAM 01",
+        "place": "Cellar ramp",
+        "scene": "hall",
+        "tracks": [
+          {"who": "S2", "from": "21:51", "to": "22:04", "path": [[0.1, 0.8], [0.5, 0.5], [0.5, 0.5]]},
+          {"who": "X1", "from": "21:31", "to": "21:40", "path": [[0.9, 0.85], [0.3, 0.85]]},
+          {"who": "X1", "from": "22:08", "to": "22:18", "path": [[0.3, 0.85], [0.9, 0.85]]}
+        ]
+      },
+      {
+        "cam": "CAM 02",
+        "place": "Practice hill",
+        "scene": "garden",
+        "tracks": [{"who": "S1", "from": "21:30", "to": "22:20", "path": [[0.2, 0.3], [0.7, 0.8], [0.2, 0.3], [0.7, 0.8]]}]
+      },
+      {
+        "cam": "CAM 03",
+        "place": "Fern's garden",
+        "scene": "garden",
+        "tracks": [
+          {"who": "S2", "from": "21:54", "to": "22:02", "path": [[0.5, 0.6], [0.5, 0.6]]},
+          {"who": "S3", "from": "22:13", "to": "22:19", "path": [[0.1, 0.8], [0.8, 0.8]]}
+        ]
+      }
+    ],
+    "marks": ["21:36", "21:58", "22:12"],
+    "answer": {"mark": 1, "who": "S2"},
+    "unlocks": "E27",
+    "locker": {"code": "274", "clue": "E10", "unlocks": "E28"}
+  },
+  "archive": {"aisle": "witness", "date": "21 May", "box": "W-34", "boxes": ["W-28", "W-34", "W-41"], "clue": "E08", "unlocks": "E29"},
+  "vary": {
+    "details": [
+      {"find": "Gerald", "pool": ["Gerald", "Norman", "Clive", "Big Susan"]},
+      {"find": "$6,000", "pool": ["$6,000", "$7,500", "$5,200"]},
+      {"find": "duck pond", "pool": ["duck pond", "goose pond", "frog pond"]}
+    ],
+    "herrings": [
+      {
+        "witness": {
+          "title": "Witness: Joan, bell-ringer",
+          "pin": {"piece": "quote", "big": "VICAR ROLLING IT", "fact": "past the church, 22:05"},
+          "body": "I was up in the bell tower at five past ten and I saw the vicar rolling a great big wheel past the church. Slowly. With his foot. I rang the bell at him.",
+          "timestamp": "22:05"
+        },
+        "tell": {
+          "title": "Signed statement: Joan",
+          "pin": {"piece": "quote", "big": "A MANHOLE COVER", "fact": "and two workmen"},
+          "body": "It was a manhole cover. And it wasn't the vicar, it was two men from the water company, one on the other's shoulders. No, I don't know why either."
+        },
+        "interview": {
+          "title": "Interview: Joan, bell-ringer",
+          "prompt": "Joan talks very loudly. It's the bells.",
+          "options": [
+            {"label": "What does the vicar look like?", "reply": "WHAT?", "retry_s": 20},
+            {"label": "Was the wheel yellow?", "reply": "NO! IT WAS IRON! IT WENT CLANG! ...OH.", "tells": true},
+            {"label": "Can you turn the bells off?", "reply": "WHAT?", "retry_s": 20}
+          ]
+        },
+        "view": {
+          "event": "Where was Rev. Pike at 22:05?",
+          "note": "Joan saw two workmen and a manhole cover; Rev. Pike was reading biscuits down the phone until 22:10."
+        },
+        "kind": "mistaken_identity",
+        "note": "The 'cheese' was a manhole cover.",
+        "verify": "Call Joan (Witness Statements). Speak up.",
+        "truth": "It was a manhole cover"
+      },
+      {
+        "witness": {
+          "title": "Witness: Little Alfie, 7",
+          "pin": {"piece": "quote", "big": "VICAR ATE IT", "fact": "by the pond, 22:05"},
+          "body": "I looked out of my window at five past ten and the vicar was by the pond eating the WHOLE cheese. In one go. Like a snake.",
+          "timestamp": "22:05"
+        },
+        "tell": {
+          "title": "Signed statement: Little Alfie",
+          "pin": {"piece": "quote", "big": "I DREAMED IT", "fact": "he was a snake, too"},
+          "body": "Mum says I was asleep. In my dream the vicar was a snake and I was the king of Mars. Can I still have a badge?"
+        },
+        "interview": {
+          "title": "Interview: Little Alfie, 7",
+          "prompt": "Alfie wants to know if this is a real interview.",
+          "options": [
+            {"label": "Was he hungry?", "reply": "He's ALWAYS hungry. He's the vicar.", "retry_s": 20},
+            {"label": "How big was the cheese?", "reply": "As big as the moon! It WAS the moon!", "retry_s": 20},
+            {"label": "What were you wearing at the time?", "reply": "A crown. I'm the king of Mars.", "tells": true}
+          ]
+        },
+        "view": {"event": "Where was Rev. Pike at 22:05?", "note": "Alfie dreamed it; Rev. Pike was reading biscuits down the phone until 22:10."},
+        "kind": "asleep_wrong_way",
+        "note": "It was a dream. The vicar was also a snake.",
+        "verify": "Call Alfie's mum (Witness Statements).",
+        "truth": "He dreamed it. He was king of Mars"
+      }
+    ]
+  }
+}

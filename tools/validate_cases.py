@@ -20,6 +20,42 @@ JOB_MIX = sorted([*JOBS, "witness"])  # one of each, and two witnesses: one who 
 LOOK_SIZE = {"print": (4, 4), "casing": (3, 3), "shoe": (3, 3), "fabric": (3, 3), "hair": (4, 4), "toolmark": (2, 6), "blood": (3, 3), "dna": (3, 8)}
 JOB_ICONS = {"record", "log", "mugshot", "map", "photo", "text", "post", "email"}
 RECORD_TYPES = {"record", "log", "map", "message", "phone", "bank"}  # what a search may print (EvidenceType)
+# P32-01: the six drawers. Same file the game reads (src/case/case_tiers.gd).
+TIERS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "case_tiers.json"), encoding="utf-8"))
+BURIED = {1: 0, 2: 0, 3: 0, 4: 1, 5: 2, 6: 3}  # key links with one end that has to be earned (exactly this many)
+MIN_UNTRUE = {1: 3, 2: 3, 3: 3, 4: 3, 5: 4, 6: 5}
+FRAME = {5: (1, 3), 6: (2, 4)}  # tier -> how many of the obvious Who / How / Why are wrong (at least), visible items behind them
+def check_tier(c, cid, hidden, unlocked_by):
+    """P32-03: what makes a case belong in its drawer. The last two hold a frame: an obvious answer that is wrong, with
+    evidence for it from the first minute and at least two earned items that take it apart."""
+    d = c.get("difficulty")
+    if d not in range(1, len(TIERS) + 1): errs.append(f"{cid}: difficulty must be 1-{len(TIERS)}"); return
+    t = TIERS[d - 1]; by = {e["id"]: e for e in c["evidence"]}; lo, hi = t["timer"]
+    if not lo <= c["timer_seconds"] <= hi: errs.append(f"{cid}: a drawer {t['letter']} timer must be {lo}-{hi} s (is {c['timer_seconds']})")
+    bur = [k for k in c["key_links"] if {k["a"], k["b"]} & hidden]
+    if len(bur) != BURIED[d]: errs.append(f"{cid}: a drawer {t['letter']} case needs {BURIED[d]} key links with a hidden end (has {len(bur)})")
+    for k in bur:
+        if {k["a"], k["b"]} <= hidden: errs.append(f"{cid}: key link {k['a']}-{k['b']} is hidden at both ends, so nothing points at it")
+        for i in {k["a"], k["b"]} & hidden:
+            if i not in unlocked_by or by[i].get("inconclusive"): errs.append(f"{cid}: key link item {i} can never be earned")
+    if len(c.get("reliability", {}).get("untrue", [])) < MIN_UNTRUE[d]: errs.append(f"{cid}: a drawer {t['letter']} case needs {MIN_UNTRUE[d]}+ untrue items")
+    keys = {k[x] for k in c["key_links"] for x in ("a", "b")}
+    for r in ROLES:
+        n = sum(1 for i in keys if i in by and by[i]["role"] == r)
+        if n > t["paper"]: errs.append(f"{cid}: {r} holds {n} key-link items but drawer {t['letter']} gives {t['paper']} sheets")
+    fr = c.get("frame")
+    if d not in FRAME:
+        if fr: errs.append(f"{cid}: only drawers E and F have a frame")
+        return
+    if not fr: errs.append(f"{cid}: a drawer {t['letter']} case needs a frame (the obvious answer that is wrong)"); return
+    wrong, need = FRAME[d]
+    for q, pool in (("who", "suspects"), ("how", "methods"), ("why", "motives")):
+        if fr.get(q) not in {x["id"] for x in c[pool]}: errs.append(f"{cid}: frame {q} must be one of the {pool}")
+    if fr.get("who") == c["solution"]["who"]: errs.append(f"{cid}: the frame must point at an innocent")
+    if sum(fr.get(q) != c["solution"][q] for q in ("who", "how", "why")) < wrong: errs.append(f"{cid}: at least {wrong} of the frame's who, how and why must be wrong")
+    its, clear = fr.get("items", []), fr.get("cleared_by", [])
+    if len(set(its)) < need or any(i not in by or i in hidden for i in its) or len({by[i]["role"] for i in its if i in by}) < 3: errs.append(f"{cid}: frame needs {need}+ items everybody starts with, from 3+ departments")
+    if len(set(clear)) < 2 or any(i not in hidden or i not in unlocked_by or by[i].get("inconclusive") for i in clear) or len({by[i]["role"] for i in clear if i in by}) < 2: errs.append(f"{cid}: frame cleared_by needs 2+ earned items from 2+ departments")
 def check_jobs(c, cid, hidden, unlocked_by):
     """P25-09: every job is short (3 choices at most, one right), belongs to its department and earns a hidden item."""
     jobs = c.get("jobs", []); by = {e["id"]: e for e in c["evidence"]}; sus = {x["id"]: x["name"] for x in c["suspects"]}
@@ -34,7 +70,7 @@ def check_jobs(c, cid, hidden, unlocked_by):
         if e is None or e["id"] not in hidden or e["role"] != role: errs.append(f"{cid}: {jid} must unlock a hidden {role} item"); continue
         unlocked_by.setdefault(e["id"], []).append(j["id"])
         for k in ("a", "b"):
-            if any(p[k] == e["id"] for p in c["key_links"]): errs.append(f"{cid}: {jid} unlocks key-link item {e['id']}")
+            if c["difficulty"] < 4 and any(p[k] == e["id"] for p in c["key_links"]): errs.append(f"{cid}: {jid} unlocks key-link item {e['id']}")
         for si, s in enumerate(j["steps"]):
             sid = f"{jid} step {si+1}"
             if s["type"] not in ("still", "ask") and not 1 <= len(s.get("prompt", "")) <= 60: errs.append(f"{cid}: {sid} prompt must be 1-60 characters")
@@ -261,7 +297,7 @@ for f, base, c, cid in dealt_cases():
     if len(hidden) < 3: errs.append(f"{cid}: needs 3+ hidden items (has {len(hidden)})")
     for p in c["key_links"]:
         for k in ("a","b"):
-            if p[k] in hidden: errs.append(f"{cid}: key link uses hidden item {p[k]} (key links must stay reachable without minigames)")
+            if p[k] in hidden and c["difficulty"] < 4: errs.append(f"{cid}: key link uses hidden item {p[k]} (key links must stay reachable without minigames)")
     unlocked_by = {}
     for g in digs:
         gid = g["id"]
@@ -544,12 +580,13 @@ for f, base, c, cid in dealt_cases():
         for k in ("a", "b"):
             if v.get(k) in ids and v[k] not in vfy: errs.append(f"{cid}: two_views {v.get('id')} side {v[k]} needs a verifies entry")
     check_reliability(c, cid, hidden, unlocked_by)
+    check_tier(c, cid, hidden, unlocked_by)
     check_nobody_knows(c, cid)
     if f is None: continue  # a dealt variant: checked, no sheet
     # write sheets
     sus = {x["id"]:x for x in c["suspects"]}; ev = {e["id"]:e for e in c["evidence"]}
     L = [f"# Case {c['number']}: {c['title']}", "",
-         f"**Category:** {c.get('category', '?').replace('_', ' ')} · **Type:** {c['type']} · **Difficulty:** {'★'*c['difficulty']}{'☆'*(3-c['difficulty'])} · **Est.:** {c['est_minutes']} min · **Timer:** {c['timer_seconds']//60}:{c['timer_seconds']%60:02d} · **Special:** {c['special_condition']} · **Unlock:** {c['unlock_reputation']} rep", "",
+         f"**Category:** {c.get('category', '?').replace('_', ' ')} · **Type:** {c['type']} · **Difficulty:** {'★'*c['difficulty']}{'☆'*(len(TIERS)-c['difficulty'])} ({TIERS[c['difficulty']-1]['letter']}, {TIERS[c['difficulty']-1]['name'].lower()}) · **Est.:** {c['est_minutes']} min · **Timer:** {c['timer_seconds']//60}:{c['timer_seconds']%60:02d} · **Special:** {c['special_condition']} · **Unlock:** {c['unlock_reputation']} rep", "",
          "## Briefing (everyone sees this)", "", c["briefing"]["summary"], "",
          f"- **Victim:** {c['briefing']['victim']}", f"- **Location:** {c['briefing']['location']}", f"- **Time window:** {c['briefing']['time_window']}", "",
          "### Suspects (free pre-printed mugshots)", "", "| | Name | Occupation | ID | Look |", "|---|---|---|---|---|"]
@@ -657,6 +694,12 @@ for f, base, c, cid in dealt_cases():
     L += ["", "**Not true** (P27-03: what belongs in the NOT TRUE corner of the board, 5 points each up to 10)", ""]
     L += [f"- {u['item']} ({ev[u['item']]['title']}, {ROLES[ev[u['item']]['role']]}), {u['kind']}: {u['truth']}. Shown by {u['by']} ({ev[u['by']]['title']})" for u in rel["untrue"]]
     if rel["half"]: L.append("- Half true, so no points either way: " + "; ".join(f"{i} ({ev[i]['title']})" for i in rel["half"]))
+    fr = c.get("frame")
+    if fr:
+        lab_of = lambda pool, i: next(x.get("name") or x["label"] for x in c[pool] if x["id"] == i)
+        L += ["", "**The frame** (P32-03: the answer everything points at on the first minute, and it is wrong)", "",
+              f"- {lab_of('suspects', fr['who'])} · {lab_of('methods', fr['how'])} · {lab_of('motives', fr['why'])}. Built from " + ", ".join(f"{i} ({ev[i]['title']})" for i in fr["items"]),
+              "- Taken apart by " + ", ".join(f"{i} ({ev[i]['title']}, {ROLES[ev[i]['role']]})" for i in fr["cleared_by"]) + f". {fr['note']}"]
     L += ["", "**Key links (score bonus)**", ""] + [f"- **{p.get('answers', '?').upper()}:** {p['a']} ({ev[p['a']]['title']}, {ROLES[ev[p['a']]['role']]}) —{p['type']}→ {p['b']} ({ev[p['b']]['title']}, {ROLES[ev[p['b']]['role']]})" for p in c["key_links"]]
     L += ["", "**Designed handoffs (information that only makes sense when two roles talk)**", ""] + [f"- {ROLES[h['from']]} → {ROLES[h['to']]}: {h['clue']}" for h in c["handoffs"]]
     v = base.get("vary", {})

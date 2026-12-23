@@ -106,6 +106,94 @@ static func paint(on: CanvasItem, r: Rect2, number: String) -> void:
 			_oval(100, 168, 22, 6, DARK)
 			_oval(100, 74, 11, 14, Color(0.50, 0.52, 0.60))
 			_block(94, 84, 12, 14, DARK, 3)
+		"011":
+			_back(r, Color(0.66, 0.85, 0.95), Color(0.80, 0.90, 0.70))
+			_poly([[0, 96], [200, 168], [200, 200], [0, 200]], Color(0.46, 0.68, 0.32))  # the hill, and the cheese on its way
+			_oval(112, 92, 42, 42, Color(0.93, 0.68, 0.20))
+			_oval(106, 88, 34, 35, Color(0.99, 0.84, 0.42))
+			for h: Vector3 in [Vector3(94, 74, 7), Vector3(118, 86, 9), Vector3(98, 104, 6), Vector3(120, 108, 4)]:
+				_oval(h.x, h.y, h.z, h.z, Color(0.86, 0.62, 0.20))
+			for i: int in 3:
+				_block(20 + i * 6, 58 + i * 16, 34, 5, Color(1, 1, 1, 0.85), 2)
+		"012":
+			_back(r, Color(0.96, 0.66, 0.70), Color(0.62, 0.26, 0.40))
+			for b: Array in [[62.0, 82.0, Look.GOLD, "1"], [134.0, 70.0, Color(0.36, 0.66, 0.86), "1"], [104.0, 136.0, Color(0.52, 0.76, 0.46), ""]]:
+				_oval(b[0], b[1], 34, 34, b[2])
+				_oval(b[0], b[1], 21, 21, Color(0.99, 0.97, 0.93))
+				if b[3] == "1":
+					_block(b[0] - 3, b[1] - 12, 6, 24, DARK, 2)
+			_poly([[104, 124], [112, 140], [96, 140]], Color(0.40, 0.66, 0.90))  # the third ball has sprung a leak
+			_oval(104, 141, 8, 7, Color(0.40, 0.66, 0.90))
+		"013":
+			_back(r, Color(0.70, 0.86, 0.94), Color(0.40, 0.62, 0.34))
+			_oval(100, 178, 84, 16, Color(0.34, 0.56, 0.30))
+			_poly([[62, 172], [138, 172], [126, 118], [74, 118]], Color(0.32, 0.33, 0.38))
+			_oval(100, 118, 27, 9, DARK)  # a badger suit with nobody in the neck
+			_oval(142, 74, 32, 28, Color(0.97, 0.96, 0.93))
+			for x: float in [128.0, 156.0]:
+				_oval(x, 72, 8, 22, DARK)
+				_oval(x, 74, 3, 3, Color.WHITE)
+			_oval(142, 98, 7, 5, DARK)
+		"014":
+			_back(r, Color(0.98, 0.84, 0.86), Color(0.86, 0.60, 0.64))
+			_poly([[92, 146], [108, 146], [114, 178], [86, 178]], Color(0.86, 0.92, 0.96))
+			_oval(100, 178, 44, 9, Color(0.86, 0.92, 0.96))
+			_poly([[34, 70], [166, 70], [142, 140], [58, 140]], Color(0.72, 0.16, 0.26))
+			_poly([[34, 70], [166, 70], [159, 92], [41, 92]], Color(0.99, 0.95, 0.88))
+			_poly([[41, 92], [159, 92], [151, 114], [49, 114]], Color(0.98, 0.80, 0.34))
+			_oval(100, 68, 66, 16, Color(1.0, 0.98, 0.94))
+			_oval(100, 58, 26, 11, Color(0.94, 0.90, 0.84))  # and the dent somebody left in it
+			_oval(148, 54, 8, 8, Look.RED)
+		"015":
+			_back(r, Color(0.98, 0.80, 0.56), Color(0.56, 0.50, 0.54))
+			_block(24, 56, 152, 106, Look.RED, 12)
+			for y: float in [66.0, 108.0]:
+				for i: int in 4:
+					_block(34 + i * 35, y, 28, 24, Color(0.74, 0.88, 0.94), 4)
+			_block(24, 97, 152, 6, Color(0.99, 0.94, 0.82), 1)
+			_block(74, 36, 52, 24, DARK, 4)
+			_block(86, 42, 5, 12, Look.GOLD, 1)
+			_block(98, 42, 14, 4, Look.GOLD, 1)
+			_block(98, 50, 14, 4, Look.GOLD, 1)
+			for x: float in [58.0, 142.0]:
+				_oval(x, 162, 17, 17, DARK)
+				_oval(x, 162, 7, 7, Color(0.78, 0.78, 0.82))
+		"016":
+			_back(r, Color(0.30, 0.34, 0.52), Color(0.14, 0.15, 0.28))
+			_block(0, 156, 200, 7, Color(0.72, 0.72, 0.78), 2)
+			for i: int in 8:
+				_block(6 + i * 25, 163, 14, 8, Color(0.46, 0.30, 0.20), 2)
+			_block(40, 92, 88, 40, Color(0.24, 0.50, 0.36), 14)
+			_block(116, 66, 46, 68, Color(0.20, 0.42, 0.30), 6)
+			_block(126, 76, 26, 24, Color(1.0, 0.88, 0.50), 3)
+			_block(54, 64, 17, 32, DARK, 3)
+			_block(48, 58, 29, 10, Look.GOLD, 3)
+			for x: float in [58.0, 94.0, 140.0]:
+				_oval(x, 142, 16, 16, Look.RED)
+				_oval(x, 142, 6, 6, Look.GOLD)
+			for p: Vector3 in [Vector3(66, 42, 9), Vector3(82, 28, 13), Vector3(106, 18, 16)]:
+				_oval(p.x, p.y, p.z, p.z * 0.8, Color(0.90, 0.90, 0.95, 0.85))
+		"017":
+			_back(r, Color(0.80, 0.78, 0.74), Color(0.46, 0.44, 0.48))
+			_block(36, 26, 128, 152, Color(0.97, 0.95, 0.90), 4)
+			_block(48, 38, 104, 20, DARK, 2)  # the front page, and nobody's picture on it
+			_block(48, 68, 56, 62, Color(0.74, 0.74, 0.76), 2)
+			_oval(76, 90, 14, 15, Color(0.97, 0.95, 0.90))
+			_poly([[54, 130], [98, 130], [92, 108], [60, 108]], Color(0.97, 0.95, 0.90))
+			for i: int in 5:
+				_block(112, 70 + i * 12, 40, 5, Color(0.58, 0.58, 0.62), 1)
+			for i: int in 3:
+				_block(48, 140 + i * 11, 104, 5, Color(0.58, 0.58, 0.62), 1)
+		"018":
+			_back(r, Color(0.52, 0.44, 0.62), Color(0.26, 0.20, 0.36))
+			_block(44, 24, 112, 154, Color(0.60, 0.38, 0.24), 6)
+			_block(54, 34, 44, 134, Color(0.72, 0.48, 0.30), 4)
+			_block(102, 34, 44, 134, DARK, 4)  # one door open, and it's dark in there
+			_oval(116, 84, 7, 9, Color.WHITE)
+			_oval(133, 84, 7, 9, Color.WHITE)
+			_oval(118, 86, 3, 4, DARK)
+			_oval(135, 86, 3, 4, DARK)
+			_oval(91, 102, 4, 4, Look.GOLD)
 		_:
 			_back(r, Color(0.86, 0.80, 0.70), Color(0.56, 0.48, 0.42))
 			_oval(88, 86, 42, 42, DARK)

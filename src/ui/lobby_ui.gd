@@ -198,6 +198,7 @@ func open_folder(s: Dictionary) -> void:
 	facts.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	facts.custom_minimum_size.x = 400
 	PaperKit.write(CaseLibrary.stars(int(s["difficulty"])), 44, facts, false, Look.ORANGE)
+	PaperKit.field("Drawer", "%s, %s" % [CaseTiers.of(int(s["difficulty"]))["letter"], str(CaseTiers.of(int(s["difficulty"]))["name"]).to_lower()], facts, 27)
 	PaperKit.field("Type", str(s["type"]), facts, 27)
 	PaperKit.field("Takes about", "%d minutes" % int(s["est_minutes"]), facts, 27)
 	if str(s["special"]) != "" and str(s["special"]) != "none" and str(s.get("condition", "")) == "":
@@ -207,7 +208,13 @@ func open_folder(s: Dictionary) -> void:
 	var cat: Dictionary = CaseLibrary.CATEGORIES.get(str(s.get("category", "")), {})  # P20-01
 	if not cat.is_empty():
 		PaperKit.stamp(sheet, Vector2(566, 346), str(cat["name"]), 4, Palette.COLORS[cat["color"]])
-	_condition_sticker(sheet, str(s.get("condition", "")), Vector2(40, 412))
+	var rules := CaseTiers.line(int(s["difficulty"]))
+	if rules == "":
+		_condition_sticker(sheet, str(s.get("condition", "")), Vector2(40, 412))
+	else:  # P32-02: the drawer's own rules. A special condition is explained in the briefing.
+		var extra: Dictionary = CaseLibrary.CONDITIONS.get(str(s.get("condition", "")), {})
+		var head := str(CaseTiers.of(int(s["difficulty"]))["name"])
+		_sticker(sheet, head if extra.is_empty() else "%s, plus: %s" % [head, extra["name"]], rules, Vector2(40, 412))
 	if not open_to_us:
 		PaperKit.stamp(sheet, Vector2(330, 340), "LOCKED", -7)
 		PaperKit.write("Needs %d reputation." % int(s["unlock"]), 23, facts, false, PaperKit.STAMP_RED)
@@ -230,12 +237,15 @@ func open_folder(s: Dictionary) -> void:
 ## P20-06: the red sticker for a case played under a special condition.
 func _condition_sticker(sheet: Control, id: String, at: Vector2) -> void:
 	var c: Dictionary = CaseLibrary.CONDITIONS.get(id, {})
-	if c.is_empty():
-		return
+	if not c.is_empty():
+		_sticker(sheet, str(c["name"]), str(c["line"]), at)
+
+
+func _sticker(sheet: Control, head: String, line: String, at: Vector2) -> void:
 	var red: Color = Palette.COLORS["red"]
 	var wide := CaseFile.WIDTH
 	PaperKit.make(PaperKit.Bit.SHEET, sheet, at, Vector2(wide, 92), -0.4, red)
-	for bit: Array in [[str(c["name"]).to_upper(), 33, 6, 40], [str(c["line"]), 24, 47, 38]]:
+	for bit: Array in [[head.to_upper(), 33, 6, 40], [line, 24, 47, 38]]:
 		var l := PaperKit.paragraph(bit[0], bit[1], sheet, Rect2(at + Vector2(16, bit[2]), Vector2(wide - 32, bit[3])), false, 16)
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		l.add_theme_color_override("font_color", Color.WHITE)

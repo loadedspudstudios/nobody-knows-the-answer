@@ -56,7 +56,7 @@ Phase 6 (2026-12-19): 25 prop scripts in `art/scripts/props/`, built headless wi
 |---|---|---|---|---|---|
 | A01 | Office shell: carpet, walls, ceiling tiles, panel lights, baseboards, window bands with blinds | Flat greybox boxes | Purple-grey carpet tiles, cream walls, recessed ceiling panels, blinds on the windows | 1 | Partial (P6): carpet, cream walls, baseboards, ceiling panel lights; windows with blinds still needed |
 | A02 | Agency logo wall | None | Gold shield crest plus "NOBODY AGENCY" lettering on a dark accent wall behind the island | 1 | Built (P6) |
-| A03 | Central island + "OPEN CASES" sign | Wood box | Dark wood counter with a lighter top, folder stacks, angled sign with arrow | 1 | Built (P6); rebuilt with three drawer bays and PROP_CaseDrawer (P18-13) |
+| A03 | Central island + "OPEN CASES" sign | Wood box | Dark wood counter with a lighter top, folder stacks, angled sign with arrow | 1 | Built (P6); rebuilt with three drawer bays and PROP_CaseDrawer (P18-13), then with two half-height drawers per bay (P32-02) |
 | A04 | Case folder | PROP_CaseFolder.glb | Manila folder with a coloured tab, paper peeking out, stamp area | 1 | Built (palette refresh) (P6) |
 | A05 | Role desks ×4 | Coloured boxes | Wood desks with drawers, a monitor and keyboard, a desk lamp, a role colour accent strip | 1 | Built (P6) |
 | A06 | Office chair | Box chair | Rolling chair with a star base and a rounded back | 1 | Built (P6) |
@@ -139,3 +139,4 @@ Phase 6 (2026-12-19): 25 prop scripts in `art/scripts/props/`, built headless wi
 | B36 | Female character body with every existing piece of clothing recut for it, 16 new pieces of clothing and jewellery, 7 hairstyles | P31-01 to P31-03 | Scripted and built: `CHAR_Female.glb`, `COS_*` from `art/scripts/characters/CHAR_Extras.py` | Built |
 | B37 | Ridiculous hats: cat, safety cone, jack-o'-lantern, santa hat, disco ball, rubber duck, toilet plunger, potted cactus, birthday cake, police siren, shark, flying saucer | P31-04 | Scripted and built: `COS_Hat_*` from `art/scripts/characters/CHAR_Hats.py`, light shafts in `assets/shaders/beam.gdshader` | Built |
 | B38 | Comic intro: three entrance clips, speed-line and pop-dot backdrops, flying paper | P31-07 | Clips in `CHAR_Anims.py`, backdrops in `assets/ui/` | Built |
+| B39 | Evidence models for cases 011 to 018 (Phase 32): cheese wheel under a baby blanket in a pram, very short mustard scarf, empty badger suit, trifle with a face-shaped dent, frozen baguette, driver's cap, model train engine with coal wagons, upside-down crisp tube, gate sign, ticking biscuit tin | Phase 32 | The exams reuse PROP_EvMug, PROP_EvPrintCard, PROP_EvSample and PROP_EvidenceBag for now | Needed |
