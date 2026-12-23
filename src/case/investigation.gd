@@ -207,6 +207,18 @@ func my_tasks() -> Array:
 		return {"title": t["title"], "role": t["role"], "done": done})
 
 
+## P33-21, host: how many of these roles' tasks are done, and how many they were dealt, for the playtest log.
+func host_tasks(held: Array) -> Array:
+	var work := Casework.of(self)
+	var mine := _tasks_for(held)
+	var finished := mine.filter(func(t: Dictionary) -> bool:
+		var id: String = t["parts"][0]
+		if not _dig_host.has(id):
+			return work.host_state(id).get("done", false)
+		return _dig_host[id]["solved"] or (_dig_host[id]["done"] and (t["parts"] as Array).size() == 1))  # a smudge isn't it yet
+	return [finished.size(), mine.size()]
+
+
 func board_node() -> InvestigationBoard:
 	return _office().get_node_or_null("InvestigationBoard") as InvestigationBoard
 

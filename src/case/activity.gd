@@ -98,6 +98,7 @@ func host_end(solved: bool) -> Dictionary:
 	var total_s := maxf(0.001, (now - _start_ms) / 1000.0)
 	var players: Array = []
 	var by_role: Dictionary = {}
+	var inv := get_parent().get_node("Investigation") as Investigation
 	for peer: int in _p:
 		var st: Dictionary = _p[peer]
 		_close_gap(st, now)
@@ -105,13 +106,13 @@ func host_end(solved: bool) -> Dictionary:
 		players.append({
 			"name": st["name"], "roles": st["roles"], "busy_pct": snappedf(busy * 100.0, 0.1),
 			"longest_gap_s": snappedf(float(st["longest_s"]) / scale(), 0.1), "idle_stretches": (st["gaps"] as Array).size(),
-			"actions": st["actions"],
+			"actions": st["actions"], "tasks": inv.host_tasks(st["roles"]),  # P33-21: [done, dealt]
 		})
 		for r: String in ([] if st.get("left", false) else st["roles"]):
 			by_role[r] = snappedf(busy * 100.0, 0.1)
 	last_report = {
 		"case": _case_id, "party_size": _party, "solved": solved, "seconds": snappedf(total_s / scale(), 0.1),
-		"busy_pct_by_role": by_role, "players": players, "scale": scale(),
+		"busy_pct_by_role": by_role, "players": players, "scale": scale(), "strikes": MiniGames.of(self).strikes,
 		"time": Time.get_datetime_string_from_system(true),
 	}
 	last_report["exit_test"] = exit_test(last_report)
@@ -131,8 +132,8 @@ static func exit_test(r: Dictionary) -> bool:
 static func summary(r: Dictionary) -> String:
 	var parts: Array = []
 	for pl: Dictionary in r.get("players", []):
-		parts.append("%s (%s) busy %.0f%%, longest gap %.0fs, %d actions" % [
-			pl["name"], "+".join(pl["roles"]), float(pl["busy_pct"]), float(pl["longest_gap_s"]), _sum(pl["actions"])])
+		parts.append("%s (%s) busy %.0f%%, longest gap %.0fs, %d actions, %d of %d tasks" % [
+			pl["name"], "+".join(pl["roles"]), float(pl["busy_pct"]), float(pl["longest_gap_s"]), _sum(pl["actions"]), int(pl["tasks"][0]), int(pl["tasks"][1])])
 	return "%s, %d players: %s. Exit test %s" % [r.get("case", "?"), int(r.get("party_size", 0)), "; ".join(parts), "PASS" if r.get("exit_test", false) else "not met"]
 
 

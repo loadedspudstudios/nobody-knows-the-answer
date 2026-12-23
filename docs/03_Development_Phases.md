@@ -907,6 +907,8 @@ _P33-19:_ every clue says which question it speaks to: `slot` in the case file, 
 
 _P33-20:_ `tools/validate_cases.py` deals each case with 50 seeds for 2, 3 and 4 players. It fails if a clue gets lost, a set has the wrong size, somebody has nothing to ask the Lead about, a chain between teammates can't open, or there aren't enough clues and paper to fill every place. `tools/new_case.py` writes a first guess for `slot`; check it by hand.
 
+_P33-21:_ the playtest log now holds how many of their tasks each player finished, and the strikes. `tools/busy_report.py` prints both per drawer and team size: that is the table to tune `tasks` and `mini` with after P33-22. `tools/case_odds.py` plays the dealt sets, with teammates queueing for the one Lead (`--players 2` to `4`). Its guesses about people were fitted to the targets again, so it only shows which case or team size sticks out. With 4 players it says 75, 67, 57, 40, 20 and 4 percent for drawers A to F; 2 and 3 players land within 6 points of that.
+
 | ID | Task | Owner | Size |
 |---|---|---|---|
 | P33-08 ✅ | Forensics, upgraded: Match the pattern (F2), UV lamp search (F3), Mix the chemicals (F4) | C | L |
@@ -927,7 +929,7 @@ _P33-20:_ `tools/validate_cases.py` deals each case with 50 seeds for 2, 3 and 4
 | P33-18 ✅ | Dealer: task counts and levels per drawer in `data/case_tiers.json`, a random set per player from the case seed, clues the team must have always dealt, the rest handed over at the start | C | L |
 | P33-19 ✅ | WHO, HOW and WHY labels on every object on the board, with matching slots: 1 each in A and B, 2 in C and D, 3 in E and F. False clues are labelled too; the board never says a slot is right | C | M |
 | P33-20 ✅ | Convert all 18 cases to the new format; validator: every deal can be solved at 2, 3 and 4 players, and fills every slot | C | L |
-| P33-21 | Refit `tools/case_odds.py` and `tools/busy_report.py` to the new tasks; full smoke test with 4 clients | C | M |
+| P33-21 ✅ | Refit `tools/case_odds.py` and `tools/busy_report.py` to the new tasks; full smoke test with 4 clients | C | M |
 | P33-22 | Playtest one case from every drawer, then tune the counts and levels | J | M |
 
 ## Phase 22: Final polish (after the external playtest)
