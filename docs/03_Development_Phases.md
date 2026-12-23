@@ -905,6 +905,8 @@ _P33-19:_ every clue says which question it speaks to: `slot` in the case file, 
 - Drawer F prints 3 sheets each instead of 2: nine places and NOT TRUE can't be filled with eight sheets.
 - Pictures: `-- --host --screenshot=/tmp/x --p33_board --deal`.
 
+_P33-20:_ `tools/validate_cases.py` deals each case with 50 seeds for 2, 3 and 4 players. It fails if a clue gets lost, a set has the wrong size, somebody has nothing to ask the Lead about, a chain between teammates can't open, or there aren't enough clues and paper to fill every place. `tools/new_case.py` writes a first guess for `slot`; check it by hand.
+
 | ID | Task | Owner | Size |
 |---|---|---|---|
 | P33-08 ✅ | Forensics, upgraded: Match the pattern (F2), UV lamp search (F3), Mix the chemicals (F4) | C | L |
@@ -924,7 +926,7 @@ _P33-19:_ every clue says which question it speaks to: `slot` in the case file, 
 |---|---|---|---|
 | P33-18 ✅ | Dealer: task counts and levels per drawer in `data/case_tiers.json`, a random set per player from the case seed, clues the team must have always dealt, the rest handed over at the start | C | L |
 | P33-19 ✅ | WHO, HOW and WHY labels on every object on the board, with matching slots: 1 each in A and B, 2 in C and D, 3 in E and F. False clues are labelled too; the board never says a slot is right | C | M |
-| P33-20 | Convert all 18 cases to the new format; validator: every deal can be solved at 2, 3 and 4 players, and fills every slot | C | L |
+| P33-20 ✅ | Convert all 18 cases to the new format; validator: every deal can be solved at 2, 3 and 4 players, and fills every slot | C | L |
 | P33-21 | Refit `tools/case_odds.py` and `tools/busy_report.py` to the new tasks; full smoke test with 4 clients | C | M |
 | P33-22 | Playtest one case from every drawer, then tune the counts and levels | J | M |
 
