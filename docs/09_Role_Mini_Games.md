@@ -50,6 +50,8 @@ Whoever covers several roles still gets one set of tasks, mixed from those roles
 
 Every object that goes on the corkboard carries a big WHO, HOW or WHY label and hangs in a matching slot, so everybody sees at a glance what is still missing. Harder cases have more slots (table above). False clues get labels too: a full slot is not proof, and the board never says so. With a small team, the clues handed over at the start fill some of the slots.
 
+A clue only hangs under its own word. In drawers E and F the nine slots push NOT TRUE into the corner where MOTIVE was.
+
 ## The mini games
 
 "From" says what it starts from: **in the game**, **rework** (a simple version exists) or **new**. All of them need a manual page and three levels.

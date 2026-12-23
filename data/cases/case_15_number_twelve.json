@@ -61,6 +61,7 @@
   "evidence": [
     {
       "id": "E01",
+      "slot": "who",
       "role": "lead",
       "tool": "suspect_files",
       "kind": "statement",
@@ -71,6 +72,7 @@
     },
     {
       "id": "E02",
+      "slot": "who",
       "role": "lead",
       "tool": "suspect_files",
       "kind": "statement",
@@ -81,6 +83,7 @@
     },
     {
       "id": "E03",
+      "slot": "who",
       "role": "lead",
       "tool": "suspect_files",
       "kind": "statement",
@@ -91,6 +94,7 @@
     },
     {
       "id": "E04",
+      "slot": "who",
       "role": "intel",
       "tool": "access_logs",
       "kind": "log",
@@ -102,6 +106,7 @@
     },
     {
       "id": "E05",
+      "slot": "who",
       "role": "intel",
       "tool": "access_logs",
       "kind": "log",
@@ -112,6 +117,7 @@
     },
     {
       "id": "E06",
+      "slot": "why",
       "role": "intel",
       "tool": "comms_logs",
       "kind": "email",
@@ -121,6 +127,7 @@
     },
     {
       "id": "E07",
+      "slot": "who",
       "role": "intel",
       "tool": "comms_logs",
       "kind": "log",
@@ -131,6 +138,7 @@
     },
     {
       "id": "E08",
+      "slot": "why",
       "role": "intel",
       "tool": "money_records",
       "kind": "record",
@@ -141,6 +149,7 @@
     },
     {
       "id": "E09",
+      "slot": "who",
       "role": "forensic",
       "tool": "print_compare",
       "kind": "print",
@@ -153,6 +162,7 @@
     },
     {
       "id": "E10",
+      "slot": "how",
       "role": "forensic",
       "tool": "evidence_exam",
       "kind": "photo",
@@ -163,6 +173,7 @@
     },
     {
       "id": "E11",
+      "slot": "how",
       "role": "forensic",
       "tool": "lab_request",
       "kind": "lab",
@@ -174,6 +185,7 @@
     },
     {
       "id": "E12",
+      "slot": "how",
       "role": "field",
       "tool": "witness_statements",
       "kind": "statement",
@@ -185,6 +197,7 @@
     },
     {
       "id": "E13",
+      "slot": "how",
       "role": "field",
       "tool": "scene_photos",
       "kind": "photo",
@@ -196,6 +209,7 @@
     },
     {
       "id": "E14",
+      "slot": "why",
       "role": "field",
       "tool": "location_map",
       "kind": "map",
@@ -206,6 +220,7 @@
     },
     {
       "id": "E15",
+      "slot": "why",
       "role": "field",
       "tool": "witness_statements",
       "kind": "statement",
@@ -216,6 +231,7 @@
     },
     {
       "id": "E16",
+      "slot": "why",
       "role": "intel",
       "tool": "money_records",
       "kind": "record",
@@ -226,6 +242,7 @@
     },
     {
       "id": "E17",
+      "slot": "who",
       "role": "forensic",
       "tool": "print_compare",
       "kind": "print",
@@ -238,6 +255,7 @@
     },
     {
       "id": "E18",
+      "slot": "who",
       "role": "forensic",
       "tool": "evidence_exam",
       "kind": "photo",
@@ -248,6 +266,7 @@
     },
     {
       "id": "E19",
+      "slot": "who",
       "role": "forensic",
       "tool": "lab_request",
       "kind": "record",
@@ -259,6 +278,7 @@
     },
     {
       "id": "E20",
+      "slot": "who",
       "role": "intel",
       "tool": "access_logs",
       "kind": "match",
@@ -270,6 +290,7 @@
     },
     {
       "id": "E21",
+      "slot": "why",
       "role": "intel",
       "tool": "money_records",
       "kind": "record",
@@ -280,6 +301,7 @@
     },
     {
       "id": "E22",
+      "slot": "how",
       "role": "field",
       "tool": "witness_statements",
       "kind": "statement",
@@ -290,6 +312,7 @@
     },
     {
       "id": "E23",
+      "slot": "how",
       "role": "field",
       "tool": "scene_photos",
       "kind": "photo",
@@ -301,6 +324,7 @@
     },
     {
       "id": "E24",
+      "slot": "who",
       "role": "field",
       "tool": "witness_statements",
       "kind": "statement",
@@ -311,6 +335,7 @@
     },
     {
       "id": "E25",
+      "slot": "who",
       "role": "field",
       "tool": "witness_statements",
       "kind": "statement",
@@ -321,6 +346,7 @@
     },
     {
       "id": "E26",
+      "slot": "who",
       "role": "forensic",
       "tool": "lab_request",
       "kind": "record",
@@ -332,6 +358,7 @@
     },
     {
       "id": "E27",
+      "slot": "who",
       "role": "intel",
       "tool": "access_logs",
       "kind": "record",
@@ -343,6 +370,7 @@
     },
     {
       "id": "E28",
+      "slot": "how",
       "role": "intel",
       "tool": "money_records",
       "kind": "record",
@@ -353,6 +381,7 @@
     },
     {
       "id": "E29",
+      "slot": "why",
       "role": "field",
       "tool": "witness_statements",
       "kind": "statement",
@@ -363,6 +392,7 @@
     },
     {
       "id": "E30",
+      "slot": "who",
       "role": "field",
       "tool": "witness_statements",
       "kind": "statement",
@@ -373,6 +403,7 @@
     },
     {
       "id": "E31",
+      "slot": "who",
       "role": "field",
       "tool": "witness_statements",
       "kind": "statement",
@@ -383,6 +414,7 @@
     },
     {
       "id": "E32",
+      "slot": "who",
       "role": "field",
       "tool": "witness_statements",
       "kind": "statement",
@@ -393,6 +425,7 @@
     },
     {
       "id": "E33",
+      "slot": "how",
       "role": "intel",
       "tool": "access_logs",
       "kind": "log",
@@ -404,6 +437,7 @@
     },
     {
       "id": "E34",
+      "slot": "why",
       "role": "lead",
       "tool": "suspect_files",
       "kind": "statement",
@@ -414,6 +448,7 @@
     },
     {
       "id": "E35",
+      "slot": "who",
       "role": "forensic",
       "tool": "lab_request",
       "kind": "record",
@@ -424,6 +459,7 @@
     },
     {
       "id": "E36",
+      "slot": "how",
       "role": "field",
       "tool": "witness_statements",
       "kind": "statement",
@@ -434,6 +470,7 @@
     },
     {
       "id": "E37",
+      "slot": "who",
       "role": "forensic",
       "tool": "lab_request",
       "kind": "record",
@@ -445,6 +482,7 @@
     },
     {
       "id": "E38",
+      "slot": "who",
       "role": "forensic",
       "tool": "print_compare",
       "kind": "print",
@@ -458,6 +496,7 @@
     },
     {
       "id": "E39",
+      "slot": "how",
       "role": "forensic",
       "tool": "lab_request",
       "kind": "record",
@@ -469,6 +508,7 @@
     },
     {
       "id": "E40",
+      "slot": "who",
       "role": "intel",
       "tool": "access_logs",
       "kind": "photo",
@@ -480,6 +520,7 @@
     },
     {
       "id": "E41",
+      "slot": "why",
       "role": "intel",
       "tool": "comms_logs",
       "kind": "log",
@@ -491,6 +532,7 @@
     },
     {
       "id": "E42",
+      "slot": "who",
       "role": "field",
       "tool": "scene_photos",
       "kind": "record",

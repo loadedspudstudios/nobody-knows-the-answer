@@ -10,6 +10,7 @@ extends StaticBody3D
 ## Board space: x across (-W/2..W/2), y up (-H/2..H/2), measured on the cork's front face.
 
 signal changed
+signal slots_changed
 signal cursor_moved(peer: int)
 signal snapshot_ready(texture: Texture2D)
 
@@ -43,6 +44,10 @@ const SECTIONS: Dictionary = {
 }
 ## P27-02: what the team doesn't believe hangs here, up to three things (Rule of Three), and goes grey.
 const DOUBT: Rect2 = Rect2(-2.75, SLOT_Y - SLOT_SIZE.y / 2, SLOT_SIZE.x, SLOT_SIZE.y)
+## P33-19: how many things go into each of WHO, HOW and WHY. Harder drawers have more (`slots` in data/case_tiers.json).
+## Three of each need the room of the MOTIVE corner too: the WHY slots do its job.
+const SLOT_WIDE: Array[float] = [1.06, 1.10, 1.45]
+const SLOT_LEFT: Array[float] = [-1.64, -1.69, -2.77]
 const DOUBTS: int = 3
 const TIMELINE_X: float = 1.67  # the right third of the board is the Timeline zone
 const RULER_Y: float = -0.95
@@ -56,6 +61,7 @@ const REACH: float = 9.0  # how far from the board (beyond its half-width) a pla
 ## P21-06: how much cork the agency's reputation has added at the west end (0 = not yet). Set by OfficeGrowth on every
 ## peer, only in the lobby.
 static var extra: float = 0.0
+static var seats: int = 1  # P33-19
 
 # --- replicated state (same on every peer) ---
 ## P15-01: everything also carries "nm" (the submitter's name) and "c" (their cursor colour index), stored at
@@ -89,6 +95,7 @@ var _drag_sent_ms: int = 0
 var _own_until_ms: int = 0  # let go; waiting for the host until then
 var _ruler_labels: Array[Label3D] = []
 var _clearing: bool = false
+var _built_seats: int = 0
 var _highlight: Node3D = null  # P15-08: "find on board" marker
 
 
@@ -260,6 +267,7 @@ func host_begin(case_data: Dictionary) -> void:
 	_case = case_data
 	_reset_state()
 	doodle = false
+	seats = int(CaseTiers.of(int(case_data["difficulty"]))["slots"])
 	timeline = case_data.get("timeline", {})
 	_bcast(&"_c_full", [_state()])
 
@@ -286,7 +294,7 @@ func _state_for(peer: int) -> Dictionary:
 	## P5-09: office ghosts see an empty board (pinned sheets are evidence).
 	var d := _director()
 	if d and d.is_ghost(peer):
-		return {"items": {}, "strings": {}, "notes": {}, "timeline": {}, "doodle": false}
+		return {"items": {}, "strings": {}, "notes": {}, "timeline": {}, "doodle": false, "seats": seats}
 	return _state()
 
 
@@ -301,7 +309,7 @@ func _bcast(method: StringName, args: Array) -> void:
 
 
 func _state() -> Dictionary:
-	return {"items": items, "strings": strings, "notes": notes, "timeline": timeline, "doodle": doodle}
+	return {"items": items, "strings": strings, "notes": notes, "timeline": timeline, "doodle": doodle, "seats": seats}
 
 
 func _id(prefix: String) -> String:
@@ -358,6 +366,7 @@ func host_pin(peer: int, sheet_name: String, p: Vector2) -> String:
 	Activity.note(self, peer, "pin")
 	var iid := _add_item(peer, d, p)
 	_pin_through(iid, p)
+	_say_why(peer, d, p, items[iid]["p"])
 	var inv := _inv()
 	if inv:
 		inv.host_pinned(str(d.get("eid", "")), Net.display_name(peer))  # P24-06
@@ -369,7 +378,7 @@ func host_pin(peer: int, sheet_name: String, p: Vector2) -> String:
 
 ## P24-07: pushed in where there is a tack already: now that tack goes through both.
 func _pin_through(iid: String, p: Vector2) -> void:
-	if in_doubt(p):
+	if in_doubt(p) or slot_at(p) != "":
 		return  # P27-02: that patch has its own three seats
 	for other: String in items:
 		if other == iid or items[other].has("w") or str(items[other]["d"].get("kind", "")) == "note" or tack_point(other).distance_to(p) > TACK_GRAB:
@@ -506,6 +515,7 @@ func host_move(peer: int, iid: String, p: Vector2, final: bool, n: int = 0) -> b
 	_follow(iid)
 	if final:
 		_bcast(&"_c_move", [iid, it["p"], it["v"]])
+		_say_why(peer, it["d"], clamp_to_board(p), it["p"])
 		Activity.note(self, peer, "arrange")
 		if (it["p"] as Vector2).x > TIMELINE_X and (drag["p"] as Vector2).x <= TIMELINE_X:
 			Activity.tally(self, peer, "timeline")
@@ -517,14 +527,15 @@ func host_move(peer: int, iid: String, p: Vector2, final: bool, n: int = 0) -> b
 
 
 func _snap(iid: String, d: Dictionary, p: Vector2) -> Vector2:
-	## P29-13: the first thing in a WHO / HOW / WHY patch settles beside the word, so both can be read.
+	## P33-19: a thing with a big WHO, HOW or WHY on it takes the next free seat of that patch. When it says something
+	## else, or every seat is taken, it hangs just above. Whether it belongs to the answer is nobody's business yet.
 	var slot := slot_at(p)
 	if slot != "" and str(d.get("kind", "")) != "note":
-		var r := slot_rect(slot)
-		for other: String in items:
-			if other != iid and slot_at(items[other]["p"]) == slot:
-				return p
-		return Vector2(r.end.x - ITEM_SIZE.x / 2 - 0.02, r.get_center().y)
+		var says := str(d.get("slot", ""))
+		var seat := free_seat(slot, iid, p) if says == "" or says == slot else -1
+		if seat < 0:
+			return Vector2(p.x, FOLD_Y + ITEM_SIZE.y / 2 + 0.02)
+		return seat_pos(slot, seat)
 	if in_doubt(p) and str(d.get("eid", "")) != "":
 		return _doubt_seat(iid)
 	## P4-06: a timestamped item dropped in the Timeline zone lines up with its time on the ruler.
@@ -546,6 +557,16 @@ func _snap(iid: String, d: Dictionary, p: Vector2) -> Vector2:
 	return at
 
 
+## P33-19: it didn't stay where they put it: say why, once, to them.
+func _say_why(peer: int, d: Dictionary, wanted: Vector2, got: Vector2) -> void:
+	var slot := slot_at(wanted)
+	if slot == "" or slot_at(got) != "" or str(d.get("kind", "")) == "note" or _inv() == null:
+		return
+	var says := str(d.get("slot", ""))
+	_inv()._c_toast.rpc_id(peer, "That one says %s, so it doesn't go under %s." % [says.to_upper(), slot.to_upper()] if says != "" and says != slot
+		else "%s is full. Take something down first." % slot.to_upper())
+
+
 ## P27-02: side by side in the NOT TRUE patch. When it is full, the next one hangs just above it.
 func _doubt_seat(iid: String) -> Vector2:
 	var mine: Array[String] = [iid]
@@ -555,17 +576,22 @@ func _doubt_seat(iid: String) -> Vector2:
 	for other: String in items:
 		if not (other in mine) and in_doubt(items[other]["p"]) and str(items[other]["d"].get("eid", "")) != "":
 			taken.append((items[other]["p"] as Vector2).x)
-	var c := DOUBT.get_center()
+	var c := doubt_rect().get_center()
 	if taken.size() + mine.size() <= DOUBTS:
 		for step: float in [0.0, 0.46, 0.23]:  # the ends first, so two can both be read
-			var x := DOUBT.end.x - ITEM_SIZE.x / 2 - 0.02 - step
+			var x := doubt_rect().end.x - ITEM_SIZE.x / 2 - 0.02 - step
 			if not taken.any(func(t: float) -> bool: return absf(t - x) < 0.1):
 				return Vector2(x, c.y)
 	return Vector2(c.x, FOLD_Y + ITEM_SIZE.y / 2 + 0.02)
 
 
+## P33-19: with three seats each, the four patches need more room and this one moves along.
+static func doubt_rect() -> Rect2:
+	return DOUBT if seats < 3 else Rect2(-3.86, DOUBT.position.y, DOUBT.size.x, DOUBT.size.y)
+
+
 static func in_doubt(p: Vector2) -> bool:
-	return DOUBT.has_point(p)
+	return doubt_rect().has_point(p)
 
 
 ## P27-03: the ids of what the team has said isn't true, three at most, oldest first.
@@ -912,9 +938,41 @@ func _strung(a: String, b: String) -> bool:
 # --- P15-03: theory slots ------------------------------------------------------------------------
 
 static func slot_rect(slot: String) -> Rect2:
-	var i := SLOTS.find(slot)
-	var cx := (i - 1) * (SLOT_SIZE.x + 0.05)
-	return Rect2(Vector2(cx, SLOT_Y) - SLOT_SIZE / 2, SLOT_SIZE)
+	var w := SLOT_WIDE[seats - 1]
+	return Rect2(SLOT_LEFT[seats - 1] + SLOTS.find(slot) * (w + 0.05 if seats == 1 else w + 0.03), SLOT_Y - SLOT_SIZE.y / 2, w, SLOT_SIZE.y)
+
+
+## P33-19: where the n-th thing in a patch hangs. A single one hangs at the end, so the word stays readable.
+static func seat_pos(slot: String, seat: int) -> Vector2:
+	var r := slot_rect(slot)
+	var step := (r.size.x - ITEM_SIZE.x) / maxi(1, seats - 1)
+	return Vector2(r.end.x - ITEM_SIZE.x / 2 - 0.02 if seats == 1 else r.position.x + ITEM_SIZE.x / 2 + seat * step, r.get_center().y)
+
+
+## The seat nearest to `p` that nothing else has (-1: they are all taken).
+func free_seat(slot: String, iid: String, p: Vector2) -> int:
+	var mine := stack_of(iid) if items.has(iid) else ([iid] as Array[String])
+	var best := -1
+	for i: int in seats:
+		var at := seat_pos(slot, i)
+		var taken := false
+		for other: String in items:
+			taken = taken or (not other in mine and not items[other].has("w") and str(items[other]["d"].get("kind", "")) != "note" and (items[other]["p"] as Vector2).distance_to(at) < 0.12)
+		if not taken and (best < 0 or absf(at.x - p.x) < absf(seat_pos(slot, best).x - p.x)):
+			best = i
+	return best
+
+
+## P33-19: how many seats of a patch have something with the right word on it.
+func filled(slot: String) -> int:
+	return items.values().filter(func(it: Dictionary) -> bool: return str(it["d"].get("slot", "")) == slot and slot_at(it["p"]) == slot and not it.has("w")).size()
+
+
+## P33-19: up before anybody got here. White tack: nobody's.
+func host_hang(d: Dictionary, p: Vector2) -> void:
+	var iid := _id("i")
+	items[iid] = {"d": d, "p": _snap(iid, d, p), "by": 0, "nm": "came with the case", "c": -1}
+	_bcast(&"_c_item", [iid, items[iid]])
 
 
 static func slot_at(p: Vector2) -> String:
@@ -1003,6 +1061,7 @@ func _c_full(state: Dictionary) -> void:
 	notes = state["notes"]
 	timeline = state["timeline"]
 	doodle = state["doodle"]
+	_set_seats(int(state["seats"]))
 	_rebuild()
 
 
@@ -1118,6 +1177,7 @@ func _c_clear() -> void:
 	strings = {}
 	notes = {}
 	timeline = {}
+	_set_seats(1)
 	_build_ruler()
 	var rng := RandomNumberGenerator.new()
 	for n: Node3D in falling:
@@ -1272,7 +1332,7 @@ func _tack(color: int, y: float) -> MeshInstance3D:
 	sm.rings = 8
 	tack.mesh = sm
 	var tm := StandardMaterial3D.new()
-	tm.albedo_color = Palette.player_color(color)
+	tm.albedo_color = Palette.player_color(color) if color >= 0 else Look.CARD
 	tack.material_override = tm
 	tack.position = Vector3(0, y, 0.040)
 	return tack
@@ -1481,40 +1541,75 @@ func _redraw_notes() -> void:
 		node.rotation.z = 0.06 if nid.substr(1).to_int() % 2 == 0 else -0.05
 
 
+## P33-19: the patches of this case.
+func _set_seats(n: int) -> void:
+	seats = n
+	if _built_seats != n:
+		_build_slots()
+
+
 func _build_slots() -> void:
 	## P15-03: three darker patches of cork along the bottom of the EVIDENCE zone, labelled WHO? HOW? WHY?.
 	## They sit just in front of the cork and behind every pinned thing (no shared plane with either).
 	## P27-02: and a fourth for what isn't true.
-	var spots := {"doubt": DOUBT}
+	## P33-19: with more than one seat, every free seat has the word on it.
+	_built_seats = seats
+	for n: Node in _root.get_children():
+		if n.has_meta("slot"):
+			_root.remove_child(n)
+			n.queue_free()
+	_patch("doubt", doubt_rect(), [Vector2(doubt_rect().position.x + 0.235, SLOT_Y)])
 	for slot: String in SLOTS:
-		spots[slot] = slot_rect(slot)
-	for slot: String in spots:
-		var r: Rect2 = spots[slot]
-		var patch := MeshInstance3D.new()
-		patch.name = "Slot_" + slot
-		var qm := QuadMesh.new()
-		qm.size = r.size
-		patch.mesh = qm
-		var mat := StandardMaterial3D.new()
-		mat.albedo_color = Color(0.28, 0.15, 0.07, 0.30)
-		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		mat.render_priority = -1
-		patch.material_override = mat
-		patch.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		patch.position = Vector3(r.get_center().x, r.get_center().y, 0.0008)
+		var at: Array = [Vector2(slot_rect(slot).position.x + 0.235, SLOT_Y)]
+		if seats > 1:
+			at = range(seats).map(func(i: int) -> Vector2: return seat_pos(slot, i))
+		_patch(slot, slot_rect(slot), at)
+	slots_changed.emit()
+
+
+func _patch(slot: String, r: Rect2, words: Array) -> void:
+	var patch := MeshInstance3D.new()
+	patch.name = "Slot_" + slot
+	patch.set_meta("slot", slot)
+	var qm := QuadMesh.new()
+	qm.size = r.size
+	patch.mesh = qm
+	patch.material_override = _shade(0.30, -1)
+	patch.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	patch.position = Vector3(r.get_center().x, r.get_center().y, 0.0008)
+	for i: int in words.size():
+		var at: Vector2 = words[i]
+		if seats > 1 and slot != "doubt" and i % 2 == 0:  # every other seat a shade darker, so they can be counted
+			var seat := MeshInstance3D.new()
+			var sm := QuadMesh.new()
+			sm.size = Vector2(r.size.x / seats - 0.02, r.size.y - 0.03)
+			seat.mesh = sm
+			seat.material_override = _shade(0.22, 0)
+			seat.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			seat.position = Vector3((i + 0.5) * r.size.x / seats - r.size.x / 2, 0, 0.0002)
+			patch.add_child(seat)
 		var l := Label3D.new()
 		l.text = slot.to_upper() + "?" if slot != "doubt" else "NOT\nTRUE"
 		l.line_spacing = -14
 		l.font = Fonts.bold()
-		l.font_size = 80
+		l.font_size = 80 if seats < 3 or slot == "doubt" else 64
 		l.pixel_size = 0.0022
 		l.outline_size = 0
 		l.modulate = Color(1.0, 0.95, 0.82, 0.85)
-		l.render_priority = 0
-		l.position = Vector3(-SLOT_SIZE.x / 2 + 0.235, 0, 0.0004)
+		l.render_priority = 1
+		var x := at.x if seats == 1 or slot == "doubt" else r.position.x + (i + 0.5) * r.size.x / seats
+		l.position = Vector3(x - r.get_center().x, 0, 0.0004)
 		patch.add_child(l)
-		_root.add_child(patch)
+	_root.add_child(patch)
+
+
+static func _shade(much: float, order: int) -> StandardMaterial3D:
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color(0.28, 0.15, 0.07, much)
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.render_priority = order
+	return mat
 
 
 func highlight(iid: String) -> void:

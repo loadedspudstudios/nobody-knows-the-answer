@@ -150,8 +150,84 @@ func dealt() -> Dictionary:
 			fine = fine and handed.any(func(e: Dictionary) -> bool: return e["id"] == gives)
 	out["p33_no_clue_is_lost"] = fine
 	var again := CaseVariation.apply(d._cases[c["id"]], int(c["variant"]["seed"]))
+	out.merge(_seats(inv.board_node(), inv))
 	out["p33_the_same_team_gets_the_same_set"] = JSON.stringify(CaseDealer.deal(again, d.roles.size())["dealt"]) == JSON.stringify(c["dealt"])
 	return out
+
+
+## P33-19: everything says WHO, HOW or WHY, takes a free seat under that word and no other, and a small team starts with
+## some of the seats taken. The board says why a thing won't stay, and never whether it is right.
+func _seats(board: InvestigationBoard, inv: Investigation) -> Dictionary:
+	var out := {}
+	var ev: Array = inv._case["evidence"]
+	out["p33_everything_has_a_big_word_on_it"] = _d()._cases.values().all(func(c: Dictionary) -> bool: return (c["evidence"] as Array).all(func(e: Dictionary) -> bool: return e.get("slot", "") in InvestigationBoard.SLOTS))
+	var was := [board.items.duplicate(true), board.strings.duplicate(true), InvestigationBoard.seats]
+	var fine := true
+	var hung := true
+	for n: int in [1, 2, 3]:
+		board.items = {}
+		board.strings = {}
+		InvestigationBoard.seats = n
+		board._bcast(&"_c_full", [board._state()])
+		for slot: String in InvestigationBoard.SLOTS:
+			var mine := ev.filter(func(e: Dictionary) -> bool: return e["slot"] == slot)
+			var other: Dictionary = ev.filter(func(e: Dictionary) -> bool: return e["slot"] != slot)[n]
+			var at := InvestigationBoard.slot_rect(slot).get_center()
+			fine = fine and InvestigationBoard.slot_at(board.items[board._add_item(1, inv._sheet_data(other, false), at)]["p"]) == ""
+			for i: int in n + 1:
+				var iid := board._add_item(1, inv._sheet_data(mine[i], false), at)
+				fine = fine and (InvestigationBoard.slot_at(board.items[iid]["p"]) == slot) == (i < n) and not InvestigationBoard.in_doubt(board.items[iid]["p"])
+			fine = fine and board.filled(slot) == n
+		board.items = {}
+		inv._hang_handed(board)
+		for slot: String in InvestigationBoard.SLOTS:
+			hung = hung and board.filled(slot) == mini(maxi(0, n - maxi(1, _d().roles.size() - 1)), ev.filter(func(e: Dictionary) -> bool: return e.get("handed", false) and e["slot"] == slot).size())
+	out["p33_a_thing_only_hangs_under_its_own_word"] = fine
+	out["p33_small_teams_start_with_some_slots_filled"] = hung
+	board.items = was[0]
+	board.strings = was[1]
+	InvestigationBoard.seats = was[2]
+	board._bcast(&"_c_full", [board._state()])
+	return out
+
+
+## Pictures of the board of a dealt case, with a few things in the wrong and the right place. CASE=case_16, --deal.
+func board_shots(prefix: String, snap: Callable) -> void:
+	var d := _d()
+	(_scene().get_node("LobbyUI") as Node).call("_close_resume")
+	d.unlock_all = true
+	Player.find(get_tree(), 1).request_release.rpc_id(1, Vector3(0, 0, -1), false)
+	d._t.merge({"panel": 0.2, "group": 0.2, "briefing": 0.5, "swap": 0.2, "investigation": 900.0, "results": 600.0}, true)
+	d.request_propose(OS.get_environment("CASE") if OS.get_environment("CASE") != "" else "case_16")
+	while Session.state != Session.State.INVESTIGATION:
+		await _wait(0.1)
+	await _wait(1.0)
+	await snap.call(prefix + "_start.png")
+	var station := _scene().get_node("StationUI")
+	station.call("open", Roles.FIELD)
+	await _wait(0.8)
+	await snap.call(prefix + "_station.png")
+	station.call("close")
+	var inv := _inv()
+	var board := inv.board_node()
+	var bui := _scene().get_node("BoardUI")
+	bui.call("open", board)
+	bui.set("_dist", 6.2)
+	bui.set("_pan", Vector2.ZERO)
+	bui.call("_update_camera")
+	await _wait(2.0)
+	await snap.call(prefix + "_board.png")
+	for e: Dictionary in inv._case["evidence"]:
+		if board.find_eid(e["id"]) == "" and not e.get("hidden", false) and board.filled(e["slot"]) < InvestigationBoard.seats:
+			var data := inv._sheet_data(e, false)
+			data["no"] = int(inv._numbers.get_or_add(e["id"], inv._numbers.size() + 1))
+			board._add_item(1, data, InvestigationBoard.slot_rect(e["slot"]).get_center())
+	bui.set("_dist", 3.4)
+	bui.set("_pan", Vector2(-0.6, -0.5))
+	bui.call("_update_camera")
+	await _wait(2.5)
+	await snap.call(prefix + "_full.png")
+	bui.call("close")
 
 
 ## Put a mini game and its dig back to the start.

@@ -11,6 +11,7 @@ const CORK_Z: float = InvestigationBoard.DEPTH / 2  # cork front face, in board 
 
 var _clock_label: Label3D
 var _director: Director
+var _motive: Array[Node3D] = []
 
 
 ## `board` is the InvestigationBoard (already in the tree); `credenza_at` is the floor spot in office space.
@@ -58,10 +59,16 @@ func _dress_cork(board: Node3D) -> void:
 		h.add_child(t)
 	var x0 := -InvestigationBoard.W / 2
 	var fold := InvestigationBoard.FOLD_Y
-	for line: Array in [[-2.79, -1.1, -2.79, 1.1], [1.67, -1.1, 1.67, 1.1], [x0, fold, 1.67, fold], [-3.9, -1.1, -3.9, fold]]:
+	for line: Array in [[-2.79, fold, -2.79, 1.1], [-2.79, -1.1, -2.79, fold], [1.67, -1.1, 1.67, 1.1], [x0, fold, 1.67, fold], [-3.9, -1.1, -3.9, fold]]:
 		var a := Vector2(line[0], line[1])
 		var b := Vector2(line[2], line[3])
-		_flat((b - a).abs() + Vector2(0.018, 0.018), Vector3((a.x + b.x) / 2, (a.y + b.y) / 2, CORK_Z + 0.0003), Color(0.93, 0.87, 0.72), 0.0006)
+		var tape := _flat((b - a).abs() + Vector2(0.018, 0.018), Vector3((a.x + b.x) / 2, (a.y + b.y) / 2, CORK_Z + 0.0003), Color(0.93, 0.87, 0.72), 0.0006)
+		if line == [-2.79, -1.1, -2.79, fold]:
+			_motive.append(tape)
+	_motive.append(get_node("HeaderMotive"))
+	(board as InvestigationBoard).slots_changed.connect(func() -> void:  # P33-19: three WHY slots take over the MOTIVE corner
+		for n: Node3D in _motive:
+			n.visible = InvestigationBoard.seats < 3)
 
 
 func _flat(card: Vector2, at: Vector3, color: Color, thick: float) -> MeshInstance3D:
