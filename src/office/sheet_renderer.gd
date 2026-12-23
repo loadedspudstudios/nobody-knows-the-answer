@@ -108,7 +108,10 @@ static func build_page(d: Dictionary) -> Control:
 			still.size = Vector2(slot.custom_minimum_size.x, tall - 4.0)
 			slot.add_child(still)
 		elif type == EvidenceType.PHOTO:  # the whole width: this page IS the photo
-			PaperKit.photo(slot, Vector2(0, 2), Vector2(slot.custom_minimum_size.x, tall - 4.0), 0.0, pic, kind)
+			var scene := Scene.new()
+			scene.pic = pic
+			scene.size = Vector2(slot.custom_minimum_size.x, tall - 4.0)
+			slot.add_child(scene)
 		else:
 			PaperKit.photo(slot, Vector2(mid - (tall + 52.0) / 2, 10), Vector2(tall + 52.0, tall - 14.0), -1.6, pic, kind)
 			PaperKit.tape(slot, Vector2(mid - 45, 0), 90, 3)
@@ -171,6 +174,21 @@ static func _selfie(d: Dictionary) -> Control:
 	mat.shader = COPY_SHADER
 	tex.material = mat
 	return tex
+
+
+## P24-02: a wide print with a white border, in the same light as the polaroid on the board.
+class Scene:
+	extends Control
+	var pic: Texture2D
+
+	func _draw() -> void:
+		draw_style_box(RetroScreen.box(Color(0.99, 0.975, 0.94), Look.INK, 3, 4), Rect2(Vector2.ZERO, size))
+		var r := Rect2(Vector2.ZERO, size).grow(-11)
+		Look.gradient(get_canvas_item(), r, 0, Color(0.80, 0.68, 0.56), Color(0.52, 0.40, 0.36))
+		Look.gradient(get_canvas_item(), Rect2(r.position + Vector2(0, r.size.y * 0.72), Vector2(r.size.x, r.size.y * 0.28)), 0, Color(0.50, 0.34, 0.26), Color(0.62, 0.42, 0.30))
+		if pic:
+			var s := pic.get_size() * minf(r.size.x / pic.get_width(), r.size.y / pic.get_height()) * 0.96
+			draw_texture_rect(pic, Rect2(r.get_center() - s / 2, s), false)
 
 
 ## P24-02: a frame off a security tape: grey, lined, and with the time burned into it.
