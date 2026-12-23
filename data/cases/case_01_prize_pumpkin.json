@@ -301,6 +301,15 @@
     "E02": {"role": "intel", "tool": "access_logs", "text": "Check the security booth camera (Camera and Keycard Logs)."},
     "E05": {"role": "lead", "tool": "suspect_files", "text": "Ask Wendy where she was after 22:50 (Suspect Files)."}
   },
+  "reliability": {
+    "untrue": [
+      { "item": "E01", "kind": "lie", "truth": "Drove past the fair to glare at a pumpkin", "by": "E40" },
+      { "item": "E02", "kind": "lie", "truth": "Asleep in the booth until 00:40", "by": "E05" },
+      { "item": "E03", "kind": "lie", "truth": "His own pass came in at 23:10", "by": "E04" },
+      { "item": "E29", "kind": "mistake", "truth": "The green truck was a dumpster", "by": "E30" }
+    ],
+    "half": ["E14", "E35"]
+  },
   "rooms": ["interrogation", "forensics", "cctv", "archive"],
   "interrogation": {
     "questions": [
@@ -378,14 +387,14 @@
         "view": {"event": "Was Gordon Pike at the fair at 22:40?", "note": "Trent saw a scarecrow with a broom for a mustache. Gordon was on the phone at home from 22:30."},
         "kind": "mistaken_identity",
         "note": "The 'mustache' was scarecrow No. 4.",
-        "verify": "Call Trent (Witness Statements)." },
+        "verify": "Call Trent (Witness Statements).", "truth": "It was scarecrow No. 4" },
       { "witness": {"title": "Witness: Bev, petting zoo", "pin": {"piece": "quote", "big": "I HEARD GORDON", "fact": "by the goat pen, 22:30"}, "body": "Gordon Pike was grumbling by my goat pen at half past ten. Didn't see him, it was dark, but I know that voice. Last year's judges, on and on and on.", "timestamp": "22:30"},
         "tell": {"title": "Signed statement: Bev", "pin": {"piece": "quote", "big": "IT WAS THE RADIO", "fact": "hotline on loudspeaker"}, "body": "The goats like company, so I leave the fair hotline playing on the pen loudspeaker. So I suppose he was... on the phone. To the fair. From his house. The goats enjoyed it."},
         "interview": {"title": "Interview: Bev, petting zoo", "prompt": "Bev is bottle-feeding. Three questions, quietly.", "options": [{"label": "What was he wearing?", "reply": "A voice. I told you, it was dark.", "retry_s": 20}, {"label": "Do the goats like Gordon?", "reply": "They ate his hat in 2022. So yes.", "retry_s": 20}, {"label": "Was the radio on in the pen?", "reply": "The loudspeaker? It's always on...", "tells": true}]},
         "view": {"event": "Was Gordon Pike by the goat pen at 22:30?", "note": "Bev heard Gordon's hotline call on the goat pen loudspeaker. He was on the phone at home from 22:30."},
         "kind": "overheard",
         "note": "The voice came out of the goat pen loudspeaker.",
-        "verify": "Call Bev (Witness Statements)." }
+        "verify": "Call Bev (Witness Statements).", "truth": "It was the goat pen loudspeaker" }
     ]
   }
 }

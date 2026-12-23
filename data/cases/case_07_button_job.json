@@ -298,6 +298,14 @@
     "E01": {"role": "intel", "tool": "access_logs", "text": "Check the gift shop till camera (Camera and Keycard Logs)."},
     "E02": {"role": "intel", "tool": "access_logs", "text": "Check the museum door log (Camera and Keycard Logs)."}
   },
+  "reliability": {
+    "untrue": [
+      { "item": "E01", "kind": "lie", "truth": "Stayed late, buying button magnets", "by": "E05" },
+      { "item": "E02", "kind": "lie", "truth": "In the Hall of Buttons at 21:08", "by": "E04" },
+      { "item": "E29", "kind": "mistake", "truth": "The zips were on the scouts' tents", "by": "E30" }
+    ],
+    "half": ["E14", "E35"]
+  },
   "rooms": ["interrogation", "forensics", "cctv", "archive"],
   "interrogation": {
     "questions": [
@@ -375,14 +383,14 @@
         "view": {"event": "What was Harold Finch doing at 21:10?", "note": "Mrs. Abara saw a pizza delivery for the scouts on the roof; Harold was at the gift shop till."},
         "kind": "mistaken_identity",
         "note": "The big round thing was a pizza.",
-        "verify": "Call Mrs. Abara (Witness Statements)." },
+        "verify": "Call Mrs. Abara (Witness Statements).", "truth": "It was a very large pizza" },
       { "witness": {"title": "Witness: Ida and Ada, twins, age 7", "pin": {"piece": "quote", "big": "MAN ON THE PEDESTAL", "fact": "he had zips, 21:12"}, "body": "The zip man was standing ON the pedestal! At twelve minutes past! We both saw! He was standing very still and being very important!", "timestamp": "21:12"},
         "tell": {"title": "Signed statement: Ida and Ada", "pin": {"piece": "quote", "big": "HE HAD PIGEONS ON", "fact": "it was the statue"}, "body": "He was all grey. He had a pigeon on his head and he didn't mind. Ada says he was a statue. Ida says he was a BRAVE MAN. It was a different pedestal. It was outside."},
         "interview": {"title": "Interview: Ida and Ada, twins, age 7", "prompt": "The twins answer together. Pick your questions.", "options": [{"label": "Did he say anything?", "reply": "NO! He was too IMPORTANT!", "retry_s": 20}, {"label": "What colour was he?", "reply": "GREY! All over! Oh.", "tells": true}, {"label": "Where is your mother?", "reply": "At the BUTTONS!", "retry_s": 20}]},
         "view": {"event": "Where was Harold Finch at 21:12?", "note": "The twins saw the founder's statue in the garden; Harold was at the gift shop till."},
         "kind": "mistaken_identity",
         "note": "The 'zip man' was a statue.",
-        "verify": "Call Ida and Ada (Witness Statements)." }
+        "verify": "Call Ida and Ada (Witness Statements).", "truth": "It was a statue" }
     ]
   }
 }

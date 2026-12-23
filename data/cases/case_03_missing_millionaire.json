@@ -303,6 +303,16 @@
     "E12": {"role": "field", "tool": "witness_statements", "text": "Compare the guests' accounts (Witness Statements)."},
     "E02": {"role": "intel", "tool": "comms_logs", "text": "Check Cassandra's phone records (Phone and Email Logs)."}
   },
+  "reliability": {
+    "untrue": [
+      { "item": "E01", "kind": "lie", "truth": "Came back soaked at 23:35", "by": "E14" },
+      { "item": "E02", "kind": "lie", "truth": "In the garden, whispering to her sister", "by": "E06" },
+      { "item": "E03", "kind": "lie", "truth": "That was champagne, not dignity", "by": "E09" },
+      { "item": "E13", "kind": "mistake", "truth": "She was outside for thirteen minutes", "by": "E06" },
+      { "item": "E31", "kind": "mistake", "truth": "Her Percy was made of cardboard", "by": "E32" }
+    ],
+    "half": ["E05", "E16", "E37"]
+  },
   "rooms": ["interrogation", "forensics", "cctv", "archive"],
   "interrogation": {
     "questions": [
@@ -384,14 +394,14 @@
         "view": {"event": "Was Percy by the piano all evening?", "note": "Percy left a stack of request cards in the tip jar before nine. His boat shoes are soaked with seawater and black sand."},
         "kind": "never_looked",
         "note": "Otto only ever saw the request cards.",
-        "verify": "Call Otto (Witness Statements)." },
+        "verify": "Call Otto (Witness Statements).", "truth": "He only ever saw the request cards" },
       { "witness": {"title": "Witness: Great-Aunt Flo, guest", "pin": {"piece": "quote", "big": "DANCED WITH PERCY", "fact": "until midnight"}, "body": "Percy danced with me from half past nine until midnight. Such a light-footed boy. And so attentive with the canapes!", "timestamp": "21:30"},
         "tell": {"title": "Signed statement: Great-Aunt Flo", "pin": {"piece": "quote", "big": "HE HAD A TRAY", "fact": "glasses off for dancing"}, "body": "I take my glasses off to waltz, dear. He did have a tray. Percy doesn't usually have a tray. Or a name badge. Or a different face, now I come to think of it."},
         "interview": {"title": "Interview: Great-Aunt Flo, guest", "prompt": "Flo will answer three questions. Loudly.", "options": [{"label": "What did you talk about?", "reply": "I said 'the weather!' He said 'shrimp?'", "retry_s": 20}, {"label": "Did you see Reginald go?", "reply": "Reginald owes me a dance and forty dollars.", "retry_s": 20}, {"label": "Were you wearing your glasses?", "reply": "To WALTZ? Certainly not...", "tells": true}]},
         "view": {"event": "Was Percy dancing all evening?", "note": "Flo waltzed with a waiter, without her glasses. Percy's boat shoes are soaked with seawater and black sand."},
         "kind": "eyesight",
         "note": "Flo's 'Percy' was a waiter with a tray.",
-        "verify": "Call Great-Aunt Flo (Witness Statements)." }
+        "verify": "Call Great-Aunt Flo (Witness Statements).", "truth": "Her Percy was a waiter with a tray" }
     ]
   }
 }

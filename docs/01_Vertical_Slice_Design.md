@@ -192,7 +192,7 @@ Multiple players can work on the board at the same time. Each player's cursor is
 
 ### Zones
 
-The board is painted into three soft zones: **People** (left), **Evidence** (middle), **Timeline** (right, with a printed time ruler along the bottom that spans each case's time window (set per case in the case data)). Zones are a guide only; anything can go anywhere. Items pinned in the Timeline zone snap their bottom edge to the ruler if they carry a timestamp.
+Six sections, marked with paper cards and tape (P27-01, section 18.4): **Suspects**, **Evidence** and **Timeline** along the top, **Locations**, **Motive** and **Theories** below. The Timeline has a printed time ruler along the bottom that spans each case's time window (set per case in the case data). Sections are a guide only; anything can go anywhere. Items pinned in the Timeline zone snap their bottom edge to the ruler if they carry a timestamp.
 
 ### Pieces, not pages (P29-13)
 
@@ -246,10 +246,11 @@ Score (0 to 100):
 |---|---|
 | Case Solved (all three correct) | 60 |
 | Key connections on the board (each case lists 3 "key links", 5 each) | up to 15 |
-| Time remaining (proportional) | up to 15 |
-| Prints left over (2 each, max 10) | up to 10 |
+| Rightly hung under NOT TRUE on the board (5 each, a wrong one takes 5 back; P27-03, section 18.5) | up to 10 |
+| Time remaining (proportional) | up to 10 |
+| Prints left over (1 each) | up to 5 |
 
-A failed case scores only the board and time components, and the results screen shows which of Who / How / Why were right so the team learns something. Reputation earned = score ÷ 10, rounded down. Failure still earns reputation, so failure is never wasted. A **Gold Badge** frame on the Case Wall goes to solves scoring 90+.
+A failed case scores only the board, time and paper components, and the results screen shows which of Who / How / Why were right so the team learns something. Reputation earned = score ÷ 10, rounded down. Failure still earns reputation, so failure is never wasted. A **Gold Badge** frame on the Case Wall goes to solves scoring 90+.
 
 ## 12. Distractions (slice set)
 
@@ -268,7 +269,7 @@ A distraction director fires one individual distraction roughly every 90 seconds
 ## 13. Results and return
 
 1. Accusation or timeout: a newspaper headline spins onto the screen (win: "INTERNS CRACK CASE", fail: "INTERNS BAFFLED, AGAIN").
-2. Results panel: correct solution, what you picked, score breakdown, the 3 key links (found or missed), reputation earned.
+2. Results paper, three pages: correct solution, what you picked and the score; who found and pinned each half of the 3 key links, and what wasn't true (P27-05); the team photo and titles.
 3. After 10 seconds (or when everyone presses Continue), the overlay fades and players are back in the office, still standing where they were.
 4. The case folder flies onto the **Case Wall** as a frame: case number, title, SOLVED or FAILED stamp, team names, score, and the board thumbnail.
 5. The board clears with a comedic animation (the janitor sweeps it, or everything falls off). Players can propose the next case right away.
@@ -405,7 +406,7 @@ Each output type has its own look, so players can tell what something is from ac
 
 ### 18.4 The board: six sections
 
-After the slice the corkboard grows from three zones (People, Evidence, Timeline) to six labelled sections. Sections are **guides, not choices**: anything can be pinned anywhere, so the Rule of Three is unaffected.
+_Built in Phase 27 (P27-01)._ The corkboard has six labelled sections. Sections are **guides, not choices**: anything can be pinned anywhere, so the Rule of Three is unaffected.
 
 | Section | Purpose |
 |---|---|
@@ -414,33 +415,32 @@ After the slice the corkboard grows from three zones (People, Evidence, Timeline
 | LOCATIONS | Maps, buildings, scenes, relevant places |
 | TIMELINE | Chronological reconstruction (keeps the time ruler and snapping) |
 | MOTIVE | Financial, personal, professional or other motivations |
-| THEORIES | Theory cards, contradiction cards, the WHO / HOW / WHY slots |
+| THEORIES | Theory cards, contradiction cards, the WHO / HOW / WHY patches and the NOT TRUE patch (18.5) |
 
 **Theory cards** are the Lead's unique tool: the Lead writes and pins them and stamps them **Open / Supported / Disproven** (built in Phase 4). Anyone can string evidence into a theory to support or contradict it, so deduction is collaborative rather than the Lead giving orders.
 
 ### 18.5 Evidence quality (Rule of Three safe)
 
-> **Needs a new plan before Phase 27.** Josh took the marks, stamps and "?!" off the board on 2026-12-22 (P29-13), so nothing below can lean on Verified / Doubtful / Disproven stamps any more. Red and green twine are what the team can still say about an item.
+_Re-planned and built in Phase 27 (P27-02, P27-03), without marks or stamps: Josh took those off the board on 2026-12-22 (P29-13)._
 
-The research design asks for five quality levels: Confirmed, Strong, Uncertain, Contradictory, Disproven. Players still choose from **three** stamps (Verified, Doubtful, Disproven, from Phase 15); the other levels come from where the item came from and from the board:
+**One place on the board says it all.** Next to WHO, HOW and WHY there is a fourth patch: **NOT TRUE**. Drag a statement there and the team is saying "we don't believe this". It goes grey, so everybody in the room sees it. Three things fit (Rule of Three); a fourth hangs just above the patch until one comes out. Taking something out again takes the call back.
 
-| Quality shown on the label | How it is set |
+Pointing at a thing shows one short line about how good it is. Nobody picks it; it follows from what the team did:
+
+| The line says | When |
 |---|---|
-| **Confirmed** | A player stamped Verified on an item that went through a processing step (database match, lab test, CCTV still) |
-| **Strong** | Unmarked testimony or records that nobody has checked yet (the default for statements) |
-| **Uncertain** | A player stamped Doubtful, or the item printed as INCONCLUSIVE |
-| **Contradictory** | Automatic: a Contradicts string runs to it, or the "?!" flag fired (on 1 and 2-star cases) |
-| **Disproven** | A player stamped Disproven |
+| **NOT TRUE, WE THINK** | It hangs in the NOT TRUE patch |
+| **CLASHES WITH #4** | Red twine runs to it |
+| **BACKED UP BY #7** | Green twine runs to it |
+| what its label says (LAB TESTED, MATCH, NOT CHECKED, INCONCLUSIVE, ...) | None of those |
 
-Statuses change as the case evolves: a witness statement that starts Strong becomes Disproven once a CCTV still contradicts it.
-
-**Scoring rewards judgement, not volume.** The game rewards correctly identifying unreliable evidence, not collecting the most paper. At the end of a case the host grades the marks against case data (host-only, like contradiction pairs): Disproven on a planted lie or a mistaken account, Verified on a key-link item. There is no live hint; the board never tells you if a mark is right until the results screen.
+**Scoring rewards judgement, not volume.** At the end the host holds the NOT TRUE patch against the case file (`reliability`, host only): 5 points for each thing that really wasn't true, up to 10, and a wrong one takes 5 of those back. Things that are half true count neither way. There is no live hint: the board never tells you whether you're right. The results paper does, with what really happened in one line each.
 
 | Component (post-slice score) | Points |
 |---|---|
 | Case solved (Who + How + Why) | 60 |
 | Key links on the board | up to 15 |
-| **Reliability calls** (correct Disproven / Verified marks, minus wrong Verified on a lie) | up to 10 |
+| **NOT TRUE calls** (5 each, minus 5 for each wrong one) | up to 10 |
 | Time remaining | up to 10 |
 | Prints left over | up to 5 |
 

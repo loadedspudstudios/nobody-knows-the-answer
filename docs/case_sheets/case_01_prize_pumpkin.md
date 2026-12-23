@@ -360,7 +360,7 @@ Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on
 
 Marty Bloom returned on his vendor pass at 23:10, wheeled Big Bertha on his pie tent dolly under a tarp to his stall, and planned to sell 'Champion Pumpkin Pie' made from the prize pumpkin. He had pre-ordered 40 pie tins and the banner two days earlier.
 
-**Contradictions the board will flag**
+**Contradictions** (nobody is told: the team says so with red twine)
 
 | Items | Kind | Note |
 |---|---|---|
@@ -384,6 +384,14 @@ Marty Bloom returned on his vendor pass at 23:10, wheeled Big Bertha on his pie 
 - E07 (Fair hotline call log) → Intelligence Analyst: Re-check the hotline call log (Phone and Email Logs).
 - E02 (Statement: Wendy Hale) → Intelligence Analyst: Check the security booth camera (Camera and Keycard Logs).
 - E05 (Security booth camera summary) → Lead Investigator: Ask Wendy where she was after 22:50 (Suspect Files).
+
+**Not true** (P27-03: what belongs in the NOT TRUE corner of the board, 5 points each up to 10)
+
+- E01 (Statement: Gordon Pike, Lead Investigator), lie: Drove past the fair to glare at a pumpkin. Shown by E40 (GPS: Gordon's pickup)
+- E02 (Statement: Wendy Hale, Lead Investigator), lie: Asleep in the booth until 00:40. Shown by E05 (Security booth camera summary)
+- E03 (Statement: Marty Bloom, Lead Investigator), lie: His own pass came in at 23:10. Shown by E04 (Fairground pass scanner log)
+- E29 (Witness: Darla, funnel cake vendor, Field Investigator), mistake: The green truck was a dumpster. Shown by E30 (Signed statement: Darla)
+- Half true, so no points either way: E14 (Interview: Marty Bloom (cracked)); E35 (Interview: Marty Bloom, about his pass)
 
 **Key links (score bonus)**
 

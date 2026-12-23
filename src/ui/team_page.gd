@@ -1,6 +1,6 @@
 class_name TeamPage
 extends Control
-## P21-01/P21-03: page two of the results paper: the team photo while it is being taken (everyone picks one of three
+## P21-01/P21-03: the last page of the results paper: the team photo while it is being taken (everyone picks one of three
 ## poses), the worst mistake, who earned which title and what that opened up.
 
 const POSES: Array[String] = ["Thumbs up", "You there!", "Hands in the air"]
@@ -27,7 +27,7 @@ func print_page(r: Dictionary, me: int) -> void:
 		remove_child(c)
 		c.queue_free()
 	_type("THE DAILY CLUE", Vector2(48, 30), 16)
-	_type("PAGE 2: OFFICE GOSSIP", Vector2(390, 30), 16, 400, HORIZONTAL_ALIGNMENT_CENTER)
+	_type("PAGE 3: OFFICE GOSSIP", Vector2(390, 30), 16, 400, HORIZONTAL_ALIGNMENT_CENTER)
 	_type("CASE #%s" % r["number"], Vector2(890, 30), 16, 242, HORIZONTAL_ALIGNMENT_RIGHT)
 	_type("Worst mistake:", Vector2(48, 64), 20).add_theme_color_override("font_color", PaperKit.STAMP_RED)
 	var pt := 46

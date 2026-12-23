@@ -305,6 +305,15 @@
     "E02": {"role": "intel", "tool": "access_logs", "text": "Check the lighthouse door log for guest passes (Camera and Keycard Logs)."},
     "E13": {"role": "lead", "tool": "suspect_files", "text": "Ask Felix about the lighthouse (Suspect Files)."}
   },
+  "reliability": {
+    "untrue": [
+      { "item": "E01", "kind": "lie", "truth": "Her key opened the lighthouse at 21:41", "by": "E04" },
+      { "item": "E02", "kind": "lie", "truth": "Went up to argue about footnotes", "by": "E13" },
+      { "item": "E11", "kind": "forgery", "truth": "Printed in the director's office", "by": "E08" },
+      { "item": "E32", "kind": "mistake", "truth": "His stool faced the ballroom", "by": "E33" }
+    ],
+    "half": ["E17", "E38"]
+  },
   "rooms": ["interrogation", "forensics", "cctv", "archive"],
   "interrogation": {
     "questions": [
@@ -384,14 +393,14 @@
         "view": {"event": "Did anyone use the lighthouse door after Felix came down?", "note": "Sister Agnes was sitting by the broom cupboard; the door log shows the director's master key going in at 21:41."},
         "kind": "wrong_spot",
         "note": "Agnes guarded the wrong door.",
-        "verify": "Call Sister Agnes (Witness Statements)." },
+        "verify": "Call Sister Agnes (Witness Statements).", "truth": "She guarded the wrong door" },
       { "witness": {"title": "Witness: Lord Pim, patron", "pin": {"piece": "quote", "big": "I LEANED ON IT", "fact": "21:35 until ten"}, "body": "I leaned on the lighthouse door from 21:35 until ten. All my weight. Nobody could possibly have got past me, sir.", "timestamp": "21:40"},
         "tell": {"title": "Signed statement: Lord Pim", "pin": {"piece": "quote", "big": "IT HAD A BLOWHOLE", "fact": "he leaned on the whale"}, "body": "Large, grey, slightly damp. It had a brass plaque. And a blowhole. I believe I may have been leaning on the whale. Splendid whale."},
         "interview": {"title": "Interview: Lord Pim, patron", "prompt": "Lord Pim is looking for his other glove. Three questions.", "options": [{"label": "What did the door feel like?", "reply": "Curved, now that you ask...", "tells": true}, {"label": "Did you see the director?", "reply": "Wonderful girl. Gave me a shrimp. Took it back.", "retry_s": 20}, {"label": "How much did you donate?", "reply": "My presence.", "retry_s": 20}]},
         "view": {"event": "Did anyone use the lighthouse door after Felix came down?", "note": "Lord Pim was leaning on the whale exhibit; the door log shows the director's master key going in at 21:41."},
         "kind": "wrong_spot",
         "note": "Lord Pim leaned on a model whale.",
-        "verify": "Call Lord Pim (Witness Statements)." }
+        "verify": "Call Lord Pim (Witness Statements).", "truth": "He was leaning on a model whale" }
     ]
   }
 }

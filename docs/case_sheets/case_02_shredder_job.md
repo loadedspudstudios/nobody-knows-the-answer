@@ -363,7 +363,7 @@ Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on
 
 Doug Pruitt invented employee 'Gus Tavish', paid him $4,000 a month for a year into an account mailed to Doug's own house, and used it to buy a food truck. When Linda asked who Gus was, Doug came back at 19:12 and shredded the payroll binder.
 
-**Contradictions the board will flag**
+**Contradictions** (nobody is told: the team says so with red twine)
 
 | Items | Kind | Note |
 |---|---|---|
@@ -387,6 +387,13 @@ Doug Pruitt invented employee 'Gus Tavish', paid him $4,000 a month for a year i
 - E04 (Building keycard log) → Intelligence Analyst: Re-check the keycard log (Camera and Keycard Logs).
 - E02 (Statement: Theo Marsh) → Field Investigator: Ask around about where Theo spent the evening (Witness Statements).
 - E12 (Witness: Lucky Clover Casino bartender) → Lead Investigator: Ask Theo where he really was (Suspect Files).
+
+**Not true** (P27-03: what belongs in the NOT TRUE corner of the board, 5 points each up to 10)
+
+- E02 (Statement: Theo Marsh, Lead Investigator), lie: At the casino, losing his car keys. Shown by E12 (Witness: Lucky Clover Casino bartender)
+- E03 (Statement: Doug Pruitt, Lead Investigator), lie: Came back at 19:12 to shred. Shown by E04 (Building keycard log)
+- E30 (Witness: Mr. Fenwick, guard next door, Field Investigator), mistake: He counted from the wrong end. Shown by E31 (Signed statement: Mr. Fenwick)
+- Half true, so no points either way: E15 (Interview: Doug Pruitt (cracked)); E29 (Archive: payroll setup, G. Tavish); E33 (Audit memo: the office manager's copy); E36 (Interview: Doug Pruitt, about next week); E41 (Forum post: 'GusDad14')
 
 **Key links (score bonus)**
 

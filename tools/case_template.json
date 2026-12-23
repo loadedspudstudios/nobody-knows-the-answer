@@ -111,6 +111,14 @@
       "E01": {"role": "intel", "tool": "access_logs", "text": "TODO which tool to check"},
       "E05": {"role": "lead", "tool": "suspect_files", "text": "TODO which tool to check"}
     },
+    "reliability": {
+      "untrue": [
+        { "item": "E01", "kind": "lie", "truth": "TODO what innocent 1 really did", "by": "E05" },
+        { "item": "E03", "kind": "lie", "truth": "TODO what the culprit really did", "by": "E04" },
+        { "item": "E30", "kind": "mistake", "truth": "TODO what the witness really saw", "by": "E31" }
+      ],
+      "half": []
+    },
     "rooms": ["interrogation", "forensics", "cctv", "archive"],
     "interrogation": {
       "questions": [["TODO question 1A", "TODO question 1B", "TODO question 1C"], ["TODO question 2A", "TODO question 2B", "TODO question 2C"], ["TODO question 3A", "TODO question 3B", "TODO question 3C"]],
@@ -144,8 +152,8 @@
         {"find": "TODO-LOOK-A", "pool": ["TODO-LOOK-A", "TODO-LOOK-B", "TODO-LOOK-C"]}
       ],
       "herrings": [
-        {"witness": {"title": "TODO false witness 2", "pin": {"piece": "quote", "big": "TODO BIG WORDS", "fact": "TODO one short fact"}, "body": "TODO false witness 2 puts innocent 2 at the scene", "timestamp": "22:10"}, "tell": {"title": "TODO false witness 2, again", "pin": {"piece": "quote", "big": "TODO BIG WORDS", "fact": "TODO one short fact"}, "body": "TODO what they really saw or heard"}, "interview": {"title": "TODO ask false witness 2 again", "prompt": "TODO one line", "options": [{"label": "TODO choice A", "reply": "TODO reply", "retry_s": 20}, {"label": "TODO choice B (right)", "reply": "TODO reply", "tells": true}, {"label": "TODO choice C", "reply": "TODO reply", "retry_s": 20}]}, "view": {"event": "TODO the question both sides answer?", "note": "TODO who is right, and why"}, "kind": "mistaken_identity", "note": "TODO what they really saw", "verify": "TODO ask false witness 2 again"},
-        {"witness": {"title": "TODO false witness 3", "pin": {"piece": "quote", "big": "TODO BIG WORDS", "fact": "TODO one short fact"}, "body": "TODO false witness 3 puts innocent 2 at the scene", "timestamp": "22:20"}, "tell": {"title": "TODO false witness 3, again", "pin": {"piece": "quote", "big": "TODO BIG WORDS", "fact": "TODO one short fact"}, "body": "TODO what they really saw or heard"}, "interview": {"title": "TODO ask false witness 3 again", "prompt": "TODO one line", "options": [{"label": "TODO choice A", "reply": "TODO reply", "retry_s": 20}, {"label": "TODO choice B (right)", "reply": "TODO reply", "tells": true}, {"label": "TODO choice C", "reply": "TODO reply", "retry_s": 20}]}, "view": {"event": "TODO the question both sides answer?", "note": "TODO who is right, and why"}, "kind": "mistaken_identity", "note": "TODO what they really saw", "verify": "TODO ask false witness 3 again"}
+        {"witness": {"title": "TODO false witness 2", "pin": {"piece": "quote", "big": "TODO BIG WORDS", "fact": "TODO one short fact"}, "body": "TODO false witness 2 puts innocent 2 at the scene", "timestamp": "22:10"}, "tell": {"title": "TODO false witness 2, again", "pin": {"piece": "quote", "big": "TODO BIG WORDS", "fact": "TODO one short fact"}, "body": "TODO what they really saw or heard"}, "interview": {"title": "TODO ask false witness 2 again", "prompt": "TODO one line", "options": [{"label": "TODO choice A", "reply": "TODO reply", "retry_s": 20}, {"label": "TODO choice B (right)", "reply": "TODO reply", "tells": true}, {"label": "TODO choice C", "reply": "TODO reply", "retry_s": 20}]}, "view": {"event": "TODO the question both sides answer?", "note": "TODO who is right, and why"}, "kind": "mistaken_identity", "note": "TODO what they really saw", "verify": "TODO ask false witness 2 again", "truth": "TODO what it really was"},
+        {"witness": {"title": "TODO false witness 3", "pin": {"piece": "quote", "big": "TODO BIG WORDS", "fact": "TODO one short fact"}, "body": "TODO false witness 3 puts innocent 2 at the scene", "timestamp": "22:20"}, "tell": {"title": "TODO false witness 3, again", "pin": {"piece": "quote", "big": "TODO BIG WORDS", "fact": "TODO one short fact"}, "body": "TODO what they really saw or heard"}, "interview": {"title": "TODO ask false witness 3 again", "prompt": "TODO one line", "options": [{"label": "TODO choice A", "reply": "TODO reply", "retry_s": 20}, {"label": "TODO choice B (right)", "reply": "TODO reply", "tells": true}, {"label": "TODO choice C", "reply": "TODO reply", "retry_s": 20}]}, "view": {"event": "TODO the question both sides answer?", "note": "TODO who is right, and why"}, "kind": "mistaken_identity", "note": "TODO what they really saw", "verify": "TODO ask false witness 3 again", "truth": "TODO what it really was"}
       ]
     }
   },

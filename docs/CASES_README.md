@@ -27,6 +27,7 @@ The target after launch is **one new case a month**.
 6. **The signature minigame** (D16). Put the deciding fact in the item that `needs` points at, word for word.
 7. **The chains (1 h).** D16 to D19 open when a teammate pins the right item, D20 when a lift comes back smudged. Read each one from the other side: does that pin really give them something new to ask?
    Then the five longer `jobs`: the exam table, a lab comparison, a money trail, a CCTV request and a records search. The still should prove a statement wrong.
+   Then `reliability`: what isn't true, and what really happened in one short, funny line.
 8. **The rooms (1 h).** Interview tells, lab, CCTV and the Archive box.
 9. **Replays (`vary`, 30 min).** Two more false witnesses and two or three small details to swap.
 10. **Check as you go:** `python3 tools/new_case.py --check` lists the TODOs left and anything that doesn't fit.
@@ -65,7 +66,7 @@ Every run deals a case from a random seed (`src/case/case_variation.gd`). The cu
 `vary` holds what the seed picks from:
 
 - `details[]`: `{find, pool}`. `find` is replaced everywhere by a word from `pool`, which includes itself. Never use a detail that proves something.
-- `herrings[]`: 2 or more other false witnesses. Each has the `witness` statement, the `tell`, the `dig` (one option with `tells: true`), the `view` (event and note), `kind`, `note` and `verify`.
+- `herrings[]`: 2 or more other false witnesses. Each has the `witness` statement, the `tell`, the `dig` (one option with `tells: true`), the `view` (event and note), `kind`, `note`, `verify` and `truth` (what they really saw, for `reliability`).
 
 The validator is Python and the game is GDScript, so the dealing exists twice. After changing either, run `python3 tools/check_variants.py`: it deals every case both ways and compares them.
 
@@ -76,6 +77,8 @@ The validator is Python and the game is GDScript, so the dealing exists twice. A
 - At least 3 designed **handoffs**: facts that only make sense when two roles talk.
 - At least one real **lie** (culprit) and at least one **red herring** contradiction (an innocent suspect lying about something embarrassing).
 - Exactly 3 **key links** that give the board score bonus.
+- 3 to 6 things that **aren't true**, from at least two departments (`reliability`).
+- **Nobody knows the answer** (P27-04): at 2, 3 and 4 players, no player's own items settle Who, How and Why together.
 - 2 phone tip-offs: one helpful, one comedic or mildly helpful.
 
 ## Schema (short)
@@ -97,6 +100,9 @@ The validator is Python and the game is GDScript, so the dealing exists twice. A
 - `leads_from[]` (P24-05, on evidence, up to 3): follow-ups that appear in the holder's leads once the item is packed. `{dig, text}` points at one of their own minigames without giving the answer away. `{ask, kind, who}` fills in a request slip for another department (`kind` 0 where were they, 1 what did they touch, 2 why would they do it).
 - `contradictions[]`: pairs of evidence ids the board flags with "?!" when strung together. `kind` is `lie`, `red_herring`, `witness_conflict`, `forgery` or `linked_fact`. Only the host ever sees this.
 - `key_links[]`: 3 pairs plus string type, used for scoring. `answers` says which question the link settles (`who`, `how`, `why`, one each). P14-05 role balance: every player slot at 2, 3 and 4 players holds a key-link item, at 2 players every key link crosses both players, and no role holds more than 40% of the key-link items.
+- `reliability{}` (P27-03, host only): what belongs in the NOT TRUE patch on the board.
+  - `untrue[]`: 3 to 6 of `{item, kind: "lie"|"mistake"|"forgery", truth, by}`. `truth` is what really happened (42 characters at most) and is printed on the results paper. `by` is the item that shows it; it has to come from another department, unless it is the witness's own tell. Every false side of a `two_views` pair and every false witness must be listed.
+  - `half[]`: items that are partly true (a cracked interview that still dodges something). They count neither way.
 - `two_views[]` (P15-04, host only): exactly 2 pairs `{id, event, a, b, true: "a"|"b", explains, note}`. Two roles get different accounts of one event; `true` names the right side, `explains` is a third reachable item that shows why the other side is a lie or a mistake. The two sides must reach different roles. Strung together they flag ?! like contradictions (not on 3-star cases).
 - `witness_tells[]` (P15-05, host only): at least 1 `{witness, tell, dig, kind, note}`. `witness` is a visible Field witness statement that is the wrong side of a `two_views` pair; `tell` is a hidden Field follow-up (wasn't wearing glasses, was asleep, owes the suspect money) that `dig` unlocks and that the pair names as its `explains`.
 - `verifies{}` (P15-02, host only): `eid -> {role, tool, text}`. When someone marks that item Doubtful on the board, the holder of `role` gets a verification lead with `text` (up to 80 characters; say which tool, never which side is true). Items without an entry fall back to their own role and tool. Every `two_views` side needs an entry.

@@ -509,8 +509,8 @@ func editions() -> Array:
 		var sol := {"who": label.call(c["suspects"], "name", s["who"]), "how": label.call(c["methods"], "label", s["how"]), "why": label.call(c["motives"], "label", s["why"]), "explanation": s["explanation"]}
 		var base := {"number": c["number"], "title": c["title"], "solution": sol, "team": team, "reputation": 1240, "gold": false}
 		out.append([id + "_won", base.merged({"solved": true, "reason": "Case solved. Try to look like you expected it.", "chosen": sol, "correct": {"who": true, "how": true, "why": true},
-			"parts": {"solved": 50, "links": 30, "time": 12, "paper": 5, "total": 97, "key_found": 3, "key_total": 3}, "score": 97, "rep": 97, "gold": true}, true)])
+			"parts": {"solved": 60, "links": 15, "calls": 10, "time": 7, "paper": 5, "total": 97, "calls_right": 3, "calls_wrong": 0, "key_found": 3, "key_total": 3}, "score": 97, "rep": 97, "gold": true}, true)])
 		out.append([id + "_lost", base.merged({"solved": false, "reason": "Wrong answer. The real culprit sent a thank-you card.", "chosen": sol, "correct": {"who": true, "how": false, "why": false},
-			"parts": {"solved": 0, "links": 10, "time": 0, "paper": 5, "total": 15, "key_found": 1, "key_total": 3}, "score": 15, "rep": 5}, true)])
+			"parts": {"solved": 0, "links": 5, "calls": 5, "time": 0, "paper": 5, "total": 15, "calls_right": 2, "calls_wrong": 1, "key_found": 1, "key_total": 3}, "score": 15, "rep": 5}, true)])
 		out.append([id + "_late", base.merged({"solved": false, "reason": "Time ran out before anybody accused anybody.", "chosen": {}, "correct": {}, "parts": {}, "score": 0, "rep": 0}, true)])
 	return out

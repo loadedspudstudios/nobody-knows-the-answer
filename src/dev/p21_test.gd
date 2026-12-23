@@ -187,7 +187,7 @@ func shots(prefix: String, snap: Callable) -> void:
 		await _wait(0.4)
 		await snap.call("%s_p21_wardrobe_%s.png" % [prefix, tab])
 	(ui.get("_wardrobe") as WardrobeUI).close()
-	# Results, both pages.
+	# Results, the first and the last page.
 	var c: Dictionary = d._cases["case_01"]
 	var photo: Array = []
 	var of := {}
@@ -196,7 +196,7 @@ func shots(prefix: String, snap: Callable) -> void:
 		of[k + 1] = k
 	var res := {"number": "001", "title": c["title"], "solved": false, "reason": "The accusation didn't hold up in court.", "solution": CaseLibrary.solution_text(c), "score": 24, "rep": 3,
 		"reputation": 12, "team": ["Josh", "Priya", "Big Dave", "Mo"], "correct": {"who": false, "how": true, "why": false}, "chosen": {"who": "Gordon Pike", "how": "Rolled it out on a pie tent dolly", "why": "Second place, four years running"},
-		"parts": {"solved": 0, "links": 10, "time": 8, "paper": 6, "key_found": 2, "key_total": 3, "total": 24}, "gold": false, "record": 1, "mistake": STORY[0][3],
+		"parts": {"solved": 0, "links": 10, "calls": 5, "time": 6, "paper": 3, "calls_right": 1, "key_found": 2, "key_total": 3, "total": 24}, "gold": false, "record": 1, "mistake": STORY[0][3],
 		"titles": {1: {"id": "misidentification", "n": 1}, 2: {"id": "string_theorist", "n": 7}, 3: {"id": "coffee_addict", "n": 4}}, "news": {1: ["Cowboy hat", "Perfect disguise"]}, "photo": photo, "photo_of": of}
 	ui.call("_on_results", res)
 	await _wait(1.6)

@@ -419,7 +419,7 @@ func _status_hover() -> void:
 		var it: Dictionary = board.items[iid]
 		var t := "Note" if str(it["d"].get("kind", "")) == "note" else str(it["d"].get("title", ""))
 		_status.text = t + ("  (%s)" % it["nm"] if str(it.get("nm", "")) != "" else "")
-		var tag := EvidenceType.line(it["d"])  # P24-01
+		var tag := EvidenceType.line(it["d"], board.quality(iid))  # P24-01, P27-02
 		if tag != "":
 			_status.text += "\n" + tag
 		if _stacked_here() != "":
@@ -430,7 +430,8 @@ func _status_hover() -> void:
 		var s: Dictionary = board.strings[sid]
 		_status.text = InvestigationBoard.STRING_LABELS[s["t"]] + ("  (%s)" % s["nm"] if str(s.get("nm", "")) != "" else "")
 		return
-	_status.text = ""
+	_status.text = "" if not InvestigationBoard.in_doubt(_hover_point) or board.doodle \
+		else "Don't believe it? Hang it here.  (%d of %d)" % [board.calls().size(), InvestigationBoard.DOUBTS]
 
 
 ## A ball of twine with what it means written under it.

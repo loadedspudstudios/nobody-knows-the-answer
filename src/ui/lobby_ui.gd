@@ -12,6 +12,7 @@ var _briefing: CaseFile  # the same file, held at the side while everybody still
 var _results: Newspaper
 var _wardrobe: WardrobeUI
 var _records: RecordUI  # P21-02
+var _recap: RecapPage  # P27-05: page two
 var _team_page: TeamPage  # P21-01: the back of the results paper
 var _turn_ms: int = 0  # when the paper turns itself over
 var _reveal: RevealSequence
@@ -95,6 +96,11 @@ func _ready() -> void:
 	_records = RecordUI.new()
 	_records.closed.connect(func() -> void: _set_modal(false))
 	_root.add_child(_records)
+	_recap = RecapPage.new()
+	_recap.visible = false
+	_root.add_child(_recap)
+	UiKit.fit(_recap, Newspaper.DESIGN, 0.96)
+	UiKit.backdrop(_recap)
 	_team_page = TeamPage.new()
 	_team_page.visible = false
 	_team_page.posed.connect(func(i: int) -> void: _director().request_pose.rpc_id(1, i))
@@ -489,17 +495,26 @@ func _on_results(r: Dictionary) -> void:
 	_results.visible = true
 	_results.set_hint("[Space] Turn the page")
 	_results.spin_in()
+	if r.has("recap"):  # ghosts don't get one
+		_recap.print_page(r)
 	_team_page.print_page(r, multiplayer.get_unique_id())
 	_turn_ms = Time.get_ticks_msec() + PAGE_ONE_MS
 
 
 const PAGE_ONE_MS: int = 18000
+const PAGE_TWO_MS: int = 20000
 
 
-## P21-01: over to the team photo. The mouse comes free to pick a pose; the number keys work too.
+## P27-05: over to who found what, then P21-01: the team photo. There the mouse comes free to pick a pose; the number keys work too.
 func turn_page() -> void:
 	_turn_ms = 0
+	var next_is_recap := _results.visible and last_result.has("recap")
 	_results.visible = false
+	_recap.visible = next_is_recap
+	if next_is_recap:
+		_turn_ms = Time.get_ticks_msec() + PAGE_TWO_MS
+		Sfx.play_ui(get_tree(), "paper", -6.0)
+		return
 	_team_page.visible = true
 	Sfx.play_ui(get_tree(), "paper", -6.0)
 	_set_modal(true)
@@ -508,6 +523,7 @@ func turn_page() -> void:
 func _on_lobby() -> void:
 	close_folder()
 	_results.visible = false
+	_recap.visible = false
 	_turn_ms = 0
 	_team_page.stop()
 	if _team_page.visible:
@@ -584,7 +600,7 @@ func toggle_reader_data(d: Dictionary) -> void:
 # --- per-frame + input ----------------------------------------------------------------------
 
 func _process(_delta: float) -> void:
-	if _turn_ms > 0 and Time.get_ticks_msec() > _turn_ms and _results.visible:
+	if _turn_ms > 0 and Time.get_ticks_msec() > _turn_ms and (_results.visible or _recap.visible):
 		turn_page()
 	if _timer_end_ms > 0:
 		var left := maxi(0, _timer_end_ms - Time.get_ticks_msec()) / 1000
@@ -648,7 +664,7 @@ func _unhandled_input(event: InputEvent) -> void:
 					show_toast("Look at the teammate you want to swap roles with.")
 		Session.State.RESULTS:
 			if event.is_action_pressed("skip"):
-				if _results.visible:
+				if _results.visible or _recap.visible:
 					turn_page()
 				elif _team_page.visible:
 					d.request_continue.rpc_id(1)

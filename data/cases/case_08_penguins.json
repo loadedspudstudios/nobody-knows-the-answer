@@ -299,6 +299,14 @@
     "E01": {"role": "intel", "tool": "access_logs", "text": "Check the penguin house door log (Camera and Keycard Logs)."},
     "E05": {"role": "lead", "tool": "suspect_files", "text": "Ask Nina about the 14:45 count (Suspect Files)."}
   },
+  "reliability": {
+    "untrue": [
+      { "item": "E01", "kind": "lie", "truth": "Skipped the count for an ice cream", "by": "E05" },
+      { "item": "E02", "kind": "lie", "truth": "Went in through the gate at 14:34", "by": "E04" },
+      { "item": "E29", "kind": "mistake", "truth": "The penguin was a handbag", "by": "E30" }
+    ],
+    "half": ["E03", "E14", "E35"]
+  },
   "rooms": ["interrogation", "forensics", "cctv", "archive"],
   "interrogation": {
     "questions": [
@@ -378,14 +386,14 @@
         "view": {"event": "Where was Dolly at 15:05?", "note": "Hettie saw her own niece loading a tripod bag; Dolly was live on video with the flamingos from 14:40 to 15:31."},
         "kind": "mistaken_identity",
         "note": "The 'penguin' was a tripod bag, and Dolly was Hettie's niece.",
-        "verify": "Call Hettie (Witness Statements)." },
+        "verify": "Call Hettie (Witness Statements).", "truth": "It was a bag for a tripod" },
       { "witness": {"title": "Witness: Alfie, age 6", "pin": {"piece": "quote", "big": "IT WENT IN A PRAM", "fact": "the sunglasses lady, 15:02"}, "body": "The sunglasses lady had a penguin in a pram! It had a bottle! She said 'who's a good boy' and it burped! It was two minutes past three, I can tell the time now!", "timestamp": "15:02"},
         "tell": {"title": "Signed statement: Alfie", "pin": {"piece": "quote", "big": "MY BABY BROTHER", "fact": "in his penguin suit"}, "body": "It was a bit like my brother. He's got a penguin suit. And it was a bit like our pram. And it was a bit like Mum. Mum has sunglasses."},
         "interview": {"title": "Interview: Alfie, age 6", "prompt": "Alfie is standing on one leg. Three questions.", "options": [{"label": "What time is it now?", "reply": "The big hand is on the frog.", "retry_s": 20}, {"label": "Whose pram was it?", "reply": "Um. It had my drawing on it.", "tells": true}, {"label": "Do you like penguins?", "reply": "I like the ones that aren't in prams best.", "retry_s": 20}]},
         "view": {"event": "Where was Dolly at 15:02?", "note": "Alfie saw his own mother pushing his brother; Dolly was live on video with the flamingos from 14:40 to 15:31."},
         "kind": "mistaken_identity",
         "note": "The 'penguin' was Alfie's baby brother in a costume.",
-        "verify": "Call Alfie (Witness Statements)." }
+        "verify": "Call Alfie (Witness Statements).", "truth": "It was his baby brother" }
     ]
   }
 }

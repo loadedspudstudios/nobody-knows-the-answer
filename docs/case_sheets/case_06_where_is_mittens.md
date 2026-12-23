@@ -369,7 +369,7 @@ Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on
 
 Kev's Pet Finders has a 100% success rate because Kevin hides the pets first. At 07:40 he lured Mittens into his red wagon with a can of tuna, parked her in his tree house with a cushion and more tuna, and planned to 'find' her once the reward went up. He'd already logged her as '$50 pending' before the poster existed.
 
-**Contradictions the board will flag**
+**Contradictions** (nobody is told: the team says so with red twine)
 
 | Items | Kind | Note |
 |---|---|---|
@@ -394,6 +394,14 @@ Kev's Pet Finders has a 100% success rate because Kevin hides the pets first. At
 - E04 (Doorbell camera, house 2) → Intelligence Analyst: Re-check the doorbell camera (Camera and Keycard Logs).
 - E02 (Statement: Dennis Trout) → Intelligence Analyst: Check the car wash loyalty card (Camera and Keycard Logs).
 - E05 (Sudsy's Car Wash loyalty card) → Lead Investigator: Ask Dennis about his Saturday mornings (Suspect Files).
+
+**Not true** (P27-03: what belongs in the NOT TRUE corner of the board, 5 points each up to 10)
+
+- E01 (Statement: Kevin Pham, Lead Investigator), lie: Two hours late, and smelling of tuna. Shown by E12 (Witness: Mrs. Ono, paper route 3 customer)
+- E02 (Statement: Dennis Trout, Lead Investigator), lie: He washed the car. Rule 14b!. Shown by E05 (Sudsy's Car Wash loyalty card)
+- E03 (Statement: Barb Kowalski, Lead Investigator), lie: She buys 40 cans a week. Shown by E07 (Pet store receipts: B. Kowalski)
+- E31 (Witness: Mr. Delgado, house 5, jogger, Field Investigator), mistake: The cat was a box of salmon. Shown by E32 (Signed statement: Mr. Delgado)
+- Half true, so no points either way: E16 (Interview: Kevin Pham (cracked)); E17 (Warrant: Copy Cat Print Shop order); E37 (Interview: Kevin Pham, about the wagon); E42 (Scheduled post: 'WE FOUND HER!')
 
 **Key links (score bonus)**
 

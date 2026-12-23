@@ -126,8 +126,9 @@ const SHORT: Dictionary = {Roles.LEAD: "LEAD", Roles.FORENSIC: "FORENSICS", Role
 
 
 ## One line for a mouse-over: "#14  CCTV STILL  INTEL  ON FILE".
-static func line(d: Dictionary) -> String:
+## P27-02: `now` is what the team has made of it since, and takes the place of what the label said when it was packed.
+static func line(d: Dictionary, now: String = "") -> String:
 	var l: Dictionary = d.get("label", {})
 	if l.is_empty():
 		return ""
-	return " · ".join([number(d), NAMES.get(of_sheet(d), ""), origin(d), str(l.get("state", ""))])
+	return " · ".join([number(d), NAMES.get(of_sheet(d), ""), origin(d), now if now != "" else str(l.get("state", ""))])

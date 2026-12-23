@@ -371,7 +371,7 @@ Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on
 
 Shaw discovered the museum's famous Captain's Compass was a replica. Nadia had sold the real one to Meridian Antiquities for $220,000. She printed a fake note signed 'F.M.' to lure Shaw up the lighthouse and frame Felix, went up at 21:41 with her master key, struck Shaw with the display telescope, and staged a fall down the stairs.
 
-**Contradictions the board will flag**
+**Contradictions** (nobody is told: the team says so with red twine)
 
 | Items | Kind | Note |
 |---|---|---|
@@ -396,6 +396,14 @@ Shaw discovered the museum's famous Captain's Compass was a replica. Nadia had s
 - E04 (Lighthouse door log) → Intelligence Analyst: Re-check the lighthouse door log (Camera and Keycard Logs).
 - E02 (Statement: Felix Moreau) → Intelligence Analyst: Check the lighthouse door log for guest passes (Camera and Keycard Logs).
 - E13 (Witness: Omar, gala bartender) → Lead Investigator: Ask Felix about the lighthouse (Suspect Files).
+
+**Not true** (P27-03: what belongs in the NOT TRUE corner of the board, 5 points each up to 10)
+
+- E01 (Statement: Nadia Okafor, Lead Investigator), lie: Her key opened the lighthouse at 21:41. Shown by E04 (Lighthouse door log)
+- E02 (Statement: Felix Moreau, Lead Investigator), lie: Went up to argue about footnotes. Shown by E13 (Witness: Omar, gala bartender)
+- E11 (Lab: note signed 'F.M.', Forensics Specialist), forgery: Printed in the director's office. Shown by E08 (Museum office printer log)
+- E32 (Witness: Captain Hal, retired keeper, Field Investigator), mistake: His stool faced the ballroom. Shown by E33 (Signed statement: Captain Hal)
+- Half true, so no points either way: E17 (Interview: Nadia Okafor (cracked)); E38 (Interview: Nadia Okafor, about the consulting)
 
 **Key links (score bonus)**
 
