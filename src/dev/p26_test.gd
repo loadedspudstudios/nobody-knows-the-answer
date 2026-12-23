@@ -79,6 +79,7 @@ func host_run() -> Dictionary:
 	inv._roles[1] = [Roles.FIELD]
 	# P26-02: what each way of asking gets you
 	var w: Dictionary = _jobs("witness")[0]
+	work.host_open_after("D21")  # P33: somebody has found them
 	inv._roles[1] = [Roles.LEAD]
 	work.host_step(1, w["id"], 0, 1)
 	var kept_out := int(work.host_state(w["id"])["step"]) == 0
@@ -195,6 +196,7 @@ func shots(prefix: String, snap: Callable) -> void:
 	for r: String in Roles.ALL:
 		inv.paper[r] = 6
 	inv._c_paper.rpc(inv.paper)
+	work.host_open_after("D21")
 	work.host_sync_to(1)
 	for e: Dictionary in inv._case["evidence"]:
 		if not e.get("hidden", false) and not inv.evidence.any(func(x: Dictionary) -> bool: return x["id"] == e["id"]):

@@ -127,7 +127,7 @@
         { "label": "Key Person policy application", "reply": "Warrant granted. The application reaches Intel in about 30 seconds.", "unlocks": "E16", "delay_s": 30 },
         { "label": "Mei's blender receipt", "reply": "Denied. 'Give her the blender back, though.'" }
       ] },
-    { "id": "D5", "role": "forensic", "tool": "print_compare", "action": "lift", "model": "PROP_EvHoneyJar", "title": "Lift the print: tea station spoon", "prompt": "Dust the spoon, then pick the best of three lifts.",
+    { "id": "D5", "role": "forensic", "tool": "print_compare", "action": "lift", "model": "PROP_EvHoneyJar", "title": "Lift the print: tea station spoon", "prompt": "Brush it clean. Tell the Lead what you see.",
       "options": [
         { "label": "Lift 1: honey-sticky smear", "reply": "Too sticky. The card is now stuck to the brush.", "inconclusive": "E37" },
         { "label": "Lift 2: clean index finger", "reply": "Clean lift! It's in Print Compare now.", "unlocks": "E17" },
@@ -145,7 +145,7 @@
         { "label": "Fibers", "reply": "Red wool. From a cardigan. The lab already guessed.", "retry_s": 45 },
         { "label": "Blood / DNA", "reply": "No blood. Just paperwork cuts. So many overdue bills.", "retry_s": 45 }
       ] },
-    { "id": "D8", "role": "intel", "tool": "access_logs", "action": "crossref", "title": "Cross-reference two logs", "prompt": "Pick a pair of entries. If they line up, the station prints a MATCH card for the board.",
+    { "id": "D8", "role": "intel", "tool": "access_logs", "action": "crossref", "title": "Find the fake: lost property", "prompt": "One thing on the tray isn't real.",
       "options": [
         { "label": "Camera 21:58 tea station + camera 22:16 mugs", "reply": "MATCH! Printing a timeline card.", "unlocks": "E20", "print": true },
         { "label": "Karaoke log 22:05 + camera 21:58", "reply": "Kyle edited the queue at 22:05. Rude, but songs aren't poison. Mostly.", "retry_s": 15 },
@@ -169,7 +169,7 @@
         { "label": "21:30 to 21:45", "from": "21:30", "to": "21:45", "reply": "He was arguing about a blender, in perfect health.", "retry_s": 15 },
         { "label": "21:58 to 22:10", "from": "21:58", "to": "22:10", "reply": "Warm tea, fifteen minutes, one song. That fits. Exam note added.", "unlocks": "E33" }
       ] },
-    { "id": "D17", "role": "intel", "tool": "access_logs", "action": "crossref", "title": "Cross-reference: the staff door", "prompt": "The staff door has a sensor. Which entry goes with it?",
+    { "id": "D17", "role": "intel", "tool": "access_logs", "action": "crossref", "title": "Find the fake: the staff door", "prompt": "One thing on the tray isn't real.",
       "options": [
         { "label": "Staff door 21:57 + Kyle's login 22:05", "reply": "No match. Kyle came from the bathrooms, singing.", "retry_s": 15 },
         { "label": "Staff door 21:57 + Mei's text 21:31", "reply": "No match. The text is about a blender.", "retry_s": 15 },
@@ -192,7 +192,8 @@
         { "label": "Freeze it", "reply": "It's a honey lolly now. With a brush in it.", "retry_s": 20 },
         { "label": "Warm the honey off", "reply": "It slid right off. A clean print is on its way.", "unlocks": "E17", "delay_s": 30 },
         { "label": "Lick it", "reply": "No. The lab keeps a list of people who ask that.", "retry_s": 20 }
-      ] }
+      ] },
+    { "id": "D21", "role": "field", "tool": "witness_statements", "action": "faces", "title": "Follow the details: who saw it?", "prompt": "Somebody saw it happen. Find their face.", "options": [{"label": "The face that fits", "reply": "It's Gary! You can ring them now.", "next": true}] }
   ],
   "jobs": [
     { "id": "J1", "kind": "exam", "role": "forensic", "tool": "evidence_exam", "model": "PROP_EvMug", "title": "Hallway mug: \"Sing Loud, Drink Tea\"", "unlocks": "E38", "steps": [
@@ -262,7 +263,7 @@
         { "label": "Duet request", "icon": "record", "reply": "Handed in tonight." }
       ] }
     ] },
-    {"id": "J6", "kind": "witness", "role": "field", "tool": "witness_statements", "title": "Interview: Gary, regular", "witness": "E11", "unlocks": "E22", "steps": [
+    {"id": "J6", "after": "D21", "kind": "witness", "role": "field", "tool": "witness_statements", "title": "Interview: Gary, regular", "witness": "E11", "unlocks": "E22", "steps": [
       {"type": "approach", "prompt": "Gary is on his fourth basket of fries. He can talk and chew.", "say": ["Hey, pal. Pull up a stool. On your end.", "Gary. Regular. Table by the fries.", "Easy! I'm a customer! I have a loyalty card!"]},
       {"type": "ask", "answer": 1, "options": [{"label": "What's your song?", "reply": "I don't sing. I clap."}, {"label": "Could you see the tea station?", "replies": ["Sort of. There's a lamp in the way.", "Clear as day. It's next to the fries.", "Yes! Fine! I was staring at the honey!"]}, {"label": "How many fries is that?", "reply": "Tonight?"}]},
       {"type": "ask", "answer": 2, "options": [{"label": "Who sings best here?", "reply": "The fryer."}, {"label": "Did you see the show?", "reply": "I saw the first half of the end."}, {"label": "What colour were they wearing?", "reply": "Red. Woolly red. Like a warm fire hydrant."}]},

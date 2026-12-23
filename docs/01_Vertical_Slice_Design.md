@@ -19,7 +19,7 @@ A slice playtest is a success when a group of 2 to 4 friends can:
 
 ### The Rule of Three (slice-wide constraint)
 
-Any time a player chooses between things, there are **2 or 3 options, never more**. This applies to every menu, tool list, accusation field, cosmetic category and string type in the slice. Content beyond three options is post-slice work.
+Any time a player chooses between things, there are **2 or 3 options, never more**. This applies to every menu, tool list, accusation field, cosmetic category and string type in the slice. Content beyond three options is post-slice work. Since Phase 33 it covers menus and answers only: things you search through (prints on a trunk, cards on a tray, faces, files) can be more.
 
 | Place a choice happens | Slice options |
 |---|---|
@@ -152,8 +152,8 @@ Four roles in the slice. Each role owns one workstation with exactly three tools
 
 | Players | Assignment |
 |---|---|
-| 2 | P1: Lead + Field. P2: Forensic + Intelligence |
-| 3 | P1: Lead + Field. P2: Forensic. P3: Intelligence |
+| 2 | P1: Lead. P2: Forensic + Intelligence + Field |
+| 3 | P1: Lead. P2: Forensic + Intelligence. P3: Field |
 | 4 | One role each |
 | 5–6 (post-slice) | Add Records Clerk (filing cabinets) and Phone Desk roles |
 
@@ -161,7 +161,8 @@ Four roles in the slice. Each role owns one workstation with exactly three tools
 
 - Ties (two players want the same desk) and unclaimed roles are resolved randomly by the host when the case starts.
 - During the briefing there is a **15-second switch window**: two players who both press the swap button while looking at each other trade roles.
-- With 2 or 3 players, claiming either half of a combined pair (for example Lead) claims the whole pair (Lead + Field).
+- With 2 or 3 players, claiming one half of a combined pair (for example Forensics) claims the whole pair.
+- The Lead only leads (P33-01): they hold the manual, so they never hold evidence too. If the Lead leaves for good, whoever takes over passes their evidence roles to a teammate, as long as there is one.
 
 ### Private information, the core tension
 
@@ -508,6 +509,6 @@ The game **never randomly destroys or hides important evidence**. Anything dropp
 
 Murder cases get a library of 30 physical weapon pieces in lookalike families (3 to 5 items each of similar shape, colour and description: a revolver next to a starter pistol and a hot glue gun; a baseball bat next to a rolling pin). A murder case shows 3 lookalikes from one family (Rule of Three), Forensics examines them for the tell that matters, and Intelligence ties the right one to a purchase record. Full list in `03_Development_Phases.md`, C11.
 
-## 19. The Lead's manual (planned, Phase 33)
+## 19. The Lead's manual (Phase 33, step 1 built)
 
-Approved by Josh 2026-12-23. The Lead gets a manual and guides the other roles through their mini games, in the spirit of Keep Talking and Nobody Explodes. Each mini game comes in three levels, each case deals a random set that fits its drawer, and every object on the board is labelled WHO, HOW or WHY. Once built, it changes three things above: the Rule of Three covers menus and answers but not things you search through (section 1), the Lead no longer shares a player with Field in teams of 2 and 3 (section 9), and harder cases need more clues per slot (section 10). The full list is in [`09_Role_Mini_Games.md`](09_Role_Mini_Games.md).
+Approved by Josh 2026-12-23. The Lead gets a manual and guides the other roles through their mini games, in the spirit of Keep Talking and Nobody Explodes. Each mini game comes in three levels, each case deals a random set that fits its drawer, and every object on the board is labelled WHO, HOW or WHY. It changes three things above: the Rule of Three covers menus and answers but not things you search through (section 1, done), the Lead no longer shares a player with Field in teams of 2 and 3 (section 9, done), and harder cases need more clues per slot (section 10, step 3). The full list is in [`09_Role_Mini_Games.md`](09_Role_Mini_Games.md).

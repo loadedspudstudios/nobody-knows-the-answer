@@ -130,7 +130,7 @@
         { "label": "Vivian's insurance file", "reply": "Granted. Intel already has it. The judge says 'read your own files'." },
         { "label": "The caterer's shrimp invoice", "reply": "Denied. 'We will never know who took the shrimp.'" }
       ] },
-    { "id": "D5", "role": "forensic", "tool": "print_compare", "action": "lift", "model": "PROP_EvPrintCard", "title": "Lift the print: lighthouse railing", "prompt": "Dust the railing, then pick the best of three lifts.",
+    { "id": "D5", "role": "forensic", "tool": "print_compare", "action": "lift", "model": "PROP_EvPrintCard", "title": "Lift the print: lighthouse railing", "prompt": "Brush it clean. Tell the Lead what you see.",
       "options": [
         { "label": "Lift 1: a monocle smudge", "reply": "A perfect circle of nose grease. Very Felix. Not a print.", "retry_s": 15 },
         { "label": "Lift 2: rail dust and salt", "reply": "Sea air ruined this one.", "inconclusive": "E39" },
@@ -148,7 +148,7 @@
         { "label": "Metal comparison", "reply": "Sample sent. The lab will print the result when it's back.", "unlocks": "E21", "delay_s": 45 },
         { "label": "Toxicology", "reply": "Champagne. No toxins. Lovely vintage, though.", "retry_s": 45 }
       ] },
-    { "id": "D8", "role": "intel", "tool": "access_logs", "action": "crossref", "title": "Cross-reference two logs", "prompt": "Pick a pair of entries. If they line up, the station prints a MATCH card for the board.",
+    { "id": "D8", "role": "intel", "tool": "access_logs", "action": "crossref", "title": "Find the fake: lost property", "prompt": "One thing on the tray isn't real.",
       "options": [
         { "label": "Guest pass F-12 21:28 + pass F-12 21:33", "reply": "They line up: Felix went up and came down five minutes later. Twitchy, not deadly.", "retry_s": 15 },
         { "label": "Printer log 20:55 + master key 21:41", "reply": "MATCH! Printing a timeline card.", "unlocks": "E22", "print": true },
@@ -172,7 +172,7 @@
         { "label": "21:40 to 21:55", "from": "21:40", "to": "21:55", "reply": "Temperature, watch and shrimp all agree. Exam note added.", "unlocks": "E35" },
         { "label": "22:00 to 22:15", "from": "22:00", "to": "22:15", "reply": "Too warm for that. And he was found at 22:10, very much finished.", "retry_s": 15 }
       ] },
-    { "id": "D17", "role": "intel", "tool": "access_logs", "action": "crossref", "title": "Cross-reference: the key register", "prompt": "Every museum key is in the register. Which entry goes with it?",
+    { "id": "D17", "role": "intel", "tool": "access_logs", "action": "crossref", "title": "Find the fake: the key register", "prompt": "One thing on the tray isn't real.",
       "options": [
         { "label": "Lighthouse door 21:41 + key register", "reply": "MATCH! Printing a card for the board.", "unlocks": "E36", "print": true },
         { "label": "Felix's pass 21:28 + key register", "reply": "No match. A guest pass opens a door. It doesn't open a case.", "retry_s": 15 },
@@ -195,7 +195,8 @@
         { "label": "Add vinegar", "reply": "It's nearly a crisp now.", "retry_s": 20 },
         { "label": "Blow the salt away", "reply": "Off it goes. A clean print is on its way.", "unlocks": "E19", "delay_s": 30 },
         { "label": "Compare it with a seagull", "reply": "The seagull has an alibi. It was over there.", "retry_s": 20 }
-      ] }
+      ] },
+    { "id": "D21", "role": "field", "tool": "witness_statements", "action": "faces", "title": "Follow the details: who saw it?", "prompt": "Somebody saw it happen. Find their face.", "options": [{"label": "The face that fits", "reply": "It's Omar! You can ring them now.", "next": true}] }
   ],
   "jobs": [
     { "id": "J1", "kind": "exam", "role": "forensic", "tool": "evidence_exam", "model": "PROP_EvMug", "title": "Landing mug: \"I love footnotes\"", "unlocks": "E40", "steps": [
@@ -265,7 +266,7 @@
         { "label": "'does it melt?'", "icon": "text", "reply": "Only near candles." }
       ] }
     ] },
-    {"id": "J6", "kind": "witness", "role": "field", "tool": "witness_statements", "title": "Interview: Omar, gala bartender", "witness": "E13", "unlocks": "E24", "steps": [
+    {"id": "J6", "after": "D21", "kind": "witness", "role": "field", "tool": "witness_statements", "title": "Interview: Omar, gala bartender", "witness": "E13", "unlocks": "E24", "steps": [
       {"type": "approach", "prompt": "Omar is restocking the champagne. A few questions.", "say": ["Good evening. Would you like a virtual champagne?", "Omar, bar service. How can I help?", "Sir. Madam. Please. There are canapes present."]},
       {"type": "ask", "answer": 2, "options": [{"label": "How's the champagne?", "reply": "Flat. Like the speeches."}, {"label": "Who tips best?", "reply": "The dead fish exhibit."}, {"label": "What could you see from the bar?", "replies": ["Quite a lot. I'd rather not say who.", "The staff corridor, and the lighthouse door.", "Everything! The corridor! The door! Her!"]}]},
       {"type": "ask", "answer": 0, "options": [{"label": "Who used the staff corridor?", "reply": "Staff. One of them in rather a hurry."}, {"label": "Did the jazz band ever stop?", "reply": "They took one break. For shrimp."}, {"label": "Is that a real bow tie?", "reply": "It clips on. Tell nobody."}]},

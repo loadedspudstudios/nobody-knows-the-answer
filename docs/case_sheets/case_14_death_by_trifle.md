@@ -116,7 +116,7 @@ Sir Quentin Bunn, judge of The Nation's Nicest Bake, has been found face down in
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
 - **[D5] Lift the print: the freezer lid** (lift, Print Compare)  
-  _Breathe on it, then pick the best of three lifts._  
+  _Brush it clean. Tell the Lead what you see._  
   - Lift 1: a patch of frost → inconclusive, E37: "It might be a print. It has a pea in it."  
   - Lift 2: a fish finger: "It's a finger. It's not the kind we need."  
   - Lift 3: a small pink hand ✔ → E17: "Clean lift! It's in Print Compare now."  
@@ -203,8 +203,8 @@ Sir Quentin Bunn, judge of The Nation's Nicest Bake, has been found face down in
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D8] Cross-reference two logs** (crossref, Surveillance)  
-  _Pick a pair of entries. If they line up, the station prints a MATCH card._  
+- **[D8] Find the fake: lost property** (crossref, Surveillance)  
+  _One thing on the tray isn't real._  
   - Rotherham call 16:30 + the scream 17:10: "He'd hung up long before that. It lines up with a sulk."  
   - Pass 06 cold store 16:12 + stock sheet ✔ → E20: "MATCH! Printing a timeline card."  
   - Bun in the door 16:33 + pass 06 16:14 (locks 15s): "No match. Nineteen minutes apart. It's somebody else's bun."  
@@ -213,8 +213,8 @@ Sir Quentin Bunn, judge of The Nation's Nicest Bake, has been found face down in
   - The Rotherham number: ""Is that the police? Has he got his vest on?""  
   - The publisher: ""Page 61? He said he made it up in the bath.""  
   - Joyce: ""She's a good girl, our Marigold. She always finishes what she starts.""  
-- **[D17] Trace it: the angry email** (crossref, Surveillance) · opens when Lead Investigator pins E02  
-  _'Chef Bruno' wrote at 11:06. Line it up with another log._  
+- **[D17] Find the fake: the angry email** (crossref, Surveillance) · opens when Lead Investigator pins E02  
+  _One thing on the tray isn't real._  
   - Bruno's phone, 11:06 (locks 15s): "No match. It's a banana. He's been talking to a banana."  
   - 11:06 email + live TV times ✔ → E34: "They line up, and he was on air! Printing a card."  
   - Pass 06, 16:12 (locks 15s): "No match. He was buying time. And butter."  
@@ -287,6 +287,9 @@ Sir Quentin Bunn, judge of The Nation's Nicest Bake, has been found face down in
   - Can you stop filming? (locks 20s): "This IS stopped. That light's just friendly."  
   - Has there been any bread at all? ✔ → E35: "In Pudding Week? No. Well, there was that one on Monday..."  
   - Is the goat a witness? (locks 20s): "He ate my notes."  
+- **[D21] Follow the details: who saw it?** (faces, Witness Statements)  
+  _Somebody saw it happen. Find their face._  
+  - The face that fits ✔ → next hop: "It's Pam! You can ring them now."  
 
 - **[J6] Interview: Pam, camera 2** (witness, Witness Statements) → E22 (Signed statement: Pam)  
   - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
@@ -424,7 +427,7 @@ Page 61 of Sir Quentin's new book was the lemon drizzle Marigold's nana made up 
 **Evidence chains** (pinning the first item opens the task; the other department sees only the kind of task until then)
 
 - Field Investigator pins E12 (Witness: Pam, camera 2) → Forensics Specialist gets D16 (Time of death: Sir Quentin's last bite) → E33 · weapon, waiting card: "Work out when he had his last bite"
-- Lead Investigator pins E02 (Statement: Bruno Flambini) → Intelligence Analyst gets D17 (Trace it: the angry email) → E34 · alibi, waiting card: "Trace an angry email"
+- Lead Investigator pins E02 (Statement: Bruno Flambini) → Intelligence Analyst gets D17 (Find the fake: the angry email) → E34 · alibi, waiting card: "Trace an angry email"
 - Forensics Specialist pins E10 (Sir Quentin's head) → Field Investigator gets D18 (Re-interview: Pam, about the bread) → E35 · weapon, waiting card: "One more witness question"
 - Intelligence Analyst pins E06 (Email from 'Chef Bruno') → Lead Investigator gets D19 (Quick word: Bruno, about an email) → E36 · motive, waiting card: "A question about an email"
 

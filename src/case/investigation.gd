@@ -188,7 +188,7 @@ func _sanitize(e: Dictionary) -> Dictionary:
 func _sanitize_dig(g: Dictionary) -> Dictionary:
 	## P3B: a minigame as the player sees it. Replies, unlock targets and timings stay on the host.
 	var opts: Array = []
-	for o: Dictionary in g["options"]:
+	for o: Dictionary in g["options"] if not MiniGames.KIND_OF.has(g["action"]) else []:  # P33: those are dealt by MiniGames
 		var po := {"label": o["label"]}
 		if o.has("pos"):
 			po["pos"] = o["pos"]
@@ -591,8 +591,28 @@ func request_dig(dig_id: String, index: int) -> void:
 		return
 	var peer := _sender()
 	var g: Dictionary = _digs_by_id.get(dig_id, {})
-	if g.is_empty() or not (g["role"] in _roles.get(peer, [])) or not _station_ok(g["role"]):
+	if g.is_empty() or MiniGames.KIND_OF.has(g["action"]) or not (g["role"] in _roles.get(peer, [])) or not _station_ok(g["role"]):
 		return
+	_dig(peer, g, index)
+
+
+## P33: a mini game was won, or ended with a result that proves nothing (false if this dig has none of those).
+func host_game_over(dig_id: String, won: bool) -> bool:
+	var g: Dictionary = _digs_by_id[dig_id]
+	for i: int in (g["options"] as Array).size():
+		var o: Dictionary = g["options"][i]
+		if (won and (o.has("unlocks") or o.get("next", false))) or (not won and o.has("inconclusive")):
+			_dig(0, g, i)
+			return true
+	return false
+
+
+func dig_open(dig_id: String) -> bool:
+	return (_dig_host.get(dig_id, {}) as Dictionary).get("open", false)
+
+
+func _dig(peer: int, g: Dictionary, index: int) -> void:
+	var dig_id: String = g["id"]
 	var st: Dictionary = _dig_host[dig_id]
 	var options: Array = g["options"]
 	if not st["open"] or st["done"] or index < 0 or index >= options.size():
@@ -604,10 +624,12 @@ func request_dig(dig_id: String, index: int) -> void:
 		return
 	var now := Time.get_ticks_msec()
 	if now < int(st["lock_ms"]):
-		_c_toast.rpc_id(peer, "Hang on, that's still going. %ds." % ceili((int(st["lock_ms"]) - now) / 1000.0))
+		if peer != 0:
+			_c_toast.rpc_id(peer, "Hang on, that's still going. %ds." % ceili((int(st["lock_ms"]) - now) / 1000.0))
 		return
 	st["used"][index] = true
-	Activity.note(self, peer, "dig")
+	if peer != 0:
+		Activity.note(self, peer, "dig")
 	var o: Dictionary = options[index]
 	var scale := _director().wait_scale() * Assist.factor(self, "station:" + str(g["role"]))  # P14-04: a helper halves the waits
 	var lock_s := 0.0
@@ -678,6 +700,7 @@ func _open_followups(dig_id: String) -> void:
 	for g: Dictionary in _digs_by_id.values():
 		if str(g.get("requires", "")) == dig_id:
 			_open_dig(g)
+	(_office().get_node("Casework") as Casework).host_open_after(dig_id)  # P33
 
 
 func _open_dig(g: Dictionary) -> bool:
@@ -686,6 +709,7 @@ func _open_dig(g: Dictionary) -> bool:
 	_dig_host[g["id"]]["open"] = true
 	for p: int in _holders(g["role"]):
 		_c_dig_open.rpc_id(p, _sanitize_dig(g), str((_chain_of_dig.get(g["id"], {}) as Dictionary).get("id", "")))
+	(_office().get_node("MiniGames") as MiniGames).host_opened(g["id"])
 	return true
 
 

@@ -130,7 +130,7 @@
         { "label": "Sudsy's Car Wash member list", "reply": "Granted, but Intel already has the loyalty card. The judge says 'you're welcome' sarcastically." },
         { "label": "The Hendersons' cat food budget", "reply": "Denied. The judge says 'that's just mean'." }
       ] },
-    { "id": "D5", "role": "forensic", "tool": "print_compare", "action": "lift", "model": "PROP_EvWagon", "title": "Lift the print: wagon handle", "prompt": "Dust the handle, then pick the best of three lifts. Only a clean lift can be compared.",
+    { "id": "D5", "role": "forensic", "tool": "print_compare", "action": "lift", "model": "PROP_EvWagon", "title": "Lift the print: wagon handle", "prompt": "Brush it clean. Tell the Lead what you see.",
       "options": [
         { "label": "Lift 1: smudged half thumb", "reply": "Too smudged to compare. The card is mostly jelly.", "inconclusive": "E38" },
         { "label": "Lift 2: small fingers, full ridges", "reply": "Clean lift! It's in Print Compare now.", "unlocks": "E18" },
@@ -148,7 +148,7 @@
         { "label": "Fibers", "reply": "The lab found one orange cat hair. Thanks. We knew there was a cat.", "retry_s": 45 },
         { "label": "Blood / DNA", "reply": "No blood. The lab is relieved and a little annoyed.", "retry_s": 45 }
       ] },
-    { "id": "D8", "role": "intel", "tool": "access_logs", "action": "crossref", "title": "Cross-reference two logs", "prompt": "Pick a pair of entries. If the times or names line up, the station prints a MATCH card for the board.",
+    { "id": "D8", "role": "intel", "tool": "access_logs", "action": "crossref", "title": "Find the fake: lost property", "prompt": "One thing on the tray isn't real.",
       "options": [
         { "label": "Doorbell 07:42 wagon + Kev's ledger 07:50", "reply": "MATCH! Printing a timeline card.", "unlocks": "E21", "print": true },
         { "label": "Doorbell 07:38 sedan + Car wash 07:45", "reply": "They line up, but that's just Dennis going to the car wash. Not a cat crime.", "retry_s": 15 },
@@ -172,7 +172,7 @@
         { "label": "The car wash", "pos": [0.12, 0.14], "reply": "The car is spotless. Mittens would never allow it.", "retry_s": 15 },
         { "label": "The tree house", "pos": [0.82, 0.78], "reply": "The wagon tracks stop at a rope ladder. Trail map filed.", "unlocks": "E34" }
       ] },
-    { "id": "D17", "role": "intel", "tool": "access_logs", "action": "crossref", "title": "Cross-reference: the late newspaper", "prompt": "The paper came at 09:15. When did it leave the depot?",
+    { "id": "D17", "role": "intel", "tool": "access_logs", "action": "crossref", "title": "Find the fake: the late newspaper", "prompt": "One thing on the tray isn't real.",
       "options": [
         { "label": "Paper depot 07:00 + car wash 07:45", "reply": "No match. Nobody reads at the car wash.", "retry_s": 15 },
         { "label": "Paper depot 07:00 + Mrs. Ono's paper 09:15", "reply": "MATCH! Printing a timeline card.", "unlocks": "E35", "print": true },
@@ -195,7 +195,8 @@
         { "label": "Add peanut butter", "reply": "That's lunch. The lab has made lunch.", "retry_s": 20 },
         { "label": "Compare it with toast", "reply": "A perfect match. Different case.", "retry_s": 20 },
         { "label": "Take the jelly off", "reply": "Wiped, dried and dusted. A clean print is on its way.", "unlocks": "E18", "delay_s": 30 }
-      ] }
+      ] },
+    { "id": "D21", "role": "field", "tool": "witness_statements", "action": "faces", "title": "Follow the details: who saw it?", "prompt": "Somebody saw it happen. Find their face.", "options": [{"label": "The face that fits", "reply": "It's Mrs. Ono! You can ring them now.", "next": true}] }
   ],
   "jobs": [
     { "id": "J1", "kind": "exam", "role": "forensic", "tool": "evidence_exam", "model": "PROP_EvMug", "title": "Doorstep mug: \"I am NOT a cat lady\"", "unlocks": "E39", "steps": [
@@ -265,7 +266,7 @@
         { "label": "'WE FOUND HER!'", "icon": "post", "reply": "It was written before she was lost." }
       ] }
     ] },
-    {"id": "J6", "kind": "witness", "role": "field", "tool": "witness_statements", "title": "Interview: Mrs. Ono", "witness": "E12", "unlocks": "E23", "steps": [
+    {"id": "J6", "after": "D21", "kind": "witness", "role": "field", "tool": "witness_statements", "title": "Interview: Mrs. Ono", "witness": "E12", "unlocks": "E23", "steps": [
       {"type": "approach", "prompt": "Mrs. Ono has agreed to a few questions. Choose wisely.", "say": ["Oh, how lovely. Are you eating properly?", "This is Mrs. Ono. I have a kettle on.", "Young person. I taught school for forty years."]},
       {"type": "ask", "answer": 0, "options": [{"label": "What did you see from the door?", "replies": ["A tired little boy. I shan't tell on him.", "The boy, his wagon, and no hurry at all.", "A guilty child! I know one when I see one!"]}, {"label": "What's in the paper today?", "reply": "I don't know. It was late."}, {"label": "Do you have a cat?", "reply": "I have a husband."}]},
       {"type": "ask", "answer": 1, "options": [{"label": "Is it a nice street?", "reply": "It has 212 rules, dear."}, {"label": "Did he have anything with him?", "reply": "That wagon. It was empty. He kept checking."}, {"label": "Do you read the comics?", "reply": "Only for the crime."}]},

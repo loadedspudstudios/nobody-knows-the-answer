@@ -32,7 +32,7 @@ To try it with several windows on one PC, close a client window mid-case and sta
 
 ## Controls
 WASD move · Shift run · Mouse look · E interact (sit, pick up, use) · LMB throw · Q place on the desk/floor you aim at (or drop) · Tab ping · C quick call (hold) · B emote (hold; tap it at a teammate next to you for a high five, E to answer one) · Enter chat · V talk (push-to-talk or toggle mode) · M mute · Esc menu (Resume, Settings, Leave, plus the player list and the host panel) · P pause the case clock (host, while someone is missing)
-Y / N vote on a proposed case · F offer a role swap (look at a teammate during the briefing) · G turn the page of the case file (during a case: open or close it) · Space skip the reveal (everyone must press it) and leave the results screen
+Y / N vote on a proposed case · F offer a role swap (look at a teammate during the briefing) · G turn the page of the case file (during a case: open or close it) · T open or close the manual (the Lead, during a case) · Space skip the reveal (everyone must press it) and leave the results screen
 R spin your chair while seated · Office ghosts (joined mid-case): E possess a prop, R rattle the furniture you look at, F flicker the nearest lamp
 
 ## Things to try

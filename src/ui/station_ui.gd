@@ -23,7 +23,6 @@ var _lab_label: Label
 var _dig: Dictionary = {}  # P3B: the minigame open in the viewer
 var _dig_lock_label: Label
 var _job: String = ""  # P25: the lab or records job open in the viewer
-var _dust: Dictionary = {}  # dig_id -> 0..1 dusting progress (lift)
 var _check_line: int = -1  # P26-04: the line of a statement picked to be checked (-1 none, -2 not checking)
 var _card: String = "theory"  # P26-08: the kind of card the Lead is making
 var _chance: Array = [-1, -1]  # suspect, reason
@@ -31,8 +30,7 @@ var _inbox_btn: Button  # P14-02/03: leads + request slips
 var _last_item: Dictionary = {}  # the last evidence item viewed (a slip answer prints it)
 var _compose: Dictionary = {}  # P14-03 slip being written: {to, kind, subject, board}
 const ACTION_VERB: Dictionary = {
-	"interview": "Ask", "reinterview": "Ask", "warrant": "Request", "lift": "Use", "hotspot": "Inspect",
-	"labtest": "Run", "crossref": "Compare", "phone": "Dial", "travel": "Check",
+	"interview": "Ask", "reinterview": "Ask", "warrant": "Request", "hotspot": "Inspect", "labtest": "Run", "phone": "Dial", "travel": "Check",
 	"trail": "Follow", "getaway": "Check", "leak": "Compare", "death_window": "Time",
 }
 
@@ -41,7 +39,7 @@ const JOB_ICON: Dictionary = {"exam": "print", "compare": "lab", "finance": "rec
 	"witness": "statement", "scene": "photo", "identify": "mugshot"}
 const DIG_ICON: Dictionary = {  # the picture on a task card without a model
 	"interview": "statement", "reinterview": "statement", "warrant": "record", "lift": "print", "hotspot": "photo",
-	"labtest": "lab", "crossref": "match", "phone": "log", "travel": "map",
+	"labtest": "lab", "crossref": "mugshot", "faces": "mugshot", "phone": "log", "travel": "map",
 	"trail": "map", "getaway": "log", "leak": "email", "death_window": "lab",
 }
 
@@ -70,10 +68,15 @@ func _ready() -> void:
 	inv.evidence_changed.connect(func() -> void:
 		_picks = {}
 		if _panel.visible:
-			_show_tool(_tool, _job))
+			_show_tool(_tool, _job if _job != "" else str(_dig.get("id", ""))))
 	inv.compare_result.connect(func(_e: String, _i: int, _m: bool) -> void: _refresh_viewer())
 	inv.lab_changed.connect(func(_e: String) -> void: _refresh_viewer())
-	inv.dig_result.connect(func(_d: String, _i: int, _r: String) -> void: if not _dig.is_empty(): _refresh_viewer())
+	inv.dig_result.connect(func(id: String, _i: int, _r: String) -> void:
+		if _panel.visible and not _dig.is_empty():
+			if inv.dig_state[id]["done"]:
+				_show_tool(_tool, _dig["id"])  # so it says "Done" in the list too
+			else:
+				_refresh_viewer())
 	inv.digs_changed.connect(func() -> void: if _panel.visible: _show_tool(_tool, _dig.get("id", "")))
 	_watch_jobs.call_deferred()
 	inv.accusation_options_changed.connect(func() -> void: if _tool == "accusation": _refresh_viewer())
@@ -113,6 +116,8 @@ func open(r: String) -> void:
 	# P14-02/03: leads and request slips are the mail program, next to the browser on the taskbar.
 	_inbox_btn = _panel.add_chip("", _show_tool.bind("inbox"))
 	_compose_btn = _panel.add_chip("✉ New request slip", _show_tool.bind("compose"))
+	if role == Roles.LEAD:
+		_panel.add_chip("📖 Manual [T]", func() -> void: (get_parent().get_node("ManualUI") as ManualUI).open())
 	_refresh_inbox_btn()
 	var body := UiKit.hbox(_panel.body, 12)
 	var list_scroll := ScrollContainer.new()
@@ -770,6 +775,9 @@ func _pick(index: int) -> void:
 
 func _view_dig() -> void:
 	var g := _dig
+	if MiniGames.KIND_OF.has(g["action"]):  # P33
+		_viewer.add_child(MiniView.make(str(g["id"])))
+		return
 	var st: Dictionary = _inv().dig_state.get(g["id"], {})
 	var replies: Dictionary = st.get("replies", {})
 	var done: bool = st.get("done", false)
@@ -782,8 +790,6 @@ func _view_dig() -> void:
 	match str(g["action"]):
 		"hotspot":
 			_dig_photo(g, usable)
-		"lift":
-			_dig_lift(g, usable)
 		"trail", "getaway", "leak", "death_window":  # P20-02
 			SignatureView.build(g, _viewer, st.get("order", []), usable, locked, _pick, func(order: Array) -> void: _inv().request_dig_order.rpc_id(1, str(g["id"]), order))
 		_:
@@ -849,41 +855,6 @@ func _dig_photo(g: Dictionary, usable: Callable) -> void:
 		b.tooltip_text = str(o["label"])
 		b.pressed.connect(_pick.bind(i))
 		photo.add_child(b)
-
-
-func _dig_lift(g: Dictionary, usable: Callable) -> void:
-	## Lift the print: brush the surface (move the mouse over it with the button held) until it's dusted.
-	var dust: float = _dust.get(g["id"], 0.0)
-	var known := dust >= 1.0 or not (_inv().dig_state.get(g["id"], {}).get("replies", {}) as Dictionary).is_empty()
-	if known:  # the card comes off the surface once it is dusted
-		_exam_mat("PROP_EvPrintCard", 150)
-		UiKit.label("Dusted. Pick the best lift:", 20, UiKit.INK, _viewer)
-		_dig_buttons(g, usable)
-		return
-	if EvidenceView.has_model(str(g.get("model", ""))):
-		_exam_mat(str(g["model"]), 210)
-	var pad := ColorRect.new()
-	pad.color = Color(0.25, 0.25, 0.28).lerp(Color(0.8, 0.8, 0.82), dust)
-	pad.custom_minimum_size = Vector2(762, 96)
-	pad.mouse_filter = Control.MOUSE_FILTER_STOP
-	_viewer.add_child(pad)
-	var cap := UiKit.label("Hold the mouse button and brush here to dust the surface: %d%%" % int(dust * 100), 18, Color(0.95, 0.95, 0.95) if dust < 0.5 else UiKit.INK, pad)
-	cap.autowrap_mode = TextServer.AUTOWRAP_OFF
-	cap.position = Vector2(16, 34)
-	var gid: String = g["id"]
-	pad.gui_input.connect(func(ev: InputEvent) -> void:
-		if ev is InputEventMouseMotion and ((ev as InputEventMouseMotion).button_mask & MOUSE_BUTTON_MASK_LEFT) != 0:
-			var before: float = _dust.get(gid, 0.0)
-			var now := minf(1.0, before + (ev as InputEventMouseMotion).relative.length() / 1600.0)
-			_dust[gid] = now
-			pad.color = Color(0.25, 0.25, 0.28).lerp(Color(0.8, 0.8, 0.82), now)
-			cap.text = "Hold the mouse button and brush here to dust the surface: %d%%" % int(now * 100)
-			if before < 1.0 and now >= 1.0:
-				_refresh_viewer.call_deferred())
-
-
-func debug_dust(dig_id: String) -> void:
-	_dust[dig_id] = 1.0
 
 
 # --- P14-02/03: leads and request slips ------------------------------------------------------

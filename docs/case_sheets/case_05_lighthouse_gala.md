@@ -116,7 +116,7 @@ Professor Edmund Shaw, maritime historian, was found dead at the bottom of the l
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
 - **[D5] Lift the print: lighthouse railing** (lift, Print Compare)  
-  _Dust the railing, then pick the best of three lifts._  
+  _Brush it clean. Tell the Lead what you see._  
   - Lift 1: a monocle smudge (locks 15s): "A perfect circle of nose grease. Very Felix. Not a print."  
   - Lift 2: rail dust and salt → inconclusive, E39: "Sea air ruined this one."  
   - Lift 3: clean full fingertip ✔ → E19: "Clean lift! It's in Print Compare now."  
@@ -204,8 +204,8 @@ Professor Edmund Shaw, maritime historian, was found dead at the bottom of the l
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D8] Cross-reference two logs** (crossref, Surveillance)  
-  _Pick a pair of entries. If they line up, the station prints a MATCH card for the board._  
+- **[D8] Find the fake: lost property** (crossref, Surveillance)  
+  _One thing on the tray isn't real._  
   - Guest pass F-12 21:28 + pass F-12 21:33 (locks 15s): "They line up: Felix went up and came down five minutes later. Twitchy, not deadly."  
   - Printer log 20:55 + master key 21:41 ✔ → E22: "MATCH! Printing a timeline card."  
   - Director phone log + Vivian's policy: "No match. That policy is from 2011."  
@@ -214,8 +214,8 @@ Professor Edmund Shaw, maritime historian, was found dead at the bottom of the l
   - Meridian Antiquities, Geneva: ""Returning Ms. Okafor's call about acquiring a second item from the collection. Is she available? No? We'll call back.""  
   - Gala caterer: ""Someone took a whole tray of shrimp up the staff corridor at 9:40 and never brought it back. Not a clue, just upsetting.""  
   - Vivian's dance instructor: ""Vivian? My best student. The worm at 9:45 was historic. Two worms. I cried.""  
-- **[D17] Cross-reference: the key register** (crossref, Surveillance) · opens when Lead Investigator pins E01  
-  _Every museum key is in the register. Which entry goes with it?_  
+- **[D17] Find the fake: the key register** (crossref, Surveillance) · opens when Lead Investigator pins E01  
+  _One thing on the tray isn't real._  
   - Lighthouse door 21:41 + key register ✔ → E36: "MATCH! Printing a card for the board."  
   - Felix's pass 21:28 + key register (locks 15s): "No match. A guest pass opens a door. It doesn't open a case."  
   - Cloakroom tickets + key register (locks 15s): "No match. Those are coats."  
@@ -290,6 +290,9 @@ Professor Edmund Shaw, maritime historian, was found dead at the bottom of the l
   - How many shrimp are left? (locks 20s): "One. Nobody wants to be the one."  
   - Can you do a trick with that tray? (locks 20s): "I could. Before the punch."  
   - Who gave the professor a note? ✔ → E37: "Ah. That was me. Sort of..."  
+- **[D21] Follow the details: who saw it?** (faces, Witness Statements)  
+  _Somebody saw it happen. Find their face._  
+  - The face that fits ✔ → next hop: "It's Omar! You can ring them now."  
 
 - **[J6] Interview: Omar, gala bartender** (witness, Witness Statements) → E24 (Signed statement: Omar, gala bartender)  
   - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
@@ -422,7 +425,7 @@ Shaw discovered the museum's famous Captain's Compass was a replica. Nadia had s
 **Evidence chains** (pinning the first item opens the task; the other department sees only the kind of task until then)
 
 - Field Investigator pins E14 (Witness: gala guest) → Forensics Specialist gets D16 (Time of death: the last hour) → E35 · reconstruct, waiting card: "The time of death"
-- Lead Investigator pins E01 (Statement: Nadia Okafor) → Intelligence Analyst gets D17 (Cross-reference: the key register) → E36 · statement, waiting card: "Two records to compare"
+- Lead Investigator pins E01 (Statement: Nadia Okafor) → Intelligence Analyst gets D17 (Find the fake: the key register) → E36 · statement, waiting card: "Two records to compare"
 - Forensics Specialist pins E11 (Lab: note signed 'F.M.') → Field Investigator gets D18 (Re-interview: Omar, about the note) → E37 · reconstruct, waiting card: "One more witness question"
 - Intelligence Analyst pins E07 (Financial records (subpoenaed)) → Lead Investigator gets D19 (Quick word: Nadia Okafor, about the consulting) → E38 · motive, waiting card: "One more question for a suspect"
 

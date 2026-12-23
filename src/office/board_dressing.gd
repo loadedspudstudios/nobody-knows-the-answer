@@ -10,7 +10,7 @@ extends Node3D
 const CORK_Z: float = InvestigationBoard.DEPTH / 2  # cork front face, in board space
 
 var _clock_label: Label3D
-var _clock_end_ms: int = 0
+var _director: Director
 
 
 ## `board` is the InvestigationBoard (already in the tree); `credenza_at` is the floor spot in office space.
@@ -21,16 +21,13 @@ static func build(board: Node3D, director: Director, credenza_at: Vector3, crede
 	d._dress_cork(board)
 	d._marker_tray()
 	d._credenza(board, credenza_at, credenza_yaw)
-	if director:
-		director.investigation_started.connect(func(seconds: float) -> void:
-			d._clock_end_ms = Time.get_ticks_msec() + int(seconds * 1000))
-		director.results_shown.connect(func(_r: Dictionary) -> void: d._clock_end_ms = 0)
+	d._director = director
 	return d
 
 
 func _process(_delta: float) -> void:
-	if _clock_end_ms > 0 and Session.state == Session.State.INVESTIGATION:
-		var left := maxi(0, (_clock_end_ms - Time.get_ticks_msec()) / 1000)
+	if _director and Session.state == Session.State.INVESTIGATION:
+		var left := int(_director.time_left())
 		_clock_label.text = "%02d:%02d" % [left / 60, left % 60]
 	else:
 		_clock_label.text = "12:00"

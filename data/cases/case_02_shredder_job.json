@@ -127,7 +127,7 @@
         { "label": "Theo's casino tab", "reply": "Granted. It's $3,400 and a pair of car keys. Not this case, though." },
         { "label": "The office coffee fund", "reply": "Denied. 'Leave the coffee fund alone.'" }
       ] },
-    { "id": "D5", "role": "forensic", "tool": "print_compare", "action": "lift", "model": "PROP_EvBinder", "title": "Lift the print: binder rings", "prompt": "Dust the rings, then pick the best of three lifts.",
+    { "id": "D5", "role": "forensic", "tool": "print_compare", "action": "lift", "model": "PROP_EvBinder", "title": "Lift the print: binder rings", "prompt": "Brush it clean. Tell the Lead what you see.",
       "options": [
         { "label": "Lift 1: shredder dust smear", "reply": "Confetti. Beautiful, useless confetti.", "retry_s": 15 },
         { "label": "Lift 2: a partial pinky", "reply": "Too small. Could be anyone's pinky. Could be a raccoon.", "inconclusive": "E37" },
@@ -145,7 +145,7 @@
         { "label": "Fibers", "reply": "Office carpet fibers. Every form in the building has them.", "retry_s": 45 },
         { "label": "Blood / DNA", "reply": "Mustard. It's mustard. The lab is hungry now.", "retry_s": 45 }
       ] },
-    { "id": "D8", "role": "intel", "tool": "money_records", "action": "crossref", "title": "Cross-reference two records", "prompt": "Pick a pair of entries. If they line up, the station prints a MATCH card for the board.",
+    { "id": "D8", "role": "intel", "tool": "money_records", "action": "crossref", "title": "Find the fake: lost property", "prompt": "One thing on the tray isn't real.",
       "options": [
         { "label": "Badge 201 OUT 17:31 + Linda's email", "reply": "They line up: Linda asked questions, then went home. Not a crime. Usually.", "retry_s": 15 },
         { "label": "Badge 202 OUT 17:45 + Theo's 'sales calls'", "reply": "No match. Theo's 'sales calls' appear in no log anywhere." },
@@ -192,7 +192,8 @@
         { "label": "Make the pinky bigger", "reply": "It is now a large pinky. Still a raccoon, possibly.", "retry_s": 20 },
         { "label": "Ask the raccoon", "reply": "The raccoon wants a lawyer.", "retry_s": 20 },
         { "label": "Follow the green ink", "reply": "The ink runs round to a full thumb. A clean print is on its way.", "unlocks": "E17", "delay_s": 30 }
-      ] }
+      ] },
+    { "id": "D21", "role": "field", "tool": "witness_statements", "action": "faces", "title": "Follow the details: who saw it?", "prompt": "Somebody saw it happen. Find their face.", "options": [{"label": "The face that fits", "reply": "It's Rosa! You can ring them now.", "next": true}] }
   ],
   "jobs": [
     { "id": "J1", "kind": "exam", "role": "forensic", "tool": "evidence_exam", "model": "PROP_EvMug", "title": "Shredder mug: \"World's Best Boss\"", "unlocks": "E38", "steps": [
@@ -262,7 +263,7 @@
         { "label": "'Onions: yes or no'", "icon": "post", "reply": "Yes." }
       ] }
     ] },
-    {"id": "J6", "kind": "witness", "role": "field", "tool": "witness_statements", "title": "Interview: Rosa, cleaning crew", "witness": "E11", "unlocks": "E22", "steps": [
+    {"id": "J6", "after": "D21", "kind": "witness", "role": "field", "tool": "witness_statements", "title": "Interview: Rosa, cleaning crew", "witness": "E11", "unlocks": "E22", "steps": [
       {"type": "approach", "prompt": "Rosa is on her break. She'll give you a few questions.", "say": ["Finally, somebody polite. Go on.", "Rosa speaking. I'm on the clock.", "Don't take that tone. I have a vacuum."]},
       {"type": "ask", "answer": 2, "options": [{"label": "What do you clean first?", "reply": "The coffee machine. Out of pity."}, {"label": "Do they pay you well?", "reply": "They pay me in pens."}, {"label": "Which floor were you on?", "replies": ["Second. I don't like to tell tales.", "Second. Right outside accounting.", "Second! Outside accounting! The door was open!"]}]},
       {"type": "ask", "answer": 0, "options": [{"label": "Were the lights on?", "reply": "One. Accounting. And a lot of humming."}, {"label": "Do you like your boss?", "reply": "I like his bins. They're honest."}, {"label": "What's on your trolley?", "reply": "Everything. And a sandwich."}]},

@@ -114,7 +114,7 @@ Lionel Puffett, president of the Little Wickham Model Railway Club, is dead in t
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
 - **[D5] Lift the print: the timetable keyboard** (lift, Print Compare)  
-  _Dust the keys, then pick the best of three lifts._  
+  _Brush it clean. Tell the Lead what you see._  
   - Lift 1: a crumb with ridges → inconclusive, E37: "It might be a print. It might be shortbread."  
   - Lift 2: a tiny shoe: "A commuter has walked across it. On strike, perhaps."  
   - Lift 3: a neat little fingertip ✔ → E17: "Clean lift! It's in Print Compare now."  
@@ -204,8 +204,8 @@ Lionel Puffett, president of the Little Wickham Model Railway Club, is dead in t
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D8] Cross-reference two logs** (crossref, Surveillance)  
-  _Pick a pair of entries. If they line up, the station prints a MATCH card._  
+- **[D8] Find the fake: lost property** (crossref, Surveillance)  
+  _One thing on the tray isn't real._  
   - Slot car camera 20:47 + 'home all evening': "They line up, and he wasn't. That's Percy's secret. Not ours."  
   - 20:47 + caller 4 on Gauge Night ✔ → E20: "MATCH! Printing a timeline card."  
   - Key 2 at 20:44 + the letter (locks 15s): "No match. One of these clocks is up to something."  
@@ -214,8 +214,8 @@ Lionel Puffett, president of the Little Wickham Model Railway Club, is dead in t
   - Choo-Choo Burger: ""We're putting a fryer in the tunnel. It's going to be so tasteful.""  
   - Wickham FM: ""Caller 4? We've had the window replaced.""  
   - The surgery: ""Doctor's out. Do you have a tooth? Is it a big one?""  
-- **[D17] Trace it: who changed the settings?** (crossref, Surveillance) · opens when Lead Investigator pins E02  
-  _Somebody was on the loft computer today. Line it up with another log._  
+- **[D17] Find the fake: who changed the settings?** (crossref, Surveillance) · opens when Lead Investigator pins E02  
+  _One thing on the tray isn't real._  
   - 'Guest' + the timetable save ✔ → E34: "They line up! Printing a card."  
   - 'Guest' + slot car camera (locks 15s): "No match. His hands were full of car."  
   - Password list + anything (locks 15s): "The password is 'choochoo'. It has always been 'choochoo'."  
@@ -288,6 +288,9 @@ Lionel Puffett, president of the Little Wickham Model Railway Club, is dead in t
   - Do you like trains? (locks 20s): "I like it when they stop."  
   - Did you hear anyone earlier? ✔ → E35: "Earlier? Oh, it was like a bus station. Let me think..."  
   - Is that a budgie? (locks 20s): "He's having a lie down."  
+- **[D21] Follow the details: who saw it?** (faces, Witness Statements)  
+  _Somebody saw it happen. Find their face._  
+  - The face that fits ✔ → next hop: "It's Mrs. Lamb! You can ring them now."  
 
 - **[J6] Interview: Mrs. Lamb, downstairs** (witness, Witness Statements) → E22 (Signed statement: Mrs. Lamb)  
   - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
@@ -426,7 +429,7 @@ Lionel had sold the whole railway to a theme restaurant. The trees were going fo
 **Evidence chains** (pinning the first item opens the task; the other department sees only the kind of task until then)
 
 - Field Investigator pins E12 (Witness: Mrs. Lamb, downstairs) → Forensics Specialist gets D16 (Time of death: the last biscuit) → E33 · weapon, waiting card: "Work out exactly when he was hit"
-- Lead Investigator pins E02 (Statement: Hilda Buckle) → Intelligence Analyst gets D17 (Trace it: who changed the settings?) → E34 · statement, waiting card: "See who used the loft computer"
+- Lead Investigator pins E02 (Statement: Hilda Buckle) → Intelligence Analyst gets D17 (Find the fake: who changed the settings?) → E34 · statement, waiting card: "See who used the loft computer"
 - Forensics Specialist pins E10 (Lionel's cap) → Field Investigator gets D18 (Re-interview: Mrs. Lamb, about the feet) → E35 · reconstruct, waiting card: "Ask who else went up there"
 - Intelligence Analyst pins E06 (Email: Buckle to Puffett) → Lead Investigator gets D19 (Quick word: Hilda Buckle, about a bottle) → E36 · weapon, waiting card: "Ask a suspect about the bottle"
 

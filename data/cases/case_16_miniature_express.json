@@ -588,7 +588,7 @@
       "action": "lift",
       "model": "PROP_EvPrintCard",
       "title": "Lift the print: the timetable keyboard",
-      "prompt": "Dust the keys, then pick the best of three lifts.",
+      "prompt": "Brush it clean. Tell the Lead what you see.",
       "options": [
         {"label": "Lift 1: a crumb with ridges", "reply": "It might be a print. It might be shortbread.", "inconclusive": "E37"},
         {"label": "Lift 2: a tiny shoe", "reply": "A commuter has walked across it. On strike, perhaps."},
@@ -627,8 +627,8 @@
       "role": "intel",
       "tool": "access_logs",
       "action": "crossref",
-      "title": "Cross-reference two logs",
-      "prompt": "Pick a pair of entries. If they line up, the station prints a MATCH card.",
+      "title": "Find the fake: lost property",
+      "prompt": "One thing on the tray isn't real.",
       "options": [
         {"label": "Slot car camera 20:47 + 'home all evening'", "reply": "They line up, and he wasn't. That's Percy's secret. Not ours."},
         {"label": "20:47 + caller 4 on Gauge Night", "reply": "MATCH! Printing a timeline card.", "unlocks": "E20", "print": true},
@@ -688,8 +688,8 @@
       "role": "intel",
       "tool": "access_logs",
       "action": "crossref",
-      "title": "Trace it: who changed the settings?",
-      "prompt": "Somebody was on the loft computer today. Line it up with another log.",
+      "title": "Find the fake: who changed the settings?",
+      "prompt": "One thing on the tray isn't real.",
       "options": [
         {"label": "'Guest' + the timetable save", "reply": "They line up! Printing a card.", "unlocks": "E34", "print": true},
         {"label": "'Guest' + slot car camera", "reply": "No match. His hands were full of car.", "retry_s": 15},
@@ -736,6 +736,21 @@
         {"label": "Tape the key, peel it slowly", "reply": "There it is. A clean print is on its way.", "unlocks": "E17", "delay_s": 30}
       ],
       "after_inconclusive": "D5"
+    },
+    {
+      "id": "D21",
+      "role": "field",
+      "tool": "witness_statements",
+      "action": "faces",
+      "title": "Follow the details: who saw it?",
+      "prompt": "Somebody saw it happen. Find their face.",
+      "options": [
+        {
+          "label": "The face that fits",
+          "reply": "It's Mrs. Lamb! You can ring them now.",
+          "next": true
+        }
+      ]
     }
   ],
   "jobs": [
@@ -930,6 +945,7 @@
     },
     {
       "id": "J6",
+      "after": "D21",
       "kind": "witness",
       "role": "field",
       "tool": "witness_statements",

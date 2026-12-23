@@ -124,7 +124,7 @@
         { "label": "Flamingo medical records", "reply": "Denied. 'They've suffered enough.'" },
         { "label": "The zoo's laundry list", "reply": "Granted. Forty towels. No penguins. The judge is disappointed." }
       ] },
-    { "id": "D5", "role": "forensic", "tool": "print_compare", "action": "lift", "model": "PROP_EvPrintCard", "title": "Lift the print: sprat bucket", "prompt": "Dust the handle, then pick the best of three lifts.",
+    { "id": "D5", "role": "forensic", "tool": "print_compare", "action": "lift", "model": "PROP_EvPrintCard", "title": "Lift the print: sprat bucket", "prompt": "Brush it clean. Tell the Lead what you see.",
       "options": [
         { "label": "Lift 1: a flipper", "reply": "Not on file. We should start a file.", "retry_s": 15 },
         { "label": "Lift 2: a wet mitten", "reply": "Keeper's mitten. Smells of duty.", "inconclusive": "E36" },
@@ -142,7 +142,7 @@
         { "label": "Counterfeit check", "reply": "They're real. They're just disgusting.", "retry_s": 45 },
         { "label": "DNA", "reply": "A cone. The lab says cones don't have DNA. They checked.", "retry_s": 45 }
       ] },
-    { "id": "D8", "role": "intel", "tool": "access_logs", "action": "crossref", "title": "Cross-reference two logs", "prompt": "Pick a pair of entries. If they line up, the station prints a MATCH card for the board.",
+    { "id": "D8", "role": "intel", "tool": "access_logs", "action": "crossref", "title": "Find the fake: lost property", "prompt": "One thing on the tray isn't real.",
       "options": [
         { "label": "Keeper card OUT 14:36 + ticket 88 IN 14:34", "reply": "No match. They passed each other. He bowed.", "retry_s": 15 },
         { "label": "Raincoat sale 14:52 + short child OUT 15:05", "reply": "MATCH! Printing a timeline card.", "unlocks": "E19", "print": true },
@@ -166,7 +166,7 @@
         { "label": "Flamingo pond", "reply": "Lots of legs. None of them short enough.", "pos": [0.14, 0.82], "retry_s": 15 },
         { "label": "The laundry van", "reply": "Forty towels. All of them towels.", "pos": [0.84, 0.14], "retry_s": 15 }
       ] },
-    { "id": "D17", "role": "intel", "tool": "money_records", "action": "crossref", "title": "Cross-reference: whose sprats?", "prompt": "There were sprats by the pool. Find out who buys them.",
+    { "id": "D17", "role": "intel", "tool": "money_records", "action": "crossref", "title": "Find the fake: whose sprats?", "prompt": "One thing on the tray isn't real.",
       "options": [
         { "label": "Sprat order + Dolly's video", "reply": "No match. Flamingos eat shrimp. It's how they stay pink.", "retry_s": 15 },
         { "label": "Raincoat sale + sprinkle order", "reply": "No match. Different kind of sprinkle.", "retry_s": 15 },
@@ -189,7 +189,8 @@
         { "label": "Compare it with a mitten", "reply": "It matches the other mitten.", "retry_s": 20 },
         { "label": "Dry it and dust again", "reply": "That did it. A clean print is on its way.", "unlocks": "E16", "delay_s": 30 },
         { "label": "Ask a penguin", "reply": "Eleven penguins, no comment.", "retry_s": 20 }
-      ] }
+      ] },
+    { "id": "D21", "role": "field", "tool": "witness_statements", "action": "faces", "title": "Follow the details: who saw it?", "prompt": "Somebody saw it happen. Find their face.", "options": [{"label": "The face that fits", "reply": "It's Tam! You can ring them now.", "next": true}] }
   ],
   "jobs": [
     { "id": "J1", "kind": "exam", "role": "forensic", "tool": "evidence_exam", "model": "PROP_EvMug", "title": "Souvenir mug, full of fish", "unlocks": "E37", "steps": [
@@ -259,7 +260,7 @@
         { "label": "'New whistle'", "icon": "record", "reply": "Refused. Too loud." }
       ] }
     ] },
-    {"id": "J6", "kind": "witness", "role": "field", "tool": "witness_statements", "title": "Interview: Tam, gift shop", "witness": "E11", "unlocks": "E21", "steps": [
+    {"id": "J6", "after": "D21", "kind": "witness", "role": "field", "tool": "witness_statements", "title": "Interview: Tam, gift shop", "witness": "E11", "unlocks": "E21", "steps": [
       {"type": "approach", "prompt": "Tam is folding tiny T-shirts. Three questions.", "say": ["Hi! Welcome to the gift shop! Sorry. Habit.", "Tam, gift shop. Is it about the till?", "Please don't shout, the plushies are listening."]},
       {"type": "ask", "answer": 2, "options": [{"label": "What sells best?", "reply": "Snow globes. They're all upside down."}, {"label": "Is it always busy?", "reply": "There's a wasp. We're close."}, {"label": "Who was the raincoat for?", "replies": ["A kid, he said. He seemed nice.", "A child. He couldn't say how old.", "He made it up! He measured a penguin toy!"]}]},
       {"type": "ask", "answer": 0, "options": [{"label": "Did he pay with a card?", "reply": "Coins. All sticky. All smelling of vanilla."}, {"label": "Do you like your job?", "reply": "I get a discount on keyrings."}, {"label": "Have you been bitten?", "reply": "By Sir Waddles? Everybody has."}]},

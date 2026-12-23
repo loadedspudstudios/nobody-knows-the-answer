@@ -114,7 +114,7 @@ Three weeks ago, in the World Hide-and-Seek Final, Ollie Oxenfree went to hide. 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
 - **[D5] Lift the print: the back of the sign** (lift, Print Compare)  
-  _Turn it over and dust it, then pick the best of three lifts._  
+  _Brush it clean. Tell the Lead what you see._  
   - Lift 1: a holly shape: "That's not a finger. Interesting, though."  
   - Lift 2: a long silver smear → inconclusive, E37: "It might be a print. It might be a snail."  
   - Lift 3: a thumb in blue ink ✔ → E17: "Clean lift! It's in Print Compare now."  
@@ -197,8 +197,8 @@ Three weeks ago, in the World Hide-and-Seek Final, Ollie Oxenfree went to hide. 
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D8] Cross-reference two logs** (crossref, Surveillance)  
-  _Pick a pair of entries. If they line up, the station prints a MATCH card._  
+- **[D8] Find the fake: lost property** (crossref, Surveillance)  
+  _One thing on the tray isn't real._  
   - Trunk room 14:12 + hedge questions 14:12 ✔ → E20: "MATCH! Printing a timeline card."  
   - Taxi 13:52 + trunk room 14:12 (locks 15s): "No match. He never got that far. Hang on. He never got that far?"  
   - Peeking 14:06 + gardener on camera 14:07: "They line up. Same hedge. One of them had a trowel."  
@@ -207,8 +207,8 @@ Three weeks ago, in the World Hide-and-Seek Final, Ollie Oxenfree went to hide. 
   - Ollie's mum: ""He's hiding, love. He was three weeks late being born.""  
   - The cruise company: ""We can't discuss the booking. It's a lovely cabin. She counted the portholes.""  
   - The number next door: "It rings and rings. Then somebody whispers "shh" and hangs up."  
-- **[D17] Trace it: the 'I quit' text** (crossref, Surveillance) · opens when Field Investigator pins E13  
-  _It went out on day two at 09:00. Line it up with another log._  
+- **[D17] Find the fake: the 'I quit' text** (crossref, Surveillance) · opens when Field Investigator pins E13  
+  _One thing on the tray isn't real._  
   - 09:00 text + the tent's bacon book ✔ → E34: "They line up! Printing a card."  
   - 09:00 text + Ollie's home alarm (locks 15s): "No match. Nobody has been home. His plant's in a bad way."  
   - 09:00 text + the hedge questions (locks 15s): "No match. That was day one. There were more hedges on day two."  
@@ -285,6 +285,9 @@ Three weeks ago, in the World Hide-and-Seek Final, Ollie Oxenfree went to hide. 
   - The old trunk (locks 15s): "One cat. He'd like you to close the lid."  
   - Next door ✔ → E33: "There's a second house. There's been a second house all along. Trail map filed."  
   - The lake (locks 15s): "Ducks. You ask them to come out one at a time."  
+- **[D21] Follow the details: who saw it?** (faces, Witness Statements)  
+  _Somebody saw it happen. Find their face._  
+  - The face that fits ✔ → next hop: "It's Mrs. Tibbs! You can ring them now."  
 
 - **[J6] Interview: Mrs. Tibbs, cook** (witness, Witness Statements) → E22 (Signed statement: Mrs. Tibbs)  
   - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
@@ -423,7 +426,7 @@ The referee is paid by the hour until the last player is found. The house next d
 **Evidence chains** (pinning the first item opens the task; the other department sees only the kind of task until then)
 
 - Intelligence Analyst pins E04 (House sensor log) → Field Investigator gets D16 (Last seen trail: Ollie Oxenfree) → E33 · reconstruct, waiting card: "Follow his last steps"
-- Field Investigator pins E13 (Photo: the front gate) → Intelligence Analyst gets D17 (Trace it: the 'I quit' text) → E34 · identify, waiting card: "Find out who sent that message"
+- Field Investigator pins E13 (Photo: the front gate) → Intelligence Analyst gets D17 (Find the fake: the 'I quit' text) → E34 · identify, waiting card: "Find out who sent that message"
 - Lead Investigator pins E01 (Statement: Barnaby Peek) → Forensics Specialist gets D18 (Lab test: Mrs. Tibbs' radio) → E35 · statement, waiting card: "Test the radio from the kitchen"
 - Forensics Specialist pins E10 (The gate sign) → Lead Investigator gets D19 (Quick word: Dame Honoria, about signs) → E36 · alibi, waiting card: "Ask who has been at the gate"
 

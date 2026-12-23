@@ -1,0 +1,250 @@
+class_name ManualUI
+extends CanvasLayer
+## P33-03: the case manual, the Lead's half of every mini game. A fat old book with a tab per mini game: [T] opens it
+## anywhere, on top of whatever else is open. The left page says what to ask, the right page holds the rules, which are
+## dealt again for every case. It only ever shows what the host sent, and the host sends it only to the Lead.
+
+const DESIGN: Vector2 = Vector2(1200, 700)
+const LEFT: Rect2 = Rect2(66, 52, 470, 600)
+const RIGHT: Rect2 = Rect2(612, 52, 470, 600)
+## What the left page says: what they have, what to ask first, and a last word.
+const WORDS: Dictionary = {
+	"lift": ["They have something dirty with marks on it. Only one is worth lifting.", "What's all over it?", "Let them brush first. Don't rush a brush."],
+	"fake": ["They have a tray. One thing on it isn't real.", "What's on the tray?", "Real things follow every rule. A fake breaks one."],
+	"faces": ["They have 16 faces. One of them saw it happen.", "Who drew them?", "Read the reports from the top."],
+}
+const TAB: Array[Color] = [Color(0.93, 0.56, 0.42), Color(0.55, 0.75, 0.86), Color(0.95, 0.77, 0.36), Color(0.62, 0.78, 0.52), Color(0.80, 0.66, 0.86), Color(0.90, 0.68, 0.72)]
+
+var _book: Book
+var _chapter: int = 0
+var _page: int = 0
+var _was: Array = []  # mouse mode and walking, to put back
+var _hint: Label
+
+
+func _games() -> MiniGames:
+	return get_parent().get_node("MiniGames") as MiniGames
+
+
+func _me() -> Player:
+	return Player.find(get_tree(), multiplayer.get_unique_id())
+
+
+func _ready() -> void:
+	layer = 7
+	_book = Book.new()
+	_book.visible = false
+	add_child(_book)
+	UiKit.fit(_book, DESIGN)
+	UiKit.backdrop(_book)
+	_games().manual_changed.connect(func() -> void:
+		_chapter = 0
+		_page = 0
+		if _book.visible:
+			if _games().manual.is_empty():
+				close()
+			else:
+				_fill())
+	Session.state_changed.connect(func(n: Session.State, _o: Session.State) -> void:
+		if n != Session.State.INVESTIGATION:
+			close())
+
+
+func is_open() -> bool:
+	return _book.visible
+
+
+func _unhandled_input(ev: InputEvent) -> void:
+	if ev.is_action_pressed("manual"):
+		if _book.visible:
+			close()
+		elif not _games().manual.is_empty():
+			open()
+		else:
+			return
+		get_viewport().set_input_as_handled()
+	elif _book.visible and ev.is_action_pressed("pause_menu"):
+		close()
+		get_viewport().set_input_as_handled()
+	elif _book.visible and ev.is_action_pressed("case_file"):  # half the rules want something off the folder
+		close()
+
+
+func open() -> void:
+	if _book.visible or _games().manual.is_empty() or Session.state != Session.State.INVESTIGATION:
+		return
+	(get_parent().get_node("LobbyUI") as Node).call("close_folder")
+	var p := _me()
+	_was = [Input.mouse_mode, p.input_enabled if p else true]
+	_book.visible = true
+	_fill()
+	Sfx.play_ui(get_tree(), "paper")
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	if p:
+		p.input_enabled = false
+	Activity.report(self, "manual", true)
+
+
+func close() -> void:
+	if not _book.visible:
+		return
+	_book.visible = false
+	Input.mouse_mode = _was[0]
+	var p := _me()
+	if p:
+		p.input_enabled = _was[1]
+	Activity.report(self, "manual", false)
+
+
+func turn_to(chapter: int, page: int) -> void:
+	_chapter = clampi(chapter, 0, _games().manual.size() - 1)
+	_page = clampi(page, 0, (_games().manual[_chapter]["pages"] as Array).size() - 1)
+	Sfx.play_ui(get_tree(), "paper", -6.0, randf_range(0.95, 1.1))
+	_fill()
+
+
+func _fill() -> void:
+	for c: Node in _book.get_children():
+		_book.remove_child(c)
+		c.queue_free()
+	var all := _games().manual
+	for i: int in all.size():  # the tabs down the side
+		var b := _sticky(str(all[i]["title"]), Rect2(1096 + (0 if i == _chapter else -8), 70 + i * 86, 96, 76), TAB[i % TAB.size()], 17)
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		b.pressed.connect(turn_to.bind(i, 0))
+	var ch: Dictionary = all[_chapter]
+	var pages: Array = ch["pages"]
+	var words: Array = WORDS[ch["kind"]]
+	# left: what to ask
+	PaperKit.paragraph(str(ch["title"]).to_upper(), 46, _book, Rect2(LEFT.position, Vector2(LEFT.size.x, 60)), false, 28)
+	PaperKit.make(PaperKit.Bit.RULE, _book, LEFT.position + Vector2(0, 62), Vector2(LEFT.size.x, 4))
+	PaperKit.paragraph(str(words[0]), 27, _book, Rect2(LEFT.position + Vector2(0, 78), Vector2(LEFT.size.x, 100)), true)
+	var y := LEFT.position.y + (158 if pages.size() > 2 else 192)
+	if pages.size() > 1:
+		PaperKit.paragraph("Ask: %s" % words[1], 30, _book, Rect2(LEFT.position.x, y, LEFT.size.x, 44))
+		for i: int in pages.size():
+			var b := _sticky("", Rect2(LEFT.position.x + (10 if i == _page else 0), y + 50 + i * 86, LEFT.size.x - 10, 76), Look.GOLD if i == _page else Look.CARD, 28)
+			b.pressed.connect(turn_to.bind(_chapter, i))
+			var art := PageArt.new()
+			art.kind = ch["kind"]
+			art.page = pages[i]
+			art.size = b.size
+			art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			b.add_child(art)
+		y += 50 + pages.size() * 86
+	else:
+		var art := PageArt.new()
+		art.kind = ch["kind"]
+		art.page = pages[0]
+		art.big = true
+		art.position = Vector2(LEFT.position.x, y)
+		art.size = Vector2(LEFT.size.x, 220)
+		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_book.add_child(art)
+	PaperKit.paragraph(str(words[2]), 23, _book, Rect2(LEFT.position.x, LEFT.end.y - 92, LEFT.size.x, 36))
+	PaperKit.line("Case number, stamp and weather: on the folder [G]", 19, _book, Vector2(LEFT.position.x, LEFT.end.y - 44), false, PaperKit.FAINT)
+	PaperKit.line("[T] close", 19, _book, Vector2(LEFT.position.x, LEFT.end.y - 18), false, PaperKit.FAINT)
+	# right: the rules
+	var p: Dictionary = pages[_page]
+	y = RIGHT.position.y
+	if str(p["tab"]) != "":
+		PaperKit.paragraph(str(p["tab"]), 36, _book, Rect2(RIGHT.position, Vector2(RIGHT.size.x, 48)), false, 24)
+		y += 54
+	var heads := (p["steps"] as Array).filter(func(s: Dictionary) -> bool: return s["head"] != "").size()
+	var rows := 0
+	for s: Dictionary in p["steps"]:
+		rows += (s["rows"] as Array).size()
+	var room := RIGHT.end.y - 50.0 - y - heads * 36.0 - (p["steps"] as Array).size() * 8.0
+	var tall := minf(72.0, room / rows)
+	var n := 1
+	for s: Dictionary in p["steps"]:
+		if s["head"] != "":
+			PaperKit.paragraph("%d. %s" % [n, s["head"]] if heads > 1 else str(s["head"]), 25, _book, Rect2(RIGHT.position.x, y, RIGHT.size.x, 34), false, 18)
+			n += 1
+			y += 36
+		for r: Dictionary in s["rows"]:
+			var at := RIGHT.position.x + 8
+			if not (r["pic"] as Array).is_empty():
+				var pic := Pic.new()
+				pic.what = r["pic"]
+				pic.position = Vector2(at, y + 2)
+				pic.size = Vector2(84, tall - 6)
+				pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				_book.add_child(pic)
+			var l := PaperKit.paragraph(str(r["text"]), 24, _book, Rect2(at + 96, y, RIGHT.size.x - 104, tall - 2), true, 15)
+			l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			y += tall
+		y += 8
+	PaperKit.paragraph(str(p["foot"]), 21, _book, Rect2(RIGHT.position.x, RIGHT.end.y - 36, RIGHT.size.x, 36), false, 15).add_theme_color_override("font_color", PaperKit.STAMP_RED)
+
+
+func _sticky(words: String, r: Rect2, color: Color, pt: int) -> Button:
+	var b := Button.new()
+	b.text = words
+	b.position = r.position
+	b.size = r.size
+	b.focus_mode = Control.FOCUS_NONE
+	b.add_theme_font_override("font", Fonts.bold())
+	b.add_theme_font_size_override("font_size", pt)
+	Look.paint(b, color, 8, 6, 2)
+	_book.add_child(b)
+	return b
+
+
+## A picture in the margin.
+class Pic:
+	extends Control
+	var what: Array = []
+
+	func _draw() -> void:
+		MiniArt.pic(self, Rect2(Vector2.ZERO, size), what)
+
+
+## Which page is this? The dirt, the tray or the artist it belongs to.
+class PageArt:
+	extends Control
+	var kind: String = ""
+	var page: Dictionary = {}
+	var big: bool = false
+
+	func _draw() -> void:
+		var which: Array = page["which"]
+		var h := size.y - (20.0 if big else 14.0)
+		match kind:
+			"lift":
+				var wide := minf(h, size.x * 0.30)
+				for i: int in which.size():
+					var x := (size.x * (i + 0.5) / which.size()) if big else size.x - wide * (which.size() - i) * 1.02 + wide * 0.4
+					MiniArt.pic(self, Rect2(Vector2(x - wide / 2, (size.y - wide) / 2), Vector2(wide, wide)), ["dirt", which[i]])
+			"fake":
+				var card := Rect2((size.x - 130.0) / 2, 10, 130, 190) if big else Rect2(size.x - 66, 8, 48, size.y - 18)
+				if big:
+					MiniArt.item(self, card, which[0], {"kind": 2, "count": 2, "stamp": 0, "caps": true, "serial": 100, "side": 1, "band": 0, "worn": true})
+				else:
+					Look.slab(MiniArt.TRAY[which[0]], 3, 6, 0, 0, 2).draw(get_canvas_item(), card)
+					MiniArt.counts(self, card.get_center(), 46, which[0], 2)
+			"faces":
+				if big:
+					MiniArt.face(self, Rect2((size.x - 300.0) / 2, 10, 300, 192), {"hat": "bowler", "glasses": "round", "beard": "walrus", "hair": "short", "top": "stripes", "tall": true, "look": 1})
+		if not big:
+			var font := Fonts.scrawl() if kind == "faces" else Fonts.bold()
+			draw_string(font, Vector2(20, size.y / 2 + 10), str(page["tab"]), HORIZONTAL_ALIGNMENT_LEFT, -1, 32 if kind == "faces" else 28, Look.INK)
+
+
+## The open book itself.
+class Book:
+	extends Control
+
+	func _draw() -> void:
+		var ci := get_canvas_item()
+		Look.frame(self, Rect2(20, 14, 1100, 676), Color(0.50, 0.17, 0.16), Color(0.36, 0.11, 0.11), 16, 20)
+		for i: int in 5:  # all the pages nobody has read
+			var e := 5.0 - i
+			Look.slab(Look.PAPER.darkened(0.10 if i % 2 == 0 else 0.03), 2, 8, 0, 0, 0, Color(0.72, 0.60, 0.46)).draw(ci, Rect2(40 - e * 1.6, 30 + e, 1060 + e * 3.2, 640))
+		for r: Rect2 in [Rect2(40, 30, 530, 640), Rect2(570, 30, 530, 640)]:
+			draw_style_box(RetroScreen.box(Look.PAPER, Color(0.72, 0.60, 0.46), 2, 8), r)
+		for i: int in 16:  # the fold
+			draw_rect(Rect2(570 - i * 2.4, 32, 2.4, 636), Color(0.45, 0.32, 0.22, 0.20 * (1.0 - i / 16.0)))
+			draw_rect(Rect2(570 + i * 2.4, 32, 2.4, 636), Color(0.45, 0.32, 0.22, 0.20 * (1.0 - i / 16.0)))
+		var ring := Vector2(486, 586)  # somebody put a mug down
+		draw_arc(ring, 44, 0.3, TAU - 0.2, 48, Color(0.45, 0.28, 0.14, 0.16), 7.0, true)

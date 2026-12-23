@@ -116,7 +116,7 @@ This one is embarrassing. The Nobody Agency keeps a secret list called 'Things W
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
 - **[D5] Lift the print: the Supervisor's drawer** (lift, Print Compare)  
-  _Dust it quickly, he's coming back. Pick the best of three lifts._  
+  _Brush it clean. Tell the Lead what you see._  
   - Lift 1: a clean wet thumb ✔ → E17: "Clean lift! It's in Print Compare now."  
   - Lift 2: a custard cream → inconclusive, E37: "It might be a print. It's got ridges."  
   - Lift 3: a sigh: "He leaned on it. You can tell."  
@@ -198,8 +198,8 @@ This one is embarrassing. The Nobody Agency keeps a secret list called 'Things W
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D8] Cross-reference two logs** (crossref, Surveillance)  
-  _Pick a pair of entries. If they line up, the station prints a MATCH card._  
+- **[D8] Find the fake: lost property** (crossref, Surveillance)  
+  _One thing on the tray isn't real._  
   - Helpline 17:12 + legs on camera 17:05: "They line up. The caller and the legs are the same man."  
   - Badge 32 at 16:10 + front page 19:00 (locks 15s): "No match. He was doing a window. It's still wet."  
   - 'vince' email 16:52 + the tablet's log ✔ → E20: "MATCH! Printing a timeline card."  
@@ -283,6 +283,9 @@ This one is embarrassing. The Nobody Agency keeps a secret list called 'Things W
   - Do you read the list? (locks 20s): "I start at the bottom. I'm on there. Number 340."  
   - What's number one? ✔ → E36: "I don't know. But funny thing, about the post..."  
   - Who's your best friend here? (locks 20s): "The fern in the hall. It's a good listener."  
+- **[D21] Follow the details: who saw it?** (faces, Witness Statements)  
+  _Somebody saw it happen. Find their face._  
+  - The face that fits ✔ → next hop: "It's Sunil! You can ring them now."  
 
 - **[J6] Interview: Sunil, the cleaner** (witness, Witness Statements) → E22 (Signed statement: Sunil)  
   - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  

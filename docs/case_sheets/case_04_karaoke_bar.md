@@ -116,7 +116,7 @@ Dean 'The Voice' Castellano, six-time karaoke champion of The Mic Drop, collapse
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
 - **[D5] Lift the print: tea station spoon** (lift, Print Compare)  
-  _Dust the spoon, then pick the best of three lifts._  
+  _Brush it clean. Tell the Lead what you see._  
   - Lift 1: honey-sticky smear → inconclusive, E37: "Too sticky. The card is now stuck to the brush."  
   - Lift 2: clean index finger ✔ → E17: "Clean lift! It's in Print Compare now."  
   - Lift 3: lipstick print: "That's a lip print. On a spoon. Weird, but not useful."  
@@ -198,8 +198,8 @@ Dean 'The Voice' Castellano, six-time karaoke champion of The Mic Drop, collapse
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D8] Cross-reference two logs** (crossref, Surveillance)  
-  _Pick a pair of entries. If they line up, the station prints a MATCH card for the board._  
+- **[D8] Find the fake: lost property** (crossref, Surveillance)  
+  _One thing on the tray isn't real._  
   - Camera 21:58 tea station + camera 22:16 mugs ✔ → E20: "MATCH! Printing a timeline card."  
   - Karaoke log 22:05 + camera 21:58 (locks 15s): "Kyle edited the queue at 22:05. Rude, but songs aren't poison. Mostly."  
   - Mei's text 21:31 + bar finances: "No match. A blender isn't worth $500,000."  
@@ -208,8 +208,8 @@ Dean 'The Voice' Castellano, six-time karaoke champion of The Mic Drop, collapse
   - Green Thumb Nursery: ""A lady in a red cardigan asked us last month which houseplants are 'the most dangerous, hypothetically'. Thought you should know.""  
   - Mei's sister: ""I'm calling about the blender? She just wants it back. It's a really good blender.""  
   - Kyle's voice coach: ""Kyle? He's been practicing 'My Heart Will Go On' for five years. He's not ready. He'll never be ready.""  
-- **[D17] Cross-reference: the staff door** (crossref, Surveillance) · opens when Lead Investigator pins E01  
-  _The staff door has a sensor. Which entry goes with it?_  
+- **[D17] Find the fake: the staff door** (crossref, Surveillance) · opens when Lead Investigator pins E01  
+  _One thing on the tray isn't real._  
   - Staff door 21:57 + Kyle's login 22:05 (locks 15s): "No match. Kyle came from the bathrooms, singing."  
   - Staff door 21:57 + Mei's text 21:31 (locks 15s): "No match. The text is about a blender."  
   - Staff door 21:57 + red cardigan 21:58 ✔ → E34: "MATCH! Printing a timeline card."  
@@ -284,6 +284,9 @@ Dean 'The Voice' Castellano, six-time karaoke champion of The Mic Drop, collapse
   - Whose honey jar is that? ✔ → E35: "Oh, you don't touch THAT jar..."  
   - Do you take honey? (locks 20s): "In beer? Once. Never again."  
   - Why are you still here? (locks 20s): "I'm not sure I'm allowed to leave. I like it."  
+- **[D21] Follow the details: who saw it?** (faces, Witness Statements)  
+  _Somebody saw it happen. Find their face._  
+  - The face that fits ✔ → next hop: "It's Gary! You can ring them now."  
 
 - **[J6] Interview: Gary, regular** (witness, Witness Statements) → E22 (Signed statement: Gary, regular)  
   - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
@@ -415,7 +418,7 @@ The bar was $90,000 in debt. Three weeks ago Rhonda bought a $500,000 'key perso
 **Evidence chains** (pinning the first item opens the task; the other department sees only the kind of task until then)
 
 - Field Investigator pins E12 (Witness: DJ Lance) → Forensics Specialist gets D16 (Time of death: when was the poison swallowed?) → E33 · weapon, waiting card: "The time of death"
-- Lead Investigator pins E01 (Statement: Rhonda Fiske) → Intelligence Analyst gets D17 (Cross-reference: the staff door) → E34 · alibi, waiting card: "Two records to compare"
+- Lead Investigator pins E01 (Statement: Rhonda Fiske) → Intelligence Analyst gets D17 (Find the fake: the staff door) → E34 · alibi, waiting card: "Two records to compare"
 - Forensics Specialist pins E08 (Prints on the honey jar) → Field Investigator gets D18 (Re-interview: Gary, about the honey) → E35 · weapon, waiting card: "One more witness question"
 - Intelligence Analyst pins E07 (Insurance policy and bar finances) → Lead Investigator gets D19 (Quick word: Rhonda Fiske, about the policy) → E36 · motive, waiting card: "One more question for a suspect"
 

@@ -93,7 +93,7 @@ func host_begin(case_data: Dictionary) -> void:
 	for j: Dictionary in case_data.get("jobs", []):
 		_jobs[j["id"]] = j
 		_st[j["id"]] = {"step": 0, "lock_ms": 0, "used": [], "trail": [], "last": "", "good": true, "done": false, "shot": 0.0, "blurry": false,
-			"approach": -1, "hits": 0, "log": [], "conf": ""}
+			"approach": -1, "hits": 0, "log": [], "conf": "", "open": not j.has("after")}
 		if j["kind"] == "cctv":
 			_give_frame(j, case_data)
 		elif j["kind"] == "scene" or j["kind"] == "identify":
@@ -101,6 +101,14 @@ func host_begin(case_data: Dictionary) -> void:
 	_c_clear.rpc()
 	for id: String in _jobs:
 		_push(id)
+
+
+## P33-05: some jobs wait for a mini game: you can't ring a witness nobody has found yet.
+func host_open_after(dig_id: String) -> void:
+	for j: Dictionary in _jobs.values():
+		if str(j.get("after", "")) == dig_id and not _st[j["id"]]["open"]:
+			_st[j["id"]]["open"] = true
+			_push(j["id"])
 
 
 ## The still carries its own picture: the page and the board piece draw the frame that was captured.
@@ -143,7 +151,7 @@ func host_state(id: String) -> Dictionary:
 func host_open_jobs(held: Array, untouched: bool = false) -> Array:
 	return _jobs.values().filter(func(j: Dictionary) -> bool:
 		var st: Dictionary = _st[j["id"]]
-		return j["role"] in held and not st["done"] and (not untouched or (int(st["step"]) == 0 and (st["used"] as Array).is_empty())))
+		return j["role"] in held and st["open"] and not st["done"] and (not untouched or (int(st["step"]) == 0 and (st["used"] as Array).is_empty())))
 
 
 # --- host: doing the work ------------------------------------------------------------------
@@ -160,7 +168,7 @@ func host_step(peer: int, id: String, step: int, payload: Variant) -> void:
 	if not _active() or j.is_empty() or not (peer in _inv()._holders(j["role"])) or not (payload is int or payload is float):
 		return
 	var st: Dictionary = _st[id]
-	if st["done"] or int(st["step"]) != step or Time.get_ticks_msec() < int(st["lock_ms"]) or not _in_place(peer, j):
+	if not st["open"] or st["done"] or int(st["step"]) != step or Time.get_ticks_msec() < int(st["lock_ms"]) or not _in_place(peer, j):
 		return
 	var s: Dictionary = j["steps"][step]
 	match str(s["type"]):
@@ -370,6 +378,8 @@ func _tape(s: Dictionary, case_data: Dictionary) -> Dictionary:
 
 
 func _push(id: String) -> void:
+	if not _st[id]["open"]:
+		return
 	for peer: int in _inv()._holders(_jobs[id]["role"]):
 		_send(peer, id)
 
@@ -387,7 +397,7 @@ func host_sync_to(peer: int) -> void:
 	if not _active():
 		return
 	for id: String in _jobs:
-		if peer in _inv()._holders(_jobs[id]["role"]):
+		if _st[id]["open"] and peer in _inv()._holders(_jobs[id]["role"]):
 			_send(peer, id)
 
 

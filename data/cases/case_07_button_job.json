@@ -123,7 +123,7 @@
         { "label": "The planetarium's star list", "reply": "Denied. 'It's stars.'" },
         { "label": "Millbrook Van Hire", "reply": "Warrant granted. The hire records reach Intel in about 30 seconds.", "unlocks": "E15", "delay_s": 30 }
       ] },
-    { "id": "D5", "role": "forensic", "tool": "print_compare", "action": "lift", "model": "PROP_EvDolly", "title": "Lift the print: trolley handle", "prompt": "Dust the handle, then pick the best of three lifts.",
+    { "id": "D5", "role": "forensic", "tool": "print_compare", "action": "lift", "model": "PROP_EvDolly", "title": "Lift the print: trolley handle", "prompt": "Brush it clean. Tell the Lead what you see.",
       "options": [
         { "label": "Lift 1: gravy", "reply": "Definitely gravy. Tuesday's.", "inconclusive": "E36" },
         { "label": "Lift 2: a woolly right hand", "reply": "Clean lift! It's in Print Compare now.", "unlocks": "E16" },
@@ -141,7 +141,7 @@
         { "label": "Polish and pressure marks", "reply": "Sample sent. The lab will print the result when it's back.", "unlocks": "E18", "delay_s": 45 },
         { "label": "Moth DNA", "reply": "One moth. He has an alibi.", "retry_s": 45 }
       ] },
-    { "id": "D8", "role": "intel", "tool": "access_logs", "action": "crossref", "title": "Cross-reference two logs", "prompt": "Pick a pair of entries. If they line up, the station prints a MATCH card for the board.",
+    { "id": "D8", "role": "intel", "tool": "access_logs", "action": "crossref", "title": "Find the fake: lost property", "prompt": "One thing on the tray isn't real.",
       "options": [
         { "label": "Band 14 magnets 21:12 + staff key 3 OUT 21:40", "reply": "No match. Just two people having separate evenings.", "retry_s": 15 },
         { "label": "Band 22 OUT 21:16 + cafe order screen 21:17", "reply": "MATCH! Printing a timeline card.", "unlocks": "E19", "print": true },
@@ -188,7 +188,8 @@
         { "label": "Steam the gravy off", "reply": "It lifted right off. A clean print is on its way.", "unlocks": "E16", "delay_s": 30 },
         { "label": "Thicken it", "reply": "That's a pie now.", "retry_s": 20 },
         { "label": "Taste it", "reply": "Tuesday's. We did say.", "retry_s": 20 }
-      ] }
+      ] },
+    { "id": "D21", "role": "field", "tool": "witness_statements", "action": "faces", "title": "Follow the details: who saw it?", "prompt": "Somebody saw it happen. Find their face.", "options": [{"label": "The face that fits", "reply": "It's Colin! You can ring them now.", "next": true}] }
   ],
   "jobs": [
     { "id": "J1", "kind": "exam", "role": "forensic", "tool": "evidence_exam", "model": "PROP_EvMug", "title": "Pedestal mug: \"Knit Happens\"", "unlocks": "E37", "steps": [
@@ -258,7 +259,7 @@
         { "label": "22:10, parked at home", "icon": "map", "reply": "Lights on all night. Knitting." }
       ] }
     ] },
-    {"id": "J6", "kind": "witness", "role": "field", "tool": "witness_statements", "title": "Interview: Colin, cafe waiter", "witness": "E11", "unlocks": "E21", "steps": [
+    {"id": "J6", "after": "D21", "kind": "witness", "role": "field", "tool": "witness_statements", "title": "Interview: Colin, cafe waiter", "witness": "E11", "unlocks": "E21", "steps": [
       {"type": "approach", "prompt": "Colin has a tray of soup and one spare minute.", "say": ["Hiya! Sorry, it's soup o'clock here.", "Colin, museum cafe. How can I help?", "Whoa, I only carry the soup!"]},
       {"type": "ask", "answer": 1, "options": [{"label": "What's good here?", "reply": "The view of other cafes."}, {"label": "How big was the table?", "replies": ["Biggish? I don't want to be rude about it.", "Four feet across. Bigger than any of ours.", "Huge! It was HUGE! It nearly had me!"]}, {"label": "Do you like buttons?", "reply": "I like zips. Don't tell the museum."}]},
       {"type": "ask", "answer": 2, "options": [{"label": "How long have you worked here?", "reply": "Since the good spoons."}, {"label": "Where do lost tables go?", "reply": "I've never had to ask before."}, {"label": "Did it make any noise?", "reply": "It hummed. Then it bumped the pie stand."}]},

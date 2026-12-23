@@ -115,7 +115,7 @@ Big Bertha, a 1,100 lb Atlantic Giant pumpkin and favorite to win the Millbrook 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
 - **[D5] Lift the print: dolly handle** (lift, Print Compare)  
-  _Dust the handle, then pick the best of three lifts._  
+  _Brush it clean. Tell the Lead what you see._  
   - Lift 1: a full palm, clean ridges ✔ → E16: "Clean lift! It's in Print Compare now."  
   - Lift 2: smeared with pulp → inconclusive, E36: "Mostly pumpkin. The card smells like autumn."  
   - Lift 3: a glove pattern: "Garden glove. Nobody's prints, just very tidy."  
@@ -194,8 +194,8 @@ Big Bertha, a 1,100 lb Atlantic Giant pumpkin and favorite to win the Millbrook 
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D8] Cross-reference two logs** (crossref, Surveillance)  
-  _Pick a pair of entries. If they line up, the station prints a MATCH card for the board._  
+- **[D8] Find the fake: lost property** (crossref, Surveillance)  
+  _One thing on the tray isn't real._  
   - Badge 112 IN 22:04 + booth camera 22:50 (locks 15s): "They line up: Wendy went to the booth and fell asleep. Napping isn't stealing."  
   - Pass V-07 IN 23:10 + pass V-07 OUT 23:55 ✔ → E19: "MATCH! Printing a timeline card."  
   - Pike hotline call 22:30 + gate lock 22:00: "No match. Gordon was on his kitchen phone."  
@@ -279,6 +279,9 @@ Big Bertha, a 1,100 lb Atlantic Giant pumpkin and favorite to win the Millbrook 
   - Where is that dolly kept? ✔ → E34: "That one? Oh, that one's got a chain..."  
   - How do you get pumpkin out of a mop? (locks 20s): "You don't. You bury the mop."  
   - Do you own a dolly? (locks 20s): "I own a mop. It's a commitment."  
+- **[D21] Follow the details: who saw it?** (faces, Witness Statements)  
+  _Somebody saw it happen. Find their face._  
+  - The face that fits ✔ → next hop: "It's Lou! You can ring them now."  
 
 - **[J6] Interview: Lou, night janitor** (witness, Witness Statements) → E21 (Signed statement: Lou, night janitor)  
   - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  

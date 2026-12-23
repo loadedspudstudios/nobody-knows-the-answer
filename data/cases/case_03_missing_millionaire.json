@@ -128,7 +128,7 @@
         { "label": "The catering company's van log", "reply": "Granted. The van never moved. 'It was full of shrimp.'" },
         { "label": "Gull Island Marina Cafe Wi-Fi log", "reply": "Warrant granted. The Wi-Fi log reaches Intel in about 30 seconds.", "unlocks": "E17", "delay_s": 30 }
       ] },
-    { "id": "D5", "role": "forensic", "tool": "print_compare", "action": "lift", "model": "PROP_EvShipWheel", "title": "Lift the print: yacht wheel", "prompt": "Dust the wheel, then pick the best of three lifts.",
+    { "id": "D5", "role": "forensic", "tool": "print_compare", "action": "lift", "model": "PROP_EvShipWheel", "title": "Lift the print: yacht wheel", "prompt": "Brush it clean. Tell the Lead what you see.",
       "options": [
         { "label": "Lift 1: salty but clean ridges", "reply": "Clean lift! It's in Print Compare now.", "unlocks": "E18" },
         { "label": "Lift 2: a seagull footprint", "reply": "A seagull. It also has no alibi, but it can't send email.", "retry_s": 15 },
@@ -146,7 +146,7 @@
         { "label": "Water and sand analysis", "reply": "Sample sent. The lab will print the result when it's back.", "unlocks": "E20", "delay_s": 45 },
         { "label": "Blood / DNA", "reply": "Punch. Real punch. A little. Most of it is not punch.", "retry_s": 45 }
       ] },
-    { "id": "D8", "role": "intel", "tool": "access_logs", "action": "crossref", "title": "Cross-reference two logs", "prompt": "Pick a pair of entries. If they line up, the station prints a MATCH card for the board.",
+    { "id": "D8", "role": "intel", "tool": "access_logs", "action": "crossref", "title": "Find the fake: lost property", "prompt": "One thing on the tray isn't real.",
       "options": [
         { "label": "Cassandra's call 21:28 + boathouse door 21:20", "reply": "Close in time, but her phone was in the garden, not the boathouse. Sis says hi.", "retry_s": 15 },
         { "label": "Yacht departs 21:25 + overdue loan notice", "reply": "Interesting together, but not a time match." },
@@ -170,7 +170,7 @@
         { "label": "Gull Island", "pos": [0.86, 0.4], "reply": "The only thing past the dock that a yacht can reach. Trail map filed.", "unlocks": "E34" },
         { "label": "Catering van", "pos": [0.6, 0.12], "reply": "Forty vol-au-vents. None of them Reginald.", "retry_s": 15 }
       ] },
-    { "id": "D17", "role": "intel", "tool": "access_logs", "action": "crossref", "title": "Cross-reference: 23:35 at the side door", "prompt": "Somebody came in wet at 23:35. What else happened just before that?",
+    { "id": "D17", "role": "intel", "tool": "access_logs", "action": "crossref", "title": "Find the fake: 23:35 at the side door", "prompt": "One thing on the tray isn't real.",
       "options": [
         { "label": "Cassandra's call ends 21:41 + side door 23:35", "reply": "No match. That's just two people being late.", "retry_s": 15 },
         { "label": "Yacht back at the dock 23:30 + side door 23:35", "reply": "MATCH! Printing a timeline card.", "unlocks": "E35", "print": true },
@@ -193,7 +193,8 @@
         { "label": "Dissolve the sunscreen", "reply": "Off it comes. A clean print is on its way.", "unlocks": "E18", "delay_s": 30 },
         { "label": "Add more sunscreen", "reply": "It's factor 100 now. Even less useful.", "retry_s": 20 },
         { "label": "Leave it in the sun", "reply": "It didn't burn. That's all we learned.", "retry_s": 20 }
-      ] }
+      ] },
+    { "id": "D21", "role": "field", "tool": "witness_statements", "action": "faces", "title": "Follow the details: who saw it?", "prompt": "Somebody saw it happen. Find their face.", "options": [{"label": "The face that fits", "reply": "It's Tyler! You can ring them now.", "next": true}] }
   ],
   "jobs": [
     { "id": "J1", "kind": "exam", "role": "forensic", "tool": "evidence_exam", "model": "PROP_EvMug", "title": "Yacht galley mug: \"Aye Aye Captain\"", "unlocks": "E39", "steps": [
@@ -263,7 +264,7 @@
         { "label": "'nice sweater'", "icon": "text", "reply": "It is a nice sweater." }
       ] }
     ] },
-    {"id": "J6", "kind": "witness", "role": "field", "tool": "witness_statements", "title": "Interview: Tyler, valet", "witness": "E14", "unlocks": "E23", "steps": [
+    {"id": "J6", "after": "D21", "kind": "witness", "role": "field", "tool": "witness_statements", "title": "Interview: Tyler, valet", "witness": "E14", "unlocks": "E23", "steps": [
       {"type": "approach", "prompt": "Tyler is parking a golf cart. Badly.", "say": ["Hey! Sure, I've got a minute.", "This is Tyler. I'm parking a boat. Don't ask.", "Whoa. Okay. I just park the cars, man."]},
       {"type": "ask", "answer": 0, "options": [{"label": "Where were you standing?", "replies": ["Near the side door. Ish. Don't quote me.", "Side door. It's where the snacks come out.", "Side door! I saw him! He dripped on me!"]}, {"label": "Best car tonight?", "reply": "A golf cart. Great manners."}, {"label": "Do you like punch?", "reply": "I've seen what it does to people."}]},
       {"type": "ask", "answer": 1, "options": [{"label": "How many cars did you park?", "reply": "Forty. I know where thirty-nine are."}, {"label": "How wet was he?", "reply": "To the knees. Like he'd walked out of the sea."}, {"label": "Did you try the shrimp?", "reply": "The shrimp tried me."}]},

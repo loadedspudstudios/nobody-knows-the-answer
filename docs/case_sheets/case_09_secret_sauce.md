@@ -114,7 +114,7 @@ Auntie Mo's Mystery Sauce has been a secret for forty years. This morning at the
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
 - **[D5] Lift the print: the Enter key** (lift, Print Compare)  
-  _Dust the key, then pick the best of three lifts._  
+  _Brush it clean. Tell the Lead what you see._  
   - Lift 1: a firm paprika thumb ✔ → E17: "Clean lift! It's in Print Compare now."  
   - Lift 2: soup → inconclusive, E37: "Leek and potato."  
   - Lift 3: a cat: "There's a kitchen cat? There's a kitchen cat."  
@@ -196,8 +196,8 @@ Auntie Mo's Mystery Sauce has been a secret for forty years. This morning at the
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D8] Cross-reference two logs** (crossref, Surveillance)  
-  _Pick a pair of entries. If they line up, the station prints a MATCH card for the board._  
+- **[D8] Find the fake: lost property** (crossref, Surveillance)  
+  _One thing on the tray isn't real._  
   - 'Brenda' 21:20 + alarm set 20:10 (locks 15s): "No match. Brenda never got past the hatch."  
   - Card 31 OUT 20:02 + alarm set 20:10: "They line up: he went home. The first time."  
   - Card 31 IN 22:05 + email sent 22:14 ✔ → E20: "MATCH! Printing a timeline card."  
@@ -281,6 +281,9 @@ Auntie Mo's Mystery Sauce has been a secret for forty years. This morning at the
   - What did you hear after the typing? ✔ → E35: "Tearing. And then talking..."  
   - What's in the oven? (locks 20s): "Bread. It's a bakery."  
   - Do you know any leeks? (locks 20s): "Not socially."  
+- **[D21] Follow the details: who saw it?** (faces, Witness Statements)  
+  _Somebody saw it happen. Find their face._  
+  - The face that fits ✔ → next hop: "It's Sandra! You can ring them now."  
 
 - **[J6] Interview: Sandra, night baker** (witness, Witness Statements) → E22 (Signed statement: Sandra, night baker)  
   - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  

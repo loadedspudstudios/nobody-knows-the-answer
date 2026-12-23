@@ -651,7 +651,7 @@ Every department's evidence goes through one chain: receive, discover, capture, 
   - Professional: all three right is SURE, the last and one other is HALF SURE.
   - Aggressive: only two questions, both have to be right, and then they're SURE.
   - Otherwise they won't sign, and you ring again after 10 seconds. Nobody loses a statement for good.
-- **Suspect interviews** (P26-03): the Interrogation Room belongs to Field, on Field's paper. The Lead is told when somebody is in the chair and has a stool at the glass. With 2 or 3 players the Lead and Field are the same person, so somebody else watches.
+- **Suspect interviews** (P26-03): the Interrogation Room belongs to Field, on Field's paper. The Lead is told when somebody is in the chair and has a stool at the glass. Since P33-01 the Lead and Field are always two people, so the stool always has somebody to sit on it.
 - **Is it true?** (P26-04): every statement says NOT CHECKED. Field picks one line and asks Intelligence or Forensics. Whatever they send back shows on the statement (`CHECKED: #4`, or nothing found). It never says whether the line is true.
 - **Scene visit** (J8, `SceneView`): three places, three things to look at in each. The report names what was found in the first two places; the photo of the third has a red ring round it, on the page and on the board. Nine warm pictures drawn in code, the same nine places the cameras know.
 - **Identification** (J9): three things somebody said, three profiles, one that fits all three. Prints an ID REPORT with three ticks.
@@ -846,15 +846,24 @@ Added 2026-12-23 at Josh's request. The list of mini games, the rules they follo
 
 **Step 1: the manual, with one mini game per role.** Playtest this before building the rest.
 
+_Status 2026-12-23: step 1 built (P33-01 to P33-06), P33-07 is Josh's playtest. Choices made on the way, all easy to change:_
+
+- **Teams** (P33-01): 2 players are Lead / everything else, 3 are Lead / Forensics + Intelligence / Field, because no key link of any case sits inside Forensics + Intelligence. Two people can no longer be kept from holding Who, How and Why together, so the "nobody knows" rule starts at 3 players. "Nobody can solve it without the Lead" now comes from the manual.
+- **A mini game stands in for a dig** (P33-02): `lift` is Lift the print, `crossref` is Find the fake, and the new action `faces` is Follow the details. Solving it gives what the dig gave. Follow the details (D21 in every case) finds the witness, and only then can Field ring them (J6).
+- **The manual** (P33-03) opens with [T] anywhere, on top of whatever is open. One tab per mini game, one page per kind of dirt, tray or artist. The case folder shows the weather and a stamp, dealt per case and per replay.
+- **Strikes** (P33-04): the clock runs at 1.1, 1.2 and 1.3 times the speed. A wrong answer also locks that table for 8 s and lays it out again, so guessing never beats asking.
+- **Levels** are `mini` in `data/case_tiers.json`: the drawer's level, and how many kinds play one step harder.
+- **Two left on the table?** From Tricky up the right print has a smudged twin. Lifting that one is a strike and gives the "inconclusive" result, which opens the long way round (D20).
+
 | ID | Task | Owner | Size |
 |---|---|---|---|
-| P33-01 | Rules update: Rule of Three covers menus and answers, not things you search through (CLAUDE.md, design doc, validator); the Lead only leads in teams of 2 and 3 (`Roles.slots_for`, `Assist`, hand-over when somebody leaves, the validator's 2-player split) | C | M |
-| P33-02 | Mini game core: one module format with `level` (easy, tricky, brutal) and a seed. The host builds the puzzle and its manual rules together, checks answers, and sends the evidence half to the role and the rules half to the Lead. Built on `Casework` and the digs | C | L |
-| P33-03 | The manual (L1): a book with tabs the Lead opens anywhere, pages drawn with PaperKit, rules dealt again each case, case folder facts (number, stamps, weather) on the folder | C | L |
-| P33-04 | Strikes: a wrong answer speeds the clock up a little, up to 3, shown to everybody | C | S |
-| P33-05 | First three mini games at all three levels: Lift the print (F1), Find the fake (I1), Follow the details (D6) | C | L |
-| P33-06 | Autotest: only the Lead gets manual pages, nobody gets the other half, ghosts get neither, no answer leaves the host; every seed of every level can be solved from the manual alone | C | M |
-| P33-07 | Playtest: is it fun to describe and to be described to? Is the Lead swamped with 3 people calling? Tune before step 2 | J | S |
+| P33-01 ✅ | Rules update: Rule of Three covers menus and answers, not things you search through (CLAUDE.md, design doc, validator); the Lead only leads in teams of 2 and 3 (`Roles.slots_for`, `Assist`, hand-over when somebody leaves, the validator's 2-player split) | C | M |
+| P33-02 ✅ | Mini game core: one module format with `level` (easy, tricky, brutal) and a seed. The host builds the puzzle and its manual rules together, checks answers, and sends the evidence half to the role and the rules half to the Lead. Built on `Casework` and the digs | C | L |
+| P33-03 ✅ | The manual (L1): a book with tabs the Lead opens anywhere, pages drawn with PaperKit, rules dealt again each case, case folder facts (number, stamps, weather) on the folder | C | L |
+| P33-04 ✅ | Strikes: a wrong answer speeds the clock up a little, up to 3, shown to everybody | C | S |
+| P33-05 ✅ | First three mini games at all three levels: Lift the print (F1), Find the fake (I1), Follow the details (D6) | C | L |
+| P33-06 ✅ | Autotest: only the Lead gets manual pages, nobody gets the other half, ghosts get neither, no answer leaves the host; every seed of every level can be solved from the manual alone | C | M |
+| P33-07 🟡 | Playtest: is it fun to describe and to be described to? Is the Lead swamped with 3 people calling? Tune before step 2 | J | S |
 
 **Step 2: the other mini games**, one pull request per row.
 

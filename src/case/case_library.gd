@@ -24,6 +24,11 @@ const CONDITIONS: Dictionary = {
 }
 
 
+## P33-03: what else is on the outside of the folder. Some rules in the Lead's manual ask for it.
+const STAMPS: Array[String] = ["URGENT", "OVERDUE", "COPY"]
+const WEATHER: Dictionary = {"rain": "Rain. All night.", "fog": "Fog. Thick fog.", "clear": "Clear. Lots of stars."}
+
+
 static func load_all() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	var files := DirAccess.get_files_at(DIR)
@@ -59,12 +64,24 @@ static func briefing(c: Dictionary) -> Dictionary:
 		"time_window": c["briefing"]["time_window"], "suspects": suspects,
 		"timer_seconds": int(c["timer_seconds"]), "difficulty": int(c["difficulty"]),
 	}
+	var f := facts(c)
+	out["stamp"] = f["stamp"]
+	out["weather"] = f["weather"]
 	for k: String in ["condition", "muted_role"]:  # P20-06
 		if c.has(k):
 			out[k] = c[k]
 	if c.has("mood_now"):  # P19-02
 		out["mood"] = Pacing.mood_public(c["mood_now"])
 	return out
+
+
+## P33-03: public, and dealt with the rest of the case, so a replay has other weather.
+static func facts(c: Dictionary) -> Dictionary:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = ("%s/%d/folder" % [c["id"], int(c.get("variant", {}).get("seed", 0))]).hash()
+	var who := str(c["briefing"]["victim"]).get_slice(" (", 0).get_slice(",", 0)
+	return {"number": "odd" if int(c["number"]) % 2 == 1 else "even", "stamp": STAMPS[rng.randi_range(0, 2)],
+		"weather": WEATHER.keys()[rng.randi_range(0, 2)], "victim": who}
 
 
 static func solution_text(c: Dictionary) -> Dictionary:
