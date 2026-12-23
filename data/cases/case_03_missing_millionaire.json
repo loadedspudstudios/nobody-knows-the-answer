@@ -224,7 +224,7 @@
         { "label": "Interest rates", "sub": "47% a week", "reply": "Even the calculator whistled." },
         { "label": "Borrower: Percy V.", "sub": "$1,800,000", "reply": "Four loans. One very worried file." }
       ] },
-      { "type": "pick", "head": "TRANSACTION", "prompt": "Which page looks odd?", "answer": 0, "options": [
+      { "type": "money", "head": "TRANSACTION", "prompt": "Which page looks odd?", "answer": 0, "options": [
         { "label": "Repayment plan", "sub": "due Friday", "reply": "Under 'how', somebody wrote 'ransom??'" },
         { "label": "Credit score", "sub": ":(", "reply": "It's a frowny face." },
         { "label": "Pastel Yacht Rentals", "sub": "$0", "reply": "It has not launched." }
@@ -241,7 +241,7 @@
         { "label": "Marina cafe", "icon": "map", "reply": "Closed. Free Wi-Fi, though." },
         { "label": "Front gate", "icon": "map", "reply": "A catering van. It never moved." }
       ] },
-      { "type": "pick", "head": "CAMERA", "prompt": "Which camera?", "answer": 2, "options": [
+      { "type": "camera", "head": "CAMERA", "prompt": "Which camera?", "answer": 2, "options": [
         { "label": "Ballroom", "icon": "photo", "reply": "Cake. Still not cut." },
         { "label": "Wine cellar", "icon": "photo", "reply": "It's dark. It's a cellar." },
         { "label": "Side door", "icon": "photo", "reply": "That's the one." }
@@ -254,7 +254,7 @@
       ] }
     ] },
     { "id": "J5", "kind": "search", "role": "intel", "tool": "comms_logs", "title": "Who is Percy texting?", "unlocks": "E42", "steps": [
-      { "type": "pick", "head": "TEXTS", "prompt": "Which chat?", "answer": 0, "options": [
+      { "type": "record", "head": "TEXTS", "prompt": "Which chat?", "answer": 0, "options": [
         { "label": "L7 (no photo)", "icon": "text", "reply": "Eleven messages, no jokes." },
         { "label": "Uncle Reggie", "icon": "text", "reply": "Last text: a clam emoji." },
         { "label": "Yacht Bros", "icon": "text", "reply": "It's all sunsets." }

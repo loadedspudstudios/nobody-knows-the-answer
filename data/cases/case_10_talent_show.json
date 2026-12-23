@@ -221,7 +221,7 @@
         { "label": "Duke's slipper fund", "sub": "$4", "reply": "And a button." },
         { "label": "The ham", "sub": "- $30", "reply": "It's paid for. It's a good ham." }
       ] },
-      { "type": "pick", "head": "TRANSACTION", "prompt": "The bank is a biscuit tin. Which layer?", "answer": 1, "options": [
+      { "type": "money", "head": "TRANSACTION", "prompt": "The bank is a biscuit tin. Which layer?", "answer": 1, "options": [
         { "label": "Top layer", "sub": "12", "reply": "Shortbread." },
         { "label": "Middle layer", "sub": "cash", "reply": "Envelopes, with names on." },
         { "label": "Bottom layer", "sub": "9", "reply": "More shortbread. Older." }
@@ -238,7 +238,7 @@
         { "label": "Barnacle Theatre", "icon": "map", "reply": "That's the one." },
         { "label": "Hot tub", "icon": "map", "reply": "A duck." }
       ] },
-      { "type": "pick", "head": "CAMERA", "prompt": "Which camera?", "answer": 2, "options": [
+      { "type": "camera", "head": "CAMERA", "prompt": "Which camera?", "answer": 2, "options": [
         { "label": "Front row", "icon": "photo", "reply": "Clapping. Lots of clapping." },
         { "label": "Trapdoor", "icon": "photo", "reply": "It has a piano on it." },
         { "label": "Prop table", "icon": "photo", "reply": "That's the one." }
@@ -251,7 +251,7 @@
       ] }
     ] },
     { "id": "J5", "kind": "search", "role": "intel", "tool": "comms_logs", "title": "Who moved cardboard Gloria?", "unlocks": "E41", "steps": [
-      { "type": "pick", "head": "PHONE", "prompt": "Whose calls?", "answer": 1, "options": [
+      { "type": "record", "head": "PHONE", "prompt": "Whose calls?", "answer": 1, "options": [
         { "label": "Dr. Holm", "icon": "log", "reply": "One call. Twenty minutes. A trombone." },
         { "label": "Gloria Vane", "icon": "log", "reply": "Three calls before the interval." },
         { "label": "Duke Fontaine", "icon": "log", "reply": "He called his own voicemail and sang." }

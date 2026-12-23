@@ -871,11 +871,13 @@ _P33-08:_ a mini game can also stand in for one step of a lab job (`MiniGames.ST
 
 _P33-09:_ the lab test a teammate asks for (`D17` or `D18`) is Run the right test; the others stay Mix the chemicals. Put it back together is a new first step (`ripped`) of the lab's compare job in every case: somebody shredded the note that came with the sample. That is a stand-in until the dealer (P33-18) hands mini games out. An answer can now be any whole number, so an order of 13 pieces fits (`MiniGame.count`).
 
+_P33-10:_ one step of each of Intelligence's three jobs is a mini game now: the odd transaction (`money`), the camera (`camera`) and the first step of a search (`record`). The case still writes the options of those steps, but only the right one's `label` and `reply` are used. The other steps are played as before. The manual has a chip per role at the top right, and shows only that role's tabs.
+
 | ID | Task | Owner | Size |
 |---|---|---|---|
 | P33-08 ✅ | Forensics, upgraded: Match the pattern (F2), UV lamp search (F3), Mix the chemicals (F4) | C | L |
 | P33-09 ✅ | Forensics, new: Run the right test (F5), Put it back together (F6) | C | L |
-| P33-10 | Intelligence, upgraded: Follow the money (I2), Camera wall (I3), Find the right record (I5) | C | L |
+| P33-10 ✅ | Intelligence, upgraded: Follow the money (I2), Camera wall (I3), Find the right record (I5) | C | L |
 | P33-11 | Intelligence, new: Trace the call on the oscilloscope (I4), Crack the message (I6) | C | L |
 | P33-12 | Field, calls and tapes: Phone a witness (D1), Search the scene on VHS (D2) | C | L |
 | P33-13 | Field, objects and routes: What fits the description? for objects only (D3), Could they get there? on the PC map (D4) | C | L |

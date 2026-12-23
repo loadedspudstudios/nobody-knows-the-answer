@@ -226,7 +226,7 @@
         { "label": "Memo: 'consulting'", "sub": "1 word", "reply": "Consulting on what, it doesn't say." },
         { "label": "Tax", "sub": "$0", "reply": "No. Bold." }
       ] },
-      { "type": "pick", "head": "TRANSACTION", "prompt": "Which payment looks odd?", "answer": 1, "options": [
+      { "type": "money", "head": "TRANSACTION", "prompt": "Which payment looks odd?", "answer": 1, "options": [
         { "label": "Building permit", "sub": "- $900", "reply": "Lake Como. Approved. Very scenic." },
         { "label": "Villa renovations", "sub": "- $210,000", "reply": "The pool has a pattern. It's compasses." },
         { "label": "Five-star review", "sub": "$0", "reply": "'The pool is a work of art.'" }
@@ -243,7 +243,7 @@
         { "label": "Fish market", "icon": "map", "reply": "Fish. No suspects." },
         { "label": "Ferry dock", "icon": "map", "reply": "A gull with a sandwich." }
       ] },
-      { "type": "pick", "head": "CAMERA", "prompt": "Which camera?", "answer": 1, "options": [
+      { "type": "camera", "head": "CAMERA", "prompt": "Which camera?", "answer": 1, "options": [
         { "label": "Coat check", "icon": "photo", "reply": "Coats, behaving." },
         { "label": "Staff corridor", "icon": "photo", "reply": "That's the one." },
         { "label": "Gift shop", "icon": "photo", "reply": "It's all tiny lighthouses." }
@@ -256,7 +256,7 @@
       ] }
     ] },
     { "id": "J5", "kind": "search", "role": "intel", "tool": "comms_logs", "title": "Who did Nadia text?", "unlocks": "E43", "steps": [
-      { "type": "pick", "head": "TEXTS", "prompt": "Which chat?", "answer": 2, "options": [
+      { "type": "record", "head": "TEXTS", "prompt": "Which chat?", "answer": 2, "options": [
         { "label": "Donors (group)", "icon": "text", "reply": "Nobody has donated." },
         { "label": "Shrimp guy", "icon": "text", "reply": "'How many shrimp is too many?'" },
         { "label": "Waxworks Direct", "icon": "text", "reply": "Very busy tonight." }

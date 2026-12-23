@@ -220,7 +220,7 @@
         { "label": "Rex's Royal Ices", "sub": "- $88", "reply": "Paid by an ice cream van. Look inside." },
         { "label": "Dolly's tips jar", "sub": "+ $14", "reply": "And a flamingo feather." }
       ] },
-      { "type": "pick", "head": "TRANSACTION", "prompt": "It's been empty for weeks. Which line is odd?", "answer": 2, "options": [
+      { "type": "money", "head": "TRANSACTION", "prompt": "It's been empty for weeks. Which line is odd?", "answer": 2, "options": [
         { "label": "Cone supplier", "sub": "- $60", "reply": "He owes them for 400. He's sold eight." },
         { "label": "Sign painter", "sub": "$0", "reply": "Paid in choc ices." },
         { "label": "Today's takings", "sub": "+ $244", "reply": "A sudden, enormous jump." }
@@ -237,7 +237,7 @@
         { "label": "Zoo gift shop", "icon": "map", "reply": "That's the one." },
         { "label": "Harbour", "icon": "map", "reply": "Seagulls, waiting." }
       ] },
-      { "type": "pick", "head": "CAMERA", "prompt": "Which camera?", "answer": 0, "options": [
+      { "type": "camera", "head": "CAMERA", "prompt": "Which camera?", "answer": 0, "options": [
         { "label": "Raincoat rail", "icon": "photo", "reply": "That's the one." },
         { "label": "Postcards", "icon": "photo", "reply": "A bucket, being shushed." },
         { "label": "Way out", "icon": "photo", "reply": "An empty pushchair." }
@@ -250,7 +250,7 @@
       ] }
     ] },
     { "id": "J5", "kind": "search", "role": "intel", "tool": "money_records", "title": "Who wanted a penguin?", "unlocks": "E40", "steps": [
-      { "type": "pick", "head": "STAFF", "prompt": "Whose file?", "answer": 0, "options": [
+      { "type": "record", "head": "STAFF", "prompt": "Whose file?", "answer": 0, "options": [
         { "label": "Nina Patel", "icon": "mugshot", "reply": "Six letters, all to the director." },
         { "label": "Tam, gift shop", "icon": "mugshot", "reply": "One complaint. About postcards." },
         { "label": "Sir Waddles", "icon": "mugshot", "reply": "'Bites.' That's the whole file." }

@@ -845,7 +845,7 @@
           ]
         },
         {
-          "type": "pick",
+          "type": "money",
           "head": "TRANSACTION",
           "prompt": "Which entry looks odd?",
           "answer": 2,
@@ -888,7 +888,7 @@
           ]
         },
         {
-          "type": "pick",
+          "type": "camera",
           "head": "CAMERA",
           "prompt": "Which camera?",
           "answer": 0,
@@ -937,7 +937,7 @@
       "unlocks": "E41",
       "steps": [
         {
-          "type": "pick",
+          "type": "record",
           "head": "PHONE",
           "prompt": "Which file?",
           "answer": 2,

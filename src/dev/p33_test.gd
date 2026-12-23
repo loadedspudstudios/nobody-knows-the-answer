@@ -4,7 +4,8 @@ extends Node
 ## speeds the clock up, and two players really can solve one by telling each other what they see. --p33_shots takes the
 ## pictures. This node exists on every peer, so the clients can talk to whoever is the Lead.
 
-const KINDS: Array[String] = ["lift", "fake", "faces", "match", "uv", "mix", "test", "ripped"]
+const KINDS: Array[String] = ["lift", "fake", "faces", "match", "uv", "mix", "test", "ripped", "money", "camera", "record"]
+const STEP_OF: Dictionary = {"ripped": ["J2", 0], "match": ["J2", 1], "money": ["J3", 1], "camera": ["J4", 1], "record": ["J5", 0]}
 const SEEDS: int = 120  # per kind and level
 
 var _told: Dictionary = {}  # "dig/try" -> the index the Lead said
@@ -62,7 +63,7 @@ func rules() -> Dictionary:
 					print("[p33] %s leaves %s, not %d" % [key, got, half["answer"]])
 				same = same and str(game.deal(level, _rng(key + "d"), pages, f)) == str(half)
 				spread[half["answer"]] = true
-				if kind in ["lift", "faces", "uv"]:  # leaving out any step must leave more than one
+				if kind in ["lift", "faces", "uv", "money", "record"]:  # leaving out any step must leave more than one
 					var page := game.page_for(pages, half["seen"])
 					for k: int in (page["steps"] as Array).size():
 						var less := page.duplicate()
@@ -230,6 +231,22 @@ func _take_that_one(id: String, attempt: int, index: int) -> void:
 	_told["%s/%d" % [id, attempt]] = index
 
 
+## Tell the Lead what is on the table and do what they say.
+func solve(g: Dictionary) -> void:
+	var mg := _mg()
+	var key := "%s/%d" % [g["id"], g["try"]]
+	_i_see.rpc_id(_lead(), g["id"], g["try"], g["kind"], g["seen"])
+	var t := 0.0
+	while not _told.has(key) and t < 5.0:
+		await _wait(0.1)
+		t += 0.1
+	mg.request_answer.rpc_id(1, g["id"], g["try"], int(_told.get(key, -1)))
+	t = 0.0
+	while not mg.mine(g["id"]).get("done", false) and t < 5.0:
+		await _wait(0.1)
+		t += 0.1
+
+
 ## A client plays every mini game it has by telling the Lead what it sees.
 func play(mine: Array) -> Dictionary:
 	var mg := _mg()
@@ -246,17 +263,7 @@ func play(mine: Array) -> Dictionary:
 			break
 		var g: Dictionary = todo[0]
 		tried.append(g["id"])
-		var key := "%s/%d" % [g["id"], g["try"]]
-		_i_see.rpc_id(_lead(), g["id"], g["try"], g["kind"], g["seen"])
-		var t := 0.0
-		while not _told.has(key) and t < 5.0:
-			await _wait(0.1)
-			t += 0.1
-		mg.request_answer.rpc_id(1, g["id"], g["try"], int(_told.get(key, -1)))
-		t = 0.0
-		while not mg.mine(g["id"]).get("done", false) and t < 5.0:
-			await _wait(0.1)
-			t += 0.1
+		await solve(g)
 		solved = solved and mg.mine(g["id"]).get("done", false)
 	if not mg.games.is_empty():
 		out["p33_two_halves_solve_it"] = solved
@@ -281,7 +288,7 @@ func shots(prefix: String, snap: Callable) -> void:
 	var exam := _scene().get_node("ExamUI") as ExamUI
 	var only: PackedStringArray = OS.get_environment("KINDS").split(",", false)
 	for level: int in 3:
-		mg.host_deal({"lift": level, "fake": level, "faces": level, "match": level, "uv": level, "mix": level, "test": level, "ripped": level})
+		mg.host_deal({"lift": level, "fake": level, "faces": level, "match": level, "uv": level, "mix": level, "test": level, "ripped": level, "money": level, "camera": level, "record": level})
 		for kind: String in KINDS:
 			if not only.is_empty() and not kind in only:
 				continue
@@ -298,8 +305,8 @@ func shots(prefix: String, snap: Callable) -> void:
 					await snap.call("%s_uv_%d_%d.png" % [prefix, level, i])
 				exam.close()
 				continue
-			if kind in ["ripped", "match"]:
-				(_scene().get_node("Casework") as Casework)._st["J2"]["step"] = int(kind == "match")
+			if kind in STEP_OF:
+				(_scene().get_node("Casework") as Casework)._st[STEP_OF[kind][0]]["step"] = STEP_OF[kind][1]
 				mg.host_sync_to(1)
 				(_scene().get_node("Casework") as Casework).host_sync_to(1)
 			var id := _of_kind(kind)
@@ -309,7 +316,7 @@ func shots(prefix: String, snap: Callable) -> void:
 			station.call("open", g["role"])
 			station.call("_show_tool", g["tool"], id.get_slice("/", 0))
 			await _wait(0.4)
-			if kind in ["match", "mix", "ripped"]:
+			if kind in ["match", "mix", "ripped", "money", "record"]:
 				for c: Node in station.find_children("*", "Control", true, false):
 					if c is MiniView.Table:
 						(c as MiniView.Table).press(0)

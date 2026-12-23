@@ -223,7 +223,7 @@
         { "label": "Cash withdrawals", "sub": "$0", "reply": "None. They don't want cash. They want a truck." },
         { "label": "Interest earned", "sub": "+ $0.12", "reply": "Twelve cents. Not a motive." }
       ] },
-      { "type": "pick", "head": "TRANSACTION", "prompt": "Rollin' Kitchens has three lines. Which one?", "answer": 2, "options": [
+      { "type": "money", "head": "TRANSACTION", "prompt": "Rollin' Kitchens has three lines. Which one?", "answer": 2, "options": [
         { "label": "Hot dog grill", "sub": "- $6,200", "reply": "The Deluxe. Of course it's the Deluxe." },
         { "label": "Relish dispenser", "sub": "- $300", "reply": "Pending. It's 'on order'." },
         { "label": "Food truck", "sub": "- $40,000", "reply": "It comes with a registration." }
@@ -240,7 +240,7 @@
         { "label": "Town hall", "icon": "map", "reply": "Closed. Even the pigeons left." },
         { "label": "Papyrus & Sons", "icon": "map", "reply": "That's the one." }
       ] },
-      { "type": "pick", "head": "CAMERA", "prompt": "Which camera?", "answer": 1, "options": [
+      { "type": "camera", "head": "CAMERA", "prompt": "Which camera?", "answer": 1, "options": [
         { "label": "Lobby", "icon": "photo", "reply": "The same moth, twice." },
         { "label": "Back stairs", "icon": "photo", "reply": "That's the one." },
         { "label": "Roof", "icon": "photo", "reply": "The same pigeon." }
@@ -253,7 +253,7 @@
       ] }
     ] },
     { "id": "J5", "kind": "search", "role": "intel", "tool": "money_records", "title": "Who is asking about grills?", "unlocks": "E41", "steps": [
-      { "type": "pick", "head": "SOCIAL", "prompt": "Which site?", "answer": 2, "options": [
+      { "type": "record", "head": "SOCIAL", "prompt": "Which site?", "answer": 2, "options": [
         { "label": "PaperPeople", "icon": "post", "reply": "Forty posts about paper. One like." },
         { "label": "Dice Friends", "icon": "post", "reply": "Theo. Theo. Theo again." },
         { "label": "GrillTalk forum", "icon": "post", "reply": "Somebody new and very excited." }

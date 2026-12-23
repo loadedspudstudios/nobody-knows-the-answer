@@ -405,6 +405,46 @@ static func symbol(on: CanvasItem, c: Vector2, r: float, what: String) -> void:
 				on.draw_colored_polygon(_oval(top, r * 0.48, r * 0.32), INK)
 
 
+const TOP: Array[Color] = [Color(0.86, 0.22, 0.20), Color(0.22, 0.45, 0.85), Color(0.97, 0.80, 0.25), Color(0.97, 0.96, 0.93)]  # CameraGame.TOPS
+
+
+## Somebody on a security camera. `at`: between their feet, `h`: how tall, `hat`: none, cap or top hat.
+static func walker(on: CanvasItem, at: Vector2, h: float, top: int, hat: int, right: bool, t: float) -> void:
+	var way := 1.0 if right else -1.0
+	var step := sin(t * 6.0) * h * 0.09
+	for s: float in [-1.0, 1.0]:
+		on.draw_line(at + Vector2(0, -h * 0.36), at + Vector2(s * step + s * h * 0.05, 0), INK, h * 0.10, true)
+	_fill(on, PackedVector2Array([at + Vector2(-h * 0.13, -h * 0.70), at + Vector2(h * 0.13, -h * 0.70), at + Vector2(h * 0.17, -h * 0.32), at + Vector2(-h * 0.17, -h * 0.32)]), TOP[top], 3.0)
+	var head := at + Vector2(way * h * 0.02, -h * 0.81)
+	on.draw_circle(head, h * 0.125, INK)
+	on.draw_circle(head, h * 0.105, Color(0.93, 0.76, 0.62))
+	on.draw_circle(head + Vector2(way * h * 0.06, 0), h * 0.018, INK)
+	if hat == 1:
+		_fill(on, _round(head + Vector2(0, -h * 0.03), h * 0.125, h * 0.12, PI, TAU), Color(0.45, 0.47, 0.52), 2.5)
+		on.draw_line(head + Vector2(0, -h * 0.03), head + Vector2(way * h * 0.21, -h * 0.03), INK, h * 0.035, true)
+	elif hat == 2:
+		on.draw_rect(Rect2(head + Vector2(-h * 0.09, -h * 0.28), Vector2(h * 0.18, h * 0.22)), INK)
+		on.draw_line(head + Vector2(-h * 0.16, -h * 0.07), head + Vector2(h * 0.16, -h * 0.07), INK, h * 0.04, true)
+
+
+## A file with a code on it. `f`: RecordGame's file.
+static func record(on: CanvasItem, r: Rect2, letter: String, f: Dictionary, sticker: String) -> void:
+	var ci := on.get_canvas_item()
+	var tab := Rect2(r.position + Vector2(r.size.x * 0.55, 0), Vector2(r.size.x * 0.36, 26))
+	Look.slab([Look.GOLD, Color(0.40, 0.62, 0.90)][int(f["tab"])], 3, 6, 0, 0, 0).draw(ci, tab)
+	var body := Rect2(r.position + Vector2(0, 15), r.size - Vector2(0, 15))
+	Look.slab(Look.TAG, 3, 6, 0, 0, 3).draw(ci, body)
+	var label := Rect2(body.position + Vector2(8, 10), Vector2(body.size.x * (0.52 if sticker != "" else 1.0) - 16, body.size.y - 20))
+	on.draw_style_box(RetroScreen.box(Look.PAPER, INK, 2, 4), label)
+	on.draw_string(Fonts.bold(), Vector2(label.position.x, label.get_center().y + 13), "%s-%d" % [letter, int(f["digit"])], HORIZONTAL_ALIGNMENT_CENTER, label.size.x, 36 if label.size.x > 70 else 30, INK)
+	if sticker != "":
+		var c := Vector2(body.position.x + body.size.x * 0.75, body.get_center().y)
+		var s := minf(body.size.x * 0.20, body.size.y * 0.36)
+		on.draw_circle(c, s * 1.22, INK)
+		on.draw_circle(c, s * 1.22 - 2.5, Color.WHITE)
+		symbol(on, c, s * 0.85, sticker)
+
+
 const SKIN: Array[Color] = [Color(0.93, 0.55, 0.70), Color(0.95, 0.82, 0.35), Color(0.42, 0.68, 0.90)]  # TestGame.COLORS
 
 

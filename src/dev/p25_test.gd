@@ -69,7 +69,12 @@ func play(mine: Array) -> Dictionary:
 	var t0 := Time.get_ticks_msec()
 	while not _work().mine(id).get("done", true) and Time.get_ticks_msec() - t0 < 40000:
 		var j := _work().mine(id)
-		if Time.get_ticks_msec() > int(j["lock_until_ms"]):
+		var step := "%s/%d" % [id, int(j["step"])]
+		if MiniGames.STEP_KIND.has(j["now"].get("type", "")):
+			var g := (_scene().get_node("MiniGames") as MiniGames).mine(step)
+			if not g.is_empty() and not g["done"]:
+				await (get_parent().get_node("P33") as P33Test).solve(g)
+		elif Time.get_ticks_msec() > int(j["lock_until_ms"]):
 			for i: int in 3:
 				if not (i in (j["now"]["used"] as Array)):
 					_work().request_step.rpc_id(1, id, int(j["step"]), i)
@@ -164,8 +169,8 @@ func host_run() -> Dictionary:
 	var tape := _job("cctv")
 	var tid := str(tape["id"])
 	var ts := work.host_state(tid)
-	for k: int in 2:
-		work.host_step(1, tid, k, int(tape["steps"][k]["answer"]))
+	work.host_step(1, tid, 0, int(tape["steps"][0]["answer"]))
+	work.host_game_won(tid, 1, [])
 	var s2: Dictionary = tape["steps"][2]
 	work.host_step(1, tid, 2, float(Cctv.minutes(s2["window"][0])))
 	var missed: bool = int(ts["step"]) == 2 and int(ts["lock_ms"]) > 0

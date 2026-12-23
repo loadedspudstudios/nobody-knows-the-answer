@@ -226,7 +226,7 @@
         { "label": "Captain Chunk tuna", "sub": "- $62", "reply": "That's a lot of tuna for one boy." },
         { "label": "Animal shelter", "sub": "$0", "reply": "They've never heard of Kev." }
       ] },
-      { "type": "pick", "head": "TRANSACTION", "prompt": "What's in the piggy bank?", "answer": 2, "options": [
+      { "type": "money", "head": "TRANSACTION", "prompt": "What's in the piggy bank?", "answer": 2, "options": [
         { "label": "Three dollars", "sub": "$3", "reply": "Not evidence. Just sad." },
         { "label": "One crayon", "sub": "$0", "reply": "Orange. Of course it's orange." },
         { "label": "Folded papers", "sub": "4 steps", "reply": "'Step 1: Pet goes missing.'" }
@@ -243,7 +243,7 @@
         { "label": "Pet store", "icon": "map", "reply": "Forty cans, one Barb." },
         { "label": "Copy Cat Print Shop", "icon": "map", "reply": "That's the one." }
       ] },
-      { "type": "pick", "head": "CAMERA", "prompt": "Which camera?", "answer": 0, "options": [
+      { "type": "camera", "head": "CAMERA", "prompt": "Which camera?", "answer": 0, "options": [
         { "label": "Front counter", "icon": "photo", "reply": "That's the one." },
         { "label": "Paper room", "icon": "photo", "reply": "It's full of paper." },
         { "label": "Back door", "icon": "photo", "reply": "A cat. Not that cat." }
@@ -256,7 +256,7 @@
       ] }
     ] },
     { "id": "J5", "kind": "search", "role": "intel", "tool": "money_records", "title": "Who posted about Mittens?", "unlocks": "E42", "steps": [
-      { "type": "pick", "head": "SOCIAL", "prompt": "Which page?", "answer": 1, "options": [
+      { "type": "record", "head": "SOCIAL", "prompt": "Which page?", "answer": 1, "options": [
         { "label": "Maple Court Moms", "icon": "post", "reply": "It's all about bins." },
         { "label": "Kev's Pet Finders", "icon": "post", "reply": "One post is waiting to go out." },
         { "label": "HOA Fans", "icon": "post", "reply": "One member. It's Dennis." }
