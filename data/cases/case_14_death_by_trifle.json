@@ -1068,17 +1068,7 @@
       "title": "What's missing from the freezer?",
       "unlocks": "E42",
       "steps": [
-        {
-          "type": "profile",
-          "prompt": "Monday's kitchen list has three clues.",
-          "wanted": ["Long", "Crusty", "Hard when frozen"],
-          "answer": 1,
-          "options": [
-            {"label": "A frozen turkey", "facts": ["Round", "Has legs", "Hard when frozen"], "reply": "It's still in there. It's fine."},
-            {"label": "A baguette", "facts": ["Long", "Crusty", "Hard when frozen"], "reply": "One, on Monday. None, by Thursday."},
-            {"label": "A wizard's staff", "facts": ["Long", "Knobbly", "Glows"], "reply": "That's a different show."}
-          ]
-        }
+        {"type": "fits", "prompt": "Monday's kitchen list has three clues.", "wanted": ["Long", "Crusty", "Hard when frozen"], "done": "A baguette", "reply": "One, on Monday. None, by Thursday."}
       ]
     }
   ],

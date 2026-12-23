@@ -1060,17 +1060,7 @@
       "title": "What's stuck all over the forest?",
       "unlocks": "E42",
       "steps": [
-        {
-          "type": "profile",
-          "prompt": "Three things about them, from the photo.",
-          "wanted": ["Tiny and white", "On a stick", "Says 'SOLD'"],
-          "answer": 2,
-          "options": [
-            {"label": "Cocktail sticks", "facts": ["Tiny", "On a stick", "Has an olive"], "reply": "There's a party in the tiny town hall. Not these."},
-            {"label": "Model snowmen", "facts": ["Tiny and white", "Has a hat", "Smiling"], "reply": "Wrong season. It's always June up here."},
-            {"label": "'Sold' signs", "facts": ["Tiny and white", "On a stick", "Says 'SOLD'"], "reply": "One for every tree. All eleven thousand."}
-          ]
-        }
+        {"type": "fits", "prompt": "Three things about them, from the photo.", "wanted": ["Tiny and white", "On a stick", "Says 'SOLD'"], "done": "'Sold' signs", "reply": "One for every tree. All eleven thousand."}
       ]
     }
   ],

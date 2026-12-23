@@ -1075,17 +1075,7 @@
       "title": "What was on the back of the truck?",
       "unlocks": "E42",
       "steps": [
-        {
-          "type": "profile",
-          "prompt": "Trev's ticket has three clues on it.",
-          "wanted": ["Big and square", "Has windows", "Wobbles"],
-          "answer": 1,
-          "options": [
-            {"label": "The Number 12 bus", "facts": ["Big and square", "Has windows", "Smells of soup"], "reply": "Buses don't wobble. Not that much."},
-            {"label": "A bouncy castle", "facts": ["Big and square", "Has windows", "Wobbles"], "reply": "Somebody's having a birthday."},
-            {"label": "A very large jelly", "facts": ["Wobbles", "No windows", "Strawberry"], "reply": "You're hungry. Have a bun."}
-          ]
-        }
+        {"type": "fits", "prompt": "Trev's ticket has three clues on it.", "wanted": ["Big and square", "Has windows", "Wobbles"], "done": "A bouncy castle", "reply": "Somebody's having a birthday."}
       ]
     }
   ],

@@ -309,7 +309,7 @@ Eccentric shipping millionaire Reginald Vanderhoff vanished from his own 70th bi
   - Search the scene (mini game) finds Boathouse: The mooring rope ("Still dripping. Tied in a great hurry."); Side door: The doormat ("Salt water, and one strand of seaweed."); Party photo booth: The window behind the guests ("Two people on the boathouse path.")  
 
 - **[J9] Which boat was it?** (identify, Scene Photos) → E43 (ID report: the boat)  
-  - A crab fisherman saw one go by. The harbor patrol ("You could see this one from space.") / **The Golden Goose** ✔ ("That's a goose. No doubt about it.") / The catering dinghy ("That goose is a pate platter.")  
+  - A crab fisherman saw one go by. What fits the description? (mini game) finds **The Golden Goose**: White hull, Goose on the front, No lights on  
 
 ## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)
 

@@ -306,7 +306,7 @@ Three weeks ago, in the World Hide-and-Seek Final, Ollie Oxenfree went to hide. 
   - Search the scene (mini game) finds The officials' tent: A tin that ticks ("There's a hum, and a tick, and some tape."); The oak tree: A scarecrow in a visor ("From the house you'd think somebody was standing here."); The lane: Another gate ("Another sign. HALLOW HALL. Read it again.")  
 
 - **[J9] What's ticking under the table?** (identify, Scene Photos) → E42 (ID report: the ticking tin)  
-  - Three things you noticed about it. A clockwork mouse ("He got it in week one.") / A biscuit ("If it's ticking, don't eat it.") / **A stopwatch** ✔ ("Somebody really doesn't want it to stop.")  
+  - Three things you noticed about it. What fits the description? (mini game) finds **A stopwatch**: Ticks, In a biscuit tin, Taped down  
 
 ## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)
 

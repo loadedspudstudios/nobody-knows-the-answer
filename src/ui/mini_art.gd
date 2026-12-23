@@ -51,6 +51,8 @@ static func pic(on: CanvasItem, r: Rect2, what: Array) -> void:
 		"wave":
 			on.draw_style_box(RetroScreen.box(Color(0.08, 0.14, 0.10), INK, 2, 6), r)
 			wave(on, r.grow(-3), {"shape": what[1], "tall": 1, "fast": 0, "shiver": 0, "tint": 0}, 0.0, 3.0)
+		"fit":
+			fit(on, r, str(what[1]), {"color": 2, "top": what[2], "dent": -1, "many": 2, "sticker": -1})
 		"thing":
 			thing(on, Rect2(c - Vector2(k, k) * 0.5, Vector2(k, k)), str(what[1]), int(what[2]))
 		"sound":
@@ -751,3 +753,63 @@ static func thing(on: CanvasItem, r: Rect2, what: String, state: int) -> void:
 			_fill(on, PackedVector2Array([c + Vector2(-k * 0.40, -k * 0.30), c + Vector2(k * 0.40, -k * 0.30), c + Vector2(0, k * 0.40)]), Color(0.98, 0.78, 0.32), ink)
 			for d: Vector2 in [Vector2(-0.16, -0.12), Vector2(0.15, -0.14), Vector2(0.0, 0.12)]:
 				on.draw_circle(c + d * k, k * 0.08, Look.RED)
+
+
+## D3: a van, a suitcase or a toolbox with everything a witness could say about it (FitsGame).
+static func fit(on: CanvasItem, r: Rect2, what: String, x: Dictionary) -> void:
+	var paint: Color = [Color(0.86, 0.28, 0.24), Color(0.30, 0.52, 0.85), Color(0.97, 0.78, 0.24)][int(x["color"])]
+	var wide := minf(r.size.x * 0.92, r.size.y * 1.75)
+	var b := Rect2(r.get_center().x - wide / 2, r.end.y - wide * 0.52, wide, wide * 0.42)  # the body
+	var ink := maxf(2.0, wide * 0.014)
+	var n := int(x["many"])
+	var box := func(at: Rect2, c: Color, round_px: float) -> void: on.draw_style_box(RetroScreen.box(c, INK, int(ceilf(ink)), int(round_px)), at)
+	match what:
+		"van":
+			if x["top"] == 1:
+				for i: int in 3:
+					box.call(Rect2(b.position.x + wide * (0.10 + i * 0.24), b.position.y - wide * 0.07, wide * 0.035, wide * 0.08), INK, 1)
+				box.call(Rect2(b.position.x + wide * 0.06, b.position.y - wide * 0.095, wide * 0.60, wide * 0.04), Color(0.62, 0.62, 0.65), 2)
+			_fill(on, PackedVector2Array([b.position, b.position + Vector2(wide * 0.74, 0), b.position + Vector2(wide * 0.88, wide * 0.19), b.position + Vector2(wide, wide * 0.23), b.end, Vector2(b.position.x, b.end.y)]), paint, ink)
+			_fill(on, PackedVector2Array([b.position + Vector2(wide * 0.66, wide * 0.05), b.position + Vector2(wide * 0.73, wide * 0.05), b.position + Vector2(wide * 0.83, wide * 0.19), b.position + Vector2(wide * 0.66, wide * 0.19)]), Color(0.75, 0.90, 0.96), ink)
+			for i: int in n:
+				var d := Rect2(b.position.x + wide * (0.63 - (i + 1) * 0.135), b.position.y + wide * 0.05, wide * 0.115, wide * 0.31)
+				box.call(d, paint.lightened(0.16), 3)
+				on.draw_circle(d.position + d.size * Vector2(0.80, 0.55), ink * 1.4, INK)
+			for u: float in [0.20, 0.80]:
+				on.draw_circle(Vector2(b.position.x + wide * u, b.end.y), wide * 0.085, INK)
+				on.draw_circle(Vector2(b.position.x + wide * u, b.end.y), wide * 0.040, Color(0.75, 0.75, 0.77))
+		"case":
+			on.draw_arc(Vector2(b.get_center().x, b.position.y), wide * 0.10, PI, TAU, 16, INK, ink * 3.4, true)
+			if x["top"] == 1:
+				var h := Vector2(b.position.x + wide * 0.25, b.position.y)
+				box.call(Rect2(h + Vector2(-wide * 0.15, -wide * 0.03), Vector2(wide * 0.30, wide * 0.035)), Color(0.30, 0.24, 0.22), 4)
+				box.call(Rect2(h + Vector2(-wide * 0.085, -wide * 0.14), Vector2(wide * 0.17, wide * 0.12)), Color(0.30, 0.24, 0.22), 6)
+			box.call(b, paint, wide * 0.05)
+			for i: int in n:
+				var at := b.position + Vector2(wide * (0.5 + (i - (n - 1) / 2.0) * 0.20) - wide * 0.03, 0)
+				box.call(Rect2(at, Vector2(wide * 0.06, b.size.y)), Color(0.42, 0.27, 0.18), 1)
+				box.call(Rect2(at + Vector2(-wide * 0.012, wide * 0.05), Vector2(wide * 0.084, wide * 0.07)), Look.GOLD, 2)
+		_:
+			on.draw_arc(Vector2(b.get_center().x, b.position.y), wide * 0.16, PI, TAU, 18, INK, ink * 3.4, true)
+			if x["top"] == 1:
+				box.call(Rect2(b.position.x + wide * 0.52, b.position.y - wide * 0.06, wide * 0.32, wide * 0.045), Color(0.75, 0.52, 0.30), 2)
+				box.call(Rect2(b.position.x + wide * 0.82, b.position.y - wide * 0.125, wide * 0.07, wide * 0.13), Color(0.55, 0.57, 0.60), 2)
+			box.call(b, paint, 5)
+			for i: int in n:
+				var tall := b.size.y * 0.80 / 3.0
+				var d := Rect2(b.position.x + wide * 0.30, b.position.y + b.size.y * 0.10 + i * tall, wide * 0.40, tall * 0.86)
+				box.call(d, paint.lightened(0.18), 2)
+				box.call(Rect2(d.get_center() - Vector2(wide * 0.05, wide * 0.012), Vector2(wide * 0.10, wide * 0.026)), INK, 1)
+	if int(x["sticker"]) >= 0:
+		var at: Vector2 = b.position + b.size * (Vector2(0.115, 0.28) if what == "van" else Vector2(0.86, 0.30))
+		on.draw_circle(at, wide * 0.068, INK)
+		on.draw_circle(at, wide * 0.060, Color.WHITE)
+		symbol(on, at, wide * 0.044, FitsGame.PICTURES[int(x["sticker"])])
+	if int(x["dent"]) >= 0:  # a dent with a plaster on it
+		var at := b.position + b.size * Vector2(0.09 if x["dent"] == 0 else (0.95 if what == "van" else 0.91), 0.80)
+		on.draw_circle(at, wide * 0.055, paint.darkened(0.45))
+		on.draw_set_transform(at, 0.7)
+		for turn: float in [0.0, PI / 2]:
+			on.draw_set_transform(at, 0.7 + turn)
+			box.call(Rect2(-wide * 0.055, -wide * 0.017, wide * 0.11, wide * 0.034), Color(0.98, 0.84, 0.68), 3)
+		on.draw_set_transform(Vector2.ZERO)

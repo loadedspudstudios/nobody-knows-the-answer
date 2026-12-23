@@ -599,7 +599,7 @@ func request_dig(dig_id: String, index: int) -> void:
 ## P33: a mini game was won, or ended with a result that proves nothing (false if this dig has none of those).
 func host_game_over(dig_id: String, won: bool) -> bool:
 	var g: Dictionary = _digs_by_id[dig_id]
-	if won and g["action"] == "phone":  # the line is open: hear them all
+	if won and g["action"] in ["phone", "travel"]:  # the line is open, or the map has its times: get them all
 		for i: int in (g["options"] as Array).size():
 			_dig(0, g, i)
 		return true

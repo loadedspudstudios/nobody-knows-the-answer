@@ -284,7 +284,7 @@
       ]}
     ] },
     {"id": "J9", "kind": "identify", "role": "field", "tool": "scene_photos", "title": "Whose car was it?", "unlocks": "E42", "steps": [
-      {"type": "profile", "prompt": "Rosa saw it at half past seven.", "wanted": ["Big and brown", "Grill sticker", "Smells of onions"], "answer": 2, "options": [{"label": "Linda's car", "facts": ["Big and brown", "Bran sticker", "Smells of paper"], "reply": "Very tidy. There's a filing cabinet in it."}, {"label": "Theo's car", "facts": ["Small and shiny", "Grill sticker", "Smells of hair gel"], "reply": "He said the sticker came with it."}, {"label": "Doug's car", "facts": ["Big and brown", "Grill sticker", "Smells of onions"], "reply": "You can smell the match."}]}
+      {"type": "fits", "prompt": "Rosa saw it at half past seven.", "wanted": ["Big and brown", "Grill sticker", "Smells of onions"], "done": "Doug's car", "reply": "You can smell the match."}
     ] }
   ],
   "chains": [

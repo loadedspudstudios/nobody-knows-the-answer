@@ -307,7 +307,7 @@ Ventriloquist Monty Sparkle was found under a sandbag on the stage of the cruise
   - Search the scene (mini game) finds Backstage: Cleat number 4 ("Empty. The rope end is far too neat."); Prop table: The ribbon scissors ("Back on the wrong hook. With fluff on."); Stage, interval: Up in the ropes ("That's a gold elbow!")  
 
 - **[J9] Whose glitter is it?** (identify, Scene Photos) → E42 (ID report: the glitter)  
-  - Barnaby kept some in a jar. The magic cape ("Sewn on by a surgeon. It's going nowhere.") / The singer's slippers ("They squelch. They don't sparkle.") / **The host's jacket** ✔ ("It's still shedding. It never stops.")  
+  - Barnaby kept some in a jar. What fits the description? (mini game) finds **The host's jacket**: Gold, Sheds on ladders, Smells of hairspray  
 
 ## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)
 

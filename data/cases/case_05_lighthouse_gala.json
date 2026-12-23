@@ -287,7 +287,7 @@
       ]}
     ] },
     {"id": "J9", "kind": "identify", "role": "field", "tool": "scene_photos", "title": "Whose keys were they?", "unlocks": "E44", "steps": [
-      {"type": "profile", "prompt": "Omar heard them before he saw them.", "wanted": ["Ring like a donut", "One iron key", "Blue ribbon"], "answer": 1, "options": [{"label": "The caterer's", "facts": ["Ring like a donut", "Van keys only", "Smells of shrimp"], "reply": "That IS a donut. It's a bit stale."}, {"label": "The director's", "facts": ["Ring like a donut", "One iron key", "Blue ribbon"], "reply": "The iron one opens the lighthouse."}, {"label": "Captain Hal's", "facts": ["Loop of string", "One iron key", "No ribbon"], "reply": "His opens a boat. The boat sank."}]}
+      {"type": "fits", "prompt": "Omar heard them before he saw them.", "wanted": ["Ring like a donut", "One iron key", "Blue ribbon"], "done": "The director's", "reply": "The iron one opens the lighthouse."}
     ] }
   ],
   "chains": [

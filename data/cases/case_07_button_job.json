@@ -280,7 +280,7 @@
       ]}
     ] },
     {"id": "J9", "kind": "identify", "role": "field", "tool": "scene_photos", "title": "Which van was waiting?", "unlocks": "E41", "steps": [
-      {"type": "profile", "prompt": "A guest got stuck behind it.", "wanted": ["Beige", "Low at the back", "Wool on the seats"], "answer": 1, "options": [{"label": "Cafe bread van", "facts": ["Beige", "High at the back", "Crumbs on the seats"], "reply": "It's bread. All the way down."}, {"label": "Plum Knitwear van", "facts": ["Beige", "Low at the back", "Wool on the seats"], "reply": "The passenger seat has a sweater on."}, {"label": "Zipper Museum bus", "facts": ["Silver", "Low at the back", "Zips on the seats"], "reply": "You have to unzip it to get in."}]}
+      {"type": "fits", "prompt": "A guest got stuck behind it.", "wanted": ["Beige", "Low at the back", "Wool on the seats"], "done": "Plum Knitwear van", "reply": "The passenger seat has a sweater on."}
     ] }
   ],
   "chains": [

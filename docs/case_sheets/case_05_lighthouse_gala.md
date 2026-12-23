@@ -311,7 +311,7 @@ Professor Edmund Shaw, maritime historian, was found dead at the bottom of the l
   - Search the scene (mini game) finds Gallery: The compass case ("No scratches. Somebody had a key."); Foot of the stairs: The telescope case ("Unlocked. Neatly, too."); Lighthouse: The top landing ("Something is caught on the railing.")  
 
 - **[J9] Whose keys were they?** (identify, Scene Photos) → E44 (ID report: the big key ring)  
-  - Omar heard them before he saw them. The caterer's ("That IS a donut. It's a bit stale.") / **The director's** ✔ ("The iron one opens the lighthouse.") / Captain Hal's ("His opens a boat. The boat sank.")  
+  - Omar heard them before he saw them. What fits the description? (mini game) finds **The director's**: Ring like a donut, One iron key, Blue ribbon  
 
 ## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)
 

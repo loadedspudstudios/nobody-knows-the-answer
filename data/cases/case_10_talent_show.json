@@ -282,7 +282,7 @@
       ]}
     ] },
     {"id": "J9", "kind": "identify", "role": "field", "tool": "scene_photos", "title": "Whose glitter is it?", "unlocks": "E42", "steps": [
-      {"type": "profile", "prompt": "Barnaby kept some in a jar.", "wanted": ["Gold", "Sheds on ladders", "Smells of hairspray"], "answer": 2, "options": [{"label": "The magic cape", "facts": ["Gold", "Stays put", "Smells of rabbit"], "reply": "Sewn on by a surgeon. It's going nowhere."}, {"label": "The singer's slippers", "facts": ["Silver", "Stays put", "Smells of chlorine"], "reply": "They squelch. They don't sparkle."}, {"label": "The host's jacket", "facts": ["Gold", "Sheds on ladders", "Smells of hairspray"], "reply": "It's still shedding. It never stops."}]}
+      {"type": "fits", "prompt": "Barnaby kept some in a jar.", "wanted": ["Gold", "Sheds on ladders", "Smells of hairspray"], "done": "The host's jacket", "reply": "It's still shedding. It never stops."}
     ] }
   ],
   "chains": [

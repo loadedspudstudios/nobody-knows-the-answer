@@ -306,7 +306,7 @@ Millbrook Zoo had twelve penguins at lunchtime. It now has eleven penguins and a
   - Search the scene (mini game) finds Penguin pool: The side gate ("On the latch. There's vanilla on it."); Gift shop: The coat rack ("One gap. The smallest size."); Main gate: The short child ("Is that a beak?")  
 
 - **[J9] Who was the short child?** (identify, Scene Photos) → E41 (ID report: the short child)  
-  - The gate measured them on the way out. A garden gnome ("He's from the gift shop. He's not leaving.") / A boy with a kite ("He's a boy. He showed us his kite.") / **Sir Waddles** ✔ ("Oh no. Oh, he looks so smart.")  
+  - The gate measured them on the way out. What fits the description? (mini game) finds **Sir Waddles**: 62 cm tall, No arms showing, Wet feet  
 
 ## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)
 

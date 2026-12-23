@@ -877,6 +877,8 @@ _P33-11:_ the phone trace (`phone`) is the oscilloscope now, and getting through
 
 _P33-12:_ Phone a witness (`phone`) is how both interviews start now, instead of choosing Friendly, Professional or Aggressive. The tone the call ends on decides how they answer the three questions after it, and being hung up on makes them HALF SURE at best. A statement they won't sign no longer means ringing again: you ask the three questions again. Search the scene (`tape`) replaces the three "what stands out?" pictures. The tapes show a house, an office and a backyard from `TapeGame`, and getting it right tells you what turned up at the case's own three places.
 
+_P33-13:_ What fits the description? (`fits`) is the identify job in Scene Photos now. The photos are vans, suitcases or toolboxes from `FitsGame`; the ID report still names the case's own thing. Two of those reports were about a person (cases 004 and 009), so they are about that person's glasses and jacket now. Could they get there? (`route`) replaces the clicks of the travel check (`travel`): drawing the quickest way gets all three replies.
+
 | ID | Task | Owner | Size |
 |---|---|---|---|
 | P33-08 ✅ | Forensics, upgraded: Match the pattern (F2), UV lamp search (F3), Mix the chemicals (F4) | C | L |
@@ -884,7 +886,7 @@ _P33-12:_ Phone a witness (`phone`) is how both interviews start now, instead of
 | P33-10 ✅ | Intelligence, upgraded: Follow the money (I2), Camera wall (I3), Find the right record (I5) | C | L |
 | P33-11 ✅ | Intelligence, new: Trace the call on the oscilloscope (I4), Crack the message (I6) | C | L |
 | P33-12 ✅ | Field, calls and tapes: Phone a witness (D1), Search the scene on VHS (D2) | C | L |
-| P33-13 | Field, objects and routes: What fits the description? for objects only (D3), Could they get there? on the PC map (D4) | C | L |
+| P33-13 ✅ | Field, objects and routes: What fits the description? for objects only (D3), Could they get there? on the PC map (D4) | C | L |
 | P33-14 | Interrogation as a pair: Question a suspect (D5) with Behind the glass (L3), and the chart of nerves in the manual | C | M |
 | P33-15 | Lead: Rescue the manual (L2), tied to the Phase 19 interruptions; Convince the judge (L4) | C | M |
 | P33-16 | Lead: Build the timeline (L5) and Catch the lie (L6) check the answer and give a new lead. No stamps or "!?" on the board (P29-13). Quick word goes | C | M |

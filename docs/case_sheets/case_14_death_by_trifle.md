@@ -308,7 +308,7 @@ Sir Quentin Bunn, judge of The Nation's Nicest Bake, has been found face down in
   - Search the scene (mini game) finds The trifle table: A bun in a doorway ("Holding the freezer open. Iced. Pink."); The benches: A cardboard Marigold ("Life size. It normally lives in the car park."); The crew table: One slice of pudding ("With a dent in it. You put your spoon down.")  
 
 - **[J9] What's missing from the freezer?** (identify, Scene Photos) → E42 (ID report: Monday's shopping)  
-  - Monday's kitchen list has three clues. A frozen turkey ("It's still in there. It's fine.") / **A baguette** ✔ ("One, on Monday. None, by Thursday.") / A wizard's staff ("That's a different show.")  
+  - Monday's kitchen list has three clues. What fits the description? (mini game) finds **A baguette**: Long, Crusty, Hard when frozen  
 
 ## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)
 

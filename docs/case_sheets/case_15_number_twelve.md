@@ -303,7 +303,7 @@ The Number 12 bus is late. It's now three hours late. It was parked outside the 
   - Search the scene (mini game) finds The bus stop: A donkey in a headscarf ("Stuffed. Somebody left it here to look like a person."); The locker room: A seat cushion, missing ("There's a square with no dust. Somebody wanted to be taller."); The big round mirror: A tourist with a camera ("He photographs mirrors. Bless him. He was here at 10:31!")  
 
 - **[J9] What was on the back of the truck?** (identify, Scene Photos) → E42 (ID report: what Trev saw)  
-  - Trev's ticket has three clues on it. The Number 12 bus ("Buses don't wobble. Not that much.") / **A bouncy castle** ✔ ("Somebody's having a birthday.") / A very large jelly ("You're hungry. Have a bun.")  
+  - Trev's ticket has three clues on it. What fits the description? (mini game) finds **A bouncy castle**: Big and square, Has windows, Wobbles  
 
 ## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)
 

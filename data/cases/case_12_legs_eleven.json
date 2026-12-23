@@ -1071,17 +1071,7 @@
       "title": "What did they point with?",
       "unlocks": "E42",
       "steps": [
-        {
-          "type": "profile",
-          "prompt": "The Palace crowd wrote three things down.",
-          "wanted": ["Thin and metal", "Has a 4 on it", "Chewed"],
-          "answer": 1,
-          "options": [
-            {"label": "A snooker cue", "facts": ["Long", "Wooden", "Chewed"], "reply": "Wrong pub, wrong game."},
-            {"label": "A knitting needle", "facts": ["Thin and metal", "Has a 4 on it", "Chewed"], "reply": "Size four. With teeth marks."},
-            {"label": "A bus aerial", "facts": ["Thin and metal", "Bent", "Has a flag"], "reply": "The driver would like that back."}
-          ]
-        }
+        {"type": "fits", "prompt": "The Palace crowd wrote three things down.", "wanted": ["Thin and metal", "Has a 4 on it", "Chewed"], "done": "A knitting needle", "reply": "Size four. With teeth marks."}
       ]
     }
   ],

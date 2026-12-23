@@ -159,10 +159,9 @@ def add_jobs(c):
         witness("J7", "TODO interview the false witness. Questions 1 and 2 must suit the other false witnesses too", "E30", "E31"),
         {"id": "J8", "kind": "scene", "role": "field", "tool": "scene_photos", "title": "TODO scene visit: three places", "unlocks": "E23",
          "steps": [{"type": "tape", "prompt": "Three tapes. Find what changed.", "spots": [{"place": f"TODO place {i}", "label": "TODO what turned up", "reply": "TODO reply"} for i in (1, 2, 3)]}]},
-        {"id": "J9", "kind": "identify", "role": "field", "tool": "scene_photos", "title": "TODO who or what fits the description?",
-         "unlocks": item("field", "scene_photos", "record", "slip", "TODO who or what it was, and which three things gave it away", type="ident"),
-         "steps": [{"type": "profile", "prompt": "TODO who described it?", "wanted": ["TODO line 1", "TODO line 2", "TODO line 3"], "answer": 0, "options": [
-             {"label": f"TODO profile {x}", "facts": ["TODO line 1", "TODO line 2" if x != "B" else "TODO other 2", "TODO line 3" if x != "C" else "TODO other 3"], "reply": "TODO reply"} for x in "ABC"]}]},
+        {"id": "J9", "kind": "identify", "role": "field", "tool": "scene_photos", "title": "TODO what fits the description? A thing, never a person",
+         "unlocks": item("field", "scene_photos", "record", "slip", "TODO what it was, and which three things gave it away", type="ident"),
+         "steps": [{"type": "fits", "prompt": "TODO who described it?", "wanted": ["TODO line 1", "TODO line 2", "TODO line 3"], "done": "TODO the thing", "reply": "TODO reply"}]},
     ]
 
 

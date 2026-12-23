@@ -309,7 +309,7 @@ Lionel Puffett, president of the Little Wickham Model Railway Club, is dead in t
   - Search the scene (mini game) finds The president's chair: Under the desk ("Two slipper prints on TOP of the desk. He was relaxing."); The bottom of the ladder: An open toolbox ("No lock. Anyone could put anything in it."); The model village: The station clock ("It says 23:31. You check your watch. It doesn't.")  
 
 - **[J9] What's stuck all over the forest?** (identify, Scene Photos) → E42 (ID report: the little signs)  
-  - Three things about them, from the photo. Cocktail sticks ("There's a party in the tiny town hall. Not these.") / Model snowmen ("Wrong season. It's always June up here.") / **'Sold' signs** ✔ ("One for every tree. All eleven thousand.")  
+  - Three things about them, from the photo. What fits the description? (mini game) finds **'Sold' signs**: Tiny and white, On a stick, Says 'SOLD'  
 
 ## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)
 

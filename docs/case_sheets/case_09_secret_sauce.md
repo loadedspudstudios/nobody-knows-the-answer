@@ -261,8 +261,8 @@ Auntie Mo's Mystery Sauce has been a secret for forty years. This morning at the
   *Leads once packed: go and look round the scene (J8)*
 - **[E23] Close-up: the office window** · 22:13 · *hidden until unlocked by J8*  
   Through the office window: a computer screen with a big green leek on it, a wall clock at 22:13, and a burnt sleeve reaching for the keyboard.
-- **[E42] ID report: the singer** · *hidden until unlocked by J9*  
-  Spiky hair, burnt sleeves, and a song about a truck. Two other people were near the kitchen that night. Only one had something to sing about: Jasper Quill, the prep cook.
+- **[E42] ID report: the jacket** · *hidden until unlocked by J9*  
+  Burnt sleeves, paprika on the collar, and a truck drawn on the back in marker pen. Somebody left the hedge in a hurry and left this behind. Only one jacket in the kitchen looks like that: Jasper Quill's.
 
 **Location Map**
 
@@ -301,8 +301,8 @@ Auntie Mo's Mystery Sauce has been a secret for forty years. This morning at the
 - **[J8] Scene visit: the food truck rally** (scene, Scene Photos) → E23 (Close-up: the office window)  
   - Search the scene (mini game) finds Kitchen office: The keyboard ("Orange fingerprints. Two fingers' worth."); Rally path: The office bin ("Strips of paper. One has a leek on it."); Rally kitchen, night: The office window ("Is that a leek?")  
 
-- **[J9] Who jumped in the hedge?** (identify, Scene Photos) → E42 (ID report: the singer)  
-  - Sandra waved a baguette at him. Bruno, rival ("He was already in the hedge.") / **Jasper, prep cook** ✔ ("He still knows all the words.") / Dale, parking ("He only whistles. It's about parking.")  
+- **[J9] Whose jacket was in the hedge?** (identify, Scene Photos) → E42 (ID report: the jacket)  
+  - Sandra waved a baguette at it. What fits the description? (mini game) finds **Jasper's kitchen jacket**: Burnt sleeves, Paprika collar, Truck on the back  
 
 ## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)
 

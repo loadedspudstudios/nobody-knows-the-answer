@@ -264,8 +264,8 @@ Dean 'The Voice' Castellano, six-time karaoke champion of The Mic Drop, collapse
   *Leads once packed: go and look round the scene (J8)*
 - **[E23] Close-up: office monitor** · *hidden until unlocked by J8*  
   A printout taped to the office monitor: 'Common houseplants: OLEANDER - very toxic - one spoonful'. The last line is highlighted twice.
-- **[E42] ID report: the person in red** · *hidden until unlocked by J9*  
-  A red cardigan, glasses pushed up on her head, and a key to the office door. Of everybody in the bar, one person fits all three: Rhonda Fiske, who owns it.
+- **[E42] ID report: the glasses** · *hidden until unlocked by J9*  
+  A red frame, a gold chain, and tape on one side. Gary saw no face, but he saw these come out of the office. Of the three pairs in the bar, that's the pair Rhonda Fiske reads the books with.
 
 **Location Map**
 
@@ -304,8 +304,8 @@ Dean 'The Voice' Castellano, six-time karaoke champion of The Mic Drop, collapse
 - **[J8] Scene visit: The Mic Drop** (scene, Scene Photos) → E23 (Close-up: office monitor)  
   - Search the scene (mini game) finds Tea station: The honey jar ("Everything else is washed. Not this."); Behind the bar: The sink ("Every mug in the bar. All of them spotless."); Owner's office: The desk monitor ("Something is taped to the screen.")  
 
-- **[J9] Who came out of the office?** (identify, Scene Photos) → E42 (ID report: the person in red)  
-  - Gary saw no face. He saw plenty else. Mei, bartender ("Not one bit of red. She'd hate it.") / Brenda, singer ("That scarf is not a cardigan. She checked.") / **Rhonda, owner** ✔ ("The key is on a very big key ring.")  
+- **[J9] Whose glasses were they?** (identify, Scene Photos) → E42 (ID report: the glasses)  
+  - Gary saw no face. He saw plenty else. What fits the description? (mini game) finds **Rhonda's glasses**: Red frame, On a gold chain, Tape on one side  
 
 ## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)
 

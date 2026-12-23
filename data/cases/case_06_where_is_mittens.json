@@ -287,7 +287,7 @@
       ]}
     ] },
     {"id": "J9", "kind": "identify", "role": "field", "tool": "scene_photos", "title": "Which wagon rolled past?", "unlocks": "E43", "steps": [
-      {"type": "profile", "prompt": "The doorbell heard it before it saw it.", "wanted": ["Red", "Blanket on top", "Meows"], "answer": 2, "options": [{"label": "Trout's golf cart", "facts": ["White", "Blanket on top", "Beeps"], "reply": "It beeps. It's also not allowed. Rule 88."}, {"label": "Mrs. Ono's cart", "facts": ["Red", "Potatoes on top", "Quiet"], "reply": "Those are potatoes. We asked them."}, {"label": "Kevin's wagon", "facts": ["Red", "Blanket on top", "Meows"], "reply": "Wagons don't meow. This one did."}]}
+      {"type": "fits", "prompt": "The doorbell heard it before it saw it.", "wanted": ["Red", "Blanket on top", "Meows"], "done": "Kevin's wagon", "reply": "Wagons don't meow. This one did."}
     ] }
   ],
   "chains": [

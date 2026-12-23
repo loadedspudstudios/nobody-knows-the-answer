@@ -55,6 +55,10 @@ static func of(kind: String) -> MiniGame:
 			return WitnessGame.new()
 		"tapes":
 			return TapeGame.new()
+		"fits":
+			return FitsGame.new()
+		"route":
+			return RouteGame.new()
 	return null
 
 

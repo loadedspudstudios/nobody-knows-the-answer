@@ -108,6 +108,10 @@ func _build() -> void:
 			_canvas = Call.new()
 		"tapes":
 			_canvas = Telly.new()
+		"fits":
+			_canvas = Photos.new()
+		"route":
+			_canvas = Streets.new()
 	var key := "%s/%d" % [id, _v["try"]]
 	if not _kept.has(key):
 		_kept[key] = {}
@@ -1083,3 +1087,126 @@ class Telly:
 		draw_rect(Rect2(612, 290, 100, 18), Color(0.05, 0.05, 0.06))
 		draw_circle(Vector2(738, 299), 9, Look.RED if _noise > 0.0 else Look.GREEN)
 		draw_string(Fonts.bold(), Vector2(598, 340), "12:00", HORIZONTAL_ALIGNMENT_CENTER, 164, 26, Color(0.4, 1.0, 0.6) if fmod(Time.get_ticks_msec() / 1000.0, 1.0) < 0.6 else Color(0.1, 0.3, 0.2))
+
+
+## D3: photos of things on a table.
+class Photos:
+	extends Table
+
+	func verb() -> String:
+		return "It was this one"
+
+	func lay_out() -> void:
+		custom_minimum_size = Vector2(WIDE, 378)
+		var n := (seen["photos"] as Array).size()
+		var per := mini(n, 3)
+		var one: Vector2 = Vector2(340, 300) if n == 2 else Vector2(242, 240) if n == 3 else Vector2(242, 176)
+		for i: int in n:
+			var gap := (WIDE - per * one.x) / (per + 1)
+			var y := (378.0 - one.y) / 2 if n <= 3 else 8.0 + (i / 3) * (one.y + 10)
+			spots.append(Rect2(Vector2(gap + (i % per) * (one.x + gap), y), one))
+
+	func _draw() -> void:
+		Look.slab(MiniArt.WOOD, 3, 12, 0, 0, 3).draw(get_canvas_item(), Rect2(Vector2.ZERO, size))
+		for i: int in spots.size():
+			var r := spots[i]
+			Look.slab(Color.WHITE, 3, 4, 0, 0, 4).draw(get_canvas_item(), r)
+			var pic := Rect2(r.position + Vector2(10, 10), r.size - Vector2(20, 34))
+			draw_rect(pic, Color(0.79, 0.88, 0.90))
+			draw_rect(Rect2(pic.position + Vector2(0, pic.size.y * 0.80), pic.size * Vector2(1, 0.20)), Color(0.60, 0.60, 0.62))
+			MiniArt.fit(self, pic.grow(-6), str(seen["page"]), seen["photos"][i])
+			draw_string(Fonts.hand(), Vector2(r.position.x, r.end.y - 5), "No. %d" % (i + 1), HORIZONTAL_ALIGNMENT_CENTER, r.size.x, 19, Look.INK)
+			_ring(i)
+
+
+## D4: a map without times. Click the streets of the way they went.
+class Streets:
+	extends Table
+	var _all: Array = []
+	var _on: Array = []
+	var _at_corner: Array[Vector2] = []
+
+	func verb() -> String:
+		return "They went this way"
+
+	func lay_out() -> void:
+		custom_minimum_size = Vector2(WIDE, 378)
+		var lv := int(seen["size"])
+		var g: Vector2i = RouteGame.GRID[lv]
+		_all = RouteGame.edges(lv)
+		_on = kept.get_or_add("on", [])
+		for i: int in g.x * g.y:
+			_at_corner.append(Vector2(92 + (i % g.x) * (592.0 / (g.x - 1)), 82 + (i / g.x) * (236.0 / (g.y - 1))))
+		for e: Array in _all:
+			var a := _at_corner[e[0]]
+			var b := _at_corner[e[1]]
+			spots.append(Rect2(a, b - a).grow(20).grow_individual(-34 if a.y == b.y else 0, -34 if a.x == b.x else 0, -34 if a.y == b.y else 0, -34 if a.x == b.x else 0))
+		_count()
+
+	func press(i: int) -> void:
+		if i in _on:
+			_on.erase(i)
+		else:
+			_on.append(i)
+		Sfx.play_ui(get_tree(), "paper", -8.0)
+		_count()
+
+	## Only a line without gaps or side streets can be sent.
+	func _count() -> void:
+		pick = -1
+		var at := int(seen["from"])
+		var left := _on.duplicate()
+		var mask := 0
+		while at != int(seen["to"]):
+			var next := left.filter(func(i: int) -> bool: return at in (_all[i] as Array))
+			if next.size() != 1:
+				return
+			left.erase(next[0])
+			mask |= 1 << int(next[0])
+			at = _all[next[0]][1] if _all[next[0]][0] == at else _all[next[0]][0]
+		if left.is_empty():
+			pick = mask
+
+	func _draw() -> void:
+		Look.slab(Color(0.70, 0.84, 0.60), 3, 12, 0, 0, 3).draw(get_canvas_item(), Rect2(Vector2.ZERO, size))
+		var g: Vector2i = RouteGame.GRID[int(seen["size"])]
+		var rng := RandomNumberGenerator.new()
+		rng.seed = 7
+		for y: int in g.y - 1:  # houses between the streets
+			for x: int in g.x - 1:
+				var a := _at_corner[y * g.x + x]
+				var b := _at_corner[(y + 1) * g.x + x + 1]
+				var n := int((b.x - a.x - 90) / 62)
+				for i: int in n:
+					var h := Rect2(a.x + 52 + i * 62.0, b.y - 74 if b.y - a.y > 120 else b.y - 66, 40, 34)
+					draw_rect(h, [Color(0.93, 0.80, 0.62), Color(0.86, 0.62, 0.52), Color(0.80, 0.80, 0.88)][rng.randi_range(0, 2)])
+					draw_rect(h, Look.INK, false, 2.0)
+					draw_colored_polygon(PackedVector2Array([h.position + Vector2(-5, 0), h.position + Vector2(45, 0), h.position + Vector2(20, -20)]), Color(0.55, 0.28, 0.24))
+		for i: int in _all.size():
+			draw_line(_at_corner[_all[i][0]], _at_corner[_all[i][1]], Look.INK, 40.0)
+		for i: int in _all.size():
+			draw_line(_at_corner[_all[i][0]], _at_corner[_all[i][1]], Look.GOLD if i in _on else Color(0.93, 0.92, 0.88), 33.0)
+		for c: Vector2 in _at_corner:
+			draw_circle(c, 20, Look.INK)
+			draw_circle(c, 17, Color(0.93, 0.92, 0.88))
+		for i: int in _all.size():
+			var a := _at_corner[_all[i][0]]
+			var b := _at_corner[_all[i][1]]
+			if i == _over and usable(i):
+				draw_line(a.lerp(b, 0.12), b.lerp(a, 0.12), Color(Look.LIT, 0.55), 33.0)
+			draw_set_transform((a + b) / 2, 0.0 if a.y == b.y else -PI / 2)
+			var pt := 21
+			var room := a.distance_to(b) - 42.0
+			while Fonts.bold().get_string_size(str(seen["names"][i]), HORIZONTAL_ALIGNMENT_LEFT, -1, pt).x > room and pt > 11:
+				pt -= 1
+			draw_string(Fonts.bold(), Vector2(-room / 2, pt * 0.36), str(seen["names"][i]), HORIZONTAL_ALIGNMENT_CENTER, room, pt, Look.INK)
+			draw_set_transform(Vector2.ZERO)
+		for i: int in _at_corner.size():
+			var tag := "HOME" if i == int(seen["from"]) else "THE SCENE" if i == int(seen["to"]) else str(seen["stops"][i])
+			if tag == "":
+				continue
+			var wide := Fonts.bold().get_string_size(tag, HORIZONTAL_ALIGNMENT_LEFT, -1, 19).x + 18
+			var r := Rect2(clampf(_at_corner[i].x - wide / 2, 6, WIDE - wide - 6), _at_corner[i].y - 16, wide, 30)
+			Look.slab(Look.GREEN if i == int(seen["from"]) else Look.RED if i == int(seen["to"]) else Look.BLUE, 3, 6, 0, 0, 2).draw(get_canvas_item(), r)
+			draw_string(Fonts.bold(), r.position + Vector2(0, 22), tag, HORIZONTAL_ALIGNMENT_CENTER, wide, 19, Color.WHITE)
+		draw_string(Fonts.bold(), Vector2(14, 368), "They went %s." % str(seen["page"]).to_lower(), HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Look.INK)

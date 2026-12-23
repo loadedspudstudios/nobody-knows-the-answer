@@ -304,7 +304,7 @@ This one is embarrassing. The Nobody Agency keeps a secret list called 'Things W
   - Search the scene (mini game) finds The Supervisor's desk: A wet plastic fern ("It's having the best day of its life."); The hall: A straw hat on the big fern ("And a pinafore. From the back, you'd say good evening."); The vending machine: A photo on the board ("A party snap from 17:01. Look behind the cake!")  
 
 - **[J9] What was in slot B7?** (identify, Scene Photos) → E42 (ID report: what was in B7)  
-  - People noticed three things about it. A normal tube of crisps ("They fall in the right way up.") / **A refilled tube** ✔ ("Somebody put it in from the front.") / A trapped mouse ("There's a different slot for that.")  
+  - People noticed three things about it. What fits the description? (mini game) finds **A refilled tube**: Upside down, Weighs nothing, Rattles like paper  
 
 ## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)
 
