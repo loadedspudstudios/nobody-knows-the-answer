@@ -4,11 +4,12 @@ extends Node
 ## speeds the clock up, and two players really can solve one by telling each other what they see. --p33_shots takes the
 ## pictures. This node exists on every peer, so the clients can talk to whoever is the Lead.
 
-const KINDS: Array[String] = ["lift", "fake", "faces", "match", "uv", "mix", "test", "ripped", "money", "camera", "record", "wave", "message", "witness", "tapes", "fits", "route", "nerves", "judge"]
+const KINDS: Array[String] = ["lift", "fake", "faces", "match", "uv", "mix", "test", "ripped", "money", "camera", "record", "wave", "message", "witness", "tapes", "fits", "route", "nerves", "judge", "timeline", "lie"]
 const STEP_OF: Dictionary = {"ripped": ["J2", 0], "match": ["J2", 1], "money": ["J3", 1], "camera": ["J4", 1], "record": ["J5", 0], "message": ["J5", 1], "witness": ["J6", 0], "tapes": ["J8", 0], "fits": ["J9", 0]}
 const SEEDS: int = 120  # per kind and level
 
 var _heard: Dictionary = {}  # role -> what they know about the judge
+var _read: Dictionary = {}  # P33-16: role -> what they read out
 var _told: Dictionary = {}  # "dig/try" -> the index the Lead said
 
 
@@ -38,6 +39,14 @@ func _rng(what: String) -> RandomNumberGenerator:
 	return r
 
 
+## The three pages everybody has, plus what the Lead may ask for.
+static func case_file_pages(mg: MiniGames) -> int:
+	var n := 3 if mg.gossip.is_empty() else 4
+	for v: Dictionary in mg.notes.values():
+		n += (v["sheets"] as Array).size()
+	return n
+
+
 # --- the puzzles themselves ------------------------------------------------------------------
 
 ## Follow the manual to the letter, for many layouts: there is always one thing left, and it's the answer.
@@ -58,6 +67,7 @@ func rules() -> Dictionary:
 					game.want_page = game.needs[(n / 7) % 2]
 				var pages := game.pages(level, _rng(key))
 				var half := game.deal(level, _rng(key + "d"), pages, f)
+				f["notes"] = half.get("notes", {})
 				var got := game.left(pages, half["seen"], f)
 				if got != [half["answer"]] or int(half["trap"]) == int(half["answer"]):
 					one = false
@@ -96,6 +106,9 @@ func private() -> Dictionary:
 		if v["what"] == "manual":
 			manuals[v["peer"]] = true
 			ok = ok and not ["\"seen\"", "\"answer\"", "\"marks\"", "\"items\"", "\"faces\":["].any(func(s: String) -> bool: return text.contains(s))
+		elif v["what"] == "notes":
+			ok = ok and (v["data"] as Dictionary).get("sheets", []).all(func(x: Dictionary) -> bool: return x["role"] in d.roles.get(v["peer"], [])) \
+				and not ["\"answer\"", "\"steps\"", "\"map\""].any(func(x: String) -> bool: return text.contains(x))
 		elif v["what"] == "gossip":
 			ok = ok and (v["data"] as Dictionary).keys().all(func(r: String) -> bool: return r in d.roles.get(v["peer"], []))
 		else:
@@ -195,6 +208,8 @@ func host_run() -> Dictionary:
 	inv._roles[1] = [Roles.LEAD]
 	inv._dig_host["D4"].merge({"open": true}, true)
 	mg._games["D4"]["done"] = false
+	mg._spoiled = {}  # the office may just have spilled something of its own
+	mg.spoiled = {}
 	var fine := true
 	for way: int in 2:
 		fine = fine and mg.host_spoil(way) and mg.spoiled.get("way", -1) == way
@@ -275,6 +290,18 @@ func _i_heard(knows: Dictionary) -> void:
 	_heard.merge(knows)
 
 
+## P33-16: everybody reads their pages out.
+@rpc("any_peer", "call_local", "reliable")
+func _read_it_out(id: String) -> void:
+	_i_read.rpc_id(multiplayer.get_remote_sender_id(), (_mg().notes.get(id, {}) as Dictionary).get("sheets", []))
+
+
+@rpc("any_peer", "call_local", "reliable")
+func _i_read(sheets: Array) -> void:
+	for x: Dictionary in sheets:
+		(_read.get_or_add(x["role"], []) as Array).append(x)
+
+
 ## Tell the Lead what is on the table and do what they say.
 func solve(g: Dictionary) -> void:
 	var mg := _mg()
@@ -300,19 +327,30 @@ func play(mine: Array) -> Dictionary:
 		out["p33_the_lead_has_no_evidence"] = mg.games.all(func(g: Dictionary) -> bool: return g["role"] == Roles.LEAD) and mg.gossip.is_empty()
 		for g: Dictionary in mg.games.filter(func(x: Dictionary) -> bool: return not x["done"]):  # P33-15: only the team knows this judge
 			_heard = {}
+			_read = {}
 			_what_judge.rpc()
+			_read_it_out.rpc(g["id"])
+			var f: Dictionary = {"number": "odd" if int(_d().case_public["number"]) % 2 == 1 else "even", "weather": _d().case_public["weather"]}
+			var enough := func() -> bool:
+				match str(g["kind"]):
+					"judge":
+						return _heard.size() == 3
+					"timeline":
+						return _read.values().reduce(func(n: int, x: Array) -> int: return n + (x[0]["lines"] as Array).size(), 0) == (g["seen"]["what"] as Array).size()
+				return _read.values().reduce(func(n: int, x: Array) -> int: return n + x.size(), 0) == (g["seen"]["sheets"] as Array).size()
 			var t := 0.0
-			while _heard.size() < 3 and t < 5.0:
+			while not enough.call() and t < 5.0:
 				await _wait(0.1)
 				t += 0.1
-			var f: Dictionary = {"gossip": _heard, "number": "odd" if int(_d().case_public["number"]) % 2 == 1 else "even", "weather": _d().case_public["weather"]}
-			var got: Array = MiniGame.of("judge").left(mg.manual.filter(func(c: Dictionary) -> bool: return c["kind"] == "judge")[0]["pages"], g["seen"], f) if _heard.size() == 3 else [-1]
-			mg.request_answer.rpc_id(1, g["id"], g["try"], got[0])
+			var got: Array = [-1]
+			if enough.call():
+				got = MiniGame.of(g["kind"]).left(mg.manual.filter(func(c: Dictionary) -> bool: return c["kind"] == g["kind"])[0]["pages"], g["seen"], f.merged({"gossip": _heard, "notes": _read}))
+			mg.request_answer.rpc_id(1, g["id"], g["try"], got[0] if got.size() == 1 else -1)
 			t = 0.0
 			while not mg.mine(g["id"]).get("done", false) and t < 5.0:
 				await _wait(0.1)
 				t += 0.1
-			out["p33_the_team_convinces_the_judge"] = mg.mine(g["id"]).get("done", false)
+			out["p33_the_team_convinces_the_judge" if g["kind"] == "judge" else "p33_the_team_helps_with_the_%s" % g["kind"]] = mg.mine(g["id"]).get("done", false)
 		return out
 	var solved := true
 	var tried: Array = []
@@ -347,7 +385,7 @@ func shots(prefix: String, snap: Callable) -> void:
 	var exam := _scene().get_node("ExamUI") as ExamUI
 	var only: PackedStringArray = OS.get_environment("KINDS").split(",", false)
 	for level: int in 3:
-		mg.host_deal({"lift": level, "fake": level, "faces": level, "match": level, "uv": level, "mix": level, "test": level, "ripped": level, "money": level, "camera": level, "record": level, "wave": level, "message": level, "witness": level, "tapes": level, "fits": level, "route": level, "nerves": level, "judge": level})
+		mg.host_deal({"lift": level, "fake": level, "faces": level, "match": level, "uv": level, "mix": level, "test": level, "ripped": level, "money": level, "camera": level, "record": level, "wave": level, "message": level, "witness": level, "tapes": level, "fits": level, "route": level, "nerves": level, "judge": level, "timeline": level, "lie": level})
 		for kind: String in KINDS:
 			if not only.is_empty() and not kind in only:
 				continue
@@ -378,10 +416,12 @@ func shots(prefix: String, snap: Callable) -> void:
 			station.call("open", g["role"])
 			station.call("_show_tool", g["tool"], id.get_slice("/", 0))
 			await _wait(0.4)
-			if kind in ["match", "mix", "ripped", "money", "record", "wave", "message", "witness", "tapes", "fits", "route", "judge"]:
+			if kind in ["match", "mix", "ripped", "money", "record", "wave", "message", "witness", "tapes", "fits", "route", "judge", "timeline", "lie"]:
 				for c: Node in station.find_children("*", "Control", true, false):
 					if c is MiniView.Table:
 						(c as MiniView.Table).press(0)
+						if kind in ["timeline", "lie"]:
+							(c as MiniView.Table).press(2)
 						if kind == "witness":  # and on to what they say next
 							(c as MiniView.Table).press(4)
 						(c as MiniView.Table).queue_redraw()
@@ -394,6 +434,23 @@ func shots(prefix: String, snap: Callable) -> void:
 				await _wait(0.2)
 			await snap.call("%s_%s_%d.png" % [prefix, kind, level])
 			station.call("close")
+			if kind in ["timeline", "lie"]:
+				_scene().get_node("LobbyUI").call("_case_file_key")
+				await _wait(0.6)
+				(_scene().get_node("LobbyUI").get("_folder") as CaseFile).show_page(4 if kind == "timeline" else 7)
+				await _wait(0.4)
+				await snap.call("%s_notes_%s_%d.png" % [prefix, kind, level])
+				_scene().get_node("LobbyUI").call("_case_file_key")
+				await _wait(0.3)
+				if kind == "timeline" and level == 0:  # what the gap is worth
+					var won: Dictionary = mg._games[id]
+					station.call("open", g["role"])
+					station.call("_show_tool", g["tool"], id)
+					mg.host_answer(1, id, int(won["try"]), int(won["half"]["answer"]))
+					await _wait(0.4)
+					await snap.call(prefix + "_timeline_done.png")
+					station.call("close")
+					_fresh(id)
 		book.open()
 		for ch: int in mg.manual.size():
 			if not only.is_empty() and not mg.manual[ch]["kind"] in only:

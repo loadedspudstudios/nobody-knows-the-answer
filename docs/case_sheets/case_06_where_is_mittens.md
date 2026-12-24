@@ -46,27 +46,20 @@ Mittens, an orange tabby of considerable size and zero loyalty, has vanished fro
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D1] Quick word: Kevin Pham** (interview, Suspect Files)  
-  _Kevin sits down and slides a business card across the table. Ask one question at a time._  
-  - Where exactly did you deliver papers? (locks 20s): "Houses! Doors! The usual! (He checks a crayon map drawn on his hand. It is smudged.)"  
-  - Why does your wagon smell like tuna?: "Because... wagons... like tuna? Lots of wagons do."  
-  - What's your rate for finding cats?: "Fifty dollars, cash, no questions. Fifty-five if the cat is on a diet. Diet cats are harder."  
-- **[D2] Quick word: Dennis Trout** (interview, Suspect Files)  
-  _Dennis taps his clipboard. He has brought a copy of the HOA rules. All 212._  
-  - Did you wash your car this morning?: "I... was at Sudsy's at 07:45. Every Saturday. Please don't tell the HOA. I AM the HOA. This is a crisis."  
-  - Do you dislike Mittens? (locks 20s): "She sleeps on my hood every morning. Rule 31: no animals on vehicles. She has read the rules. She does not care."  
-  - How many rules is too many?: "There is no such number."  
-- **[D3] Quick word: Barb Kowalski** (interview, Suspect Files)  
-  _Barb's cardigan has 14 cats on it. She insists it's 'a pattern'._  
-  - Do you feed Mittens?: "...Twice a day. Gourmet Salmon Supreme. She's on a diet and I'm a monster. But I haven't seen her since Friday. I'm worried sick."  
-  - Where were you at 07:40? (locks 20s): "Watering my petunias. The petunias can confirm. They won't, but they could."  
-  - Are you a cat lady?: "I am a lady who has many cat-themed items. That is different."  
+- **[D1] Build the timeline** (timeline, Suspect Files)  
+  _Put the night in order. The gap says what to ask._  
+  - Where exactly did you deliver papers?: "KEVIN PHAM: Where exactly did you deliver papers?
+Houses! Doors! The usual! (He checks a crayon map drawn on his hand. It is smudged.)"  
+  - Did you wash your car this morning?: "DENNIS TROUT: Did you wash your car this morning?
+I... was at Sudsy's at 07:45. Every Saturday. Please don't tell the HOA. I AM the HOA. This is a crisis."  
+  - Do you feed Mittens?: "BARB KOWALSKI: Do you feed Mittens?
+...Twice a day. Gourmet Salmon Supreme. She's on a diet and I'm a monster. But I haven't seen her since Friday. I'm worried sick."  
 - **[D4] Warrant request (the judge signs one)** (warrant, Suspect Files)  
   _The judge will sign exactly one warrant today. The records go to Intel._  
   - Copy Cat Print Shop orders ✔ → E17 after 30s: "Warrant granted. The print shop records reach Intel in about 30 seconds."  
   - Sudsy's Car Wash member list: "Granted, but Intel already has the loyalty card. The judge says 'you're welcome' sarcastically."  
   - The Hendersons' cat food budget: "Denied. The judge says 'that's just mean'."  
-- **[D19] Quick word: Kevin Pham, about the wagon** (interview, Suspect Files) · opens when Forensics Specialist pins E10  
+- **[D19] Catch the lie: Kevin Pham, about the wagon** (lie, Suspect Files) · opens when Forensics Specialist pins E10  
   _Kevin is sitting on the wagon. All of it._  
   - Is that thing licensed? (locks 20s): "It's an Official Vehicle. It says so."  
   - Who makes your stickers? (locks 20s): "My sister. I pay her in cookies."  
@@ -424,7 +417,7 @@ Kev's Pet Finders has a 100% success rate because Kevin hides the pets first. At
 - Intelligence Analyst pins E04 (Doorbell camera, house 2) → Field Investigator gets D16 (Last seen trail: Mittens) → E34 · reconstruct, waiting card: "The trail of sightings"
 - Field Investigator pins E12 (Witness: Mrs. Ono, paper route 3 customer) → Intelligence Analyst gets D17 (Find the fake: the late newspaper) → E35 · alibi, waiting card: "Two records to compare"
 - Lead Investigator pins E01 (Statement: Kevin Pham) → Forensics Specialist gets D18 (Lab test: Kevin's business card) → E36 · identify, waiting card: "A second sample to test"
-- Forensics Specialist pins E10 (Red wagon (Pham driveway)) → Lead Investigator gets D19 (Quick word: Kevin Pham, about the wagon) → E37 · reconstruct, waiting card: "One more question for a suspect"
+- Forensics Specialist pins E10 (Red wagon (Pham driveway)) → Lead Investigator gets D19 (Catch the lie: Kevin Pham, about the wagon) → E37 · reconstruct, waiting card: "Somebody told a lie"
 
 **Every replay is dealt again** (P20-03): locker code, Archive box, CCTV decoys, suspect order and minigame options, plus:
 

@@ -103,23 +103,11 @@
   ],
   "visitor": {"role": "field", "unlocks": "E32", "at": 0.4},
   "digs": [
-    { "id": "D1", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Quick word: Rhonda Fiske", "prompt": "Rhonda is wearing her red cardigan. She says it's her lucky cardigan.",
+    { "id": "D1", "role": "lead", "tool": "suspect_files", "action": "timeline", "title": "Build the timeline", "prompt": "Put the night in order. The gap says what to ask.",
       "options": [
-        {"label": "Who makes Dean's honey tea?", "reply": "The bartender. Or someone. Tea makes itself, sometimes."},
-        { "label": "How's business?", "reply": "Booming. (A supplier calls her phone. She declines it.)", "retry_s": 20 },
-        { "label": "Can I get a song request in?", "reply": "Not tonight, hon. The machine's still playing 'Bohemian Rhapsody'. We can't turn it off." }
-      ] },
-    { "id": "D2", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Quick word: Kyle Brennan", "prompt": "Kyle is humming. It's 'My Heart Will Go On'.",
-      "options": [
-        { "label": "Did you change Dean's song?", "reply": "...Yes. To the extended version of 'My Heart Will Go On'. Seven minutes. I wanted him to tire out. That's sabotage, not murder!" },
-        { "label": "How long were you in the bathroom?", "reply": "Long enough. My hands are VERY clean.", "retry_s": 20 },
-        { "label": "Sing something for us?", "reply": "My voice is resting. For next year. When I win. Fairly." }
-      ] },
-    { "id": "D3", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Quick word: Mei Lin", "prompt": "Mei is polishing a glass. Aggressively.",
-      "options": [
-        { "label": "What was the argument about?", "reply": "The BLENDER. It's my blender. He kept it after we broke up. It's a really good blender." },
-        { "label": "Did you make Dean's tea?", "reply": "No. Rhonda makes it herself. She doesn't let anyone touch the honey.", "retry_s": 20 },
-        { "label": "Can I have a drink?", "reply": "The glasses are all washed. Somebody washed everything. Even the dirty dishes from Tuesday." }
+        {"label": "Who makes Dean's honey tea?", "reply": "RHONDA FISKE: Who makes Dean's honey tea?\nThe bartender. Or someone. Tea makes itself, sometimes."},
+        {"label": "Did you change Dean's song?", "reply": "KYLE BRENNAN: Did you change Dean's song?\n...Yes. To the extended version of 'My Heart Will Go On'. Seven minutes. I wanted him to tire out. That's sabotage, not murder!"},
+        {"label": "What was the argument about?", "reply": "MEI LIN: What was the argument about?\nThe BLENDER. It's my blender. He kept it after we broke up. It's a really good blender."}
       ] },
     { "id": "D4", "role": "lead", "tool": "suspect_files", "action": "warrant", "title": "Warrant request (the judge signs one)", "prompt": "The judge will sign exactly one warrant today. The records go to Intel.", "single": true,
       "options": [
@@ -181,7 +169,7 @@
         { "label": "Do you take honey?", "reply": "In beer? Once. Never again.", "retry_s": 20 },
         { "label": "Why are you still here?", "reply": "I'm not sure I'm allowed to leave. I like it.", "retry_s": 20 }
       ] },
-    { "id": "D19", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Quick word: Rhonda Fiske, about the policy", "prompt": "Rhonda is smiling the smile she keeps for suppliers.",
+    { "id": "D19", "role": "lead", "tool": "suspect_files", "action": "lie", "title": "Catch the lie: Rhonda Fiske, about the policy", "prompt": "Rhonda is smiling the smile she keeps for suppliers.",
       "options": [
         { "label": "Is that plant all right?", "reply": "What plant? Oh. That plant. It's shy.", "retry_s": 20 },
         { "label": "Who else is insured?", "reply": "Oh, everybody. Well. Not everybody...", "unlocks": "E36" },
@@ -291,7 +279,7 @@
     { "id": "C1", "kind": "weapon", "from": {"role": "field", "item": "E12"}, "to": {"role": "forensic", "dig": "D16"}, "ask": "The time of death", "result": "E33" },
     { "id": "C2", "kind": "alibi", "from": {"role": "lead", "item": "E01"}, "to": {"role": "intel", "dig": "D17"}, "ask": "Two records to compare", "result": "E34" },
     { "id": "C3", "kind": "weapon", "from": {"role": "forensic", "item": "E08"}, "to": {"role": "field", "dig": "D18"}, "ask": "One more witness question", "result": "E35" },
-    { "id": "C4", "kind": "motive", "from": {"role": "intel", "item": "E07"}, "to": {"role": "lead", "dig": "D19"}, "ask": "One more question for a suspect", "result": "E36" }
+    { "id": "C4", "kind": "motive", "from": {"role": "intel", "item": "E07"}, "to": {"role": "lead", "dig": "D19"}, "ask": "Somebody told a lie", "result": "E36" }
   ],
   "two_views": [
     { "id": "V1", "event": "Where was Kyle during Dean's song?", "a": "E02", "b": "E05", "true": "b", "explains": "E24", "note": "Kyle says he was in the bathroom; the karaoke system shows him logged in at the DJ booth. His interview admits he wasn't in the bathroom." },

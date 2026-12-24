@@ -8,7 +8,7 @@ TN = {"suspect_files":"Suspect Files","print_compare":"Print Compare","evidence_
       "comms_logs":"Comms","money_records":"Records","access_logs":"Surveillance",
       "witness_statements":"Witness Statements","scene_photos":"Scene Photos","location_map":"Location Map"}
 # P3B: which minigame actions each tool offers
-ACTIONS = {"suspect_files":["interview","warrant"],"print_compare":["lift"],"evidence_exam":["hotspot","death_window"],"lab_request":["labtest"],
+ACTIONS = {"suspect_files":["timeline","lie","warrant"],"print_compare":["lift"],"evidence_exam":["hotspot","death_window"],"lab_request":["labtest"],
            "comms_logs":["phone","crossref","leak"],"money_records":["crossref"],"access_logs":["crossref","getaway"],
            "witness_statements":["reinterview","faces"],"scene_photos":[],"location_map":["travel","trail"]}
 ROOMS = {"interrogation", "forensics", "cctv", "archive"}  # P9-07, must match Office.SIDE_ROOMS

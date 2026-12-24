@@ -46,27 +46,20 @@ Ventriloquist Monty Sparkle was found under a sandbag on the stage of the cruise
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D1] Quick word: Gloria Vane** (interview, Suspect Files)  
-  _Gloria is smiling. She was smiling when you came in._  
-  - How many votes did Duke get?: "Two hundred and... why do you ask, darling?"  
-  - Can you stop smiling? (locks 20s): "No. It was a very expensive smile."  
-  - Who chose the ham?: "A committee. Of me."  
-- **[D2] Quick word: Duke Fontaine** (interview, Suspect Files)  
-  _Duke's hair is dripping on the table._  
-  - Why is your hair wet? (locks 20s): "It's a look. It's called 'Dockside'."  
-  - How do you keep winning?: "People love me. I've never met them, but the numbers are huge."  
-  - Did you like Monty?: "I liked the dummy. The dummy was honest."  
-- **[D3] Quick word: Dr. Ingrid Holm** (interview, Suspect Files)  
-  _Dr. Holm asks you to pick a card._  
-  - What time did he die?: "I took his temperature at twenty past ten. Half a degree down. I leave clocks to clock people."  
-  - Is this your card? (locks 20s): "No. It's never the card."  
-  - Where's the rabbit now?: "Retired. He has a balcony."  
+- **[D1] Build the timeline** (timeline, Suspect Files)  
+  _Put the night in order. The gap says what to ask._  
+  - How many votes did Duke get?: "GLORIA VANE: How many votes did Duke get?
+Two hundred and... why do you ask, darling?"  
+  - Why is your hair wet?: "DUKE FONTAINE: Why is your hair wet?
+It's a look. It's called 'Dockside'."  
+  - What time did he die?: "DR. INGRID HOLM: What time did he die?
+I took his temperature at twenty past ten. Half a degree down. I leave clocks to clock people."  
 - **[D4] Warrant request (the Captain signs one)** (warrant, Suspect Files)  
   _The Captain will sign exactly one warrant tonight. The records go to Intel._  
   - Duke's slippers: "Granted. They're damp. That's all they are."  
   - Gloria's cabin safe ✔ → E16 after 30s: "Warrant granted. The books reach Intel in about 30 seconds."  
   - The rabbit's balcony: "Denied. He's a resident."  
-- **[D19] Quick word: Gloria Vane, about Monty's texts** (interview, Suspect Files) · opens when Intelligence Analyst pins E06  
+- **[D19] Catch the lie: Gloria Vane, about Monty's texts** (lie, Suspect Files) · opens when Intelligence Analyst pins E06  
   _Gloria has turned her phone face down. And sat on it._  
   - What did Monty want to tell the Captain? ✔ → E36: "Tell him? Nothing! Monty was always counting things..."  
   - Is that real gold? (locks 20s): "It's real glitter, darling."  
@@ -420,7 +413,7 @@ Gloria Vane had been fixing the talent show for years and taking bets on it. Mon
 - Field Investigator pins E12 (Witness: Barnaby, stagehand) → Forensics Specialist gets D16 (Time of death: Monty's last interval) → E33 · reconstruct, waiting card: "The time of death"
 - Lead Investigator pins E01 (Statement: Gloria Vane) → Intelligence Analyst gets D17 (Find the fake: the host's microphone) → E34 · alibi, waiting card: "Two records to compare"
 - Forensics Specialist pins E10 (Sandbag 4 and its rope end) → Field Investigator gets D18 (Re-interview: Barnaby, about the rope) → E35 · weapon, waiting card: "One more witness question"
-- Intelligence Analyst pins E06 (Texts: Monty and Gloria) → Lead Investigator gets D19 (Quick word: Gloria Vane, about Monty's texts) → E36 · motive, waiting card: "One more question for a suspect"
+- Intelligence Analyst pins E06 (Texts: Monty and Gloria) → Lead Investigator gets D19 (Catch the lie: Gloria Vane, about Monty's texts) → E36 · motive, waiting card: "Somebody told a lie"
 
 **Every replay is dealt again** (P20-03): locker code, Archive box, CCTV decoys, suspect order and minigame options, plus:
 

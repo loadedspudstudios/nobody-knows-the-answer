@@ -106,23 +106,11 @@
   "mood": "micromanager",
   "visitor": {"role": "field", "unlocks": "E33", "at": 0.4},
   "digs": [
-    { "id": "D1", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Quick word: Kevin Pham", "prompt": "Kevin sits down and slides a business card across the table. Ask one question at a time.",
+    { "id": "D1", "role": "lead", "tool": "suspect_files", "action": "timeline", "title": "Build the timeline", "prompt": "Put the night in order. The gap says what to ask.",
       "options": [
-        { "label": "Where exactly did you deliver papers?", "reply": "Houses! Doors! The usual! (He checks a crayon map drawn on his hand. It is smudged.)", "retry_s": 20 },
-        {"label": "Why does your wagon smell like tuna?", "reply": "Because... wagons... like tuna? Lots of wagons do."},
-        { "label": "What's your rate for finding cats?", "reply": "Fifty dollars, cash, no questions. Fifty-five if the cat is on a diet. Diet cats are harder." }
-      ] },
-    { "id": "D2", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Quick word: Dennis Trout", "prompt": "Dennis taps his clipboard. He has brought a copy of the HOA rules. All 212.",
-      "options": [
-        { "label": "Did you wash your car this morning?", "reply": "I... was at Sudsy's at 07:45. Every Saturday. Please don't tell the HOA. I AM the HOA. This is a crisis." },
-        { "label": "Do you dislike Mittens?", "reply": "She sleeps on my hood every morning. Rule 31: no animals on vehicles. She has read the rules. She does not care.", "retry_s": 20 },
-        { "label": "How many rules is too many?", "reply": "There is no such number." }
-      ] },
-    { "id": "D3", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Quick word: Barb Kowalski", "prompt": "Barb's cardigan has 14 cats on it. She insists it's 'a pattern'.",
-      "options": [
-        { "label": "Do you feed Mittens?", "reply": "...Twice a day. Gourmet Salmon Supreme. She's on a diet and I'm a monster. But I haven't seen her since Friday. I'm worried sick." },
-        { "label": "Where were you at 07:40?", "reply": "Watering my petunias. The petunias can confirm. They won't, but they could.", "retry_s": 20 },
-        { "label": "Are you a cat lady?", "reply": "I am a lady who has many cat-themed items. That is different." }
+        {"label": "Where exactly did you deliver papers?", "reply": "KEVIN PHAM: Where exactly did you deliver papers?\nHouses! Doors! The usual! (He checks a crayon map drawn on his hand. It is smudged.)"},
+        {"label": "Did you wash your car this morning?", "reply": "DENNIS TROUT: Did you wash your car this morning?\nI... was at Sudsy's at 07:45. Every Saturday. Please don't tell the HOA. I AM the HOA. This is a crisis."},
+        {"label": "Do you feed Mittens?", "reply": "BARB KOWALSKI: Do you feed Mittens?\n...Twice a day. Gourmet Salmon Supreme. She's on a diet and I'm a monster. But I haven't seen her since Friday. I'm worried sick."}
       ] },
     { "id": "D4", "role": "lead", "tool": "suspect_files", "action": "warrant", "title": "Warrant request (the judge signs one)", "prompt": "The judge will sign exactly one warrant today. The records go to Intel.", "single": true,
       "options": [
@@ -184,7 +172,7 @@
         { "label": "Fibers", "reply": "Pocket fluff and half a biscuit.", "retry_s": 30 },
         { "label": "Handwriting", "reply": "About nine years old. Very neat sevens.", "retry_s": 30 }
       ] },
-    { "id": "D19", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Quick word: Kevin Pham, about the wagon", "prompt": "Kevin is sitting on the wagon. All of it.",
+    { "id": "D19", "role": "lead", "tool": "suspect_files", "action": "lie", "title": "Catch the lie: Kevin Pham, about the wagon", "prompt": "Kevin is sitting on the wagon. All of it.",
       "options": [
         { "label": "Is that thing licensed?", "reply": "It's an Official Vehicle. It says so.", "retry_s": 20 },
         { "label": "Who makes your stickers?", "reply": "My sister. I pay her in cookies.", "retry_s": 20 },
@@ -294,7 +282,7 @@
     { "id": "C1", "kind": "reconstruct", "from": {"role": "intel", "item": "E04"}, "to": {"role": "field", "dig": "D16"}, "ask": "The trail of sightings", "result": "E34" },
     { "id": "C2", "kind": "alibi", "from": {"role": "field", "item": "E12"}, "to": {"role": "intel", "dig": "D17"}, "ask": "Two records to compare", "result": "E35" },
     { "id": "C3", "kind": "identify", "from": {"role": "lead", "item": "E01"}, "to": {"role": "forensic", "dig": "D18"}, "ask": "A second sample to test", "result": "E36" },
-    { "id": "C4", "kind": "reconstruct", "from": {"role": "forensic", "item": "E10"}, "to": {"role": "lead", "dig": "D19"}, "ask": "One more question for a suspect", "result": "E37" }
+    { "id": "C4", "kind": "reconstruct", "from": {"role": "forensic", "item": "E10"}, "to": {"role": "lead", "dig": "D19"}, "ask": "Somebody told a lie", "result": "E37" }
   ],
   "two_views": [
     { "id": "V1", "event": "Did Dennis wash his car this morning?", "a": "E02", "b": "E05", "true": "b", "explains": "E25", "note": "Dennis says he didn't; his car wash card says every Saturday at 07:45. His interview admits it." },

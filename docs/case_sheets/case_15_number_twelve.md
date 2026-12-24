@@ -46,27 +46,20 @@ The Number 12 bus is late. It's now three hours late. It was parked outside the 
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D1] Quick word: Sheila Crank** (interview, Suspect Files)  
-  _She's breathing hard for somebody who had a bun._  
-  - Where's the bun?: "I put it down. Somewhere with lights."  
-  - Who else can drive the 12? (locks 20s): "Nobody. It's got a trick to it. You have to be firm."  
-  - Why was the engine on?: "For the heater. They're old. You'd do the same."  
-- **[D2] Quick word: Gavin Slick** (interview, Suspect Files)  
-  _He's put a sticker on you. You don't know where._  
-  - What's the truck for?: "Rescuing. It's very moving."  
-  - Do you want the route? (locks 20s): "I want what's best for buses. Mine."  
-  - Are those crumbs on your suit?: "Business cake."  
-- **[D3] Quick word: Enid Bracket** (interview, Suspect Files)  
-  _She offers you a barley sugar. The wrapper is already a swan._  
-  - Did you hear the bus go?: "I was at home, dear. It has a lovely engine, though."  
-  - Are your friends all right? (locks 20s): "I should think they're having a paddle. A PANIC. A panic."  
-  - How do you like the council?: "They've got nice paper."  
+- **[D1] Build the timeline** (timeline, Suspect Files)  
+  _Put the night in order. The gap says what to ask._  
+  - Where's the bun?: "SHEILA CRANK: Where's the bun?
+I put it down. Somewhere with lights."  
+  - What's the truck for?: "GAVIN SLICK: What's the truck for?
+Rescuing. It's very moving."  
+  - Did you hear the bus go?: "ENID BRACKET: Did you hear the bus go?
+I was at home, dear. It has a lovely engine, though."  
 - **[D4] Warrant request (the judge signs one)** (warrant, Suspect Files)  
   _The judge gets the Number 12 to work. She's furious. She'll sign exactly one._  
   - Gavin's sticker drawer: "Granted. It's stickers."  
   - Sheila's locker: "You've been in it. It has one sock."  
   - Enid's handbag ✔ → E16 after 30s: "Warrant granted. The list reaches Intel in about 30 seconds."  
-- **[D17] Quick word: Enid Bracket, about letters** (interview, Suspect Files) · opens when Intelligence Analyst pins E06  
+- **[D17] Catch the lie: Enid Bracket, about letters** (lie, Suspect Files) · opens when Intelligence Analyst pins E06  
   _She has got her reading glasses out. She doesn't need them._  
   - Do you write to anybody? (locks 20s): "The King. Now and then. He's very slow."  
   - Did somebody send thirty letters? ✔ → E34: "Thirty? Who told you thirty?"  
@@ -420,7 +413,7 @@ Thirty-one times Enid asked the council for a day trip, and thirty-one times the
 **Evidence chains** (pinning the first item opens the task; the other department sees only the kind of task until then)
 
 - Field Investigator pins E13 (Photo: the roundabout) → Intelligence Analyst gets D16 (Getaway route: the three ways out) → E33 · reconstruct, waiting card: "Which way did it turn?"
-- Intelligence Analyst pins E06 (Council inbox: day trips) → Lead Investigator gets D17 (Quick word: Enid Bracket, about letters) → E34 · motive, waiting card: "Ask somebody about their letters"
+- Intelligence Analyst pins E06 (Council inbox: day trips) → Lead Investigator gets D17 (Catch the lie: Enid Bracket, about letters) → E34 · motive, waiting card: "Ask somebody about their letters"
 - Lead Investigator pins E01 (Statement: Sheila Crank) → Forensics Specialist gets D18 (Lab test: a pair of lilac gloves) → E35 · identify, waiting card: "Test what was left by the buns"
 - Forensics Specialist pins E10 (The driver's locker) → Field Investigator gets D19 (Re-interview: Mo, about the lockers) → E36 · identify, waiting card: "Ask who used the lockers"
 

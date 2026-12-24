@@ -103,23 +103,11 @@
   ],
   "visitor": {"role": "field", "unlocks": "E32", "at": 0.4},
   "digs": [
-    { "id": "D1", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Quick word: Doug Pruitt", "prompt": "Doug is sweating. He says the room is warm. It is not.",
+    { "id": "D1", "role": "lead", "tool": "suspect_files", "action": "timeline", "title": "Build the timeline", "prompt": "Put the night in order. The gap says what to ask.",
       "options": [
-        { "label": "Do you have a dog?", "reply": "Yes, a beagle named... Rex. Definitely Rex. Not Gus.", "retry_s": 20 },
-        {"label": "Why does the keycard log say 19:12?", "reply": "Keycards make mistakes. Like people. Not me, though."},
-        { "label": "Do you like hot dogs?", "reply": "I have no feelings about hot dogs. (He is wearing a hot dog tie.)" }
-      ] },
-    { "id": "D2", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Quick word: Theo Marsh", "prompt": "Theo slides a business card across the table. It says 'Top Seller'. He printed it himself.",
-      "options": [
-        { "label": "Where were you really at 21:00?", "reply": "...The Lucky Clover Casino. From 6 to close. I lost my car keys in a bet. Twice. But I didn't touch payroll." },
-        { "label": "Who got promoted instead of you?", "reply": "Nobody. They just didn't promote me. It's fine. It's FINE.", "retry_s": 20 },
-        { "label": "What's your best sales tip?", "reply": "Never let them see you lose your car keys." }
-      ] },
-    { "id": "D3", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Quick word: Linda Crane", "prompt": "Linda has brought a binder labelled 'THINGS I WARNED PEOPLE ABOUT'.",
-      "options": [
-        { "label": "What did Doug say about Gus?", "reply": "'I'll look into it.' Then he changed the subject to hot dogs. Twice." },
-        { "label": "When did you leave?", "reply": "17:30. Badge 201. Check the log.", "retry_s": 20 },
-        { "label": "Is that binder evidence?", "reply": "Everything is evidence if you laminate it." }
+        {"label": "Do you have a dog?", "reply": "DOUG PRUITT: Do you have a dog?\nYes, a beagle named... Rex. Definitely Rex. Not Gus."},
+        {"label": "Where were you really at 21:00?", "reply": "THEO MARSH: Where were you really at 21:00?\n...The Lucky Clover Casino. From 6 to close. I lost my car keys in a bet. Twice. But I didn't touch payroll."},
+        {"label": "What did Doug say about Gus?", "reply": "LINDA CRANE: What did Doug say about Gus?\n'I'll look into it.' Then he changed the subject to hot dogs. Twice."}
       ] },
     { "id": "D4", "role": "lead", "tool": "suspect_files", "action": "warrant", "title": "Warrant request (the judge signs one)", "prompt": "The judge will sign exactly one warrant today. The records go to Intel.", "single": true,
       "options": [
@@ -181,7 +169,7 @@
         { "label": "Where did all the shreds go?", "reply": "Hm. Now there's a story...", "unlocks": "E35" },
         { "label": "Who leaves the most mess?", "reply": "Whoever eats at the printer.", "retry_s": 20 }
       ] },
-    { "id": "D19", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Quick word: Doug Pruitt, about next week", "prompt": "Doug has a wall calendar. He is standing in front of it.",
+    { "id": "D19", "role": "lead", "tool": "suspect_files", "action": "lie", "title": "Catch the lie: Doug Pruitt, about next week", "prompt": "Doug has a wall calendar. He is standing in front of it.",
       "options": [
         { "label": "Is that a mustard stain?", "reply": "It's a brooch.", "retry_s": 20 },
         { "label": "Do you like parades?", "reply": "Who told you about the parade? I mean yes.", "retry_s": 20 },
@@ -291,7 +279,7 @@
     { "id": "C1", "kind": "identify", "from": {"role": "field", "item": "E14"}, "to": {"role": "intel", "dig": "D16"}, "ask": "Three copies of one secret", "result": "E33" },
     { "id": "C2", "kind": "alibi", "from": {"role": "lead", "item": "E03"}, "to": {"role": "forensic", "dig": "D17"}, "ask": "A second sample to test", "result": "E34" },
     { "id": "C3", "kind": "reconstruct", "from": {"role": "forensic", "item": "E09"}, "to": {"role": "field", "dig": "D18"}, "ask": "One more witness question", "result": "E35" },
-    { "id": "C4", "kind": "motive", "from": {"role": "intel", "item": "E06"}, "to": {"role": "lead", "dig": "D19"}, "ask": "One more question for a suspect", "result": "E36" }
+    { "id": "C4", "kind": "motive", "from": {"role": "intel", "item": "E06"}, "to": {"role": "lead", "dig": "D19"}, "ask": "Somebody told a lie", "result": "E36" }
   ],
   "two_views": [
     { "id": "V1", "event": "Where was Theo after 18:00?", "a": "E02", "b": "E12", "true": "b", "explains": "E25", "note": "Theo says he worked late; the casino bartender says he was there from 18:00. Theo's own interview admits the casino." },

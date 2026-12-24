@@ -46,27 +46,20 @@ The World's Second-Largest Button, four feet across and the pride of the Millbro
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D1] Quick word: Vera Plum** (interview, Suspect Files)  
-  _Vera is knitting. She doesn't look down. She doesn't blink either._  
-  - What did you do between 21:08 and 21:16?: "Do? I. Purl. One. I was on my stool."  
-  - How is the cardigan coming along? (locks 20s): "It's big. It's beige. It's behind schedule."  
-  - Could you knit me a hat?: "Yes. By Thursday. What size is your head?"  
-- **[D2] Quick word: Harold Finch** (interview, Suspect Files)  
-  _Harold does up a zip whenever he is nervous. He is nearly out of zips._  
-  - What's in the paper bag? (locks 20s): "Nothing. Magnets. NOTHING."  
-  - Why come to a button museum at all?: "To gloat. It takes longer than you'd think."  
-  - Zip or button?: "How DARE you. Zip. Always zip. Mostly zip."  
-- **[D3] Quick word: Pearl Ostrander** (interview, Suspect Files)  
-  _Pearl whispers. Lean in._  
-  - Is the museum selling the button?: "The board talked about it. I hid the paperwork behind the toggles. That's all I hid."  
-  - Who else loves that button? (locks 20s): "People come. They measure it. They sigh."  
-  - Why are you whispering?: "So I don't wake them."  
+- **[D1] Build the timeline** (timeline, Suspect Files)  
+  _Put the night in order. The gap says what to ask._  
+  - What did you do between 21:08 and 21:16?: "VERA PLUM: What did you do between 21:08 and 21:16?
+Do? I. Purl. One. I was on my stool."  
+  - What's in the paper bag?: "HAROLD FINCH: What's in the paper bag?
+Nothing. Magnets. NOTHING."  
+  - Is the museum selling the button?: "PEARL OSTRANDER: Is the museum selling the button?
+The board talked about it. I hid the paperwork behind the toggles. That's all I hid."  
 - **[D4] Warrant request (the judge signs one)** (warrant, Suspect Files)  
   _The judge will sign exactly one warrant today. The records go to Intel._  
   - Zipper Museum visitor numbers: "Granted. Four. Four visitors. The judge asks you to be kind."  
   - The planetarium's star list: "Denied. 'It's stars.'"  
   - Millbrook Van Hire ✔ → E15 after 30s: "Warrant granted. The hire records reach Intel in about 30 seconds."  
-- **[D19] Quick word: Vera Plum, about the judging** (interview, Suspect Files) · opens when Intelligence Analyst pins E07  
+- **[D19] Catch the lie: Vera Plum, about the judging** (lie, Suspect Files) · opens when Intelligence Analyst pins E07  
   _Vera is counting stitches. Out loud. At you._  
   - Does the cardigan do up yet? ✔ → E35: "It does now. Since last night..."  
   - Who is the judge? (locks 20s): "A man with a ruler. He has never laughed."  
@@ -411,7 +404,7 @@ Vera Plum's World's Largest Cardigan had to have a working button by 10 a.m., an
 - Field Investigator pins E12 (Scene photo: Hall of Buttons) → Intelligence Analyst gets D16 (Getaway route: the three ways out) → E32 · reconstruct, waiting card: "The way out"
 - Lead Investigator pins E02 (Statement: Vera Plum) → Forensics Specialist gets D17 (Lab test: the workshop stool) → E33 · alibi, waiting card: "A second sample to test"
 - Forensics Specialist pins E09 (Cafe trolley from the terrace) → Field Investigator gets D18 (Re-interview: Colin, about the trolley) → E34 · reconstruct, waiting card: "One more witness question"
-- Intelligence Analyst pins E07 (Email: World Record Office to V. Plum) → Lead Investigator gets D19 (Quick word: Vera Plum, about the judging) → E35 · motive, waiting card: "One more question for a suspect"
+- Intelligence Analyst pins E07 (Email: World Record Office to V. Plum) → Lead Investigator gets D19 (Catch the lie: Vera Plum, about the judging) → E35 · motive, waiting card: "Somebody told a lie"
 
 **Every replay is dealt again** (P20-03): locker code, Archive box, CCTV decoys, suspect order and minigame options, plus:
 

@@ -5,7 +5,11 @@ extends VBoxContainer
 
 const WIDE: float = 776.0
 const TELL: String = "Tell the Lead what you see. They have the manual."
-const ASK_THEM: String = "Somebody knows this judge. Look in your manual [T] for who to ask."
+const ASK_THEM: Dictionary = {  # the Lead's own games
+	"judge": "Somebody knows this judge. Look in your manual [T] for who to ask.",
+	"timeline": "Your team has the times. Your manual [T] has the rest.",
+	"lie": "Your team can read them out. Your manual [T] has the rest.",
+}
 
 ## What this player has already brushed off or turned down, so a page that is drawn again looks the way they left it.
 static var _kept: Dictionary = {}
@@ -51,7 +55,7 @@ func _process(_delta: float) -> void:
 		_note.text = "%s  %ds" % [_v["last"], ceili(left)]
 		_note.add_theme_color_override("font_color", Color(0.62, 0.20, 0.16))
 	elif _locked:
-		_note.text = TELL if str(_v["kind"]) != "judge" else ASK_THEM
+		_note.text = ASK_THEM.get(str(_v["kind"]), TELL)
 		_note.add_theme_color_override("font_color", RetroScreen.MUTED)
 	_locked = left > 0.0
 	_go.disabled = _locked or _canvas.pick < 0
@@ -79,7 +83,7 @@ func _build() -> void:
 	words.add_theme_constant_override("separation", 0)
 	top.add_child(words)
 	UiKit.label(str(_v["title"]), 26, UiKit.INK, words)
-	_note = UiKit.label(TELL if str(_v["kind"]) != "judge" else ASK_THEM, 20, RetroScreen.MUTED, words)
+	_note = UiKit.label(ASK_THEM.get(str(_v["kind"]), TELL), 20, RetroScreen.MUTED, words)
 	match str(_v["kind"]):
 		"lift":
 			_canvas = Dirty.new()
@@ -115,6 +119,10 @@ func _build() -> void:
 			_canvas = Streets.new()
 		"judge":
 			_canvas = Court.new()
+		"timeline":
+			_canvas = Night.new()
+		"lie":
+			_canvas = Sworn.new()
 	var key := "%s/%d" % [id, _v["try"]]
 	if not _kept.has(key):
 		_kept[key] = {}
@@ -1258,3 +1266,114 @@ class Court:
 			while Fonts.bold().get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, pt).x > r.size.x - 14 and pt > 12:
 				pt -= 1
 			draw_string(Fonts.bold(), r.position + Vector2(0, r.size.y / 2 + pt * 0.36), words, HORIZONTAL_ALIGNMENT_CENTER, r.size.x, pt, Look.INK)
+
+
+## L5: what happened last night, one card each. Click them in order.
+class Night:
+	extends Table
+	var _order: Array = []
+
+	func verb() -> String:
+		return "That's the order"
+
+	func lay_out() -> void:
+		custom_minimum_size = Vector2(WIDE, 378)
+		var n := (seen["what"] as Array).size()
+		var across := 4 if n > 5 else n
+		var big := Vector2(144.0 if n > 3 else 180.0, 146.0 if n > 5 else 230.0)
+		var gap := 10.0
+		var from := 176.0 + (WIDE - 176.0 - across * (big.x + gap) + gap) / 2 if n <= 3 else 14.0 + (WIDE - 28.0 - across * (big.x + gap) + gap) / 2
+		if n > 5:
+			from = 160.0
+		for i: int in n:
+			spots.append(Rect2(Vector2(from + (i % across) * (big.x + gap), (54.0 if n > 5 else 100.0) + (i / across) * (big.y + gap)), big))
+		_order = kept.get_or_add("order", [])
+		_count()
+
+	func press(i: int) -> void:
+		if i in _order:
+			_order.resize(_order.find(i))
+		else:
+			_order.append(i)
+		Sfx.play_ui(get_tree(), "paper", -6.0)
+		_count()
+
+	func _count() -> void:
+		pick = TimelineGame.number_of(_order) if _order.size() == spots.size() else -1
+
+	func _draw() -> void:
+		var ci := get_canvas_item()
+		Look.slab(MiniArt.WOOD, 3, 12, 0, 0, 3).draw(ci, Rect2(Vector2.ZERO, size))
+		draw_string(Fonts.bold(), Vector2(18, 36), "WHAT CAME FIRST? CLICK THEM IN ORDER.", HORIZONTAL_ALIGNMENT_LEFT, -1, 21, Color.WHITE)
+		draw_string(Fonts.bold(), Vector2(size.x - 118, 36), "%d of %d" % [_order.size(), spots.size()], HORIZONTAL_ALIGNMENT_RIGHT, 100, 21, Look.GOLD)
+		MiniArt.clock(self, Rect2(16, 120, 134, 170) if spots.size() != 5 else Rect2(size.x - 190, 6, 60, 84), str(seen["page"]))
+		for i: int in spots.size():
+			var r := spots[i]
+			Look.slab(Look.LIT if i == _over and not shut else Look.CARD, 3, 8, 0, 0, 3).draw(ci, r)
+			MiniArt.happened(self, Rect2(r.position + Vector2(8, 8), Vector2(r.size.x - 16, r.size.y - 54)), int(seen["what"][i]))
+			var words: String = TimelineGame.WHAT[int(seen["what"][i])]
+			var pt := 19
+			while Fonts.bold().get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, pt).x > r.size.x - 10 and pt > 11:
+				pt -= 1
+			draw_string(Fonts.bold(), Vector2(r.position.x, r.end.y - 17), words, HORIZONTAL_ALIGNMENT_CENTER, r.size.x, pt, Look.INK)
+			var at := _order.find(i)
+			if at >= 0:
+				var c := r.position + Vector2(20, 20)
+				draw_circle(c, 18, Look.GOLD)
+				draw_arc(c, 18, 0, TAU, 28, Look.INK, 3.0, true)
+				draw_string(Fonts.bold(), c + Vector2(-20, 8), str(at + 1), HORIZONTAL_ALIGNMENT_CENTER, 40, 22, Look.INK)
+
+
+## L6: the statements as the Lead gets them: names, lines, and not one word. Mark the two that can't both be true.
+class Sworn:
+	extends Table
+	var _picks: Array = []
+
+	func verb() -> String:
+		return "That's a lie!"
+
+	func lay_out() -> void:
+		custom_minimum_size = Vector2(WIDE, 378)
+		var n := (seen["sheets"] as Array).size()
+		var wide := minf(230.0, (WIDE - 28.0) / n - 10.0)
+		var from := (WIDE - n * (wide + 10.0) + 10.0) / 2
+		var tall := minf(66.0, 232.0 / int(seen["lines"]) - 8.0)
+		for i: int in n:
+			for k: int in int(seen["lines"]):
+				spots.append(Rect2(from + i * (wide + 10.0) + 12.0, 112.0 + k * (tall + 8.0), wide - 24.0, tall))
+		_picks = kept.get_or_add("picks", [])
+		_count()
+
+	func press(i: int) -> void:
+		if i in _picks:
+			_picks.erase(i)
+		else:
+			_picks.append(i)
+			if _picks.size() > 2:
+				_picks.pop_front()
+		Sfx.play_ui(get_tree(), "click", -6.0)
+		_count()
+
+	func _count() -> void:
+		pick = LieGame.number_of(_picks[0], _picks[1], seen) if _picks.size() == 2 else -1
+
+	func _draw() -> void:
+		var ci := get_canvas_item()
+		var lines := int(seen["lines"])
+		Look.slab(MiniArt.WOOD, 3, 12, 0, 0, 3).draw(ci, Rect2(Vector2.ZERO, size))
+		draw_string(Fonts.bold(), Vector2(18, 36), "THEY ALL SPEAK %s. WHICH TWO CAN'T BOTH BE TRUE?" % seen["page"], HORIZONTAL_ALIGNMENT_LEFT, -1, 21, Color.WHITE)
+		for i: int in (seen["sheets"] as Array).size():
+			var top := spots[i * lines]
+			var page := Rect2(top.position.x - 12, 56, top.size.x + 24, spots[i * lines + lines - 1].end.y - 56 + 14)
+			Look.slab(Look.PAPER, 3, 4, 0, 0, 4).draw(ci, page)
+			draw_string(Fonts.bold(), page.position + Vector2(0, 38), str(seen["sheets"][i]), HORIZONTAL_ALIGNMENT_CENTER, page.size.x, 27, Look.INK)
+			for k: int in lines:
+				var at := i * lines + k
+				var r := spots[at]
+				var on := at in _picks
+				Look.slab(Look.GOLD if on else Look.LIT if at == _over and not shut else Color.WHITE, 3, 8, 0, 0, 2).draw(ci, r)
+				draw_string(Fonts.bold(), Vector2(r.position.x + 12, r.get_center().y + 9), str(k + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 25, Look.INK)
+				var w := PackedVector2Array()  # what somebody wrote, too far away to read
+				for x: int in range(38, int(r.size.x) - 16, 4):
+					w.append(Vector2(r.position.x + x, r.get_center().y + sin(x * 0.55 + at * 2.0) * 5.0 * absf(sin(x * 0.13 + at))))
+				draw_polyline(w, Color(Look.INK, 0.55), 2.5, true)

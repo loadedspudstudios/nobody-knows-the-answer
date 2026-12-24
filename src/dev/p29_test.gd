@@ -45,7 +45,7 @@ func run() -> Dictionary:
 	var p := _me()
 	p.input_enabled = true
 	_key("case_file")
-	var opened := file.visible and file.page_count() == (3 if MiniGames.of(self).gossip.is_empty() else 4) and not p.input_enabled
+	var opened := file.visible and file.page_count() == P33Test.case_file_pages(MiniGames.of(self)) and not p.input_enabled
 	file.flip(1)
 	await _wait(CaseFile.FLIP_S + 0.15)
 	out["p29_case_file_turns_pages"] = opened and file.page == 1
@@ -64,7 +64,7 @@ func run() -> Dictionary:
 					+ inv.waiting.filter(func(w: Dictionary) -> bool: return w["tool"] == t[0]).size() \
 					+ Casework.of(self).jobs.filter(func(j: Dictionary) -> bool: return j["tool"] == t[0]).size()  # P24-06: tasks a teammate can open, P25: longer jobs
 			if t[0] == "theory":
-				want = 4  # P26-08: the kinds of card
+				want = 2  # P26-08: the kinds of card
 			var got := (station.get("_list") as Node).get_children().filter(func(c: Node) -> bool: return c is Button and not c.is_queued_for_deletion()).size()
 			cards_ok = cards_ok and want == got
 	(station.get("_panel") as RetroScreen).closed.emit()

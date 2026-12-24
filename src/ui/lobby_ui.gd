@@ -420,6 +420,12 @@ func _fill_case_file(f: CaseFile) -> void:
 		PaperKit.make(PaperKit.Bit.RULE, p4, Vector2.ZERO, Vector2(CaseFile.WIDTH, 4))
 		for line: String in JudgeGame.words(knows):
 			PaperKit.write(line, 36, p4)
+	for n: Dictionary in MiniGames.of(self).notes.values() if MiniGames.of(self) and Session.state == Session.State.INVESTIGATION else []:  # P33-16
+		for sheet: Dictionary in n["sheets"]:
+			var on := f.add_page(str(sheet["head"]) if n["kind"] == "timeline" else "Statement: %s" % str(sheet["head"]))
+			PaperKit.write("The Lead can't see this. Read it out.", 23, on, true)
+			for k: int in (sheet["lines"] as Array).size():
+				PaperKit.write("%s%s" % ["" if n["kind"] == "timeline" else "%d. " % (k + 1), sheet["lines"][k]["text"]], 30 if n["kind"] == "timeline" else 36, on)
 
 
 func _case_file_key() -> void:

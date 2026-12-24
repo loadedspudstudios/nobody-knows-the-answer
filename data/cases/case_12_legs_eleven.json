@@ -529,45 +529,12 @@
   ],
   "visitor": {"role": "field", "unlocks": "E32", "at": 0.45},
   "digs": [
-    {
-      "id": "D1",
-      "role": "lead",
-      "tool": "suspect_files",
-      "action": "interview",
-      "title": "Quick word: Dot Pringle",
-      "prompt": "Dot doesn't look up. The needles don't stop.",
+    { "id": "D1", "role": "lead", "tool": "suspect_files", "action": "timeline", "title": "Build the timeline", "prompt": "Put the night in order. The gap says what to ask.",
       "options": [
-        {"label": "Did you go anywhere tonight?", "reply": "To sleep, a bit. Then to 1961. Then back."},
-        {"label": "What are you knitting?", "reply": "A balaclava. For a horse. Mind your own.", "retry_s": 20},
-        {"label": "Do you like the new pillar?", "reply": "What pillar? I see no pillar. I SAW no pillar."}
-      ]
-    },
-    {
-      "id": "D2",
-      "role": "lead",
-      "tool": "suspect_files",
-      "action": "interview",
-      "title": "Quick word: Nigel Gold",
-      "prompt": "He checks his teeth in your badge. Twice.",
-      "options": [
-        {"label": "Who sees the numbers first?", "reply": "Me, me. Then the safe. Then me again at half past."},
-        {"label": "Do you get on with the Palace?", "reply": "Lovely people, lovely people. Terrible curtains.", "retry_s": 20},
-        {"label": "Why is your shoe orange?", "reply": "Is it? Is it?"}
-      ]
-    },
-    {
-      "id": "D3",
-      "role": "lead",
-      "tool": "suspect_files",
-      "action": "interview",
-      "title": "Quick word: Kayleigh Finch",
-      "prompt": "She rattles when she breathes.",
-      "options": [
-        {"label": "Are all ninety balls here?", "reply": "Ninety. Yes. Ninety round things."},
-        {"label": "What's the jet ski for?", "reply": "Going fast, away from here, over water.", "retry_s": 20},
-        {"label": "Which ball is your favourite?", "reply": "Not 42! I mean, 42! They're all... please stop."}
-      ]
-    },
+        {"label": "Did you go anywhere tonight?", "reply": "DOT PRINGLE: Did you go anywhere tonight?\nTo sleep, a bit. Then to 1961. Then back."},
+        {"label": "Who sees the numbers first?", "reply": "NIGEL GOLD: Who sees the numbers first?\nMe, me. Then the safe. Then me again at half past."},
+        {"label": "Are all ninety balls here?", "reply": "KAYLEIGH FINCH: Are all ninety balls here?\nNinety. Yes. Ninety round things."}
+      ] },
     {
       "id": "D4",
       "role": "lead",
@@ -697,8 +664,8 @@
       "id": "D17",
       "role": "lead",
       "tool": "suspect_files",
-      "action": "interview",
-      "title": "Quick word: Dot Pringle, about the seat",
+      "action": "lie",
+      "title": "Catch the lie: Dot Pringle, about the seat",
       "prompt": "The needles have stopped. That's new.",
       "options": [
         {"label": "How do you like your new chair?", "reply": "It's a chair. It has legs. So do I.", "retry_s": 20},

@@ -917,3 +917,122 @@ static func judge(on: CanvasItem, r: Rect2, look: String) -> void:
 	_fill(on, PackedVector2Array([Vector2(-6, 0), Vector2(6, 0), Vector2(6, 52), Vector2(-6, 52)]), Color(0.75, 0.52, 0.30), 3.0)
 	_fill(on, PackedVector2Array([Vector2(-26, -26), Vector2(26, -26), Vector2(26, 4), Vector2(-26, 4)]), Color(0.62, 0.40, 0.22), 3.0)
 	on.draw_set_transform(Vector2.ZERO)
+
+
+## L5: one thing that happened last night (TimelineGame.WHAT).
+static func happened(on: CanvasItem, r: Rect2, what: int) -> void:
+	var k := minf(r.size.x, r.size.y) / 100.0
+	on.draw_set_transform(r.get_center(), 0.0, Vector2(k, k))
+	match what:
+		0:  # bell
+			on.draw_circle(Vector2(0, 34), 9, INK)
+			_fill(on, PackedVector2Array([Vector2(-34, 28), Vector2(-24, 8), Vector2(-22, -16), Vector2(-10, -34), Vector2(10, -34), Vector2(22, -16), Vector2(24, 8), Vector2(34, 28)]), Look.GOLD, 4.0)
+			for s: float in [-1.0, 1.0]:
+				on.draw_arc(Vector2(26 * s, -18), 18, -0.7 if s > 0 else PI - 0.7, 0.7 if s > 0 else PI + 0.7, 10, INK, 4.0, true)
+		1:  # dog
+			_fill(on, _round(Vector2(0, 0), 30, 32), Color(0.80, 0.58, 0.36), 4.0)
+			for s: float in [-1.0, 1.0]:
+				_fill(on, _oval(Vector2(30 * s, -8), 10, 24, -0.25 * s), Color(0.50, 0.32, 0.20), 3.5)
+				on.draw_circle(Vector2(11 * s, -8), 4.5, INK)
+			_fill(on, _round(Vector2(0, 16), 17, 14), Color(0.96, 0.86, 0.70), 3.0)
+			on.draw_circle(Vector2(0, 8), 6, INK)
+			on.draw_arc(Vector2(0, 14), 9, 0.3, PI - 0.3, 10, INK, 3.0, true)
+		2:  # a light bulb, off
+			_fill(on, _round(Vector2(0, -10), 28, 30), Color(0.62, 0.62, 0.66), 4.0)
+			_fill(on, PackedVector2Array([Vector2(-13, 18), Vector2(13, 18), Vector2(10, 40), Vector2(-10, 40)]), Color(0.42, 0.42, 0.46), 3.5)
+			on.draw_polyline(PackedVector2Array([Vector2(-10, 14), Vector2(-8, -10), Vector2(0, -2), Vector2(8, -10), Vector2(10, 14)]), INK, 3.0, true)
+			on.draw_line(Vector2(-40, 34), Vector2(40, -42), Look.RED, 7.0, true)
+		3:  # car
+			_fill(on, PackedVector2Array([Vector2(-44, 20), Vector2(-44, 0), Vector2(-26, -4), Vector2(-14, -24), Vector2(16, -24), Vector2(28, -4), Vector2(44, 2), Vector2(44, 20)]), Color(0.36, 0.60, 0.82), 4.0)
+			_fill(on, PackedVector2Array([Vector2(-18, -4), Vector2(-10, -18), Vector2(12, -18), Vector2(20, -4)]), Color(0.86, 0.94, 0.98), 3.0)
+			for s: float in [-1.0, 1.0]:
+				_fill(on, _round(Vector2(24 * s, 22), 10, 10), Color(0.30, 0.28, 0.28), 3.5)
+				on.draw_line(Vector2(20 * s, -34), Vector2(32 * s, -44), Look.RED, 5.0, true)
+			on.draw_line(Vector2(0, -32), Vector2(0, -47), Look.RED, 5.0, true)
+		4:  # a bin on its side
+			_fill(on, PackedVector2Array([Vector2(-36, 0), Vector2(14, -10), Vector2(14, 34), Vector2(-36, 28)]), Color(0.55, 0.62, 0.62), 4.0)
+			for x: float in [-22.0, -8.0]:
+				on.draw_line(Vector2(x, 0), Vector2(x, 28), INK, 3.0, true)
+			_fill(on, _round(Vector2(14, 12), 8, 23), Color(0.34, 0.36, 0.38), 3.5)
+			_fill(on, _oval(Vector2(36, -26), 18, 6, 0.7), Color(0.66, 0.72, 0.72), 3.5)
+			_fill(on, _round(Vector2(34, 28), 8, 7), Color(0.62, 0.78, 0.40), 3.0)
+		5:  # a note
+			on.draw_polyline(PackedVector2Array([Vector2(-16, 26), Vector2(-16, -30), Vector2(26, -38), Vector2(26, 16)]), INK, 7.0, true)
+			on.draw_line(Vector2(-16, -20), Vector2(26, -28), INK, 7.0, true)
+			_fill(on, _oval(Vector2(-26, 28), 14, 10, -0.3), Color(0.80, 0.50, 0.78), 4.0)
+			_fill(on, _oval(Vector2(16, 18), 14, 10, -0.3), Color(0.80, 0.50, 0.78), 4.0)
+		6:  # a broken window
+			_fill(on, PackedVector2Array([Vector2(-36, -38), Vector2(36, -38), Vector2(36, 38), Vector2(-36, 38)]), Color(0.72, 0.52, 0.34), 4.0)
+			on.draw_rect(Rect2(-27, -29, 54, 58), Color(0.74, 0.90, 0.96))
+			var star := PackedVector2Array()
+			for i: int in 14:
+				star.append(Vector2.from_angle(i * TAU / 14) * (24.0 if i % 2 == 0 else 11.0))
+			_fill(on, star, Color(0.24, 0.28, 0.36), 3.0)
+		7:  # telephone
+			_fill(on, PackedVector2Array([Vector2(-32, 34), Vector2(-22, -8), Vector2(22, -8), Vector2(32, 34)]), Look.RED, 4.0)
+			_fill(on, _round(Vector2(0, 14), 13, 13), Color.WHITE, 3.0)
+			_pen(on, PackedVector2Array([Vector2(-34, -18), Vector2(-20, -30), Vector2(20, -30), Vector2(34, -18)]), 15.0)
+			on.draw_polyline(PackedVector2Array([Vector2(-34, -18), Vector2(-20, -30), Vector2(20, -30), Vector2(34, -18)]), Look.RED, 8.0, true)
+		8:  # cat
+			for s: float in [-1.0, 1.0]:
+				_fill(on, PackedVector2Array([Vector2(8 * s, -22), Vector2(32 * s, -42), Vector2(32 * s, -4)]), Color(0.45, 0.42, 0.44), 3.5)
+			_fill(on, _round(Vector2(0, 2), 33, 30), Color(0.45, 0.42, 0.44), 4.0)
+			for s: float in [-1.0, 1.0]:
+				_fill(on, _round(Vector2(13 * s, -6), 8, 9), Look.GOLD, 2.5)
+				on.draw_line(Vector2(13 * s, -13), Vector2(13 * s, 1), INK, 3.0, true)
+				on.draw_line(Vector2(22 * s, 10), Vector2(44 * s, 6 + 4 * s), INK, 2.5, true)
+			_fill(on, _round(Vector2(0, 17), 9, 10), Color(0.90, 0.45, 0.45), 3.0)
+		_:  # door
+			_fill(on, PackedVector2Array([Vector2(-26, -40), Vector2(26, -40), Vector2(26, 40), Vector2(-26, 40)]), Color(0.62, 0.40, 0.24), 4.0)
+			for y: float in [-30.0, 6.0]:
+				on.draw_rect(Rect2(-16, y, 32, 26), INK, false, 3.0)
+			on.draw_circle(Vector2(18, 0), 4.5, Look.GOLD)
+			for i: int in 3:
+				on.draw_line(Vector2(34, -20 + i * 18), Vector2(46, -26 + i * 24), INK, 4.0, true)
+	on.draw_set_transform(Vector2.ZERO)
+
+
+## L5: which kind of clock hangs in the room.
+static func clock(on: CanvasItem, r: Rect2, which: String) -> void:
+	var k := minf(r.size.x / 110.0, r.size.y / 140.0)
+	on.draw_set_transform(r.get_center(), 0.0, Vector2(k, k))
+	var wood := Color(0.66, 0.44, 0.26)
+	var c := Vector2.ZERO
+	match which:
+		"CUCKOO CLOCK":
+			_fill(on, PackedVector2Array([Vector2(-34, -14), Vector2(34, -14), Vector2(34, 40), Vector2(-34, 40)]), wood, 4.0)
+			_fill(on, PackedVector2Array([Vector2(-50, -8), Vector2(0, -58), Vector2(50, -8), Vector2(38, -4), Vector2(0, -40), Vector2(-38, -4)]), Color(0.46, 0.62, 0.36), 4.0)
+			on.draw_circle(Vector2(0, -20), 9, INK)
+			_fill(on, _round(Vector2(4, -20), 7, 6), Look.GOLD, 2.5)
+			for s: float in [-1.0, 1.0]:
+				on.draw_line(Vector2(12 * s, 42), Vector2(12 * s, 54), INK, 3.0, true)
+				_fill(on, _oval(Vector2(12 * s, 59), 5, 8), Color(0.45, 0.32, 0.20), 2.5)
+			c = Vector2(0, 14)
+		"ALARM CLOCK":
+			for s: float in [-1.0, 1.0]:
+				on.draw_line(Vector2(24 * s, 40), Vector2(34 * s, 56), INK, 8.0, true)
+				_fill(on, _oval(Vector2(26 * s, -38), 18, 12, 0.6 * s), Look.GOLD, 4.0)
+			_fill(on, _round(Vector2(0, 8), 44, 44), Look.RED, 4.0)
+			c = Vector2(0, 8)
+		_:
+			_fill(on, PackedVector2Array([Vector2(-30, 66), Vector2(-30, -30), Vector2(30, -30), Vector2(30, 66)]), Color(0.74, 0.70, 0.64), 4.0)
+			_fill(on, PackedVector2Array([Vector2(-38, -30), Vector2(0, -68), Vector2(38, -30)]), Color(0.42, 0.50, 0.62), 4.0)
+			_fill(on, _round(Vector2(0, 66), 11, 20, PI, TAU), Color(0.42, 0.28, 0.18), 3.5)
+			c = Vector2(0, 0)
+	var big := 32.0 if which == "ALARM CLOCK" else 22.0
+	_fill(on, _round(c, big, big), Color.WHITE, 3.5)
+	on.draw_line(c, c + Vector2(0, -big * 0.72), INK, 4.0, true)
+	on.draw_line(c, c + Vector2(big * 0.5, big * 0.15), INK, 4.5, true)
+	on.draw_set_transform(Vector2.ZERO)
+
+
+## L6: two people who don't agree.
+static func argue(on: CanvasItem, r: Rect2, words: String) -> void:
+	var k := minf(r.size.x / 260.0, r.size.y / 150.0)
+	on.draw_set_transform(r.get_center(), 0.0, Vector2(k, k))
+	for s: float in [-1.0, 1.0]:
+		var mouth := Vector2(62 * s, -6)
+		_fill(on, PackedVector2Array([mouth + Vector2(-10 * s, 30), mouth + Vector2(34 * s, 72), mouth + Vector2(16 * s, 30)]), Look.GOLD if s < 0 else Color(0.62, 0.80, 0.94), 4.0)
+		_fill(on, _round(mouth, 60, 42), Look.GOLD if s < 0 else Color(0.62, 0.80, 0.94), 4.0)
+		on.draw_string(Fonts.bold(), mouth + Vector2(-55, 9), words if s < 0 else "NO!", HORIZONTAL_ALIGNMENT_CENTER, 110, 26, INK)
+	on.draw_set_transform(Vector2.ZERO)

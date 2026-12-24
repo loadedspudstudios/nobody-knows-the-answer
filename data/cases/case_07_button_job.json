@@ -99,23 +99,11 @@
   ],
   "visitor": {"role": "field", "unlocks": "E31", "at": 0.4},
   "digs": [
-    { "id": "D1", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Quick word: Vera Plum", "prompt": "Vera is knitting. She doesn't look down. She doesn't blink either.",
+    { "id": "D1", "role": "lead", "tool": "suspect_files", "action": "timeline", "title": "Build the timeline", "prompt": "Put the night in order. The gap says what to ask.",
       "options": [
-        {"label": "What did you do between 21:08 and 21:16?", "reply": "Do? I. Purl. One. I was on my stool."},
-        { "label": "How is the cardigan coming along?", "reply": "It's big. It's beige. It's behind schedule.", "retry_s": 20 },
-        { "label": "Could you knit me a hat?", "reply": "Yes. By Thursday. What size is your head?" }
-      ] },
-    { "id": "D2", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Quick word: Harold Finch", "prompt": "Harold does up a zip whenever he is nervous. He is nearly out of zips.",
-      "options": [
-        { "label": "What's in the paper bag?", "reply": "Nothing. Magnets. NOTHING.", "retry_s": 20 },
-        { "label": "Why come to a button museum at all?", "reply": "To gloat. It takes longer than you'd think." },
-        { "label": "Zip or button?", "reply": "How DARE you. Zip. Always zip. Mostly zip." }
-      ] },
-    { "id": "D3", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Quick word: Pearl Ostrander", "prompt": "Pearl whispers. Lean in.",
-      "options": [
-        { "label": "Is the museum selling the button?", "reply": "The board talked about it. I hid the paperwork behind the toggles. That's all I hid." },
-        { "label": "Who else loves that button?", "reply": "People come. They measure it. They sigh.", "retry_s": 20 },
-        { "label": "Why are you whispering?", "reply": "So I don't wake them." }
+        {"label": "What did you do between 21:08 and 21:16?", "reply": "VERA PLUM: What did you do between 21:08 and 21:16?\nDo? I. Purl. One. I was on my stool."},
+        {"label": "What's in the paper bag?", "reply": "HAROLD FINCH: What's in the paper bag?\nNothing. Magnets. NOTHING."},
+        {"label": "Is the museum selling the button?", "reply": "PEARL OSTRANDER: Is the museum selling the button?\nThe board talked about it. I hid the paperwork behind the toggles. That's all I hid."}
       ] },
     { "id": "D4", "role": "lead", "tool": "suspect_files", "action": "warrant", "single": true, "title": "Warrant request (the judge signs one)", "prompt": "The judge will sign exactly one warrant today. The records go to Intel.",
       "options": [
@@ -177,7 +165,7 @@
         { "label": "What's good here?", "reply": "The door. Sorry. Long night.", "retry_s": 20 },
         { "label": "Is a trolley missing?", "reply": "Not now. But at ten past nine...", "unlocks": "E34" }
       ] },
-    { "id": "D19", "role": "lead", "tool": "suspect_files", "action": "interview", "title": "Quick word: Vera Plum, about the judging", "prompt": "Vera is counting stitches. Out loud. At you.",
+    { "id": "D19", "role": "lead", "tool": "suspect_files", "action": "lie", "title": "Catch the lie: Vera Plum, about the judging", "prompt": "Vera is counting stitches. Out loud. At you.",
       "options": [
         { "label": "Does the cardigan do up yet?", "reply": "It does now. Since last night...", "unlocks": "E35" },
         { "label": "Who is the judge?", "reply": "A man with a ruler. He has never laughed.", "retry_s": 20 },
@@ -287,7 +275,7 @@
     { "id": "C1", "kind": "reconstruct", "from": {"role": "field", "item": "E12"}, "to": {"role": "intel", "dig": "D16"}, "ask": "The way out", "result": "E32" },
     { "id": "C2", "kind": "alibi", "from": {"role": "lead", "item": "E02"}, "to": {"role": "forensic", "dig": "D17"}, "ask": "A second sample to test", "result": "E33" },
     { "id": "C3", "kind": "reconstruct", "from": {"role": "forensic", "item": "E09"}, "to": {"role": "field", "dig": "D18"}, "ask": "One more witness question", "result": "E34" },
-    { "id": "C4", "kind": "motive", "from": {"role": "intel", "item": "E07"}, "to": {"role": "lead", "dig": "D19"}, "ask": "One more question for a suspect", "result": "E35" }
+    { "id": "C4", "kind": "motive", "from": {"role": "intel", "item": "E07"}, "to": {"role": "lead", "dig": "D19"}, "ask": "Somebody told a lie", "result": "E35" }
   ],
   "two_views": [
     { "id": "V1", "event": "Was Harold still at the museum after 20:00?", "a": "E01", "b": "E05", "true": "b", "explains": "E23", "note": "Harold says he left at eight; the till camera shows him buying button souvenirs at 21:12. His interview admits the tea towel." },

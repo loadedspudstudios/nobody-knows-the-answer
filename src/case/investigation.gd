@@ -404,32 +404,6 @@ func request_theory(text: String) -> void:
 	Activity.note(self, peer, "theory")
 
 
-## P26-08: two things on the board that can't both be right, picked by the red string between them. The card says what
-## the string says. Nobody is told whether the Lead is right.
-@rpc("any_peer", "call_local", "reliable")
-func request_clash(sid: String) -> void:
-	if _open():
-		host_clash(_sender(), sid)
-
-
-func host_clash(peer: int, sid: String) -> bool:
-	var board := board_node()
-	if not _may_card(peer) or board == null or not board.strings.has(sid) or board.strings[sid]["t"] != "contradicts":
-		return false
-	var ends: Array = []
-	for k: String in ["a", "b"]:
-		var iid: String = board.strings[sid][k]
-		if not board.items.has(iid):
-			return false
-		ends.append(InvestigationBoard.short_of(board.items[iid]["d"]).merged({"iid": iid}))
-	_card(peer, EvidenceType.CLASH, "%s\n\ncan't be true if\n\n%s" % [_line_of(ends[0]), _line_of(ends[1])], {"piece": "clash", "big": "THESE CLASH", "fact": "", "ends": ends})
-	return true
-
-
-static func _line_of(end: Dictionary) -> String:
-	return "%s %s" % [end["no"], end["big"]] if end["no"] != "" else str(end["big"])
-
-
 ## P26-08: somebody who could have done it, and why the Lead thinks so.
 @rpc("any_peer", "call_local", "reliable")
 func request_chance(suspect: int, reason: int) -> void:
@@ -443,31 +417,6 @@ func host_chance(peer: int, suspect: int, reason: int) -> bool:
 		return false
 	var s: Dictionary = list[suspect]
 	_card(peer, EvidenceType.CHANCE, "%s.\n%s." % [s["name"], CHANCES[reason]], {"piece": "chance", "big": str(s["name"]).to_upper(), "fact": CHANCES[reason]}, {"mug": s.get("mug", {})})
-	return true
-
-
-## P26-07: the TIMELINE as it hangs right now, on one sheet of the Lead's paper.
-@rpc("any_peer", "call_local", "reliable")
-func request_timeline() -> void:
-	if _open():
-		host_timeline(_sender())
-
-
-func host_timeline(peer: int) -> bool:
-	var board := board_node()
-	if not _may_card(peer) or board == null:
-		return false
-	var row := board.timeline_row()
-	if row.size() < 2:
-		_c_toast.rpc_id(peer, "Pin two things with a time on them in the TIMELINE first.")
-		return false
-	if int(paper[Roles.LEAD]) <= 0:
-		_c_toast.rpc_id(peer, PAPER_LINES[0])
-		return false
-	paper[Roles.LEAD] = int(paper[Roles.LEAD]) - 1
-	_c_paper.rpc(paper)
-	var lines := row.map(func(d: Dictionary) -> String: return "%s  %s" % [d["time"], _line_of(d)])
-	_card(peer, EvidenceType.TIMELINE, "\n".join(lines), {"piece": "strip", "big": "%d THINGS, IN ORDER" % row.size(), "fact": "%s to %s" % [row[0]["time"], row.back()["time"]]})
 	return true
 
 
@@ -599,7 +548,7 @@ func request_dig(dig_id: String, index: int) -> void:
 ## P33: a mini game was won, or ended with a result that proves nothing (false if this dig has none of those).
 func host_game_over(dig_id: String, won: bool) -> bool:
 	var g: Dictionary = _digs_by_id[dig_id]
-	if won and g["action"] in ["phone", "travel"]:  # the line is open, or the map has its times: get them all
+	if won and g["action"] in ["phone", "travel", "timeline"]:  # the line is open, the map has its times, the gap has a question for everybody
 		for i: int in (g["options"] as Array).size():
 			_dig(0, g, i)
 		return true

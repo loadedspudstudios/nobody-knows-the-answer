@@ -534,45 +534,12 @@
   ],
   "visitor": {"role": "field", "unlocks": "E32", "at": 0.55},
   "digs": [
-    {
-      "id": "D1",
-      "role": "lead",
-      "tool": "suspect_files",
-      "action": "interview",
-      "title": "Quick word: Rhoda Moss",
-      "prompt": "She's wiping a leaf. It's one of the real ones.",
+    { "id": "D1", "role": "lead", "tool": "suspect_files", "action": "timeline", "title": "Build the timeline", "prompt": "Put the night in order. The gap says what to ask.",
       "options": [
-        {"label": "How long have you worked here?", "reply": "Nineteen years, love. The big fern was a twig."},
-        {"label": "What do you think of the list?", "reply": "I shouldn't think anybody reads it properly. From the top.", "retry_s": 20},
-        {"label": "Which plant's your favourite?", "reply": "The one nobody looks at."}
-      ]
-    },
-    {
-      "id": "D2",
-      "role": "lead",
-      "tool": "suspect_files",
-      "action": "interview",
-      "title": "Quick word: Buck Pane",
-      "prompt": "He's standing on the bottom rung. He's holding on.",
-      "options": [
-        {"label": "When do you do the top windows?", "reply": "Soon. When it's less windy. Inside."},
-        {"label": "What's your view like?", "reply": "Shoes. I know everybody's shoes.", "retry_s": 20},
-        {"label": "Can you hold a page up?", "reply": "I can. I've got no idea what it'd be for. Seventeen down?"}
-      ]
-    },
-    {
-      "id": "D3",
-      "role": "lead",
-      "tool": "suspect_files",
-      "action": "interview",
-      "title": "Quick word: Vince Crisp",
-      "prompt": "Something in his jacket goes 'crunch'.",
-      "options": [
-        {"label": "Come into any money lately?", "reply": "How do you KNOW about that? I haven't told my MUM!"},
-        {"label": "Why's there mustard on your ear?", "reply": "It's a big machine.", "retry_s": 20},
-        {"label": "What's in slot B7?", "reply": "Nothing. She's been broken a year. I say goodnight to her."}
-      ]
-    },
+        {"label": "How long have you worked here?", "reply": "RHODA MOSS: How long have you worked here?\nNineteen years, love. The big fern was a twig."},
+        {"label": "When do you do the top windows?", "reply": "BUCK PANE: When do you do the top windows?\nSoon. When it's less windy. Inside."},
+        {"label": "Come into any money lately?", "reply": "VINCE CRISP: Come into any money lately?\nHow do you KNOW about that? I haven't told my MUM!"}
+      ] },
     {
       "id": "D4",
       "role": "lead",
@@ -702,8 +669,8 @@
       "id": "D17",
       "role": "lead",
       "tool": "suspect_files",
-      "action": "interview",
-      "title": "Quick word: Vince Crisp, about an email",
+      "action": "lie",
+      "title": "Catch the lie: Vince Crisp, about an email",
       "prompt": "You show him the email. He holds it at arm's length.",
       "options": [
         {"label": "Did you want more than $900?", "reply": "For a CROSSWORD? No! That's loads!", "retry_s": 20},

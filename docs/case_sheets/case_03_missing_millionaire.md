@@ -46,27 +46,20 @@ Eccentric shipping millionaire Reginald Vanderhoff vanished from his own 70th bi
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D1] Quick word: Percy Vanderhoff** (interview, Suspect Files)  
-  _Percy's trousers are still damp. He insists it's fashion._  
-  - What do you do for a living? (locks 20s): "I'm an entrepreneur. I have many ventures. Most of them are 'pending'."  
-  - Why is there sand in your punch?: "Sand? In punch? That's a garnish."  
-  - Nice sweater. Pastel?: "Seafoam. Thank you for noticing."  
-- **[D2] Quick word: Cassandra Vanderhoff** (interview, Suspect Files)  
-  _Cassandra keeps checking her phone. It says 'Sis'._  
-  - Who did you call at 21:28?: "My sister! I was in the garden planning Reggie's surprise cruise. Which is ruined now. Thanks, kidnapper."  
-  - Do you inherit everything? (locks 20s): "Half goes to the yacht club. The other half to his cat. I get the cake."  
-  - What's your favorite cake?: "The one nobody has cut yet. Somebody cut the cake, please."  
-- **[D3] Quick word: Mr. Higgins** (interview, Suspect Files)  
-  _Mr. Higgins stands perfectly straight. His bag clinks._  
-  - What's in the bag?: "...Three bottles of the 1982. After thirty-one years, a retirement gift. To myself. From the cellar. I am deeply ashamed."  
-  - Did you see Reginald leave? (locks 20s): "Master Reginald took a note from his coat at 21:10 and smiled. Then he went toward the garden."  
-  - Can you make me a sandwich?: "I am off duty. But yes."  
+- **[D1] Build the timeline** (timeline, Suspect Files)  
+  _Put the night in order. The gap says what to ask._  
+  - What do you do for a living?: "PERCY VANDERHOFF: What do you do for a living?
+I'm an entrepreneur. I have many ventures. Most of them are 'pending'."  
+  - Who did you call at 21:28?: "CASSANDRA VANDERHOFF: Who did you call at 21:28?
+My sister! I was in the garden planning Reggie's surprise cruise. Which is ruined now. Thanks, kidnapper."  
+  - What's in the bag?: "MR. HIGGINS: What's in the bag?
+...Three bottles of the 1982. After thirty-one years, a retirement gift. To myself. From the cellar. I am deeply ashamed."  
 - **[D4] Warrant request (the judge signs one)** (warrant, Suspect Files)  
   _The judge will sign exactly one warrant today. The records go to Intel._  
   - The cellar inventory: "Granted. Three bottles missing. Intel already suspects the butler. Not this case."  
   - The catering company's van log: "Granted. The van never moved. 'It was full of shrimp.'"  
   - Gull Island Marina Cafe Wi-Fi log ✔ → E17 after 30s: "Warrant granted. The Wi-Fi log reaches Intel in about 30 seconds."  
-- **[D19] Quick word: Percy Vanderhoff, about his shoes** (interview, Suspect Files) · opens when Forensics Specialist pins E10  
+- **[D19] Catch the lie: Percy Vanderhoff, about his shoes** (lie, Suspect Files) · opens when Forensics Specialist pins E10  
   _Percy has put his feet behind a plant._  
   - When did you last wear these? ✔ → E37: "Tonight. For dancing. Only dancing..."  
   - Can I try them on? (locks 20s): "They're a forty-three. And damp."  
@@ -424,7 +417,7 @@ Percy owed $1.8M to Lucky Seven Lending. He left a note luring Reginald to the b
 - Intelligence Analyst pins E04 (Boathouse sensors and yacht GPS) → Field Investigator gets D16 (Last seen trail: Reginald) → E34 · reconstruct, waiting card: "The trail of sightings"
 - Field Investigator pins E14 (Witness: Tyler, valet) → Intelligence Analyst gets D17 (Find the fake: 23:35 at the side door) → E35 · alibi, waiting card: "Two records to compare"
 - Lead Investigator pins E01 (Statement: Percy Vanderhoff) → Forensics Specialist gets D18 (Lab test: the party punch bowl) → E36 · statement, waiting card: "A second sample to test"
-- Forensics Specialist pins E10 (Coat check: Percy's boat shoes) → Lead Investigator gets D19 (Quick word: Percy Vanderhoff, about his shoes) → E37 · identify, waiting card: "One more question for a suspect"
+- Forensics Specialist pins E10 (Coat check: Percy's boat shoes) → Lead Investigator gets D19 (Catch the lie: Percy Vanderhoff, about his shoes) → E37 · identify, waiting card: "Somebody told a lie"
 
 **Every replay is dealt again** (P20-03): locker code, Archive box, CCTV decoys, suspect order and minigame options, plus:
 

@@ -30,7 +30,7 @@ var _inbox_btn: Button  # P14-02/03: leads + request slips
 var _last_item: Dictionary = {}  # the last evidence item viewed (a slip answer prints it)
 var _compose: Dictionary = {}  # P14-03 slip being written: {to, kind, subject, board}
 const ACTION_VERB: Dictionary = {
-	"interview": "Ask", "reinterview": "Ask", "warrant": "Request", "hotspot": "Inspect", "labtest": "Run", "phone": "Dial", "travel": "Check",
+	"reinterview": "Ask", "warrant": "Request", "hotspot": "Inspect", "labtest": "Run", "phone": "Dial", "travel": "Check",
 	"trail": "Follow", "getaway": "Check", "leak": "Compare", "death_window": "Time",
 }
 
@@ -38,7 +38,7 @@ const ACTION_VERB: Dictionary = {
 const JOB_ICON: Dictionary = {"exam": "print", "compare": "lab", "finance": "record", "cctv": "photo", "search": "log",
 	"witness": "statement", "scene": "photo", "identify": "mugshot"}
 const DIG_ICON: Dictionary = {  # the picture on a task card without a model
-	"interview": "statement", "reinterview": "statement", "warrant": "record", "lift": "print", "hotspot": "photo",
+	"timeline": "log", "lie": "statement", "reinterview": "statement", "warrant": "record", "lift": "print", "hotspot": "photo",
 	"labtest": "lab", "crossref": "mugshot", "faces": "mugshot", "phone": "log", "travel": "map",
 	"trail": "map", "getaway": "log", "leak": "email", "death_window": "lab",
 }
@@ -523,11 +523,10 @@ func _process(_delta: float) -> void:
 
 # --- Lead: theory cards + accusation ----------------------------------------------------
 
-const CARDS: Array[Array] = [["theory", "Theory", "write it yourself", "text"], ["clash", "Contradiction", "these can't both be true", "match"],
-	["chance", "Opportunity", "who could have done it?", "mugshot"], ["timeline", "Print the timeline", "1 sheet", "log"]]
+const CARDS: Array[Array] = [["theory", "Theory", "write it yourself", "text"], ["chance", "Opportunity", "who could have done it?", "mugshot"]]
 
 
-## P26-08: three kinds of card, and the timeline sheet (P26-07).
+## P26-08: the kinds of card. Contradictions and the timeline are mini games since P33-16.
 func _card_list() -> void:
 	for c: Array in CARDS:
 		var b := RetroScreen.card(_list, "", c[3], c[1], c[2])
@@ -541,16 +540,9 @@ func _view_theory() -> void:
 	for b: Node in _list.get_children():
 		if b is Button:
 			(b as Button).button_pressed = b.get_meta("id", "") == _card
-	var board := get_tree().get_first_node_in_group("board") as InvestigationBoard
 	match _card:
-		"clash":
-			_view_clash(board)
-			return
 		"chance":
 			_view_chance()
-			return
-		"timeline":
-			_view_timeline(board)
 			return
 	UiKit.label("Theory card", 28, UiKit.INK, _viewer)
 	var edit := TextEdit.new()
@@ -563,28 +555,6 @@ func _view_theory() -> void:
 		if edit.text.strip_edges() != "":
 			_inv().request_theory.rpc_id(1, edit.text.left(Investigation.MAX_THEORY_CHARS))
 			edit.text = "", _viewer)
-
-
-## P26-08: the red strings on the board, newest first. The card repeats what the string says; it doesn't say who's right.
-func _view_clash(board: InvestigationBoard) -> void:
-	UiKit.label("Which two can't both be true?", 28, UiKit.INK, _viewer)
-	var list := board.clashes() if board else []
-	if list.is_empty():
-		UiKit.label("Run a red string between two things on the board first.", 25, UiKit.INK, _viewer)
-	for c: Dictionary in list:
-		var b := Button.new()
-		b.theme_type_variation = &"CardButton"
-		b.custom_minimum_size = Vector2(762, 104)
-		b.tooltip_text = "Print it (free)"
-		_viewer.add_child(b)
-		var pic := ClashRow.new()
-		pic.ends = [c["a"], c["b"]]
-		pic.size = b.custom_minimum_size
-		pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		b.add_child(pic)
-		b.pressed.connect(func() -> void: _print_card(func() -> void: _inv().request_clash.rpc_id(1, str(c["sid"]))))
-	if not list.is_empty():
-		UiKit.label("Pick one to print it (free). Pinned, it hangs on its string.", 21, UiKit.INK, _viewer)
 
 
 func _view_chance() -> void:
@@ -630,34 +600,9 @@ func _mug_of(who: String) -> Dictionary:
 	return BoardPiece.random_face(who)
 
 
-func _view_timeline(board: InvestigationBoard) -> void:
-	UiKit.label("The night so far", 28, UiKit.INK, _viewer)
-	var row := board.timeline_row() if board else []
-	if row.size() < 2:
-		UiKit.label("Pin two things with a time on them in the TIMELINE first.", 25, UiKit.INK, _viewer)
-		return
-	var out := RetroScreen.terminal(_viewer)
-	for d: Dictionary in row.slice(-9):
-		RetroScreen.print_line(out, "%s  %s" % [d["time"], Investigation._line_of(d)], 27)
-	var b := _btn("Print it (1 sheet)", func() -> void: _print_card(func() -> void: _inv().request_timeline.rpc_id(1)), _viewer, true)
-	b.custom_minimum_size = Vector2(246, 50)
-	b.disabled = int(_inv().paper.get(role, 0)) <= 0
-
-
 func _print_card(send: Callable) -> void:
 	send.call()
 	Sfx.play_ui(get_tree(), "click")
-
-
-## Two things and the red cross between them.
-class ClashRow:
-	extends BoardPiece
-
-	func _draw() -> void:
-		for i: int in 2:
-			var r := Rect2(12 + i * (size.x / 2 + 26), 12, size.x / 2 - 50, size.y - 24)
-			clash_end(r, ends[i], 34)
-		clash_cross(size / 2, 24)
 
 
 # --- Field: is it true? (P26-04) --------------------------------------------------------

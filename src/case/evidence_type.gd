@@ -20,17 +20,16 @@ const PROFILE: String = "profile"
 const THEORY: String = "theory"
 const RECORD: String = "record"
 const IDENT: String = "ident"  # P26-06: who or what fits a description
-const CLASH: String = "clash"  # P26-08: the Lead's cards
 const CHANCE: String = "chance"
 
 const NAMES: Dictionary = {
 	PHOTO: "PHOTO", STILL: "CCTV STILL", SAMPLE: "PHYSICAL ITEM", PRINT: "FINGERPRINT", LAB: "LAB REPORT", STATEMENT: "STATEMENT",
 	TRANSCRIPT: "TRANSCRIPT", BANK: "FINANCIAL RECORD", PHONE: "PHONE RECORD", LOG: "ACCESS LOG", MESSAGE: "MESSAGE", MAP: "MAP",
 	TIMELINE: "TIMELINE", PROFILE: "SUSPECT", THEORY: "THEORY", RECORD: "RECORD",
-	IDENT: "ID REPORT", CLASH: "CONTRADICTION", CHANCE: "OPPORTUNITY",
+	IDENT: "ID REPORT", CHANCE: "OPPORTUNITY",
 }
 ## Pieces that look different on the board from what the case file's `pin.piece` says.
-const PIECE: Dictionary = {STILL: "still", LAB: "lab", BANK: "bank", PHONE: "phone", TIMELINE: "strip", IDENT: "ident", CLASH: "clash", CHANCE: "chance"}
+const PIECE: Dictionary = {STILL: "still", LAB: "lab", BANK: "bank", PHONE: "phone", TIMELINE: "strip", IDENT: "ident", CHANCE: "chance"}
 
 ## What has been done to it so far (P24-01). Frozen when it is packed.
 const INCONCLUSIVE: String = "INCONCLUSIVE"

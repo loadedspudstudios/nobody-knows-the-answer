@@ -43,7 +43,7 @@ def build(t, number, title, category, condition="", difficulty=1, unlock=0):
 
 # P24: what a teammate's pin opens, per department: (tool, action, wait for a wrong answer, kind, pin piece, waiting card)
 CHAIN_TASKS = {
-    "lead": ("suspect_files", "interview", 20, "statement", "quote", "One more question for a suspect"),
+    "lead": ("suspect_files", "lie", 20, "statement", "quote", "Somebody told a lie"),
     "forensic": ("lab_request", "labtest", 30, "record", "bag", "A second sample to test"),
     "intel": ("access_logs", "crossref", 15, "match", "slip", "Two records to compare"),
     "field": ("witness_statements", "reinterview", 20, "statement", "quote", "One more witness question"),

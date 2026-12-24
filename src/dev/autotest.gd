@@ -1433,8 +1433,6 @@ func _loop_shots(prefix: String) -> void:
 	inv._roles[1] = Roles.ALL.duplicate()
 	inv.digs = (d._current["digs"] as Array).filter(func(g: Dictionary) -> bool: return not g.has("requires")).map(func(g: Dictionary) -> Dictionary: return inv._sanitize_dig(g))
 	station.call("open", Roles.LEAD)
-	inv.request_dig("D3", 0)
-	inv.request_dig("D1", 0)
 	await _wait(0.3)
 	station.call("_show_tool", "suspect_files", "D1")
 	await _wait(0.3)

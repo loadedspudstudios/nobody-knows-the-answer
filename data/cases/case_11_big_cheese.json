@@ -531,45 +531,12 @@
   ],
   "visitor": {"role": "field", "unlocks": "E32", "at": 0.4},
   "digs": [
-    {
-      "id": "D1",
-      "role": "lead",
-      "tool": "suspect_files",
-      "action": "interview",
-      "title": "Quick word: Colin Crumb",
-      "prompt": "Colin is holding a photo of Gerald as a curd.",
+    { "id": "D1", "role": "lead", "tool": "suspect_files", "action": "timeline", "title": "Build the timeline", "prompt": "Put the night in order. The gap says what to ask.",
       "options": [
-        {"label": "Did you go straight to bed?", "reply": "Yes. Well. I went to a slope. A bed is a kind of slope."},
-        {"label": "Who inherits Gerald?", "reply": "He's a cheese. I'd have shared him out equally.", "retry_s": 20},
-        {"label": "Is $6,000 a lot for a cheese?", "reply": "It's not enough. It could never be enough."}
-      ]
-    },
-    {
-      "id": "D2",
-      "role": "lead",
-      "tool": "suspect_files",
-      "action": "interview",
-      "title": "Quick word: Fern Tully",
-      "prompt": "Fern is doing stretches. For somebody with no knee, she's doing a lot.",
-      "options": [
-        {"label": "How heavy is a cheese like that?", "reply": "Heavy? Oh, very. I'd imagine. I never really noticed."},
-        {"label": "Can I see the medals?", "reply": "You can hear them. Listen. Lovely.", "retry_s": 20},
-        {"label": "What's wrong with the knee?", "reply": "It's got a bandage on it. That's how you can tell."}
-      ]
-    },
-    {
-      "id": "D3",
-      "role": "lead",
-      "tool": "suspect_files",
-      "action": "interview",
-      "title": "Quick word: Reverend Basil Pike",
-      "prompt": "He brushes crumbs off his notes. There are a lot of crumbs.",
-      "options": [
-        {"label": "What did you hear at ten?", "reply": "A squeak. Going away. I checked my shoes."},
-        {"label": "Do you like cheese?", "reply": "I like all of God's biscuits.", "retry_s": 20},
-        {"label": "How is the roof?", "reply": "It's more of an idea than a roof."}
-      ]
-    },
+        {"label": "Did you go straight to bed?", "reply": "COLIN CRUMB: Did you go straight to bed?\nYes. Well. I went to a slope. A bed is a kind of slope."},
+        {"label": "How heavy is a cheese like that?", "reply": "FERN TULLY: How heavy is a cheese like that?\nHeavy? Oh, very. I'd imagine. I never really noticed."},
+        {"label": "What did you hear at ten?", "reply": "REVEREND BASIL PIKE: What did you hear at ten?\nA squeak. Going away. I checked my shoes."}
+      ] },
     {
       "id": "D4",
       "role": "lead",
@@ -702,8 +669,8 @@
       "id": "D17",
       "role": "lead",
       "tool": "suspect_files",
-      "action": "interview",
-      "title": "Quick word: Fern Tully, about the scales",
+      "action": "lie",
+      "title": "Catch the lie: Fern Tully, about the scales",
       "prompt": "Fern has stopped stretching.",
       "options": [
         {"label": "Are you looking forward to the weigh-in?", "reply": "Why would I look forward to that? What have you heard?", "unlocks": "E34"},
@@ -1094,7 +1061,7 @@
       "kind": "motive",
       "from": {"role": "intel", "item": "E06"},
       "to": {"role": "lead", "dig": "D17"},
-      "ask": "One more question for a suspect",
+      "ask": "Somebody told a lie",
       "result": "E34"
     },
     {

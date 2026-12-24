@@ -122,34 +122,10 @@ func host_run() -> Dictionary:
 	# P26-07, P26-08
 	inv._roles[1] = [Roles.LEAD]
 	var queue := inv._queue.duplicate()
-	var paper := inv.paper.duplicate()
-	var stamped: Array = inv._case["evidence"].filter(func(e: Dictionary) -> bool: return inv._sheet_data(e, false).get("stamp", "") != "" and not e.get("hidden", false))
-	var pins: Array = []
-	for i: int in 2:
-		pins.append(board._add_item(1, inv._sheet_data(stamped[i], false), Vector2(InvestigationBoard.TIMELINE_X + 0.5 + i * 0.5, 0.2 + i * 0.4)))
-	inv.paper[Roles.LEAD] = 1
-	var n := inv._queue.size()
-	var sheet: Dictionary = {}
-	if inv.host_timeline(1):
-		sheet = inv._queue.back()
-	out["p26_timeline_prints_for_one_sheet"] = inv._queue.size() == n + 1 and int(inv.paper[Roles.LEAD]) == 0 and str(sheet.get("text", "")).split("\n").size() >= 2 and not inv.host_timeline(1)
-	board.host_string(1, pins[0], pins[1], "supports")
-	var blue := board.clashes().size()
-	for k: String in board.strings.keys():
-		if [board.strings[k]["a"], board.strings[k]["b"]].all(func(x: String) -> bool: return x in pins):
-			board.strings[k]["t"] = "contradicts"
-			out["p26_red_string_makes_a_card"] = board.clashes().size() == blue + 1 and inv.host_clash(1, k) and (inv._queue.back()["pin"]["ends"] as Array).size() == 2 \
-				and not ["kind", "note", "contradiction"].any(func(x: String) -> bool: return (inv._queue.back()["pin"] as Dictionary).has(x))
-			board.strings[k]["t"] = "supports"
-			out["p26_blue_string_makes_none"] = not inv.host_clash(1, k)
 	out["p26_opportunity_card"] = inv.host_chance(1, 1, 2) and str(inv._queue.back()["text"]).contains(Investigation.CHANCES[2]) and not inv.host_chance(1, 3, 0) and not inv.host_chance(1, 0, 3)
 	inv._roles[1] = [Roles.INTEL]
-	out["p26_cards_are_the_leads"] = not inv.host_chance(1, 0, 0) and not inv.host_timeline(1)
-	for iid: String in pins:
-		board._remove_item(iid)
+	out["p26_cards_are_the_leads"] = not inv.host_chance(1, 0, 0)
 	inv._queue = queue
-	inv.paper = paper
-	inv._c_paper.rpc(paper)
 	inv._roles[1] = held
 	work.host_sync_to(1)
 	return out
@@ -224,7 +200,7 @@ func shots(prefix: String, snap: Callable) -> void:
 	var b := board._add_item(1, inv._sheet_data(inv._by_id[pair[1]], false), Vector2(-1.0, 0.3))
 	board.host_string(1, a, b, "contradicts")
 	await _page(station, Roles.LEAD, "theory")
-	for c: String in ["theory", "clash", "chance", "timeline"]:
+	for c: String in ["theory", "chance"]:
 		station.set("_card", c)
 		station.set("_chance", [2, 1])
 		station.call("_refresh_viewer")
@@ -232,11 +208,7 @@ func shots(prefix: String, snap: Callable) -> void:
 		await snap.call("%s_card_%s.png" % [prefix, c])
 	station.call("close")
 	inv._queue.clear()
-	for sid: String in board.strings:
-		if board.strings[sid]["t"] == "contradicts":
-			inv.host_clash(1, sid)
 	inv.host_chance(1, 2, 1)
-	inv.host_timeline(1)
 	var cards: Array = inv._queue.duplicate(true)
 	inv._queue.clear()
 	for kind: String in ["witness", "scene", "identify"]:
@@ -246,7 +218,7 @@ func shots(prefix: String, snap: Callable) -> void:
 	for i: int in cards.size():
 		var data: Dictionary = cards[i]
 		var at := Vector2(-1.8, -0.1) if i == 0 else Vector2(-3.6 + i * 0.75, -0.75)
-		board._add_item(1, data, board._between(data, at) if data["type"] == EvidenceType.CLASH else at)
+		board._add_item(1, data, at)
 		var img := (await SheetRenderer.render(_scene(), data) as Texture2D).get_image()
 		if img.is_compressed():
 			img.decompress()

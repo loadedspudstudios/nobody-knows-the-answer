@@ -18,7 +18,7 @@ static func inset(t: String) -> Vector4:
 	match t:
 		EvidenceType.BANK, EvidenceType.PHONE, EvidenceType.LOG:
 			return Vector4(48, 24, 48, 24)
-		EvidenceType.LAB, EvidenceType.TIMELINE, EvidenceType.SAMPLE, EvidenceType.IDENT, EvidenceType.CLASH, EvidenceType.CHANCE:
+		EvidenceType.LAB, EvidenceType.TIMELINE, EvidenceType.SAMPLE, EvidenceType.IDENT, EvidenceType.CHANCE:
 			return Vector4(28, BAND + 16, 28, 24)
 		EvidenceType.PRINT:
 			return Vector4(46, 40, 28, 24)
@@ -45,8 +45,6 @@ func _draw() -> void:
 			_band(lab_color(str(d.get("title", ""))), "LAB REPORT")
 		EvidenceType.IDENT:
 			_band(EvidenceType.color(Roles.FIELD), "ID REPORT", false)
-		EvidenceType.CLASH:
-			_band(Look.RED, "CAN'T BOTH BE TRUE", false)
 		EvidenceType.CHANCE:
 			_band(Look.ORANGE, "WHO COULD HAVE DONE IT", false)
 		EvidenceType.SAMPLE:
