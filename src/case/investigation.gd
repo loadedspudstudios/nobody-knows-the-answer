@@ -141,6 +141,24 @@ func host_begin(case_data: Dictionary, roles: Dictionary, on_submit: Callable) -
 	var board := board_node()
 	if board:
 		board.host_begin(case_data)
+		_hang_handed(board)
+
+
+## P33-19: a small team finds a few of the clues it was handed on the board already, so there are fewer slots to fill.
+## Which ones is up to the seed, never to what they are worth.
+func _hang_handed(board: InvestigationBoard) -> void:
+	var left := InvestigationBoard.seats - maxi(1, _roles.size() - 1)  # 2 players: all but one of each, 3 players: all but two
+	if int(_case.get("team", 0)) == 0 or left <= 0:
+		return
+	var r := CaseVariation.Roll.new(int(_case["variant"]["seed"]) + 31)
+	for slot: String in InvestigationBoard.SLOTS:
+		var mine := (_case["evidence"] as Array).filter(func(e: Dictionary) -> bool: return e.get("handed", false) and e.get("slot", "") == slot)
+		for i: int in r.order(mine.size()).slice(0, left):
+			var e: Dictionary = mine[i]
+			_printed[e["id"]] = true
+			var d := _sheet_data(e, false)
+			d["no"] = int(_numbers.get_or_add(e["id"], _numbers.size() + 1))
+			board.host_hang(d, InvestigationBoard.slot_rect(slot).get_center())
 
 
 func _starts_open(g: Dictionary) -> bool:
@@ -208,6 +226,8 @@ func _sanitize(e: Dictionary) -> Dictionary:
 	var out := {"id": e["id"], "role": e["role"], "tool": e["tool"], "kind": e["kind"], "title": e["title"], "body": e["body"], "type": EvidenceType.of(e)}
 	if e.has("timestamp"):
 		out["timestamp"] = e["timestamp"]
+	if e.has("slot"):
+		out["slot"] = e["slot"]  # P33-19: WHO, HOW or WHY, in big letters on it
 	if e.get("handed", false):
 		out["handed"] = true  # P33-18
 	if e.has("model"):
@@ -1047,7 +1067,7 @@ func _sheet_data(e: Dictionary, lab_result: bool) -> Dictionary:
 		pin["fact"] = "it's %s" % who
 	return {
 		"title": e["title"], "text": _cut(e["body"]) if _director().condition() == "landscape" else e["body"], "kind": e["kind"], "stamp": e.get("timestamp", ""),
-		"eid": e["id"], "role": Roles.NAMES[e["role"]] if not lab_result else "Lab result",
+		"eid": e["id"], "slot": e.get("slot", ""), "role": Roles.NAMES[e["role"]] if not lab_result else "Lab result",
 		"model": e.get("model", ""), "pin": pin,  # P29-13: what it looks like on the board
 		"type": EvidenceType.of(e), "label": _label(e, who),
 	}

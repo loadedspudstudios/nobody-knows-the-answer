@@ -424,6 +424,8 @@ _Built in Phase 27 (P27-01)._ The corkboard has six labelled sections. Sections 
 
 _Re-planned and built in Phase 27 (P27-02, P27-03), without marks or stamps: Josh took those off the board on 2026-12-22 (P29-13)._
 
+**Every clue says WHO, HOW or WHY** (P33-19) and hangs under that word only: one place each in drawers A and B, two in C and D, three in E and F. The board never says a clue is right.
+
 **One place on the board says it all.** Next to WHO, HOW and WHY there is a fourth patch: **NOT TRUE**. Drag a statement there and the team is saying "we don't believe this". It goes grey, so everybody in the room sees it. Three things fit (Rule of Three); a fourth hangs just above the patch until one comes out. Taking something out again takes the call back.
 
 Pointing at a thing shows one short line about how good it is. Nobody picks it; it follows from what the team did:

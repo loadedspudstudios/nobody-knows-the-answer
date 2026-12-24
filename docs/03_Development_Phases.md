@@ -896,6 +896,15 @@ _P33-18:_ `CaseDealer` (src/case/case_dealer.gd, twin tools/case_dealer.py) take
 - Each player sees their own set as a checklist at the edge of the screen. The manual only has pages for what was dealt.
 - Tests and pictures get every task (`deal_all`), unless started with `--deal`; the second case of the full test is always dealt. `tools/check_variants.py` compares both dealers.
 
+_P33-19:_ every clue says which question it speaks to: `slot` in the case file, `who`, `how` or `why`.
+
+- **On paper:** the word is a dark tag on the corner of everything that hangs on the board, and it comes first in the lists on the computers.
+- **On the board:** `slots` in `data/case_tiers.json` makes 1, 2 or 3 places under each word. A clue snaps into a free place under its own word. Under another word it hangs just above and the board says why in one line. With three places each, NOT TRUE needs the room of the MOTIVE corner, so MOTIVE goes in drawers E and F.
+- **Small teams** start with some of the clues that came with the case already hung, on white tacks: with 2 players one place under each word stays open, with 3 players two (`Investigation._hang_handed`).
+- False clues have labels like all others, and a full board proves nothing. The board never says a place is right.
+- Drawer F prints 3 sheets each instead of 2: nine places and NOT TRUE can't be filled with eight sheets.
+- Pictures: `-- --host --screenshot=/tmp/x --p33_board --deal`.
+
 | ID | Task | Owner | Size |
 |---|---|---|---|
 | P33-08 ✅ | Forensics, upgraded: Match the pattern (F2), UV lamp search (F3), Mix the chemicals (F4) | C | L |
@@ -914,7 +923,7 @@ _P33-18:_ `CaseDealer` (src/case/case_dealer.gd, twin tools/case_dealer.py) take
 | ID | Task | Owner | Size |
 |---|---|---|---|
 | P33-18 ✅ | Dealer: task counts and levels per drawer in `data/case_tiers.json`, a random set per player from the case seed, clues the team must have always dealt, the rest handed over at the start | C | L |
-| P33-19 | WHO, HOW and WHY labels on every object on the board, with matching slots: 1 each in A and B, 2 in C and D, 3 in E and F. False clues are labelled too; the board never says a slot is right | C | M |
+| P33-19 ✅ | WHO, HOW and WHY labels on every object on the board, with matching slots: 1 each in A and B, 2 in C and D, 3 in E and F. False clues are labelled too; the board never says a slot is right | C | M |
 | P33-20 | Convert all 18 cases to the new format; validator: every deal can be solved at 2, 3 and 4 players, and fills every slot | C | L |
 | P33-21 | Refit `tools/case_odds.py` and `tools/busy_report.py` to the new tasks; full smoke test with 4 clients | C | M |
 | P33-22 | Playtest one case from every drawer, then tune the counts and levels | J | M |

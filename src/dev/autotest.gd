@@ -392,7 +392,7 @@ func _run_host_loop() -> void:
 	var k1 := _pin_test(inv, 1, "E03", "", Vector2(-3.0, 0.2))
 	var k2 := _pin_test(inv, 1, "E04", "23:10", Vector2(0.0, 0.2))
 	board.host_string(1, k1, k2, "contradicts")
-	board.host_move(1, k1, InvestigationBoard.DOUBT.get_center(), true)  # P27-03: and it is a lie
+	board.host_move(1, k1, InvestigationBoard.doubt_rect().get_center(), true)  # P27-03: and it is a lie
 	# The host is the Lead this time (claims persist). Try a cancelled hold, then the right answer.
 	await _wait(0.3)
 	_host_checks["lead_got_shuffled_options"] = (inv.accusation_options.get("who", []) as Array).size() == 3
@@ -1045,6 +1045,8 @@ func _screenshot(prefix: String, args: Dictionary) -> void:
 		await _p20.shots(prefix, _snap)
 	if args.has("p21_shots"):
 		await _p21.shots(prefix, _snap)
+	if args.has("p33_board"):
+		await _p33.board_shots(prefix, _snap)
 	if args.has("p33_desks"):
 		await _p33.desks(prefix, _snap)
 	if args.has("p33_shots"):

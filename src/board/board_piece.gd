@@ -27,6 +27,7 @@ var prop: Texture2D = null
 var mug: Dictionary = {}
 var no: String = ""  # P24-01: "#14", on a tag in the colour of the department it came from
 var from: Array = []
+var slot: String = ""  # P33-19: "who", "how" or "why"
 var time: String = ""  # stills: burned into the picture
 var title: String = ""
 var ring: bool = false  # P26-05: somebody put a red ring round the thing that matters
@@ -67,6 +68,7 @@ static func build(d: Dictionary) -> BoardPiece:
 	b.mug = d.get("mug", {})
 	b.no = EvidenceType.number(d)
 	b.from = (d.get("label", {}) as Dictionary).get("from", [])
+	b.slot = str(d.get("slot", ""))
 	b.time = str(d.get("stamp", ""))
 	b.title = str(d.get("title", ""))
 	var pin: Dictionary = d.get("pin", {})
@@ -82,6 +84,7 @@ static func build(d: Dictionary) -> BoardPiece:
 		tag.piece = "tag"
 		tag.no = b.no
 		tag.from = b.from
+		tag.slot = b.slot
 		b.add_child(tag)
 	return b
 
@@ -193,6 +196,8 @@ func _draw() -> void:
 			_quote()
 	if no != "":
 		_number()
+	if slot != "":
+		_slot_label()
 
 
 ## P24-01: the evidence number, on a tag hanging over the top left corner.
@@ -207,6 +212,15 @@ func _number() -> void:
 		draw_rect(Rect2(half.position, Vector2(14, half.size.y)), EvidenceType.color(from[1]))
 	_outline(_rect(r, 12), 4.0)
 	_words(no, Fonts.bold(), r.grow(-3), 50, INK, 1)
+
+
+## P33-19: the question it helps with, on a dark label over the top right corner.
+func _slot_label() -> void:
+	var r := Rect2(262, 2, 138, 66)
+	draw_colored_polygon(_rect(Rect2(r.position + Vector2(4, 6), r.size), 12), Color(0.12, 0.07, 0.03, 0.30))
+	draw_colored_polygon(_rect(r, 12), Look.NIGHT)
+	_outline(_rect(r, 12), 4.0)
+	_words(slot.to_upper(), Fonts.bold(), r.grow(-3), 56, CARD, 1)
 
 
 ## A cut-out shape: soft shadow, a lit face, dark outline.

@@ -302,7 +302,9 @@ func _view_job() -> void:
 func _card_note(e: Dictionary) -> String:
 	var note := (str(e["state"]).left(1) + str(e["state"]).substr(1).to_lower()) if e.has("state") else str(e["kind"]).capitalize()
 	if e.get("handed", false):
-		note += "  ·  came with the case"
+		note = "Came with the case"
+	if e.has("slot"):
+		note = "%s  ·  %s" % [str(e["slot"]).to_upper(), note]
 	if e.has("timestamp"):
 		note += "  ·  %s" % e["timestamp"]
 	var board := get_tree().get_first_node_in_group("board") as InvestigationBoard
