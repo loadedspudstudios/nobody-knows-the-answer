@@ -220,7 +220,7 @@ func _show_tool(tool: String, keep_dig: String = "") -> void:
 			_item = items[0]
 	# P3B: minigames for this tool sit under the evidence, marked with a diamond.
 	for g: Dictionary in _inv().digs:
-		if g["tool"] != tool:
+		if g["tool"] != tool or MiniGames.thing_of(g) != "":  # P33-23: some things have a screen of their own
 			continue
 		var st: Dictionary = _inv().dig_state.get(g["id"], {})
 		var fresh: bool = not st.get("done", false)
@@ -237,7 +237,7 @@ func _show_tool(tool: String, keep_dig: String = "") -> void:
 			_dig = g
 	# P25: the longer lab and records jobs.
 	for j: Dictionary in Casework.of(self).jobs:
-		if j["tool"] != tool:
+		if j["tool"] != tool or MiniGames.thing_of(j) != "":
 			continue
 		var id := str(j["id"])
 		var b := RetroScreen.card(_list, str(j["model"]) if j["kind"] == "exam" else "", JOB_ICON[j["kind"]], str(j["title"]), _job_note(j)[0], _job_note(j)[1])
@@ -851,7 +851,9 @@ func _view_inbox() -> void:
 		t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		t.custom_minimum_size = Vector2(500, 0)
 		var lid: String = ld["id"]
-		if str(ld["tool"]) != "":
+		if (_inv().digs + Casework.of(self).jobs).any(func(x: Dictionary) -> bool: return x["id"] == ld["dig"] and MiniGames.thing_of(x) != ""):
+			pass  # P33-23: it isn't on this computer, and the lead says where it is
+		elif str(ld["tool"]) != "":
 			_btn("Go", _go_lead.bind(ld), row).custom_minimum_size = Vector2(60, 34)
 		elif str(ld["kind"]) == "ask":  # P24-05: a question for a teammate, already written
 			_btn("Ask", func() -> void: l.request_lead_slip.rpc_id(1, lid), row).custom_minimum_size = Vector2(60, 34)

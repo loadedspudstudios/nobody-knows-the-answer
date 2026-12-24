@@ -2,7 +2,8 @@ class_name Highlight
 extends Node
 ## P29-06: the small but noticeable item highlight. One lives on the local player.
 ##  - The thing you would use with [E] gets a thin pale-blue line with a faint glow.
-##  - Printed evidence lying around nearby gets a fainter line, so a dropped sheet is never lost on the carpet.
+##  - Printed evidence lying around nearby gets a fainter line, so a dropped sheet is never lost on the carpet. So does
+##    a thing on a desk with something for you to do (P33-23).
 ## Purely local and visual: it only follows prompts and positions this client already has.
 
 const SHADER: Shader = preload("res://assets/shaders/highlight.gdshader")
@@ -57,6 +58,9 @@ func _process(delta: float) -> void:
 			var s := n as Sheet
 			if s and s.holder_id == 0 and s.visible and s.global_position.distance_to(me.global_position) < GLINT_RANGE:
 				near.append(s)
+		for n: Node in get_tree().get_nodes_in_group("gadgets"):  # P33-23: something on a desk that waits for you
+			if (n as Node3D).global_position.distance_to(me.global_position) < GLINT_RANGE and (n as Gadget).waiting():
+				near.append(n)
 	for n: Variant in _glints:
 		if is_instance_valid(n) and not (n in near) and n != _focus:
 			_clear(n as Node)

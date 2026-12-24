@@ -54,6 +54,8 @@ A clue only hangs under its own word. In drawers E and F the nine slots push NOT
 
 ## The mini games
 
+The oscilloscope (I4), the TV (D2) and the face board (D6) are things on the desks: highlight one and press [E], and its own screen opens (P33-23). They are not on the computer.
+
 "From" says what it starts from: **in the game**, **rework** (a simple version exists) or **new**. All of them need a manual page and three levels.
 
 ### Forensics Specialist
@@ -83,7 +85,7 @@ A clue only hangs under its own word. In drawers E and F the nine slots push NOT
 | # | Mini game | From | The player sees | The manual says | Easy | Tricky | Brutal |
 |---|---|---|---|---|---|---|---|
 | D1 | Phone a witness | In the game | What the witness says and how they sound | How to handle that type of person. "If they mention their cat, be friendly. Never ask about the time first." | Chatty witness, 1 question that matters | 3 questions, the wrong tone makes them less sure | Changes mood in the middle, hangs up after 2 bad questions |
-| D2 | Search the scene | In the game | VHS tapes for the VCR of an old TV: a second of white noise, then the scene as it is now (house, office, backyard) | How the space looked before. Find what changed | 1 tidy spot, 3 things to check | 3 spots, normal clutter | 3 messy spots by torchlight, 1 harmless change |
+| D2 | Search the scene | In the game | VHS tapes for the VCR of an old TV. Grab one and push it in: a second of white noise, then the scene as it is now (house, office, backyard) | How the space looked before. Find what changed | 1 tidy spot, 3 things to check | 3 spots, normal clutter | 3 messy spots by torchlight, 1 harmless change |
 | D3 | What fits the description? | In the game, now objects only | Photos of objects from the case: vehicles, tools, bags, weapons. Never people (that is D6) | The witness's own silly words. "It was a sort of angry van. If it had a roof rack, the dent was on the other side." | 2 objects, nothing alike | 3 objects that each fit most of it | 6 near twins, and one thing the witness said is wrong |
 | D4 | Could they get there? | Rework of the travel check | A map on the PC with streets and no times. Draw the route | How long each street takes and what was closed. "Mill Lane is 4 minutes. If it rained, double it for bikes." | 1 road, walking only | 3 routes: foot, bike, car | Roadworks, a locked gate, a stop on the way |
 | D5 | Question a suspect | In the game | The suspect and 3 questions each round. Always dealt with L3 | The Lead sees the suspect's nerves through the glass and a chart of what they mean | They sweat as soon as you're close | 3 rounds, normal temper | A calm liar with a short fuse |

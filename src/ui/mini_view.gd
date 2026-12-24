@@ -15,6 +15,7 @@ const ASK_THEM: Dictionary = {  # the Lead's own games
 static var _kept: Dictionary = {}
 
 var id: String = ""
+var on_desk: bool = false  # P33-23: on the thing itself (GadgetUI), which has its own title
 var _v: Dictionary = {}
 var _canvas: Table
 var _go: Button
@@ -27,6 +28,11 @@ static func make(dig_id: String) -> MiniView:
 	m.id = dig_id
 	m.add_theme_constant_override("separation", 8)
 	return m
+
+
+## How much room the table of this mini game takes.
+static func tall(kind: String) -> float:
+	return Telly.TALL if kind == "tapes" else 380.0
 
 
 func _games() -> MiniGames:
@@ -53,13 +59,17 @@ func _process(_delta: float) -> void:
 	var left := _left()
 	if left > 0.0:
 		_note.text = "%s  %ds" % [_v["last"], ceili(left)]
-		_note.add_theme_color_override("font_color", Color(0.62, 0.20, 0.16))
-	elif _locked:
-		_note.text = ASK_THEM.get(str(_v["kind"]), TELL)
-		_note.add_theme_color_override("font_color", RetroScreen.MUTED)
+		_note.add_theme_color_override("font_color", Look.GOLD if on_desk else Color(0.62, 0.20, 0.16))
+	elif _locked or on_desk:
+		_note.text = _canvas.todo() if _canvas.todo() != "" else str(ASK_THEM.get(str(_v["kind"]), TELL))
+		_note.add_theme_color_override("font_color", _quiet())
 	_locked = left > 0.0
 	_go.disabled = _locked or _canvas.pick < 0
 	_canvas.shut = _locked
+
+
+func _quiet() -> Color:
+	return Color(0.98, 0.93, 0.83) if on_desk else RetroScreen.MUTED
 
 
 func _build() -> void:
@@ -71,19 +81,24 @@ func _build() -> void:
 	if _v.is_empty():
 		return
 	if _v["done"]:
-		UiKit.label(str(_v["title"]), 28, UiKit.INK, self)
+		if not on_desk:
+			UiKit.label(str(_v["title"]), 28, UiKit.INK, self)
 		var out := RetroScreen.terminal(self)
 		RetroScreen.print_line(out, str(_v["last"]), 40, Color(0.75, 1.0, 0.8))
 		for r: String in ((get_tree().current_scene.get_node("Investigation") as Investigation).dig_state.get(id, {}) as Dictionary).get("replies", {}).values():
 			RetroScreen.print_line(out, r, 26)
+		if on_desk and id.contains("/"):  # what a job turned up; the report itself waits at the computer
+			for l: String in str(Casework.of(self).mine(id.get_slice("/", 0)).get("last", "")).split("\n", false):
+				RetroScreen.print_line(out, l, 26)
 		return
 	var top := UiKit.hbox(self, 12)  # the button is up here so the table fits without scrolling
 	var words := VBoxContainer.new()
 	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	words.add_theme_constant_override("separation", 0)
 	top.add_child(words)
-	UiKit.label(str(_v["title"]), 26, UiKit.INK, words)
-	_note = UiKit.label(ASK_THEM.get(str(_v["kind"]), TELL), 20, RetroScreen.MUTED, words)
+	if not on_desk:
+		UiKit.label(str(_v["title"]), 26, UiKit.INK, words)
+	_note = UiKit.label(ASK_THEM.get(str(_v["kind"]), TELL), 26 if on_desk else 20, _quiet(), words)
 	match str(_v["kind"]):
 		"lift":
 			_canvas = Dirty.new()
@@ -136,6 +151,10 @@ func _build() -> void:
 	_go.visible = _canvas.verb() != ""  # the machine has buttons of its own
 	_canvas.let_go.connect(_send)
 	_go.custom_minimum_size = Vector2(230, 46)
+	if on_desk:  # no computer here to dress it
+		Look.paint(_go, Look.GREEN)
+		_go.add_theme_font_override("font", Fonts.bold())
+		_go.add_theme_font_size_override("font_size", 25)
 	_go.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_locked = true
 
@@ -166,6 +185,10 @@ class Table:
 	var _over: int = -1
 
 	func verb() -> String:
+		return ""
+
+	## What to do before there is anything to tell the Lead.
+	func todo() -> String:
 		return ""
 
 	func _init() -> void:
@@ -1003,47 +1026,79 @@ class Call:
 			RetroScreen.box(Color.TRANSPARENT, Look.LIT, 4, 9).draw(get_canvas_item(), spots[_over].grow(3))
 
 
-## D2: an old TV and a VCR. Put a tape in, sit through the noise, point at what has changed.
+## D2: an old TV, a VCR and some tapes. Grab a tape, push it into the VCR, sit through the noise, point at what has changed.
 class Telly:
 	extends Table
-	const SCREEN: Rect2 = Rect2(26, 22, 540, 334)
+	const TALL: float = 500.0
+	const SCREEN: Rect2 = Rect2(32, 26, 480, 297)
+	const VCR: Rect2 = Rect2(36, 384, 548, 100)
+	const SLOT: Rect2 = Rect2(150, 402, 250, 40)
+	const TAPE: Vector2 = Vector2(150, 92)
 	const NOISE_S: float = 1.0
-	const TORCH: float = 86.0
-	var _tape: int = -1
+	const SLIDE_S: float = 0.55
+	const TORCH: float = 78.0
+	var _tape: int = -1  # in the VCR
+	var _held: int = -1
+	var _from: Vector2 = Vector2.ZERO  # where it was picked up
+	var _slide: float = 0.0  # going in
 	var _picks: Array = []
 	var _noise: float = 0.0
 	var _mouse: Vector2 = SCREEN.get_center()
+	var _pic: Control  # what is on the screen
+	var _hand: Control  # whatever is in front of everything else
 
 	func verb() -> String:
 		return "That has changed"
 
+	func todo() -> String:
+		return "Put a tape in the VCR." if _tape < 0 else ""
+
 	func lay_out() -> void:
-		custom_minimum_size = Vector2(WIDE, 378)
+		custom_minimum_size = Vector2(WIDE, TALL)
 		_picks = kept.get_or_add("picks", (seen["tapes"] as Array).map(func(_t: Dictionary) -> int: return -1))
-		_put_in(int(kept.get("tape", 0)))
-		_noise = 0.0
+		_pic = _layer(SCREEN, _draw_pic)
+		_pic.clip_contents = true
+		_hand = _layer(Rect2(Vector2.ZERO, custom_minimum_size), _draw_hand)
+		_load(int(kept.get("tape", -1)))
 		_count()
 
-	func _put_in(i: int) -> void:
+	func _layer(r: Rect2, how: Callable) -> Control:
+		var c := Control.new()
+		c.position = r.position
+		c.size = r.size
+		c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		c.draw.connect(how)
+		add_child(c)
+		return c
+
+	## The tape and where its things are.
+	func _load(i: int) -> void:
 		_tape = i
 		kept["tape"] = i
-		_noise = NOISE_S
 		spots.clear()
 		for k: int in _picks.size():
-			spots.append(Rect2(604, 72 + k * 62.0, 152, 50))
+			spots.append(Rect2(Vector2(612, 34 + k * 116.0), TAPE))
+		if i < 0:
+			return
 		var t: Dictionary = seen["tapes"][i]
 		for x: Array in t["things"]:
 			var at: Rect2 = MiniArt.PLACES[t["page"]][x[0]]
 			spots.append(Rect2(SCREEN.position + at.position * SCREEN.size, at.size * SCREEN.size))
 
+	func _put_in(i: int) -> void:
+		_held = -1
+		_load(i)
+		_slide = SLIDE_S
+		_noise = NOISE_S
+		Sfx.play_ui(get_tree(), "thunk", -4.0)
+
 	func usable(i: int) -> bool:
-		return not shut and (i < _picks.size() or _noise <= 0.0)
+		return not shut and (i != _tape if i < _picks.size() else _held < 0 and _slide <= 0.0 and _noise <= 0.0)
 
 	func press(i: int) -> void:
 		if i < _picks.size():
 			if i != _tape:
 				_put_in(i)
-				Sfx.play_ui(get_tree(), "glitch", -8.0)
 		else:
 			_picks[_tape] = i - _picks.size()
 			Sfx.play_ui(get_tree(), "click", -6.0)
@@ -1052,52 +1107,130 @@ class Telly:
 	func _count() -> void:
 		pick = -1 if -1 in _picks else TapeGame.number_of(_picks)
 
+	## Press on a tape and drag it over, or click it and then click the VCR.
 	func _gui_input(ev: InputEvent) -> void:
-		super(ev)
-		if ev is InputEventMouse:
-			_mouse = (ev as InputEventMouse).position
+		var m := ev as InputEventMouse
+		if m == null:
+			return
+		_mouse = m.position
+		_over = _at(_mouse) if _held < 0 else -1
+		var b := ev as InputEventMouseButton
+		if b == null or b.button_index != MOUSE_BUTTON_LEFT or shut:
+			return
+		if _held >= 0:
+			if VCR.grow(14).has_point(_mouse):
+				_put_in(_held)
+			elif b.pressed or _mouse.distance_to(_from) > 12.0:
+				_held = -1  # back where it was
+				Sfx.play_ui(get_tree(), "thunk", -12.0)
+		elif b.pressed and _over >= 0 and usable(_over):
+			if _over < _picks.size():
+				_held = _over
+				_from = _mouse
+				_over = -1
+				Sfx.play_ui(get_tree(), "paper", -6.0)
+			else:
+				press(_over)
 
 	func _process(delta: float) -> void:
-		_noise = maxf(0.0, _noise - delta)
-		queue_redraw()
+		if shut:
+			_held = -1
+		if _slide > 0.0:
+			_slide = maxf(0.0, _slide - delta)
+			if _slide == 0.0:
+				Sfx.play_ui(get_tree(), "glitch", -8.0)
+		else:
+			_noise = maxf(0.0, _noise - delta)
+		for c: Control in [self, _pic, _hand]:
+			c.queue_redraw()
+
+	func _draw_pic() -> void:
+		var all := Rect2(Vector2.ZERO, _pic.size)
+		if _tape < 0 or _slide > 0.0:
+			_pic.draw_rect(all, Color(0.10, 0.13, 0.16))
+			_pic.draw_colored_polygon(PackedVector2Array([Vector2(40, 0), Vector2(150, 0), Vector2(70, all.size.y), Vector2(-40, all.size.y)]), Color(1, 1, 1, 0.05))
+			return
+		if _noise > 0.0:
+			_pic.draw_rect(all, Color(0.25, 0.25, 0.27))
+			for i: int in 420:
+				_pic.draw_rect(Rect2(Vector2(randf() * all.size.x, randf() * all.size.y), Vector2(randf_range(4, 26), 4)), Color(1, 1, 1, randf_range(0.2, 0.9)))
+			return
+		var n := _picks.size()
+		var t: Dictionary = seen["tapes"][_tape]
+		var here := func(i: int) -> Rect2: return Rect2(spots[i].position - SCREEN.position, spots[i].size)
+		MiniArt.room(_pic, all, str(t["page"]))
+		for i: int in (t["things"] as Array).size():
+			MiniArt.thing(_pic, here.call(n + i), str(t["things"][i][0]), int(t["things"][i][1]))
+		if level == MiniGame.BRUTAL:  # filmed at night, by torchlight
+			_pic.draw_arc((_mouse - SCREEN.position).clamp(Vector2.ZERO, all.size), TORCH + 400.0, 0, TAU, 72, Color(0.02, 0.02, 0.06, 0.93), 800.0)
+		if int(_picks[_tape]) >= 0:
+			RetroScreen.box(Color.TRANSPARENT, Look.GOLD, 6, 12).draw(_pic.get_canvas_item(), (here.call(n + int(_picks[_tape])) as Rect2).grow(4))
+		if _over >= n:
+			RetroScreen.box(Color.TRANSPARENT, Look.LIT, 4, 12).draw(_pic.get_canvas_item(), (here.call(_over) as Rect2).grow(4))
+
+	func _draw_tape(on: CanvasItem, r: Rect2, i: int, lit: bool = false) -> void:
+		var ci := on.get_canvas_item()
+		Look.slab(Color(0.15, 0.14, 0.17), 3, 7, 0, 0, 4).draw(ci, r)
+		var reels := Rect2(r.position + Vector2(20, 50), Vector2(r.size.x - 40, 30))
+		RetroScreen.box(Color(0.32, 0.31, 0.35), Look.INK, 2, 6).draw(ci, reels)
+		for s: int in 2:
+			var c := reels.position + Vector2(20 + s * (reels.size.x - 40), 15)
+			on.draw_circle(c, 11, Color(0.90, 0.88, 0.84))
+			on.draw_circle(c, 5, Look.INK)
+		RetroScreen.box(Look.CARD, Look.INK, 2, 3).draw(ci, Rect2(r.position + Vector2(9, 9), Vector2(r.size.x - 18, 34)))
+		on.draw_string(Fonts.hand(), r.position + Vector2(9, 34), str(seen["tapes"][i]["page"]), HORIZONTAL_ALIGNMENT_CENTER, r.size.x - 18, 23, Look.INK)
+		if int(_picks[i]) >= 0:
+			on.draw_circle(r.position + Vector2(r.size.x - 6, 6), 13, Look.INK)
+			on.draw_circle(r.position + Vector2(r.size.x - 6, 6), 11, Look.GREEN)
+			on.draw_polyline(PackedVector2Array([r.position + Vector2(r.size.x - 12, 6), r.position + Vector2(r.size.x - 8, 11), r.position + Vector2(r.size.x + 1, 1)]), Color.WHITE, 3.0, true)
+		if lit:
+			RetroScreen.box(Color.TRANSPARENT, Look.LIT, 4, 9).draw(ci, r.grow(4))
+
+	## The tape in your hand, or on its way in.
+	func _draw_hand() -> void:
+		if _held >= 0:
+			_draw_tape(_hand, Rect2(_mouse - TAPE / 2, TAPE), _held, true)
+		elif _slide > 0.0:
+			var left := _slide / SLIDE_S
+			var wide := SLOT.size.x - 24
+			_hand.draw_rect(Rect2(SLOT.position + Vector2(12, 5), Vector2(wide, SLOT.size.y - 10)), Color(0.05, 0.05, 0.06))
+			var lip := Rect2(SLOT.position + Vector2(12, 5 + 26 * (1.0 - left)), Vector2(wide, maxf(1.0, (SLOT.size.y - 10 + 44 * left) - 26 * (1.0 - left))))
+			Look.slab(Color(0.15, 0.14, 0.17), 3, 4, 0, 0, 0).draw(_hand.get_canvas_item(), lip)
+			if lip.size.y > 34:
+				_hand.draw_rect(lip.grow(-8), Look.CARD)
+				_hand.draw_string(Fonts.hand(), lip.position + Vector2(0, lip.size.y / 2 + 8), str(seen["tapes"][_tape]["page"]), HORIZONTAL_ALIGNMENT_CENTER, wide, 23, Look.INK)
 
 	func _draw() -> void:
-		var t: Dictionary = seen["tapes"][_tape]
-		var n := _picks.size()
-		if _noise > 0.0:
-			draw_rect(SCREEN, Color(0.25, 0.25, 0.27))
-			for i: int in 420:
-				draw_rect(Rect2(SCREEN.position + Vector2(randf() * SCREEN.size.x, randf() * SCREEN.size.y), Vector2(randf_range(4, 26), 4)), Color(1, 1, 1, randf_range(0.2, 0.9)))
-		else:
-			MiniArt.room(self, SCREEN, str(t["page"]))
-			for i: int in (t["things"] as Array).size():
-				MiniArt.thing(self, spots[n + i], str(t["things"][i][0]), int(t["things"][i][1]))
-			if level == MiniGame.BRUTAL:  # filmed at night, by torchlight
-				draw_arc(_mouse.clamp(SCREEN.position, SCREEN.end), TORCH + 400.0, 0, TAU, 72, Color(0.02, 0.02, 0.06, 0.93), 800.0)
-			if int(_picks[_tape]) >= 0:
-				RetroScreen.box(Color.TRANSPARENT, Look.GOLD, 6, 12).draw(get_canvas_item(), spots[n + int(_picks[_tape])].grow(4))
-			if _over >= n:
-				RetroScreen.box(Color.TRANSPARENT, Look.LIT, 4, 12).draw(get_canvas_item(), spots[_over].grow(4))
-			draw_string(Fonts.bold(), SCREEN.position + Vector2(16, 34), "PLAY", HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Color(1, 1, 1, 0.85))
-		# the set around it
-		var wood := Color(0.42, 0.27, 0.17)
-		for r: Rect2 in [Rect2(0, 0, WIDE, SCREEN.position.y), Rect2(0, SCREEN.end.y, WIDE, 60), Rect2(0, 0, SCREEN.position.x, 378), Rect2(SCREEN.end.x, 0, 300, 378)]:
-			draw_rect(r, wood)
-		RetroScreen.box(Color.TRANSPARENT, Look.INK, 9, 22).draw(get_canvas_item(), SCREEN.grow(7))
-		RetroScreen.box(Color.TRANSPARENT, Look.INK, 5, 14).draw(get_canvas_item(), Rect2(Vector2.ZERO, size))
-		draw_string(Fonts.bold(), Vector2(596, 52), "TAPES", HORIZONTAL_ALIGNMENT_CENTER, 168, 26, Color.WHITE)
-		for i: int in n:
-			var r := spots[i]
-			Look.slab(Color(0.14, 0.13, 0.15), 3, 5, 0, 0, 3).draw(get_canvas_item(), r)
-			draw_rect(Rect2(r.position + Vector2(9, 9), r.size - Vector2(18, 18)), Look.GOLD if i == _tape else Look.CARD)
-			draw_string(Fonts.bold(), r.position + Vector2(9, 33), ("✓ " if int(_picks[i]) >= 0 else "") + str(seen["tapes"][i]["page"]), HORIZONTAL_ALIGNMENT_CENTER, r.size.x - 18, 20, Look.INK)
-			if i == _over:
-				RetroScreen.box(Color.TRANSPARENT, Look.LIT, 4, 8).draw(get_canvas_item(), r.grow(3))
-		# the recorder
-		Look.slab(Color(0.20, 0.20, 0.22), 4, 8, 0, 0, 3).draw(get_canvas_item(), Rect2(598, 276, 164, 78))
-		draw_rect(Rect2(612, 290, 100, 18), Color(0.05, 0.05, 0.06))
-		draw_circle(Vector2(738, 299), 9, Look.RED if _noise > 0.0 else Look.GREEN)
-		draw_string(Fonts.bold(), Vector2(598, 340), "12:00", HORIZONTAL_ALIGNMENT_CENTER, 164, 26, Color(0.4, 1.0, 0.6) if fmod(Time.get_ticks_msec() / 1000.0, 1.0) < 0.6 else Color(0.1, 0.3, 0.2))
+		var ci := get_canvas_item()
+		# the set: wood outside, a cream front, two knobs and a speaker
+		Look.slab(Color(0.80, 0.47, 0.20), 4, 20, 0, 0, 5).draw(ci, Rect2(4, 0, 588, 350))
+		Look.slab(Look.CARD, 3, 14, 0, 0, 0).draw(ci, Rect2(16, 12, 564, 326))
+		RetroScreen.box(Color(0.10, 0.13, 0.16), Look.INK, 8, 20).draw(ci, SCREEN.grow(7))
+		for i: int in 2:
+			draw_circle(Vector2(549, 60 + i * 62), 23, Look.INK)
+			draw_circle(Vector2(549, 60 + i * 62), 18, Color(0.32, 0.31, 0.35))
+			draw_line(Vector2(549, 60 + i * 62), Vector2(549, 60 + i * 62) + Vector2.from_angle(-0.7 - i * 1.4) * 16, Look.CARD, 4.0, true)
+		for i: int in 6:
+			draw_line(Vector2(530, 200 + i * 18), Vector2(568, 200 + i * 18), Look.INK, 5.0, true)
+		# the shelf and the VCR
+		Look.slab(Look.STEEL, 3, 5, 0, 0, 3).draw(ci, Rect2(4, 480, 588, 18))
+		Look.slab(Color(0.22, 0.21, 0.25), 4, 9, 0, 0, 4).draw(ci, VCR)
+		Look.slab(Color(0.05, 0.05, 0.06), 3, 5, 0, 0, 0, Color(0.42, 0.42, 0.47)).draw(ci, SLOT)
+		if _tape >= 0 and _slide <= 0.0:  # the edge of the tape that is in there
+			draw_rect(Rect2(SLOT.position + Vector2(12, 27), Vector2(SLOT.size.x - 24, 7)), Color(0.26, 0.25, 0.29))
+		if _held >= 0:
+			RetroScreen.box(Color.TRANSPARENT, Look.LIT, 4, 8).draw(ci, SLOT.grow(5))
+		draw_circle(Vector2(434, 422), 8, Look.GREEN if _tape >= 0 and _slide <= 0.0 else Look.RED)
+		RetroScreen.box(Color(0.04, 0.10, 0.08), Look.INK, 2, 4).draw(ci, Rect2(456, 402, 106, 40))
+		draw_string(Fonts.bold(), Vector2(456, 432), "PLAY" if _tape >= 0 and _slide <= 0.0 else "12:00", HORIZONTAL_ALIGNMENT_CENTER, 106, 27, Color(0.4, 1.0, 0.6))
+		for i: int in 5:
+			Look.slab(Color(0.42, 0.42, 0.47), 2, 3, 0, 0, 1).draw(ci, Rect2(152 + i * 50, 456, 40, 15))
+		# the tapes
+		for i: int in _picks.size():
+			if i == _tape or i == _held:
+				RetroScreen.box(Color(0, 0, 0, 0.16), Color(0, 0, 0, 0.25), 2, 7).draw(ci, spots[i])
+			else:
+				_draw_tape(self, spots[i], i, i == _over)
 
 
 ## D3: photos of things on a table.
