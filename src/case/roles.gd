@@ -21,7 +21,7 @@ const TAGLINES: Dictionary = {
 const RANKS: Array[String] = ["Detective", "Inspector", "Agent"]
 ## P3-02: every station has exactly three tools (Rule of Three). [tool id, label].
 const TOOLS: Dictionary = {
-	LEAD: [["suspect_files", "Suspect Files"], ["theory", "Theory Cards"], ["accusation", "Accusation Form"]],
+	LEAD: [["suspect_files", "Suspect Files"], ["theory", "Theory Cards"]],
 	FORENSIC: [["print_compare", "Print Compare"], ["evidence_exam", "Evidence Exam"], ["lab_request", "Lab Request"]],
 	INTEL: [["comms_logs", "Comms"], ["money_records", "Records"], ["access_logs", "Surveillance"]],
 	FIELD: [["witness_statements", "Witness Statements"], ["scene_photos", "Scene Photos"], ["location_map", "Location Map"]],

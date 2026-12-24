@@ -236,11 +236,6 @@ func shots(prefix: String, snap: Callable) -> void:
 	ui.call("show_toast", "📢 SUPERVISOR: Is anyone actually detecting?")
 	await _wait(0.3)
 	await snap.call(prefix + "_mail.png")
-	station.call("open", Roles.LEAD)
-	station.call("_show_tool", "accusation")
-	await _wait(0.4)
-	await snap.call(prefix + "_accusation.png")
-	station.call("close")
 	# Three printed findings on the island: one in front of the camera, highlighted; the others glint.
 	var at := 0
 	for e: Dictionary in inv.evidence:
@@ -343,6 +338,7 @@ func shots2(prefix: String, snap: Callable) -> void:
 	var ui := _scene().get_node("LobbyUI")
 	for shot: Array in editions():
 		ui.call("_on_results", shot[1])
+		ui.call("turn_page")
 		await _wait(1.6)
 		await snap.call("%s_paper_%s.png" % [prefix, shot[0]])
 	(ui.get("_results") as Control).visible = false

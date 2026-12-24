@@ -606,7 +606,7 @@ func drill_late(peer: int) -> bool:
 func _c_drill(seconds: float, lock_seconds: float) -> void:
 	drill_until_ms = Time.get_ticks_msec() + int(seconds * 1000)
 	lock_until_ms = Time.get_ticks_msec() + int(lock_seconds * 1000)
-	for ui: String in ["StationUI", "GadgetUI"]:
+	for ui: String in ["StationUI", "GadgetUI", "AnswerUI"]:
 		if _office().get_node_or_null(ui):
 			_office().get_node(ui).call("close")
 	var office := _office() as Node3D

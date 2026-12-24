@@ -10,6 +10,7 @@ signal paper_changed
 signal compare_result(evidence_id: String, suspect_index: int, match: bool)
 signal lab_changed(evidence_id: String)
 signal accusation_options_changed
+signal taped_changed
 signal final_answer(state: String, who_name: String, seconds: float)
 signal printer_changed(queue: int)
 signal digs_changed
@@ -31,6 +32,8 @@ var paper: Dictionary = {}  # role -> sheets left (public)
 var labs: Dictionary = {}  # evidence_id -> {"state": "idle"|"running"|"done", "until_ms": int}
 var compares: Dictionary = {}  # evidence_id -> {suspect_index: bool}
 var accusation_options: Dictionary = {}  # "who"|"how"|"why" -> [[token, label] x3, or x2 where the drawer strikes one out] (Lead only)
+var taped: Array[String] = []  # P34-01: which of who, how and why hang on the Supervisor's window (everybody sees that)
+var taped_picks: Dictionary = {}  # field -> token, what those papers say (Lead only)
 var submitted: bool = false
 var suspects: Array = []  # public suspect names, in briefing order
 var digs: Array = []  # P3B: this peer's open minigames, sanitized (labels only, never replies or unlocks)
@@ -48,6 +51,7 @@ var _queue: Array = []  # [{data}]
 var _print_busy_until: int = 0
 var _lab_due: Dictionary = {}  # evidence_id -> ticks_msec
 var _tokens: Dictionary = {}  # field -> {token: real id}
+var _taped: Dictionary = {}  # P34-01: field -> token
 var _final: Dictionary = {}  # {peer, picks, until_ms}
 var _rng := RandomNumberGenerator.new()
 var _on_submit: Callable
@@ -91,6 +95,7 @@ func host_begin(case_data: Dictionary, roles: Dictionary, on_submit: Callable) -
 	_lab_due = {}
 	_lab_started_host = {}
 	_final = {}
+	_taped = {}
 	printed_count = 0
 	submitted = false
 	submitted_by = 0
@@ -828,14 +833,39 @@ func unlocked_ids() -> Array:
 	return _unlocked.keys()
 
 
+func is_lead(peer: int) -> bool:
+	return Roles.LEAD in _roles.get(peer, [])
+
+
+## P34-01: the Lead tapes one answer to the Supervisor's window. The third one hands it all in, so that is request_final.
+@rpc("any_peer", "call_local", "reliable")
+func request_tape(field: String, token: String) -> void:
+	if not _open() or submitted or not _final.is_empty() or not is_lead(_sender()) or not field in AnswerSpot.FIELDS:
+		return
+	if not (_tokens[field] as Dictionary).has(token) or (_taped.size() == 2 and not _taped.has(field)):
+		return
+	_taped[field] = token
+	var room := _office().get_node_or_null("SupervisorRoom") as SupervisorRoom
+	if room:
+		room.host_knock()  # he has a look
+	_send_taped()
+
+
+func _send_taped() -> void:
+	for peer: int in Net.players:
+		_c_taped.rpc_id(peer, _taped.keys(), _taped if is_lead(peer) else {})
+
+
 @rpc("any_peer", "call_local", "reliable")
 func request_final(picks: Dictionary) -> void:
-	## Lead starts holding "submit": everyone sees FINAL ANSWER? for 3 s; letting go cancels.
+	## Lead holds the last paper against the glass: everyone sees FINAL ANSWER? for 3 s; letting go cancels.
+	## What isn't in `picks` is on the window already.
 	if not _open() or submitted:
 		return
 	var peer := _sender()
-	if not (Roles.LEAD in _roles.get(peer, [])) or not _station_ok(Roles.LEAD):
+	if not is_lead(peer):
 		return
+	picks = _taped.merged(picks, true)
 	for field: String in ["who", "how", "why"]:
 		if not (_tokens[field] as Dictionary).has(str(picks.get(field, ""))):
 			return
@@ -868,6 +898,8 @@ func _submit(peer: int, picks: Dictionary) -> void:
 			if pair[0] == picks[field]:
 				chosen[field] = pair[1]
 	_c_final.rpc("done", Net.display_name(peer), 0.0)
+	_taped = {"who": picks["who"], "how": picks["how"], "why": picks["why"]}
+	_send_taped()
 	submitted_by = peer
 	_on_submit.call(correct, chosen)
 
@@ -994,6 +1026,7 @@ func host_sync_to(peer: int) -> void:
 	_c_resume.rpc_id(peer, {
 		"evidence": mine, "paper": paper, "suspects": names, "digs": my_digs, "waiting": _waiting_for(held), "dig_state": states, "labs": my_labs,
 		"compares": my_compares, "options": _public_options() if Roles.LEAD in held else {},
+		"taped": _taped.keys(), "taped_picks": _taped if Roles.LEAD in held else {},
 	})
 	_c_tasks.rpc_id(peer, _tasks_for(held))
 	_c_printer.rpc_id(peer, _queue.size())
@@ -1025,7 +1058,16 @@ func host_snapshot(_to_pid: Dictionary) -> Dictionary:
 		"unlocked": _unlocked.keys(), "printed": _printed.keys(), "numbers": _numbers.duplicate(), "compares": _compares_host.duplicate(true), "sheets": sheets,
 		"signed": _signed.duplicate(), "checks": _checks.duplicate(),
 		"packed": _packed.duplicate(), "hung": _hung.duplicate(),
+		"taped": _taped_ids(),
 	}
+
+
+## The tokens are made up again when a case is resumed, so the snapshot keeps what the papers really say.
+func _taped_ids() -> Dictionary:
+	var out := {}
+	for field: String in _taped:
+		out[field] = _tokens[field][_taped[field]]
+	return out
 
 
 func host_restore(s: Dictionary, _to_peer: Dictionary) -> void:
@@ -1052,6 +1094,11 @@ func host_restore(s: Dictionary, _to_peer: Dictionary) -> void:
 	_checks = s.get("checks", {})
 	_packed = s.get("packed", {})
 	_hung = s.get("hung", {})
+	_taped = {}
+	for field: String in s.get("taped", {}):
+		var token: Variant = (_tokens[field] as Dictionary).find_key(s["taped"][field])
+		if token != null:  # the paper that got crossed off this time
+			_taped[field] = token
 	for n: Node in get_tree().get_nodes_in_group("sheets"):
 		n.queue_free()  # the fresh briefing cards: the snapshot has the ones that were really lying around
 	for sh: Dictionary in s["sheets"]:
@@ -1068,6 +1115,7 @@ func _c_resume(s: Dictionary) -> void:
 	accusation_options = s["options"]
 	compares = s["compares"]
 	submitted = false
+	_c_taped(s["taped"], s["taped_picks"])
 	var now := Time.get_ticks_msec()
 	labs = {}
 	for eid: String in s["labs"]:
@@ -1190,6 +1238,7 @@ func _c_begin(items: Array, p: Dictionary, names: Array, options: Dictionary, my
 	labs = {}
 	compares = {}
 	submitted = false
+	_c_taped([], {})
 	evidence_changed.emit()
 	paper_changed.emit()
 	accusation_options_changed.emit()
@@ -1210,6 +1259,8 @@ func _c_end() -> void:
 	waiting = []
 	dig_state = {}
 	accusation_options = {}
+	accusation_options_changed.emit()
+	_c_taped([], {})
 	labs = {}
 	compares = {}
 	evidence_changed.emit()
@@ -1315,6 +1366,13 @@ func _c_lab_done(evidence_id: String, body: String, pin: Dictionary) -> void:
 			e["body"] = body
 			e["pin"] = pin
 	lab_changed.emit(evidence_id)
+
+
+@rpc("authority", "call_local", "reliable")
+func _c_taped(fields: Array, picks: Dictionary) -> void:
+	taped.assign(fields)
+	taped_picks = picks
+	taped_changed.emit()
 
 
 @rpc("authority", "call_local", "reliable")

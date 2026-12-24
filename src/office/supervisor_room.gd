@@ -158,6 +158,12 @@ func _build_shell() -> void:
 			_part(root, Vector3(span.y - span.x, 0.05, 0.15), "darkwood", Vector3(mid, 0.42, 0))
 		_part(root, Vector3(3.04, 0.07, 0.14), "darkwood", Vector3(0, 2.5, 0))
 		_part(root, Vector3(3.04, 0.1, 0.14), "darkwood", Vector3(0, 2.95, 0))
+		if side == 0:  # P34-01: the answer goes up on the pane nearest the door
+			var pane := Node3D.new()
+			pane.name = "AnswerPane"
+			pane.position.x = 0.73
+			root.add_child(pane)
+			AnswerSpot.hang(pane)
 		for x: float in ([-1.46, 0.0, 1.46] if side == 0 else [-1.46, -0.17, 1.46]):
 			_part(root, Vector3(0.08, 3.0, 0.14), "darkwood", Vector3(x, 1.5, 0))
 	_part(self, Vector3(1.2, 0.34, 0.03), "darkwood", Vector3(0.645, 2.72, HALF + 0.08))

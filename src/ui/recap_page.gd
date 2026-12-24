@@ -7,6 +7,8 @@ const ROW: float = 186.0
 const PIECE: float = 0.36
 const COL_X: float = 792.0
 
+var _hint: Label
+
 
 func _init() -> void:
 	size = Newspaper.DESIGN
@@ -30,9 +32,14 @@ func print_page(r: Dictionary) -> void:
 		y = _untrue(str(u["title"]), str(u["truth"]), u["called"], true, y)
 	for title: String in recap["wrong"]:
 		y = _untrue(title, "That one was true.", false, false, y)
-	var hint := _text("[Space] Turn the page", Fonts.hand(), 24, Vector2(COL_X, 660), 340)
-	hint.add_theme_color_override("font_color", PaperKit.STAMP_RED)
-	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_hint = _text("[Space] Back to the office", Fonts.hand(), 24, Vector2(COL_X, 660), 340)
+	_hint.add_theme_color_override("font_color", PaperKit.STAMP_RED)
+	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+
+
+func set_hint(words: String) -> void:
+	if is_instance_valid(_hint):
+		_hint.text = words
 
 
 ## Autotest: nothing runs off the page or into the next column.
