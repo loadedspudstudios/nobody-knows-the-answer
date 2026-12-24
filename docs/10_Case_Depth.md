@@ -252,7 +252,18 @@ New in `data/cases/*.json`. All of it is host only, except the clue texts a role
 
 **Scoring:** the 15 points for links are shared over the steps of the proof, instead of over three key links.
 
-## 11. What the validator checks
+## 11. Handing it in
+
+Josh, 2026-12-24: the answer goes on the Supervisor's window, and the verdict comes back on his desk.
+
+1. **The window.** The side window of the Supervisor's office has three places: WHO, HOW and WHY. The Lead picks an answer for each and tapes it up. The paper faces in, so he can read it and the office only sees the back.
+2. **Changing your mind.** Until the third one is up, the Lead can swap any of them. The third is pressed on for 3 seconds with everybody watching ("FINAL ANSWER?"), and letting go cancels it. After that there is no way back. There is still one submission per case.
+3. **The verdict.** The game fades to black. A lamp flickers on over the Supervisor's clean wooden desk. The three papers lie on it. His hand comes in and stamps them: a green SOLVED or a red FAILED. It never says which paper was wrong, because in the last two drawers that stays a secret.
+4. **The photo.** Then everybody poses for the team photo, as before. The newspaper and the page with who found what come after it.
+
+This replaces the Accusation Form on the Lead's computer. When the clock runs out there is nothing on the desk to stamp, so that goes straight to the photo. An answer that is taped up but not finished doesn't count.
+
+## 12. What the validator checks
 
 For every ending, at 2, 3 and 4 players, dealt 50 ways:
 
@@ -267,6 +278,6 @@ For every ending, at 2, 3 and 4 players, dealt 50 ways:
 
 The validator trusts `rules_out`. It can't tell whether the words really prove it, so every case also gets a **cold read**: somebody who hasn't seen the answer gets only the needed clues and must reach the answer, then gets them with one missing and must not.
 
-## 12. What it costs to write
+## 13. What it costs to write
 
 Rough estimate: 12 to 15 clue texts for a new culprit in Easy and 25 or more in Unsolvable, so around 450 for the 27 new ones. The 18 culprits of today need their proof rewritten to the new count, most of all in D to F. No new menus and no new models are planned. If an ending does need one, it goes through `06_Model_Pipeline.md` and onto the art list.

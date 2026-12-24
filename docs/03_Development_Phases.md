@@ -984,18 +984,20 @@ One phase per drawer, easiest first, so every phase ends with three finished cas
 
 | ID | Task | Owner | Size |
 |---|---|---|---|
-| P34-01 | Case format: `theme`, `endings` with `proof`, `ways` and `first_on_board`, and the ladder in `data/case_tiers.json`. Cases without `endings` still load. `CASES_README.md`, `CLAUDE.md` and `tools/new_case.py` updated | C | M |
-| P34-02 | The proof checker in `tools/validate_cases.py`: one answer with all needed clues, two or more without any one of them, counts against the ladder, the same opening in every ending. With tests that break each rule | C | L |
-| P34-03 | Dealing a culprit: `CaseVariation` and `tools/case_variants.py` lay the ending over the case. The last culprit is half as likely. In E and F a lost case keeps its culprit. Resume and rejoin keep it too. The ending never leaves the host | C | L |
-| P34-04 | Dealing the mini games: `CaseDealer` and `tools/case_dealer.py` pick one of a clue's `ways`, deal needed clues first, avoid the last run's mini games, use the task numbers per team size, and never hand over a needed clue | C | L |
-| P34-05 | The Lead's three mini games can each earn a needed clue (Build the timeline gives none today) | C | M |
-| P34-06 | The board: clues that already hang there for 2 and 3 players, and scoring and the recap page by steps of the proof instead of three key links | C | M |
-| P34-07 | Case 001 The Purloined Prize Pumpkin: Marty, Gordon, Wendy | C | L |
-| P34-08 | Case 006 Where Is Mittens?: Kevin, Dennis, Barb | C | L |
-| P34-09 | Case 008 Twelve Minus One Penguins: Rex, Nina, Dolly | C | L |
-| P34-10 | Culprits caught: small mugshots on the folder and in the case record, "1 of 3". The Archive keeps one report per culprit | C | M |
-| P34-11 | `tools/case_odds.py` and `tools/busy_report.py` count needed clues; autotest: no ending, proof or `ways` reaches a client; full smoke test with 4 clients | C | M |
-| P34-12 | Playtest each Easy case twice, then tune tasks and clock. Decide whether knowing the culprits makes How and Why too easy | J | M |
+| P34-01 | The answer goes on the Supervisor's side window: three places (WHO, HOW, WHY), papers that face in, the last one held for 3 seconds. The Accusation Form leaves the Lead's computer (Josh, 2026-12-24) | C | M |
+| P34-02 | The verdict on the Supervisor's desk: fade to black, a lamp flickers on, the three papers, his hand with a green SOLVED or a red FAILED stamp, then the team photo (Josh, 2026-12-24). Model: the hand | C | M |
+| P34-03 | Case format: `theme`, `endings` with `proof`, `ways` and `first_on_board`, and the ladder in `data/case_tiers.json`. Cases without `endings` still load. `CASES_README.md`, `CLAUDE.md` and `tools/new_case.py` updated | C | M |
+| P34-04 | The proof checker in `tools/validate_cases.py`: one answer with all needed clues, two or more without any one of them, counts against the ladder, the same opening in every ending. With tests that break each rule | C | L |
+| P34-05 | Dealing a culprit: `CaseVariation` and `tools/case_variants.py` lay the ending over the case. The last culprit is half as likely. In E and F a lost case keeps its culprit. Resume and rejoin keep it too. The ending never leaves the host | C | L |
+| P34-06 | Dealing the mini games: `CaseDealer` and `tools/case_dealer.py` pick one of a clue's `ways`, deal needed clues first, avoid the last run's mini games, use the task numbers per team size, and never hand over a needed clue | C | L |
+| P34-07 | The Lead's three mini games can each earn a needed clue (Build the timeline gives none today) | C | M |
+| P34-08 | The board: clues that already hang there for 2 and 3 players, and scoring and the recap page by steps of the proof instead of three key links | C | M |
+| P34-09 | Case 001 The Purloined Prize Pumpkin: Marty, Gordon, Wendy | C | L |
+| P34-10 | Case 006 Where Is Mittens?: Kevin, Dennis, Barb | C | L |
+| P34-11 | Case 008 Twelve Minus One Penguins: Rex, Nina, Dolly | C | L |
+| P34-12 | Culprits caught: small mugshots on the folder and in the case record, "1 of 3". The Archive keeps one report per culprit | C | M |
+| P34-13 | `tools/case_odds.py` and `tools/busy_report.py` count needed clues; autotest: no ending, proof or `ways` reaches a client; full smoke test with 4 clients | C | M |
+| P34-14 | Playtest each Easy case twice, then tune tasks and clock. Decide whether knowing the culprits makes How and Why too easy | J | M |
 
 ## Phase 35: Case Depth, Medium
 
@@ -1269,6 +1271,6 @@ Nine families: 4 + 4 + 3 + 3 + 3 + 3 + 4 + 3 + 3 = 30. Every family has 3 to 5 m
 
 ## Critical path
 
-P0-03 → P0-04 → P1-01 → P1-03 → P2-04 → P3-01 → P3-02 → P3-08 → P3B-01 → P4-01 → P4-04 → P5-01 → (side rooms) → P14-01 → P14-02 → P15-02 → P16-02 → P17-02 → P19-01 → P20-03 → P24-01 → P24-06 → P25-01 → P26-02 → P27-03 → P34-02 → P34-04 → P34-07 → P7 → P22 → P23-02
+P0-03 → P0-04 → P1-01 → P1-03 → P2-04 → P3-01 → P3-02 → P3-08 → P3B-01 → P4-01 → P4-04 → P5-01 → (side rooms) → P14-01 → P14-02 → P15-02 → P16-02 → P17-02 → P19-01 → P20-03 → P24-01 → P24-06 → P25-01 → P26-02 → P27-03 → P34-04 → P34-06 → P34-09 → P7 → P22 → P23-02
 
 The biggest risks are **idle players** (P14-01 measures it before anything else is built on top), **reconnect** (P16-02 is the largest networking task and touches every private data path), **board feel** (P4-03, P4-04: if pinning and stringing isn't satisfying, the signature mechanic fails) and **case clarity** (paper playtests in P0-09 de-risk this cheaply). Added 2026-12-21: **evidence chores** (P24-09: if carrying evidence feels like busywork, shorten the chain before adding more departments' tools). Prototype P4-03 and P4-04 as a single-player toy in Phase 1 spare time if possible.
