@@ -308,32 +308,32 @@ Three weeks ago, in the World Hide-and-Seek Final, Ollie Oxenfree went to hide. 
 - **[J9] What's ticking under the table?** (identify, Scene Photos) → E42 (ID report: the ticking tin)  
   - Three things you noticed about it. What fits the description? (mini game) finds **A stopwatch**: Ticks, In a biscuit tin, Taped down  
 
-## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)
+## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees their nerves)
 
-Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on another question only bad cop adds 1. Stress 7+ = lawyer, interview over. Stress 4-6 after round 3 = crack.
+Ask the sore question the way the chart in the manual says: once in 2 rounds (easy) or twice in 3 (tricky, brutal) and they crack. In brutal drawers they want a lawyer after 2 mistakes.
 
 **Barnaby Peek** · cracks → E24 (Interview: Barnaby Peek (rattled)): "I PEEKED! At two HUNDRED! He was WEEDING!"  
-- Round 1: sore = "What were you doing at ten past two?" · tell: _He puts both hands over his eyes. He opens two fingers._  
+- Round 1: sore = "What were you doing at ten past two?" · why: _He puts both hands over his eyes. He opens two fingers._  
   lie: "Nose to the wall! Eyes shut! I didn't see any roses!" · calm: "It can't! It can't go on! I've run out of cupboards!"  
-- Round 2: sore = "Do you want him to be found?" · tell: _He checks under his chair._  
+- Round 2: sore = "Do you want him to be found?" · why: _He checks under his chair._  
   lie: "Yes! No! I want to find him! ME! Nobody else!" · calm: "A house. I'm only allowed to look in this one. It's rule 9."  
-- Round 3: sore = "What have you got planned after this?" · tell: _His eyes fill up at 'after this'._  
+- Round 3: sore = "What have you got planned after this?" · why: _His eyes fill up at 'after this'._  
   lie: "I'd get a cat! No reason! I just think I'd like a cat!" · calm: "In a trunk. No! Not a trunk! Why did I say trunk!"  
 
 **Dame Honoria Hush** · cracks → E25 (Interview: Dame Honoria (rattled)): "Of course I can HEAR! I've always been able to HEAR!"  
-- Round 1: sore = "Who's been up a ladder lately?" · tell: _She answers 'ladder' before you've finished saying it._  
+- Round 1: sore = "Who's been up a ladder lately?" · why: _She answers 'ladder' before you've finished saying it._  
   lie: "WHAT? A LADDER? I DIDN'T HEAR A THING, DEAR." · calm: "As long as it likes, dear. It's forty an hour."  
-- Round 2: sore = "What's next door?" · tell: _Her trumpet droops at 'next door'._  
+- Round 2: sore = "What's next door?" · why: _Her trumpet droops at 'next door'._  
   lie: "There's nothing next door! There's a cheap COPY next door!" · calm: "Last year they used a tent. It blew away. Ha."  
-- Round 3: sore = "How are you being paid?" · tell: _She looks at her roof and smiles._  
+- Round 3: sore = "How are you being paid?" · why: _She looks at her roof and smiles._  
   lie: "PAID? WHAT? PARDON? ...In advance would be nice." · calm: "In the bath, dear. Nobody ever looks."  
 
 **Lottie Count** · cracks → E15 (Interview: Lottie Count (rattled)): "He was found in four MINUTES last year! FOUR!"  
-- Round 1: sore = "What were you doing at ten past two?" · tell: _She gets to 206 in her head, and coughs._  
+- Round 1: sore = "What were you doing at ten past two?" · why: _She gets to 206 in her head, and coughs._  
   lie: "Counting! Out loud! All of it! In order!" · calm: "Rule 9: 'until the last player is found'. It's very clear."  
-- Round 2: sore = "What did you think of last year's final?" · tell: _The whistle falls out of her mouth at 'last year'._  
+- Round 2: sore = "What did you think of last year's final?" · why: _The whistle falls out of her mouth at 'last year'._  
   lie: "It was fine. It was short. Short can be fine. It was TOO SHORT." · calm: "Of course I do. Eventually. There's no rush."  
-- Round 3: sore = "What have you got planned after this?" · tell: _She counts something on her fingers. Portholes, maybe._  
+- Round 3: sore = "What have you got planned after this?" · why: _She counts something on her fingers. Portholes, maybe._  
   lie: "After? I haven't planned anything! It's not till the 14th!" · calm: "By the hour. We all are. Ask anybody. Ask ALL of them."  
 
 ## Forensics Lab (Forensic runs one sample per case; wrong pick locks 10 s, wrong reagent order foams over for 20 s)

@@ -305,32 +305,32 @@ Papyrus & Sons Paper Co. is $48,000 short ahead of Friday's audit. Last night so
 - **[J9] Whose car was it?** (identify, Scene Photos) → E42 (ID report: the car in the lot)  
   - Rosa saw it at half past seven. What fits the description? (mini game) finds **Doug's car**: Big and brown, Grill sticker, Smells of onions  
 
-## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)
+## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees their nerves)
 
-Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on another question only bad cop adds 1. Stress 7+ = lawyer, interview over. Stress 4-6 after round 3 = crack.
+Ask the sore question the way the chart in the manual says: once in 2 rounds (easy) or twice in 3 (tricky, brutal) and they crack. In brutal drawers they want a lawyer after 2 mistakes.
 
 **Linda Crane** · cracks → E24 (Interview: Linda Crane (rattled)): "Fine. I kept a copy. I'll tell you what's on it."  
-- Round 1: sore = "Who has a key to accounting?" · tell: _She touches the key ring on her calculator holster whenever keys come up._  
+- Round 1: sore = "Who has a key to accounting?" · why: _She touches the key ring on her calculator holster whenever keys come up._  
   lie: "Keys? I don't hand out keys. I barely hand out staples." · calm: "I left at 17:30. My bus is at 17:42. I have never missed it."  
-- Round 2: sore = "Who is Gus Tavish?" · tell: _Her lips go tight every time someone says 'Gus'._  
+- Round 2: sore = "Who is Gus Tavish?" · why: _Her lips go tight every time someone says 'Gus'._  
   lie: "I only asked about him once. Once is not a lot. It's the minimum." · calm: "I use a black pen. Always. Green ink is for monsters."  
-- Round 3: sore = "Passed over for anything lately?" · tell: _She adjusts her glasses chain whenever promotions come up. Hard._  
+- Round 3: sore = "Passed over for anything lately?" · why: _She adjusts her glasses chain whenever promotions come up. Hard._  
   lie: "Passed over? I'm perfectly content as Senior. Senior. Not Head. Fine." · calm: "My money is fine. It's in a spreadsheet. Colour-coded."  
 
 **Theo Marsh** · cracks → E25 (Interview: Theo Marsh (rattled)): "Okay, okay. I wasn't making sales calls. But I saw something."  
-- Round 1: sore = "Where were you at 19:12?" · tell: _He rattles his lucky dice keychain whenever anyone says a time._  
+- Round 1: sore = "Where were you at 19:12?" · why: _He rattles his lucky dice keychain whenever anyone says a time._  
   lie: "19:12? On the phone. Selling. Hard. Very hard selling." · calm: "I left late. Dedicated. Check my call log. Please don't check my call log."  
-- Round 2: sore = "Who touched the payroll binder?" · tell: _He checks his hair in the window whenever the binder comes up._  
+- Round 2: sore = "Who touched the payroll binder?" · why: _He checks his hair in the window whenever the binder comes up._  
   lie: "Never touched it. Never even seen it. Is it nice? I bet it's nice." · calm: "Gus? Never met him. Is he in sales? He's not beating my numbers."  
-- Round 3: sore = "Any money trouble?" · tell: _He spins his dice whenever money comes up. Snake eyes, twice._  
+- Round 3: sore = "Any money trouble?" · why: _He spins his dice whenever money comes up. Snake eyes, twice._  
   lie: "Money trouble? I'm Top Seller. It says so on my mug. I bought the mug." · calm: "Side business? I barely have a front business."  
 
 **Doug Pruitt** · cracks → E15 (Interview: Doug Pruitt (cracked)): "Can we take a break? I need to walk my dog. My employee. My dog."  
-- Round 1: sore = "Where were you at 19:12?" · tell: _He clicks his green pen whenever 19:12 comes up. Click click click._  
+- Round 1: sore = "Where were you at 19:12?" · why: _He clicks his green pen whenever 19:12 comes up. Click click click._  
   lie: "I was home by 17:15. Watching a documentary. About shredders. No. About dogs." · calm: "I leave at 17:00 sharp. Everybody knows that. It's my brand."  
-- Round 2: sore = "Who is Gus Tavish?" · tell: _His mustache twitches every time someone says 'Gus'._  
+- Round 2: sore = "Who is Gus Tavish?" · why: _His mustache twitches every time someone says 'Gus'._  
   lie: "Gus is a real person. Good worker. Never late. Never seen. Very private." · calm: "Green is a common colour. Lots of people love green. It's nature's colour."  
-- Round 3: sore = "Got a side business?" · tell: _He licks his lips whenever food or a side business comes up._  
+- Round 3: sore = "Got a side business?" · why: _He licks his lips whenever food or a side business comes up._  
   lie: "Side business? I have one job. And one hot dog. For lunch. A normal amount of hot dogs." · calm: "I'm the office manager. I don't need money. I have the supply closet."  
 
 ## Forensics Lab (Forensic runs one sample per case; wrong pick locks 10 s, wrong reagent order foams over for 20 s)

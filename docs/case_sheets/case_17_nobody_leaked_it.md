@@ -306,32 +306,32 @@ This one is embarrassing. The Nobody Agency keeps a secret list called 'Things W
 - **[J9] What was in slot B7?** (identify, Scene Photos) → E42 (ID report: what was in B7)  
   - People noticed three things about it. What fits the description? (mini game) finds **A refilled tube**: Upside down, Weighs nothing, Rattles like paper  
 
-## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)
+## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees their nerves)
 
-Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on another question only bad cop adds 1. Stress 7+ = lawyer, interview over. Stress 4-6 after round 3 = crack.
+Ask the sore question the way the chart in the manual says: once in 2 rounds (easy) or twice in 3 (tricky, brutal) and they crack. In brutal drawers they want a lawyer after 2 mistakes.
 
 **Rhoda Moss** · cracks → E15 (Interview: Rhoda Moss (rattled)): "You lot found a PUMPKIN! And it was a PIE!"  
-- Round 1: sore = "Where were you at twenty to five?" · tell: _A drip falls off the can at 'twenty to five'._  
+- Round 1: sore = "Where were you at twenty to five?" · why: _A drip falls off the can at 'twenty to five'._  
   lie: "Floor one, love. With the ferns. Ask the ferns." · calm: "I don't use the machine. I bring a tomato."  
-- Round 2: sore = "Does the Agency do a good job?" · tell: _She turns a pot round so it's facing the wall._  
+- Round 2: sore = "Does the Agency do a good job?" · why: _She turns a pot round so it's facing the wall._  
   lie: "I'm sure you do your best. With the big ones. The famous ones." · calm: "Paid? For plants? They pay me in leaves."  
-- Round 3: sore = "Who would you ring if you lost something?" · tell: _She looks at you for a long time._  
+- Round 3: sore = "Who would you ring if you lost something?" · why: _She looks at you for a long time._  
   lie: "Who would I ring? Who would I RING?" · calm: "It's a newspaper, love. They'll print what they like."  
 
 **Buck Pane** · cracks → E24 (Interview: Buck Pane (rattled)): "I can't go UP! I get to rung THREE and I go all COLD!"  
-- Round 1: sore = "Where were you at twenty to five?" · tell: _He looks at the ceiling at 'twenty to five', then quickly at the floor._  
+- Round 1: sore = "Where were you at twenty to five?" · why: _He looks at the ceiling at 'twenty to five', then quickly at the floor._  
   lie: "Up a ladder! High up! Really, really high!" · calm: "I like C4. I don't know what B7 is."  
-- Round 2: sore = "Does the Agency do a good job?" · tell: _He's cleaning the table. It was clean._  
+- Round 2: sore = "Does the Agency do a good job?" · why: _He's cleaning the table. It was clean._  
   lie: "Good job? You could do with a cleaner window. Upstairs. I mean, I DID it." · calm: "I get paid Fridays."  
-- Round 3: sore = "How do you spell 'unsolved'?" · tell: _He counts on his fingers. Six letters._  
+- Round 3: sore = "How do you spell 'unsolved'?" · why: _He counts on his fingers. Six letters._  
   lie: "How do you spell... is it seventeen down? Is it NOBODY?" · calm: "I'd like them to print the answers. The day before."  
 
 **Vince Crisp** · cracks → E25 (Interview: Vince Crisp (rattled)): "I was IN the machine! With my SANDWICH!"  
-- Round 1: sore = "What do you know about slot B7?" · tell: _Something in his jacket goes 'crunch' at 'B7'._  
+- Round 1: sore = "What do you know about slot B7?" · why: _Something in his jacket goes 'crunch' at 'B7'._  
   lie: "She's empty! She's broken! She's got nothing to do with my sandwich!" · calm: "Twenty to five? Doing the colas. They're heavy, colas."  
-- Round 2: sore = "Has anybody paid you today?" · tell: _His hand goes to his wallet._  
+- Round 2: sore = "Has anybody paid you today?" · why: _His hand goes to his wallet._  
   lie: "Paid? No! Yes! It's not what it looks like! It's CLEVERER than that!" · calm: "It's plastic. Even I know that, and I lick things."  
-- Round 3: sore = "Who would you ring if you lost something?" · tell: _He looks at the machine as if it might tell._  
+- Round 3: sore = "Who would you ring if you lost something?" · why: _He looks at the machine as if it might tell._  
   lie: "If I LOST something? I'd just reach in and... no. I'd ring somebody. I'd be on hold." · calm: "A photo of me. Holding a big cheque. No reason."  
 
 ## Forensics Lab (Forensic runs one sample per case; wrong pick locks 10 s, wrong reagent order foams over for 20 s)

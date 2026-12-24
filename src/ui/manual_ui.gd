@@ -25,6 +25,7 @@ const WORDS: Dictionary = {
 	"tapes": ["They have a tape of the place as it is now.", "What's written on the tape?", "Go down the list. One thing is different."],
 	"fits": ["They have photos. You have what the witness said, in their own words.", "What are the photos of?", "Rule them out one by one."],
 	"route": ["They have a map without a single time on it.", "How did they get there?", "Have them read out the streets."],
+	"nerves": ["You have the glass by the Interrogation door. They can't see a nervous suspect from where they sit.", "What did the suspect get to drink?", "Look at the glass first, then look it up here."],
 	"mix": ["They have bottles with symbols, and a flask.", "What shape is the flask?", "Order matters. So do eyebrows."],
 }
 const TAB: Array[Color] = [Color(0.93, 0.56, 0.42), Color(0.55, 0.75, 0.86), Color(0.95, 0.77, 0.36), Color(0.62, 0.78, 0.52), Color(0.80, 0.66, 0.86), Color(0.90, 0.68, 0.72), Color(0.72, 0.72, 0.70), Color(0.86, 0.72, 0.54)]
@@ -314,6 +315,8 @@ class PageArt:
 				for i: int in 2:
 					draw_line(o + Vector2(0, i * u), o + Vector2(2 * u, i * u), Look.INK, u * 0.12)
 				draw_polyline(PackedVector2Array([o, o + Vector2(u, 0), o + Vector2(u, u), o + Vector2(2 * u, u)]), Look.RED, u * 0.10)
+			"nerves":
+				MiniArt.cup(self, Rect2(size.x / 2 - 90, 20, 180, 170) if big else Rect2(size.x - 84, 8, 70, size.y - 20), which[0])
 			"match":
 				if big:
 					MiniArt.ground(self, Rect2(size.x / 2 - 150, 20, 300, 160), "MUD")

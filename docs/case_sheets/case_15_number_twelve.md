@@ -305,32 +305,32 @@ The Number 12 bus is late. It's now three hours late. It was parked outside the 
 - **[J9] What was on the back of the truck?** (identify, Scene Photos) → E42 (ID report: what Trev saw)  
   - Trev's ticket has three clues on it. What fits the description? (mini game) finds **A bouncy castle**: Big and square, Has windows, Wobbles  
 
-## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)
+## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees their nerves)
 
-Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on another question only bad cop adds 1. Stress 7+ = lawyer, interview over. Stress 4-6 after round 3 = crack.
+Ask the sore question the way the chart in the manual says: once in 2 rounds (easy) or twice in 3 (tricky, brutal) and they crack. In brutal drawers they want a lawyer after 2 mistakes.
 
 **Sheila Crank** · cracks → E24 (Interview: Sheila Crank (rattled)): "I got a PERFECT! On HARD! And nobody SAW!"  
-- Round 1: sore = "Where were you at half past ten?" · tell: _Her left foot starts tapping at 'half past ten'._  
+- Round 1: sore = "Where were you at half past ten?" · why: _Her left foot starts tapping at 'half past ten'._  
   lie: "Bun! Two minutes! It was a very chewy bun!" · calm: "Can I drive one? Thirty years. You just have to be firm."  
-- Round 2: sore = "What do you think of the Number 12's route?" · tell: _She looks sad when you say 'route'._  
+- Round 2: sore = "What do you think of the Number 12's route?" · why: _She looks sad when you say 'route'._  
   lie: "I love it! Tesco and back! Who'd want more than Tesco and back?" · calm: "They're lovely. They snore in tune."  
-- Round 3: sore = "What's in your pockets?" · tell: _She jingles._  
+- Round 3: sore = "What's in your pockets?" · why: _She jingles._  
   lie: "Nothing! Forty coins! For the... parking!" · calm: "They should bring it back with a full tank, that's all."  
 
 **Gavin Slick** · cracks → E25 (Interview: Gavin Slick (rattled)): "It was a CASTLE! She's SIX! All right? I'm NICE!"  
-- Round 1: sore = "Where were you at half past ten?" · tell: _He wipes icing off his tie at 'half past ten'._  
+- Round 1: sore = "Where were you at half past ten?" · why: _He wipes icing off his tie at 'half past ten'._  
   lie: "At my desk! My desk has a flag on it! Never mind why!" · calm: "I own forty buses. I've never sat in one."  
-- Round 2: sore = "Have you been near the lockers?" · tell: _A sticker falls out of his sleeve._  
+- Round 2: sore = "Have you been near the lockers?" · why: _A sticker falls out of his sleeve._  
   lie: "Lockers? I was in the key cupboard, for stickers! Just stickers!" · calm: "The Thursday Club? Old people. Future customers. Hello!"  
-- Round 3: sore = "Would you like to go to the seaside?" · tell: _His face goes soft at 'seaside'. He puts it back._  
+- Round 3: sore = "Would you like to go to the seaside?" · why: _His face goes soft at 'seaside'. He puts it back._  
   lie: "I hate the seaside! I hate fun! I've got a reputation!" · calm: "Prison. Or a sticker."  
 
 **Enid Bracket** · cracks → E15 (Interview: Enid Bracket (cracked)): "Doreen has never SEEN the SEA!"  
-- Round 1: sore = "What did you have for lunch?" · tell: _She checks an invisible mirror at 'lunch'._  
+- Round 1: sore = "What did you have for lunch?" · why: _She checks an invisible mirror at 'lunch'._  
   lie: "A sandwich, dear. At home. No chips. Who said chips?" · calm: "Can I drive a bus? At my age? What a thing to ask a lady."  
-- Round 2: sore = "Have you been near the lockers?" · tell: _Her handbag shuts itself._  
+- Round 2: sore = "Have you been near the lockers?" · why: _Her handbag shuts itself._  
   lie: "Lockers? What would I want with a locker, dear? I've got a handbag." · calm: "The Thursday Club are my friends. Fourteen of us. Thirteen today."  
-- Round 3: sore = "Would you like to go to the seaside?" · tell: _There's sand in her shoe. It makes a noise._  
+- Round 3: sore = "Would you like to go to the seaside?" · why: _There's sand in her shoe. It makes a noise._  
   lie: "The seaside? It's very far. It's forty-one minutes. I'd imagine." · calm: "I should think a nice warm drink, dear. Whoever they are."  
 
 ## Forensics Lab (Forensic runs one sample per case; wrong pick locks 10 s, wrong reagent order foams over for 20 s)

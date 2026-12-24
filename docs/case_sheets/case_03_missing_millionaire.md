@@ -311,32 +311,32 @@ Eccentric shipping millionaire Reginald Vanderhoff vanished from his own 70th bi
 - **[J9] Which boat was it?** (identify, Scene Photos) → E43 (ID report: the boat)  
   - A crab fisherman saw one go by. What fits the description? (mini game) finds **The Golden Goose**: White hull, Goose on the front, No lights on  
 
-## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)
+## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees their nerves)
 
-Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on another question only bad cop adds 1. Stress 7+ = lawyer, interview over. Stress 4-6 after round 3 = crack.
+Ask the sore question the way the chart in the manual says: once in 2 rounds (easy) or twice in 3 (tricky, brutal) and they crack. In brutal drawers they want a lawyer after 2 mistakes.
 
 **Percy Vanderhoff** · cracks → E16 (Interview: Percy Vanderhoff (cracked)): "Fine! FINE. It was a boat. A small boat. A boat-ette."  
-- Round 1: sore = "Did you leave the ballroom tonight?" · tell: _He re-ties the sweater on his shoulders every time someone says 'leave'._  
+- Round 1: sore = "Did you leave the ballroom tonight?" · why: _He re-ties the sweater on his shoulders every time someone says 'leave'._  
   lie: "Leave? The ballroom? Never. I was the ballroom. I was its heart." · calm: "I gave a toast. It was moving. People wept. Mostly from the punch."  
-- Round 2: sore = "Why are your clothes wet?" · tell: _He wiggles his damp boat shoes whenever anyone says 'wet'._  
+- Round 2: sore = "Why are your clothes wet?" · why: _He wiggles his damp boat shoes whenever anyone says 'wet'._  
   lie: "Punch. It was punch. Salty punch. A coastal recipe." · calm: "Emails? I don't know how emails work. I have people for that."  
-- Round 3: sore = "Any debts we should know about?" · tell: _He goes pale at the word 'debt'. Paler than the sweater._  
+- Round 3: sore = "Any debts we should know about?" · why: _He goes pale at the word 'debt'. Paler than the sweater._  
   lie: "Debts? I'm an entrepreneur. We don't have debts. We have 'runway'." · calm: "Uncle Reggie is a dear. Was. Is! Is a dear."  
 
 **Cassandra Vanderhoff** · cracks → E25 (Interview: Cassandra Vanderhoff (rattled)): "All right. I stepped out. I saw them go."  
-- Round 1: sore = "Did you leave the ballroom tonight?" · tell: _She lowers her sunglasses whenever someone asks if she left. Then puts them back._  
+- Round 1: sore = "Did you leave the ballroom tonight?" · why: _She lowers her sunglasses whenever someone asks if she left. Then puts them back._  
   lie: "I didn't move. Not one sequin. Ask the sequins." · calm: "I was in the ballroom. Everyone saw me. I'm very hard to miss."  
-- Round 2: sore = "Who had the boathouse key?" · tell: _Her hand goes to her clutch whenever keys come up. Something jingles._  
+- Round 2: sore = "Who had the boathouse key?" · why: _Her hand goes to her clutch whenever keys come up. Something jingles._  
   lie: "Keys? I don't carry keys. I carry a small, empty purse." · calm: "This gown cost more than your car. It does not get wet."  
-- Round 3: sore = "Who inherits the fortune?" · tell: _She stiffens at the word 'inherit'. Everyone looks at her when they say it._  
+- Round 3: sore = "Who inherits the fortune?" · why: _She stiffens at the word 'inherit'. Everyone looks at her when they say it._  
   lie: "I don't even know what's in the will. I've never read it. Twice." · calm: "Reginald and I were very happy. He liked boats. I liked shoes."  
 
 **Mr. Higgins** · cracks → E26 (Interview: Mr. Higgins (rattled)): "Very well. My bag. And the boat. In that order."  
-- Round 1: sore = "Where were you at 21:15?" · tell: _His eyebrows rise a millimetre whenever 21:00 comes up. For him, that's screaming._  
+- Round 1: sore = "Where were you at 21:15?" · why: _His eyebrows rise a millimetre whenever 21:00 comes up. For him, that's screaming._  
   lie: "Serving drinks. In the ballroom. With great dignity and no detours." · calm: "Thirty-one years. I have never left a ballroom without permission."  
-- Round 2: sore = "Who had the boathouse key?" · tell: _He straightens his gloves whenever the boathouse comes up._  
+- Round 2: sore = "Who had the boathouse key?" · why: _He straightens his gloves whenever the boathouse comes up._  
   lie: "The boathouse key is where it always is. I assume. I haven't looked. Tonight." · calm: "Butlers do not get wet, sir. It is in the contract."  
-- Round 3: sore = "How did Reginald treat you?" · tell: _His jaw sets whenever anyone asks how Reginald treated him._  
+- Round 3: sore = "How did Reginald treat you?" · why: _His jaw sets whenever anyone asks how Reginald treated him._  
   lie: "Mr. Vanderhoff is a fine employer. Thirty-one years. No raise. Fine employer." · calm: "I inherit nothing. I have made peace with that. Mostly."  
 
 ## Forensics Lab (Forensic runs one sample per case; wrong pick locks 10 s, wrong reagent order foams over for 20 s)

@@ -449,16 +449,16 @@ func desk_shots(prefix: String, snap: Callable) -> void:
 	var iv := o.get_node("Interrogation") as Interrogation
 	var case_1: Dictionary = (o.get_node("Director") as Director)._cases["case_01"]
 	var mugs: Array = (case_1["suspects"] as Array).map(func(s: Dictionary) -> Dictionary: return s["mug"])
-	var talk := {"phase": "pick", "round": 0, "rounds": 3, "name": "", "stance": "", "result": "", "open": true, "can_print": false, "mugs": mugs, "mug": {}, "log": [],
+	var talk := {"phase": "pick", "round": 0, "rounds": 3, "name": "", "asked": "", "drink": "TEA", "note": "", "result": "", "open": true, "can_print": false, "mugs": mugs, "mug": {}, "log": [],
 		"choices": (case_1["suspects"] as Array).map(func(s: Dictionary) -> String: return s["name"])}
 	iv._c_talk(talk)
 	await _wait(0.4)
 	await snap.call(prefix + "_desk_who.png")
-	talk.merge({"phase": "stance", "name": "Marty Bloom", "mug": mugs[2], "choices": Interrogation.STANCES}, true)
+	talk.merge({"phase": "stance", "asked": "Why was a blue tarp involved?", "name": "Marty Bloom", "mug": mugs[2], "choices": Interrogation.STANCES}, true)
 	iv._c_talk(talk)
 	await _wait(0.4)
 	await snap.call(prefix + "_desk_stance.png")
-	talk.merge({"phase": "question", "round": 1, "stance": "Say nothing", "choices": ["Explain the dolly tracks to the food court.", "Why was a blue tarp involved?", "Tell me about pass V-07."],
+	talk.merge({"phase": "question", "round": 1, "asked": "", "note": "hit", "choices": ["Explain the dolly tracks to the food court.", "Why was a blue tarp involved?", "Tell me about pass V-07."],
 		"log": [{"who": "LEAD", "stance": "Say nothing", "text": "Where were you after the gates locked at 22:00?"}, {"who": "SUSPECT", "text": "Home! Baking. I mean sleeping. Sleep-baking. It's a condition."}]}, true)
 	iv._c_talk(talk)
 	await _wait(0.4)
@@ -468,7 +468,7 @@ func desk_shots(prefix: String, snap: Callable) -> void:
 	await _wait(0.4)
 	await snap.call(prefix + "_desk_cracked.png")
 	(o.get_node("InterviewUI") as InterviewUI).close()
-	(o.get_node("InterviewUI") as InterviewUI)._on_observer({"name": "Marty Bloom", "round": 1, "rounds": 3, "stress": 3, "lawyer_at": 7, "crack_at": 4, "tell": "He grips his apron when you say 'tarp'.", "lead": "Cat", "result": ""})
+	(o.get_node("InterviewUI") as InterviewUI)._on_observer({"name": "Marty Bloom", "phase": "question", "round": 1, "rounds": 3, "level": 0, "near": true, "signs": ["SWEATING"], "hits": 1, "need": 2, "slips": 0, "fuse": 9, "by": "Cat", "result": ""})
 	await _wait(0.4)
 	await snap.call(prefix + "_desk_glass.png")
 	(o.get_node("InterviewUI") as InterviewUI)._on_observer({})

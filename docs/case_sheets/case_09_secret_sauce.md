@@ -304,32 +304,32 @@ Auntie Mo's Mystery Sauce has been a secret for forty years. This morning at the
 - **[J9] Whose jacket was in the hedge?** (identify, Scene Photos) → E42 (ID report: the jacket)  
   - Sandra waved a baguette at it. What fits the description? (mini game) finds **Jasper's kitchen jacket**: Burnt sleeves, Paprika collar, Truck on the back  
 
-## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)
+## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees their nerves)
 
-Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on another question only bad cop adds 1. Stress 7+ = lawyer, interview over. Stress 4-6 after round 3 = crack.
+Ask the sore question the way the chart in the manual says: once in 2 rounds (easy) or twice in 3 (tricky, brutal) and they crack. In brutal drawers they want a lawyer after 2 mistakes.
 
 **Bruno Falk** · cracks → E24 (Interview: Bruno Falk (rattled)): "I'm Brenda! All right? I'M BRENDA."  
-- Round 1: sore = "Where were you on Friday at ten?" · tell: _He wipes his chin when anyone says Friday at ten. A bit of beard comes off._  
+- Round 1: sore = "Where were you on Friday at ten?" · why: _He wipes his chin when anyone says Friday at ten. A bit of beard comes off._  
   lie: "Asleep! In bed! In a normal bed, not a hedge!" · calm: "I put a mug on it. Good coaster."  
-- Round 2: sore = "Tell me about the kitchen office." · tell: _He licks his lips when the kitchen comes up._  
+- Round 2: sore = "Tell me about the kitchen office." · why: _He licks his lips when the kitchen comes up._  
   lie: "Never been near the kitchen. Never smelled it. Lovely smell." · calm: "BigBun? They put sugar in a bun. I don't talk to them."  
-- Round 3: sore = "Is Auntie Mo a good boss?" · tell: _His eyes fill up when anyone mentions Auntie Mo._  
+- Round 3: sore = "Is Auntie Mo a good boss?" · why: _His eyes fill up when anyone mentions Auntie Mo._  
   lie: "She's all right. Her chips are all right. They changed my life." · calm: "I'd like the spatula. I'd like it fairly."  
 
 **Tilly Rooke** · cracks → E25 (Interview: Tilly Rooke (rattled)): "I corrected it. I'm not proud. I am a little proud."  
-- Round 1: sore = "What did you do with your copy?" · tell: _She clicks a red pen under the table when her copy comes up._  
+- Round 1: sore = "What did you do with your copy?" · why: _She clicks a red pen under the table when her copy comes up._  
   lie: "I burned it. I don't correct things I've burned." · calm: "I was at Pretzel Palace. It's all online. Two stars."  
-- Round 2: sore = "How well do you know BigBun?" · tell: _She moves a pear-shaped brooch out of sight when BigBun is mentioned._  
+- Round 2: sore = "How well do you know BigBun?" · why: _She moves a pear-shaped brooch out of sight when BigBun is mentioned._  
   lie: "I've never accepted a gift. Fruit isn't a gift. It's a garnish." · calm: "I don't care for leeks. They're onions with ideas."  
-- Round 3: sore = "Who should win the Golden Spatula?" · tell: _She almost smiles at the words 'Golden Spatula'. She's the only judge._  
+- Round 3: sore = "Who should win the Golden Spatula?" · why: _She almost smiles at the words 'Golden Spatula'. She's the only judge._  
   lie: "The judging is secret. It's not Mo. It's Mo. It's a secret." · calm: "I want a hot meal and a quiet table."  
 
 **Jasper Quill** · cracks → E15 (Interview: Jasper Quill (cracked)): "It had FLAMES down the side! What would YOU have done?"  
-- Round 1: sore = "Where were you on Friday at ten?" · tell: _He sniffs whenever anyone says Friday at ten. It isn't the onions this time._  
+- Round 1: sore = "Where were you on Friday at ten?" · why: _He sniffs whenever anyone says Friday at ten. It isn't the onions this time._  
   lie: "Home! In bed! Dreaming of... nothing. Not trucks." · calm: "My copy's on the kitchen wall. I know it by heart. By nose."  
-- Round 2: sore = "Why is there a leek on the menu?" · tell: _He goes the colour of a leek at the word 'leek'._  
+- Round 2: sore = "Why is there a leek on the menu?" · why: _He goes the colour of a leek at the word 'leek'._  
   lie: "It's decoration! Everyone puts a leek on things! It isn't hiding anything!" · calm: "The office? That's where the aprons live."  
-- Round 3: sore = "What do you want most in the world?" · tell: _He makes a tiny steering motion with both hands at 'what do you want most'._  
+- Round 3: sore = "What do you want most in the world?" · why: _He makes a tiny steering motion with both hands at 'what do you want most'._  
   lie: "Nothing! Happy where I am! Peeling! Beep beep! I mean, peeling." · calm: "Mo's the best. She hums when she stirs."  
 
 ## Forensics Lab (Forensic runs one sample per case; wrong pick locks 10 s, wrong reagent order foams over for 20 s)

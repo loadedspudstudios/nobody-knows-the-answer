@@ -366,8 +366,8 @@ for f, base, c, cid in dealt_cases():
     if cond == "short_paper" and max(key_roles.count(r) for r in ROLES) > 2: errs.append(f"{cid}: one role holds more than 2 key-link items, but there are only 2 sheets each")
     # P20-05: nothing left over from the template
     if "TODO" in json.dumps(c): errs.append(f"{cid}: still has {json.dumps(c).count('TODO')} TODOs")
-    # P10-06: the Interrogation Room script. One interview per case: Field (P26-03) picks 1 of 3 suspects, then 3 rounds
-    # of stance + 1 of 3 questions. Each suspect has one sore question per round (the observer's tell points at it)
+    # P10-06: the Interrogation Room script. One interview per case: Field (P26-03) picks 1 of 3 suspects, then 2 or 3
+    # rounds of 1 of 3 questions + a stance (P33-14: Question a suspect). Each suspect has one sore question per round
     # and cracks into a hidden Field statement.
     iv = c.get("interrogation")
     if iv is not None:
@@ -649,13 +649,13 @@ for f, base, c, cid in dealt_cases():
             L.append("")
     iv = c.get("interrogation")
     if iv:
-        L += ["## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)", "",
-              "Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on another question only bad cop adds 1. "
-              "Stress 7+ = lawyer, interview over. Stress 4-6 after round 3 = crack.", ""]
+        L += ["## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees their nerves)", "",
+              "Ask the sore question the way the chart in the manual says: once in 2 rounds (easy) or twice in 3 (tricky, brutal) and they crack. "
+              "In brutal drawers they want a lawyer after 2 mistakes.", ""]
         for sid, sc in iv["suspects"].items():
             L.append(f"**{sus[sid]['name']}** · cracks → {sc['crack']} ({ev[sc['crack']]['title']}): \"{sc['crack_line']}\"  ")
             for i, r in enumerate(sc["rounds"]):
-                L.append(f"- Round {i+1}: sore = \"{iv['questions'][i][r['sore']]}\" · tell: _{r['tell']}_  ")
+                L.append(f"- Round {i+1}: sore = \"{iv['questions'][i][r['sore']]}\" · why: _{r['tell']}_  ")
                 L.append(f"  lie: \"{r['lie']}\" · calm: \"{r['calm']}\"  ")
             L.append("")
     lab = c.get("forensics_lab")

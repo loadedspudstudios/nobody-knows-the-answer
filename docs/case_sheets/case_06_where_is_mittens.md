@@ -311,32 +311,32 @@ Mittens, an orange tabby of considerable size and zero loyalty, has vanished fro
 - **[J9] Which wagon rolled past?** (identify, Scene Photos) → E43 (ID report: the wagon)  
   - The doorbell heard it before it saw it. What fits the description? (mini game) finds **Kevin's wagon**: Red, Blanket on top, Meows  
 
-## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)
+## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees their nerves)
 
-Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on another question only bad cop adds 1. Stress 7+ = lawyer, interview over. Stress 4-6 after round 3 = crack.
+Ask the sore question the way the chart in the manual says: once in 2 rounds (easy) or twice in 3 (tricky, brutal) and they crack. In brutal drawers they want a lawyer after 2 mistakes.
 
 **Kevin Pham** · cracks → E16 (Interview: Kevin Pham (cracked)): "OKAY. Fine. But for the record, she LIKES the tree house."  
-- Round 1: sore = "What route did you take this morning?" · tell: _He tightens his helmet strap whenever someone asks about his route._  
+- Round 1: sore = "What route did you take this morning?" · why: _He tightens his helmet strap whenever someone asks about his route._  
   lie: "Normal route. Very normal. Professional. I definitely went past houses." · calm: "I was delivering papers. I'm a professional. Here's my card."  
-- Round 2: sore = "Why was a wagon meowing?" · tell: _He looks at his wagon every time someone says 'meow'._  
+- Round 2: sore = "Why was a wagon meowing?" · why: _He looks at his wagon every time someone says 'meow'._  
   lie: "That was me. I meow. When I deliver. It's my brand." · calm: "Tuna is a normal food. For growing boys. Lots of tuna."  
-- Round 3: sore = "Who wants the reward?" · tell: _His eyes light up whenever someone says 'reward'._  
+- Round 3: sore = "Who wants the reward?" · why: _His eyes light up whenever someone says 'reward'._  
   lie: "Reward? There's a reward? How much? I mean, how sad." · calm: "Mittens is a nice cat. I'm a nice finder. We're very nice."  
 
 **Dennis Trout** · cracks → E25 (Interview: Dennis Trout (rattled)): "Fine. I washed the car. And I saw a violation."  
-- Round 1: sore = "Where were you at 07:40?" · tell: _He blows his whistle a little whenever 07:40 comes up. Nervous habit._  
+- Round 1: sore = "Where were you at 07:40?" · why: _He blows his whistle a little whenever 07:40 comes up. Nervous habit._  
   lie: "Indoors. Reading the rulebook. Out loud. To myself." · calm: "I was home. As the HOA requires."  
-- Round 2: sore = "Why was a wagon meowing?" · tell: _He clicks his pen whenever the wagon comes up. He wants to write it a ticket._  
+- Round 2: sore = "Why was a wagon meowing?" · why: _He clicks his pen whenever the wagon comes up. He wants to write it a ticket._  
   lie: "Didn't see a wagon. Didn't hear a wagon. Wagons are rule 31." · calm: "I don't buy tuna. Tuna is a smell violation."  
-- Round 3: sore = "Does Mittens bother you?" · tell: _His knuckles go white on the clipboard whenever anyone asks if Mittens bothers him._  
+- Round 3: sore = "Does Mittens bother you?" · why: _His knuckles go white on the clipboard whenever anyone asks if Mittens bothers him._  
   lie: "Bother me? She sleeps on my car. Every day. It's fine. It's FINE." · calm: "Rewards are an HOA matter. Forms are required."  
 
 **Barb Kowalski** · cracks → E26 (Interview: Barb Kowalski (rattled)): "All right. I feed her. Every morning. Except today."  
-- Round 1: sore = "When did you last see Mittens?" · tell: _Her cat earrings jingle whenever someone asks when she last saw Mittens._  
+- Round 1: sore = "When did you last see Mittens?" · why: _Her cat earrings jingle whenever someone asks when she last saw Mittens._  
   lie: "Weeks. Months. Who's Mittens? Never heard of her. Lovely cat." · calm: "I was in my garden. Gardening. Not cat-related."  
-- Round 2: sore = "Who buys that tuna?" · tell: _She clutches her cat tote whenever tuna is mentioned. It clinks._  
+- Round 2: sore = "Who buys that tuna?" · why: _She clutches her cat tote whenever tuna is mentioned. It clinks._  
   lie: "Tuna? I'm a vegetarian. Since this morning." · calm: "My backyard has tomatoes. And no cats. Usually."  
-- Round 3: sore = "Have you ever wanted a cat?" · tell: _She smiles sadly at the word 'cat'. Very sadly._  
+- Round 3: sore = "Have you ever wanted a cat?" · why: _She smiles sadly at the word 'cat'. Very sadly._  
   lie: "I'm not a cat lady. I'm a lady who has cat things. Big difference." · calm: "Rewards are vulgar. Although $50 is $50."  
 
 ## Forensics Lab (Forensic runs one sample per case; wrong pick locks 10 s, wrong reagent order foams over for 20 s)

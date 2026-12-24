@@ -305,32 +305,32 @@ The Golden Jackpot at Lucky Lil's Bingo Hall is drawn in secret at 19:00 and cal
 - **[J9] What did they point with?** (identify, Scene Photos) → E42 (ID report: the thing on the easel)  
   - The Palace crowd wrote three things down. What fits the description? (mini game) finds **A knitting needle**: Thin and metal, Has a 4 on it, Chewed  
 
-## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)
+## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees their nerves)
 
-Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on another question only bad cop adds 1. Stress 7+ = lawyer, interview over. Stress 4-6 after round 3 = crack.
+Ask the sore question the way the chart in the manual says: once in 2 rounds (easy) or twice in 3 (tricky, brutal) and they crack. In brutal drawers they want a lawyer after 2 mistakes.
 
 **Dot Pringle** · cracks → E15 (Interview: Dot Pringle (cracked)): "Sixty YEARS! I had it WARM! They put a PILLAR in it!"  
-- Round 1: sore = "Where were you at twenty past seven?" · tell: _She drops a stitch at 'twenty past seven'. She never drops a stitch._  
+- Round 1: sore = "Where were you at twenty past seven?" · why: _She drops a stitch at 'twenty past seven'. She never drops a stitch._  
   lie: "Sat! I was sat! Ask my cardigan!" · calm: "The office? Anyone with a card and a good excuse, dear."  
-- Round 2: sore = "How did you feel about the new pillar?" · tell: _The needles go off like a machine gun at 'pillar'._  
+- Round 2: sore = "How did you feel about the new pillar?" · why: _The needles go off like a machine gun at 'pillar'._  
   lie: "What pillar? I like pillars! I LOVE a pillar!" · calm: "The Palace? Common. Warm, though. So I've heard."  
-- Round 3: sore = "Who saw the sheet with the numbers on?" · tell: _She slides the back of her hand under the table._  
+- Round 3: sore = "Who saw the sheet with the numbers on?" · why: _She slides the back of her hand under the table._  
   lie: "Numbers? I can't see numbers. I'm eighty-four." · calm: "When I'm nervous? I've never been nervous. I knit."  
 
 **Nigel Gold** · cracks → E24 (Interview: Nigel Gold (rattled)): "Her name is SUE! Her name is SUE and she's a very good listener!"  
-- Round 1: sore = "What did you do straight after the draw?" · tell: _He looks at the car park every time you say 'after'._  
+- Round 1: sore = "What did you do straight after the draw?" · why: _He looks at the car park every time you say 'after'._  
   lie: "I warmed up my voice! My voice! For forty minutes!" · calm: "I can get in, I can get in. I do the draw."  
-- Round 2: sore = "What do you think of Full House Palace?" · tell: _His teeth stop shining for a second._  
+- Round 2: sore = "What do you think of Full House Palace?" · why: _His teeth stop shining for a second._  
   lie: "The Palace? I've never danced there! I mean, never BEEN there!" · calm: "The pillar? I bow to it. It's only polite."  
-- Round 3: sore = "What do you do with your hands when you're nervous?" · tell: _His hands are holding something that isn't there. It's cone-shaped._  
+- Round 3: sore = "What do you do with your hands when you're nervous?" · why: _His hands are holding something that isn't there. It's cone-shaped._  
   lie: "I hold a microphone! A microphone! A big, orange microphone!" · calm: "The jackpot? New shoes. New shoes."  
 
 **Kayleigh Finch** · cracks → E25 (Interview: Kayleigh Finch (rattled)): "It's an EGG! 42 is an EGG!"  
-- Round 1: sore = "What did you do straight after the draw?" · tell: _Something in her pocket cracks._  
+- Round 1: sore = "What did you do straight after the draw?" · why: _Something in her pocket cracks._  
   lie: "After the draw I counted them! Ninety! Exactly ninety round things!" · calm: "Twenty past seven? Singing. They like the one about the boat."  
-- Round 2: sore = "Does anyone here owe you anything?" · tell: _She looks at the drinks machine and sighs._  
+- Round 2: sore = "Does anyone here owe you anything?" · why: _She looks at the drinks machine and sighs._  
   lie: "Nobody owes me anything! Nothing round, anyway!" · calm: "The Palace use plastic balls. I can't even look at them."  
-- Round 3: sore = "Who saw the sheet with the numbers on?" · tell: _She rattles the word 'numbers' right out of you._  
+- Round 3: sore = "Who saw the sheet with the numbers on?" · why: _She rattles the word 'numbers' right out of you._  
   lie: "The sheet? I didn't look! I only saw it wasn't 42!" · calm: "I'd buy the rest of the jet ski. The front."  
 
 ## Forensics Lab (Forensic runs one sample per case; wrong pick locks 10 s, wrong reagent order foams over for 20 s)

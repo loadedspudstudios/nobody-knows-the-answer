@@ -90,6 +90,8 @@ func host_begin(case_data: Dictionary) -> void:
 					kinds.append(kind)
 				_games["%s/%d" % [j["id"], i]] = {"kind": kind, "role": j["role"], "tool": j["tool"], "title": j["title"], "try": 0, "lock_ms": 0, "last": "", "done": false,
 					"job": j["id"], "step": i, "test": str(s.get("test", "")), "at": (s.get("options", []) as Array).map(func(o: Dictionary) -> Array: return o.get("at", []))}
+	if case_data.has("interrogation") and "interrogation" in case_data.get("rooms", []):
+		kinds.append("nerves")  # Interrogation asks for a deal every round (host_nerves)
 	host_deal(levels_for(kinds, int(case_data["difficulty"]), _rng("levels")))
 	_c_strikes.rpc(0, "")
 
@@ -186,6 +188,19 @@ func host_answer(peer: int, id: String, attempt: int, index: int) -> bool:
 	return false
 
 
+## P33-14: how nervous the suspect in the chair gets about each question of this round. The case says which one hurts.
+func host_nerves(round_n: int, sore: int) -> Dictionary:
+	var game := MiniGame.of("nerves")
+	game.want_page = MiniGame.pick(_rng("nerves/drink"), _pages["nerves"])["which"][0]
+	var half := game.deal(_levels["nerves"], _rng("nerves/%d" % round_n), _pages["nerves"], facts)
+	var signs: Array = half["seen"]["signs"]
+	var was := int(half["answer"]) / 3
+	var hurts: Array = signs[was]
+	signs[was] = signs[sore]
+	signs[sore] = hurts
+	return {"level": _levels["nerves"], "drink": half["seen"]["page"], "signs": signs, "way": int(half["answer"]) % 3}
+
+
 ## P33-04: a mistake the whole team feels. After three the clock is as fast as it gets.
 func host_strike(why: String) -> void:
 	strikes = mini(strikes + 1, MAX_STRIKES)
@@ -227,7 +242,7 @@ func _send(peer: int, id: String) -> void:
 func _send_manual(peer: int) -> void:
 	var out: Array = []
 	for k: String in _pages:
-		var role: String = _games.values().filter(func(g: Dictionary) -> bool: return g["kind"] == k)[0]["role"]
+		var role: String = Roles.FIELD if k == "nerves" else _games.values().filter(func(g: Dictionary) -> bool: return g["kind"] == k)[0]["role"]
 		out.append({"kind": k, "role": role, "title": MiniGame.of(k).title(), "pages": (_pages[k] as Array).duplicate(true)})
 	views_sent.append({"peer": peer, "what": "manual", "role": Roles.LEAD, "data": out})
 	_c_manual.rpc_id(peer, out)
