@@ -404,7 +404,7 @@ func _things() -> Dictionary:
 		work.host_sync_to(1)
 		mg.host_sync_to(1)
 		var thing := things[MiniGames.THING[kind]] as Gadget
-		d.roles[1] = [Roles.LEAD]
+		d.roles[1] = [Roles.LEAD if g["role"] != Roles.LEAD else Roles.FIELD]  # not theirs
 		thing.host_interact(me)
 		var refused := not ui.is_open() and not thing.get_prompt(me).contains(Gadget.WHAT[thing.kind][2])
 		d.roles[1] = [g["role"]]
@@ -437,6 +437,10 @@ func _things() -> Dictionary:
 	for id: String in digs:
 		(inv._dig_host[id] as Dictionary).merge(digs[id], true)
 	return out
+
+
+const STAND: Dictionary = {"tv": [Vector3(0.75, 0.05, 1.6), 0.95], "chem": [Vector3(1.7, 0.05, 0.5), 0.95], "map": [Vector3(1.5, 0.05, 0.2), 0.3], "files": [Vector3(-1.5, 0.05, 0.4), 0.9], "manual": [Vector3(0.1, 0.05, 1.2), 0.1],
+	"pad": [Vector3(0.0, 0.05, 1.2), 0.1], "judge": [Vector3(0.0, 0.05, 1.5), 0.1]}
 
 
 func _table(ui: Node) -> MiniView.Table:
@@ -655,10 +659,10 @@ func shots(prefix: String, snap: Callable) -> void:
 		var me := Player.find(get_tree(), 1)
 		for n: Node in get_tree().get_nodes_in_group("gadgets"):
 			var at := (n as Node3D).global_position
-			var big := (n as Gadget).kind in ["tv", "chem"]
-			var from := at * Vector3(1, 0, 1) + (Vector3(1.7, 0.05, 0.5) if (n as Gadget).kind == "chem" else Vector3(0.75, 0.05, 1.6) if big else Vector3(0.1, 0.05, 1.0 if (n as Gadget).kind != "manual" else 1.2))
+			var spot: Array = STAND.get((n as Gadget).kind, [Vector3(0.1, 0.05, 1.0), 0.1])  # where to stand, and how high to look
+			var from := at * Vector3(1, 0, 1) + (spot[0] as Vector3)
 			me.global_position = from
-			var to := at + Vector3(0, 0.95 if big else 0.1, 0) - (from + Vector3(0, (me.get("_camera") as Node3D).global_position.y - me.global_position.y, 0))
+			var to := at + Vector3(0, spot[1], 0) - (from + Vector3(0, (me.get("_camera") as Node3D).global_position.y - me.global_position.y, 0))
 			me.set("_yaw", atan2(-to.x, -to.z))
 			me.set("_pitch", atan2(to.y, Vector2(to.x, to.z).length()))
 			await _wait(0.8)
@@ -814,9 +818,9 @@ func desks(prefix: String, snap: Callable) -> void:
 	_scene().add_child(cam)
 	cam.fov = 60
 	cam.current = true
-	for id: String in ["LeadDesk", "IntelDesk", "FieldDesk"]:
+	for id: String in ["LeadDesk", "IntelDesk", "FieldDesk", "ForensicBench"]:
 		var desk := (_scene().find_child(id, true, false) as Node3D).global_transform
-		for v: Array in [["top", Vector3(0, 3.0, 0.4)], ["seat", Vector3(0.1, 1.7, 1.5)], ["room", Vector3(1.6, 2.0, 3.4)]]:
+		for v: Array in [["top", Vector3(0, 2.4 if id == "LeadDesk" else 3.0, 0.4)], ["seat", Vector3(0.1, 1.7, 1.5)], ["room", Vector3(1.6, 2.0, 3.4)]]:
 			cam.global_position = desk * (v[1] as Vector3)
 			cam.look_at(desk * Vector3(0, 0.7, 0))
 			await _wait(0.4)

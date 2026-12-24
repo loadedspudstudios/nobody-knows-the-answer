@@ -1,9 +1,10 @@
 class_name ExamUI
 extends CanvasLayer
 ## P25-01..03: the exam table in the Forensics Lab. A sealed bag comes off the tray; turn the thing under the UV lamp
-## until a print glows; photograph it dead centre; let the lab's computer find whose it is. Then pack it.
+## until a print glows; photograph it dead centre; find the same print in the case of slides. Then pack it.
 
 const DESIGN: Vector2 = Vector2(1100, 680)
+const SLIDES: Vector2 = Vector2(MiniView.WIDE + GadgetUI.PAD * 2, GadgetUI.TOP + GadgetUI.HEAD + MicroscopeTables.TALL + GadgetUI.PAD)
 const MAT: Rect2 = Rect2(44, 96, 760, 540)
 const SIDE: Rect2 = Rect2(828, 96, 230, 540)
 const LAMP: float = 92.0
@@ -94,8 +95,11 @@ func _refresh() -> void:
 		close()
 		return
 	var step := "done" if v["done"] else str((v["now"] as Dictionary)["type"])
-	if step in ["compare", "done"]:
+	_desk.resize(SLIDES if step == "compare" else DESIGN, 0.95 if step == "compare" else 0.92)
+	if step == "done":
 		_show_computer(step)
+	elif step == "compare":
+		_show_slides()
 	elif not _open.get(_id, false):
 		_show_bag(v)
 	else:
@@ -130,6 +134,25 @@ func _cut(bag: Bag) -> void:
 	_open[_id] = true
 	if _desk.visible and _screen == "bag":
 		_refresh()
+
+
+# --- the microscope, with the case of slides (P33-24) ------------------------------------------------
+
+func _show_slides() -> void:
+	if _screen == "compare":
+		return
+	_panel.visible = false
+	_desk.visible = true
+	_desk.lay_out("MICROSCOPE")
+	if _game().is_empty():  # on its way
+		return
+	Sfx.play_ui(get_tree(), "thunk", -8.0)
+	_screen = "compare"
+	var view := MiniView.make(str(_game()["id"]))
+	view.on_desk = true
+	view.position = Vector2(GadgetUI.PAD, GadgetUI.TOP)
+	view.size.x = MiniView.WIDE
+	_desk.add_child(view)
 
 
 # --- the lamp and the camera -----------------------------------------------------------------------
@@ -213,9 +236,6 @@ func _show_computer(step: String) -> void:
 		_panel.power_on()
 	_panel.clear_body()
 	var page := RetroScreen.page(_panel.body)
-	if step == "compare":
-		page.add_child(CaseworkView.make(_id, 1100))
-		return
 	var v := _work().mine(_id)
 	var item := CaseworkView.item_of(self, str(v["eid"]))
 	var inv := get_parent().get_node("Investigation") as Investigation

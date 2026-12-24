@@ -16,10 +16,12 @@ signal spoiled_changed
 const KIND_OF: Dictionary = {"lift": "lift", "crossref": "fake", "faces": "faces", "labtest": "mix", "phone": "wave", "travel": "route", "warrant": "judge", "timeline": "timeline", "lie": "lie"}  # dig action -> mini game
 const SECOND_LAB: Array[String] = ["D17", "D18"]  # the labtest a teammate asks for: Run the right test
 const STEP_KIND: Dictionary = {"compare": "match", "uv": "uv", "ripped": "ripped", "money": "money", "camera": "camera", "record": "record", "message": "message", "phone": "witness", "tape": "tapes", "fits": "fits"}  # job step -> mini game
-## P33-23, P33-24: played on a thing in the office (Gadget), not on a computer: mini game -> which thing.
-const THING: Dictionary = {"wave": "scope", "tapes": "tv", "faces": "faces", "lift": "microscope", "match": "microscope", "ripped": "microscope", "mix": "chem", "test": "chem"}
-const WHERE: Dictionary = {"scope": "on the oscilloscope", "tv": "on the TV", "faces": "on the face board", "microscope": "at the microscope", "chem": "in the chemistry lab"}
-const JOB_KIND: Dictionary = {"scene": "tapes", "compare": "match"}  # jobs that are done on one thing from start to finish
+## P33-23 to P33-26: played on a thing in the office (Gadget), not on a computer: mini game -> which thing.
+const THING: Dictionary = {"wave": "scope", "tapes": "tv", "faces": "faces", "lift": "microscope", "match": "microscope", "ripped": "microscope", "mix": "chem", "test": "chem",
+	"witness": "phone", "fits": "clipboard", "route": "map", "fake": "cards", "record": "files", "message": "files", "judge": "judge", "timeline": "pad", "lie": "pad"}
+const WHERE: Dictionary = {"scope": "on the oscilloscope", "tv": "on the TV", "faces": "on the face board", "microscope": "at the microscope", "chem": "in the chemistry lab",
+	"phone": "on the phone", "clipboard": "on the clipboard", "map": "on the wall map", "cards": "in the card tray", "files": "in the filing cabinet", "judge": "on the phone", "pad": "on the notepad"}
+const JOB_KIND: Dictionary = {"scene": "tapes", "compare": "match", "witness": "witness", "identify": "fits", "search": "record"}  # jobs that are done on one thing from start to finish
 const WRONG_LOCK_S: float = 8.0
 const MAX_STRIKES: int = 3
 const SCRAP_RANGE: float = 2.0  # P33-15: close enough to hand over half a page

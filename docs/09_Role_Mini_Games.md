@@ -54,15 +54,22 @@ A clue only hangs under its own word. In drawers E and F the nine slots push NOT
 
 ## The mini games
 
-These are played on things in the office: highlight one and press [E], and its own screen opens (P33-23 to P33-26). They are not on the computer.
+These are played on things in the office: highlight one and press [E], and its own screen opens (P33-23 to P33-26). They are not on the computer, except Follow the money and Camera wall: bank records and camera pictures live there.
 
 | Thing | Mini games |
 |---|---|
 | Microscope with a case of glass slides, Forensics desk | Lift the print (F1), Match the pattern (F2), Put it back together (F6) |
 | Chemistry lab, a bench by the Forensics desk | Mix the chemicals (F4), Run the right test (F5) |
+| Card tray, Intelligence desk | Find the fake (I1) |
 | Oscilloscope, Intelligence desk | Trace the call (I4) |
+| Filing cabinet, by the CCTV room | Find the right record (I5), Crack the message (I6) |
+| Phone, Field desk | Phone a witness (D1) |
 | TV cart, beside the Field desk | Search the scene (D2) |
+| Clipboard, Field desk | What fits the description? (D3) |
+| City map, on the wall next to TEAMWORK | Could they get there? (D4) |
 | Face board, Field desk | Follow the details (D6) |
+| Phone, on the island | Convince the judge (L4) |
+| Notepad, on the island | Build the timeline (L5), Catch the lie (L6) |
 
 "From" says what it starts from: **in the game**, **rework** (a simple version exists) or **new**. All of them need a manual page and three levels.
 
@@ -95,7 +102,7 @@ These are played on things in the office: highlight one and press [E], and its o
 | D1 | Phone a witness | In the game | What the witness says and how they sound | How to handle that type of person. "If they mention their cat, be friendly. Never ask about the time first." | Chatty witness, 1 question that matters | 3 questions, the wrong tone makes them less sure | Changes mood in the middle, hangs up after 2 bad questions |
 | D2 | Search the scene | In the game | VHS tapes for the VCR of an old TV. Grab one and push it in: a second of white noise, then the scene as it is now (house, office, backyard) | How the space looked before. Find what changed | 1 tidy spot, 3 things to check | 3 spots, normal clutter | 3 messy spots by torchlight, 1 harmless change |
 | D3 | What fits the description? | In the game, now objects only | Photos of objects from the case: vehicles, tools, bags, weapons. Never people (that is D6) | The witness's own silly words. "It was a sort of angry van. If it had a roof rack, the dent was on the other side." | 2 objects, nothing alike | 3 objects that each fit most of it | 6 near twins, and one thing the witness said is wrong |
-| D4 | Could they get there? | Rework of the travel check | A map on the PC with streets and no times. Draw the route | How long each street takes and what was closed. "Mill Lane is 4 minutes. If it rained, double it for bikes." | 1 road, walking only | 3 routes: foot, bike, car | Roadworks, a locked gate, a stop on the way |
+| D4 | Could they get there? | Rework of the travel check | A map on the wall with streets and no times. Draw the route | How long each street takes and what was closed. "Mill Lane is 4 minutes. If it rained, double it for bikes." | 1 road, walking only | 3 routes: foot, bike, car | Roadworks, a locked gate, a stop on the way |
 | D5 | Question a suspect | In the game | The suspect and 3 questions each round. Always dealt with L3 | The Lead sees the suspect's nerves through the glass and a chart of what they mean | They sweat as soon as you're close | 3 rounds, normal temper | A calm liar with a short fuse |
 | D6 | Follow the details | New (replaces "Follow the tracks") | A "Guess Who?" board: 16 mugshots, 4 by 4, in a sketch artist's style, picked at random with the victim among them. Tap a face to turn it down until one matches the eyewitness reports | What the eyewitnesses reported: clothes, height, which way they look | The first report leaves 4 clear people | It leaves 6, and other players' clues fill the gaps | It leaves 8 who look alike |
 
