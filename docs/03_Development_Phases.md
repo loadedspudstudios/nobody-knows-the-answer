@@ -925,6 +925,8 @@ _P33-24:_ Josh: "The chemicals should be on a chemistry lab to interact with, fi
 - One thing can now hold several digs and jobs ("Next one"), and a job goes on there until it is finished: `MiniGames.on_thing()`. The report can be packed right there.
 - Pictures: `KINDS=things,lift,match,ripped`, `--p33_shots`.
 
+_P33-25:_ the chemistry lab is [a bench of its own](img/p33_chembench.jpg) (PROP_ChemBench) against the wall by the Forensics desk. Mix the chemicals (`ChemTable`): take a bottle off the shelf and pour it into the flask; click an empty one to take it out again. Run the right test is the machine at the other end. The HANG IN THERE poster and its plant moved half a metre to make room.
+
 | ID | Task | Owner | Size |
 |---|---|---|---|
 | P33-08 ✅ | Forensics, upgraded: Match the pattern (F2), UV lamp search (F3), Mix the chemicals (F4) | C | L |
@@ -948,6 +950,7 @@ _P33-24:_ Josh: "The chemicals should be on a chemistry lab to interact with, fi
 | P33-21 ✅ | Refit `tools/case_odds.py` and `tools/busy_report.py` to the new tasks; full smoke test with 4 clients | C | M |
 | P33-23 ✅ | The TV, the oscilloscope, the face board and the manual are used by hand: highlight one, press [E], its own screen opens. They leave the computer. VHS tapes are dragged into the VCR (Josh, 2026-12-23) | C | M |
 | P33-24 ✅ | The microscope: put the evidence under it, turn it and look through the prints; an open case of glass slides to match with (Josh, 2026-12-23) | C | L |
+| P33-25 ✅ | The chemistry lab: a bench where you pour the bottles into the flask by hand, and run the test machine (Josh, 2026-12-23) | C | L |
 | P33-22 | Playtest one case from every drawer, then tune the counts and levels | J | M |
 
 ## Phase 22: Final polish (after the external playtest)

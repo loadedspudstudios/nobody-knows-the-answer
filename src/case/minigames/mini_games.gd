@@ -17,8 +17,8 @@ const KIND_OF: Dictionary = {"lift": "lift", "crossref": "fake", "faces": "faces
 const SECOND_LAB: Array[String] = ["D17", "D18"]  # the labtest a teammate asks for: Run the right test
 const STEP_KIND: Dictionary = {"compare": "match", "uv": "uv", "ripped": "ripped", "money": "money", "camera": "camera", "record": "record", "message": "message", "phone": "witness", "tape": "tapes", "fits": "fits"}  # job step -> mini game
 ## P33-23, P33-24: played on a thing in the office (Gadget), not on a computer: mini game -> which thing.
-const THING: Dictionary = {"wave": "scope", "tapes": "tv", "faces": "faces", "lift": "microscope", "match": "microscope", "ripped": "microscope"}
-const WHERE: Dictionary = {"scope": "on the oscilloscope", "tv": "on the TV", "faces": "on the face board", "microscope": "at the microscope"}
+const THING: Dictionary = {"wave": "scope", "tapes": "tv", "faces": "faces", "lift": "microscope", "match": "microscope", "ripped": "microscope", "mix": "chem", "test": "chem"}
+const WHERE: Dictionary = {"scope": "on the oscilloscope", "tv": "on the TV", "faces": "on the face board", "microscope": "at the microscope", "chem": "in the chemistry lab"}
 const JOB_KIND: Dictionary = {"scene": "tapes", "compare": "match"}  # jobs that are done on one thing from start to finish
 const WRONG_LOCK_S: float = 8.0
 const MAX_STRIKES: int = 3

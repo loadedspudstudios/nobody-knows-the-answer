@@ -1,10 +1,11 @@
 class_name Gadget
 extends StaticBody3D
 ## P33-23: a thing on a desk with mini games of its own: the oscilloscope, the TV with its tapes, the face board,
-## the microscope and the Lead's manual. Point at it, press [E], and it fills the screen (GadgetUI). The computer has nothing to do with it.
+## the microscope, the chemistry lab and the Lead's manual. Point at it, press [E], and it fills the screen (GadgetUI). The computer has nothing to do with it.
 
 const WHAT: Dictionary = {  # which thing -> [whose, what it's called, what you do with it, when there is nothing to do]
 	"microscope": [Roles.FORENSIC, "The microscope", "Use the microscope", "Just an eyelash. Yours."],
+	"chem": [Roles.FORENSIC, "The chemistry lab", "Use the chemistry lab", "It bubbles. Best not to ask."],
 	"scope": [Roles.INTEL, "The oscilloscope", "Trace the call", "Nobody's on the line."],
 	"tv": [Roles.FIELD, "The TV", "Watch the tapes", "There's nothing on."],
 	"faces": [Roles.FIELD, "The face board", "Find the witness", "Nobody here you need."],

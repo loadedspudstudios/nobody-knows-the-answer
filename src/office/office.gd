@@ -722,6 +722,9 @@ func _build_desks() -> void:
 	var cart := Gadget.make("tv", "PROP_TVCart", Vector3(0.62, 1.2, 0.48), 0.35)  # P33-17: Field's tapes, clear of where the cat jumps down
 	cart.position = Vector3(-8.15, 0, -2.9)
 	add_child(cart)
+	var bench := Gadget.make("chem", "PROP_ChemBench", Vector3(1.6, 1.42, 0.62), PI / 2)  # P33-25: against the wall by the Forensics desk
+	bench.position = Vector3(-W / 2 + 0.42, 0, 0.68)
+	add_child(bench)
 	_build_lunch_placard()
 
 
@@ -1003,14 +1006,14 @@ func _build_dressing() -> void:
 	_clock_label.position = Vector3(3.8, 2.33, -D / 2 + 0.192)
 	dress.add_child(_clock_label)
 	# A16 plants.
-	for spot: Vector3 in [Vector3(-9.35, 0, 1.9), Vector3(9.3, 0, 4.95), Vector3(9.5, 0, -1.25), Vector3(-9.5, 0, -1.25), Vector3(9.5, 0, 2.65)]:  # P10: the NW plant moved under "HANG IN THERE"
+	for spot: Vector3 in [Vector3(-9.4, 0, 2.06), Vector3(9.3, 0, 4.95), Vector3(9.5, 0, -1.25), Vector3(-9.5, 0, -1.25), Vector3(9.5, 0, 2.65)]:  # P10: the NW plant moved under "HANG IN THERE"
 		var plant := _box(dress, "FloorPlant", Vector3(0.45, 1.2, 0.45), spot + Vector3(0, 0.6, 0), "plant")
 		_swap_visual(plant, "PROP_PlantFloor", Vector3(0, -0.6, 0), randf() * TAU)
 	# A15: the waiting area's armchairs moved into the Break Room (P18-09); its door is here now.
 	# Motivational posters (comedic details).
 	var posters: Array[Array] = [
 		["TEAMWORK", "Because Nobody\ncan do it alone.", "blue", Vector3(-W / 2 + 0.11, 1.7, -1.2), PI / 2],
-		["HANG IN THERE", "(the plant\ndid not)", "mint", Vector3(-W / 2 + 0.11, 1.7, 1.2), PI / 2],
+		["HANG IN THERE", "(the plant\ndid not)", "mint", Vector3(-W / 2 + 0.11, 1.7, 2.08), PI / 2],
 		["EVIDENCE", "There is no 'I' in\nevidence. There are two.", "coral", Vector3(-5.0, 1.75, D / 2 - 0.11), PI],
 		["SYNERGY", "We don't know\nwhat it means either.", "mustard", Vector3(5.0, 1.75, D / 2 - 0.11), PI],
 	]
@@ -1036,7 +1039,7 @@ func _build_dressing() -> void:
 		["PRINTER (HAUNTED?)", Vector3(5.0, 0.98, -5.94), 0.0],
 		["WATER", Vector3(9.19, 1.0, 6.2), -PI / 2],
 		["ISLAND (NOT A REAL ISLAND)", Vector3(-1.505, 0.78, 0.0), -PI / 2],
-		["COAT", Vector3(-9.45, 1.3, 0.13), 0.0],
+		["LAB (NOT A KITCHEN)", Vector3(-W / 2 + 0.115, 1.62, 0.68), PI / 2],
 		["DOOR", Vector3(-W / 2 + 0.2, 1.1, 3.2), PI / 2],
 		["WALL", Vector3(W / 2 - 0.11, 0.4, 2.2), -PI / 2],
 		["FLOOR", Vector3(0.0, 0.006, 1.2), 0.0],
