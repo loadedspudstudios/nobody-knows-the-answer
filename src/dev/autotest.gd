@@ -345,9 +345,12 @@ func _run_host_loop() -> void:
 	_host_checks["timeout_is_a_failed_case"] = res.get("solved", true) == false
 	var act := get_tree().current_scene.get_node("Activity") as Activity
 	var rep_ok: bool = int(act.last_report.get("party_size", 0)) == d.roles.size() and (act.last_report.get("players", []) as Array).size() == d.roles.size()
+	var tasks_done := 0
 	for pl: Dictionary in act.last_report.get("players", []):
 		rep_ok = rep_ok and pl.has("busy_pct") and pl.has("longest_gap_s") and float(pl["busy_pct"]) >= 0.0
-	_host_checks["telemetry_report_at_%d_players" % d.roles.size()] = rep_ok and (act.last_report.get("busy_pct_by_role", {}) as Dictionary).size() == 4
+		rep_ok = rep_ok and int(pl["tasks"][0]) <= int(pl["tasks"][1])  # P33-21
+		tasks_done += int(pl["tasks"][0])
+	_host_checks["telemetry_report_at_%d_players" % d.roles.size()] = rep_ok and tasks_done >= 6 and (act.last_report.get("busy_pct_by_role", {}) as Dictionary).size() == 4
 	_host_checks["paper_enforced"] = inv.paper.values().min() >= 0
 	_host_checks["case_recorded"] = d._agency.history.size() == history_before + 1
 	d.request_continue()

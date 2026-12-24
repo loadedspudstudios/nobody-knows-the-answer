@@ -10,6 +10,9 @@ role pairings at 2 and 3 players.
 
 P32-06: also the real win rate per drawer and per case, next to the drawer's target in data/case_tiers.json. First tries
 only: a team that has seen a case before would make it look easier than it is.
+
+P33-21: also how much of its dealt set each player finished and how many strikes the team took, per drawer and party size,
+to retune `tasks` and `mini` in data/case_tiers.json. Cases logged before P33-21 don't have those numbers and are left out.
 """
 import json, os, sys, glob
 from collections import defaultdict
@@ -48,12 +51,39 @@ def main():
         ok, total = passed[n]
         print(f"{n} players: exit test met in {ok} of {total} cases")
     win_rates(rows)
+    task_sets(rows)
+
+
+def task_sets(rows):
+    tiers, cases = files()
+    sets = defaultdict(list)  # (drawer, players, the Lead's or not) -> [(done, dealt)]
+    strikes = defaultdict(list)
+    for r in rows:
+        if r.get("case") not in cases or "strikes" not in r: continue
+        key = (cases[r["case"]]["difficulty"], r["party_size"])
+        strikes[key].append(r["strikes"])
+        for p in r["players"]: sets[key + ("lead" in p["roles"],)].append(p["tasks"])
+    if not strikes: return
+    print("\nTasks done of the tasks dealt, per player, and strikes per case:")
+    print(f"  {'drawer':<14}{'players':>7}{'Lead':>14}{'others':>14}{'full sets':>11}{'strikes':>9}")
+    for key in sorted(strikes):
+        def avg(lead):
+            got = sets[key + (lead,)]
+            return f"{sum(d for d, _ in got) / len(got):.1f} of {sum(n for _, n in got) / len(got):.1f}" if got else "-"
+        both = sets[key + (True,)] + sets[key + (False,)]
+        full = 100 * sum(d >= n for d, n in both) / len(both)
+        t = tiers[key[0]]
+        print(f"  {t['letter'] + ' ' + t['name']:<14}{key[1]:>7}{avg(True):>14}{avg(False):>14}{full:>10.0f}%{sum(strikes[key]) / len(strikes[key]):>9.1f}")
+
+
+def files():
+    root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
+    tiers = {t["tier"]: t for t in json.load(open(os.path.join(root, "case_tiers.json"), encoding="utf-8"))}
+    return tiers, {c["id"]: c for c in (json.load(open(f, encoding="utf-8")) for f in glob.glob(os.path.join(root, "cases", "*.json")))}
 
 
 def win_rates(rows):
-    root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
-    tiers = {t["tier"]: t for t in json.load(open(os.path.join(root, "case_tiers.json"), encoding="utf-8"))}
-    cases = {c["id"]: c for c in (json.load(open(f, encoding="utf-8")) for f in glob.glob(os.path.join(root, "cases", "*.json")))}
+    tiers, cases = files()
     first = {}
     for r in rows:
         if r.get("case") in cases: first.setdefault(r["case"], bool(r.get("solved")))
