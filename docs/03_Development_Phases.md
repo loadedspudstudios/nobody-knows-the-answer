@@ -1,5 +1,7 @@
 # Development Phases and Tasks
 
+Version 1.0 · 2026-12-24 · Case Depth added: Phases 34 to 39, one per case drawer
+
 Version 0.9 · 2026-12-23 · Phase 32 built: six case drawers from easy to unsolvable, and eight new cases
 
 Version 0.8 · 2026-12-22 · Phase 31 built: a female body, more clothes, hair and skin tones, ridiculous hats, and a comic intro you make yourself
@@ -31,12 +33,14 @@ Order rationale: networking and the session state machine come first because eve
 | 5 | **31: character expansion** (female body, skin tones, hats, comic intros) | Built out of order at Josh's request; Josh's playtest open |
 | 6 | **28: social behavior** (emotes, custom stickers, claimed desk items) | Built; Josh's playtest open |
 | 6b | **32: six case drawers** (18 cases, easy to unsolvable) | Built at Josh's request; Josh's playtest open |
+| 6c | 33: role mini games and the Lead's manual | Built; Josh's playtests open |
+| 6d | **34 to 39: Case Depth** (2 or 3 culprits per case, deeper proof per drawer; one phase per drawer, Easy first) | Designed, not started |
 | 7 | 7: external playtest of the full game | Not started |
 | 8 | 22: final polish | Not started |
 | 9 | 23: Steam (was Phase 8) | Not started |
 | After launch | C1 to C11 content roadmap (C11: 30-piece murder weapon library) (some items pulled forward into 14 to 21; C9 art detail can run alongside any step before 22) | |
 
-**Next to build: Phase 33, role mini games and the Lead's manual** (approved by Josh 2026-12-23). It comes after Phase 32 and before step 7, because it changes how every role plays.
+**Next to build: Phase 34, Case Depth for the Easy drawer** (`docs/10_Case_Depth.md`, asked for by Josh 2026-12-24). Phases 34 to 39 come before step 7, because they change what every case asks of a team.
 
 ---
 
@@ -957,6 +961,103 @@ _P33-26:_ the rest of the desk. Field phones witnesses on the phone, looks at ph
 | P33-26 ✅ | A thing for every other mini game that fits one: phone, clipboard, wall map, card tray, filing cabinet, and for the Lead a phone and a notepad (Josh, 2026-12-23) | L F I | L |
 | P33-22 | Playtest one case from every drawer, then tune the counts and levels | J | M |
 
+## Phases 34 to 39: Case Depth (run before Phase 7)
+
+Added 2026-12-24 at Josh's request. The structure, the numbers and the culprits of all 18 cases are in [`10_Case_Depth.md`](10_Case_Depth.md). In short: every case gets 2 or 3 possible culprits, the clues that prove the answer come out of the mini games, and each drawer needs one more clue than the drawer before it.
+
+One phase per drawer, easiest first, so every phase ends with three finished cases to play. Phase 34 also builds the machinery the others use. Until its phase comes, a drawer plays as it does today.
+
+| Phase | Drawer | Cases | Clues needed (2 / 3 / 4 players) | Culprits | New culprits to write | What the drawer adds |
+|---|---|---|---|---|---|---|
+| 34 | A Easy | 001, 006, 008 | 3 / 4 / 5 | 3 each | 6 | The structure itself |
+| 35 | B Medium | 002, 007, 009 | 4 / 5 / 6 | 3 each | 6 | All three questions need a pair of clues |
+| 36 | C Tricky | 003, 004, 005 | 5 / 6 / 7 | 3 each | 6 | The first chain, and clashes that need a third clue |
+| 37 | D Hard | 010, 011, 012 | 6 / 7 / 8 | 2 each | 3 | Two chains, and clues that no longer name anybody |
+| 38 | E Brutal | 013, 014, 015 | 7 / 8 / 9 | 2 each | 3 | A chain for every question, around the framed suspect |
+| 39 | F Unsolvable | 016, 017, 018 | 8 / 9 / 10 | 2 each | 3 | A four-clue chain where no clue says it outright |
+
+**"A case" in the tasks below means:** its theme, every culprit's proof, secrets and room scenes, a pass over the opening so that it gives nothing away, a cold read of every culprit, the case sheet, and the validator green for 2, 3 and 4 players.
+
+## Phase 34: Case Depth, Easy
+
+**Exit test:** the same team plays case 001 three times and meets more than one culprit; nobody can tell which from the opening; no team can answer before anybody has played a mini game; a new team of 4 solves it in 12 minutes.
+
+| ID | Task | Owner | Size |
+|---|---|---|---|
+| P34-01 | Case format: `theme`, `endings` with `proof`, `ways` and `first_on_board`, and the ladder in `data/case_tiers.json`. Cases without `endings` still load. `CASES_README.md`, `CLAUDE.md` and `tools/new_case.py` updated | C | M |
+| P34-02 | The proof checker in `tools/validate_cases.py`: one answer with all needed clues, two or more without any one of them, counts against the ladder, the same opening in every ending. With tests that break each rule | C | L |
+| P34-03 | Dealing a culprit: `CaseVariation` and `tools/case_variants.py` lay the ending over the case. The last culprit is half as likely. In E and F a lost case keeps its culprit. Resume and rejoin keep it too. The ending never leaves the host | C | L |
+| P34-04 | Dealing the mini games: `CaseDealer` and `tools/case_dealer.py` pick one of a clue's `ways`, deal needed clues first, avoid the last run's mini games, use the task numbers per team size, and never hand over a needed clue | C | L |
+| P34-05 | The Lead's three mini games can each earn a needed clue (Build the timeline gives none today) | C | M |
+| P34-06 | The board: clues that already hang there for 2 and 3 players, and scoring and the recap page by steps of the proof instead of three key links | C | M |
+| P34-07 | Case 001 The Purloined Prize Pumpkin: Marty, Gordon, Wendy | C | L |
+| P34-08 | Case 006 Where Is Mittens?: Kevin, Dennis, Barb | C | L |
+| P34-09 | Case 008 Twelve Minus One Penguins: Rex, Nina, Dolly | C | L |
+| P34-10 | Culprits caught: small mugshots on the folder and in the case record, "1 of 3". The Archive keeps one report per culprit | C | M |
+| P34-11 | `tools/case_odds.py` and `tools/busy_report.py` count needed clues; autotest: no ending, proof or `ways` reaches a client; full smoke test with 4 clients | C | M |
+| P34-12 | Playtest each Easy case twice, then tune tasks and clock. Decide whether knowing the culprits makes How and Why too easy | J | M |
+
+## Phase 35: Case Depth, Medium
+
+**Exit test:** every question needs two clues from two people, and a team that solved a case last week still has to prove it this week.
+
+| ID | Task | Owner | Size |
+|---|---|---|---|
+| P35-01 | Medium rules on: 6 clues, three untrue things, ruled-out steps for How | C | S |
+| P35-02 | Case 002 The Shredder Job: Doug, Linda, Theo | C | L |
+| P35-03 | Case 007 The Button Job: Vera, Harold, Pearl | C | L |
+| P35-04 | Case 009 The Sauce Must Not Leave: Jasper, Bruno, Tilly. Must fit two sheets of paper each | C | L |
+| P35-05 | Playtest and tune | J | M |
+
+## Phase 36: Case Depth, Tricky
+
+**Exit test:** testers use red twine for a clash and then go looking for the clue that settles it, without being told to.
+
+| ID | Task | Owner | Size |
+|---|---|---|---|
+| P36-01 | Chains: a step's result can be the end of another step, in the checker, the scoring and the recap page. Every clash needs a clue that settles it | C | M |
+| P36-02 | Case 003 The Missing Millionaire: Percy, Cassandra, Mr. Higgins | C | L |
+| P36-03 | Case 004 Death at the Karaoke Bar: Rhonda, Kyle, Mei | C | L |
+| P36-04 | Case 005 The Lighthouse Gala: Nadia, Felix, Vivian | C | L |
+| P36-05 | Playtest and tune the clock (first guess 18 minutes) | J | M |
+
+## Phase 37: Case Depth, Hard
+
+**Exit test:** no needed clue for Who names the culprit by itself, and testers can say afterwards which clue made it click.
+
+| ID | Task | Owner | Size |
+|---|---|---|---|
+| P37-01 | Clues that describe instead of name: a check that lists every needed clue holding a suspect's name, pass or job, and fails above the drawer's limit | C | M |
+| P37-02 | Case 010 Murder at the Talent Show: Gloria, Dr. Holm. Must still work with the ends of the prints cut off | C | L |
+| P37-03 | Case 011 The Big Cheese Has Rolled: Fern, Colin | C | L |
+| P37-04 | Case 012 Legs Eleven Has Leaked: Dot, Nigel | C | L |
+| P37-05 | Playtest and tune the clock (first guess 18 minutes) | J | M |
+
+## Phase 38: Case Depth, Brutal
+
+**Exit test:** most teams accuse the framed suspect the first time, and agree afterwards that the clues were fair.
+
+| ID | Task | Owner | Size |
+|---|---|---|---|
+| P38-01 | The frame with two endings: the same framed suspect and opening in both, cleared by earned clues in each. The checker proves the frame falls apart | C | M |
+| P38-02 | Case 013 Nobody Is In The Badger: Walt, Ron | C | L |
+| P38-03 | Case 014 Death by Trifle: Marigold, Toby | C | L |
+| P38-04 | Case 015 The Number 12 Is Late: Enid, Sheila | C | L |
+| P38-05 | Playtest and tune the clock (first guess 17 minutes) | J | M |
+
+## Phase 39: Case Depth, Unsolvable
+
+**Exit test:** about 1 team in 20 solves it, and a team that lost can read the report of a later win and see that every step was there.
+
+| ID | Task | Owner | Size |
+|---|---|---|---|
+| P39-01 | Unsolvable rules on: a chain of four clues and five untrue things, checked at 2, 3 and 4 players | C | M |
+| P39-02 | Case 016 Murder on the Miniature Express: Dr. Tack, Percy | C | L |
+| P39-03 | Case 017 Nobody Leaked It: Rhoda, Buck | C | L |
+| P39-04 | Case 018 Where Is Everybody?: Lottie, Dame Honoria. Must still work with a lost voice | C | L |
+| P39-05 | Compare all six drawers in `busy_report.py` and level the ladder | C | S |
+| P39-06 | Playtest and tune the clock (first guess 14 minutes) | J | M |
+
 ## Phase 22: Final polish (after the external playtest)
 
 Added 2026-12-20. Kept near the end on purpose (Josh): content first, then one polish pass on everything, then Steam. Takes what Phase 7's playtests found plus the platform items from C7 that a release needs.
@@ -1168,6 +1269,6 @@ Nine families: 4 + 4 + 3 + 3 + 3 + 3 + 4 + 3 + 3 = 30. Every family has 3 to 5 m
 
 ## Critical path
 
-P0-03 → P0-04 → P1-01 → P1-03 → P2-04 → P3-01 → P3-02 → P3-08 → P3B-01 → P4-01 → P4-04 → P5-01 → (side rooms) → P14-01 → P14-02 → P15-02 → P16-02 → P17-02 → P19-01 → P20-03 → P24-01 → P24-06 → P25-01 → P26-02 → P27-03 → P7 → P22 → P23-02
+P0-03 → P0-04 → P1-01 → P1-03 → P2-04 → P3-01 → P3-02 → P3-08 → P3B-01 → P4-01 → P4-04 → P5-01 → (side rooms) → P14-01 → P14-02 → P15-02 → P16-02 → P17-02 → P19-01 → P20-03 → P24-01 → P24-06 → P25-01 → P26-02 → P27-03 → P34-02 → P34-04 → P34-07 → P7 → P22 → P23-02
 
 The biggest risks are **idle players** (P14-01 measures it before anything else is built on top), **reconnect** (P16-02 is the largest networking task and touches every private data path), **board feel** (P4-03, P4-04: if pinning and stringing isn't satisfying, the signature mechanic fails) and **case clarity** (paper playtests in P0-09 de-risk this cheaply). Added 2026-12-21: **evidence chores** (P24-09: if carrying evidence feels like busywork, shorten the chain before adding more departments' tools). Prototype P4-03 and P4-04 as a single-player toy in Phase 1 spare time if possible.
