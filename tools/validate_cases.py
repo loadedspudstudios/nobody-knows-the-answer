@@ -1,6 +1,6 @@
 import json, re, sys, glob, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import case_variants
+import case_variants, case_dealer
 ROLES = {"lead":"Lead Investigator","forensic":"Forensics Specialist","intel":"Intelligence Analyst","field":"Field Investigator"}
 TOOLS = {"lead":["suspect_files"],"forensic":["print_compare","evidence_exam","lab_request"],
          "intel":["comms_logs","money_records","access_logs"],"field":["witness_statements","scene_photos","location_map"]}
@@ -159,6 +159,35 @@ def check_nobody_knows(c, cid):
         for slot in slots:
             mine = {i for i, e in by.items() if e["role"] in slot}
             if all(any(set(w) <= mine for w in ways[q]) for q in ways): errs.append(f"{cid}: at {n} players, the {'+'.join(slot)} player can settle who, how and why alone")
+def check_slots(c, cid):
+    """P33-19: every item says WHO, HOW or WHY, and an end of a key link says what that link answers."""
+    by = {e["id"]: e for e in c["evidence"]}
+    for e in c["evidence"]:
+        if e.get("slot") not in ("who", "how", "why"): errs.append(f"{cid}: {e['id']} needs slot: who, how or why")
+    for i in {k[x] for k in c["key_links"] for x in ("a", "b")}:
+        if by[i].get("slot") not in {k["answers"] for k in c["key_links"] if i in (k["a"], k["b"])}: errs.append(f"{cid}: {i} is part of a key link, so its slot must be what the link answers")
+def check_deals(c, cid):
+    """P33-20: whatever the dealer gives a team of 2, 3 or 4, nothing the case can be solved with is lost, everybody has a
+    set of the right size with something to ask the Lead about, and there is enough for every slot on the board."""
+    tasks = case_dealer.tasks_of(c); t = case_dealer.TIERS[c["difficulty"] - 1]
+    for r, n in (("lead", 3), ("forensic", 6), ("intel", 6), ("field", 6)):
+        if sum(x["role"] == r for x in tasks.values()) != n: errs.append(f"{cid}: {r} needs exactly {n} tasks to deal from")
+    if t["paper"] * 4 < t["slots"] * 3 + 3: errs.append(f"{cid}: drawer {t['letter']} has too little paper for its slots and the NOT TRUE patch")
+    earned = {x["gives"] for x in tasks.values() if x["gives"]}
+    other = {e["id"] for e in c["evidence"] if e.get("hidden") and e["id"] not in earned and not e.get("inconclusive")}  # the rooms and the visitor
+    for n, slots in case_dealer.SLOTS.items():
+        d = case_dealer.deal(c, n)
+        start = {e["id"] for e in d["evidence"] if not e.get("hidden")}
+        got = start | {tasks[i]["gives"] for s in d["dealt"] for i in s if tasks[i]["gives"]}
+        if got | other != {e["id"] for e in c["evidence"] if not e.get("inconclusive")}: errs.append(f"{cid}: at {n} players a clue is lost: {sorted({e['id'] for e in c['evidence'] if not e.get('inconclusive')} - got - other)}")
+        for s, slot in zip(d["dealt"], slots):
+            lo, hi = (t["lead"], t["lead"]) if "lead" in slot else t["tasks"]
+            if not lo <= len(s) <= hi or len(set(s)) != len(s) or any(tasks[i]["role"] not in slot for i in s): errs.append(f"{cid}: at {n} players the {'+'.join(slot)} player gets a bad set {s}")
+            if all(tasks[i]["solo"] for i in s): errs.append(f"{cid}: at {n} players the {'+'.join(slot)} player has nothing that needs the manual")
+        for h in d["chains"]:
+            if h["from"]["item"] not in got | other: errs.append(f"{cid}: at {n} players chain {h['id']} can never open")
+        for q in ("who", "how", "why"):
+            if sum(e["slot"] == q for e in d["evidence"] if e["id"] in got) < t["slots"] + 1: errs.append(f"{cid}: at {n} players there isn't enough to fill the {q} slots")
 src, out = sys.argv[1], sys.argv[2]
 MODELS = os.path.join(src, "..", "..", "assets", "models", "props")
 # P12: CCTV feed vocabulary (must match src/ui/cctv_feed.gd)
@@ -476,6 +505,8 @@ for f, base, c, cid in dealt_cases():
     else: unlocked_by.setdefault(ve["id"], []).append("visitor at the front desk")
     if not isinstance(vi.get("at"), (int, float)) or not 0.25 <= vi["at"] <= 0.6: errs.append(f"{cid}: visitor 'at' must be a share of the case between 0.25 and 0.6")
     check_jobs(c, cid, hidden, unlocked_by)
+    check_slots(c, cid)
+    if len(errs) == 0: check_deals(c, cid)
     jb = {j["id"]: j for j in c.get("jobs", [])}
     for h in hidden:
         if h not in unlocked_by: errs.append(f"{cid}: hidden item {h} can never be unlocked")
