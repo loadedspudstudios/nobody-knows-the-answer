@@ -181,12 +181,12 @@ func candidates(peer: int) -> Array:
 		var st: Dictionary = inv._dig_host.get(g["id"], {})
 		if not (g["role"] in held) or not st.get("open", false) or st.get("done", false) or not (st.get("used", {}) as Dictionary).is_empty():
 			continue
-		out.append({"key": "dig:" + str(g["id"]), "kind": "dig", "text": "Untried: %s (%s)" % [g["title"], MiniGames.thing_of(g) if MiniGames.thing_of(g) != "" else _tool_label(g["role"], g["tool"])], "tool": g["tool"], "dig": g["id"]})
+		out.append({"key": "dig:" + str(g["id"]), "kind": "dig", "text": "Untried: %s (%s)" % [g["title"], MiniGames.where_of(g) if MiniGames.where_of(g) != "" else _tool_label(g["role"], g["tool"])], "tool": g["tool"], "dig": g["id"]})
 	# 3b. P25: a lab or records job nobody has started.
 	var work := get_parent().get_node_or_null("Casework") as Casework
 	if work:
 		for j: Dictionary in work.host_open_jobs(held, true):
-			out.append({"key": "job:" + str(j["id"]), "kind": "dig", "text": "Untried: %s (%s)" % [j["title"], "Forensics Lab" if j["kind"] == "exam" else MiniGames.thing_of(j) if MiniGames.thing_of(j) != "" else _tool_label(j["role"], j["tool"])], "tool": j["tool"], "dig": j["id"]})
+			out.append({"key": "job:" + str(j["id"]), "kind": "dig", "text": "Untried: %s (%s)" % [j["title"], "Forensics Lab" if j["kind"] == "exam" else MiniGames.where_of(j) if MiniGames.where_of(j) != "" else _tool_label(j["role"], j["tool"])], "tool": j["tool"], "dig": j["id"]})
 	# 4. A side-room task for their role that nobody has finished.
 	for room: String in _room_tasks(held):
 		out.append({"key": "room:" + room, "kind": "room", "text": ROOM_TEXT[room], "tool": "", "dig": ""})

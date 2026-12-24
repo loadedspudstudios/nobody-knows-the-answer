@@ -388,11 +388,12 @@ func _things() -> Dictionary:
 	var things: Dictionary = {}
 	for n: Node in get_tree().get_nodes_in_group("gadgets"):
 		things[(n as Gadget).kind] = n
-	out["p33_four_things_to_use"] = things.size() == 4
+	out["p33_every_thing_is_there"] = Gadget.WHAT.keys().all(func(k: String) -> bool: return things.has(k)) and things.size() == Gadget.WHAT.size() \
+		and MiniGames.THING.values().all(func(k: String) -> bool: return MiniGames.WHERE.has(k) and things.has(k))
 	var opens := true
 	var hidden := true
 	for kind: String in MiniGames.THING:
-		var id: String = mg._games.keys().filter(func(k: String) -> bool: return mg._games[k]["kind"] == kind)[0]
+		var id: String = mg._games.keys().filter(func(k: String) -> bool: return mg._games[k]["kind"] == kind and not k.begins_with("J1/"))[0]  # J1 stays in the lab
 		var g: Dictionary = mg._games[id]
 		inv._roles[1] = [g["role"]]
 		if g.has("job"):
@@ -402,18 +403,24 @@ func _things() -> Dictionary:
 		g["done"] = false
 		work.host_sync_to(1)
 		mg.host_sync_to(1)
-		var thing := things[kind] as Gadget
+		var thing := things[MiniGames.THING[kind]] as Gadget
 		d.roles[1] = [Roles.LEAD]
 		thing.host_interact(me)
-		var refused := not ui.is_open() and not thing.get_prompt(me).contains(Gadget.WHAT[kind][2])
+		var refused := not ui.is_open() and not thing.get_prompt(me).contains(Gadget.WHAT[thing.kind][2])
 		d.roles[1] = [g["role"]]
 		var trouble := _scene().get_node("Interruptions") as Interruptions
 		trouble.crashed[g["role"]] = 1  # the computer is down, this isn't
 		thing.host_interact(me)
 		trouble.crashed.erase(g["role"])
-		opens = opens and refused and ui.is_open() and thing.waiting() and thing.get_prompt(me) == "[E] " + str(Gadget.WHAT[kind][2])
+		opens = opens and refused and ui.is_open() and thing.waiting() and thing.get_prompt(me) == "[E] " + str(Gadget.WHAT[thing.kind][2])
 		if kind == "tapes":
 			out["p33_a_tape_goes_into_the_vcr_by_hand"] = await _try_the_vcr(ui)
+		ui.close()
+		ui.open(thing.kind, id.get_slice("/", 0))  # there may be more to do there than this
+		if kind == "lift":
+			out["p33_the_evidence_goes_under_the_microscope"] = await _try_the_microscope(ui)
+		if kind == "match":
+			out["p33_a_slide_goes_under_the_lens"] = await _try_the_slides(ui)
 		ui.close()
 		station.call("open", g["role"])
 		station.call("_show_tool", g["tool"])
@@ -430,15 +437,58 @@ func _things() -> Dictionary:
 	return out
 
 
+func _table(ui: Node) -> MiniView.Table:
+	return ui.find_children("*", "Control", true, false).filter(func(c: Node) -> bool: return c is MiniView.Table and not c.is_queued_for_deletion())[0] as MiniView.Table
+
+
+## A hand on a table: down 1 presses, 0 lets go, -1 only moves (2: with the button held).
+func _mouse(on: MiniView.Table, at: Vector2, down: int) -> void:
+	var ev: InputEventMouse = InputEventMouseMotion.new() if down < 0 or down == 2 else InputEventMouseButton.new()
+	ev.position = at
+	ev.button_mask = MOUSE_BUTTON_MASK_LEFT if down > 0 else 0
+	if ev is InputEventMouseButton:
+		(ev as InputEventMouseButton).button_index = MOUSE_BUTTON_LEFT
+		(ev as InputEventMouseButton).pressed = down == 1
+	on._gui_input(ev)
+
+
+## P33-24: out of the bag and onto the stage; nothing can be lifted until it is brushed clean; turning brings the next mark.
+func _try_the_microscope(ui: GadgetUI) -> bool:
+	var t := _table(ui) as MicroscopeTables.Lift
+	var bagged := not t._on and t.pick == -1
+	_mouse(t, t.BAG.get_center(), 1)
+	_mouse(t, t.STAGE.get_center(), -1)
+	_mouse(t, t.STAGE.get_center(), 0)
+	await _wait(0.2)
+	var dirty := t._on and t.pick == -1
+	for pass_n: int in 4:
+		for y: int in 9:
+			for x: int in 7:
+				_mouse(t, t.EYE + Vector2(-150 + x * 50, -200 + y * 50), 2)
+		await _wait(0.16)
+	var first := t.pick
+	_mouse(t, t.RIGHT.get_center(), 1)
+	_mouse(t, t.RIGHT.get_center(), 0)
+	await _wait(1.0)
+	return bagged and dirty and first == 0 and t.middle() == 1 and t.pick == -1
+
+
+func _try_the_slides(ui: GadgetUI) -> bool:
+	var t := _table(ui) as MicroscopeTables.Match
+	var none := t.pick == -1
+	_mouse(t, t.spots[1].get_center(), 1)
+	_mouse(t, t.EYES[0], -1)
+	_mouse(t, t.EYES[0], 0)
+	var dropped := t.pick == -1 and t._held == -1
+	_mouse(t, t.spots[1].get_center(), 1)
+	_mouse(t, t.EYES[1], -1)
+	_mouse(t, t.EYES[1], 0)
+	return none and dropped and t.pick == 1 and t._in != null
+
+
 func _try_the_vcr(ui: GadgetUI) -> bool:
-	var tv := ui.find_children("*", "Control", true, false).filter(func(c: Node) -> bool: return c is MiniView.Telly)[0] as MiniView.Telly
-	var mouse := func(at: Vector2, down: int) -> void:  # -1 only moves
-		var ev: InputEventMouse = InputEventMouseMotion.new() if down < 0 else InputEventMouseButton.new()
-		ev.position = at
-		if ev is InputEventMouseButton:
-			(ev as InputEventMouseButton).button_index = MOUSE_BUTTON_LEFT
-			(ev as InputEventMouseButton).pressed = down == 1
-		tv._gui_input(ev)
+	var tv := _table(ui) as MiniView.Telly
+	var mouse := func(at: Vector2, down: int) -> void: _mouse(tv, at, down)
 	var tape := tv.spots[0].get_center()
 	var empty := tv._tape == -1 and tv.pick == -1
 	mouse.call(tape, 1)
@@ -586,7 +636,7 @@ func shots(prefix: String, snap: Callable) -> void:
 		var me := Player.find(get_tree(), 1)
 		for n: Node in get_tree().get_nodes_in_group("gadgets"):
 			var at := (n as Node3D).global_position
-			var big := (n as Gadget).kind == "tapes"
+			var big := (n as Gadget).kind == "tv"
 			var from := at * Vector3(1, 0, 1) + (Vector3(0.75, 0.05, 1.6) if big else Vector3(0.1, 0.05, 1.0 if (n as Gadget).kind != "manual" else 1.2))
 			me.global_position = from
 			var to := at + Vector3(0, 0.95 if big else 0.1, 0) - (from + Vector3(0, (me.get("_camera") as Node3D).global_position.y - me.global_position.y, 0))
@@ -628,7 +678,7 @@ func shots(prefix: String, snap: Callable) -> void:
 			var screen := station
 			if MiniGames.THING.has(kind):
 				screen = _scene().get_node("GadgetUI")
-				screen.call("open", kind)
+				screen.call("open", MiniGames.THING[kind], id.get_slice("/", 0))
 			else:
 				station.call("open", g["role"])
 				station.call("_show_tool", g["tool"], id.get_slice("/", 0))
@@ -654,9 +704,10 @@ func shots(prefix: String, snap: Callable) -> void:
 				await _wait(2.0 if kind == "tapes" else 0.2)
 			if kind == "lift":
 				await snap.call("%s_%s_%d_dirty.png" % [prefix, kind, level])
-				for c: Node in station.find_children("*", "Control", true, false):
-					if c is MiniView.Dirty:
-						(c as MiniView.Dirty).clean()
+				for c: Node in screen.find_children("*", "Control", true, false):
+					if c is MicroscopeTables.Lift:
+						(c as MicroscopeTables.Lift).load_it()
+						(c as MicroscopeTables.Lift).clean()
 				await _wait(0.2)
 			await snap.call("%s_%s_%d.png" % [prefix, kind, level])
 			screen.call("close")

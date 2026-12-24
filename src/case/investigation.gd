@@ -207,7 +207,7 @@ func my_tasks() -> Array:
 		var where := ""  # P33-23: the next bit of it, if that isn't on the computer
 		for x: Dictionary in digs + work.jobs:
 			if x["id"] in t["parts"] and not (x["done"] if x.has("done") else dig_state.get(x["id"], {}).get("done", false)):
-				where = MiniGames.thing_of(x) if where == "" else where
+				where = MiniGames.where_of(x) if where == "" else where
 		return {"title": t["title"], "role": t["role"], "done": done, "where": where})
 
 

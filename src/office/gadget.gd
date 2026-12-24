@@ -1,11 +1,12 @@
 class_name Gadget
 extends StaticBody3D
-## P33-23: a thing on a desk with a mini game of its own: the oscilloscope, the TV with its tapes, the face board and the
-## Lead's manual. Point at it, press [E], and it fills the screen (GadgetUI). The computer has nothing to do with it.
+## P33-23: a thing on a desk with mini games of its own: the oscilloscope, the TV with its tapes, the face board,
+## the microscope and the Lead's manual. Point at it, press [E], and it fills the screen (GadgetUI). The computer has nothing to do with it.
 
-const WHAT: Dictionary = {  # mini game -> [whose, what it's called, what you do with it, when there is nothing to do]
-	"wave": [Roles.INTEL, "The oscilloscope", "Trace the call", "Nobody's on the line."],
-	"tapes": [Roles.FIELD, "The TV", "Watch the tapes", "There's nothing on."],
+const WHAT: Dictionary = {  # which thing -> [whose, what it's called, what you do with it, when there is nothing to do]
+	"microscope": [Roles.FORENSIC, "The microscope", "Use the microscope", "Just an eyelash. Yours."],
+	"scope": [Roles.INTEL, "The oscilloscope", "Trace the call", "Nobody's on the line."],
+	"tv": [Roles.FIELD, "The TV", "Watch the tapes", "There's nothing on."],
 	"faces": [Roles.FIELD, "The face board", "Find the witness", "Nobody here you need."],
 	"manual": [Roles.LEAD, "The manual", "Read the manual", "It's only good during a case."],
 }
@@ -17,13 +18,7 @@ static func make(which: String, prop: String, size: Vector3, turn: float) -> Gad
 	var g := Gadget.new()
 	g.kind = which
 	g.name = prop.trim_prefix("PROP_")
-	var col := CollisionShape3D.new()
-	var box := BoxShape3D.new()
-	box.size = size
-	col.shape = box
-	col.position.y = size.y / 2
-	col.rotation.y = turn
-	g.add_child(col)
+	g.also(size, Vector3.ZERO, turn)
 	var look := Toon.model(prop)
 	look.rotation.y = turn
 	g.add_child(look)
@@ -31,9 +26,20 @@ static func make(which: String, prop: String, size: Vector3, turn: float) -> Gad
 	return g
 
 
+## Something else that belongs to it, to point at.
+func also(size: Vector3, at: Vector3, turn: float) -> void:
+	var col := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = size
+	col.shape = box
+	col.position = at + Vector3(0, size.y / 2, 0)
+	col.rotation.y = turn
+	add_child(col)
+
+
 ## Is there something for this peer to do here? Only ever asked about the local player: it reads what the host sent them.
 func waiting() -> bool:
-	return kind != "manual" and MiniGames.of(self) != null and not MiniGames.of(self).on_thing(kind).get("done", true)
+	return kind != "manual" and MiniGames.of(self) != null and MiniGames.of(self).on_thing(kind).any(func(t: Dictionary) -> bool: return not t["done"])
 
 
 func _director() -> Director:

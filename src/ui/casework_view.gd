@@ -10,6 +10,7 @@ const PLAY_SPEED: float = 3.0  # tape minutes per second
 
 var job_id: String = ""
 var wide: float = 762.0
+var on_desk: bool = false  # P33-24: beside a thing (GadgetUI), so there is no computer to open the report with
 var _v: Dictionary = {}
 var _lock: Label
 var _buttons: Array[Button] = []
@@ -134,8 +135,11 @@ func _finished() -> void:
 	if _v["kind"] == "scene":  # what the tapes turned up
 		for l: String in str(_v["last"]).split("\n"):
 			RetroScreen.print_line(out, l, 24)
-	var b := RetroScreen.button("Open the report", func() -> void: open_item.emit(str(_v["eid"])), self, true)
+	var b := RetroScreen.button("Pack it (1 sheet)" if on_desk else "Open the report", func() -> void: open_item.emit(str(_v["eid"])), self, true)
 	b.custom_minimum_size = Vector2(230, 48)
+	if on_desk:
+		var paper := (get_tree().current_scene.get_node("Investigation") as Investigation).paper
+		b.disabled = item.is_empty() or int(paper.get(_v["role"], 0)) <= 0
 
 
 # --- P26-02: a witness on the phone ---------------------------------------------------------------

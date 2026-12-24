@@ -917,6 +917,14 @@ _P33-23:_ Josh: "I want the interaction of the TV, oscilloscope, etc to be the o
 - On the TV you grab a tape and push it into the VCR (drag it, or click it and then the VCR). Nothing plays until you do.
 - Pictures: `KINDS=things,tapes,wave,faces`, `--p33_shots`.
 
+_P33-24:_ Josh: "The chemicals should be on a chemistry lab to interact with, fingerprint should be an open case of microscope glass searching for the right one, or placing the evidence under the microscope to rotate and look through all the prints." He got both, on the microscope on the Forensics desk (`MicroscopeTables`):
+
+- Lift the print: put the evidence on the stage, turn it, and brush the dirt off in the lens. The marks come past one by one.
+- Match the pattern: the sample is under one lens. Take a glass slide out of the open case ([PROP_SlideCase](img/p33_slidecase.jpg)) and put it under the other. The print database in the lab uses the same two lenses.
+- Put it back together is laid out there too, because its pieces lead to the thing you match.
+- One thing can now hold several digs and jobs ("Next one"), and a job goes on there until it is finished: `MiniGames.on_thing()`. The report can be packed right there.
+- Pictures: `KINDS=things,lift,match,ripped`, `--p33_shots`.
+
 | ID | Task | Owner | Size |
 |---|---|---|---|
 | P33-08 ✅ | Forensics, upgraded: Match the pattern (F2), UV lamp search (F3), Mix the chemicals (F4) | C | L |
@@ -939,6 +947,7 @@ _P33-23:_ Josh: "I want the interaction of the TV, oscilloscope, etc to be the o
 | P33-20 ✅ | Convert all 18 cases to the new format; validator: every deal can be solved at 2, 3 and 4 players, and fills every slot | C | L |
 | P33-21 ✅ | Refit `tools/case_odds.py` and `tools/busy_report.py` to the new tasks; full smoke test with 4 clients | C | M |
 | P33-23 ✅ | The TV, the oscilloscope, the face board and the manual are used by hand: highlight one, press [E], its own screen opens. They leave the computer. VHS tapes are dragged into the VCR (Josh, 2026-12-23) | C | M |
+| P33-24 ✅ | The microscope: put the evidence under it, turn it and look through the prints; an open case of glass slides to match with (Josh, 2026-12-23) | C | L |
 | P33-22 | Playtest one case from every drawer, then tune the counts and levels | J | M |
 
 ## Phase 22: Final polish (after the external playtest)
