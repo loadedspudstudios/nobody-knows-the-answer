@@ -16,7 +16,10 @@ signal spoiled_changed
 const KIND_OF: Dictionary = {"lift": "lift", "crossref": "fake", "faces": "faces", "labtest": "mix", "phone": "wave", "travel": "route", "warrant": "judge", "timeline": "timeline", "lie": "lie"}  # dig action -> mini game
 const SECOND_LAB: Array[String] = ["D17", "D18"]  # the labtest a teammate asks for: Run the right test
 const STEP_KIND: Dictionary = {"compare": "match", "uv": "uv", "ripped": "ripped", "money": "money", "camera": "camera", "record": "record", "message": "message", "phone": "witness", "tape": "tapes", "fits": "fits"}  # job step -> mini game
-const THING: Dictionary = {"wave": "the oscilloscope", "tapes": "the TV", "faces": "the face board"}  # P33-23: played on the thing itself, not on a computer
+## P33-23, P33-24: played on a thing in the office (Gadget), not on a computer: mini game -> which thing.
+const THING: Dictionary = {"wave": "scope", "tapes": "tv", "faces": "faces", "lift": "microscope", "match": "microscope", "ripped": "microscope"}
+const WHERE: Dictionary = {"scope": "on the oscilloscope", "tv": "on the TV", "faces": "on the face board", "microscope": "at the microscope"}
+const JOB_KIND: Dictionary = {"scene": "tapes", "compare": "match"}  # jobs that are done on one thing from start to finish
 const WRONG_LOCK_S: float = 8.0
 const MAX_STRIKES: int = 3
 const SCRAP_RANGE: float = 2.0  # P33-15: close enough to hand over half a page
@@ -77,18 +80,26 @@ func mine(id: String) -> Dictionary:
 	return {}
 
 
-## P33-23: this peer's mini game on this thing: one that still has to be done, or else the last one ({} if there is none).
-func on_thing(kind: String) -> Dictionary:
-	var out := {}
+## P33-24: what this peer has to do on this thing, the digs and jobs that aren't finished first: [{id, title, done}].
+func on_thing(thing: String) -> Array:
+	var out: Array = []
 	for g: Dictionary in games:
-		if g["kind"] == kind and (out.is_empty() or out["done"]):
-			out = g
-	return out
+		if not str(g["id"]).contains("/") and THING.get(g["kind"], "") == thing:
+			out.append({"id": g["id"], "title": g["title"], "done": g["done"]})
+	for j: Dictionary in _work().jobs:
+		if thing_of(j) == thing:
+			out.append({"id": j["id"], "title": j["title"], "done": j["done"]})
+	return out.filter(func(t: Dictionary) -> bool: return not t["done"]) + out.filter(func(t: Dictionary) -> bool: return t["done"])
 
 
-## Where a dig or a job is done when that isn't the computer: "the TV", or "".
+## Which thing a dig or a job is done on, or "" for the computer (and for the exam table in the lab).
 static func thing_of(task: Dictionary) -> String:
-	return THING.get("tapes" if task.get("kind", "") == "scene" else KIND_OF.get(task.get("action", ""), ""), "")
+	return THING.get(JOB_KIND.get(task.get("kind", ""), KIND_OF.get(task.get("action", ""), "")), "")
+
+
+## The same in words: "on the TV", or "".
+static func where_of(task: Dictionary) -> String:
+	return WHERE.get(thing_of(task), "")
 
 
 # --- host: lifecycle -----------------------------------------------------------------------
@@ -328,9 +339,9 @@ func is_on(id: String) -> bool:
 
 
 func _in_place(peer: int, g: Dictionary) -> bool:
-	if THING.has(g["kind"]):
-		return true  # a crashed computer doesn't stop the TV
-	return _work().host_in_place(peer, g["job"]) if g.has("job") else _inv()._station_ok(g["role"])
+	if g.has("job"):
+		return _work().host_in_place(peer, g["job"])
+	return THING.has(g["kind"]) or _inv()._station_ok(g["role"])  # a crashed computer doesn't stop the TV
 
 
 func _push(id: String) -> void:

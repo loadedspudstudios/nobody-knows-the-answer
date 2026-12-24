@@ -30,7 +30,8 @@ const SPAWN_POINTS: Array[Vector3] = [Vector3(-1.5, 0, 3.5), Vector3(1.5, 0, 3.5
 ## mini game it is and how big it is.
 const DESK_THINGS: Dictionary = {
 	Roles.LEAD: [["PROP_CaseManual", Vector3(0.95, 0.78, 0.18), 0.2, "manual", Vector3(0.32, 0.12, 0.41)]],
-	Roles.INTEL: [["PROP_Oscilloscope", Vector3(0.46, 0.78, -0.12), -0.3, "wave", Vector3(0.33, 0.30, 0.34)]],
+	Roles.FORENSIC: [["PROP_Microscope", Vector3(0.63, 0.78, 0.17), -0.35, "microscope", Vector3(0.24, 0.49, 0.29)]],
+	Roles.INTEL: [["PROP_Oscilloscope", Vector3(0.46, 0.78, -0.12), -0.3, "scope", Vector3(0.33, 0.30, 0.34)]],
 	Roles.FIELD: [["PROP_FieldClipboard", Vector3(0.45, 0.78, -0.06), -0.12], ["PROP_StatementPad", Vector3(0.64, 0.78, 0.22), 0.2], ["PROP_FaceBoard", Vector3(-0.42, 0.78, 0.1), 0.2, "faces", Vector3(0.40, 0.18, 0.31)]],
 }
 
@@ -667,12 +668,18 @@ func _build_desks() -> void:
 		glow.position = Vector3(-0.45, 1.05, 0.0)
 		root.add_child(glow)
 		var plant := Toon.model("PROP_PlantSad" if d["role"] == Roles.FIELD else "PROP_PlantSucculent")
-		plant.position = Vector3(0.66, 0.78, -0.24 if d["role"] == Roles.FIELD else 0.26)
+		plant.position = {Roles.FIELD: Vector3(0.66, 0.78, -0.24), Roles.FORENSIC: Vector3(-0.68, 0.78, 0.24)}.get(d["role"], Vector3(0.66, 0.78, 0.26))
 		root.add_child(plant)
 		for m: Array in DESK_THINGS.get(d["role"], []):
 			var thing: Node3D
 			if m.size() > 3:
 				thing = Gadget.make(m[3], m[0], m[4], m[2])
+				if m[3] == "microscope":  # P33-24: with its slides
+					var slides := Toon.model("PROP_SlideCase")
+					slides.position = Vector3(-0.27, 0, 0.06)
+					slides.rotation.y = 0.18
+					thing.add_child(slides)
+					(thing as Gadget).also(Vector3(0.26, 0.17, 0.2), slides.position + Vector3(0, 0, -0.02), 0.18)
 			else:
 				thing = Toon.model(m[0])
 				thing.rotation.y = m[2]
@@ -712,7 +719,7 @@ func _build_desks() -> void:
 		pl.outline_size = 0
 		pl.position = Vector3(0, 0, 0.017)
 		plate.add_child(pl)
-	var cart := Gadget.make("tapes", "PROP_TVCart", Vector3(0.62, 1.2, 0.48), 0.35)  # P33-17: Field's tapes, clear of where the cat jumps down
+	var cart := Gadget.make("tv", "PROP_TVCart", Vector3(0.62, 1.2, 0.48), 0.35)  # P33-17: Field's tapes, clear of where the cat jumps down
 	cart.position = Vector3(-8.15, 0, -2.9)
 	add_child(cart)
 	_build_lunch_placard()

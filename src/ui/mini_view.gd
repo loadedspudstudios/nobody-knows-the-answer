@@ -32,11 +32,15 @@ static func make(dig_id: String) -> MiniView:
 
 ## How much room the table of this mini game takes.
 static func tall(kind: String) -> float:
-	return Telly.TALL if kind == "tapes" else 380.0
+	return {"tapes": Telly.TALL, "lift": MicroscopeTables.TALL, "match": MicroscopeTables.TALL}.get(kind, 380.0)
 
 
 func _games() -> MiniGames:
 	return MiniGames.of(self)
+
+
+func _inv() -> Investigation:
+	return get_tree().current_scene.get_node("Investigation") as Investigation
 
 
 func _ready() -> void:
@@ -85,11 +89,8 @@ func _build() -> void:
 			UiKit.label(str(_v["title"]), 28, UiKit.INK, self)
 		var out := RetroScreen.terminal(self)
 		RetroScreen.print_line(out, str(_v["last"]), 40, Color(0.75, 1.0, 0.8))
-		for r: String in ((get_tree().current_scene.get_node("Investigation") as Investigation).dig_state.get(id, {}) as Dictionary).get("replies", {}).values():
+		for r: String in (_inv().dig_state.get(id, {}) as Dictionary).get("replies", {}).values():
 			RetroScreen.print_line(out, r, 26)
-		if on_desk and id.contains("/"):  # what a job turned up; the report itself waits at the computer
-			for l: String in str(Casework.of(self).mine(id.get_slice("/", 0)).get("last", "")).split("\n", false):
-				RetroScreen.print_line(out, l, 26)
 		return
 	var top := UiKit.hbox(self, 12)  # the button is up here so the table fits without scrolling
 	var words := VBoxContainer.new()
@@ -101,13 +102,13 @@ func _build() -> void:
 	_note = UiKit.label(ASK_THEM.get(str(_v["kind"]), TELL), 26 if on_desk else 20, _quiet(), words)
 	match str(_v["kind"]):
 		"lift":
-			_canvas = Dirty.new()
+			_canvas = MicroscopeTables.Lift.new()
 		"fake":
 			_canvas = Tray.new()
 		"faces":
 			_canvas = Faces.new()
 		"match":
-			_canvas = Match.new()
+			_canvas = MicroscopeTables.Match.new()
 		"mix":
 			_canvas = Mix.new()
 		"test":
@@ -144,6 +145,10 @@ func _build() -> void:
 	_canvas.kept = _kept[key]
 	_canvas.seen = _v["seen"]
 	_canvas.level = int(_v["level"])
+	_canvas.title = str(_v["title"])
+	for g: Dictionary in _inv().digs:
+		if g["id"] == id:
+			_canvas.model = str(g.get("model", ""))
 	_canvas.again = int(_v["try"]) > 0
 	add_child(_canvas)
 	_canvas.lay_out()
@@ -180,6 +185,8 @@ class Table:
 	var seen: Dictionary = {}
 	var kept: Dictionary = {}
 	var level: int = 0
+	var title: String = ""  # of the task
+	var model: String = ""  # what it is about, if there is a model of it
 	var pick: int = -1
 	var spots: Array[Rect2] = []
 	var _over: int = -1
@@ -227,97 +234,6 @@ class Table:
 		if i == pick or (i == _over and usable(i)):
 			var sb := RetroScreen.box(Color.TRANSPARENT, Look.GOLD if i == pick else Look.LIT, 6 if i == pick else 4, 12)
 			sb.draw(get_canvas_item(), spots[i].grow(5))
-
-
-## F1: hold the button and brush the muck off, then point at a mark.
-class Dirty:
-	extends Table
-	const BRUSH: float = 44.0
-	var _blobs: Array = []  # [place, radius, seed, passes left]
-
-	func verb() -> String:
-		return "Lift this one"
-
-	func lay_out() -> void:
-		custom_minimum_size = Vector2(WIDE, 378)
-		var rng := RandomNumberGenerator.new()
-		rng.seed = int(seen["grime"])
-		var n := (seen["marks"] as Array).size()
-		var rows := 1 if n <= 3 else 2
-		var first := n if rows == 1 else ceili(n / 2.0)
-		for i: int in n:
-			var in_row := first if i < first else n - first
-			var tall := 230.0 if rows == 1 else 166.0
-			var c := Vector2((i if i < first else i - first) + 0.5, 0.0) * Vector2(WIDE / in_row, 0)
-			c.y = 378.0 * (0.5 if rows == 1 else (0.27 if i < first else 0.75)) + rng.randf_range(-8, 8)
-			c.x += rng.randf_range(-14, 14)
-			spots.append(Rect2(c - Vector2(tall * 0.40, tall * 0.5), Vector2(tall * 0.8, tall)))
-		if kept.has("blobs"):
-			_blobs = kept["blobs"]
-			pick = int(kept.get("pick", -1))
-			return
-		for y: int in 7:
-			for x: int in 13:
-				_blobs.append([Vector2(26 + x * 59.0 + rng.randf_range(-16, 16), 24 + y * 55.0 + rng.randf_range(-14, 14)), rng.randf_range(38, 50), rng.randi() % 1000, 1 + mini(level, 2)])
-		kept["blobs"] = _blobs
-
-	## Clean enough to see what it is.
-	func usable(i: int) -> bool:
-		var c := spots[i].get_center()
-		return not _blobs.any(func(b: Array) -> bool: return b[3] > 0 and (b[0] as Vector2).distance_to(c) < spots[i].size.y * 0.30)
-
-	func press(i: int) -> void:
-		super(i)
-		kept["pick"] = pick
-
-	func _gui_input(ev: InputEvent) -> void:
-		super(ev)
-		var m := ev as InputEventMouseMotion
-		if m == null:
-			return
-		if m.button_mask & MOUSE_BUTTON_MASK_LEFT:
-			brush(m.position)
-		queue_redraw()
-
-	func brush(at: Vector2) -> void:
-		var now := Time.get_ticks_msec()
-		for b: Array in _blobs:
-			var p: Vector2 = b[0]
-			if b[3] <= 0 or p.distance_to(at) > BRUSH or p.x < 34 or p.x > WIDE - 34:  # some of it always stays at the edges
-				continue
-			if b.size() < 5 or now - int(b[4]) > 140:
-				b[3] = int(b[3]) - 1
-				if b.size() < 5:
-					b.append(now)
-				b[4] = now
-
-	func clean() -> void:
-		for y: int in 9:
-			for x: int in 16:
-				for i: int in 3:
-					for b: Array in _blobs:
-						if b.size() == 5:
-							b[4] = -1000
-					brush(Vector2(x * 50, y * 50))
-		queue_redraw()
-
-	func _draw() -> void:
-		var all := Rect2(Vector2.ZERO, size)
-		Look.slab(Color(0.80, 0.82, 0.84), 3, 10, 0, 0, 3).draw(get_canvas_item(), all)
-		for i: int in 9:  # brushed metal
-			draw_line(Vector2(8, 28 + i * 42), Vector2(size.x - 8, 18 + i * 42), Color(1, 1, 1, 0.35), 3.0)
-		for i: int in spots.size():
-			MiniArt.mark(self, spots[i].get_center(), spots[i].size.y, seen["marks"][i], [26.0, 24.0, 17.0][level])
-			_ring(i)
-		for b: Array in _blobs:
-			if int(b[3]) > 0:
-				MiniArt.spill(self, b[0], b[1], str(seen["page"]), b[2], [1.0, 0.72, 0.5][maxi(0, 1 + mini(level, 2) - int(b[3]))])
-		draw_style_box(RetroScreen.box(Color.TRANSPARENT, Look.INK, 3, 10), all)
-		if _over < 0 or not usable(_over):
-			var at := get_local_mouse_position()
-			if all.has_point(at):
-				draw_line(at + Vector2(10, -12), at + Vector2(46, -58), Look.WOOD, 12.0, true)
-				draw_colored_polygon(PackedVector2Array([at + Vector2(-16, 4), at + Vector2(12, 12), at + Vector2(18, -10), at + Vector2(2, -20)]), Look.FRAME)
 
 
 ## I1: a tray of things that look the same.
@@ -390,51 +306,6 @@ class Faces:
 			_ring(i)
 		draw_string(Fonts.hand(), Vector2(12, size.y - 7), "%s: %s" % ["The victim", seen["name"]], HORIZONTAL_ALIGNMENT_LEFT, 420, 20, Color.WHITE)
 		draw_string(Fonts.scrawl(), Vector2(size.x - 250, size.y - 6), "drawn by %s" % seen["page"], HORIZONTAL_ALIGNMENT_RIGHT, 238, 24, Color.WHITE)
-
-
-## F2: a sample from the scene, and the things it may have come from.
-class Match:
-	extends Table
-
-	func verb() -> String:
-		return "This one"
-
-	## PatternView's numbers for what the host sent.
-	func _look(l: Array) -> Array:
-		return [l[0], l[1], 1, l[2]] if seen["page"] == "print" else l
-
-	func lay_out() -> void:
-		custom_minimum_size = Vector2(WIDE, 378)
-		var test := str(seen["page"])
-		var s := PatternView.make(test, _look(seen["sample"]), Vector2(246, 246), level > 0)
-		s.position = Vector2(28, 66)
-		add_child(s)
-		if seen["turned"]:  # somebody put it on the glass the wrong way round
-			s.pivot_offset = s.size / 2
-			s.rotation = PI
-		var n := (seen["refs"] as Array).size()
-		var side := 142.0 if n == 3 else 190.0
-		for i: int in n:
-			var r := Rect2(Vector2(318 + i * (side + 10), 66 + (246 - side) / 2), Vector2(side, side))
-			spots.append(r)
-			var v := PatternView.make(test, _look(seen["refs"][i]), r.size)
-			v.position = r.position
-			add_child(v)
-		pick = int(kept.get("pick", -1))
-
-	func press(i: int) -> void:
-		super(i)
-		kept["pick"] = pick
-
-	func _draw() -> void:
-		Look.slab(Color(0.80, 0.84, 0.86), 3, 12, 0, 0, 3).draw(get_canvas_item(), Rect2(Vector2.ZERO, size))
-		MiniArt.ground(self, Rect2(8, 8, 286, 362), str(seen["ground"]))
-		var tag := Rect2(20, 16, 262, 38)
-		draw_style_box(RetroScreen.box(Look.PAPER, Look.INK, 3, 5), tag)
-		draw_string(Fonts.bold(), tag.position + Vector2(0, 27), "FOUND ON: %s" % seen["ground"], HORIZONTAL_ALIGNMENT_CENTER, tag.size.x, 22, Look.INK)
-		draw_string(Fonts.bold(), Vector2(318, 40), MatchGame.NAMES[seen["page"]], HORIZONTAL_ALIGNMENT_LEFT, -1, 26, Look.INK)
-		for i: int in spots.size():
-			_ring(i)
 
 
 ## F4: pour the bottles into the flask, one after the other. The last one is only poured by the button.

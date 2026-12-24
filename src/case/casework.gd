@@ -232,8 +232,10 @@ func host_in_place(peer: int, id: String) -> bool:
 	return _in_place(peer, _jobs[id])
 
 
-## The exam happens in the lab. Everything else is done at the department's own computer.
+## The exam happens in the lab. Everything else is done at the department's own computer, or on a thing on their desk.
 func _in_place(peer: int, j: Dictionary) -> bool:
+	if MiniGames.thing_of(j) != "":
+		return true
 	if j["kind"] != "exam":
 		return _inv()._station_ok(j["role"])
 	var p := Player.find(get_tree(), peer)

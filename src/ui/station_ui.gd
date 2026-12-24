@@ -206,7 +206,8 @@ func _show_tool(tool: String, keep_dig: String = "") -> void:
 	else:
 		var items := _items(tool)
 		if items.is_empty():
-			UiKit.label("Nothing here for this case.", 19, UiKit.INK, _list)
+			var elsewhere := (_inv().digs + Casework.of(self).jobs).any(func(x: Dictionary) -> bool: return x["tool"] == tool and MiniGames.thing_of(x) != "")
+			UiKit.label("Nothing on the computer. Look round your desk." if elsewhere else "Nothing here for this case.", 19, UiKit.INK, _list)
 		for e: Dictionary in items:
 			var b := RetroScreen.card(_list, str(e.get("model", "")), str(e["kind"]), str(e["title"]), _card_note(e))
 			b.set_meta("id", e["id"])

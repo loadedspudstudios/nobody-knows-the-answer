@@ -63,7 +63,7 @@ func refresh() -> void:
 		if not tasks.is_empty():
 			lines.append(["YOUR TASKS (%d/%d)" % [tasks.filter(func(t: Dictionary) -> bool: return t["done"]).size(), tasks.size()], 18, UiKit.INK])
 			for t: Dictionary in tasks.slice(0, MAX_TASKS):
-				lines.append(["%s %s" % ["☑" if t["done"] else "☐", str(t["title"]) + ("  (on %s)" % t["where"] if t["where"] != "" else "")], 15, Color(0.45, 0.45, 0.5) if t["done"] else Color(0.2, 0.2, 0.3)])
+				lines.append(["%s %s" % ["☑" if t["done"] else "☐", str(t["title"]) + ("  (%s)" % t["where"] if t["where"] != "" else "")], 15, Color(0.45, 0.45, 0.5) if t["done"] else Color(0.2, 0.2, 0.3)])
 	var l := _leads()
 	if l and Session.state == Session.State.INVESTIGATION:
 		if not l.my_slips.is_empty():

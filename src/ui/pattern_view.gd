@@ -13,6 +13,7 @@ const HAIR: Array[Color] = [Color(0.25, 0.18, 0.14), Color(0.86, 0.66, 0.32), Co
 var test: String = "print"
 var look: Array = []
 var over: Array = []  # a reference laid over it, or []
+var framed: bool = true  # a line round it; not for what lies under a lens
 var worn: bool = false  # a sample from a crime scene: some of it is missing
 
 
@@ -50,7 +51,8 @@ func _draw() -> void:
 		rng.seed = 7 + _n(look, 0) * 31 + _n(look, 1)
 		for i: int in 4:
 			draw_circle(Vector2(rng.randf_range(0.1, 0.9) * size.x, rng.randf_range(0.1, 0.9) * size.y), size.y * rng.randf_range(0.03, 0.075), PAPER)
-	draw_rect(Rect2(Vector2.ZERO, size), Look.INK, false, 3.0)
+	if framed:
+		draw_rect(Rect2(Vector2.ZERO, size), Look.INK, false, 3.0)
 
 
 func _picture(l: Array, c: Color, top: bool) -> void:
