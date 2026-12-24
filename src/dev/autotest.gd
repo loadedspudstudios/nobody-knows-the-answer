@@ -1043,6 +1043,8 @@ func _screenshot(prefix: String, args: Dictionary) -> void:
 		await _p20.shots(prefix, _snap)
 	if args.has("p21_shots"):
 		await _p21.shots(prefix, _snap)
+	if args.has("p33_desks"):
+		await _p33.desks(prefix, _snap)
 	if args.has("p33_shots"):
 		await _p33.shots(prefix, _snap)
 	if args.has("p32_shots"):

@@ -395,6 +395,10 @@ func _chase_checks() -> Dictionary:
 			clear_floor = clear_floor and _staff().is_free(way[i])
 		elif way[i - 1].y < 0.1:
 			tops += 1
+	# Every desk, not only the ones this route happened to pick: nothing stands where they jump up or down.
+	for n: String in CatChase.SURFACES:
+		var over: Array = c._across(n, Vector3.ZERO)
+		clear_floor = clear_floor and _staff().is_free(over[0]) and _staff().is_free(over.back())
 	out["chase_runs_around_furniture"] = clear_floor and tops == CatChase.DESKS_PER_RUN
 	out["chase_seen_by_everyone"] = await _in_step()
 	var left := 45.0

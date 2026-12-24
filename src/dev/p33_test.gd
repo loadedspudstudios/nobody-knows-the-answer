@@ -506,3 +506,23 @@ func _interview(prefix: String, level: int, snap: Callable) -> void:
 		await snap.call("%s_glass_%d_%d.png" % [prefix, level, i])
 	iv._iv = {}
 	iv._c_observer({})
+
+
+# --- screenshots: --p33_desks (P33-17) ------------------------------------------------------------------
+
+## Every desk with the new models on it, from above and from the chair.
+func desks(prefix: String, snap: Callable) -> void:
+	(_scene().get_node("LobbyUI") as Node).call("_close_resume")
+	(_scene().get_node("HUD") as CanvasLayer).visible = false
+	var cam := Camera3D.new()
+	_scene().add_child(cam)
+	cam.fov = 60
+	cam.current = true
+	for id: String in ["LeadDesk", "IntelDesk", "FieldDesk"]:
+		var desk := (_scene().find_child(id, true, false) as Node3D).global_transform
+		for v: Array in [["top", Vector3(0, 3.0, 0.4)], ["seat", Vector3(0.1, 1.7, 1.5)], ["room", Vector3(1.6, 2.0, 3.4)]]:
+			cam.global_position = desk * (v[1] as Vector3)
+			cam.look_at(desk * Vector3(0, 0.7, 0))
+			await _wait(0.4)
+			await snap.call("%s_%s_%s.png" % [prefix, id, v[0]])
+	cam.queue_free()

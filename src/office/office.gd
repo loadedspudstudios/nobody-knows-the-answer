@@ -26,6 +26,13 @@ const SPAWN_POINTS: Array[Vector3] = [Vector3(-1.5, 0, 3.5), Vector3(1.5, 0, 3.5
 @onready var hud: CanvasLayer = $HUD
 @onready var director: Director = $Director
 
+## What lies on a department's desk besides the computer: [model, where, turn]. The props of the mini games are P33-17.
+const DESK_THINGS: Dictionary = {
+	Roles.LEAD: [["PROP_CaseManual", Vector3(0.95, 0.78, 0.18), 0.2]],
+	Roles.INTEL: [["PROP_Oscilloscope", Vector3(0.46, 0.78, -0.12), -0.3]],
+	Roles.FIELD: [["PROP_FieldClipboard", Vector3(0.45, 0.78, -0.06), -0.12], ["PROP_StatementPad", Vector3(0.64, 0.78, 0.22), 0.2], ["PROP_FaceBoard", Vector3(-0.42, 0.78, 0.1), 0.2]],
+}
+
 var _drawers: Array[CaseDrawer] = []
 var _desks: Array[RoleDesk] = []
 var _wall_labels: Array[Label3D] = []
@@ -635,7 +642,7 @@ func _build_desks() -> void:
 			_swap_visual(base, "", Vector3.ZERO)
 			if d["role"] != "":  # P24-03: every department has its own label printer (the Lead's is on the island)
 				var maker := Toon.model("PROP_LabelMaker")
-				maker.position = Vector3(-0.42, 0.78, 0.06)
+				maker.position = Vector3(-0.42, 0.78, 0.06) if d["role"] != Roles.FIELD else Vector3(-0.4, 0.78, -0.25)  # behind the face board
 				maker.rotation.y = 0.35
 				root.add_child(maker)
 			_add_chair(root, "Chair", Vector3(0, 0, 0.75), PI)
@@ -658,12 +665,11 @@ func _build_desks() -> void:
 		var plant := Toon.model("PROP_PlantSad" if d["role"] == Roles.FIELD else "PROP_PlantSucculent")
 		plant.position = Vector3(0.66, 0.78, -0.24 if d["role"] == Roles.FIELD else 0.26)
 		root.add_child(plant)
-		if d["role"] == Roles.FIELD:  # P26-02
-			for m: Array in [["PROP_FieldClipboard", Vector3(0.45, 0.78, -0.06), -0.12], ["PROP_StatementPad", Vector3(0.64, 0.78, 0.22), 0.2]]:
-				var paper := Toon.model(m[0])
-				paper.position = m[1]
-				paper.rotation.y = m[2]
-				root.add_child(paper)
+		for m: Array in DESK_THINGS.get(d["role"], []):
+			var thing := Toon.model(m[0])
+			thing.position = m[1]
+			thing.rotation.y = m[2]
+			root.add_child(thing)
 		var monitor: StaticBody3D
 		if d["role"] == "":
 			monitor = StaticBody3D.new()  # P18-14: nobody's computer yet, so it's switched off
@@ -698,6 +704,8 @@ func _build_desks() -> void:
 		pl.outline_size = 0
 		pl.position = Vector3(0, 0, 0.017)
 		plate.add_child(pl)
+	var cart := _box(self, "TVCart", Vector3(0.62, 1.2, 0.48), Vector3(-8.15, 0.6, -2.9), "steel")  # P33-17: Field's tapes, clear of where the cat jumps down
+	_swap_visual(cart, "PROP_TVCart", Vector3(0, -0.6, 0), 0.35)
 	_build_lunch_placard()
 
 
