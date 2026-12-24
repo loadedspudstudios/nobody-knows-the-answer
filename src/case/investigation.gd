@@ -13,6 +13,7 @@ signal accusation_options_changed
 signal final_answer(state: String, who_name: String, seconds: float)
 signal printer_changed(queue: int)
 signal digs_changed
+signal tasks_changed
 signal dig_result(dig_id: String, index: int, reply: String)
 
 const PRINT_SECONDS: float = 3.0
@@ -33,6 +34,7 @@ var accusation_options: Dictionary = {}  # "who"|"how"|"why" -> [[token, label] 
 var submitted: bool = false
 var suspects: Array = []  # public suspect names, in briefing order
 var digs: Array = []  # P3B: this peer's open minigames, sanitized (labels only, never replies or unlocks)
+var tasks: Array = []  # P33-18: what this player was dealt: [{title, role, parts}]
 var waiting: Array = []  # P24-06: tasks of mine that need a teammate's find first: [{id, role, tool, needs, ask}]
 var dig_state: Dictionary = {}  # dig_id -> {"replies": {index: reply}, "lock_until_ms": int, "done": bool}
 
@@ -134,6 +136,7 @@ func host_begin(case_data: Dictionary, roles: Dictionary, on_submit: Callable) -
 			if g["role"] in held and _dig_host[g["id"]]["open"]:
 				my_digs.append(_sanitize_dig(g))
 		_c_begin.rpc_id(peer, mine, paper, names, opts, my_digs, _waiting_for(held))
+		_c_tasks.rpc_id(peer, _tasks_for(held))
 	_spawn_freebies()
 	var board := board_node()
 	if board:
@@ -151,6 +154,39 @@ func _waiting_for(held: Array) -> Array:
 		if ch["to"]["role"] in held and not _dig_host[ch["to"]["dig"]]["open"]:
 			out.append({"id": ch["id"], "role": ch["to"]["role"], "tool": _digs_by_id[ch["to"]["dig"]]["tool"], "needs": ch["from"]["role"], "ask": ch["ask"]})
 	return out
+
+
+## P33-18: the set these roles were dealt. A task that needs a teammate first is called by what it asks.
+func _tasks_for(held: Array) -> Array:
+	var all := CaseDealer.tasks_of(_case)
+	var out: Array = []
+	for id: String in all:
+		if not all[id]["role"] in held:
+			continue
+		var title := ""
+		var named: String = all[id]["parts"][-1] if id.begins_with("J") else id  # a job that starts with looking for someone
+		for x: Dictionary in _case["digs"] + _case["jobs"]:
+			if x["id"] == named:
+				title = x["title"]
+		out.append({"title": _chain_of_dig[id]["ask"] if _chain_of_dig.has(id) else title, "role": all[id]["role"], "parts": all[id]["parts"]})
+	return out
+
+
+## This player's own set, as [{title, done}].
+func my_tasks() -> Array:
+	var work := Casework.of(self)
+	return tasks.map(func(t: Dictionary) -> Dictionary:
+		var done := false
+		for i: int in (t["parts"] as Array).size():
+			var id: String = t["parts"][i]
+			var job := work.mine(id)
+			var here := not job.is_empty() or digs.any(func(g: Dictionary) -> bool: return g["id"] == id)
+			var ok: bool = job.get("done", false) if not job.is_empty() else dig_state.get(id, {}).get("done", false)
+			if i == 0:
+				done = here and ok
+			elif here:
+				done = done and ok
+		return {"title": t["title"], "role": t["role"], "done": done})
 
 
 func board_node() -> InvestigationBoard:
@@ -172,6 +208,8 @@ func _sanitize(e: Dictionary) -> Dictionary:
 	var out := {"id": e["id"], "role": e["role"], "tool": e["tool"], "kind": e["kind"], "title": e["title"], "body": e["body"], "type": EvidenceType.of(e)}
 	if e.has("timestamp"):
 		out["timestamp"] = e["timestamp"]
+	if e.get("handed", false):
+		out["handed"] = true  # P33-18
 	if e.has("model"):
 		out["model"] = e["model"]  # P29-05: which evidence model illustrates it
 	if e.has("confidence") and _matched(e) != "":
@@ -912,6 +950,7 @@ func host_sync_to(peer: int) -> void:
 		"evidence": mine, "paper": paper, "suspects": names, "digs": my_digs, "waiting": _waiting_for(held), "dig_state": states, "labs": my_labs,
 		"compares": my_compares, "options": _public_options() if Roles.LEAD in held else {},
 	})
+	_c_tasks.rpc_id(peer, _tasks_for(held))
 	_c_printer.rpc_id(peer, _queue.size())
 
 
@@ -1112,8 +1151,16 @@ func _c_begin(items: Array, p: Dictionary, names: Array, options: Dictionary, my
 
 
 @rpc("authority", "call_local", "reliable")
+func _c_tasks(list: Array) -> void:
+	tasks = list
+	tasks_changed.emit()
+
+
+@rpc("authority", "call_local", "reliable")
 func _c_end() -> void:
 	evidence = []
+	tasks = []
+	tasks_changed.emit()
 	digs = []
 	waiting = []
 	dig_state = {}

@@ -167,7 +167,9 @@ func _refresh_paper() -> void:
 
 
 func _items(tool: String) -> Array:
-	return _inv().evidence.filter(func(e: Dictionary) -> bool: return e["tool"] == tool)
+	# P33-18: what came with the case goes under what this desk found itself
+	var all := _inv().evidence.filter(func(e: Dictionary) -> bool: return e["tool"] == tool)
+	return all.filter(func(e: Dictionary) -> bool: return not e.get("handed", false)) + all.filter(func(e: Dictionary) -> bool: return e.get("handed", false))
 
 
 func _show_tool(tool: String, keep_dig: String = "") -> void:
@@ -204,7 +206,7 @@ func _show_tool(tool: String, keep_dig: String = "") -> void:
 	else:
 		var items := _items(tool)
 		if items.is_empty():
-			UiKit.label("Nothing in this tool for this case.", 19, UiKit.INK, _list)
+			UiKit.label("Nothing here for this case.", 19, UiKit.INK, _list)
 		for e: Dictionary in items:
 			var b := RetroScreen.card(_list, str(e.get("model", "")), str(e["kind"]), str(e["title"]), _card_note(e))
 			b.set_meta("id", e["id"])
@@ -299,6 +301,8 @@ func _view_job() -> void:
 
 func _card_note(e: Dictionary) -> String:
 	var note := (str(e["state"]).left(1) + str(e["state"]).substr(1).to_lower()) if e.has("state") else str(e["kind"]).capitalize()
+	if e.get("handed", false):
+		note += "  ·  came with the case"
 	if e.has("timestamp"):
 		note += "  ·  %s" % e["timestamp"]
 	var board := get_tree().get_first_node_in_group("board") as InvestigationBoard

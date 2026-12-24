@@ -70,6 +70,7 @@ var _pause_used: bool = false
 var _snap_ms: int = 0
 var _rng := RandomNumberGenerator.new()
 var _t: Dictionary = {}
+var deal_all: bool = false  # P33-18: tests and pictures get every task of a case, unless --deal
 var _case_seed: int = -1  # --case_seed=N deals every case from that seed (0 = as written)
 
 
@@ -88,6 +89,7 @@ func _ready() -> void:
 	var fast := args.has("fast")
 	unlock_all = args.has("unlock_all")
 	_case_seed = int(args.get("case_seed", -1))
+	deal_all = (args.has("autotest") or args.has("screenshot")) and not args.has("deal")
 	_t = {
 		"stickers": 0.3 if fast else 1.4,
 		"panel": 0.3 if fast else 2.5,
@@ -411,7 +413,7 @@ func save_snapshot() -> bool:
 		if node and node.has_method(&"host_snapshot"):
 			systems[n] = node.call(&"host_snapshot", to_pid)
 	return ResumeStore.save({
-		"case_id": _current["id"], "case_hash": ResumeStore.case_hash(_cases[_current["id"]]), "seed": _current["variant"]["seed"], "left": time_left(),
+		"case_id": _current["id"], "case_hash": ResumeStore.case_hash(_cases[_current["id"]]), "seed": _current["variant"]["seed"], "team": _current.get("team", 0), "left": time_left(),
 		"seconds": _case_seconds, "pause_used": _pause_used, "host_pid": Net.pid_of(1), "roles": held, "people": people, "systems": systems,
 	})
 
@@ -442,6 +444,7 @@ func host_resume() -> bool:
 	if s.is_empty():
 		return false
 	_current = CaseVariation.apply(_cases[s["case_id"]], int(s["seed"]))
+	_deal(int(s.get("team", 0)))
 	case_public = CaseLibrary.briefing(_current)
 	var to_peer := {}
 	roles = {}
@@ -712,6 +715,7 @@ func _start_case() -> void:
 	var everyone_seen := true
 	for p: int in peers:
 		everyone_seen = everyone_seen and _seen_reveal.has(p)
+	_deal(0 if deal_all else peers.size())
 	_current["skippable"] = everyone_seen
 	_skips = {}
 	var panels: Array = []
@@ -792,6 +796,14 @@ func deal_seed(id: String) -> int:
 		if c["variant"]["herring"] != last["variant"]["herring"] and c["cctv"]["locker"]["code"] != last["cctv"]["locker"]["code"]:
 			break
 	return s
+
+
+## P33-18: a random set of tasks for a team this size (0: all of them). The rest of the clues come with the case.
+func _deal(team: int) -> void:
+	Casework.dress(_current)
+	if team > 0:
+		_current = CaseDealer.deal(_current, team)
+	_current["team"] = team
 
 
 func _seed_for(id: String) -> int:

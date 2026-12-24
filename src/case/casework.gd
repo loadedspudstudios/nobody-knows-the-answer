@@ -89,13 +89,18 @@ func host_begin(case_data: Dictionary) -> void:
 		_jobs[j["id"]] = j
 		_st[j["id"]] = {"step": 0, "lock_ms": 0, "used": [], "trail": [], "last": "", "good": true, "done": false, "shot": 0.0, "blurry": false,
 			"approach": 1, "hung_up": 0, "hits": 0, "log": [], "conf": "", "open": not j.has("after")}
+	_c_clear.rpc()
+	for id: String in _jobs:
+		_push(id)
+
+
+## P33-18: the reports of some jobs show what the job found, also when somebody else did it and only hands it over.
+static func dress(case_data: Dictionary) -> void:
+	for j: Dictionary in case_data.get("jobs", []):
 		if j["kind"] == "cctv":
 			_give_frame(j, case_data)
 		elif j["kind"] == "scene" or j["kind"] == "identify":
 			_give_marks(j, case_data)
-	_c_clear.rpc()
-	for id: String in _jobs:
-		_push(id)
 
 
 ## P33-05: some jobs wait for a mini game: you can't ring a witness nobody has found yet.
@@ -108,7 +113,7 @@ func host_open_after(dig_id: String) -> void:
 
 
 ## The still carries its own picture: the page and the board piece draw the frame that was captured.
-func _give_frame(j: Dictionary, case_data: Dictionary) -> void:
+static func _give_frame(j: Dictionary, case_data: Dictionary) -> void:
 	for e: Dictionary in case_data["evidence"]:
 		if e["id"] == j["unlocks"]:
 			for s: Dictionary in j["steps"]:
@@ -118,7 +123,7 @@ func _give_frame(j: Dictionary, case_data: Dictionary) -> void:
 
 
 ## P26-05, P26-06: the report says what else was found on the way, and the thing that mattered gets a ring round it.
-func _give_marks(j: Dictionary, case_data: Dictionary) -> void:
+static func _give_marks(j: Dictionary, case_data: Dictionary) -> void:
 	for e: Dictionary in case_data["evidence"]:
 		if e["id"] != j["unlocks"]:
 			continue
@@ -372,7 +377,7 @@ func _found_at(j: Dictionary) -> Array:
 
 
 ## The tape, with everybody on it renamed: a suspect's id in the data would name them.
-func _tape(s: Dictionary, case_data: Dictionary) -> Dictionary:
+static func _tape(s: Dictionary, case_data: Dictionary) -> Dictionary:
 	var cast: Dictionary = case_data["cctv"]["cast"]
 	var alias := {}
 	var out_cast := {}

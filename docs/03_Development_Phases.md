@@ -887,6 +887,15 @@ _P33-16:_ Build the timeline (`timeline`, `TimelineGame`, `D1` in every case) an
 
 _P33-17:_ [Four models](img/p33_models.jpg) stand on the desks whose mini games they belong to: the TV cart and the face board with Field, the oscilloscope with Intelligence, the manual on the Lead's side of the island (`Office.DESK_THINGS`). They are set dressing: every mini game is still played on the computer, and the manual still opens with [T]. Pictures: `-- --host --screenshot=/tmp/x --p33_desks`.
 
+_P33-18:_ `CaseDealer` (src/case/case_dealer.gd, twin tools/case_dealer.py) takes the dealt case and the size of the team and leaves only the tasks that team gets.
+
+- **A task** is one dig or one job. The second try at a smudged print belongs to its first try, and Follow the details belongs to the witness it finds. That makes six tasks for each department and three for the Lead in every case. The four side rooms are extra and open to everybody, as before.
+- **How many** is `tasks` (least and most, per player) and `lead` in `data/case_tiers.json`. In drawers A and B a job that would be two mini games in a row is only one of them (`short`).
+- **What** is random from the case seed and the team size. Tasks with a clue the team can't do without come first: the ends of the key links, then what clears the frame. Everybody gets at least one task that needs the manual, and a player with several departments gets them mixed.
+- **The rest** is handed over: those clues are in the file from the start, listed last and marked "came with the case". A two-player team in drawer F has more must-have clues than tasks, so a few of those are handed over too.
+- Each player sees their own set as a checklist at the edge of the screen. The manual only has pages for what was dealt.
+- Tests and pictures get every task (`deal_all`), unless started with `--deal`; the second case of the full test is always dealt. `tools/check_variants.py` compares both dealers.
+
 | ID | Task | Owner | Size |
 |---|---|---|---|
 | P33-08 ✅ | Forensics, upgraded: Match the pattern (F2), UV lamp search (F3), Mix the chemicals (F4) | C | L |
@@ -904,7 +913,7 @@ _P33-17:_ [Four models](img/p33_models.jpg) stand on the desks whose mini games 
 
 | ID | Task | Owner | Size |
 |---|---|---|---|
-| P33-18 | Dealer: task counts and levels per drawer in `data/case_tiers.json`, a random set per player from the case seed, clues the team must have always dealt, the rest handed over at the start | C | L |
+| P33-18 ✅ | Dealer: task counts and levels per drawer in `data/case_tiers.json`, a random set per player from the case seed, clues the team must have always dealt, the rest handed over at the start | C | L |
 | P33-19 | WHO, HOW and WHY labels on every object on the board, with matching slots: 1 each in A and B, 2 in C and D, 3 in E and F. False clues are labelled too; the board never says a slot is right | C | M |
 | P33-20 | Convert all 18 cases to the new format; validator: every deal can be solved at 2, 3 and 4 players, and fills every slot | C | L |
 | P33-21 | Refit `tools/case_odds.py` and `tools/busy_report.py` to the new tasks; full smoke test with 4 clients | C | M |
