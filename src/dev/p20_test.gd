@@ -69,7 +69,8 @@ func _deals() -> Dictionary:
 		for i: int in 3:  # three replays in a row
 			var s := d.deal_seed(id)
 			var c := CaseVariation.apply(base, s)
-			fixed = fixed and _answer(c) == _answer(base) and not c.has("vary")
+			var may: Array = (base.get("endings", []) as Array).map(func(e: Dictionary) -> Dictionary: return {"who": e["who"], "how": e["how"], "why": e["why"]})
+			fixed = fixed and (_answer(c) == _answer(base) if may.is_empty() else _answer(c) in may) and not c.has("vary")  # P34-05: one of its culprits
 			fresh = fresh and c["variant"]["herring"] != before["variant"]["herring"] and c["cctv"]["locker"]["code"] != before["cctv"]["locker"]["code"]
 			d._agency.runs[id] = s
 			before = c

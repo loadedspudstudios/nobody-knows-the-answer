@@ -12,5 +12,7 @@ func _init() -> void:
 			out["%s:%s" % [c["id"], s]] = v
 			for team: int in [2, 3, 4]:  # P33-18
 				out["%s:%s:%d" % [c["id"], s, team]] = CaseDealer.deal(v, team)
+			if v.has("ending"):  # P34-06
+				out["%s:%s:again" % [c["id"], s]] = CaseDealer.deal(v, 4, ["D1", "D8", "J8", "D7"])
 	FileAccess.open(args[0], FileAccess.WRITE).store_string(JSON.stringify(out))
 	quit()

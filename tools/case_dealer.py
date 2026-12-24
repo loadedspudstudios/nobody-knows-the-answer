@@ -2,6 +2,7 @@
 Change both together: tools/check_variants.py fails if they ever disagree."""
 import copy, json, os
 from case_variants import Roll
+import case_endings
 
 TIERS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "case_tiers.json"), encoding="utf-8"))
 SLOTS = {2: [["lead"], ["forensic", "intel", "field"]], 3: [["lead"], ["forensic", "intel"], ["field"]],
@@ -56,7 +57,13 @@ def hand(tasks, must, slot, want, r):
     return mine
 
 
-def deal(base, team):
+def shorten(c, r):
+    for j in c["jobs"]:
+        if len(j["steps"]) == 2 and all(s["type"] in GAMES_IN_JOB for s in j["steps"]): j["steps"] = [j["steps"][r.pick(2)]]
+
+
+def deal(base, team, avoid=()):
+    if "ending" in base: return case_endings.deal(base, team, avoid)  # P34-06
     c = copy.deepcopy(base)
     t = TIERS[min(max(c["difficulty"], 1), len(TIERS)) - 1]
     r = Roll(c["variant"]["seed"] + 7919 * team)
@@ -74,8 +81,6 @@ def deal(base, team):
     for e in c["evidence"]:
         if e["id"] in given: e["hidden"], e["handed"] = False, True
         if "leads_from" in e: e["leads_from"] = [f for f in e["leads_from"] if f.get("dig", f.get("job", "")) in kept or not ("dig" in f or "job" in f)]
-    if t["short"]:
-        for j in c["jobs"]:
-            if len(j["steps"]) == 2 and all(s["type"] in GAMES_IN_JOB for s in j["steps"]): j["steps"] = [j["steps"][r.pick(2)]]
+    if t["short"]: shorten(c, r)
     c["dealt"] = dealt
     return c

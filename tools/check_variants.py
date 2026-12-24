@@ -16,6 +16,7 @@ for f in sorted(glob.glob(os.path.join(root, "data", "cases", "case_*.json"))):
     for s in seeds:
         v = case_variants.apply(c, s)
         if game["%s:%d" % (c["id"], s)] != v: bad.append("%s seed %d" % (c["id"], s))
+        if c.get("endings") and s: bad += ["%s seed %d, avoiding" % (c["id"], s)] * (game["%s:%d:again" % (c["id"], s)] != case_dealer.deal(v, 4, ["D1", "D8", "J8", "D7"]))  # P34-06
         bad += ["%s seed %d, %d players" % (c["id"], s, n) for n in (2, 3, 4) if game["%s:%d:%d" % (c["id"], s, n)] != case_dealer.deal(v, n)]
 print("VARIANTS DISAGREE: " + ", ".join(bad) if bad else "VARIANTS MATCH (%d dealt)" % len(game))
 sys.exit(1 if bad else 0)

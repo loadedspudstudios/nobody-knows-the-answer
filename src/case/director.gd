@@ -116,7 +116,7 @@ func setup() -> void:
 			DirAccess.remove_absolute(ProjectSettings.globalize_path(Agency.path))
 			ResumeStore.clear()
 	_agency = Agency.load_or_new()
-	agency_public = _agency.public()
+	agency_public = _public()
 	Net.office_rep = _agency.reputation
 	Net.player_added.connect(_on_player_added)
 	Net.player_removed.connect(_on_player_removed)
@@ -413,7 +413,7 @@ func save_snapshot() -> bool:
 		if node and node.has_method(&"host_snapshot"):
 			systems[n] = node.call(&"host_snapshot", to_pid)
 	return ResumeStore.save({
-		"case_id": _current["id"], "case_hash": ResumeStore.case_hash(_cases[_current["id"]]), "seed": _current["variant"]["seed"], "team": _current.get("team", 0), "left": time_left(),
+		"case_id": _current["id"], "case_hash": ResumeStore.case_hash(_cases[_current["id"]]), "seed": _current["variant"]["seed"], "team": _current.get("team", 0), "avoid": _current.get("avoid", []), "left": time_left(),
 		"seconds": _case_seconds, "pause_used": _pause_used, "host_pid": Net.pid_of(1), "roles": held, "people": people, "systems": systems,
 	})
 
@@ -444,7 +444,7 @@ func host_resume() -> bool:
 	if s.is_empty():
 		return false
 	_current = CaseVariation.apply(_cases[s["case_id"]], int(s["seed"]))
-	_deal(int(s.get("team", 0)))
+	_deal(int(s.get("team", 0)), s.get("avoid", []))
 	case_public = CaseLibrary.briefing(_current)
 	var to_peer := {}
 	roles = {}
@@ -704,7 +704,6 @@ func _start_case() -> void:
 	var dealt := _seed_for(id)
 	_current = CaseVariation.apply(_cases[id], dealt)  # P20-03
 	_agency.runs[id] = dealt
-	_agency.save()
 	var peers: Array = Net.players.keys()
 	peers.sort()
 	if peers.size() == 1:
@@ -715,7 +714,10 @@ func _start_case() -> void:
 	var everyone_seen := true
 	for p: int in peers:
 		everyone_seen = everyone_seen and _seen_reveal.has(p)
-	_deal(0 if deal_all else peers.size())
+	_deal(0 if deal_all else peers.size(), _agency.played.get(id, []))
+	if _current.has("dealt"):
+		_agency.played[id] = (_current["dealt"] as Array).reduce(func(all: Array, mine: Array) -> Array: return all + mine, [])
+	_agency.save()
 	_current["skippable"] = everyone_seen
 	_skips = {}
 	var panels: Array = []
@@ -793,13 +795,32 @@ func deal_seed(id: String) -> int:
 	for i: int in 40:
 		s = _rng.randi_range(1, 0x3fffffff)
 		var c := CaseVariation.apply(base, s)
+		if c.has("ending") and last.has("ending"):  # P34-05
+			var same: bool = c["ending"] == last["ending"]
+			if _keeps_culprit(id):
+				if not same:
+					continue
+			elif same and _rng.randf() < 0.5:  # half as likely as the others, never impossible: that would be a clue too
+				continue
 		if c["variant"]["herring"] != last["variant"]["herring"] and c["cctv"]["locker"]["code"] != last["cctv"]["locker"]["code"]:
 			break
 	return s
 
 
+## P34-05: the drawers that don't tell you the answer keep the culprit until somebody gets them.
+func _keeps_culprit(id: String) -> bool:
+	var last: Array = _agency.history.filter(func(h: Dictionary) -> bool: return h["case_id"] == id)
+	return not last.is_empty() and not last[-1]["solved"] and CaseTiers.sealed(int(_cases[id]["difficulty"]), false) != ""
+
+
 ## P33-18: a random set of tasks for a team this size (0: all of them). The rest of the clues come with the case.
-func _deal(team: int) -> void:
+## P34-06: `avoid` is what this office played the last time. A case with several culprits is always dealt.
+func _deal(team: int, avoid: Array = []) -> void:
+	if _current.has("ending"):
+		_current = CaseDealer.deal(_current, team if team > 0 else roles.size(), avoid)
+		_current["avoid"] = avoid
+		_current["team"] = team if team > 0 else roles.size()
+		return
 	Casework.dress(_current)
 	if team > 0:
 		_current = CaseDealer.deal(_current, team)
@@ -964,7 +985,7 @@ func _file_record(solved: bool, reason: String, correct: Dictionary, chosen: Dic
 		"solved": solved, "gold": gold, "score": parts["total"], "team": team, "seconds": maxf(0.0, _case_seconds - left) / lab_scale(),
 		"reason": reason, "mistake": line, "chosen": chosen, "correct": correct, "people": people, "sealed": sealed,
 	}, rep)
-	agency_public = _agency.public()
+	agency_public = _public()
 	Net._broadcast_roster()
 	return {"record": _record_id, "mistake": line, "titles": won, "news": news,
 		"photo": people.map(func(m: Dictionary) -> Dictionary: return {"name": m["name"], "look": Closet.clean(m["look"]), "pose": m["pose"], "title": m["title"]}),
@@ -1001,9 +1022,24 @@ func _c_pose(who: int, pose: int) -> void:
 	pose_changed.emit(who, pose)
 
 
+## What everyone gets of the agency's file. P34-12: with the culprits it has caught, in the cases that have more than one.
+func _public() -> Dictionary:
+	var out := _agency.public()
+	var caught := {}
+	for id: String in _cases:
+		var c: Dictionary = _cases[id]
+		if not CaseEndings.has(c):
+			continue
+		var names := _agency.caught(id)
+		caught[str(c["number"])] = {"of": (c["endings"] as Array).size(), "who": (c["suspects"] as Array).filter(func(s: Dictionary) -> bool: return s["name"] in names).map(
+			func(s: Dictionary) -> Dictionary: return {"name": s["name"], "mug": s["mug"]})}
+	out["caught"] = caught
+	return out
+
+
 func _file_poses() -> void:
 	_agency.save()
-	agency_public = _agency.public()
+	agency_public = _public()
 	_photo = {}
 
 

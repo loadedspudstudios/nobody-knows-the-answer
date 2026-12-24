@@ -129,7 +129,8 @@ static func _give_marks(j: Dictionary, case_data: Dictionary) -> void:
 			continue
 		var pin: Dictionary = e["pin"]
 		if j["kind"] == "identify":
-			pin["ticks"] = (j["steps"][0]["wanted"] as Array).duplicate()
+			if (j["steps"][0] as Dictionary).has("wanted"):
+				pin["ticks"] = (j["steps"][0]["wanted"] as Array).duplicate()
 			continue
 		pin["ring"] = true
 		var also: PackedStringArray = []

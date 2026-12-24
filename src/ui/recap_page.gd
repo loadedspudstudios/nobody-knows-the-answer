@@ -53,7 +53,7 @@ func fits() -> bool:
 
 func _link(k: Dictionary, y: float) -> void:
 	_text(str(k["q"]).to_upper() + "?", Fonts.headline(), 30, Vector2(48, y + 62), 100)
-	for i: int in 2:
+	for i: int in (k["ends"] as Array).size():
 		var x := 146.0 + i * 318.0
 		var end: Dictionary = k["ends"][i]
 		var piece := TextureRect.new()

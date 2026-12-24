@@ -1,6 +1,6 @@
 import json, re, sys, glob, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import case_variants, case_dealer
+import case_variants, case_dealer, case_proof
 ROLES = {"lead":"Lead Investigator","forensic":"Forensics Specialist","intel":"Intelligence Analyst","field":"Field Investigator"}
 TOOLS = {"lead":["suspect_files"],"forensic":["print_compare","evidence_exam","lab_request"],
          "intel":["comms_logs","money_records","access_logs"],"field":["witness_statements","scene_photos","location_map"]}
@@ -233,6 +233,9 @@ def dealt_cases():
         yield f, base, case_variants.apply(base, 0), base["id"]
         if len(errs) > before: continue  # fix the case itself first
         if not check_vary(base): continue
+        if base.get("endings"):  # P34: more than one possible culprit
+            errs.extend(case_proof.check(base, SWEEP, check_items, check_rooms, errs))
+            continue
         seen = set()
         for seed in range(1, SWEEP + 1):
             c = case_variants.apply(base, seed)
@@ -262,10 +265,8 @@ def check_vary(c):
     if text.count(lk["code"]) != 2: errs.append(f"{cid}: locker code {lk['code']} may only appear on {lk['clue']} and in the cctv block, because it is re-rolled")
     if not re.fullmatch(r"[A-Z]+-\d\d", c["archive"]["box"]): errs.append(f"{cid}: archive box must look like PR-27")
     return len(errs) == bad
-for f, base, c, cid in dealt_cases():
-    for k in ("suspects","methods","motives"):
-        if len(c[k]) != 3: errs.append(f"{cid}: {k} must have 3")
-    ids = {e["id"] for e in c["evidence"]}
+def check_items(c, cid):
+    """What every item, dig and pin needs, whoever did it."""
     # P29-05: evidence models must exist, and a hotspot exam on a model needs a 3D point for every spot
     for x in c["evidence"] + c.get("digs", []):
         m = x.get("model")
@@ -281,6 +282,122 @@ for f, base, c, cid in dealt_cases():
         if not 1 <= len(pin.get("big", "")) <= 20: errs.append(f"{cid}: {e['id']} pin.big must be 1-20 characters")
         if not 1 <= len(pin.get("fact", "")) <= 26: errs.append(f"{cid}: {e['id']} pin.fact must be 1-26 characters")
         if pin.get("piece") in ("bag", "photo") and not os.path.exists(os.path.join(MODELS, pin.get("prop", "") + ".glb")): errs.append(f"{cid}: {e['id']} pin.prop has no model {pin.get('prop')}")
+def check_rooms(c, cid, rooms, hidden, unlocked_by):
+    """The four side rooms and the visitor at the front desk."""
+    # P10-06: the Interrogation Room script. One interview per case: Field (P26-03) picks 1 of 3 suspects, then 2 or 3
+    # rounds of 1 of 3 questions + a stance (P33-14: Question a suspect). Each suspect has one sore question per round
+    # and cracks into a hidden Field statement.
+    iv = c.get("interrogation")
+    if iv is not None:
+        if "interrogation" not in rooms: errs.append(f"{cid}: has an interrogation script but rooms doesn't list interrogation")
+        qs = iv.get("questions", [])
+        if len(qs) != 3 or any(len(q) != 3 or any(not isinstance(x, str) or not x or len(x) > 60 for x in q) for q in qs):
+            errs.append(f"{cid}: interrogation questions must be 3 rounds x 3 labels (1-60 chars)")
+        if set(iv.get("suspects", {})) != set(sus_ids := [x["id"] for x in c["suspects"]]):
+            errs.append(f"{cid}: interrogation needs a script for every suspect ({sus_ids})")
+        for sid, sc in iv.get("suspects", {}).items():
+            rs = sc.get("rounds", [])
+            if len(rs) != 3: errs.append(f"{cid}: interrogation {sid} needs 3 rounds")
+            for i, r in enumerate(rs):
+                if r.get("sore") not in (0, 1, 2): errs.append(f"{cid}: interrogation {sid} round {i+1} sore must be 0-2")
+                for k in ("tell", "lie", "calm"):
+                    if not isinstance(r.get(k), str) or not r[k]: errs.append(f"{cid}: interrogation {sid} round {i+1} needs {k}")
+            if not sc.get("crack_line"): errs.append(f"{cid}: interrogation {sid} needs a crack_line")
+            ck = sc.get("crack")
+            if ck not in hidden or ev_role(c, ck) != "field": errs.append(f"{cid}: interrogation {sid} cracks into {ck}, which must be a hidden Field item")
+            else: unlocked_by.setdefault(ck, []).append(f"interview {sid}")
+    # P11-06: the Forensics Lab sequence (microscope 1 of 3 -> UV sweep 1 of 3 -> 3 reagents in order).
+    lab = c.get("forensics_lab")
+    if lab is not None:
+        if "forensics" not in rooms: errs.append(f"{cid}: has a forensics_lab but rooms doesn't list forensics")
+        m, u, r = lab.get("microscope", {}), lab.get("uv", {}), lab.get("reagents", {})
+        if not lab.get("sample") or not lab.get("readout"): errs.append(f"{cid}: forensics_lab needs sample + readout")
+        if len(m.get("options", [])) != 3 or m.get("answer") not in (0, 1, 2) or not m.get("prompt"): errs.append(f"{cid}: forensics_lab microscope needs prompt, 3 options, answer 0-2")
+        spots = u.get("spots", [])
+        if len(spots) != 3 or u.get("answer") not in (0, 1, 2) or not u.get("prompt") or any(not sp.get("label") or not (isinstance(sp.get("pos"), list) and len(sp["pos"]) == 2 and all(0 <= v <= 1 for v in sp["pos"])) for sp in spots):
+            errs.append(f"{cid}: forensics_lab uv needs prompt, 3 spots (label + pos in 0-1), answer 0-2")
+        if len(r.get("options", [])) != 3 or sorted(r.get("order", [])) != [0, 1, 2] or not r.get("prompt"): errs.append(f"{cid}: forensics_lab reagents need prompt, 3 options and an order that uses each once")
+        if any(len(x) > 60 for x in m.get("options", []) + r.get("options", []) + [sp.get("label", "") for sp in spots]): errs.append(f"{cid}: forensics_lab labels must be 60 chars or less")
+        lu = lab.get("unlocks")
+        if lu not in hidden or ev_role(c, lu) != "forensic": errs.append(f"{cid}: forensics_lab unlocks {lu}, which must be a hidden Forensic item")
+        else: unlocked_by.setdefault(lu, []).append("forensics lab")
+    # P12-05: the CCTV Room. Scrub 3 feeds on one timeline, mark the frame where one person is in two places at once
+    # (3 candidate marks, then 1 of 3 suspects), and open the evidence locker with a code another role finds.
+    cc = c.get("cctv")
+    if cc is not None:
+        if "cctv" not in rooms: errs.append(f"{cid}: has a cctv block but rooms doesn't list cctv")
+        win = cc.get("window", [])
+        if len(win) != 2 or any(not cctv_time_ok(x) for x in win) or cctv_min(win[0]) >= cctv_min(win[1]): errs.append(f"{cid}: cctv window must be [HH:MM, HH:MM], start before end")
+        cast = cc.get("cast", {})
+        for k, v in cast.items():
+            if not v.get("look") or len(v["look"]) > 40 or v.get("color") not in PALETTE_NAMES or v.get("hat", "none") not in CCTV_HATS or v.get("shape", "person") not in ("person", "cat"):
+                errs.append(f"{cid}: cctv cast {k} needs look (<=40 chars), a palette color, a known hat and shape")
+        feeds = cc.get("feeds", [])
+        if len(feeds) != 3: errs.append(f"{cid}: cctv needs exactly 3 feeds (the 4th screen is the gag channel)")
+        for fi, fd in enumerate(feeds):
+            if not fd.get("cam") or not fd.get("place") or fd.get("scene") not in CCTV_SCENES: errs.append(f"{cid}: cctv feed {fi} needs cam, place and a scene from {sorted(CCTV_SCENES)}")
+            for tr in fd.get("tracks", []):
+                pts = tr.get("path", [])
+                if tr.get("who") not in cast or not cctv_time_ok(tr.get("from", "")) or not cctv_time_ok(tr.get("to", "")) or len(pts) < 2 or any(len(q) != 2 or not all(0 <= v <= 1 for v in q) for q in pts):
+                    errs.append(f"{cid}: cctv feed {fi} has a bad track {tr}")
+        marks = cc.get("marks", [])
+        ans = cc.get("answer", {})
+        if len(marks) != 3 or any(not cctv_time_ok(m) or not (len(win) == 2 and cctv_min(win[0]) <= cctv_min(m) <= cctv_min(win[1])) for m in marks):
+            errs.append(f"{cid}: cctv needs 3 marks inside the window")
+        elif ans.get("mark") not in (0, 1, 2) or ans.get("who") not in {x["id"] for x in c["suspects"]}:
+            errs.append(f"{cid}: cctv answer needs mark 0-2 and a suspect id")
+        else:
+            for mi, m in enumerate(marks):
+                seen = {}
+                for fi, fd in enumerate(feeds):
+                    for tr in fd.get("tracks", []):
+                        if cctv_min(tr["from"]) <= cctv_min(m) <= cctv_min(tr["to"]):
+                            seen.setdefault(tr["who"], set()).add(fi)
+                doubles = sorted(k for k, v in seen.items() if len(v) > 1)
+                if sum(len(v) for v in seen.values()) < 2: errs.append(f"{cid}: cctv mark {m} shows fewer than 2 people (decoys need something to look at)")
+                if mi == ans["mark"] and doubles != [ans["who"]]: errs.append(f"{cid}: cctv answer mark {m} must show only {ans['who']} on two feeds (doubles: {doubles})")
+                if mi != ans["mark"] and doubles: errs.append(f"{cid}: cctv decoy mark {m} shows {doubles} on two feeds")
+        cu = cc.get("unlocks")
+        if cu not in hidden or ev_role(c, cu) != "intel": errs.append(f"{cid}: cctv unlocks {cu}, which must be a hidden Intel item")
+        else: unlocked_by.setdefault(cu, []).append("cctv scrub")
+        lk = cc.get("locker", {})
+        code, clue, lu = str(lk.get("code", "")), lk.get("clue"), lk.get("unlocks")
+        if not (len(code) == 3 and code.isdigit()): errs.append(f"{cid}: cctv locker code must be 3 digits")
+        ce = next((e for e in c["evidence"] if e["id"] == clue), None)
+        if ce is None or ce["role"] == "intel" or ce.get("hidden") or code not in ce["body"]:
+            errs.append(f"{cid}: cctv locker clue {clue} must be a visible non-Intel item whose body shows the code (the cross-role handoff)")
+        if lu not in hidden or ev_role(c, lu) != "intel": errs.append(f"{cid}: cctv locker unlocks {lu}, which must be a hidden Intel item")
+        else: unlocked_by.setdefault(lu, []).append("cctv locker")
+    # P13: Records Archive (any role): pick the aisle, the shelf (by month) and the box (by code), all 3 printed on
+    # a visible clue item of another role. The file unlocks for the holders of the aisle's role only.
+    ar = c.get("archive")
+    if ar:
+        if "archive" not in rooms: errs.append(f"{cid}: has an archive block but rooms doesn't list archive")
+        aisle, box, boxes, clue, au = ar.get("aisle"), str(ar.get("box", "")), ar.get("boxes", []), ar.get("clue"), ar.get("unlocks")
+        if aisle not in ARCHIVE_AISLES: errs.append(f"{cid}: archive aisle must be one of {sorted(ARCHIVE_AISLES)}")
+        if archive_shelf(ar.get("date")) < 0: errs.append(f"{cid}: archive date must look like '14 Oct'")
+        if len(boxes) != 3 or len(set(boxes)) != 3 or box not in boxes or any(not isinstance(b, str) or not 2 <= len(b) <= 6 for b in boxes):
+            errs.append(f"{cid}: archive needs 3 distinct short box codes including the answer")
+        ae = next((e for e in c["evidence"] if e["id"] == au), None)
+        if aisle in ARCHIVE_AISLES and (au not in hidden or ae is None or (ae["role"], ae["tool"]) != ARCHIVE_AISLES[aisle]):
+            errs.append(f"{cid}: archive unlocks {au}, which must be a hidden {ARCHIVE_AISLES[aisle][0]} {ARCHIVE_AISLES[aisle][1]} item (the aisle's role)")
+        else: unlocked_by.setdefault(au, []).append("archive")
+        ce = next((e for e in c["evidence"] if e["id"] == clue), None)
+        if ce is None or ce.get("hidden") or (ae is not None and ce["role"] == ae["role"]) or box not in ce["body"] or str(ar.get("date")) not in ce["body"] or str(aisle).upper() not in ce["body"]:
+            errs.append(f"{cid}: archive clue {clue} must be a visible item of another role whose body shows the aisle (in capitals), date and box")
+    # P19-02: a case may pin the Supervisor's mood. P19-04: the visitor who leaves a sealed statement at the front desk.
+    if c.get("mood") not in (None, *MOODS): errs.append(f"{cid}: mood must be one of {sorted(MOODS)}")
+    vi = c.get("visitor") or {}
+    ve = next((e for e in c["evidence"] if e["id"] == vi.get("unlocks")), None)
+    if ve is None or ve["id"] not in hidden or ve["role"] != vi.get("role"): errs.append(f"{cid}: visitor must unlock a hidden item of the role it names")
+    elif ve["id"] in unlocked_by: errs.append(f"{cid}: visitor item {ve['id']} is also unlocked by {unlocked_by[ve['id']]}")
+    else: unlocked_by.setdefault(ve["id"], []).append("visitor at the front desk")
+    if not isinstance(vi.get("at"), (int, float)) or not 0.25 <= vi["at"] <= 0.6: errs.append(f"{cid}: visitor 'at' must be a share of the case between 0.25 and 0.6")
+for f, base, c, cid in dealt_cases():
+    for k in ("suspects","methods","motives"):
+        if len(c[k]) != 3: errs.append(f"{cid}: {k} must have 3")
+    ids = {e["id"] for e in c["evidence"]}
+    check_items(c, cid)
     for x in c["suspects"]:
         if set(x.get("mug", {})) != {"skin", "hair", "hair_color", "hat", "face", "glasses", "top"}: errs.append(f"{cid}: suspect {x['id']} needs a mug (the face on their mugshot)")
     if len(ids) != len(c["evidence"]): errs.append(f"{cid}: duplicate evidence ids")
@@ -395,115 +512,7 @@ for f, base, c, cid in dealt_cases():
     if cond == "short_paper" and max(key_roles.count(r) for r in ROLES) > 2: errs.append(f"{cid}: one role holds more than 2 key-link items, but there are only 2 sheets each")
     # P20-05: nothing left over from the template
     if "TODO" in json.dumps(c): errs.append(f"{cid}: still has {json.dumps(c).count('TODO')} TODOs")
-    # P10-06: the Interrogation Room script. One interview per case: Field (P26-03) picks 1 of 3 suspects, then 2 or 3
-    # rounds of 1 of 3 questions + a stance (P33-14: Question a suspect). Each suspect has one sore question per round
-    # and cracks into a hidden Field statement.
-    iv = c.get("interrogation")
-    if iv is not None:
-        if "interrogation" not in rooms: errs.append(f"{cid}: has an interrogation script but rooms doesn't list interrogation")
-        qs = iv.get("questions", [])
-        if len(qs) != 3 or any(len(q) != 3 or any(not isinstance(x, str) or not x or len(x) > 60 for x in q) for q in qs):
-            errs.append(f"{cid}: interrogation questions must be 3 rounds x 3 labels (1-60 chars)")
-        if set(iv.get("suspects", {})) != set(sus_ids := [x["id"] for x in c["suspects"]]):
-            errs.append(f"{cid}: interrogation needs a script for every suspect ({sus_ids})")
-        for sid, sc in iv.get("suspects", {}).items():
-            rs = sc.get("rounds", [])
-            if len(rs) != 3: errs.append(f"{cid}: interrogation {sid} needs 3 rounds")
-            for i, r in enumerate(rs):
-                if r.get("sore") not in (0, 1, 2): errs.append(f"{cid}: interrogation {sid} round {i+1} sore must be 0-2")
-                for k in ("tell", "lie", "calm"):
-                    if not isinstance(r.get(k), str) or not r[k]: errs.append(f"{cid}: interrogation {sid} round {i+1} needs {k}")
-            if not sc.get("crack_line"): errs.append(f"{cid}: interrogation {sid} needs a crack_line")
-            ck = sc.get("crack")
-            if ck not in hidden or ev_role(c, ck) != "field": errs.append(f"{cid}: interrogation {sid} cracks into {ck}, which must be a hidden Field item")
-            else: unlocked_by.setdefault(ck, []).append(f"interview {sid}")
-    # P11-06: the Forensics Lab sequence (microscope 1 of 3 -> UV sweep 1 of 3 -> 3 reagents in order).
-    lab = c.get("forensics_lab")
-    if lab is not None:
-        if "forensics" not in rooms: errs.append(f"{cid}: has a forensics_lab but rooms doesn't list forensics")
-        m, u, r = lab.get("microscope", {}), lab.get("uv", {}), lab.get("reagents", {})
-        if not lab.get("sample") or not lab.get("readout"): errs.append(f"{cid}: forensics_lab needs sample + readout")
-        if len(m.get("options", [])) != 3 or m.get("answer") not in (0, 1, 2) or not m.get("prompt"): errs.append(f"{cid}: forensics_lab microscope needs prompt, 3 options, answer 0-2")
-        spots = u.get("spots", [])
-        if len(spots) != 3 or u.get("answer") not in (0, 1, 2) or not u.get("prompt") or any(not sp.get("label") or not (isinstance(sp.get("pos"), list) and len(sp["pos"]) == 2 and all(0 <= v <= 1 for v in sp["pos"])) for sp in spots):
-            errs.append(f"{cid}: forensics_lab uv needs prompt, 3 spots (label + pos in 0-1), answer 0-2")
-        if len(r.get("options", [])) != 3 or sorted(r.get("order", [])) != [0, 1, 2] or not r.get("prompt"): errs.append(f"{cid}: forensics_lab reagents need prompt, 3 options and an order that uses each once")
-        if any(len(x) > 60 for x in m.get("options", []) + r.get("options", []) + [sp.get("label", "") for sp in spots]): errs.append(f"{cid}: forensics_lab labels must be 60 chars or less")
-        lu = lab.get("unlocks")
-        if lu not in hidden or ev_role(c, lu) != "forensic": errs.append(f"{cid}: forensics_lab unlocks {lu}, which must be a hidden Forensic item")
-        else: unlocked_by.setdefault(lu, []).append("forensics lab")
-    # P12-05: the CCTV Room. Scrub 3 feeds on one timeline, mark the frame where one person is in two places at once
-    # (3 candidate marks, then 1 of 3 suspects), and open the evidence locker with a code another role finds.
-    cc = c.get("cctv")
-    if cc is not None:
-        if "cctv" not in rooms: errs.append(f"{cid}: has a cctv block but rooms doesn't list cctv")
-        win = cc.get("window", [])
-        if len(win) != 2 or any(not cctv_time_ok(x) for x in win) or cctv_min(win[0]) >= cctv_min(win[1]): errs.append(f"{cid}: cctv window must be [HH:MM, HH:MM], start before end")
-        cast = cc.get("cast", {})
-        for k, v in cast.items():
-            if not v.get("look") or len(v["look"]) > 40 or v.get("color") not in PALETTE_NAMES or v.get("hat", "none") not in CCTV_HATS or v.get("shape", "person") not in ("person", "cat"):
-                errs.append(f"{cid}: cctv cast {k} needs look (<=40 chars), a palette color, a known hat and shape")
-        feeds = cc.get("feeds", [])
-        if len(feeds) != 3: errs.append(f"{cid}: cctv needs exactly 3 feeds (the 4th screen is the gag channel)")
-        for fi, fd in enumerate(feeds):
-            if not fd.get("cam") or not fd.get("place") or fd.get("scene") not in CCTV_SCENES: errs.append(f"{cid}: cctv feed {fi} needs cam, place and a scene from {sorted(CCTV_SCENES)}")
-            for tr in fd.get("tracks", []):
-                pts = tr.get("path", [])
-                if tr.get("who") not in cast or not cctv_time_ok(tr.get("from", "")) or not cctv_time_ok(tr.get("to", "")) or len(pts) < 2 or any(len(q) != 2 or not all(0 <= v <= 1 for v in q) for q in pts):
-                    errs.append(f"{cid}: cctv feed {fi} has a bad track {tr}")
-        marks = cc.get("marks", [])
-        ans = cc.get("answer", {})
-        if len(marks) != 3 or any(not cctv_time_ok(m) or not (len(win) == 2 and cctv_min(win[0]) <= cctv_min(m) <= cctv_min(win[1])) for m in marks):
-            errs.append(f"{cid}: cctv needs 3 marks inside the window")
-        elif ans.get("mark") not in (0, 1, 2) or ans.get("who") not in {x["id"] for x in c["suspects"]}:
-            errs.append(f"{cid}: cctv answer needs mark 0-2 and a suspect id")
-        else:
-            for mi, m in enumerate(marks):
-                seen = {}
-                for fi, fd in enumerate(feeds):
-                    for tr in fd.get("tracks", []):
-                        if cctv_min(tr["from"]) <= cctv_min(m) <= cctv_min(tr["to"]):
-                            seen.setdefault(tr["who"], set()).add(fi)
-                doubles = sorted(k for k, v in seen.items() if len(v) > 1)
-                if sum(len(v) for v in seen.values()) < 2: errs.append(f"{cid}: cctv mark {m} shows fewer than 2 people (decoys need something to look at)")
-                if mi == ans["mark"] and doubles != [ans["who"]]: errs.append(f"{cid}: cctv answer mark {m} must show only {ans['who']} on two feeds (doubles: {doubles})")
-                if mi != ans["mark"] and doubles: errs.append(f"{cid}: cctv decoy mark {m} shows {doubles} on two feeds")
-        cu = cc.get("unlocks")
-        if cu not in hidden or ev_role(c, cu) != "intel": errs.append(f"{cid}: cctv unlocks {cu}, which must be a hidden Intel item")
-        else: unlocked_by.setdefault(cu, []).append("cctv scrub")
-        lk = cc.get("locker", {})
-        code, clue, lu = str(lk.get("code", "")), lk.get("clue"), lk.get("unlocks")
-        if not (len(code) == 3 and code.isdigit()): errs.append(f"{cid}: cctv locker code must be 3 digits")
-        ce = next((e for e in c["evidence"] if e["id"] == clue), None)
-        if ce is None or ce["role"] == "intel" or ce.get("hidden") or code not in ce["body"]:
-            errs.append(f"{cid}: cctv locker clue {clue} must be a visible non-Intel item whose body shows the code (the cross-role handoff)")
-        if lu not in hidden or ev_role(c, lu) != "intel": errs.append(f"{cid}: cctv locker unlocks {lu}, which must be a hidden Intel item")
-        else: unlocked_by.setdefault(lu, []).append("cctv locker")
-    # P13: Records Archive (any role): pick the aisle, the shelf (by month) and the box (by code), all 3 printed on
-    # a visible clue item of another role. The file unlocks for the holders of the aisle's role only.
-    ar = c.get("archive")
-    if ar:
-        if "archive" not in rooms: errs.append(f"{cid}: has an archive block but rooms doesn't list archive")
-        aisle, box, boxes, clue, au = ar.get("aisle"), str(ar.get("box", "")), ar.get("boxes", []), ar.get("clue"), ar.get("unlocks")
-        if aisle not in ARCHIVE_AISLES: errs.append(f"{cid}: archive aisle must be one of {sorted(ARCHIVE_AISLES)}")
-        if archive_shelf(ar.get("date")) < 0: errs.append(f"{cid}: archive date must look like '14 Oct'")
-        if len(boxes) != 3 or len(set(boxes)) != 3 or box not in boxes or any(not isinstance(b, str) or not 2 <= len(b) <= 6 for b in boxes):
-            errs.append(f"{cid}: archive needs 3 distinct short box codes including the answer")
-        ae = next((e for e in c["evidence"] if e["id"] == au), None)
-        if aisle in ARCHIVE_AISLES and (au not in hidden or ae is None or (ae["role"], ae["tool"]) != ARCHIVE_AISLES[aisle]):
-            errs.append(f"{cid}: archive unlocks {au}, which must be a hidden {ARCHIVE_AISLES[aisle][0]} {ARCHIVE_AISLES[aisle][1]} item (the aisle's role)")
-        else: unlocked_by.setdefault(au, []).append("archive")
-        ce = next((e for e in c["evidence"] if e["id"] == clue), None)
-        if ce is None or ce.get("hidden") or (ae is not None and ce["role"] == ae["role"]) or box not in ce["body"] or str(ar.get("date")) not in ce["body"] or str(aisle).upper() not in ce["body"]:
-            errs.append(f"{cid}: archive clue {clue} must be a visible item of another role whose body shows the aisle (in capitals), date and box")
-    # P19-02: a case may pin the Supervisor's mood. P19-04: the visitor who leaves a sealed statement at the front desk.
-    if c.get("mood") not in (None, *MOODS): errs.append(f"{cid}: mood must be one of {sorted(MOODS)}")
-    vi = c.get("visitor") or {}
-    ve = next((e for e in c["evidence"] if e["id"] == vi.get("unlocks")), None)
-    if ve is None or ve["id"] not in hidden or ve["role"] != vi.get("role"): errs.append(f"{cid}: visitor must unlock a hidden item of the role it names")
-    elif ve["id"] in unlocked_by: errs.append(f"{cid}: visitor item {ve['id']} is also unlocked by {unlocked_by[ve['id']]}")
-    else: unlocked_by.setdefault(ve["id"], []).append("visitor at the front desk")
-    if not isinstance(vi.get("at"), (int, float)) or not 0.25 <= vi["at"] <= 0.6: errs.append(f"{cid}: visitor 'at' must be a share of the case between 0.25 and 0.6")
+    check_rooms(c, cid, rooms, hidden, unlocked_by)
     check_jobs(c, cid, hidden, unlocked_by)
     check_slots(c, cid)
     if len(errs) == 0: check_deals(c, cid)
@@ -735,6 +744,7 @@ for f, base, c, cid in dealt_cases():
               f"- {lab_of('suspects', fr['who'])} · {lab_of('methods', fr['how'])} · {lab_of('motives', fr['why'])}. Built from " + ", ".join(f"{i} ({ev[i]['title']})" for i in fr["items"]),
               "- Taken apart by " + ", ".join(f"{i} ({ev[i]['title']}, {ROLES[ev[i]['role']]})" for i in fr["cleared_by"]) + f". {fr['note']}"]
     L += ["", "**Key links (score bonus)**", ""] + [f"- **{p.get('answers', '?').upper()}:** {p['a']} ({ev[p['a']]['title']}, {ROLES[ev[p['a']]['role']]}) —{p['type']}→ {p['b']} ({ev[p['b']]['title']}, {ROLES[ev[p['b']]['role']]})" for p in c["key_links"]]
+    if base.get("endings"): L += case_proof.sheet(base)
     L += ["", "**Designed handoffs (information that only makes sense when two roles talk)**", ""] + [f"- {ROLES[h['from']]} → {ROLES[h['to']]}: {h['clue']}" for h in c["handoffs"]]
     v = base.get("vary", {})
     L += ["", "**Evidence chains** (pinning the first item opens the task; the other department sees only the kind of task until then)", ""]

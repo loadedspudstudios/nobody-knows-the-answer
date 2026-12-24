@@ -1,6 +1,6 @@
 # Case Depth: how a case is built and solved
 
-Version 1.0 · 2026-12-24 · Design for Phases 34 to 39 in `03_Development_Phases.md`. Asked for by Josh. Nothing here is built yet. Where this file and `CASES_README.md` differ, `CASES_README.md` describes today's game and this file describes what replaces it, drawer by drawer.
+Version 1.0 · 2026-12-24 · Design for Phases 34 to 39 in `03_Development_Phases.md`. Asked for by Josh. **Built so far:** the machinery and drawer A (Phase 34). Drawers B to F still work the old way until their phase. Where this file and `CASES_README.md` differ, `CASES_README.md` describes today's game and this file describes what replaces it, drawer by drawer.
 
 ## 1. In short
 
@@ -228,6 +228,8 @@ New in `data/cases/*.json`. All of it is host only, except the clue texts a role
 
 ```json
 "theme": "big_theft",
+"shared": ["E01", "E02", "E03", "E07", "E13", "E29", "E30", "E42"],
+"tasks": {"D7": {"title": "Lab test: something sticky", "prompt": "The lab wants to know what to look for."}},
 "endings": [
   {
     "id": "marty", "who": "S3", "how": "M1", "why": "W1", "explanation": "...",
@@ -237,17 +239,21 @@ New in `data/cases/*.json`. All of it is host only, except the clue texts a role
       "why": [{"a": "E15", "rules_out": ["W2", "W3"]}]
     },
     "first_on_board": ["E09", "E04"],
-    "evidence": [{"id": "E04", "body": "...", "ways": ["crossref", "camera", "record"]}],
-    "untrue": [], "rooms": {}
+    "evidence": [{"id": "E04", "hidden": true, "body": "...", "ways": ["D8", "J4", "J5"]}],
+    "untrue": [], "half": [], "tasks": {"D16": {"options": []}}, "rooms": {"cctv": {}}
   }
 ]
 ```
 
-- `proof` replaces `key_links`. Each step has one or two ends. An end can be another step's result (`"a": "who.0"`), which makes a chain. A clue that rules something out alone says so with its own `rules_out`.
-- `ways` lists the mini games that can earn a clue, two or more for every needed one.
+- `proof` replaces `key_links`. Each step has one or two ends. A clue that rules something out alone says so with its own `rules_out`.
+- `shared` lists the evidence of the case that is the same whoever did it. Everything else in the base case's `evidence` is only used when the case is dealt from seed 0, which is the case as it was first written (tests use that).
+- `ways` lists the tasks (`D8`, `J4`) that can earn a clue, two or more for every needed one, and all from the clue's own department. A clue without `ways` comes from a side room or the front desk.
+- `tasks`, next to `endings`, gives every mini game a name that says nothing about who did it. An ending's own `tasks` only fills in the signature mini game (D16): its three answers, with `"right": true` on one.
+- Mini games that don't need the Lead's manual (the close look, the getaway route, the trail, the time of death, the leak and a second interview) can earn support but never a needed clue.
 - `first_on_board` is the order in which clues hang on the board for 3 and 2 players.
-- `evidence` and `rooms` replace what the shared part of the case says. What isn't listed is the same in every ending.
-- The ladder goes into `data/case_tiers.json`: `need`, `open`, `untrue`, `culprits` and `tasks` per team size.
+- `rooms` is laid over the side rooms: what a suspect says when they crack, the lab sample, the camera footage, the phone tips. The questions and nervous habits in the Interrogation Room may not change, because anybody can look at them early.
+- Not built yet, and needed from drawer C on: a step whose end is another step's result.
+- The ladder is in `data/case_tiers.json`: `need`, `open`, `untrue`, `culprits`, and `deal` and `lead_deal` for the tasks per team size.
 - A case without `endings` keeps working as it does now, so the drawers can change one at a time.
 
 **Scoring:** the 15 points for links are shared over the steps of the proof, instead of over three key links.
@@ -275,6 +281,9 @@ For every ending, at 2, 3 and 4 players, dealt 50 ways:
 6. The opening is the same in every ending, letter for letter.
 7. Every lie and mistake can be shown false with clues from the same deal.
 8. The paper is enough to hang the proof.
+9. Every mini game looks the same whoever did it. Only what it earns may differ.
+
+`python3 tools/case_proof.py --selftest` breaks a good case in 17 ways and checks that each one is noticed. `--read 001 marty` prints the needed clues of one ending for a cold read.
 
 The validator trusts `rules_out`. It can't tell whether the words really prove it, so every case also gets a **cold read**: somebody who hasn't seen the answer gets only the needed clues and must reach the answer, then gets them with one missing and must not.
 

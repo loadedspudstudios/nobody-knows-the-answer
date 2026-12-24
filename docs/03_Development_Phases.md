@@ -986,17 +986,17 @@ One phase per drawer, easiest first, so every phase ends with three finished cas
 |---|---|---|---|
 | P34-01 ✅ | The answer goes on the Supervisor's side window: three places (WHO, HOW, WHY), papers that face in, the last one held for 3 seconds. The Accusation Form leaves the Lead's computer (Josh, 2026-12-24) | C | M |
 | P34-02 ✅ | The verdict on the Supervisor's desk: fade to black, a lamp flickers on, the three papers, his hand with a green SOLVED or a red FAILED stamp, then the team photo (Josh, 2026-12-24). Model: the hand | C | M |
-| P34-03 | Case format: `theme`, `endings` with `proof`, `ways` and `first_on_board`, and the ladder in `data/case_tiers.json`. Cases without `endings` still load. `CASES_README.md`, `CLAUDE.md` and `tools/new_case.py` updated | C | M |
-| P34-04 | The proof checker in `tools/validate_cases.py`: one answer with all needed clues, two or more without any one of them, counts against the ladder, the same opening in every ending. With tests that break each rule | C | L |
-| P34-05 | Dealing a culprit: `CaseVariation` and `tools/case_variants.py` lay the ending over the case. The last culprit is half as likely. In E and F a lost case keeps its culprit. Resume and rejoin keep it too. The ending never leaves the host | C | L |
-| P34-06 | Dealing the mini games: `CaseDealer` and `tools/case_dealer.py` pick one of a clue's `ways`, deal needed clues first, avoid the last run's mini games, use the task numbers per team size, and never hand over a needed clue | C | L |
-| P34-07 | The Lead's three mini games can each earn a needed clue (Build the timeline gives none today) | C | M |
-| P34-08 | The board: clues that already hang there for 2 and 3 players, and scoring and the recap page by steps of the proof instead of three key links | C | M |
-| P34-09 | Case 001 The Purloined Prize Pumpkin: Marty, Gordon, Wendy | C | L |
-| P34-10 | Case 006 Where Is Mittens?: Kevin, Dennis, Barb | C | L |
-| P34-11 | Case 008 Twelve Minus One Penguins: Rex, Nina, Dolly | C | L |
-| P34-12 | Culprits caught: small mugshots on the folder and in the case record, "1 of 3". The Archive keeps one report per culprit | C | M |
-| P34-13 | `tools/case_odds.py` and `tools/busy_report.py` count needed clues; autotest: no ending, proof or `ways` reaches a client; full smoke test with 4 clients | C | M |
+| P34-03 ✅ | Case format: `theme`, `endings` with `proof`, `ways` and `first_on_board`, and the ladder in `data/case_tiers.json`. Cases without `endings` still load. `CASES_README.md`, `CLAUDE.md` and `tools/new_case.py` updated | C | M |
+| P34-04 ✅ | The proof checker in `tools/validate_cases.py`: one answer with all needed clues, two or more without any one of them, counts against the ladder, the same opening in every ending. With tests that break each rule | C | L |
+| P34-05 ✅ | Dealing a culprit: `CaseVariation` and `tools/case_variants.py` lay the ending over the case. The last culprit is half as likely. In E and F a lost case keeps its culprit. Resume and rejoin keep it too. The ending never leaves the host | C | L |
+| P34-06 ✅ | Dealing the mini games: `CaseDealer` and `tools/case_dealer.py` pick one of a clue's `ways`, deal needed clues first, avoid the last run's mini games, use the task numbers per team size, and never hand over a needed clue | C | L |
+| P34-07 ✅ | The Lead's three mini games can each earn a needed clue (Build the timeline gives none today) | C | M |
+| P34-08 ✅ | The board: clues that already hang there for 2 and 3 players, and scoring and the recap page by steps of the proof instead of three key links | C | M |
+| P34-09 ✅ | Case 001 The Purloined Prize Pumpkin: Marty, Gordon, Wendy | C | L |
+| P34-10 ✅ | Case 006 Where Is Mittens?: Kevin, Dennis, Barb | C | L |
+| P34-11 ✅ | Case 008 Twelve Minus One Penguins: Rex, Nina, Dolly | C | L |
+| P34-12 ✅ | Culprits caught: small mugshots on the folder and in the case record, "1 of 3". The Archive keeps one report per culprit | C | M |
+| P34-13 ✅ | `tools/case_odds.py` and `tools/busy_report.py` count needed clues; autotest: no ending, proof or `ways` reaches a client; full smoke test with 4 clients | C | M |
 | P34-14 | Playtest each Easy case twice, then tune tasks and clock. Decide whether knowing the culprits makes How and Why too easy | J | M |
 **How it was built**
 
@@ -1009,6 +1009,24 @@ _P34-02:_ `VerdictScene` plays on every machine from the results the host sent: 
 - Then the pages: staff photo with poses and titles, front page, who found what. [Space] on the last one says you are done.
 - When the clock runs out it goes straight to the photo.
 - Pictures: `--p34_shots` for the window and the ending, `--p34_verdict` for the stamp.
+
+_P34-03, P34-05:_ `CaseEndings` lays one ending over the case: its clues, its solution, what the side rooms turn up. `CaseVariation` does it for every seed but 0. The ending has dice of its own, so adding one doesn't change what else a seed deals. `Director.deal_seed` draws again half of the time when it lands on the last culprit, and in E and F it keeps the culprit until somebody solves the case.
+- Seed 0 is still the case as it was first written. The old tests play that one.
+- The names of the mini games had to become neutral too ("Lab test: something sticky"), or the task list would give the answer away.
+
+_P34-04:_ `tools/case_proof.py`, run by the validator. It checks every ending at 2, 3 and 4 players, 50 deals each, and has a selftest that breaks a good case in 17 ways.
+
+_P34-06, P34-07:_ `CaseEndings.deal` gives every player the needed clues of their departments first, each from one of its `ways`, and stays away from the mini games in `Agency.played`. All three of the Lead's mini games can earn the clue for Why. With 2 players the Lead has one task and the other player one to three.
+
+_P34-08:_ `first_on_board` hangs one clue for 3 players and two for 2, on the place they belong to. The 15 points for links are shared over the steps of the proof, and a step of one clue counts when it hangs under its own word.
+
+_P34-09 to P34-11:_ nine endings for 001, 006 and 008. The false witnesses of 008 now saw it too early in the afternoon, because Dolly's live video could no longer clear her when she did it herself.
+- Claude read the needed clues of all nine endings on their own. That was not a blind read, because Claude wrote them. P34-14 is the real test.
+
+_P34-12:_ [three small photos](img/p34_caught.jpg) on the folder and on the page of an old case, filled in as culprits get caught (`CaughtRow`, `Director.agency_public["caught"]`). Everybody in the office sees them. The Archive already keeps one report per case played.
+- Pictures: `--p34_caught`.
+
+_P34-13:_ `--autotest --part=endings` on the host plays all three cases with another culprit than the first one and looks through everything the clients were sent. `tools/case_odds.py` now puts Easy at 91 to 92% for 2, 3 and 4 players against a target of 85%; it is a model, so P34-14 decides. `tools/busy_report.py` prints how much of the proof a team had and which culprits were caught.
 
 
 ## Phase 35: Case Depth, Medium

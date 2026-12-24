@@ -159,7 +159,7 @@ func _run_host() -> void:
 	_host_checks["state_illegal_rejected"] = not Session.request_state(Session.State.INVESTIGATION)
 	await _wait(0.3)
 	_host_checks["state_vote_to_lobby"] = Session.request_state(Session.State.LOBBY)
-	if _part != "case":
+	if _part != "case" and _part != "endings":
 		_host_checks.merge(await _p17.host_run())
 		_host_checks.merge(await _p18.host_run())
 		_host_checks.merge(await _layout.host_run())
@@ -169,8 +169,13 @@ func _run_host() -> void:
 	for id: int in _reports:
 		var p := Player.find(get_tree(), id)
 		_host_checks["host_sees_%d_moved" % id] = p != null and p.global_position.distance_to(Vector3(0, 0, 0)) > 0.1
-	if _part != "lobby":
+	if _part != "lobby" and _part != "endings":
 		await _run_host_loop()
+	if _part == "endings":  # P34-13: a culprit it wasn't written with, three times. A run of its own, next to the other two
+		_host_checks.merge(_p34.rules())
+		_host_checks.merge(await _p34.endings())
+		_send_loop_report.rpc()
+		await _collect_loop_reports()
 	_finish()
 
 
@@ -1064,6 +1069,8 @@ func _screenshot(prefix: String, args: Dictionary) -> void:
 		await _p33.board_shots(prefix, _snap)
 	if args.has("p33_desks"):
 		await _p33.desks(prefix, _snap)
+	if args.has("p34_caught"):
+		await _p34.caught_shots(prefix, _snap)
 	if args.has("p34_shots"):
 		await _p34.shots(prefix, _snap)
 	if args.has("p33_shots"):

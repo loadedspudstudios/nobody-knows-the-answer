@@ -113,6 +113,7 @@ func host_end(solved: bool) -> Dictionary:
 	last_report = {
 		"case": _case_id, "party_size": _party, "solved": solved, "seconds": snappedf(total_s / scale(), 0.1),
 		"busy_pct_by_role": by_role, "players": players, "scale": scale(), "strikes": MiniGames.of(self).strikes,
+		"proof": inv.host_proof(), "culprit": str(inv._case.get("ending", "")),  # P34-13
 		"time": Time.get_datetime_string_from_system(true),
 	}
 	last_report["exit_test"] = exit_test(last_report)
