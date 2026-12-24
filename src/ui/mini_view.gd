@@ -32,7 +32,7 @@ static func make(dig_id: String) -> MiniView:
 
 ## How much room the table of this mini game takes.
 static func tall(kind: String) -> float:
-	return {"tapes": Telly.TALL, "lift": MicroscopeTables.TALL, "match": MicroscopeTables.TALL}.get(kind, 380.0)
+	return {"tapes": Telly.TALL, "lift": MicroscopeTables.TALL, "match": MicroscopeTables.TALL, "mix": ChemTable.TALL}.get(kind, 380.0)
 
 
 func _games() -> MiniGames:
@@ -110,7 +110,7 @@ func _build() -> void:
 		"match":
 			_canvas = MicroscopeTables.Match.new()
 		"mix":
-			_canvas = Mix.new()
+			_canvas = ChemTable.new()
 		"test":
 			_canvas = Rig.new()
 		"ripped":
@@ -308,56 +308,6 @@ class Faces:
 		draw_string(Fonts.scrawl(), Vector2(size.x - 250, size.y - 6), "drawn by %s" % seen["page"], HORIZONTAL_ALIGNMENT_RIGHT, 238, 24, Color.WHITE)
 
 
-## F4: pour the bottles into the flask, one after the other. The last one is only poured by the button.
-class Mix:
-	extends Table
-	var _order: Array = []
-
-	func verb() -> String:
-		return "Shake it"
-
-	func lay_out() -> void:
-		custom_minimum_size = Vector2(WIDE, 378)
-		var n := (seen["bottles"] as Array).size()
-		var wide := 96.0 if n == 5 else 116.0
-		var from := (510.0 - n * wide - (n - 1) * 5.0) / 2.0
-		for i: int in n:
-			spots.append(Rect2(Vector2(from + i * (wide + 5.0), 96), Vector2(wide - 8, 196)))
-		_order = kept.get_or_add("order", [])
-		_count()
-
-	func press(i: int) -> void:
-		if i in _order:
-			_order.resize(_order.find(i))  # tip it back out, down to that one
-		else:
-			_order.append(i)
-		Sfx.play_ui(get_tree(), "click", -6.0, 0.8 + _order.size() * 0.1)
-		_count()
-
-	func _count() -> void:
-		pick = MixGame.number_of(_order) if _order.size() == spots.size() else -1
-
-	func _draw() -> void:
-		Look.slab(Color(0.55, 0.66, 0.68), 3, 12, 0, 0, 3).draw(get_canvas_item(), Rect2(Vector2.ZERO, size))
-		draw_rect(Rect2(8, 292, 500, 16), MiniArt.WOOD)
-		draw_line(Vector2(8, 292), Vector2(508, 292), Look.INK, 4.0)
-		for i: int in spots.size():
-			var at := _order.find(i)
-			MiniArt.bottle(self, spots[i], str(seen["bottles"][i]), seen["tint"][i], at >= 0)
-			if at >= 0:
-				draw_circle(spots[i].get_center() + Vector2(0, 142), 19, Look.GOLD)
-				draw_arc(spots[i].get_center() + Vector2(0, 142), 19, 0, TAU, 28, Look.INK, 3.0, true)
-				draw_string(Fonts.bold(), spots[i].get_center() + Vector2(-20, 151), str(at + 1), HORIZONTAL_ALIGNMENT_CENTER, 40, 24, Look.INK)
-			if i == _over:
-				RetroScreen.box(Color.TRANSPARENT, Look.LIT, 4, 12).draw(get_canvas_item(), spots[i].grow(5))
-		var mix := Color(0.75, 0.80, 0.70)
-		for i: int in _order:
-			mix = mix.lerp(Color.from_hsv(seen["tint"][i], 0.45, 0.85), 0.5)
-		MiniArt.flask(self, Rect2(548, 70, 190, 262), str(seen["page"]), _order.size() / float(spots.size()), mix)
-		draw_string(Fonts.bold(), Vector2(530, 44), str(seen["page"]), HORIZONTAL_ALIGNMENT_CENTER, 226, 26, Color.WHITE)
-		draw_string(Fonts.bold(), Vector2(20, 44), "CLICK A BOTTLE TO POUR IT", HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Color.WHITE)
-
-
 ## F5: a dish with something odd in it, and a machine. Hold a button down and let go at the right number.
 class Rig:
 	extends Table
@@ -403,7 +353,8 @@ class Rig:
 			let_go.emit()
 
 	func _draw() -> void:
-		Look.slab(Color(0.80, 0.84, 0.86), 3, 12, 0, 0, 3).draw(get_canvas_item(), Rect2(Vector2.ZERO, size))
+		RetroScreen.box(ChemTable.WALL, Look.INK, 3, 12).draw(get_canvas_item(), Rect2(Vector2.ZERO, size))
+		RetroScreen.box(ChemTable.TOP, Look.INK, 3, 12).draw(get_canvas_item(), Rect2(0, 226, size.x, size.y - 226))
 		var d: Dictionary = seen["dish"][lamp()]
 		MiniArt.dish(self, Vector2(196, 208), 150, int(d["color"]), int(d["skin"]), _t)
 		var tag := Rect2(56, 316, 280, 42)

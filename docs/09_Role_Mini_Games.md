@@ -54,11 +54,12 @@ A clue only hangs under its own word. In drawers E and F the nine slots push NOT
 
 ## The mini games
 
-These are played on things in the office: highlight one and press [E], and its own screen opens (P33-23, P33-24). They are not on the computer.
+These are played on things in the office: highlight one and press [E], and its own screen opens (P33-23 to P33-26). They are not on the computer.
 
 | Thing | Mini games |
 |---|---|
 | Microscope with a case of glass slides, Forensics desk | Lift the print (F1), Match the pattern (F2), Put it back together (F6) |
+| Chemistry lab, a bench by the Forensics desk | Mix the chemicals (F4), Run the right test (F5) |
 | Oscilloscope, Intelligence desk | Trace the call (I4) |
 | TV cart, beside the Field desk | Search the scene (D2) |
 | Face board, Field desk | Follow the details (D6) |
@@ -72,7 +73,7 @@ These are played on things in the office: highlight one and press [E], and its o
 | F1 | Lift the print | In the game | A dirty object. Put it under the microscope, turn it, brush each print clean and describe the shapes | Which shape to lift. "Coffee on the object? Ignore every loop. Of what's left, lift the one that leans left." | 1 print, a few scuffs | 2 prints, 1 smudged, more dirt | 4 possible prints, 1 smudged, grime everywhere, shapes that sound alike |
 | F2 | Match the pattern | In the game | A sample under one lens and an open case of glass slides: prints, shoes or fibres. Put one under the other lens | What to count or compare first | Whole sample, 2 very different choices | Part missing, 3 choices | Half a sample, turned the wrong way, 3 near twins |
 | F3 | UV lamp search | In the game | Glowing marks as the object turns under the lamp | What each glow means. "Green and round is milk. Of the others, photograph the one that fades, unless it rained that night." | 3 marks, 2 rules | 4 marks, 3 rules | 6 similar marks, 3 rules, the lamp flickers |
-| F4 | Mix the chemicals | In the game | Bottles with odd symbols and no names. The mix turns a colour that names what was on the sample (paint, poison, pie) | The pouring order. "If the case number is even, pour the moon before the fish." | 2 bottles, 1 rule | 3 bottles, 2 rules | 5 bottles with lookalike symbols, rules that cancel each other |
+| F4 | Mix the chemicals | In the game | Bottles with odd symbols and no names on a shelf. Pour them into the flask by hand. The mix turns a colour that names what was on the sample (paint, poison, pie) | The pouring order. "If the case number is even, pour the moon before the fish." | 2 bottles, 1 rule | 3 bottles, 2 rules | 5 bottles with lookalike symbols, rules that cancel each other |
 | F5 | Run the right test | In the game | A sample that fizzes, smells or changes colour, and a machine with 3 buttons | A yes-or-no chart that ends at one button and how long to hold it | 1 question, then press | 3 questions, then hold and let go in time | 5 questions, and the sample changes while you talk |
 | F6 | Put it back together | In the game | Something ripped or shredded: a letter, a receipt, clothing with a logo or name. Pieces match along their edges and carry a mark near the rip | Which marks belong side by side. "A star always touches a square. If there are two squares, use the one with the logo." | 4 big pieces | 8 pieces, some upside down | 14 pieces, 1 missing, scraps from another note mixed in |
 

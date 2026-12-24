@@ -421,6 +421,8 @@ func _things() -> Dictionary:
 			out["p33_the_evidence_goes_under_the_microscope"] = await _try_the_microscope(ui)
 		if kind == "match":
 			out["p33_a_slide_goes_under_the_lens"] = await _try_the_slides(ui)
+		if kind == "mix":
+			out["p33_the_bottles_are_poured_by_hand"] = await _try_the_bottles(ui)
 		ui.close()
 		station.call("open", g["role"])
 		station.call("_show_tool", g["tool"])
@@ -484,6 +486,23 @@ func _try_the_slides(ui: GadgetUI) -> bool:
 	_mouse(t, t.EYES[1], -1)
 	_mouse(t, t.EYES[1], 0)
 	return none and dropped and t.pick == 1 and t._in != null
+
+
+func _try_the_bottles(ui: GadgetUI) -> bool:
+	var t := _table(ui) as ChemTable
+	var ok := t.pick == -1
+	_mouse(t, t.spots[0].get_center(), 1)
+	_mouse(t, Vector2(300, 450), -1)
+	_mouse(t, Vector2(300, 450), 0)
+	ok = ok and t._order.is_empty() and t._held == -1
+	for i: int in range(t.spots.size() - 1, -1, -1):
+		_mouse(t, t.spots[i].get_center(), 1)
+		_mouse(t, t.GLASS.get_center(), -1)
+		_mouse(t, t.GLASS.get_center(), 0)
+		await _wait(t.POUR_S + 0.15)
+	ok = ok and t.pick == MixGame.number_of(range(t.spots.size() - 1, -1, -1))
+	_mouse(t, t.spots[t.spots.size() - 1].get_center(), 1)  # the first one out again, and all the rest with it
+	return ok and t._order.is_empty() and t.pick == -1
 
 
 func _try_the_vcr(ui: GadgetUI) -> bool:
@@ -636,8 +655,8 @@ func shots(prefix: String, snap: Callable) -> void:
 		var me := Player.find(get_tree(), 1)
 		for n: Node in get_tree().get_nodes_in_group("gadgets"):
 			var at := (n as Node3D).global_position
-			var big := (n as Gadget).kind == "tv"
-			var from := at * Vector3(1, 0, 1) + (Vector3(0.75, 0.05, 1.6) if big else Vector3(0.1, 0.05, 1.0 if (n as Gadget).kind != "manual" else 1.2))
+			var big := (n as Gadget).kind in ["tv", "chem"]
+			var from := at * Vector3(1, 0, 1) + (Vector3(1.7, 0.05, 0.5) if (n as Gadget).kind == "chem" else Vector3(0.75, 0.05, 1.6) if big else Vector3(0.1, 0.05, 1.0 if (n as Gadget).kind != "manual" else 1.2))
 			me.global_position = from
 			var to := at + Vector3(0, 0.95 if big else 0.1, 0) - (from + Vector3(0, (me.get("_camera") as Node3D).global_position.y - me.global_position.y, 0))
 			me.set("_yaw", atan2(-to.x, -to.z))
