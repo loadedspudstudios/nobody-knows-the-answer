@@ -268,14 +268,19 @@ func shots(prefix: String, snap: Callable) -> void:
 	var station := _scene().get_node("StationUI")
 	for kind: String in ["exam", "compare", "finance", "cctv", "search"]:
 		var j := _job(kind)
-		station.call("open", j["role"])
-		station.call("_show_tool", j["tool"], j["id"])
+		var thing := MiniGames.thing_of(j)  # P33-26: most of them are not on the computer any more
+		var screen := station if thing == "" else _scene().get_node("GadgetUI")
+		if thing == "":
+			station.call("open", j["role"])
+			station.call("_show_tool", j["tool"], j["id"])
+		else:
+			screen.call("open", thing, j["id"])
 		for i: int in (j["steps"] as Array).size():
 			if kind == "exam":
 				break
 			await _wait(0.7)
-			var cv := (station as Node).find_children("*", "CaseworkView", true, false)[0] as CaseworkView
 			var s: Dictionary = j["steps"][i]
+			var cv: CaseworkView = null if thing != "" else (screen as Node).find_children("*", "CaseworkView", true, false)[0] as CaseworkView
 			if s["type"] == "still":
 				cv._line.set_value((Cctv.minutes(s["moment"][0]) + Cctv.minutes(s["moment"][1])) / 2.0)
 			await _wait(0.3)
@@ -286,7 +291,10 @@ func shots(prefix: String, snap: Callable) -> void:
 			work.host_step(1, j["id"], i, cv._line.value if s["type"] == "still" else int(s["answer"]))
 		await _wait(0.6)
 		await snap.call("%s_%s_done.png" % [prefix, kind])
-		(station.get("_panel") as RetroScreen).closed.emit()
+		if thing == "":
+			(station.get("_panel") as RetroScreen).closed.emit()
+		else:
+			screen.call("close")
 	# the comparisons of all ten cases, sample on the left with the right one lying on it
 	var sheet := Panel.new()
 	sheet.size = Vector2(1280, 720)

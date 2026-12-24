@@ -1036,3 +1036,43 @@ static func argue(on: CanvasItem, r: Rect2, words: String) -> void:
 		_fill(on, _round(mouth, 60, 42), Look.GOLD if s < 0 else Color(0.62, 0.80, 0.94), 4.0)
 		on.draw_string(Fonts.bold(), mouth + Vector2(-55, 9), words if s < 0 else "NO!", HORIZONTAL_ALIGNMENT_CENTER, 110, 26, INK)
 	on.draw_set_transform(Vector2.ZERO)
+
+
+## P33-26: what a table lies on: the tray, the drawer, the clipboard, the notepad, or beside the phone it is said on.
+static func top(on: Control, what: String) -> void:
+	var ci := on.get_canvas_item()
+	var all := Rect2(Vector2.ZERO, on.size)
+	match what:
+		"tray":
+			Look.slab(Look.GOLD.darkened(0.35), 3, 10, 0, 0, 3).draw(ci, all)
+			RetroScreen.box(Color(0.20, 0.32, 0.58), Look.INK, 2, 6).draw(ci, all.grow(-6))
+		"drawer":
+			Look.slab(Color(0.55, 0.60, 0.66), 3, 8, 0, 0, 3).draw(ci, all)
+			RetroScreen.box(Color(0.33, 0.37, 0.42), Look.INK, 2, 4).draw(ci, all.grow(-7))
+		"clipboard":
+			Look.slab(WOOD.lightened(0.18), 3, 12, 0, 0, 3).draw(ci, all)
+			RetroScreen.box(Look.PAPER, Look.INK, 2, 3).draw(ci, Rect2(8, 10, all.size.x - 16, all.size.y - 18))
+			RetroScreen.box(Color(0.72, 0.75, 0.80), Look.INK, 3, 6).draw(ci, Rect2(all.size.x / 2 - 80, -8, 160, 26))
+			on.draw_circle(Vector2(all.size.x / 2, 3), 6, Look.INK)
+		"pad":
+			Look.slab(Color(1.0, 0.95, 0.70), 3, 6, 0, 0, 3).draw(ci, all)
+			for y: int in range(52, int(all.size.y) - 6, 24):
+				on.draw_line(Vector2(5, y), Vector2(all.size.x - 5, y), Color(0.45, 0.62, 0.85, 0.45), 2.0)
+			RetroScreen.box(Look.RED, Look.INK, 3, 5).draw(ci, Rect2(0, -4, all.size.x, 12))
+		"phone":  # the receiver is off, and lies along the bottom
+			Look.slab(Look.CARD, 3, 12, 0, 0, 3).draw(ci, all)
+			var y := all.size.y - 52.0
+			var cord := PackedVector2Array()
+			for i: int in 121:
+				cord.append(Vector2(330 + i * 1.7, y + 8 + sin(i * 0.95) * 9.0))
+			on.draw_polyline(cord, Look.INK, 5.0, true)
+			on.draw_polyline(cord, Color(0.30, 0.31, 0.36), 2.0, true)
+			for side: int in 2:
+				RetroScreen.box(Look.RED, Look.INK, 3, 14).draw(ci, Rect2(28 + side * 236, y - 22, 66, 56))
+				for k: int in 6:
+					on.draw_circle(Vector2(48 + side * 236 + (k % 3) * 13, y + 9 + (k / 3) * 12), 3.0, Look.INK)
+			RetroScreen.box(Look.RED, Look.INK, 3, 12).draw(ci, Rect2(40, y - 30, 278, 30))
+			on.draw_rect(Rect2(52, y - 20, 254, 6), Color(1, 1, 1, 0.25))
+			RetroScreen.box(Color(0.30, 0.31, 0.36), Look.INK, 3, 14).draw(ci, Rect2(530, y - 32, 226, 76))
+			for k: int in 12:
+				RetroScreen.box(Color.WHITE, Look.INK, 2, 4).draw(ci, Rect2(550 + (k % 6) * 32, y - 20 + (k / 6) * 28, 25, 21))

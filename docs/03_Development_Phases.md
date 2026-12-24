@@ -920,12 +920,15 @@ _P33-23:_ Josh: "I want the interaction of the TV, oscilloscope, etc to be the o
 _P33-24:_ Josh: "The chemicals should be on a chemistry lab to interact with, fingerprint should be an open case of microscope glass searching for the right one, or placing the evidence under the microscope to rotate and look through all the prints." He got both, on the microscope on the Forensics desk (`MicroscopeTables`):
 
 - Lift the print: put the evidence on the stage, turn it, and brush the dirt off in the lens. The marks come past one by one.
-- Match the pattern: the sample is under one lens. Take a glass slide out of the open case ([PROP_SlideCase](img/p33_slidecase.jpg)) and put it under the other. The print database in the lab uses the same two lenses.
+- Match the pattern: the sample is under one lens. Take a glass slide out of the open case ([PROP_SlideCase](img/p33_slidecase.jpg)) and put it under the other. The exam table in the lab ends at the same microscope: photograph the print, then find its slide.
 - Put it back together is laid out there too, because its pieces lead to the thing you match.
 - One thing can now hold several digs and jobs ("Next one"), and a job goes on there until it is finished: `MiniGames.on_thing()`. The report can be packed right there.
 - Pictures: `KINDS=things,lift,match,ripped`, `--p33_shots`.
 
 _P33-25:_ the chemistry lab is [a bench of its own](img/p33_chembench.jpg) (PROP_ChemBench) against the wall by the Forensics desk. Mix the chemicals (`ChemTable`): take a bottle off the shelf and pour it into the flask; click an empty one to take it out again. Run the right test is the machine at the other end. The HANG IN THERE poster and its plant moved half a metre to make room.
+
+_P33-26:_ the rest of the desk. Field phones witnesses on the phone, looks at photos on the clipboard and finds the route on the map on the wall next to TEAMWORK. Intelligence has [a tray of cards](img/p33_cardtray.jpg) (PROP_CardTray) and a filing cabinet by the CCTV room for records and coded messages. The Lead has a phone to the judge and a notepad for the timeline and the lie, both on the island. Every table is drawn on the thing it belongs to (`MiniArt.top`). Follow the money and the Camera wall stay on the computer, because that is where bank records and camera pictures live; the Forensics exam (Hidden marks) stays on the exam table in the lab. Small moves to make room: the rubber duck, three desk plants and two floor plants.
+- A new one: a line in `Gadget.WHAT`, `MiniGames.THING` and `MiniGames.WHERE`, and the thing itself in office.gd. The check p33_every_thing_is_there fails if one is missing.
 
 | ID | Task | Owner | Size |
 |---|---|---|---|
@@ -951,6 +954,7 @@ _P33-25:_ the chemistry lab is [a bench of its own](img/p33_chembench.jpg) (PROP
 | P33-23 ✅ | The TV, the oscilloscope, the face board and the manual are used by hand: highlight one, press [E], its own screen opens. They leave the computer. VHS tapes are dragged into the VCR (Josh, 2026-12-23) | C | M |
 | P33-24 ✅ | The microscope: put the evidence under it, turn it and look through the prints; an open case of glass slides to match with (Josh, 2026-12-23) | C | L |
 | P33-25 ✅ | The chemistry lab: a bench where you pour the bottles into the flask by hand, and run the test machine (Josh, 2026-12-23) | C | L |
+| P33-26 ✅ | A thing for every other mini game that fits one: phone, clipboard, wall map, card tray, filing cabinet, and for the Lead a phone and a notepad (Josh, 2026-12-23) | L F I | L |
 | P33-22 | Playtest one case from every drawer, then tune the counts and levels | J | M |
 
 ## Phase 22: Final polish (after the external playtest)

@@ -32,7 +32,7 @@ static func make(dig_id: String) -> MiniView:
 
 ## How much room the table of this mini game takes.
 static func tall(kind: String) -> float:
-	return {"tapes": Telly.TALL, "lift": MicroscopeTables.TALL, "match": MicroscopeTables.TALL, "mix": ChemTable.TALL}.get(kind, 380.0)
+	return {"tapes": Telly.TALL, "lift": MicroscopeTables.TALL, "match": MicroscopeTables.TALL, "mix": ChemTable.TALL, "witness": Call.TALL, "judge": Call.TALL}.get(kind, 380.0)
 
 
 func _games() -> MiniGames:
@@ -257,7 +257,7 @@ class Tray:
 		kept["pick"] = pick
 
 	func _draw() -> void:
-		Look.slab(MiniArt.WOOD, 3, 12, 0, 0, 3).draw(get_canvas_item(), Rect2(Vector2.ZERO, size))
+		MiniArt.top(self, "tray")
 		for i: int in spots.size():
 			MiniArt.item(self, spots[i], str(seen["page"]), seen["items"][i])
 			_ring(i)
@@ -609,7 +609,7 @@ class Drawer:
 		kept["pick"] = pick
 
 	func _draw() -> void:
-		Look.slab(MiniArt.WOOD, 3, 12, 0, 0, 3).draw(get_canvas_item(), Rect2(Vector2.ZERO, size))
+		MiniArt.top(self, "drawer")
 		var slip := Rect2(14, 18, 224, 340)
 		draw_style_box(RetroScreen.box(Look.PAPER, Look.INK, 3, 4), slip)
 		draw_string(Fonts.bold(), Vector2(14, 52), str(seen["page"]), HORIZONTAL_ALIGNMENT_CENTER, 224, 24, Look.RED)
@@ -764,7 +764,7 @@ class Ransom:
 		pick = MessageGame.number_of(_order, spots.size()) if _order.size() == (seen["note"] as Array).size() else -1
 
 	func _draw() -> void:
-		Look.slab(MiniArt.WOOD, 3, 12, 0, 0, 3).draw(get_canvas_item(), Rect2(Vector2.ZERO, size))
+		MiniArt.top(self, "drawer")
 		draw_style_box(RetroScreen.box(Look.PAPER, Look.INK, 3, 4), Rect2(14, 12, WIDE - 28, 240))
 		draw_string(Fonts.bold(), Vector2(28, 38), "Cut from: %s" % seen["page"], HORIZONTAL_ALIGNMENT_LEFT, -1, 21, Look.RED)
 		var note: Array = seen["note"]
@@ -791,13 +791,14 @@ class Ransom:
 class Call:
 	extends Table
 	const ROW: float = 112.0
+	const TALL: float = 470.0
 	var _picks: Array = []  # [tone, question], -1 = not yet
 
 	func verb() -> String:
 		return "Ask it like that"
 
 	func lay_out() -> void:
-		custom_minimum_size = Vector2(WIDE, 378)
+		custom_minimum_size = Vector2(WIDE, TALL)
 		_picks = kept.get_or_add("picks", (seen["lines"] as Array).map(func(_r: Dictionary) -> Array: return [-1, -1]))
 		for i: int in _picks.size():
 			for k: int in 6:
@@ -823,12 +824,12 @@ class Call:
 		pick = WitnessGame.number_of(_picks) if _picks.all(func(p: Array) -> bool: return not -1 in p) else -1
 
 	func _draw() -> void:
-		Look.slab(MiniArt.WOOD, 3, 12, 0, 0, 3).draw(get_canvas_item(), Rect2(Vector2.ZERO, size))
-		draw_string(Fonts.bold(), Vector2(18, 28), "They picked up and said: %s" % seen["page"], HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Color.WHITE)
+		MiniArt.top(self, "phone")
+		draw_string(Fonts.bold(), Vector2(18, 28), "They picked up and said: %s" % seen["page"], HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Look.INK)
 		for i: int in _picks.size():
 			var y := _top(i)
 			if not _heard(i):
-				Look.slab(Color(1, 1, 1, 0.16), 0, 16, 0, 0, 0).draw(get_canvas_item(), Rect2(16, y + 4, 392, 96))
+				Look.slab(Color(Look.INK, 0.10), 0, 16, 0, 0, 0).draw(get_canvas_item(), Rect2(16, y + 4, 392, 96))
 				continue
 			var r: Dictionary = seen["lines"][i]
 			Look.slab(Color.WHITE, 3, 16, 0, 0, 3).draw(get_canvas_item(), Rect2(16, y + 4, 392, 96))
@@ -1073,7 +1074,7 @@ class Photos:
 			spots.append(Rect2(Vector2(gap + (i % per) * (one.x + gap), y), one))
 
 	func _draw() -> void:
-		Look.slab(MiniArt.WOOD, 3, 12, 0, 0, 3).draw(get_canvas_item(), Rect2(Vector2.ZERO, size))
+		MiniArt.top(self, "clipboard")
 		for i: int in spots.size():
 			var r := spots[i]
 			Look.slab(Color.WHITE, 3, 4, 0, 0, 4).draw(get_canvas_item(), r)
@@ -1183,10 +1184,10 @@ class Court:
 	extends Table
 
 	func verb() -> String:
-		return "Hand it over"
+		return "Say it to the judge"
 
 	func lay_out() -> void:
-		custom_minimum_size = Vector2(WIDE, 378)
+		custom_minimum_size = Vector2(WIDE, Call.TALL)
 		var n := int(seen["lines"])
 		if not kept.has("says"):
 			var none: Array = []
@@ -1207,7 +1208,7 @@ class Court:
 		pick = -1 if -1 in (kept["says"] as Array) else JudgeGame.number_of(kept["says"])
 
 	func _draw() -> void:
-		Look.slab(MiniArt.WOOD, 3, 12, 0, 0, 3).draw(get_canvas_item(), Rect2(Vector2.ZERO, size))
+		MiniArt.top(self, "phone")
 		MiniArt.judge(self, Rect2(14, 20, 226, 344), str(seen["page"]))
 		Look.slab(Look.CARD, 3, 4, 0, 0, 4).draw(get_canvas_item(), Rect2(252, 14, 512, 350))
 		for i: int in spots.size():
@@ -1258,9 +1259,9 @@ class Night:
 
 	func _draw() -> void:
 		var ci := get_canvas_item()
-		Look.slab(MiniArt.WOOD, 3, 12, 0, 0, 3).draw(ci, Rect2(Vector2.ZERO, size))
-		draw_string(Fonts.bold(), Vector2(18, 36), "WHAT CAME FIRST? CLICK THEM IN ORDER.", HORIZONTAL_ALIGNMENT_LEFT, -1, 21, Color.WHITE)
-		draw_string(Fonts.bold(), Vector2(size.x - 118, 36), "%d of %d" % [_order.size(), spots.size()], HORIZONTAL_ALIGNMENT_RIGHT, 100, 21, Look.GOLD)
+		MiniArt.top(self, "pad")
+		draw_string(Fonts.bold(), Vector2(18, 36), "WHAT CAME FIRST? CLICK THEM IN ORDER.", HORIZONTAL_ALIGNMENT_LEFT, -1, 21, Look.INK)
+		draw_string(Fonts.bold(), Vector2(size.x - 118, 36), "%d of %d" % [_order.size(), spots.size()], HORIZONTAL_ALIGNMENT_RIGHT, 100, 21, Look.RED)
 		MiniArt.clock(self, Rect2(16, 120, 134, 170) if spots.size() != 5 else Rect2(size.x - 190, 6, 60, 84), str(seen["page"]))
 		for i: int in spots.size():
 			var r := spots[i]
@@ -1315,8 +1316,8 @@ class Sworn:
 	func _draw() -> void:
 		var ci := get_canvas_item()
 		var lines := int(seen["lines"])
-		Look.slab(MiniArt.WOOD, 3, 12, 0, 0, 3).draw(ci, Rect2(Vector2.ZERO, size))
-		draw_string(Fonts.bold(), Vector2(18, 36), "THEY ALL SPEAK %s. WHICH TWO CAN'T BOTH BE TRUE?" % seen["page"], HORIZONTAL_ALIGNMENT_LEFT, -1, 21, Color.WHITE)
+		MiniArt.top(self, "pad")
+		draw_string(Fonts.bold(), Vector2(18, 36), "THEY ALL SPEAK %s. WHICH TWO CAN'T BOTH BE TRUE?" % seen["page"], HORIZONTAL_ALIGNMENT_LEFT, -1, 21, Look.INK)
 		for i: int in (seen["sheets"] as Array).size():
 			var top := spots[i * lines]
 			var page := Rect2(top.position.x - 12, 56, top.size.x + 24, spots[i * lines + lines - 1].end.y - 56 + 14)
