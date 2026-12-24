@@ -11,17 +11,22 @@ extends Node
 signal games_changed(id: String)
 signal manual_changed
 signal strikes_changed
+signal spoiled_changed
 
-const KIND_OF: Dictionary = {"lift": "lift", "crossref": "fake", "faces": "faces", "labtest": "mix", "phone": "wave", "travel": "route"}  # dig action -> mini game
+const KIND_OF: Dictionary = {"lift": "lift", "crossref": "fake", "faces": "faces", "labtest": "mix", "phone": "wave", "travel": "route", "warrant": "judge"}  # dig action -> mini game
 const SECOND_LAB: Array[String] = ["D17", "D18"]  # the labtest a teammate asks for: Run the right test
 const STEP_KIND: Dictionary = {"compare": "match", "uv": "uv", "ripped": "ripped", "money": "money", "camera": "camera", "record": "record", "message": "message", "phone": "witness", "tape": "tapes", "fits": "fits"}  # job step -> mini game
 const WRONG_LOCK_S: float = 8.0
 const MAX_STRIKES: int = 3
+const SCRAP_RANGE: float = 2.0  # P33-15: close enough to hand over half a page
 const CLOCK_RATE: Array[float] = [1.0, 1.1, 1.2, 1.3]  # how fast the case clock runs after each strike
 
 # --- this peer (never anybody else's half) ---
 var games: Array = []  # views, see _view()
 var manual: Array = []  # chapters: [{kind, role, title, pages}]
+var gossip: Dictionary = {}  # P33-15: what this player knows about the judge: role -> which of the three
+var spoiled: Dictionary = {}  # P33-15: the page of the Lead's manual that can't be read right now: {kind, way}
+var scrap: bool = false  # P33-15: the other half of that page is stuck to this player's shoe
 # --- everybody ---
 var strikes: int = 0
 
@@ -32,6 +37,9 @@ var _games: Dictionary = {}  # dig id -> {kind, role, tool, title, level, try, l
 var _pages: Dictionary = {}  # kind -> pages
 var _levels: Dictionary = {}  # kind -> level
 var _seed: String = ""
+var _spoiled: Dictionary = {}  # {kind, way, helper}
+var _near_s: float = 0.0
+var _told_shoe: int = 0  # who knows about their shoe
 
 
 static func of(n: Node) -> MiniGames:
@@ -74,6 +82,8 @@ func host_begin(case_data: Dictionary) -> void:
 	views_sent = []
 	facts = CaseLibrary.facts(case_data)
 	_seed = "%s/%d" % [case_data["id"], int(case_data["variant"]["seed"])]
+	facts["gossip"] = JudgeGame.gossip(_rng("gossip"))
+	_spoiled = {}
 	var kinds: Array = []
 	for g: Dictionary in case_data["digs"]:
 		if KIND_OF.has(g["action"]):
@@ -123,6 +133,18 @@ func host_deal(levels: Dictionary) -> void:
 		_send_manual(p)
 	for id: String in _games:
 		_push(id)
+	for p: int in _director().roles:
+		_send_gossip(p)
+
+
+func _send_gossip(peer: int) -> void:
+	var out := {}
+	for r: String in facts["gossip"]:
+		if _pages.has("judge") and peer in _inv()._holders(r):
+			out[r] = facts["gossip"][r]
+	if not out.is_empty():
+		views_sent.append({"peer": peer, "what": "gossip", "role": out.keys()[0], "data": out})
+		_c_gossip.rpc_id(peer, out)
 
 
 ## The same case, seed, mini game and try always come out the same, so a saved case only needs the number of tries.
@@ -143,6 +165,7 @@ func _lay_out(id: String) -> void:
 func host_end() -> void:
 	_games = {}
 	_pages = {}
+	_spoiled = {}
 	_c_clear.rpc()
 	_c_strikes.rpc(0, "")
 
@@ -181,7 +204,7 @@ func host_answer(peer: int, id: String, attempt: int, index: int) -> bool:
 		g["last"] = "INCONCLUSIVE. That one was smudged."
 	else:
 		g["try"] = int(g["try"]) + 1
-		g["lock_ms"] = Time.get_ticks_msec() + int(WRONG_LOCK_S * _director().wait_scale() * Assist.factor(self, "lab" if g["kind"] == "uv" else "station:" + str(g["role"])) * 1000)
+		g["lock_ms"] = Time.get_ticks_msec() + int(WRONG_LOCK_S * game.patience(_levels[g["kind"]]) * _director().wait_scale() * Assist.factor(self, "lab" if g["kind"] == "uv" else "station:" + str(g["role"])) * 1000)
 		_lay_out(id)
 	host_strike("%s %s." % [Net.display_name(peer), game.blunder()])
 	_push(id)
@@ -206,6 +229,71 @@ func host_strike(why: String) -> void:
 	strikes = mini(strikes + 1, MAX_STRIKES)
 	_c_strikes.rpc(strikes, why)
 	_director().host_set_rate(CLOCK_RATE[strikes])
+
+
+# --- host: P33-15, Rescue the manual ----------------------------------------------------------
+
+## Something happens to a page the team still needs: coffee on it (easy), the page falls out in pieces (tricky), or half
+## of it walks off on a teammate's shoe (brutal). `way` is for tests.
+func host_spoil(way: int = -1) -> bool:
+	var open := _games.keys().filter(func(id: String) -> bool: return is_on(id) and not _games[id]["done"])
+	if not _active() or not _spoiled.is_empty() or open.is_empty():
+		return false
+	var kind: String = _games[open[randi_range(0, open.size() - 1)]]["kind"]
+	var helpers := _director().roles.keys().filter(func(p: int) -> bool: return Net.players.has(p) and not p in _inv()._holders(Roles.LEAD) and not _director().is_ghost(p))
+	way = int(_levels[kind]) if way < 0 else way
+	if way == 2 and helpers.is_empty():
+		way = 1
+	_spoiled = {"kind": kind, "way": way, "helper": helpers[randi_range(0, helpers.size() - 1)] if way == 2 else 0}
+	_told_shoe = 0
+	_send_spoiled()
+	return true
+
+
+func _send_spoiled() -> void:
+	for p: int in _inv()._holders(Roles.LEAD):
+		_c_spoiled.rpc_id(p, {} if _spoiled.is_empty() else {"kind": _spoiled["kind"], "way": _spoiled["way"]})
+
+
+## The Lead wiped it clean or put the pieces in order. A torn page needs its other half.
+@rpc("any_peer", "call_local", "reliable")
+func request_mended() -> void:
+	if _active() and _sender() in _inv()._holders(Roles.LEAD) and not _spoiled.is_empty() and int(_spoiled["way"]) < 2:
+		_mended(_sender())
+
+
+func _mended(peer: int) -> void:
+	var helper := int(_spoiled["helper"])
+	_spoiled = {}
+	_send_spoiled()
+	if Net.players.has(helper):
+		_c_scrap.rpc_id(helper, false)
+	Activity.note(self, peer, "assist" if peer == helper else "manual")
+	(get_parent().get_node("Distractions") as Distractions).host_closed("manual")
+
+
+func _process(delta: float) -> void:
+	if not multiplayer.has_multiplayer_peer() or not _active() or int(_spoiled.get("way", 0)) != 2:
+		return
+	_near_s -= delta
+	if _near_s > 0.0:
+		return
+	_near_s = 0.25
+	var helper := int(_spoiled["helper"])
+	var a := Player.find(get_tree(), helper)
+	if a == null or not Net.players.has(helper) or _director().is_ghost(helper):  # they left, and the scrap came off at the door
+		_spoiled["way"] = 1
+		_send_spoiled()
+		return
+	if _told_shoe != helper:
+		_told_shoe = helper
+		_c_scrap.rpc_id(helper, true)
+	for p: int in _inv()._holders(Roles.LEAD):
+		var b := Player.find(get_tree(), p)
+		if b and a.global_position.distance_to(b.global_position) < SCRAP_RANGE:
+			_told_shoe = 0
+			_mended(helper)
+			return
 
 
 # --- host: who may see what ----------------------------------------------------------------
@@ -261,8 +349,10 @@ func host_sync_to(peer: int) -> void:
 	if not _active():
 		return
 	_c_strikes.rpc_id(peer, strikes, "")
+	_send_gossip(peer)
 	if peer in _inv()._holders(Roles.LEAD):
 		_send_manual(peer)
+		_send_spoiled()
 	for id: String in _games:
 		if (is_on(id) or _games[id]["done"]) and peer in _inv()._holders(_games[id]["role"]):
 			_send(peer, id)
@@ -294,6 +384,10 @@ func host_restore(s: Dictionary, _to_peer: Dictionary) -> void:
 func _c_clear() -> void:
 	games = []
 	manual = []
+	gossip = {}
+	spoiled = {}
+	scrap = false
+	spoiled_changed.emit()
 	MiniView.forget()
 	games_changed.emit("")
 	manual_changed.emit()
@@ -309,6 +403,28 @@ func _c_game(v: Dictionary) -> void:
 			return
 	games.append(v)
 	games_changed.emit(str(v["id"]))
+
+
+@rpc("authority", "call_local", "reliable")
+func _c_gossip(knows: Dictionary) -> void:
+	gossip = knows
+
+
+@rpc("authority", "call_local", "reliable")
+func _c_spoiled(v: Dictionary) -> void:
+	var was := spoiled
+	spoiled = v
+	spoiled_changed.emit()
+	if not v.is_empty() and v != was:
+		_director().toast.emit("%s  Page: %s. Press [T]." % [["COFFEE ON THE MANUAL!", "THE MANUAL FELL APART!", "THE MANUAL IS TORN!"][int(v["way"])], MiniGame.of(v["kind"]).title()])
+		Sfx.play_ui(get_tree(), "splash" if int(v["way"]) == 0 else "paper")
+
+
+@rpc("authority", "call_local", "reliable")
+func _c_scrap(on: bool) -> void:
+	scrap = on
+	spoiled_changed.emit()
+	_director().toast.emit("There's half a page of the manual stuck to your shoe. Take it to the Lead!" if on else "You gave the Lead their half page back.")
 
 
 @rpc("authority", "call_local", "reliable")

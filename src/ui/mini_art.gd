@@ -878,3 +878,42 @@ static func cup(on: CanvasItem, r: Rect2, what: String) -> void:
 			_fill(on, _round(c + Vector2(0, -w * 0.72), w * 0.48, w * 0.58, 0, PI), Color(0.93, 0.56, 0.42), 4.0)
 			on.draw_line(c + Vector2(-w * 0.18, -w * 0.72), c + Vector2(-w * 0.24, -w * 0.46), Color.WHITE, 3.0, true)
 			_fill(on, PackedVector2Array([c + Vector2(-w * 0.34, -w * 0.46), c + Vector2(-w * 0.14, -w * 0.46), c + Vector2(-w * 0.14, -w * 0.26), c + Vector2(-w * 0.34, -w * 0.26)]), Color(0.95, 0.90, 0.55), 2.5)
+
+
+## L4: a judge behind the bench.
+static func judge(on: CanvasItem, r: Rect2, look: String) -> void:
+	var k := minf(r.size.x / 226.0, r.size.y / 344.0)
+	on.draw_set_transform(r.get_center(), 0.0, Vector2(k, k))
+	var skin := Color(0.97, 0.80, 0.68)
+	var wig := Color(0.95, 0.93, 0.88)
+	if look == "A BIG WIG":
+		for s: float in [-1.0, 1.0]:
+			for i: int in 5:
+				_fill(on, _round(Vector2(62 * s, -74 + i * 30.0), 24, 18), wig, 3.5)
+	_fill(on, PackedVector2Array([Vector2(-104, 110), Vector2(-84, 30), Vector2(-26, 8), Vector2(26, 8), Vector2(84, 30), Vector2(104, 110)]), Color(0.42, 0.18, 0.22), 4.0)
+	_fill(on, PackedVector2Array([Vector2(-20, 12), Vector2(20, 12), Vector2(12, 66), Vector2(-12, 66)]), Color.WHITE, 3.0)
+	for s: float in [-1.0, 1.0]:
+		_fill(on, _round(Vector2(52 * s, -48), 10, 14), skin, 3.0)
+	_fill(on, _round(Vector2(0, -52), 52, 62), skin, 4.0)
+	match look:
+		"A BIG WIG":
+			for i: int in 5:
+				_fill(on, _round(Vector2(-48 + i * 24.0, -104 - (8 if i in [1, 2, 3] else 0)), 20, 18), wig, 3.5)
+		"A SMALL HAT":
+			_fill(on, _round(Vector2(0, -98), 54, 24, PI, TAU), Color(0.45, 0.40, 0.38), 3.0)
+			_fill(on, PackedVector2Array([Vector2(-24, -118), Vector2(24, -118), Vector2(20, -152), Vector2(-20, -152)]), INK, 3.0)
+			_fill(on, _round(Vector2(0, -117), 38, 7), INK, 3.0)
+		_:
+			on.draw_arc(Vector2(-16, -84), 20, PI * 1.05, PI * 1.45, 10, Color.WHITE, 5.0, true)
+	for s: float in [-1.0, 1.0]:
+		on.draw_circle(Vector2(18 * s, -54), 5, INK)
+		on.draw_line(Vector2(7 * s, -66), Vector2(31 * s, -74), INK, 6.0, true)
+		_pen(on, _round(Vector2(18 * s, -53), 14, 12), 2.5)
+	_fill(on, _round(Vector2(0, -36), 9, 12), skin.darkened(0.08), 2.5)
+	on.draw_arc(Vector2(0, -2), 16, PI * 1.2, PI * 1.8, 10, INK, 4.0, true)
+	_fill(on, PackedVector2Array([Vector2(-113, 96), Vector2(113, 96), Vector2(113, 168), Vector2(-113, 168)]), Color(0.55, 0.36, 0.22), 4.0)
+	on.draw_rect(Rect2(-113, 96, 226, 14), Color(0.70, 0.48, 0.30))
+	on.draw_set_transform(r.get_center() + Vector2(66, 66) * k, -0.5, Vector2(k, k))
+	_fill(on, PackedVector2Array([Vector2(-6, 0), Vector2(6, 0), Vector2(6, 52), Vector2(-6, 52)]), Color(0.75, 0.52, 0.30), 3.0)
+	_fill(on, PackedVector2Array([Vector2(-26, -26), Vector2(26, -26), Vector2(26, 4), Vector2(-26, 4)]), Color(0.62, 0.40, 0.22), 3.0)
+	on.draw_set_transform(Vector2.ZERO)

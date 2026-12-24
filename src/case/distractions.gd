@@ -288,6 +288,9 @@ func host_start(kind: String, target: int) -> void:
 			_calls().host_call(kind, target)
 		"form":
 			_calls().host_form(target)
+		"manual":  # P33-15
+			if (_office().get_node("MiniGames") as MiniGames).host_spoil():
+				host_opened("manual", target)
 
 
 func _eligible_peers() -> Array:

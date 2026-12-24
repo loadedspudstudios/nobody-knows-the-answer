@@ -173,7 +173,7 @@ func pacing_checks() -> Dictionary:
 	var idle_first := true
 	for i: int in 40:
 		var pick := Pacing.choose(300.0, {}, ctx, rng)
-		idle_first = idle_first and int(pick["target"]) == (1 if pick["kind"] == "status" else 3)
+		idle_first = idle_first and int(pick["target"]) == (1 if pick["kind"] in Pacing.LEAD_KINDS else 3)
 	out["pacing_prefers_idle_players"] = idle_first
 	var bag := {}
 	_dist()._mood_bag = []

@@ -413,6 +413,13 @@ func _fill_case_file(f: CaseFile) -> void:
 		slot.custom_minimum_size = Vector2(CaseFile.WIDTH, 98)
 		p3.add_child(slot)
 		_condition_sticker(slot, str(b["condition"]), Vector2(0, 2))
+	var knows := MiniGames.of(self).gossip if MiniGames.of(self) else {}
+	if not knows.is_empty() and Session.state == Session.State.INVESTIGATION:  # P33-15: for when the Lead asks
+		var p4 := f.add_page("The judge")
+		PaperKit.write("Everybody in town knows something about the judge. This is what you heard. The Lead may ask.", 23, p4, true).custom_minimum_size.x = CaseFile.WIDTH
+		PaperKit.make(PaperKit.Bit.RULE, p4, Vector2.ZERO, Vector2(CaseFile.WIDTH, 4))
+		for line: String in JudgeGame.words(knows):
+			PaperKit.write(line, 36, p4)
 
 
 func _case_file_key() -> void:

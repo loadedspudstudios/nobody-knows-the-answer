@@ -881,6 +881,8 @@ _P33-13:_ What fits the description? (`fits`) is the identify job in Scene Photo
 
 _P33-14:_ The stress sums are gone. Field points at a question before asking it (the mouse on a card is enough), and the suspect reacts. Whoever stands at the glass sees the reaction on a card with the suspect's face, but never which question it was. The new page in the manual (`NervesGame`) says which reactions hurt and whether to be the good cop, the bad cop or say nothing. Which page depends on the drink on the table, and only Field sees that. Question and way both right hurts them: once in 2 rounds (easy) or twice in 3 (tricky, brutal) and they crack. In brutal drawers they want a lawyer after 2 mistakes. It isn't a strike when it goes wrong, because there is only one interview per case. The question that hurts still comes from the case, so the `tell` lines are only on the case sheets now.
 
+_P33-15:_ Convince the judge (`warrant` digs, `JudgeGame`) is the Lead's own mini game, in Suspect Files. The Lead picks one of three wordings for each line of a letter. Everybody else knows one thing about the judge (lunch, pet or mood), on the last page of their own case file, and the manual says what that makes the judge want to hear. After a wrong letter a Brutal judge stays cross four times as long. Rescue the manual is a new interruption that only the Lead gets (`manual` in `Pacing`, `MiniGames.host_spoil`). It hits a page the team still needs: coffee to wipe off (easy), a page in three pieces to put in order (tricky), or a page whose other half is stuck to a teammate's shoe (brutal). That teammate has to walk over to the Lead. They are told about the shoe, never what the page says.
+
 | ID | Task | Owner | Size |
 |---|---|---|---|
 | P33-08 ✅ | Forensics, upgraded: Match the pattern (F2), UV lamp search (F3), Mix the chemicals (F4) | C | L |
@@ -890,7 +892,7 @@ _P33-14:_ The stress sums are gone. Field points at a question before asking it 
 | P33-12 ✅ | Field, calls and tapes: Phone a witness (D1), Search the scene on VHS (D2) | C | L |
 | P33-13 ✅ | Field, objects and routes: What fits the description? for objects only (D3), Could they get there? on the PC map (D4) | C | L |
 | P33-14 ✅ | Interrogation as a pair: Question a suspect (D5) with Behind the glass (L3), and the chart of nerves in the manual | C | M |
-| P33-15 | Lead: Rescue the manual (L2), tied to the Phase 19 interruptions; Convince the judge (L4) | C | M |
+| P33-15 ✅ | Lead: Rescue the manual (L2), tied to the Phase 19 interruptions; Convince the judge (L4) | C | M |
 | P33-16 | Lead: Build the timeline (L5) and Catch the lie (L6) check the answer and give a new lead. No stamps or "!?" on the board (P29-13). Quick word goes | C | M |
 | P33-17 | Models through the pipeline (art list B40): old TV with VCR and tapes, oscilloscope, face board, the manual | C+J | L |
 
