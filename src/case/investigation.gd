@@ -204,7 +204,11 @@ func my_tasks() -> Array:
 				done = here and ok
 			elif here:
 				done = done and ok
-		return {"title": t["title"], "role": t["role"], "done": done})
+		var where := ""  # P33-23: the next bit of it, if that isn't on the computer
+		for x: Dictionary in digs + work.jobs:
+			if x["id"] in t["parts"] and not (x["done"] if x.has("done") else dig_state.get(x["id"], {}).get("done", false)):
+				where = MiniGames.thing_of(x) if where == "" else where
+		return {"title": t["title"], "role": t["role"], "done": done, "where": where})
 
 
 ## P33-21, host: how many of these roles' tasks are done, and how many they were dealt, for the playtest log.
@@ -397,6 +401,15 @@ func _open() -> bool:
 		_c_toast.rpc_id(_sender(), "The power's out. Give it a moment." if dark else "Stations are locked for the fire drill. Everybody out!")
 		return false
 	return true
+
+
+## P33-23: may this player use what stands on their desk right now?
+func stations_open(peer: int) -> bool:
+	var d := _distractions()
+	if d and d.stations_locked():
+		_c_toast.rpc_id(peer, "Not now. Get out first." if d.drill_until_ms > Time.get_ticks_msec() else "Not yet. Give it a moment.")
+		return false
+	return _active()
 
 
 func _station_ok(role: String) -> bool:

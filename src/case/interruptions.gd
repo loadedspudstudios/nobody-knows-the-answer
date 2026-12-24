@@ -262,7 +262,7 @@ func host_power_cut() -> void:
 @rpc("authority", "call_local", "reliable")
 func _c_power(seconds: float) -> void:
 	power_until_ms = Time.get_ticks_msec() + int(seconds * 1000)
-	for ui_name: String in ["StationUI", "CctvUI", "ForensicsUI", "ExamUI", "ArchiveUI"]:
+	for ui_name: String in ["StationUI", "GadgetUI", "CctvUI", "ForensicsUI", "ExamUI", "ArchiveUI"]:
 		var ui := _office().get_node_or_null(ui_name) as Node
 		if ui and ui.has_method("is_open") and ui.call("is_open") and ui.has_method("close"):
 			ui.call("close")

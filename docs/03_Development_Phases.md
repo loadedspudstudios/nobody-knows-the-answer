@@ -885,7 +885,7 @@ _P33-15:_ Convince the judge (`warrant` digs, `JudgeGame`) is the Lead's own min
 
 _P33-16:_ Build the timeline (`timeline`, `TimelineGame`, `D1` in every case) and Catch the lie (`lie`, `LieGame`, opened by a teammate's pin: `D19`, or `D17` in cases 011, 012, 015 and 017) are the Lead's own, in Suspect Files. The Lead only sees cards or blank lines. The team has the words, on extra last pages of their own case file: what they heard last night by a watch that runs fast or slow, or whole statements in local slang. The host sends each player only their own role's pages (`MiniGames.notes`), and they change after a wrong answer. None of it is about the case. The timeline earns one answer from each suspect (`options`: the question and `NAME: question`, a new line, the answer); the lie earns the hidden item Quick word used to. Both replace the old Contradiction card and the printed timeline on the Lead's computer. The board keeps its red strings and its TIMELINE section, and still never says who is right.
 
-_P33-17:_ [Four models](img/p33_models.jpg) stand on the desks whose mini games they belong to: the TV cart and the face board with Field, the oscilloscope with Intelligence, the manual on the Lead's side of the island (`Office.DESK_THINGS`). They are set dressing: every mini game is still played on the computer, and the manual still opens with [T]. Pictures: `-- --host --screenshot=/tmp/x --p33_desks`.
+_P33-17:_ [Four models](img/p33_models.jpg) stand on the desks whose mini games they belong to: the TV cart and the face board with Field, the oscilloscope with Intelligence, the manual on the Lead's side of the island (`Office.DESK_THINGS`). Since P33-23 you use them by hand. Pictures: `-- --host --screenshot=/tmp/x --p33_desks`.
 
 _P33-18:_ `CaseDealer` (src/case/case_dealer.gd, twin tools/case_dealer.py) takes the dealt case and the size of the team and leaves only the tasks that team gets.
 
@@ -909,6 +909,14 @@ _P33-20:_ `tools/validate_cases.py` deals each case with 50 seeds for 2, 3 and 4
 
 _P33-21:_ the playtest log now holds how many of their tasks each player finished, and the strikes. `tools/busy_report.py` prints both per drawer and team size: that is the table to tune `tasks` and `mini` with after P33-22. `tools/case_odds.py` plays the dealt sets, with teammates queueing for the one Lead (`--players 2` to `4`). Its guesses about people were fitted to the targets again, so it only shows which case or team size sticks out. With 4 players it says 75, 67, 57, 40, 20 and 4 percent for drawers A to F; 2 and 3 players land within 6 points of that.
 
+_P33-23:_ Josh: "I want the interaction of the TV, oscilloscope, etc to be the object you highlight and then the UI comes up. It shouldn't be part of the computer."
+
+- `Gadget` (src/office/gadget.gd) is the thing on the desk, `GadgetUI` its screen, and `MiniGames.THING` says which mini games are played that way: Trace the call, Search the scene and Follow the details. The manual opens on [E] too, and still on [T].
+- A thing with something for you to do glints when you are near, like a dropped sheet. Your task list and your leads say where to go ("on the TV").
+- What it earns still lands on the computer, because that is where it gets printed. A crashed computer doesn't stop the things on the desk; a power cut and a fire drill do.
+- On the TV you grab a tape and push it into the VCR (drag it, or click it and then the VCR). Nothing plays until you do.
+- Pictures: `KINDS=things,tapes,wave,faces`, `--p33_shots`.
+
 | ID | Task | Owner | Size |
 |---|---|---|---|
 | P33-08 ✅ | Forensics, upgraded: Match the pattern (F2), UV lamp search (F3), Mix the chemicals (F4) | C | L |
@@ -930,6 +938,7 @@ _P33-21:_ the playtest log now holds how many of their tasks each player finishe
 | P33-19 ✅ | WHO, HOW and WHY labels on every object on the board, with matching slots: 1 each in A and B, 2 in C and D, 3 in E and F. False clues are labelled too; the board never says a slot is right | C | M |
 | P33-20 ✅ | Convert all 18 cases to the new format; validator: every deal can be solved at 2, 3 and 4 players, and fills every slot | C | L |
 | P33-21 ✅ | Refit `tools/case_odds.py` and `tools/busy_report.py` to the new tasks; full smoke test with 4 clients | C | M |
+| P33-23 ✅ | The TV, the oscilloscope, the face board and the manual are used by hand: highlight one, press [E], its own screen opens. They leave the computer. VHS tapes are dragged into the VCR (Josh, 2026-12-23) | C | M |
 | P33-22 | Playtest one case from every drawer, then tune the counts and levels | J | M |
 
 ## Phase 22: Final polish (after the external playtest)

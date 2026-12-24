@@ -606,9 +606,9 @@ func drill_late(peer: int) -> bool:
 func _c_drill(seconds: float, lock_seconds: float) -> void:
 	drill_until_ms = Time.get_ticks_msec() + int(seconds * 1000)
 	lock_until_ms = Time.get_ticks_msec() + int(lock_seconds * 1000)
-	var station := _office().get_node_or_null("StationUI")
-	if station:
-		station.call("close")
+	for ui: String in ["StationUI", "GadgetUI"]:
+		if _office().get_node_or_null(ui):
+			_office().get_node(ui).call("close")
 	var office := _office() as Node3D
 	var alarm := Sfx.play_at(office, "alarm", -4.0, 60.0)
 	if alarm:

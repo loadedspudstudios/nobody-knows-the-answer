@@ -318,6 +318,7 @@ func host_run() -> Dictionary:
 	mg.host_answer(1, face, int(mg._games[face]["try"]), int(mg._games[face]["half"]["answer"]))
 	out["p33_find_the_witness_then_ring_them"] = shut and st["open"] and mg.views_sent.any(func(v: Dictionary) -> bool: return v["what"] == "game" and v["data"]["id"] == j["id"] + "/0")
 	st["step"] = steps_was
+	out.merge(await _things())
 	# P33-15: something happens to the manual
 	inv._roles[1] = [Roles.LEAD]
 	inv._dig_host["D4"].merge({"open": true}, true)
@@ -367,6 +368,89 @@ func host_run() -> Dictionary:
 	mg._c_strikes.rpc(0, "")
 	d.host_set_rate(1.0)
 	return out
+
+
+## P33-23: the TV, the oscilloscope and the face board are used by hand, and are nowhere on the computer.
+func _things() -> Dictionary:
+	var out := {}
+	var d := _d()
+	var inv := _inv()
+	var mg := _mg()
+	var me := Player.find(get_tree(), 1)
+	var ui := _scene().get_node("GadgetUI") as GadgetUI
+	var station := _scene().get_node("StationUI")
+	var held: Array = inv._roles[1]
+	var work := _scene().get_node("Casework") as Casework
+	var steps := work._st.duplicate(true)
+	var digs := inv._dig_host.duplicate(true)
+	var all_roles := d.roles
+	d.roles = d.roles.duplicate()
+	var things: Dictionary = {}
+	for n: Node in get_tree().get_nodes_in_group("gadgets"):
+		things[(n as Gadget).kind] = n
+	out["p33_four_things_to_use"] = things.size() == 4
+	var opens := true
+	var hidden := true
+	for kind: String in MiniGames.THING:
+		var id: String = mg._games.keys().filter(func(k: String) -> bool: return mg._games[k]["kind"] == kind)[0]
+		var g: Dictionary = mg._games[id]
+		inv._roles[1] = [g["role"]]
+		if g.has("job"):
+			work._st[g["job"]].merge({"open": true, "done": false, "step": g["step"]}, true)
+		else:
+			(inv._dig_host[id] as Dictionary).merge({"open": true, "done": false}, true)
+		g["done"] = false
+		work.host_sync_to(1)
+		mg.host_sync_to(1)
+		var thing := things[kind] as Gadget
+		d.roles[1] = [Roles.LEAD]
+		thing.host_interact(me)
+		var refused := not ui.is_open() and not thing.get_prompt(me).contains(Gadget.WHAT[kind][2])
+		d.roles[1] = [g["role"]]
+		var trouble := _scene().get_node("Interruptions") as Interruptions
+		trouble.crashed[g["role"]] = 1  # the computer is down, this isn't
+		thing.host_interact(me)
+		trouble.crashed.erase(g["role"])
+		opens = opens and refused and ui.is_open() and thing.waiting() and thing.get_prompt(me) == "[E] " + str(Gadget.WHAT[kind][2])
+		if kind == "tapes":
+			out["p33_a_tape_goes_into_the_vcr_by_hand"] = await _try_the_vcr(ui)
+		ui.close()
+		station.call("open", g["role"])
+		station.call("_show_tool", g["tool"])
+		hidden = hidden and not (station.get("_list") as Node).get_children().any(func(c: Node) -> bool: return not c.is_queued_for_deletion() and c.get_meta("id", "") == id.get_slice("/", 0))
+		station.call("close")
+	out["p33_the_thing_opens_its_own_screen"] = opens
+	out["p33_and_it_is_not_on_the_computer"] = hidden
+	d.roles = all_roles
+	inv._roles[1] = held
+	for id: String in steps:
+		(work._st[id] as Dictionary).merge(steps[id], true)
+	for id: String in digs:
+		(inv._dig_host[id] as Dictionary).merge(digs[id], true)
+	return out
+
+
+func _try_the_vcr(ui: GadgetUI) -> bool:
+	var tv := ui.find_children("*", "Control", true, false).filter(func(c: Node) -> bool: return c is MiniView.Telly)[0] as MiniView.Telly
+	var mouse := func(at: Vector2, down: int) -> void:  # -1 only moves
+		var ev: InputEventMouse = InputEventMouseMotion.new() if down < 0 else InputEventMouseButton.new()
+		ev.position = at
+		if ev is InputEventMouseButton:
+			(ev as InputEventMouseButton).button_index = MOUSE_BUTTON_LEFT
+			(ev as InputEventMouseButton).pressed = down == 1
+		tv._gui_input(ev)
+	var tape := tv.spots[0].get_center()
+	var empty := tv._tape == -1 and tv.pick == -1
+	mouse.call(tape, 1)
+	mouse.call(MiniView.Telly.SCREEN.get_center(), -1)
+	mouse.call(MiniView.Telly.SCREEN.get_center(), 0)
+	var dropped := tv._held == -1 and tv._tape == -1
+	mouse.call(tape, 1)
+	mouse.call(MiniView.Telly.VCR.get_center(), -1)
+	mouse.call(MiniView.Telly.VCR.get_center(), 0)
+	var early := not tv.usable(tv._picks.size())
+	await _wait(MiniView.Telly.SLIDE_S + MiniView.Telly.NOISE_S + 0.3)
+	return empty and dropped and tv._tape == 0 and early and tv.usable(tv._picks.size())
 
 
 # --- clients: two people talking -----------------------------------------------------------------
@@ -498,7 +582,21 @@ func shots(prefix: String, snap: Callable) -> void:
 	var book := _scene().get_node("ManualUI") as ManualUI
 	var exam := _scene().get_node("ExamUI") as ExamUI
 	var only: PackedStringArray = OS.get_environment("KINDS").split(",", false)
+	if only.is_empty() or "things" in only:  # P33-23: what you see before you press [E]
+		var me := Player.find(get_tree(), 1)
+		for n: Node in get_tree().get_nodes_in_group("gadgets"):
+			var at := (n as Node3D).global_position
+			var big := (n as Gadget).kind == "tapes"
+			var from := at * Vector3(1, 0, 1) + (Vector3(0.75, 0.05, 1.6) if big else Vector3(0.1, 0.05, 1.0 if (n as Gadget).kind != "manual" else 1.2))
+			me.global_position = from
+			var to := at + Vector3(0, 0.95 if big else 0.1, 0) - (from + Vector3(0, (me.get("_camera") as Node3D).global_position.y - me.global_position.y, 0))
+			me.set("_yaw", atan2(-to.x, -to.z))
+			me.set("_pitch", atan2(to.y, Vector2(to.x, to.z).length()))
+			await _wait(0.8)
+			await snap.call("%s_thing_%s.png" % [prefix, (n as Gadget).kind])
 	for level: int in 3:
+		if only == PackedStringArray(["things"]):
+			break
 		mg.host_deal({"lift": level, "fake": level, "faces": level, "match": level, "uv": level, "mix": level, "test": level, "ripped": level, "money": level, "camera": level, "record": level, "wave": level, "message": level, "witness": level, "tapes": level, "fits": level, "route": level, "nerves": level, "judge": level, "timeline": level, "lie": level})
 		for kind: String in KINDS:
 			if not only.is_empty() and not kind in only:
@@ -527,11 +625,25 @@ func shots(prefix: String, snap: Callable) -> void:
 			if not mg.is_on(id):  # a teammate usually asks for this one
 				_inv()._open_dig(_inv()._digs_by_id[id])
 			var g := mg.mine(id)
-			station.call("open", g["role"])
-			station.call("_show_tool", g["tool"], id.get_slice("/", 0))
+			var screen := station
+			if MiniGames.THING.has(kind):
+				screen = _scene().get_node("GadgetUI")
+				screen.call("open", kind)
+			else:
+				station.call("open", g["role"])
+				station.call("_show_tool", g["tool"], id.get_slice("/", 0))
 			await _wait(0.4)
+			if kind == "tapes":
+				var tv := screen.find_children("*", "Control", true, false).filter(func(c: Node) -> bool: return c is MiniView.Telly)[0] as MiniView.Telly
+				await snap.call("%s_tapes_%d_empty.png" % [prefix, level])
+				tv._held = 0
+				tv._mouse = Vector2(470, 400)
+				tv.set_process_input(false)
+				await _wait(0.1)
+				await snap.call("%s_tapes_%d_grab.png" % [prefix, level])
+				tv._held = -1
 			if kind in ["match", "mix", "ripped", "money", "record", "wave", "message", "witness", "tapes", "fits", "route", "judge", "timeline", "lie"]:
-				for c: Node in station.find_children("*", "Control", true, false):
+				for c: Node in screen.find_children("*", "Control", true, false):
 					if c is MiniView.Table:
 						(c as MiniView.Table).press(0)
 						if kind in ["timeline", "lie"]:
@@ -539,7 +651,7 @@ func shots(prefix: String, snap: Callable) -> void:
 						if kind == "witness":  # and on to what they say next
 							(c as MiniView.Table).press(4)
 						(c as MiniView.Table).queue_redraw()
-				await _wait(0.2)
+				await _wait(2.0 if kind == "tapes" else 0.2)
 			if kind == "lift":
 				await snap.call("%s_%s_%d_dirty.png" % [prefix, kind, level])
 				for c: Node in station.find_children("*", "Control", true, false):
@@ -547,7 +659,7 @@ func shots(prefix: String, snap: Callable) -> void:
 						(c as MiniView.Dirty).clean()
 				await _wait(0.2)
 			await snap.call("%s_%s_%d.png" % [prefix, kind, level])
-			station.call("close")
+			screen.call("close")
 			if kind in ["timeline", "lie"]:
 				_scene().get_node("LobbyUI").call("_case_file_key")
 				await _wait(0.6)

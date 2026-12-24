@@ -16,6 +16,7 @@ signal spoiled_changed
 const KIND_OF: Dictionary = {"lift": "lift", "crossref": "fake", "faces": "faces", "labtest": "mix", "phone": "wave", "travel": "route", "warrant": "judge", "timeline": "timeline", "lie": "lie"}  # dig action -> mini game
 const SECOND_LAB: Array[String] = ["D17", "D18"]  # the labtest a teammate asks for: Run the right test
 const STEP_KIND: Dictionary = {"compare": "match", "uv": "uv", "ripped": "ripped", "money": "money", "camera": "camera", "record": "record", "message": "message", "phone": "witness", "tape": "tapes", "fits": "fits"}  # job step -> mini game
+const THING: Dictionary = {"wave": "the oscilloscope", "tapes": "the TV", "faces": "the face board"}  # P33-23: played on the thing itself, not on a computer
 const WRONG_LOCK_S: float = 8.0
 const MAX_STRIKES: int = 3
 const SCRAP_RANGE: float = 2.0  # P33-15: close enough to hand over half a page
@@ -74,6 +75,20 @@ func mine(id: String) -> Dictionary:
 		if g["id"] == id:
 			return g
 	return {}
+
+
+## P33-23: this peer's mini game on this thing: one that still has to be done, or else the last one ({} if there is none).
+func on_thing(kind: String) -> Dictionary:
+	var out := {}
+	for g: Dictionary in games:
+		if g["kind"] == kind and (out.is_empty() or out["done"]):
+			out = g
+	return out
+
+
+## Where a dig or a job is done when that isn't the computer: "the TV", or "".
+static func thing_of(task: Dictionary) -> String:
+	return THING.get("tapes" if task.get("kind", "") == "scene" else KIND_OF.get(task.get("action", ""), ""), "")
 
 
 # --- host: lifecycle -----------------------------------------------------------------------
@@ -313,6 +328,8 @@ func is_on(id: String) -> bool:
 
 
 func _in_place(peer: int, g: Dictionary) -> bool:
+	if THING.has(g["kind"]):
+		return true  # a crashed computer doesn't stop the TV
 	return _work().host_in_place(peer, g["job"]) if g.has("job") else _inv()._station_ok(g["role"])
 
 
