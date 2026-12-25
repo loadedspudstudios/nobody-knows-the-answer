@@ -31,13 +31,13 @@ The World's Second-Largest Button, four feet across and the pride of the Millbro
 **Suspect Files**
 
 - **[E01] Statement: Harold Finch**  
-  I came for ten minutes, to gloat, and I left at eight o'clock sharp. Zips are the future. I have never enjoyed a button in my life. Not one. Not even the shiny ones.
+  I came for ten minutes, to gloat. I left at eight o'clock sharp and I did not come back. Zips are the future. I have never enjoyed a button in my life. Not one. Not even the shiny ones.
   *Leads once packed: ask the Intelligence Analyst about Harold Finch*
 - **[E02] Statement: Vera Plum**  
   I ran the knitting workshop in the cafe from 20:45 to 21:45 and I never left my stool. I hardly noticed the big button. What size was it? Forty-eight inches, four holes, matte finish? I wouldn't know.
   *Leads once packed: ask the Intelligence Analyst about Vera Plum*
 - **[E03] Statement: Pearl Ostrander**  
-  I led the torchlight tour. I dust that button every night and say goodnight to it. Somebody once asked to borrow it. The loan form is in the Records Archive: FINANCIAL, filed 12 Jun, box F-21. We said no.
+  I led the torchlight tour, from nine until twenty to ten. I never left my guests. I dust that button every night and say goodnight to it. Somebody once asked to borrow it. The loan form is in the Records Archive: FINANCIAL, filed 12 Jun, box F-21. We said no.
   *Leads once packed: ask the Intelligence Analyst about Pearl Ostrander*
 - **[E35] Interview: Vera Plum, about the judging** · *hidden until unlocked by D19#1*  
   Rule four. It must do up. Well, it does up. It didn't do up at nine o'clock last night, and now it does. Beautifully. That's all I'm saying about rule four.
@@ -83,10 +83,12 @@ The board talked about it. I hid the paperwork behind the toggles. That's all I 
 **Evidence Exam**
 
 - **[E09] Cafe trolley from the terrace**  
-  A flat trolley the cafe uses for tables. Beige wool is wound round one axle. Property tag: 'Left gloves and scarves are in the CCTV evidence locker. Code 468.'
+  A flat trolley the cafe uses for tables. Beige wool is wound round one axle.
   *Leads once packed: dust the trolley's handle (D5); look closer at the trolley (D6)*
 - **[E17] Detail: the knot in the axle** · *hidden until unlocked by D6#3*  
   The wool in the axle isn't just tangled. Somebody stopped, tutted and tied it off in a perfect slip knot. You can't teach that kind of panic.
+- **[E42] The empty pedestal**  
+  One pedestal, one round patch of very clean velvet, no button. The button weighs as much as a pony. Tag on the rope: 'Left gloves and scarves are in the CCTV evidence locker. Code 468.'
 
 **Lab Request**
 
@@ -183,6 +185,12 @@ The board talked about it. I hid the paperwork behind the toggles. That's all I 
   A frame from the terrace ramp at 21:20. Vera Plum is pushing a round table towards the car park. The table has four holes in it.
 - **[E40] GPS: the hired van** · *hidden until unlocked by J5*  
   V. Plum's hired van left the museum at 21:22 and drove home at six miles an hour. Four speed bumps, and it stopped before every one.
+- **[E43] Front door camera, 20:00 to 21:00** · 20:01  
+  20:01 a man in a jumpsuit with eleven zips walks out, chin first  
+  20:28 eleven scouts carry their tents up to the roof  
+  20:31 Big Tony's Pizza, one, enormous  
+  20:55 the statue in the garden has a pigeon on it  
+  21:00 no more guests. The front doors get a rest
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
@@ -234,8 +242,8 @@ The board talked about it. I hid the paperwork behind the toggles. That's all I 
   I stayed. All right? I stayed until half past nine. I bought magnets. I bought a TEA TOWEL. While I hid behind the postcards, a round table went by on its own with a needle sticking up behind it.
 - **[E24] Interview: Pearl Ostrander (rattled)** · *hidden until unlocked by interview S3*  
   I should have said. That knitting lady came last Tuesday with a tape measure. She measured the button twice and stroked it once. I thought it was love. I know love when I see it.
-- **[E29] Witness: Nigel, cloakroom attendant** · 21:12  
-  That zip fellow was up on the roof by the skylight at about ten past nine. I couldn't see him, but I heard zips. Lots of zips. Up, down, up, down.
+- **[E29] Witness: Nigel, cloakroom attendant** · 20:30  
+  That zip fellow was up on the roof by the skylight at about half past eight. I couldn't see him, but I heard zips. Lots of zips. Up, down, up, down.
 - **[E30] Signed statement: Nigel** · *hidden until unlocked by J7*  
   The scouts camp on the roof on Museum Night, don't they. Tents have zips. Sleeping bags have zips. It smelled of marshmallows. I may have been unfair to the man.
 - **[E31] Sealed statement: a tour guest** · 21:10 · *hidden until unlocked by visitor at the front desk*  
@@ -301,23 +309,23 @@ Ask the sore question the way the chart in the manual says: once in 2 rounds (ea
 - Round 1: sore = "Where were you at ten past nine?" · why: _He holds a paper bag tighter whenever anyone says ten past nine._  
   lie: "At home. With my zips. Going up. Going down." · calm: "Nobody saw me. I am very discreet. I wore only eleven zips."  
 - Round 2: sore = "Were you ever on the roof?" · why: _He looks at the ceiling whenever the roof comes up. He's scared of ladders._  
-  lie: "I LOVE roofs. Up there all the time. Not that night. Not any night." · calm: "Wool? I'm a metal man."  
+  lie: "I LOVE roofs. Up there all the time. Not that night. Not any night." · calm: "The pedestal? It's wood. I'm a metal man."  
 - Round 3: sore = "How do you feel about the museum?" · why: _His lip wobbles when anyone mentions the museum. It's a very good museum._  
   lie: "It's drab. It's dull. The lighting is only wonderful." · calm: "It isn't my button. I wish it were. I didn't say that."  
 
 **Vera Plum** · cracks → E14 (Interview: Vera Plum (cracked)): "I need it until half past ten! Then you can arrest me. After photographs."  
 - Round 1: sore = "Where were you at ten past nine?" · why: _She drops a stitch every time anyone says ten past nine._  
   lie: "Knitting! On my stool! Ask my students. Don't ask how I looked." · calm: "I had eleven students. They saw my cardigan the whole time."  
-- Round 2: sore = "Tell me about the cafe trolley." · why: _She tucks one hand up her sleeve when the trolley comes up. There's an oil mark on it._  
-  lie: "A trolley? For cakes? I'm more of a biscuit person." · calm: "Wool gets everywhere. It's in this room now. Look down."  
-- Round 3: sore = "What happens at ten tomorrow morning?" · why: _She checks her watch at the words 'ten tomorrow'. Then again. Then again._  
+- Round 2: sore = "Were you in the cafe?" · why: _She tucks one hand up her sleeve when the cafe comes up. There's jam on it._  
+  lie: "The cafe? For cakes? I'm more of a biscuit person." · calm: "Wool gets everywhere. It's in this room now. Look down."  
+- Round 3: sore = "Any plans for tomorrow?" · why: _She checks her watch at the word 'tomorrow'. Then again. Then again._  
   lie: "Tomorrow? Nothing. A lie-in. A small world record." · calm: "The museum is lovely. A little bit selfish. Lovely."  
 
 **Pearl Ostrander** · cracks → E24 (Interview: Pearl Ostrander (rattled)): "I should have told someone. She brought a tape measure."  
 - Round 1: sore = "When did you last see the button?" · why: _She presses her hand to her heart when anyone says 'last see the button'._  
   lie: "Goodness, I hardly look at it. Only at nine. And ten. And at closing." · calm: "I was in the planetarium. In the dark. With thirty people's elbows."  
-- Round 2: sore = "Why is there wool on the pedestal?" · why: _She looks at her duster when the pedestal comes up. It's clean. That worries her._  
-  lie: "I dust it hourly. I'd have noticed wool. I didn't notice wool. Oh dear." · calm: "The cafe is Colin's. I don't go past the scones."  
+- Round 2: sore = "What do you know about that pedestal?" · why: _She looks at her duster when the pedestal comes up. It's clean. That worries her._  
+  lie: "I dust it hourly. I'd have noticed anything. I didn't notice anything. Oh dear." · calm: "The cafe is Colin's. I don't go past the scones."  
 - Round 3: sore = "How do you feel about the museum?" · why: _Her whisper gets quieter whenever anyone mentions the museum board._  
   lie: "The board? Lovely people. I certainly never hid any papers from them." · calm: "I'd put it on a nice cushion. That's all I'd do."  
 
@@ -334,7 +342,7 @@ Ask the sore question the way the chart in the manual says: once in 2 rounds (ea
 - CAM 01 Hall of Buttons (hall): blazer, enormous torch 20:55-21:00; needles in her bun, glasses 21:08-21:16; waiter with soup 21:22-21:35  
 - CAM 02 Museum cafe (room): needles in her bun, glasses 20:55-21:35; waiter with soup 20:55-21:14  
 - CAM 03 Gift shop (stalls): jumpsuit, eleven zips 21:05-21:28  
-- Evidence locker: code **468**, printed on E09 (Cafe trolley from the terrace, Forensics Specialist) · unlocks → E27 (Locker: ship supplier's receipt)
+- Evidence locker: code **468**, printed on E42 (The empty pedestal, Forensics Specialist) · unlocks → E27 (Locker: ship supplier's receipt)
 
 ## Records Archive (any role cranks open an aisle, picks a shelf, then a box; wrong box locks 3 s, 1 in 3 wrong boxes is a misfiled gag)
 
@@ -365,7 +373,7 @@ Vera Plum's World's Largest Cardigan had to have a working button by 10 a.m., an
 **Same Event, Two Views (host only; strung together they flag ?!)**
 
 - **V1: Was Harold still at the museum after 20:00?** E01 (Statement: Harold Finch, Lead Investigator) vs E05 (Gift shop till camera, Intelligence Analyst): **E05 is right**, explained by E23 (Interview: Harold Finch (rattled)). Harold says he left at eight; the till camera shows him buying button souvenirs at 21:12. His interview admits the tea towel.
-- **V2: Where was Harold Finch at 21:12?** E29 (Witness: Nigel, cloakroom attendant, Field Investigator) vs E05 (Gift shop till camera, Intelligence Analyst): **E05 is right**, explained by E30 (Signed statement: Nigel). Nigel heard scouts zipping up their tents on the roof; Harold was at the gift shop till.
+- **V2: Where was Harold Finch at 20:30?** E29 (Witness: Nigel, cloakroom attendant, Field Investigator) vs E43 (Front door camera, 20:00 to 21:00, Intelligence Analyst): **E43 is right**, explained by E30 (Signed statement: Nigel). Nigel heard scouts zipping up their tents on the roof; Harold had walked out of the front doors at 20:01.
 
 **Unreliable witnesses**
 
@@ -375,6 +383,7 @@ Vera Plum's World's Largest Cardigan had to have a working button by 10 a.m., an
 
 - E29 (Witness: Nigel, cloakroom attendant) → Field Investigator: Call Nigel (Witness Statements).
 - E05 (Gift shop till camera) → Lead Investigator: Ask Harold what's in the bag (Suspect Files).
+- E43 (Front door camera, 20:00 to 21:00) → Intelligence Analyst: Watch the front door camera again (Camera and Keycard Logs).
 - E01 (Statement: Harold Finch) → Intelligence Analyst: Check the gift shop till camera (Camera and Keycard Logs).
 - E02 (Statement: Vera Plum) → Intelligence Analyst: Check the museum door log (Camera and Keycard Logs).
 
@@ -391,13 +400,114 @@ Vera Plum's World's Largest Cardigan had to have a working button by 10 a.m., an
 - **HOW:** E12 (Scene photo: Hall of Buttons, Field Investigator) —supports→ E09 (Cafe trolley from the terrace, Forensics Specialist)
 - **WHY:** E07 (Email: World Record Office to V. Plum, Intelligence Analyst) —linked→ E02 (Statement: Vera Plum, Lead Investigator)
 
+## The 3 ways it could have happened
+
+Everything above is how the case was first written. In a real game one of these is dealt (theme: big theft). The mini games that can earn a clue are in brackets.
+
+### Vera Plum
+
+Rolled it out dressed up as a cafe table. Finish the World's Largest Cardigan before judging. Vera Plum's World's Largest Cardigan had to have a working button by 10 a.m., and the museum had refused to lend her theirs. At 21:08 she slipped out of her own knitting workshop, tipped the button onto a cafe trolley, threw a tablecloth over it and rolled it across the terrace as a table. It is sewn on now, with ship's rope.
+
+- **WHO:** E02 (Statement: Vera Plum) contradicts E04 (Museum door log). Rules out Harold Finch and Pearl Ostrander.
+- **HOW:** E12 (Scene photo: under the skylight) supports E09 (Report: the mail room). Rules out Lowered it out through the roof skylight on ropes and Posted it to herself or himself in a mail crate.
+- **WHY:** E35 (Contract: Museum Night takings) supports E11 (Signed statement: the museum's chairwoman). Rules out Ruin the rival museum's big night and Stop the museum board from selling it.
+- On the board already: E11 with 3 players, E04 too with 2
+
+| | Clue | Earned by | Says |
+|---|---|---|---|
+| **needed** | E04 Museum door log (intel) | D8, J4, J5 | 20:01 Guest band 14 OUT (front doors) / 20:44 Guest band 22 IN (cafe) / 21:01 Staff key 3 IN (planetarium, with tour) / 21:05 Guest band 14 IN (gift shop) / 21:08 Guest band 22 IN (Hall of Buttons) / 21:12 PEDESTAL ALARM: no button / 21:16 Guest band 22 OUT (Hall of Buttons) / 21:28 Guest band 14 OUT (gift shop) / 21:40 Staff key 3 OUT (planetarium, with tour) |
+| **needed** | E09 Report: the mail room (forensic) | D7, D17, J2 | Every crate in the mail room, opened and measured. Toggles, leaflets, forty jars of beads. The biggest crate is two feet wide, and the van came for the last post at five. Nothing four feet wide has ever gone out in the mail here. |
+| **needed** | E12 Scene photo: under the skylight (field) | J8, J9 | The skylight above the pedestal was painted shut in May. A spider has built a home across the latch, with a guest room. No rope marks, no fresh dust on the floor below. Nothing went out that way. The wall clock was knocked off its hook and stopped at 21:18. |
+| **needed** | E35 Contract: Museum Night takings (lead) | D1, D4, D19 | Tonight's money is split down the middle: half for the Button Museum, half for the Zipper Museum. 'If anything spoils the evening, nobody gets a penny.' Mr. Finch has written next to it: 'I need this roof fixed. Be NICE to the buttons.' |
+| **needed** | E11 Signed statement: the museum's chairwoman (field) | J6, D14 | Sell the big button? We voted on it last week. Eleven to nil against. It's in the rules now: never, not ever, not even for a good cake. Pearl was there. She clapped so long that we had to turn the lights off. |
+|  | E16 Print from the pedestal rim (forensic) | D5, J1 | A whole right hand under the rim, where somebody took a very heavy lift. There's a strand of beige wool stuck across it. Hold it against the three print cards. |
+|  | E18 Lab result: a tablecloth (forensic) | J2, D7, D17 | The underside of the tablecloth has a ring of button polish, forty-eight inches across, with four round gaps in the middle. That was not a table. |
+|  | E20 Paid: rope for a button (intel) | J3, D11 | A ship supplier's bill: 6 m of rope, 1 needle, five feet long. In the box marked 'What is it for?': 'a button'. Under it, in different handwriting: 'Yes. A button.' |
+|  | E39 Tracker: a hired van (intel) | J5 | A hired van left the museum at 21:22 and went home at six miles an hour. It stopped before every speed bump. At the last one it stopped for two minutes and apologised. |
+|  | E32 Route card: the terrace ramp (intel) | D16 | The terrace door opened at 21:18. The camera shows one round table going out for some air. It didn't come back in. The cafe has no round tables. |
+|  | E21 Signed statement: Colin, cafe waiter (field) | J6, D14 | Somebody was pushing it, bent right down. Two knitting needles in the hair. I thought the table was humming. Tables don't hum, do they? No. SHE was humming. |
+|  | E22 Close-up: a van window (field) | D14, J6 | Through the back window of a van: a beige sleeve the size of a canoe, and something round and flat under a tablecloth. Somebody has put a seat belt on it. |
+|  | E14 Interview: Vera Plum (cracked) (field) | a side room or the visitor | Fine! It's not stolen, it's SEWN ON. Do you know how long a buttonhole that size takes? Eleven days! I asked nicely. They sent me a LEAFLET. You can have it back at half past ten. |
+|  | E23 Interview: Harold Finch (rattled) (field) | a side room or the visitor | I came back. All right? I bought magnets. I bought a TEA TOWEL. While I hid behind the postcards, a round table went by on its own with a needle sticking up behind it. |
+|  | E24 Interview: Pearl Ostrander (rattled) (field) | a side room or the visitor | I should have said. That knitting lady came last Tuesday with a tape measure. She measured the button twice and stroked it once. I thought it was love. I know love when I see it. |
+|  | E25 Lab sequence: wool from an axle (forensic) | a side room or the visitor | Beige Regret wool, soaked in the museum's own button polish and tied off in a perfect slip knot. Under UV, one thumbprint of hand cream: 'Lanolin Dream', for people who knit all day. |
+|  | E26 CCTV: two Veras at 21:12 (intel) | a side room or the visitor | At 21:12 Vera is on her stool in the cafe on CAM 02 and hugging the pedestal on CAM 01. The one on the stool is a giant cone of wool wearing her glasses. Her students say it was a very quiet lesson. |
+|  | E27 Locker: a very long to-do list (intel) | a side room or the visitor | From the evidence locker, in the pocket of a hand-knitted scarf: a to-do list, four metres long, knitted. 'Sleeves: done. Collar: done. STILL NEED: one (1) button. BIG. By ten o'clock.' |
+|  | E28 Archive: loan request, refused (intel) | a side room or the visitor | Loan request filed 12 Jun. Name: Vera Plum. Item: 'the big one'. Purpose: 'cardigan'. Length of loan: 'forever, or until it wears out'. Stamped REFUSED. |
+|  | E31 Sealed statement: a tour guest (field) | a side room or the visitor | I was on the torchlight tour. Pearl never left us, from nine until twenty to ten. I know because I needed the toilet from ten past. She whispered for forty minutes without breathing in. |
+
+### Harold Finch
+
+Lowered it out through the roof skylight on ropes. Ruin the rival museum's big night. Harold Finch couldn't bear three hundred people clapping at a button. He came back at 21:08 in a climbing harness, hooked the button onto the scouts' ropes and had it pulled up through the skylight. The scouts thought it was a drum. The harness has a button on it. He hates that.
+
+- **WHO:** E01 (Statement: Harold Finch) contradicts E04 (Museum door log). Rules out Vera Plum and Pearl Ostrander.
+- **HOW:** E12 (Scene photo: the hall floor) supports E09 (Report: the mail room). Rules out Rolled it out dressed up as a cafe table and Posted it to herself or himself in a mail crate.
+- **WHY:** E35 (Certificate: a world record) supports E11 (Signed statement: the museum's chairwoman). Rules out Finish the World's Largest Cardigan before judging and Stop the museum board from selling it.
+- On the board already: E11 with 3 players, E04 too with 2
+
+| | Clue | Earned by | Says |
+|---|---|---|---|
+| **needed** | E04 Museum door log (intel) | D8, J4, J5 | 20:01 Guest band 14 OUT (front doors) / 20:44 Guest band 22 IN (cafe) / 21:01 Staff key 3 IN (planetarium, with tour) / 21:08 Guest band 14 IN (Hall of Buttons) / 21:12 PEDESTAL ALARM: no button / 21:16 Guest band 14 OUT (Hall of Buttons) / 21:30 Staff key 3 OUT (planetarium, no tour) / 21:34 Staff key 3 IN (planetarium) / 21:46 Guest band 22 OUT (cafe) |
+| **needed** | E09 Report: the mail room (forensic) | D7, D17, J2 | Every crate in the mail room, opened and measured. Toggles, leaflets, forty jars of beads. The biggest crate is two feet wide, and the van came for the last post at five. Nothing four feet wide has ever gone out in the mail here. |
+| **needed** | E12 Scene photo: the hall floor (field) | J8, J9 | The floor between the pedestal and the cafe was polished at nine and nobody has touched it since. No wheels, no feet, not even a crumb. You can see your face in it. Nothing was rolled out through the cafe. The wall clock was knocked off its hook and stopped at 21:18. |
+| **needed** | E35 Certificate: a world record (lead) | D1, D4, D19 | The World's Largest Cardigan has been measured, buttoned and approved. It does up, with a dustbin lid painted beige. It was judged on Tuesday and it won. Ms. Plum needs nothing more. 'Please stop sending us wool.' Signed: the World Record Office. |
+| **needed** | E11 Signed statement: the museum's chairwoman (field) | J6, D14 | Sell the big button? We voted on it last week. Eleven to nil against. It's in the rules now: never, not ever, not even for a good cake. Pearl was there. She clapped so long that we had to turn the lights off. |
+|  | E16 Print from the pedestal rim (forensic) | D5, J1 | A whole right hand under the rim, where somebody hooked something on. It smells of metal polish and disapproval. Hold it against the three print cards. |
+|  | E18 Lab result: glass and rope (forensic) | J2, D7, D17 | Bits of rope, a flake of old paint from a window frame, and one tiny metal tooth. It isn't a person's. It's off a zip. |
+|  | E20 Paid: one climbing harness (intel) | J3, D11 | Millbrook Mountain Supplies: 1 harness, 40 m of rope. Then a letter: 'You did not say it has a BUTTON on it. I demand a zip.' Then a second letter: 'It is urgent. I will wear it. I will never forgive you.' |
+|  | E39 Tracker: a scooter (intel) | J5 | A small scooter waited behind the museum until 21:24. Then it went to Zip Street with something enormous on the back. It couldn't turn left. It went home entirely by turning right. |
+|  | E32 Route card: the skylight (intel) | D16 | The skylight opened at 21:18, for the first time since May. The roof camera shows eleven scouts pulling a rope and, slowly, a second moon coming up. It has four holes. |
+|  | E21 Signed statement: Colin, cafe waiter (field) | J6, D14 | I looked up from the soup and there was a pair of feet going past the top of the door. Up. Very shiny feet. Then something went zzzzip and somebody said 'oh, that's MUCH better than a button'. |
+|  | E22 Close-up: the skylight latch (field) | D14, J6 | The latch of the skylight, forced open. Fresh rope marks on the frame. Next to it sits a spider with a small suitcase. It isn't a suitcase. It's a fly. It looks like a suitcase. |
+|  | E14 Interview: Vera Plum (rattled) (field) | a side room or the visitor | The record cardigan does up with a dustbin lid, all right? Painted. I'm not proud. I was on my stool all evening. A bit of ceiling fell in my tea at quarter past nine. I thought it was sugar. |
+|  | E23 Interview: Harold Finch (cracked) (field) | a side room or the visitor | They CLAPPED. At a BUTTON. Do you know how many people came to my Zip Night? Four! One was lost! I only wanted it to be quiet in there for once. I hung from a rope. By a button. I still feel it. |
+|  | E24 Interview: Pearl Ostrander (rattled) (field) | a side room or the visitor | I slipped out of the tour at half past nine to say goodnight to it, as I do. It wasn't there. I said goodnight to the cushion instead and went back in. I should have told somebody. It was cold in there. There was a draught from above. |
+|  | E25 Lab sequence: a black thread (forensic) | a side room or the visitor | Black cotton tape from the edge of a zip, caught on a climbing strap. Under UV there's a chin on it. A proud one. It left goatee oil. |
+|  | E26 CCTV: two Harolds at 21:12 (intel) | a side room or the visitor | At 21:12 Harold is standing in the gift shop on CAM 03 and hanging above the pedestal on CAM 01. The one in the shop is a suit bag on a hook. It has eleven zips. Three people asked it for directions. |
+|  | E27 Locker: a torn poster (intel) | a side room or the visitor | From the evidence locker: a poster for 'ZIP NIGHT', with four tickets sold. On the back, very neatly: 'Museum Night: 300 guests. We'll see how they like an EMPTY one. They will be SORRY.' |
+|  | E28 Archive: the loan request book (intel) | a side room or the visitor | Loan requests, 12 Jun. V. Plum: 'for a cardigan'. A school: 'for a play'. H. Finch: 'I don't want to borrow it. I want it to be somewhere else. Preferably on your big night.' All stamped REFUSED. |
+|  | E31 Sealed statement: a tour guest (field) | a side room or the visitor | I was on the torchlight tour. Pearl was right in front of us from nine until half past. I know because I needed the toilet from ten past. She whispered the whole time without breathing in. |
+
+### Pearl Ostrander
+
+Posted it to herself or himself in a mail crate. Stop the museum board from selling it. Pearl Ostrander had dusted that button for longer than she'd been married. The board was about to sell it. She put her tour in the dark with a recording of her own whisper, left at 21:06, rolled the button into a crate marked 'SPARE CHAIRS' and posted it to herself, second class, so it would get a rest.
+
+- **WHO:** E03 (Statement: Pearl Ostrander) contradicts E04 (Museum door log). Rules out Harold Finch and Vera Plum.
+- **HOW:** E12 (Scene photo: under the skylight) supports E09 (Report: the cafe furniture). Rules out Rolled it out dressed up as a cafe table and Lowered it out through the roof skylight on ropes.
+- **WHY:** E35 (Contract: Museum Night takings) supports E11 (Signed statement: a man with a ruler). Rules out Finish the World's Largest Cardigan before judging and Ruin the rival museum's big night.
+- On the board already: E11 with 3 players, E04 too with 2
+
+| | Clue | Earned by | Says |
+|---|---|---|---|
+| **needed** | E04 Museum door log (intel) | D8, J4, J5 | 20:01 Guest band 14 OUT (front doors) / 20:44 Guest band 22 IN (cafe) / 21:01 Staff key 3 IN (planetarium, with tour) / 21:06 Staff key 3 OUT (planetarium, no tour) / 21:08 Staff key 3 IN (Hall of Buttons) / 21:12 PEDESTAL ALARM: no button / 21:16 Staff key 3 OUT (Hall of Buttons) / 21:20 Staff key 3 IN (planetarium) / 21:25 Guest band 22 OUT (cafe) / 21:31 Guest band 22 IN (cafe) |
+| **needed** | E09 Report: the cafe furniture (forensic) | D7, D17, J2 | Thirty-nine tables, all present, all sticky. Six trolleys, chained together since eight o'clock. No button polish on any wheel or any tablecloth. Whatever left this museum, it didn't leave dressed as furniture. |
+| **needed** | E12 Scene photo: under the skylight (field) | J8, J9 | The skylight above the pedestal was painted shut in May. A spider has built a home across the latch, with a guest room. No rope marks, no fresh dust on the floor below. Nothing went out that way. The wall clock was knocked off its hook and stopped at 21:18. |
+| **needed** | E35 Contract: Museum Night takings (lead) | D1, D4, D19 | Tonight's money is split down the middle: half for the Button Museum, half for the Zipper Museum. 'If anything spoils the evening, nobody gets a penny.' Mr. Finch has written next to it: 'I need this roof fixed. Be NICE to the buttons.' |
+| **needed** | E11 Signed statement: a man with a ruler (field) | J6, D14 | I'm from the World Record Office. The World's Largest Cardigan has been measured, buttoned and approved. It does up, with a dustbin lid painted beige. It was judged on Tuesday and it won. Ms. Plum cried, and then I had to be cut out of a sleeve. She doesn't need any more buttons. |
+|  | E16 Print from the pedestal rim (forensic) | D5, J1 | A whole right hand under the rim. Somebody dusted the pedestal, lifted the button, and then dusted it again. They missed this one. Hold it against the three print cards. |
+|  | E18 Lab result: straw and stamps (forensic) | J2, D7, D17 | Packing straw, warmed first so it wouldn't be cold. A bit of stamp gum. A corner of a label that says 'THIS WAY UP, PLEASE, IT GETS DIZZY'. |
+|  | E20 Board minutes, torn in half (intel) | J3, D11 | Museum board, last week. 'Item 4: sell the big button to a man with a yacht. He needs a lid.' Torn in half, taped back together, and cried on. 'Item 5: tell the night guide. (Nobody wanted to.)' |
+|  | E39 Tracker: a parcel, second class (intel) | J5 | One crate, four feet wide, 'SPARE CHAIRS'. Picked up at the museum at 21:18. Now at the sorting office, where it is blocking the sorting office. Due in three to five days. |
+|  | E32 Route card: the front doors (intel) | D16 | The front doors opened once more, at 21:18, with a staff key. The camera shows the late post van and a crate marked 'SPARE CHAIRS'. Somebody pats it. Twice. |
+|  | E21 Signed statement: Colin, cafe waiter (field) | J6, D14 | I took a tray past the front hall and somebody was whispering to a crate. 'Sleep well, dear. It's only for a few days.' They had an enormous torch under one arm. I thought, well, long shift. |
+|  | E22 Close-up: the front hall (field) | D14, J6 | The front hall floor: packing straw, an empty book of second-class stamps, and a hot-water bottle that was too big to fit in with it. |
+|  | E14 Interview: Vera Plum (rattled) (field) | a side room or the visitor | I did leave the stool. At twenty-five past. I'd run out of beige. I sat in the van for a bit and cried, and then I came back in. The guide was in the front hall before that. She was stroking a crate. |
+|  | E23 Interview: Harold Finch (rattled) (field) | a side room or the visitor | I DID go home at eight. I went home because I own a button. One. It was my grandmother's. I sit with it on Museum Night. Please don't tell the zips. |
+|  | E24 Interview: Pearl Ostrander (cracked) (field) | a side room or the visitor | They were going to sell it. To a man with a yacht. As a LID. I've said goodnight to that button every night for all these years. It doesn't like boats. I posted it somewhere safe. I put a blanket in. |
+|  | E25 Lab sequence: a navy thread (forensic) | a side room or the visitor | Navy polyester from a guide's blazer, caught in packing straw. Under UV: button polish, and one tear. It's a very old kind of polish. You can only get it if you've been here for years. |
+|  | E26 CCTV: two Pearls at 21:12 (intel) | a side room or the visitor | At 21:12 Pearl is standing in the gift shop on CAM 03 and hugging the pedestal on CAM 01. The one in the shop is the life-size cardboard guide that says 'ASK ME ABOUT TOGGLES'. The real one is crying a bit. |
+|  | E27 Locker: a tape in a glove (intel) | a side room or the visitor | From the evidence locker, inside a lost glove: a cassette, 'TOUR, WHISPERED, 40 MIN'. You press play and leave. At minute twelve it says 'any questions?' and waits, very politely. |
+|  | E28 Archive: the loan request book (intel) | a side room or the visitor | Loan requests, 12 Jun. V. Plum: 'for a cardigan'. A school: 'for a play'. P. Ostrander: 'May it come home with me at weekends? It looks tired.' She has asked every year. All stamped REFUSED. |
+|  | E31 Sealed statement: a knitting student (field) | a side room or the visitor | I was in the knitting workshop. Vera sat on that stool and shouted 'PURL' at us from quarter to nine until twenty-five past. Then she ran out of wool and ran out of the room. She came back with red eyes. |
+
+
 **Designed handoffs (information that only makes sense when two roles talk)**
 
 - Intelligence Analyst → Lead Investigator: Band 22 in the door log only means something once Lead says band 22 is Vera.
 - Field Investigator → Forensics Specialist: The round table and the wheel tracks point Forensic at the cafe trolley.
 - Lead Investigator → Intelligence Analyst: Pearl's statement names the Archive box; the refused loan lands with Intel.
 - Field Investigator → Intelligence Analyst: The wheel tracks decide which exit in the getaway route is the right one.
-- Forensics Specialist → Intelligence Analyst: The locker code is on the trolley's tag.
+- Forensics Specialist → Intelligence Analyst: The locker code is on a tag at the empty pedestal.
 
 **Evidence chains** (pinning the first item opens the task; the other department sees only the kind of task until then)
 

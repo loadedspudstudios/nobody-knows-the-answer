@@ -2,7 +2,7 @@ class_name P34Test
 extends Node
 ## Phase 34 checks: the answer on the Supervisor's window reaches only the Lead, the third paper needs the three-second
 ## hold, and the pages after the verdict come in the right order. --p34_shots takes the pictures. On every peer.
-## `--part=endings` on the autotest host plays each Easy case with another culprit than the one it was written with, and
+## `--part=endings` on the autotest host plays each Easy and Medium case with another culprit than the one it was written with, and
 ## looks through everything the clients were sent.
 
 var _saw: Array = []  # client: [fields, was I the Lead, what I could read]
@@ -83,6 +83,7 @@ func rules() -> Dictionary:
 			continue
 		var found := {}
 		for s: int in range(1, 25):
+			await get_tree().process_frame  # thousands of deals: without a pause the clients think the host is gone
 			var c := CaseVariation.apply(base, s)
 			found[c["ending"]] = true
 			for team: int in [2, 3, 4]:
@@ -109,17 +110,18 @@ func rules() -> Dictionary:
 	return out
 
 
-## Host: three cases, three culprits, played to the end with the whole proof on the board.
+## Host: every Easy and Medium case with another culprit, played to the end with the whole proof on the board.
 func endings() -> Dictionary:
 	var out := {}
 	var d := _scene().get_node("Director") as Director
 	var inv := _inv()
 	d.deal_all = false
+	d.unlock_all = true  # 007 and 009 are locked for a new agency
 	d._t.merge({"panel": 0.1, "group": 0.1, "briefing": 0.4, "swap": 0.1, "investigation": 300.0, "results": 20.0}, true)
 	d.host_claim(1, Roles.LEAD)
 	_c_play.rpc()
 	await _wait(0.5)
-	for want: Array in [["case_01", "gordon"], ["case_06", "barb"], ["case_08", "nina"]]:
+	for want: Array in [["case_01", "gordon"], ["case_06", "barb"], ["case_08", "nina"], ["case_02", "linda"], ["case_07", "pearl"], ["case_09", "bruno"]]:
 		var base: Dictionary = d._cases[want[0]]
 		d._case_seed = 1
 		while base["endings"][CaseEndings.pick(base, d._case_seed)]["id"] != want[1]:

@@ -1,6 +1,6 @@
 # Case Depth: how a case is built and solved
 
-Version 1.0 · 2026-12-24 · Design for Phases 34 to 39 in `03_Development_Phases.md`. Asked for by Josh. **Built so far:** the machinery and drawer A (Phase 34). Drawers B to F still work the old way until their phase. Where this file and `CASES_README.md` differ, `CASES_README.md` describes today's game and this file describes what replaces it, drawer by drawer.
+Version 1.0 · 2026-12-24 · Design for Phases 34 to 39 in `03_Development_Phases.md`. Asked for by Josh. **Built so far:** the machinery and drawer A (Phase 34), and drawer B (Phase 35). Drawers C to F still work the old way until their phase. Where this file and `CASES_README.md` differ, `CASES_README.md` describes today's game and this file describes what replaces it, drawer by drawer.
 
 ## 1. In short
 

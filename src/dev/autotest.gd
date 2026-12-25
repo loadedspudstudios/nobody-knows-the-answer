@@ -171,8 +171,8 @@ func _run_host() -> void:
 		_host_checks["host_sees_%d_moved" % id] = p != null and p.global_position.distance_to(Vector3(0, 0, 0)) > 0.1
 	if _part != "lobby" and _part != "endings":
 		await _run_host_loop()
-	if _part == "endings":  # P34-13: a culprit it wasn't written with, three times. A run of its own, next to the other two
-		_host_checks.merge(_p34.rules())
+	if _part == "endings":  # P34-13: a culprit it wasn't written with, once per Easy and Medium case. A run of its own, next to the other two
+		_host_checks.merge(await _p34.rules())
 		_host_checks.merge(await _p34.endings())
 		_send_loop_report.rpc()
 		await _collect_loop_reports()
@@ -436,8 +436,10 @@ func _run_host_loop() -> void:
 
 
 func _collect_loop_reports() -> void:
-	while _loop_reports.size() < _expect - 1 and not _timed_out():
+	var until := Time.get_ticks_msec() + 60000  # a clock of its own: TIMEOUT_S is long gone after a full run
+	while _loop_reports.size() < _expect - 1 and Time.get_ticks_msec() < until:
 		await _wait(0.25)
+	_host_checks["every_client_played_the_cases"] = _loop_reports.size() >= _expect - 1  # one that dropped out must not count as a pass
 	for id: int in _loop_reports:
 		var r: Dictionary = _reports.get(id, {})
 		r.merge(_loop_reports[id])
