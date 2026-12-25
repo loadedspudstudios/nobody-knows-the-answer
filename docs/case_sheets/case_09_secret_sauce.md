@@ -31,10 +31,10 @@ Auntie Mo's Mystery Sauce has been a secret for forty years. This morning at the
 **Suspect Files**
 
 - **[E01] Statement: Bruno Falk**  
-  I was asleep by nine on Friday. I've never tasted Mo's sauce. I don't need to. I have mustard. Yes, she sent me the recipe, for the allergy list. I used it as a coaster. Face down.
+  I went home at twenty to nine on Friday and I was asleep by nine. I never came back. I've never tasted Mo's sauce. I don't need to. I have mustard. Yes, she sent me her allergy list. I used it as a coaster. Face down.
   *Leads once packed: ask the Intelligence Analyst about Bruno Falk*
 - **[E02] Statement: Tilly Rooke**  
-  On Friday I was reviewing a pretzel. It took all evening. BigBun once sent me a fruit basket to be kind to them. I had it filed: Records Archive, FINANCIAL, 8 Mar, box F-19. I ate the pears.
+  On Friday I left at quarter past eight with a pretzel. I reviewed it at home. It took all night and I never went back. BigBun once sent me a fruit basket to be kind to them. I had it filed: Records Archive, FINANCIAL, 8 Mar, box F-19. I ate the pears.
   *Leads once packed: ask the Intelligence Analyst about Tilly Rooke*
 - **[E03] Statement: Jasper Quill**  
   I love Auntie Mo like an aunt. I went home at eight on Friday and I never came back. I don't have a computer. I barely have a spoon. What would I even do with my own truck? Paint it red, probably.
@@ -84,10 +84,12 @@ I marked it. In red. Then I sent it back."
 **Evidence Exam**
 
 - **[E10] Torn menu from the office bin**  
-  Reassembled strips of a printed menu. Side one: soup of the day. Side two: a sauce recipe, hidden under a picture of a leek. Stamped on the back: 'Lost aprons: CCTV evidence locker, code 391.'
+  Reassembled strips of a printed menu. Side one: soup of the day. Side two: a sauce recipe, hidden under a picture of a leek.
   *Leads once packed: look closer at the menu (D6)*
 - **[E18] Detail: a doodle by the leek** · *hidden until unlocked by D6#1*  
   In the margin beside the leek, somebody doodled a food truck with flames down the side and a tiny cook waving out of the window. The cook has spiky hair.
+- **[E43] Auntie Mo's ladle**  
+  One ladle, forty years old, pointing at BigBun. It has only ever touched one sauce. Auntie Mo came with it, because she won't let go. Stamped on the handle: 'Lost aprons: CCTV evidence locker, code 391.'
 
 **Lab Request**
 
@@ -177,8 +179,8 @@ I marked it. In red. Then I sent it back."
   22:05 Kitchen card 31 IN, alarm off  
   22:31 Kitchen card 31 OUT, alarm on
   *Leads once packed: line up two of the logs (D8)*
-- **[E05] Auntie Mo's hatch camera** · 21:20  
-  21:20 a large man in a false beard buys six portions of Mystery Sauce chips. Calls himself 'Brenda'. Dips a finger, writes in a tiny notebook, cries a bit.
+- **[E05] Auntie Mo's hatch camera** · 19:20  
+  19:20 a large man in a false beard buys six portions of Mystery Sauce chips. Calls himself 'Brenda'. Dips a finger, writes in a tiny notebook, cries a bit.
 - **[E20] MATCH: card 31 and the email** · 22:14 · *hidden until unlocked by D8#3*  
   Kitchen card 31 in at 22:05, out at 22:31.  
   'lunch menu :)' sent from the office computer at 22:14.  
@@ -238,8 +240,8 @@ I marked it. In red. Then I sent it back."
   Fine! I was Brenda! I ate six portions behind a hedge until half past ten. It's VERY good sauce. I'd never sell it to BigBun. A lad fell into my hedge, singing. He smelled of onions.
 - **[E25] Interview: Tilly Rooke (rattled)** · *hidden until unlocked by interview S2*  
   I kept my copy. I corrected it. Auntie Mo types every copy by hand, and every copy is wrong in its own way. I sent mine back with a mark out of ten. Three.
-- **[E30] Witness: Dale, rally parking** · 22:20  
-  That critic was creeping round the back of the kitchen at twenty past ten. Black outfit, enormous hat, stood dead still when my torch hit her. Guilty as anything.
+- **[E30] Witness: Dale, rally parking** · 21:20  
+  That critic was creeping round the back of the kitchen at twenty past nine. Black outfit, enormous hat, stood dead still when my torch hit her. Guilty as anything.
 - **[E31] Signed statement: Dale** · *hidden until unlocked by J7*  
   I went back to look. She's still there. She's a parasol. Folded up, black cover. In fairness she's chained to a table, so I'd say she's a guilty sort of parasol.
 - **[E32] Sealed statement: Mrs. Falk** · 21:30 · *hidden until unlocked by visitor at the front desk*  
@@ -260,7 +262,7 @@ I marked it. In red. Then I sent it back."
 **Location Map**
 
 - **[E14] Rally pitch map**  
-  BigBun is on pitch 4, Auntie Mo on pitch 5, Bun Intended on pitch 6. Pitch 9 is empty and marked in pencil: 'QUILL'S GRILL. Opens Monday. Tell nobody.'
+  BigBun is on pitch 4, Auntie Mo on pitch 5, Bun Intended on pitch 6. Pitch 9 is empty. Somebody has left a chair there. It isn't a clue. It's just a nice chair.
   *Leads once packed: check the walking times (D14)*
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
@@ -304,24 +306,24 @@ Ask the sore question the way the chart in the manual says: once in 2 rounds (ea
 **Bruno Falk** · cracks → E24 (Interview: Bruno Falk (rattled)): "I'm Brenda! All right? I'M BRENDA."  
 - Round 1: sore = "Where were you on Friday at ten?" · why: _He wipes his chin when anyone says Friday at ten. A bit of beard comes off._  
   lie: "Asleep! In bed! In a normal bed, not a hedge!" · calm: "I put a mug on it. Good coaster."  
-- Round 2: sore = "Tell me about the kitchen office." · why: _He licks his lips when the kitchen comes up._  
+- Round 2: sore = "Tell me about the rally kitchen." · why: _He licks his lips when the kitchen comes up._  
   lie: "Never been near the kitchen. Never smelled it. Lovely smell." · calm: "BigBun? They put sugar in a bun. I don't talk to them."  
 - Round 3: sore = "Is Auntie Mo a good boss?" · why: _His eyes fill up when anyone mentions Auntie Mo._  
   lie: "She's all right. Her chips are all right. They changed my life." · calm: "I'd like the spatula. I'd like it fairly."  
 
 **Tilly Rooke** · cracks → E25 (Interview: Tilly Rooke (rattled)): "I corrected it. I'm not proud. I am a little proud."  
 - Round 1: sore = "What did you do with your copy?" · why: _She clicks a red pen under the table when her copy comes up._  
-  lie: "I burned it. I don't correct things I've burned." · calm: "I was at Pretzel Palace. It's all online. Two stars."  
+  lie: "I burned it. I don't correct things I've burned." · calm: "At home. With a pretzel. Two stars."  
 - Round 2: sore = "How well do you know BigBun?" · why: _She moves a pear-shaped brooch out of sight when BigBun is mentioned._  
-  lie: "I've never accepted a gift. Fruit isn't a gift. It's a garnish." · calm: "I don't care for leeks. They're onions with ideas."  
+  lie: "I've never accepted a gift. Fruit isn't a gift. It's a garnish." · calm: "Not leeks, I hope. They're onions with ideas."  
 - Round 3: sore = "Who should win the Golden Spatula?" · why: _She almost smiles at the words 'Golden Spatula'. She's the only judge._  
   lie: "The judging is secret. It's not Mo. It's Mo. It's a secret." · calm: "I want a hot meal and a quiet table."  
 
 **Jasper Quill** · cracks → E15 (Interview: Jasper Quill (cracked)): "It had FLAMES down the side! What would YOU have done?"  
 - Round 1: sore = "Where were you on Friday at ten?" · why: _He sniffs whenever anyone says Friday at ten. It isn't the onions this time._  
   lie: "Home! In bed! Dreaming of... nothing. Not trucks." · calm: "My copy's on the kitchen wall. I know it by heart. By nose."  
-- Round 2: sore = "Why is there a leek on the menu?" · why: _He goes the colour of a leek at the word 'leek'._  
-  lie: "It's decoration! Everyone puts a leek on things! It isn't hiding anything!" · calm: "The office? That's where the aprons live."  
+- Round 2: sore = "What is in the sauce?" · why: _He goes the colour of a leek when anyone asks what is in it._  
+  lie: "Sauce! It's sauce! Who told you there's something in it?" · calm: "The kitchen? That's where the aprons live."  
 - Round 3: sore = "What do you want most in the world?" · why: _He makes a tiny steering motion with both hands at 'what do you want most'._  
   lie: "Nothing! Happy where I am! Peeling! Beep beep! I mean, peeling." · calm: "Mo's the best. She hums when she stirs."  
 
@@ -338,7 +340,7 @@ Ask the sore question the way the chart in the manual says: once in 2 rounds (ea
 - CAM 01 Rally kitchen office (room): spiky hair, burnt sleeves 22:06-22:30  
 - CAM 02 Rally path (stalls): huge, false beard, chips 21:50-22:35; parking man with a torch 22:16-22:26  
 - CAM 03 Bus stop (street): spiky hair, burnt sleeves 22:03-22:18; parking man with a torch 21:50-22:02; parking man with a torch 22:30-22:40  
-- Evidence locker: code **391**, printed on E10 (Torn menu from the office bin, Forensics Specialist) · unlocks → E28 (Locker: apron with a contract)
+- Evidence locker: code **391**, printed on E43 (Auntie Mo's ladle, Forensics Specialist) · unlocks → E28 (Locker: apron with a contract)
 
 ## Records Archive (any role cranks open an aisle, picks a shelf, then a box; wrong box locks 3 s, 1 in 3 wrong boxes is a misfiled gag)
 
@@ -368,8 +370,8 @@ BigBun promised Jasper Quill his own truck, 'Quill's Grill', for Auntie Mo's rec
 
 **Same Event, Two Views (host only; strung together they flag ?!)**
 
-- **V1: Was Bruno asleep by nine on Friday?** E01 (Statement: Bruno Falk, Lead Investigator) vs E05 (Auntie Mo's hatch camera, Intelligence Analyst): **E05 is right**, explained by E24 (Interview: Bruno Falk (rattled)). Bruno says he was asleep; the hatch camera shows 'Brenda' buying six portions at 21:20. His interview admits it.
-- **V2: Where was Tilly at 22:20?** E30 (Witness: Dale, rally parking, Field Investigator) vs E07 (Tilly Rooke's live pretzel review, Intelligence Analyst): **E07 is right**, explained by E31 (Signed statement: Dale). Dale shone his torch at a folded parasol; Tilly was posting about a pretzel from table 6.
+- **V1: Has Bruno ever tasted the sauce?** E01 (Statement: Bruno Falk, Lead Investigator) vs E05 (Auntie Mo's hatch camera, Intelligence Analyst): **E05 is right**, explained by E24 (Interview: Bruno Falk (rattled)). Bruno says he has never tasted it; the hatch camera shows 'Brenda' buying six portions. His interview admits it.
+- **V2: Where was Tilly at 21:20?** E30 (Witness: Dale, rally parking, Field Investigator) vs E04 (Rally kitchen door log, Intelligence Analyst): **E04 is right**, explained by E31 (Signed statement: Dale). Dale shone his torch at a folded parasol. Tilly's press card was out at 21:20.
 
 **Unreliable witnesses**
 
@@ -378,7 +380,7 @@ BigBun promised Jasper Quill his own truck, 'Quill's Grill', for Auntie Mo's rec
 **Doubtful mark → verification lead**
 
 - E30 (Witness: Dale, rally parking) → Field Investigator: Call Dale (Witness Statements).
-- E07 (Tilly Rooke's live pretzel review) → Intelligence Analyst: Check where the posts came from (Phone and Email Logs).
+- E04 (Rally kitchen door log) → Intelligence Analyst: Go through the gate cards again (Camera and Keycard Logs).
 - E01 (Statement: Bruno Falk) → Intelligence Analyst: Check the hatch camera for Friday (Camera and Keycard Logs).
 - E05 (Auntie Mo's hatch camera) → Lead Investigator: Ask Bruno who Brenda is (Suspect Files).
 
@@ -395,13 +397,111 @@ BigBun promised Jasper Quill his own truck, 'Quill's Grill', for Auntie Mo's rec
 - **HOW:** E13 (Scene photo: the BigBun truck, Field Investigator) —linked→ E10 (Torn menu from the office bin, Forensics Specialist)
 - **WHY:** E08 (BigBun: promises and payments, Intelligence Analyst) —supports→ E14 (Rally pitch map, Field Investigator)
 
+## The 3 ways it could have happened
+
+Everything above is how the case was first written. In a real game one of these is dealt (theme: leak). The mini games that can earn a clue are in brackets.
+
+### Jasper Quill
+
+Emailed it out hidden in a lunch menu. He or she was promised a truck of their own. BigBun promised Jasper Quill his own truck, 'Quill's Grill', for Auntie Mo's recipe. On Friday night he came back at 22:05, typed the recipe onto page two of a lunch menu, hid it behind a picture of a leek and emailed it to BigBun. Then he fell into a hedge, singing.
+
+- **WHO:** E03 (Statement: Jasper Quill) contradicts E04 (Rally gate, Friday night). Rules out Bruno Falk and Tilly Rooke.
+- **HOW:** E11 (Report: the spice deliveries) supports E13 (Scene photo: the walkie-talkies). Rules out Read it out over the rally walkie-talkie and Followed the spice deliveries and worked it out.
+- **WHY:** E36 (Notice: the Golden Spatula) supports E08 (Auntie Mo's queue book). Rules out To win this year's Golden Spatula and Revenge for being thrown out of the queue.
+- On the board already: E11 with 3 players, E04 too with 2
+
+| | Clue | Earned by | Says |
+|---|---|---|---|
+| **needed** | E04 Rally gate, Friday night (intel) | D8, J4, J5 | 20:02 Kitchen card 31 OUT / 20:15 Press card 40 OUT / 20:40 Vendor card 18 OUT / 21:00 gate locked, cards only / 22:04 spice van, as every Friday / 22:05 Kitchen card 31 IN / 22:31 Kitchen card 31 OUT / Nobody else came in until morning. Three pigeons, but they live here. |
+| **needed** | E11 Report: the spice deliveries (forensic) | D7, D17, J2 | Auntie Mo orders forty spices every week and puts thirty-one of them straight on the compost, so that nobody can work out her sauce from the deliveries. We tried anyway. We used all forty. The lab is closed on Monday while we get it off the ceiling. |
+| **needed** | E13 Scene photo: the walkie-talkies (field) | D14, J8, J9 | All six rally walkie-talkies, in their box, with dust on. Auntie Mo took the batteries out in May, for her radio. Nobody has said a word over them since. Under the box, trodden on that night: somebody's allergy list. 'Contains tomatoes, vinegar, smoked papirka and one secret.' |
+| **needed** | E36 Notice: the Golden Spatula (lead) | D1, D4, D19 | There is no Golden Spatula this year. The committee left it on a hob and it is now a Golden Puddle. All the vendors, the cooks and the press were told on Monday. They held a minute's silence. Nobody can win it, and everybody knows that. |
+| **needed** | E08 Auntie Mo's queue book (intel) | J3, D11 | Auntie Mo's queue book. People in the queue this summer: 9,412. People thrown out of the queue: none. 'I feed everybody,' she has written. 'Even the critic. Even the big one with the beard. I had to give the critic a chair. We're fine now.' |
+|  | E17 Print on the kitchen door (forensic) | D5, J1 | One clean print on the kitchen door, in onion juice. Whoever it was wiped their feet first. Hold it against the three print cards. |
+|  | E19 Lab result: a torn lunch menu (forensic) | J2, D7, D17 | Out of the bin and taped back together. Page one: soup of the day. Page two: a sauce recipe, hidden under a very big picture of a leek. Somebody has drawn a small red truck next to the leek. |
+|  | E41 Texts: a new friend called 'BB' (intel) | J5 | 22:16 'sent it. is it red' 22:16 BB: 'Sent what?' 22:17 'the lunch menu :) is it red' 22:19 BB: 'It's red.' 22:19 'HAS IT GOT A HORN' 22:24 BB: 'It has a horn.' |
+|  | E33 Allergy list: whose copy (intel) | D16 | The copy with 'papirka' in it was sent to the prep cook. Someone has practised a signature on the back, forty-one times: 'The Owner'. 'Mr. Owner.' 'J. Owner, Owner.' |
+|  | E22 Signed statement: Sandra, night baker (field) | J6 | He came out singing. 'My own truck, my own truck.' Spiky hair, sticking up in the moonlight. I waved a baguette at him and he jumped into a hedge. |
+|  | E23 Close-up: the kitchen window (field) | J8, J9, D14 | Through the kitchen window: a borrowed laptop with a big green leek on the screen, a wall clock at 22:13, and a burnt sleeve reaching for the button that says SEND. |
+|  | E15 Interview: Jasper Quill (cracked) (field) | a side room or the visitor | It WAS a lunch menu! It just had a bit extra! They said I could pick the colour of the truck. Do you know how long I've peeled onions? I cry at WEDDINGS now and people think I'm nice. |
+|  | E24 Interview: Bruno Falk (rattled) (field) | a side room or the visitor | Fine! I was Brenda! I've been Brenda since June! It's VERY good sauce. I took it home and ate it in the bath so nobody would see. Then I slept like a baby. A happy baby. With a beard. |
+|  | E25 Interview: Tilly Rooke (rattled) (field) | a side room or the visitor | I was going to write something horrible, and then she gave me a chair. Nobody has ever given me a chair. I went home and gave it four stars. I've never given four stars. I had to lie down. |
+|  | E26 Lab sequence: menu ink (forensic) | a side room or the visitor | Printer ink, about twelve hours old. Under UV there's a thumbprint in onion juice and a thread of scorched cotton. Somebody leaned in close to check the leek. |
+|  | E27 CCTV: two Jaspers at 22:14 (intel) | a side room or the visitor | At 22:14 Jasper is waiting at the bus stop on CAM 03 and typing in the kitchen on CAM 01. The one at the bus stop is his coat on a parking meter with a mop for hair. Two buses stopped for it. |
+|  | E28 Locker: apron with a contract (intel) | a side room or the visitor | From the evidence locker, with the lost aprons: an apron with a BigBun contract in the pocket. 'I promise one (1) sauce. You promise one (1) truck, $9,000, red.' Signed in paprika. |
+|  | E29 Archive: BigBun gift register (intel) | a side room or the visitor | Gift register, filed 8 Mar. Critics: one fruit basket. Rival owners: nothing, 'they bite'. Prep cooks: 'J. Quill: cap, mug, keyring, bigger keyring, brochure of trucks'. |
+|  | E32 Sealed statement: Mrs. Falk (field) | a side room or the visitor | Bruno told you he was asleep? He was in the bath from nine until eleven, with six portions of chips and the door locked. I could hear him sighing. I've never heard him so happy. Not at the wedding. |
+
+### Bruno Falk
+
+Followed the spice deliveries and worked it out. To win this year's Golden Spatula. Bruno Falk has come second for the Golden Spatula nine years running. He bought six portions a week as 'Brenda', followed every spice delivery at 22:05 on a Friday and put it all in a very long spreadsheet. On row 4,006 it tasted right. He gave it to BigBun so that Auntie Mo's sauce wouldn't be special any more, and mustard could win.
+
+- **WHO:** E01 (Statement: Bruno Falk) contradicts E04 (Rally gate, Friday night). Rules out Tilly Rooke and Jasper Quill.
+- **HOW:** E11 (Report: the kitchen computer) supports E13 (Scene photo: the walkie-talkies). Rules out Emailed it out hidden in a lunch menu and Read it out over the rally walkie-talkie.
+- **WHY:** E36 (Auntie Mo's queue book) supports E08 (BigBun: the list of trucks). Rules out He or she was promised a truck of their own and Revenge for being thrown out of the queue.
+- On the board already: E11 with 3 players, E04 too with 2
+
+| | Clue | Earned by | Says |
+|---|---|---|---|
+| **needed** | E04 Rally gate, Friday night (intel) | D8, J4, J5 | 20:02 Kitchen card 31 OUT / 20:15 Press card 40 OUT / 20:40 Vendor card 18 OUT / 21:00 gate locked, cards only / 21:40 Kitchen card 31 IN / 21:46 Kitchen card 31 OUT / 22:04 spice van, as every Friday / 22:05 Vendor card 18 IN / 22:31 Vendor card 18 OUT / Nobody else came in until morning. Three pigeons, but they live here. |
+| **needed** | E11 Report: the kitchen computer (forensic) | D7, D17, J2 | The only computer at the rally has no plug, no internet and, since June, a hen. The lab lifted the hen and looked. Last email sent: 2011. Last egg: Friday. Nobody has ever sent anything out of that kitchen. The hen is called Backup. |
+| **needed** | E13 Scene photo: the walkie-talkies (field) | D14, J8, J9 | All six rally walkie-talkies, in their box, with dust on. Auntie Mo took the batteries out in May, for her radio. Nobody has said a word over them since. Under the box, trodden on that night: somebody's allergy list. 'Contains tomatos, vinegar, smoked paprika and one secret.' |
+| **needed** | E36 Auntie Mo's queue book (lead) | D1, D4, D19 | Auntie Mo's queue book. People in the queue this summer: 9,412. People thrown out of the queue: none. 'I feed everybody,' she has written. 'Even the critic. Even the big one with the beard. I had to give the critic a chair. We're fine now.' |
+| **needed** | E08 BigBun: the list of trucks (intel) | J3, D11 | BigBun Corporation owns one truck, and it's the one on pitch 4. The chef sleeps in it. The bank said no to a second one. A note from the boss: 'Do NOT promise anybody a truck. We have not got a truck. We have hardly got this one.' So nobody was promised anything. |
+|  | E17 Print on the kitchen door (forensic) | D5, J1 | One clean print on the kitchen door, in mustard, very big. Next to it, a nose. Hold it against the three print cards. |
+|  | E19 Lab result: six empty chip boxes (forensic) | J2, D7, D17 | Six chip boxes from behind the hedge, licked clean. There is writing under every lid: '4,004: no.' '4,005: no.' '4,006: OH.' The last one has a tear on it. The tear is mostly mustard. |
+|  | E41 Shared file: 'NOT_SAUCE.xls' (intel) | J5 | A spreadsheet called 'NOT_SAUCE'. 4,006 rows. Column A: spice van, day and time. Column B: how it tasted. Column C: 'days until Spatula'. Column D is called 'feelings' and it's the longest one. |
+|  | E33 Allergy list: whose copy (intel) | D16 | The copy with 'tomatos' in it was sent to Bun Intended. On the back, in tiny writing: a list of every van that stops at Auntie Mo's, and a drawing of a spatula with rays coming out of it. |
+|  | E22 Signed statement: Sandra, night baker (field) | J6 | Five past ten, the spice van came. There was a man with arms like hams behind it, sniffing. He wrote down every sniff. When the van left he ran after it. Sniffing. I shut the window. |
+|  | E23 Close-up: a hole in the hedge (field) | J8, J9, D14 | A hole in the hedge, Bruno-sized, with a perfect view of where the spice van stops. In it: a false beard, a folding stool, a peg for the nose and a cushion that says 'SECOND PLACE'. |
+|  | E15 Interview: Jasper Quill (rattled) (field) | a side room or the visitor | I did go back. For six minutes. For a plate. I haven't got a truck, so I sit in the bath with a plate and go beep beep. Please don't tell Auntie Mo. She'd buy me a hat. |
+|  | E24 Interview: Bruno Falk (cracked) (field) | a side room or the visitor | Second! Nine times! Do you know what they give you for second? A cushion! I worked it out myself. Every van, every sniff, 4,006 rows. If everybody had her sauce, then nobody would have her sauce. Then mustard. |
+|  | E25 Interview: Tilly Rooke (rattled) (field) | a side room or the visitor | I was going to write something horrible, and then she gave me a chair. Nobody has ever given me a chair. I went home and gave it four stars. I've never given four stars. I had to lie down. |
+|  | E26 Lab sequence: a tiny notebook (forensic) | a side room or the visitor | The pages smell of forty spices, in order. Nine are ticked and one says 'THE ACCIDENT, 1984'. Under UV there's a nose print on every page. There's beard glue on the nose. |
+|  | E27 CCTV: two Brunos at 22:14 (intel) | a side room or the visitor | At 22:14 Bruno is asleep at the bus stop on CAM 03 and sniffing a sack in the kitchen on CAM 01. The one at the bus stop is a sack of buns in a cap. Somebody has given it a coin. |
+|  | E28 Locker: nine cushions (intel) | a side room or the visitor | From the evidence locker, wrapped in a mustard apron: nine cushions with 'SECOND PLACE' on them, one a year, and a tenth that somebody has sewn at home. It says 'FIRST', and it's crooked. |
+|  | E29 Archive: BigBun gift register (intel) | a side room or the visitor | Gift register, filed 8 Mar, last page new. Critics: one fruit basket. Prep cooks: one keyring. Received: 'One recipe, from a Brenda. Wants nothing for it. Asked who judges the Spatula.' |
+|  | E32 Sealed statement: the last bus driver (field) | a side room or the visitor | The critic got on my bus with a pretzel at twenty past eight and got off at ten to nine. She gave the bus two stars. I live next door. Her light was on and the typing didn't stop until midnight. |
+
+### Tilly Rooke
+
+Read it out over the rally walkie-talkie. Revenge for being thrown out of the queue. On Thursday Auntie Mo threw Tilly Rooke out of the queue for saying 'hmm'. The recipe card came off the wall and stuck to her shoe. On Friday Tilly came back at 22:05, borrowed a rally walkie-talkie and read the recipe out to BigBun, one pitch away. She reviewed it as she read. Four stars.
+
+- **WHO:** E02 (Statement: Tilly Rooke) contradicts E04 (Rally gate, Friday night). Rules out Bruno Falk and Jasper Quill.
+- **HOW:** E11 (Report: the kitchen computer) supports E13 (Scene photo: the compost heap). Rules out Emailed it out hidden in a lunch menu and Followed the spice deliveries and worked it out.
+- **WHY:** E36 (Notice: the Golden Spatula) supports E08 (BigBun: the list of trucks). Rules out He or she was promised a truck of their own and To win this year's Golden Spatula.
+- On the board already: E11 with 3 players, E04 too with 2
+
+| | Clue | Earned by | Says |
+|---|---|---|---|
+| **needed** | E04 Rally gate, Friday night (intel) | D8, J4, J5 | 20:02 Kitchen card 31 OUT / 20:15 Press card 40 OUT / 20:40 Vendor card 18 OUT / 21:00 gate locked, cards only / 22:04 spice van, as every Friday / 22:05 Press card 40 IN / 22:31 Press card 40 OUT / Nobody else came in until morning. Three pigeons, but they live here. |
+| **needed** | E11 Report: the kitchen computer (forensic) | D7, D17, J2 | The only computer at the rally has no plug, no internet and, since June, a hen. The lab lifted the hen and looked. Last email sent: 2011. Last egg: Friday. Nobody has ever sent anything out of that kitchen. The hen is called Backup. |
+| **needed** | E13 Scene photo: the compost heap (field) | D14, J8, J9 | Auntie Mo orders forty spices every week and puts thirty-one of them straight on the compost, so that nobody can work out her sauce from the deliveries. We counted them. The worms look very well. Trodden into the heap that night: somebody's allergy list. 'Contains tomatoes, vinegger, smoked paprika and one secret.' |
+| **needed** | E36 Notice: the Golden Spatula (lead) | D1, D4, D19 | There is no Golden Spatula this year. The committee left it on a hob and it is now a Golden Puddle. All the vendors, the cooks and the press were told on Monday. They held a minute's silence. Nobody can win it, and everybody knows that. |
+| **needed** | E08 BigBun: the list of trucks (intel) | J3, D11 | BigBun Corporation owns one truck, and it's the one on pitch 4. The chef sleeps in it. The bank said no to a second one. A note from the boss: 'Do NOT promise anybody a truck. We have not got a truck. We have hardly got this one.' So nobody was promised anything. |
+|  | E17 Print on the kitchen door (forensic) | D5, J1 | One clean print on the kitchen door, in red ink. Somebody has also marked the door: 'Squeaks. Two stars.' Hold it against the three print cards. |
+|  | E19 Lab result: a walkie-talkie (forensic) | J2, D7, D17 | Rally walkie-talkie number 3. New batteries, bought on Friday. There's pretzel salt in the holes you talk into, and the button was held down for four minutes. Somebody had a lot to say. |
+|  | E41 Draft review: 'A Queue' (intel) | J5 | Never posted: 'I waited forty minutes. I said "hmm". ONE "hmm". She pointed me out of the queue with a LADLE. In front of a CHILD. The child clapped. No stars. She will be sorry.' |
+|  | E33 Allergy list: whose copy (intel) | D16 | The copy with 'vinegger' in it was sent to the press. Every mistake is circled in red, except that one. On the back, in the same red: 'BigBun listens on channel 3. Speak slowly. They're not clever.' |
+|  | E22 Signed statement: Sandra, night baker (field) | J6 | Quarter past ten, somebody all in black was stood by my wall with a walkie-talkie. 'Two spoons of vinegar. Bold. A pinch of paprika. Smoky. Four stars. Over.' I've never heard a recipe get marks before. |
+|  | E23 Close-up: BigBun's hatch (field) | J8, J9, D14 | BigBun's own walkie-talkie, still on, on channel 3. Next to it the chef has written the whole recipe down on a bun, with the reviews: 'cinnamon, one pinch, BRAVE, over'. |
+|  | E15 Interview: Jasper Quill (rattled) (field) | a side room or the visitor | The recipe card came off the wall on Thursday, when that critic was pointed out. It stuck to her shoe. I saw it go. I didn't say anything because I was busy thinking about trucks. I'm so sorry. I cried. Mostly onions. |
+|  | E24 Interview: Bruno Falk (rattled) (field) | a side room or the visitor | Fine! I was Brenda! I've been Brenda since June! I was in the queue on Thursday, in the beard, when she threw the critic out. Over a 'hmm'! I went home and practised not saying it. |
+|  | E25 Interview: Tilly Rooke (cracked) (field) | a side room or the visitor | It was a GOOD hmm! I was about to be NICE! She pointed at me with a ladle and a child clapped. So I read it out. All of it. It's four stars. I couldn't lie about that. I'm a professional. |
+|  | E26 Lab sequence: a sticky card (forensic) | a side room or the visitor | A bit of old card with sauce on one side and a heel mark on the other. Under UV: red ink, and a thumb that has only ever held a fork. It says 'DO NOT LET ANYBODY STAND ON THIS'. |
+|  | E27 CCTV: two Tillys at 22:14 (intel) | a side room or the visitor | At 22:14 Tilly is waiting at the bus stop on CAM 03 and talking into her hand at the kitchen on CAM 01. The one at the bus stop is a floor lamp in a black turtleneck. It has a warmer smile. |
+|  | E28 Locker: a bent fork, in a case (intel) | a side room or the visitor | From the evidence locker: a leather fork case. The fork is bent into the shape of a ladle, and then bent again, harder. Scratched inside the lid: 'Thursday. 13:10. Never forget. Never forgive. Good chips.' |
+|  | E29 Archive: BigBun gift register (intel) | a side room or the visitor | Gift register, filed 8 Mar, last page new. Critics: one fruit basket, sent back on Friday without the pears. The card says: 'Keep it. This one I'll do for nothing. Turn your radio on. T.R.' |
+|  | E32 Sealed statement: Mrs. Falk (field) | a side room or the visitor | Bruno told you he was asleep? He was in the bath from nine until eleven, with six portions of chips and the door locked. I could hear him sighing. I've never heard him so happy. Not at the wedding. |
+
+
 **Designed handoffs (information that only makes sense when two roles talk)**
 
 - Field Investigator → Intelligence Analyst: The misspelled word in BigBun's hatch is the only way to tell which copy leaked.
 - Intelligence Analyst → Lead Investigator: Kitchen card 31 only means something once Lead says it's Jasper's.
 - Intelligence Analyst → Field Investigator: A truck for 'J.Q.' lands once Field reads pitch 9 off the map.
 - Lead Investigator → Intelligence Analyst: Tilly names the Archive box; the gift register lands with Intel.
-- Forensics Specialist → Intelligence Analyst: The locker code is stamped on the back of the torn menu.
+- Forensics Specialist → Intelligence Analyst: The locker code is stamped on Auntie Mo's ladle.
 
 **Evidence chains** (pinning the first item opens the task; the other department sees only the kind of task until then)
 

@@ -40,7 +40,7 @@ Order rationale: networking and the session state machine come first because eve
 | 9 | 23: Steam (was Phase 8) | Not started |
 | After launch | C1 to C11 content roadmap (C11: 30-piece murder weapon library) (some items pulled forward into 14 to 21; C9 art detail can run alongside any step before 22) | |
 
-**Next to build: Phase 34, Case Depth for the Easy drawer** (`docs/10_Case_Depth.md`, asked for by Josh 2026-12-24). Phases 34 to 39 come before step 7, because they change what every case asks of a team.
+**Next to build: Phase 36, Case Depth for the Tricky drawer** (`docs/10_Case_Depth.md`, asked for by Josh 2026-12-24). Phases 34 and 35, Easy and Medium, are built and wait for a playtest. Phases 34 to 39 come before step 7, because they change what every case asks of a team.
 
 ---
 
@@ -1035,11 +1035,26 @@ _P34-13:_ `--autotest --part=endings` on the host plays all three cases with ano
 
 | ID | Task | Owner | Size |
 |---|---|---|---|
-| P35-01 | Medium rules on: 6 clues, three untrue things, ruled-out steps for How | C | S |
-| P35-02 | Case 002 The Shredder Job: Doug, Linda, Theo | C | L |
-| P35-03 | Case 007 The Button Job: Vera, Harold, Pearl | C | L |
-| P35-04 | Case 009 The Sauce Must Not Leave: Jasper, Bruno, Tilly. Must fit two sheets of paper each | C | L |
+| P35-01 ✅ | Medium rules on: 6 clues, three untrue things, ruled-out steps for How | C | S |
+| P35-02 ✅ | Case 002 The Shredder Job: Doug, Linda, Theo | C | L |
+| P35-03 ✅ | Case 007 The Button Job: Vera, Harold, Pearl | C | L |
+| P35-04 ✅ | Case 009 The Sauce Must Not Leave: Jasper, Bruno, Tilly. Must fit two sheets of paper each | C | L |
 | P35-05 | Playtest and tune | J | M |
+
+**How it was built**
+
+_P35-01:_ the Medium numbers are in `data/case_tiers.json`. Who, How and Why each need two clues from two people: 6 clues with 4 players, 5 with 3 and 4 with 2.
+- Who: what the culprit told the Lead against a log that Intel earns. How: one clue from Forensics and one from Field. Why: one from the Lead and one from Intel or Field. For How and Why each clue rules out one of the two wrong answers, so one clue alone never settles it.
+- The third untrue thing is a second suspect with a small, harmless lie. The culprit's lie is about the time of the crime.
+- The proof checker now knows about Paper shortage: a case with it has to fit two sheets for every role, at every team size.
+
+_P35-02 to P35-04:_ nine endings for 002, 007 and 009. The culprit each case was written with is still the first one, and seed 0 is still the first version of the case.
+- The false witnesses now saw it too early, at a time when a log clears the person they saw, whoever did it.
+- What only fitted the old culprit left the opening: the pretzel review that cleared Tilly, the till camera that cleared Harold, Pitch 9 with Jasper's name on it. The interrogation questions and tells are neutral too.
+- 009: the three typed copies are allergy lists now, because a suspect who was sent the recipe wouldn't have to work it out.
+- `--autotest --part=endings` plays 002 with Linda, 007 with Pearl and 009 with Bruno as well.
+- The full autotest now waits for what the clients checked during the cases. It used to run past its own time limit and pass without them.
+- `tools/case_odds.py` puts Medium at 84 to 87% against a target of 70%, so it may be too easy. It is a model with guesses about people. P35-05 decides, and the clock is the first thing to change.
 
 ## Phase 36: Case Depth, Tricky
 

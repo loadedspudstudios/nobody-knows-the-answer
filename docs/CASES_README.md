@@ -74,7 +74,7 @@ Before publishing, ask:
 
 ## Give a case more culprits
 
-For the Easy drawer (P34), and for the others when their phase comes. Read `10_Case_Depth.md` sections 5, 6 and 10 first, and use 006 as the example.
+For the Easy (P34) and Medium (P35) drawers, and for the others when their phase comes. Read `10_Case_Depth.md` sections 5, 6 and 10 first. Use 006 as the example for one-clue steps and 002 for steps that need two people.
 
 1. **Clean the table (1 h).** Go through everything that is open at the start and keep only what says nothing about who did it: the statements, harmless logs, the map, the false witness. Those ids are `shared`. The locker code and the Archive note must be on one of them.
 2. **Neutral names (30 min).** Give every mini game a title in `tasks` that would fit any culprit.
@@ -100,7 +100,7 @@ For the Easy drawer (P34), and for the others when their phase comes. Read `10_C
 
 ## The same case, dealt differently
 
-Every run deals a case from a random seed (`src/case/case_variation.gd`). In the Easy drawer that includes **who did it**: 001, 006 and 008 have three endings each (P34, format in `10_Case_Depth.md`, section 10). In the other drawers the culprit, the method, the motive and the proof never change until their phase is built. These change everywhere: the false witness, the locker code, the Archive box, the CCTV decoys and camera order, the order of suspects, minigame options and lab trays, and the small details. A replay always gets another false witness and another code. Seed 0 is the case as written.
+Every run deals a case from a random seed (`src/case/case_variation.gd`). In the Easy and Medium drawers that includes **who did it**: 001, 002, 006, 007, 008 and 009 have three endings each (P34 and P35, format in `10_Case_Depth.md`, section 10). In the other drawers the culprit, the method, the motive and the proof never change until their phase is built. These change everywhere: the false witness, the locker code, the Archive box, the CCTV decoys and camera order, the order of suspects, minigame options and lab trays, and the small details. A replay always gets another false witness and another code. Seed 0 is the case as written.
 
 `vary` holds what the seed picks from:
 
@@ -116,7 +116,7 @@ The validator is Python and the game is GDScript, so the dealing exists twice. A
 - At least 3 designed **handoffs**: facts that only make sense when two roles talk.
 - At least one real **lie** (culprit) and at least one **red herring** contradiction (an innocent suspect lying about something embarrassing).
 - Exactly 3 **key links** that give the board score bonus. A case with `endings` has the steps of its `proof` instead.
-- 3 to 6 things that **aren't true**, from at least two departments (`reliability`). A case with `endings` has exactly the drawer's number: 2 in Easy.
+- 3 to 6 things that **aren't true**, from at least two departments (`reliability`). A case with `endings` has exactly the drawer's number: 2 in Easy, 3 in Medium.
 - **Nobody knows the answer** (P27-04): at 3 and 4 players, no player's own items settle Who, How and Why together. (With 2, one player has all the evidence and the Lead has the manual.)
 - 2 phone tip-offs: one helpful, one comedic or mildly helpful.
 

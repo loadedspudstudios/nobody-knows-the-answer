@@ -195,7 +195,7 @@ def deal_problems(base, e, d, team, t, tasks):
         own = {i for i, x in items.items() if x["role"] in slot and i in need}
         if team > 2 and all(len(x) == 1 for x in left(base, e, own).values()): out.append("the %s player can prove it alone" % "+".join(slot))
     for r in {x["role"] for x in items.values()}:
-        if sum(items[i]["role"] == r and i not in d["hung"] for i in need) > t["paper"]: out.append("there isn't enough paper for the proof")
+        if sum(items[i]["role"] == r and i not in d["hung"] for i in need) > (2 if d.get("condition") == "short_paper" else t["paper"]): out.append("there isn't enough paper for the proof")
     if any("ways" in x for x in items.values()) or "tasks" in d: out.append("the deal still says how it was made")
     if any(x["id"] in d["hung"] and x.get("hidden") for x in items.values()): out.append("a clue on the board is hidden")
     return out

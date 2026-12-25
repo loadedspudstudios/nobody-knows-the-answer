@@ -4,7 +4,7 @@
 
 ## Briefing (everyone sees this)
 
-Papyrus & Sons Paper Co. is $48,000 short ahead of Friday's audit. Last night someone shredded the entire payroll binder. The shredder is now 'emotionally unavailable'.
+Papyrus & Sons Paper Co. is $48,000 short ahead of Friday's audit. Last night someone shredded the accounts binder: payroll, invoices, petty cash, all of it. The shredder is now 'emotionally unavailable'.
 
 - **Victim:** Papyrus & Sons Paper Co.
 - **Location:** Papyrus & Sons, 2nd floor accounting office
@@ -31,13 +31,13 @@ Papyrus & Sons Paper Co. is $48,000 short ahead of Friday's audit. Last night so
 **Suspect Files**
 
 - **[E01] Statement: Linda Crane**  
-  I left at 17:30. Last week I found a payroll name I didn't recognize, Gus Tavish, and I told Doug. He said he'd 'look into it'. HR told me his new-hire forms went to the Records Archive: FINANCIAL, filed 3 Feb, box F-12.
+  I left at 17:30 and I did not come back. Last week I found a payroll name I didn't recognize, Gus Tavish, and I told Doug. He said he'd 'look into it'. HR told me his new-hire forms went to the Records Archive: FINANCIAL, filed 3 Feb, box F-12.
   *Leads once packed: ask the Intelligence Analyst about Linda Crane*
 - **[E02] Statement: Theo Marsh**  
-  I worked late making sales calls until 9 p.m. Very dedicated. Ask anyone. Don't ask anyone at a casino.
+  I left at a quarter to six, never came back, and made sales calls from my car until 9 p.m. Very dedicated. Ask anyone. Don't ask anyone at a casino.
   *Leads once packed: ask the Intelligence Analyst about Theo Marsh*
 - **[E03] Statement: Doug Pruitt**  
-  I left at 17:00 sharp, like always. I don't even know how the payroll software works. Home address: 14 Elm Street.
+  I left at 17:00 sharp, like always, and I never come back. I don't even know how the payroll software works. Home address: 14 Elm Street.
   *Leads once packed: ask the Intelligence Analyst about Doug Pruitt*
 - **[E36] Interview: Doug Pruitt, about next week** · *hidden until unlocked by D19#3*  
   I've booked Monday off. And every day after Monday. It's a dental thing. The dentist asked me to bring two hundred buns.
@@ -88,6 +88,8 @@ Yes, a beagle named... Rex. Definitely Rex. Not Gus."
   *Leads once packed: look closer at the strips (D6)*
 - **[E18] Detail: doodle on a shred strip** · *hidden until unlocked by D6#1*  
   On one strip, in the margin: a doodle of a hot dog truck named 'GUS'S DOGS', drawn in green gel ink.
+- **[E43] What is left of the binder**  
+  Four empty rings and two kilos of confetti. Payroll, invoices and petty cash, all mixed. The lab calls it 'the salad'. Tag on the bag: 'Lost and found is in the CCTV locker, code 582. STOP ASKING.'
 
 **Lab Request**
 
@@ -239,10 +241,10 @@ Yes, a beagle named... Rex. Definitely Rex. Not Gus."
   I kept a photocopy of the payroll page before it went missing. Gus Tavish's home address is 14 Elm Street. I didn't push it because I wasn't sure whose house that was. Now I think I am.
 - **[E25] Interview: Theo Marsh (rattled)** · *hidden until unlocked by interview S2*  
   I wasn't making sales calls, I was at the Lucky Dice. I drove back for my phone around 19:20 and the shredder was running in accounting. Doug's car was in the lot. Doug never stays late. Doug barely stays on time.
-- **[E30] Witness: Mr. Fenwick, guard next door** · 19:10  
-  Ms. Crane's car was in your lot at ten past seven, lights on, engine running. Space 1, I'd swear to it. I watch that lot every night.
+- **[E30] Witness: Mr. Fenwick, guard next door** · 18:30  
+  Ms. Crane's car was in your lot at half past six, lights on, engine running. Space 1, I'd swear to it. I watch that lot every night.
 - **[E31] Signed statement: Mr. Fenwick** · *hidden until unlocked by J7*  
-  Space 1, counting from the street end. Oh, you count from the door end? Then my space 1 is your space 3. Also I was watching the game on my phone. Overtime. Big overtime.
+  Space 1, counting from the street end. Oh, you count from the door end? Then my space 1 is the flower van. It lives there. Also I was watching the game on my phone. Overtime. Big overtime.
 - **[E32] Sealed statement: Linda Crane's neighbor** · 17:50 · *hidden until unlocked by visitor at the front desk*  
   Linda's car pulled into her driveway at ten to six and stayed there all night. I know because it was blocking my bins. I left a note on it at eight and another at nine. Both notes were still there in the morning. So was the car.
 - **[E35] Witness follow-up: Rosa, about the bins** · 20:00 · *hidden until unlocked by D18#2*  
@@ -251,7 +253,7 @@ Yes, a beagle named... Rex. Definitely Rex. Not Gus."
 **Scene Photos**
 
 - **[E14] Scene photo: accounting office**  
-  Overflowing shredder, payroll binder rings empty on the floor, a green pen under the desk. Beside the shredder, a printed memo: 'The audit is on Firday.' A sticky note on the monitor: 'Lost and found is in the CCTV locker, code 582. STOP ASKING. - D.'
+  Overflowing shredder, payroll binder rings empty on the floor, a green pen under the desk. Beside the shredder, a printed memo: 'The audit is on Firday.'
   *Leads once packed: go and look round the scene (J8)*
 - **[E23] Close-up: green pen under the desk** · *hidden until unlocked by J8*  
   The green pen under the desk has a label-maker sticker: 'D. PRUITT - DO NOT TOUCH - THIS MEANS YOU, THEO'.
@@ -306,14 +308,14 @@ Ask the sore question the way the chart in the manual says: once in 2 rounds (ea
 - Round 1: sore = "Who has a key to accounting?" · why: _She touches the key ring on her calculator holster whenever keys come up._  
   lie: "Keys? I don't hand out keys. I barely hand out staples." · calm: "I left at 17:30. My bus is at 17:42. I have never missed it."  
 - Round 2: sore = "Who is Gus Tavish?" · why: _Her lips go tight every time someone says 'Gus'._  
-  lie: "I only asked about him once. Once is not a lot. It's the minimum." · calm: "I use a black pen. Always. Green ink is for monsters."  
+  lie: "I only asked about him once. Once is not a lot. It's the minimum." · calm: "What was in it? Numbers. They were very happy there."  
 - Round 3: sore = "Passed over for anything lately?" · why: _She adjusts her glasses chain whenever promotions come up. Hard._  
-  lie: "Passed over? I'm perfectly content as Senior. Senior. Not Head. Fine." · calm: "My money is fine. It's in a spreadsheet. Colour-coded."  
+  lie: "Promotions? I never think about promotions. Not at night. Not at three in the morning." · calm: "My money is fine. It's in a spreadsheet. Colour-coded."  
 
 **Theo Marsh** · cracks → E25 (Interview: Theo Marsh (rattled)): "Okay, okay. I wasn't making sales calls. But I saw something."  
 - Round 1: sore = "Where were you at 19:12?" · why: _He rattles his lucky dice keychain whenever anyone says a time._  
   lie: "19:12? On the phone. Selling. Hard. Very hard selling." · calm: "I left late. Dedicated. Check my call log. Please don't check my call log."  
-- Round 2: sore = "Who touched the payroll binder?" · why: _He checks his hair in the window whenever the binder comes up._  
+- Round 2: sore = "Who touched the binder?" · why: _He checks his hair in the window whenever the binder comes up._  
   lie: "Never touched it. Never even seen it. Is it nice? I bet it's nice." · calm: "Gus? Never met him. Is he in sales? He's not beating my numbers."  
 - Round 3: sore = "Any money trouble?" · why: _He spins his dice whenever money comes up. Snake eyes, twice._  
   lie: "Money trouble? I'm Top Seller. It says so on my mug. I bought the mug." · calm: "Side business? I barely have a front business."  
@@ -322,7 +324,7 @@ Ask the sore question the way the chart in the manual says: once in 2 rounds (ea
 - Round 1: sore = "Where were you at 19:12?" · why: _He clicks his green pen whenever 19:12 comes up. Click click click._  
   lie: "I was home by 17:15. Watching a documentary. About shredders. No. About dogs." · calm: "I leave at 17:00 sharp. Everybody knows that. It's my brand."  
 - Round 2: sore = "Who is Gus Tavish?" · why: _His mustache twitches every time someone says 'Gus'._  
-  lie: "Gus is a real person. Good worker. Never late. Never seen. Very private." · calm: "Green is a common colour. Lots of people love green. It's nature's colour."  
+  lie: "Gus? Good boy. Worker. Good worker. Never late. Never seen. Very private." · calm: "It was a binder. It had rings. That's all anybody can say about a binder."  
 - Round 3: sore = "Got a side business?" · why: _He licks his lips whenever food or a side business comes up._  
   lie: "Side business? I have one job. And one hot dog. For lunch. A normal amount of hot dogs." · calm: "I'm the office manager. I don't need money. I have the supply closet."  
 
@@ -339,7 +341,7 @@ Ask the sore question the way the chart in the manual says: once in 2 rounds (ea
 - CAM 01 Parking lot (lot): cardigan, glasses on a chain 18:54-19:03; short sleeves, green pen, mustache 19:07-19:11; short sleeves, green pen, mustache 19:34-19:42  
 - CAM 02 Lobby (hall): cleaning crew, cart 18:55-19:06; short sleeves, green pen, mustache 19:12-19:18  
 - CAM 03 Accounting (room): short sleeves, green pen, mustache 19:12-19:30; cleaning crew, cart 19:36-19:50  
-- Evidence locker: code **582**, printed on E14 (Scene photo: accounting office, Field Investigator) · unlocks → E28 (Locker: G. Tavish bank card)
+- Evidence locker: code **582**, printed on E43 (What is left of the binder, Forensics Specialist) · unlocks → E28 (Locker: G. Tavish bank card)
 
 ## Records Archive (any role cranks open an aisle, picks a shelf, then a box; wrong box locks 3 s, 1 in 3 wrong boxes is a misfiled gag)
 
@@ -370,7 +372,7 @@ Doug Pruitt invented employee 'Gus Tavish', paid him $4,000 a month for a year i
 **Same Event, Two Views (host only; strung together they flag ?!)**
 
 - **V1: Where was Theo after 18:00?** E02 (Statement: Theo Marsh, Lead Investigator) vs E12 (Witness: Lucky Clover Casino bartender, Field Investigator): **E12 is right**, explained by E25 (Interview: Theo Marsh (rattled)). Theo says he worked late; the casino bartender says he was there from 18:00. Theo's own interview admits the casino.
-- **V2: Was Linda Crane's car in the lot at 19:10?** E30 (Witness: Mr. Fenwick, guard next door, Field Investigator) vs E04 (Building keycard log, Intelligence Analyst): **E04 is right**, explained by E31 (Signed statement: Mr. Fenwick). Fenwick counts spaces from the other end: his 'space 1' is space 3, Doug's. Linda's badge left at 17:31 and never came back.
+- **V2: Was Linda Crane's car in the lot at 18:30?** E30 (Witness: Mr. Fenwick, guard next door, Field Investigator) vs E04 (Building keycard log, Intelligence Analyst): **E04 is right**, explained by E31 (Signed statement: Mr. Fenwick). Fenwick counts spaces from the other end: his 'space 1' is the flower van. Linda's badge was out at 18:30.
 
 **Unreliable witnesses**
 
@@ -393,8 +395,106 @@ Doug Pruitt invented employee 'Gus Tavish', paid him $4,000 a month for a year i
 **Key links (score bonus)**
 
 - **WHO:** E03 (Statement: Doug Pruitt, Lead Investigator) —contradicts→ E04 (Building keycard log, Intelligence Analyst)
-- **HOW:** E09 (Reassembled shred strips, Forensics Specialist) —linked→ E01 (Statement: Linda Crane, Lead Investigator)
+- **HOW:** E09 (Reassembled shred strips, Forensics Specialist) —linked→ E14 (Scene photo: accounting office, Field Investigator)
 - **WHY:** E06 (Account #8812 outgoing payment, Intelligence Analyst) —supports→ E11 (Witness: Rosa, cleaning crew, Field Investigator)
+
+## The 3 ways it could have happened
+
+Everything above is how the case was first written. In a real game one of these is dealt (theme: inside job). The mini games that can earn a clue are in brackets.
+
+### Doug Pruitt
+
+Added a fake 'ghost' employee to payroll. Fund a secret side business. Doug Pruitt invented employee 'Gus Tavish', paid him $4,000 a month for a year into an account mailed to Doug's own house, and used it to buy a food truck. Gus is his dog. When Linda asked who Gus was, Doug came back at 19:12 and shredded the binder.
+
+- **WHO:** E03 (Statement: Doug Pruitt) contradicts E04 (Building keycard log). Rules out Linda Crane and Theo Marsh.
+- **HOW:** E09 (Report: the office safe) supports E14 (Scene photo: the vendor list). Rules out Paid fake vendor invoices to a shell company and Skimmed cash from the office safe.
+- **WHY:** E36 (HR file: this year's promotion) supports E16 (Reply from the casino). Rules out Pay off gambling debts and Revenge for being passed over for promotion.
+- On the board already: E09 with 3 players, E04 too with 2
+
+| | Clue | Earned by | Says |
+|---|---|---|---|
+| **needed** | E04 Building keycard log (intel) | D8, J4, J5 | 17:00 Badge 203 OUT / 17:31 Badge 201 OUT / 17:45 Badge 202 OUT / 18:02 Badge 202 IN / 18:09 Badge 202 OUT / 19:12 Badge 203 IN / 19:15 Shredder ON / 19:58 Shredder JAMMED / 20:05 Badge 203 OUT / No other badge was used. Every other door was locked. |
+| **needed** | E09 Report: the office safe (forensic) | D7, D17, J2 | Sealed since the last count, and the seal has not been touched. Every banknote is there, down to the last cent. Also inside: one cheese sandwich, 2019. Nobody has ever skimmed anything out of this safe, not even the sandwich. |
+| **needed** | E14 Scene photo: the vendor list (field) | D14, J8, J9 | Fourteen companies send this office bills. We knocked on all fourteen doors. Fourteen real shops, with real people and real paper. The list was pinned up with a printed memo: 'The audit is on Firday.' |
+| **needed** | E36 HR file: this year's promotion (lead) | D1, D4, D19 | One promotion this year. Linda Crane asked for it, and Linda Crane got it. She starts on Monday. Theo Marsh was asked first and said it sounded like work. Doug Pruitt said he is 'already at the top'. All three signed the cake. |
+| **needed** | E16 Reply from the casino (intel) | J3, D11 | The Lucky Clover has been through its books. 'Nobody at Papyrus & Sons owes us or anybody else a cent. Mr. Marsh did, until Tuesday. Then he won. We were all very surprised. We framed the dice.' |
+|  | E17 Print from the binder rings (forensic) | D5, J1 | A clean thumb on the empty binder rings, inked green. Hold it against the three print cards. |
+|  | E19 Lab result: a payroll signature (forensic) | J2, D7, D17 | The strip says 'EMPLOYEE: G. TAVISH. APPROVED.' in green gel ink, brand 'Executive Envy'. The supply closet has one customer for that pen. The employee and the boss who approved him have the same handwriting. |
+|  | E41 Forum post: 'GusDad14' (intel) | J5 | GusDad14 on GrillTalk: 'If you pay somebody who is really a dog, is that a crime? The dog is real. Asking for me. Also, how many buns for an opening day?' |
+|  | E33 Audit memo: who printed it (intel) | D16 | The copy with 'Firday' in it was opened at 19:13 and printed at 19:14. Unsent reply in drafts: 'Gus Tavish can't make the audit. Gus is on holiday. Gus is allergic to audits.' |
+|  | E22 Signed statement: Rosa, cleaning crew (field) | J6 | Half past seven, a man with a big mustache was feeding the shredder like it owed him money. He told me to skip accounting tonight. He never tells me to skip anything. |
+|  | E23 Close-up: under the desk (field) | J8, J9, D14 | A green pen, with a label-maker sticker: 'DO NOT TOUCH. THIS MEANS YOU, THEO.' Next to it: one dog biscuit, in a payslip envelope. |
+|  | E15 Interview: Doug Pruitt (cracked) (field) | a side room or the visitor | Fine. I came back. To shred. Recreationally. It's relaxing. Who is Gus? Gus is my dog. I mean Gus is an employee. A very good employee. Who is a dog. |
+|  | E24 Interview: Linda Crane (rattled) (field) | a side room or the visitor | I looked for Gus for a week. No desk. No lunch in the fridge. No complaints about the coffee. Everybody complains about the coffee. So he isn't anybody. |
+|  | E25 Interview: Theo Marsh (rattled) (field) | a side room or the visitor | Okay. No sales calls. I went back for my phone at six, and then I was at the Lucky Clover until it closed. I won. I WON. Nobody has asked me about it. Please ask me about it. |
+|  | E26 Lab sequence: the 'Tavish' form (forensic) | a side room or the visitor | Under UV the signature on Gus Tavish's hiring form is a paw print. Somebody held the paw. There's mustard on the somebody. |
+|  | E27 CCTV: two Dougs at 19:15 (intel) | a side room or the visitor | At 19:15 Doug is signing out at the lobby desk on CAM 02 and feeding a binder into the shredder on CAM 03. The lobby clip is a loop: the clock in it says 17:15 and the same moth hits the lamp twice. |
+|  | E28 Locker: G. Tavish bank card (intel) | a side room or the visitor | From the evidence locker: a debit card for account #8812, in the name G. TAVISH. The PIN is on the back in green ink. There are tooth marks on one corner. Small, happy ones. |
+|  | E29 Archive: payroll setup, G. Tavish (intel) | a side room or the visitor | Hiring form for Gus Tavish, filed 3 Feb. Address: 14 Elm Street. Skills: 'sit, stay'. Reason for joining: 'food truck'. Emergency contact: Doug Pruitt. Relationship: 'best friend'. |
+|  | E32 Sealed statement: Linda Crane's neighbor (field) | a side room or the visitor | Linda's car pulled into her driveway at ten to six and stayed there all night. I know because it was blocking my bins. I left a note on it at eight and another at nine. Both notes were still there in the morning. So was the car. |
+
+### Linda Crane
+
+Paid fake vendor invoices to a shell company. Revenge for being passed over for promotion. Linda Crane had been Senior accountant for eleven years and was passed over for Head again. She set up a shell company called Eleven Years Ltd. and paid its invoices for 'staples, emotional'. She never spent a cent of it. When the audit was announced she came back at 19:12 and shredded the binder. Gus Tavish is a real temp. She only asked about him so that everybody would look at Gus.
+
+- **WHO:** E01 (Statement: Linda Crane) contradicts E04 (Building keycard log). Rules out Theo Marsh and Doug Pruitt.
+- **HOW:** E09 (Report: the office safe) supports E14 (Scene photo: Gus Tavish). Rules out Added a fake 'ghost' employee to payroll and Skimmed cash from the office safe.
+- **WHY:** E36 (HR check: side businesses) supports E16 (Reply from the casino). Rules out Pay off gambling debts and Fund a secret side business.
+- On the board already: E09 with 3 players, E04 too with 2
+
+| | Clue | Earned by | Says |
+|---|---|---|---|
+| **needed** | E04 Building keycard log (intel) | D8, J4, J5 | 17:00 Badge 203 OUT / 17:31 Badge 201 OUT / 17:45 Badge 202 OUT / 18:02 Badge 203 IN / 18:09 Badge 203 OUT / 19:12 Badge 201 IN / 19:15 Shredder ON / 19:58 Shredder JAMMED / 20:05 Badge 201 OUT / No other badge was used. Every other door was locked. |
+| **needed** | E09 Report: the office safe (forensic) | D7, D17, J2 | Sealed since the last count, and the seal has not been touched. Every banknote is there, down to the last cent. Also inside: one cheese sandwich, 2019. Nobody has ever skimmed anything out of this safe, not even the sandwich. |
+| **needed** | E14 Scene photo: Gus Tavish (field) | D14, J8, J9 | Behind the photocopier sits Gus Tavish. He is a real temp. He has worked here every day since February and earned every cent. Nobody noticed him. He would like a chair. He is sitting on a stack of printed memos: 'Bring all your reciepts.' |
+| **needed** | E36 HR check: side businesses (lead) | D1, D4, D19 | Second jobs and side businesses, checked this week by a man in a van. Linda Crane: soup, crossword, bed. Theo Marsh: none, he can hardly manage this one. Doug Pruitt: once asked what a food truck costs, and had to sit down. Nobody here is starting anything. |
+| **needed** | E16 Reply from the casino (intel) | J3, D11 | The Lucky Clover has been through its books. 'Nobody at Papyrus & Sons owes us or anybody else a cent. Mr. Marsh did, until Tuesday. Then he won. We were all very surprised. We framed the dice.' |
+|  | E17 Print from the binder rings (forensic) | D5, J1 | A clean thumb on the empty binder rings. Whoever it was wiped the rings first, and then put them away in order of size. Hold it against the three print cards. |
+|  | E19 Lab result: one odd invoice (forensic) | J2, D7, D17 | 'Invoice no. 12. For: staples, emotional. $4,000. Pay to: Eleven Years Ltd.' It was typed on this office's own typewriter, and every column adds up perfectly. The lab says it's the best fake they have ever seen. |
+|  | E41 Review: the office, one star (intel) | J5 | Posted on WorkPlaces: 'One star. Eleven years. They gave Head of Accounting to the boss's nephew. He is nineteen. He counts on his fingers. He runs out of fingers.' It has footnotes. |
+|  | E33 Audit memo: who printed it (intel) | D16 | The copy with 'reciepts' in it was opened at 19:13 and printed at 19:14. Unsent reply in drafts: 'You have spelled receipts wrong. This is what happens when you hire nephews.' |
+|  | E22 Signed statement: Rosa, cleaning crew (field) | J6 | Half past seven, somebody was feeding the shredder one page at a time, very straight. I heard beads. No, a chain. And after every page they said 'thank you' to the machine. That's manners. |
+|  | E23 Close-up: under the desk (field) | J8, J9, D14 | Taped under the desk where nobody would look: a brass nameplate, 'HEAD OF ACCOUNTING'. It is polished every day. The name on it has been left blank, except for a small sigh. |
+|  | E15 Interview: Doug Pruitt (rattled) (field) | a side room or the visitor | Fine! I went back at six for half a sandwich. And my dog is called Gus too. I didn't want to say. When Linda asked who Gus was, I thought she meant the dog. I was very worried about the dog. |
+|  | E24 Interview: Linda Crane (cracked) (field) | a side room or the visitor | Eleven years. He's NINETEEN. I never spent a cent of it. I only wanted them to notice that something was missing. Nobody noticed! I had to ask about Gus just to get anybody to look at the books. |
+|  | E25 Interview: Theo Marsh (rattled) (field) | a side room or the visitor | Okay. No sales calls. I was at the Lucky Clover until it closed. I won. I WON. Then I bought everybody a drink and now I have nothing. Best night of my life. |
+|  | E26 Lab sequence: a typewriter ribbon (forensic) | a side room or the visitor | You can still read the ribbon: twelve invoices in a row, for staples, clips and 'one (1) apology'. Under UV: hand cream, and one tear. It has been blotted. |
+|  | E27 CCTV: two Lindas at 19:15 (intel) | a side room or the visitor | At 19:15 Linda is saying good night to the lobby plant on CAM 02 and feeding a binder into the shredder on CAM 03. The lobby clip is a loop: the clock in it says 17:30 and the same moth hits the lamp twice. |
+|  | E28 Locker: a company stamp (intel) | a side room or the visitor | From the evidence locker: a rubber stamp, 'ELEVEN YEARS LTD.', in a calculator holster. The company has no office, no staff and no customers. It has very good handwriting. |
+|  | E29 Archive: hiring form, G. Tavish (intel) | a side room or the visitor | Hiring form for Gus Tavish, filed 3 Feb. He is a temp, and he is real. The form was checked and signed by L. Crane, so she knew that. Behind it: eleven letters asking about promotion, one a year. |
+|  | E32 Sealed statement: Lucky Clover bartender (field) | a side room or the visitor | Theo Marsh came in at quarter past six and he was here until we shut. I know because he won. He has never won. He rang the bell himself. He's still got the bell. |
+
+### Theo Marsh
+
+Skimmed cash from the office safe. Pay off gambling debts. Theo Marsh owed the Lucky Clover Casino $48,000, and its gift shop another $60. He had been taking cash out of the office safe in his lunch box for a year. When the audit was announced he came back at 19:12 and shredded the binder with the safe counts in it. Gus Tavish is a real temp who sits behind the photocopier.
+
+- **WHO:** E02 (Statement: Theo Marsh) contradicts E04 (Building keycard log). Rules out Linda Crane and Doug Pruitt.
+- **HOW:** E09 (Report: all 214 invoices) supports E14 (Scene photo: Gus Tavish). Rules out Added a fake 'ghost' employee to payroll and Paid fake vendor invoices to a shell company.
+- **WHY:** E36 (HR file: this year's promotion) supports E16 (HR check: side businesses). Rules out Fund a secret side business and Revenge for being passed over for promotion.
+- On the board already: E09 with 3 players, E04 too with 2
+
+| | Clue | Earned by | Says |
+|---|---|---|---|
+| **needed** | E04 Building keycard log (intel) | D8, J4, J5 | 17:00 Badge 203 OUT / 17:31 Badge 201 OUT / 17:45 Badge 202 OUT / 18:02 Badge 201 IN / 18:09 Badge 201 OUT / 19:12 Badge 202 IN / 19:15 Shredder ON / 19:58 Shredder JAMMED / 20:05 Badge 202 OUT / No other badge was used. Every other door was locked. |
+| **needed** | E09 Report: all 214 invoices (forensic) | D7, D17, J2 | The lab rebuilt all 214 invoices out of the salad and rang every company on them. All real. All paid for something real, mostly paper. One of them would like to complain about the paper. |
+| **needed** | E14 Scene photo: Gus Tavish (field) | D14, J8, J9 | Behind the photocopier sits Gus Tavish. He is a real temp. He has worked here every day since February and earned every cent. Nobody noticed him. He would like a chair. He is sitting on a stack of printed memos: 'The binder stays on the shlef.' |
+| **needed** | E36 HR file: this year's promotion (lead) | D1, D4, D19 | One promotion this year. Linda Crane asked for it, and Linda Crane got it. She starts on Monday. Theo Marsh was asked first and said it sounded like work. Doug Pruitt said he is 'already at the top'. All three signed the cake. |
+| **needed** | E16 HR check: side businesses (intel) | J3, D11 | Second jobs and side businesses, checked this week by a man in a van. Linda Crane: soup, crossword, bed. Theo Marsh: none, he can hardly manage this one. Doug Pruitt: once asked what a food truck costs, and had to sit down. Nobody here is starting anything. |
+|  | E17 Print from the binder rings (forensic) | D5, J1 | A clean thumb on the empty binder rings, in hair gel. Extra strong hold. The rings can't be opened any more. Hold it against the three print cards. |
+|  | E19 Lab result: a lunch box (forensic) | J2, D7, D17 | A lunch box from the office fridge. No crumbs, no grease, no lunch. It's lined with the green dust you only get from banknotes. A label on the lid says 'SALAD. DO NOT CHECK.' |
+|  | E41 Posts: 'TopSeller_202' (intel) | J5 | TopSeller_202 on Dice Friends: 'One more spin and I can put it all back.' Posted forty-one times, once a week. The last one says: 'One more spin and I can put MOST of it back.' |
+|  | E33 Audit memo: who printed it (intel) | D16 | The copy with 'shlef' in it was opened at 19:13 and printed at 19:14. It's the only email he has ever opened. Unsent reply in drafts: 'What if the audit was next year. Or double or nothing.' |
+|  | E22 Signed statement: Rosa, cleaning crew (field) | J6 | Half past seven, somebody in a very shiny suit was at the shredder. Before every page he blew on it and said 'come on, big money'. I've cleaned up after lucky men before. They're never lucky. |
+|  | E23 Close-up: under the desk (field) | J8, J9, D14 | Nineteen pairs of fluffy dice under the desk, all with the price tag on. The bill from the casino gift shop says 'PAY US. WE MEAN IT. THE BEAR TOO.' The bear is behind the plant. |
+|  | E15 Interview: Doug Pruitt (rattled) (field) | a side room or the visitor | Fine! My dog is called Gus. When Linda asked who Gus was, I thought she meant the dog. I said I'd 'look into it'. I looked into the dog. He's fine. I also order a lot of green pens. That's all my secrets. |
+|  | E24 Interview: Linda Crane (rattled) (field) | a side room or the visitor | I went back at six to count the staplers. I couldn't sleep otherwise. There are forty. While I was counting I saw that the safe was a bit open. I shut it. I should have counted that too. |
+|  | E25 Interview: Theo Marsh (cracked) (field) | a side room or the visitor | I was going to put it BACK. All of it. I had a system. The system was red. It has been black since March. You wouldn't have forty dollars, would you? Twenty? I have a very good feeling about twenty. |
+|  | E26 Lab sequence: dust from the safe (forensic) | a side room or the visitor | Hair gel on the dial of the safe, 'Wet Look, Extreme'. Under UV, a cheek: somebody listened to it click. There's casino glitter in the ear part. |
+|  | E27 CCTV: two Theos at 19:15 (intel) | a side room or the visitor | At 19:15 Theo is combing his hair in the lobby mirror on CAM 02 and feeding a binder into the shredder on CAM 03. The lobby clip is a loop: the clock in it says 17:45. Nobody noticed, because he does that every day anyway. |
+|  | E28 Locker: a casino bucket (intel) | a side room or the visitor | From the evidence locker: a plastic casino bucket. Somebody has crossed out 'LUCKY CLOVER' and written 'PETTY CASH'. Then they crossed that out and wrote 'LUCKY CLOVER' again. |
+|  | E29 Archive: safe counts, February (intel) | a side room or the visitor | In the box with Gus Tavish's hiring form (he's a real temp, he'd like a chair): the monthly counts of the office safe. Every month it is $4,000 short. Next to each one, in pencil: 'Probably fine. T.M.' |
+|  | E32 Sealed statement: Linda Crane's neighbor (field) | a side room or the visitor | Linda's car pulled into her driveway at half past six and stayed there all night. I know because it was blocking my bins. I left a note on it at eight and another at nine. Both notes were still there in the morning. So was the car. |
+
 
 **Designed handoffs (information that only makes sense when two roles talk)**
 
@@ -402,7 +502,7 @@ Doug Pruitt invented employee 'Gus Tavish', paid him $4,000 a month for a year i
 - Intelligence Analyst → Lead Investigator: Badge 203 means nothing until Lead says it's Doug's.
 - Intelligence Analyst → Field Investigator: The Tavish account's address only matters once Field reads 14 Elm St = Pruitt residence.
 - Forensics Specialist → Field Investigator: Green ink on the approval plus the green pen in the scene photo.
-- Field Investigator → Intelligence Analyst: The CCTV evidence locker code is on Field's 'Scene photo: accounting office'; Intel can't open the locker without it.
+- Field Investigator → Intelligence Analyst: The CCTV evidence locker code is on Forensic's 'What is left of the binder'; Intel can't open the locker without it.
 
 **Evidence chains** (pinning the first item opens the task; the other department sees only the kind of task until then)
 
