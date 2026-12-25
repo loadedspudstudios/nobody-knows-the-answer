@@ -66,7 +66,7 @@ func host_run() -> Dictionary:
 		return not (e["id"] in false_ids or e["id"] in rel["half"] or e.get("inconclusive", false) or e.get("timestamp", "") != "")).map(func(e: Dictionary) -> String: return e["id"])
 	out["p27_six_sections_cover_the_board"] = InvestigationBoard.SECTIONS.size() == 6 and is_equal_approx((InvestigationBoard.SECTIONS.values() as Array).reduce(func(a: float, r: Rect2) -> float: return a + r.get_area(), 0.0), InvestigationBoard.W * InvestigationBoard.H) \
 		and InvestigationBoard.SLOTS.all(func(s: String) -> bool: return InvestigationBoard.section_at(InvestigationBoard.slot_rect(s).get_center()) == "THEORIES") \
-		and InvestigationBoard.section_at(InvestigationBoard.DOUBT.get_center()) == "THEORIES"
+		and InvestigationBoard.section_at(InvestigationBoard.doubt_rect().get_center()) == "THEORIES"
 	# start from a bare board, so nothing left over from the other checks is in the way
 	var was := [board.items.duplicate(true), board.strings.duplicate(true), board.notes.duplicate(true)]
 	board.items = {}
@@ -79,9 +79,9 @@ func host_run() -> Dictionary:
 		mine.append(iid)
 		return iid
 	for name: String in InvestigationBoard.SECTIONS:
-		put.call(honest[mine.size()], (InvestigationBoard.SECTIONS[name] as Rect2).get_center() if name != "THEORIES" else InvestigationBoard.slot_rect("how").get_center())
+		put.call(honest[mine.size()], (InvestigationBoard.SECTIONS[name] as Rect2).get_center() if name != "THEORIES" else InvestigationBoard.slot_rect(inv._by_id[honest[mine.size()]]["slot"]).get_center())
 	out["p27_each_section_takes_things"] = InvestigationBoard.SECTIONS.keys().all(func(n: String) -> bool: return mine.any(func(i: String) -> bool: return InvestigationBoard.section_at(board.items[i]["p"]) == n))
-	var spot := InvestigationBoard.DOUBT.get_center()
+	var spot := InvestigationBoard.doubt_rect().get_center()
 	var a: String = put.call(false_ids[0], spot)
 	var b: String = put.call(false_ids[1], spot)
 	out["p27_two_right_calls_score_ten"] = int(inv.score(false, 0, 1)["calls"]) == 10
@@ -185,8 +185,8 @@ func shots(prefix: String, snap: Callable) -> void:
 	await _wait(1.0)
 	await snap.call(prefix + "_empty.png")
 	var untrue: Array = case["reliability"]["untrue"]
-	pin.call(untrue[0]["item"], InvestigationBoard.DOUBT.get_center(), 0)
-	pin.call(untrue[1]["item"], InvestigationBoard.DOUBT.get_center(), 1)
+	pin.call(untrue[0]["item"], InvestigationBoard.doubt_rect().get_center(), 0)
+	pin.call(untrue[1]["item"], InvestigationBoard.doubt_rect().get_center(), 1)
 	var at := [Vector2(-2.3, 0.4), Vector2(-1.3, 0.35), Vector2(-0.4, 0.42), Vector2(0.4, 0.36), Vector2(1.0, 0.4), Vector2(-1.8, 0.2)]
 	for i: int in 2:
 		var k: Dictionary = case["key_links"][i]
@@ -203,7 +203,7 @@ func shots(prefix: String, snap: Callable) -> void:
 	close_up.call(Vector2(-1.1, -0.55), 1.9)
 	await _wait(0.6)
 	bui.set_process(false)  # no mouse here: put the tag up by hand
-	bui.set("_hover_point", InvestigationBoard.DOUBT.position + Vector2(0.3, 0.3))
+	bui.set("_hover_point", InvestigationBoard.doubt_rect().position + Vector2(0.3, 0.3))
 	bui.call("_status_hover")
 	var tag := bui.get("_status_tag") as Control
 	tag.visible = true
@@ -221,10 +221,10 @@ func shots(prefix: String, snap: Callable) -> void:
 	await snap.call(prefix + "_room.png")
 	d._finish_case(true, "The Lead nailed Who, How and Why.", {"who": true, "how": true, "why": true}, CaseLibrary.solution_text(case))
 	await _wait(2.0)
+	await snap.call(prefix + "_team.png")
+	ui.call("turn_page")
+	await _wait(1.2)
 	await snap.call(prefix + "_front.png")
 	ui.call("turn_page")
 	await _wait(1.2)
 	await snap.call(prefix + "_recap.png")
-	ui.call("turn_page")
-	await _wait(1.2)
-	await snap.call(prefix + "_team.png")

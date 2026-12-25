@@ -48,27 +48,20 @@ Big Bertha, a 1,100 lb Atlantic Giant pumpkin and favorite to win the Millbrook 
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D1] Quick word: Marty Bloom** (interview, Suspect Files)  
-  _Marty is wearing his apron. He says it's a coincidence._  
-  - How do you explain the 23:10 pass scan?: "Passes scan themselves sometimes. Ghosts."  
-  - What's in a Champion Pumpkin Pie? (locks 20s): "Pumpkin. Champion... spirit. It's a figure of speech."  
-  - Can I get a discount?: "Ten percent off for law enforcement. Twenty if you stop asking questions."  
-- **[D2] Quick word: Gordon Pike** (interview, Suspect Files)  
-  _Gordon squints. He might be angry. He might just look like that._  
-  - Why did you call the hotline at 22:30?: "To complain about the 2025 judging. For fourteen minutes. From my kitchen. My wife timed it. She was not pleased."  
-  - Did you want Bertha gone? (locks 20s): "Every year I lose to Bertha. But I want to BEAT her, not steal her. Where's the glory in that?"  
-  - How big is your mustache?: "Award-winning. Unlike my pumpkins."  
-- **[D3] Quick word: Wendy Hale** (interview, Suspect Files)  
-  _Wendy is very, very awake right now. Suspiciously awake._  
-  - Were you asleep on duty?: "...From about 22:50 to 00:40. I had a long day. Please don't tell the Fair Board. I didn't take anything. Except a nap."  
-  - Who has gate passes? (locks 20s): "Staff, exhibitors and vendors. Vendors use the food court gate."  
-  - Rate your patrol out of 10.: "Eleven."  
+- **[D1] Build the timeline** (timeline, Suspect Files)  
+  _Put the night in order. The gap says what to ask._  
+  - How do you explain the 23:10 pass scan?: "MARTY BLOOM: How do you explain the 23:10 pass scan?
+Passes scan themselves sometimes. Ghosts."  
+  - Why did you call the hotline at 22:30?: "GORDON PIKE: Why did you call the hotline at 22:30?
+To complain about the 2025 judging. For fourteen minutes. From my kitchen. My wife timed it. She was not pleased."  
+  - Were you asleep on duty?: "WENDY HALE: Were you asleep on duty?
+...From about 22:50 to 00:40. I had a long day. Please don't tell the Fair Board. I didn't take anything. Except a nap."  
 - **[D4] Warrant request (the judge signs one)** (warrant, Suspect Files)  
   _The judge will sign exactly one warrant today. The records go to Intel._  
   - Pike family phone bills: "Granted, but Intel already has the hotline log. The judge sighs."  
   - Millbrook Equipment Rental ✔ → E15 after 30s: "Warrant granted. The rental records reach Intel in about 30 seconds."  
   - The Fair Board's snack budget: "Denied. 'They've been through enough.'"  
-- **[D19] Quick word: Marty Bloom, about his pass** (interview, Suspect Files) · opens when Intelligence Analyst pins E04  
+- **[D19] Catch the lie: Marty Bloom, about his pass** (lie, Suspect Files) · opens when Intelligence Analyst pins E04  
   _Marty keeps patting his apron pocket._  
   - Do you ever lend out your pass? (locks 20s): "Lend it? Never. Nobody touches the apron..."  
   - Could the scanner be wrong? (locks 20s): "Scanners hate me. They beep. Judgementally."  
@@ -92,10 +85,12 @@ Big Bertha, a 1,100 lb Atlantic Giant pumpkin and favorite to win the Millbrook 
 **Evidence Exam**
 
 - **[E09] Dolly found behind the food court**  
-  Hand dolly with orange pulp and seeds on the base plate. Stenciled on the handle: 'PIE TENT - DO NOT BORROW'. Property tag on the handle: 'Original paperwork in the CCTV room evidence locker. Code 317.'
+  Hand dolly with orange pulp and seeds on the base plate. Stenciled on the handle: 'PIE TENT - DO NOT BORROW'.
   *Leads once packed: dust the handle for prints (D5); look closer at the dolly (D6)*
 - **[E17] Detail: tarp threads on the dolly** · *hidden until unlocked by D6#3*  
   Blue tarp threads caught in the dolly's axle. Same blue as the tarp the janitor saw.
+- **[E42] The empty podium**  
+  One podium, one velvet cushion, no pumpkin. The scale under it still says 1,100 lbs, out of habit. Tag on the cushion: 'Original paperwork in the CCTV room evidence locker. Code 317.'
 
 **Lab Request**
 
@@ -115,7 +110,7 @@ Big Bertha, a 1,100 lb Atlantic Giant pumpkin and favorite to win the Millbrook 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
 - **[D5] Lift the print: dolly handle** (lift, Print Compare)  
-  _Dust the handle, then pick the best of three lifts._  
+  _Brush it clean. Tell the Lead what you see._  
   - Lift 1: a full palm, clean ridges ✔ → E16: "Clean lift! It's in Print Compare now."  
   - Lift 2: smeared with pulp → inconclusive, E36: "Mostly pumpkin. The card smells like autumn."  
   - Lift 3: a glove pattern: "Garden glove. Nobody's prints, just very tidy."  
@@ -141,11 +136,12 @@ Big Bertha, a 1,100 lb Atlantic Giant pumpkin and favorite to win the Millbrook 
   - Carve it (locks 20s): "That's a face now. The lab is proud of it."  
 
 - **[J1] Guard booth mug: "World's Okayest Guard"** (exam, exam table in the Forensics Lab) → E37 (Print on the guard's mug)  
-  - Turn the mug. Shine the lamp. Click the print. Smear A ("Warm milk and nutmeg.") / Smear B ("Flour. A whole pinch of it.") / **Fingerprint** ✔ ("Ridges! That's a fingerprint.")  
+  - Turn the mug. Shine the lamp. Click the print. Smear A ("Warm milk and nutmeg.") / Smear B ("Mustard. It's a fair.") / **Fingerprint** ✔ ("Ridges! That's a fingerprint.")  
   - Photograph it dead centre (a sloppy shot is INCONCLUSIVE; take another)  
   - Whose print is it? Gordon Pike ("Look at the middle. It turns the wrong way.") / Wendy Hale ("The ridges don't meet.") / **Marty Bloom** ✔ ("Ridge for ridge. It's a match.")  
 
 - **[J2] Footprint by the podium** (compare, Lab Request) → E38 (Lab: footprint by the podium)  
+  - Somebody shredded the note that came with it. Put it back together (mini game)  
   - Which shoe left this in the mud? Gordon's work boots ("Those are bars. This is all dots.") / Wendy's patrol boots ("Diamonds. Close, but no pumpkin.") / **Marty's baking clogs** ✔ ("Every dot lines up. There's flour in the holes.")  
 
 
@@ -194,8 +190,8 @@ Big Bertha, a 1,100 lb Atlantic Giant pumpkin and favorite to win the Millbrook 
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D8] Cross-reference two logs** (crossref, Surveillance)  
-  _Pick a pair of entries. If they line up, the station prints a MATCH card for the board._  
+- **[D8] Find the fake: lost property** (crossref, Surveillance)  
+  _One thing on the tray isn't real._  
   - Badge 112 IN 22:04 + booth camera 22:50 (locks 15s): "They line up: Wendy went to the booth and fell asleep. Napping isn't stealing."  
   - Pass V-07 IN 23:10 + pass V-07 OUT 23:55 ✔ → E19: "MATCH! Printing a timeline card."  
   - Pike hotline call 22:30 + gate lock 22:00: "No match. Gordon was on his kitchen phone."  
@@ -264,7 +260,7 @@ Big Bertha, a 1,100 lb Atlantic Giant pumpkin and favorite to win the Millbrook 
 **Location Map**
 
 - **[E13] Fairgrounds map**  
-  Produce Pavilion in the center. Food court and stalls (incl. stall 7: Pie-Oneer Pies) to the east. Livestock gate to the far west. Security booth at the main gate. Scrawled in the margin: 'Vendor complaints go to the Records Archive. PERSONNEL, filed 14 Oct, box PR-27.'
+  Produce Pavilion in the center. Food court and stalls (incl. stall 7: Pie-Oneer Pies) to the east. Livestock gate to the far west. Security booth at the main gate. Scrawled in the margin: 'Complaints go to the Records Archive. PERSONNEL, filed 14 Oct, box PR-27.'
   *Leads once packed: check the walking times (D14)*
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
@@ -279,54 +275,55 @@ Big Bertha, a 1,100 lb Atlantic Giant pumpkin and favorite to win the Millbrook 
   - Where is that dolly kept? ✔ → E34: "That one? Oh, that one's got a chain..."  
   - How do you get pumpkin out of a mop? (locks 20s): "You don't. You bury the mop."  
   - Do you own a dolly? (locks 20s): "I own a mop. It's a commitment."  
+- **[D21] Follow the details: who saw it?** (faces, Witness Statements)  
+  _Somebody saw it happen. Find their face._  
+  - The face that fits ✔ → next hop: "It's Lou! You can ring them now."  
 
 - **[J6] Interview: Lou, night janitor** (witness, Witness Statements) → E21 (Signed statement: Lou, night janitor)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: What do you mop with? ("A mop.") / **Where were you standing?** ✔ ("By the taps. Good view of the food stalls.") / Do you like pumpkins? ("Not on my floor.")  
   - Ask: Is it always this quiet? ("Until eleven. Then the raccoons clock in.") / Who won last year? ("The floor. The floor always wins.") / **Did you hear anything?** ✔ ("A squeak. Left wheel, every time round.")  
   - Ask: **What was the man wearing?** ✔ ("Now you mention it...") / Do you get paid enough? ("No. Thank you for asking. Nobody asks.") / Is mopping at midnight relaxing? ("It's the only time nobody walks on my floor. Bliss.")  
 
 - **[J7] Interview: Darla, funnel cake vendor** (witness, Witness Statements) → E30 (Signed statement: Darla)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: Who do you want to win? ("Anybody but the marrow people.") / How long have you worked here? ("Since the fair had a bear.") / **How good was the light?** ✔ ("There's one bulb. It flickers.")  
   - Ask: **Are you completely sure?** ✔ ("Ninety percent. Eighty. Ask me something else.") / What's your best seller? ("I'm not a stall, dear. I'm a witness.") / What was the weather like? ("Overhead.")  
   - Ask: **Where were your glasses?** ✔ ("Oh. Hm. Hang on...") / What was Gordon wearing? ("I didn't see Gordon, I saw his truck. Obviously.") / Do you like Gordon? ("Love him. Hate his pumpkins.")  
 
 - **[J8] Scene visit: the fairgrounds** (scene, Scene Photos) → E22 (Close-up: food court stall 7)  
-  - Produce Pavilion The rosette ("First prize. It looks lonely.") / **The podium** ✔ ("The dust shows a big round gap. Rolled, not carried.") / The runner-up ("A marrow. It's trying not to smile.")  
-  - Pie tent, round the back A wet mop ("Lou's. Do not touch Lou's mop.") / The bins ("Crusts. A thousand crusts.") / **The bolt in the wall** ✔ ("A chain hangs off it. Open, not cut.")  
-  - Food court The livestock gate ("A goat. A very smug goat.") / **Stall 7** ✔ ("The back flap is open. Something big is in there.") / A menu board ("Champion Pie. Coming soon. Very soon.")  
+  - Search the scene (mini game) finds Produce Pavilion: The podium ("The dust shows a big round gap. Rolled, not carried."); Pie tent, round the back: The bolt in the wall ("A chain hangs off it. Open, not cut."); Food court: Stall 7 ("The back flap is open. Something big is in there.")  
 
 - **[J9] Which cart made the tracks?** (identify, Scene Photos) → E41 (ID report: the cart)  
-  - Lou heard it. The mud kept it. Hay wagon ("Too many wheels. The horse agrees.") / **Pie tent dolly** ✔ ("Squeak. Squeak. That's the one.") / Wheelbarrow ("One wheel can't make two tracks. It tried.")  
+  - Lou heard it. The mud kept it. What fits the description? (mini game) finds **Pie tent dolly**: Two wheels, Narrow tyres, Left wheel squeaks  
 
-## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)
+## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees their nerves)
 
-Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on another question only bad cop adds 1. Stress 7+ = lawyer, interview over. Stress 4-6 after round 3 = crack.
+Ask the sore question the way the chart in the manual says: once in 2 rounds (easy) or twice in 3 (tricky, brutal) and they crack. In brutal drawers they want a lawyer after 2 mistakes.
 
 **Gordon Pike** · cracks → E23 (Interview: Gordon Pike (rattled)): "Alright! I drove past. I'll tell you what I saw."  
-- Round 1: sore = "Where were you after the gates locked at 22:00?" · tell: _He tugs his mustache every time anyone says '22:00'._  
+- Round 1: sore = "Where were you after the gates locked at 22:00?" · why: _He tugs his mustache every time anyone says '22:00'._  
   lie: "Home. Kitchen. Phone. Wife. All very boring and very far from the fair." · calm: "I called the hotline, I complained, I went to bed angry. Standard Friday."  
-- Round 2: sore = "Why was a blue tarp involved?" · tell: _He goes red at the word 'tarp'. He owns a lot of tarps._  
-  lie: "Tarps? Never heard of them. What's a tarp." · calm: "I grow pumpkins. I don't push them around food courts."  
-- Round 3: sore = "Who wins if Bertha disappears?" · tell: _His squint gets tighter whenever anyone mentions winning._  
+- Round 2: sore = "What do you keep in your shed?" · why: _He goes red at the word 'shed'. He owns a lot of sheds._  
+  lie: "Sheds? Never heard of them. What's a shed." · calm: "I grow pumpkins. I don't push them around in the dark."  
+- Round 3: sore = "Who wins if Bertha disappears?" · why: _His squint gets tighter whenever anyone mentions winning._  
   lie: "Win? Me? I've made peace with second place. Four times. Peacefully." · calm: "The Fair Board is fine. The judges are the problem. Write that down."  
 
 **Wendy Hale** · cracks → E24 (Interview: Wendy Hale (rattled)): "Okay. I wasn't exactly... awake. Let me explain."  
-- Round 1: sore = "Who can vouch for you tonight?" · tell: _She yawns mid-sentence whenever anyone asks who saw her._  
+- Round 1: sore = "Who can vouch for you tonight?" · why: _She yawns mid-sentence whenever anyone asks who saw her._  
   lie: "Lots of people saw me. The moon. Several moths. I was extremely visible." · calm: "I patrolled every hour on the hour. It's on my clipboard. In my handwriting."  
-- Round 2: sore = "Tell me about pass V-07." · tell: _She glances at her empty scanner log whenever passes come up._  
-  lie: "The scanner beeps all night. I check every beep. Personally. With my eyes open." · calm: "Security doesn't do dollies. Or tarps. We do flashlights."  
-- Round 3: sore = "Any grudge against the Fair Board?" · tell: _She flinches when the Fair Board is mentioned. She's on her last warning._  
+- Round 2: sore = "Tell me about your pass." · why: _She straightens her badge whenever passes come up._  
+  lie: "The scanner beeps all night. I check every beep. Personally. With my eyes open." · calm: "Security doesn't do sheds. Or pumpkins. We do flashlights."  
+- Round 3: sore = "Any grudge against the Fair Board?" · why: _She flinches when the Fair Board is mentioned. She's on her last warning._  
   lie: "Love the Fair Board. Big fan. Please don't call them." · calm: "I don't care who wins. I care about my pension."  
 
 **Marty Bloom** · cracks → E14 (Interview: Marty Bloom (cracked)): "Okay! OKAY. Turn the camera off. ...It's not off, is it."  
-- Round 1: sore = "Where were you after the gates locked at 22:00?" · tell: _He brushes flour off his apron whenever after 22:00 comes up. There's a lot of flour._  
+- Round 1: sore = "Where were you after the gates locked at 22:00?" · why: _He brushes flour off his apron whenever after 22:00 comes up. There's a lot of flour._  
   lie: "Home! Baking. I mean sleeping. Sleep-baking. It's a condition." · calm: "I closed at 20:00. My stall has a sign. The sign says CLOSED."  
-- Round 2: sore = "Explain the dolly tracks to the food court." · tell: _His eyes dart to his hands whenever the dolly comes up. Pumpkin-orange fingernails._  
-  lie: "Every vendor has a dolly. Dollies are like ducks. Everywhere, and nobody asks questions." · calm: "V-07 was in my apron. My apron was on me. I was at home. Very simple."  
-- Round 3: sore = "Who wins if Bertha disappears?" · tell: _He smiles too wide whenever anyone says 'winner', like he's selling something._  
-  lie: "Bertha's gone? Tragic. Truly. Anyway, pre-orders are open." · calm: "Business is fine. Pies are fine. Everything is fine."  
+- Round 2: sore = "Who else was near the pavilion?" · why: _He looks at his shoes whenever the pavilion comes up. They are very clean._  
+  lie: "Everybody was near the pavilion. It's in the middle. That's just geography." · calm: "V-07 was in my apron. My apron was on me. I was at home. Very simple."  
+- Round 3: sore = "Who wins if Bertha disappears?" · why: _He smiles too wide whenever anyone says 'winner', like he's selling something._  
+  lie: "Bertha's gone? Tragic. Truly. Anyway, try the cherry." · calm: "Business is fine. Pies are fine. Everything is fine."  
 
 ## Forensics Lab (Forensic runs one sample per case; wrong pick locks 10 s, wrong reagent order foams over for 20 s)
 
@@ -341,7 +338,7 @@ Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on
 - CAM 01 Main gate (gate): security jacket, flashlight 22:50-23:50; overalls, huge mustache 23:13-23:18  
 - CAM 02 Food court (stalls): apron, paper hat 22:50-23:50; janitor, mop 23:38-23:50  
 - CAM 03 Produce Pavilion (hall): apron, paper hat 23:12-23:31; janitor, mop 22:50-23:08  
-- Evidence locker: code **317**, printed on E09 (Dolly found behind the food court, Forensics Specialist) · unlocks → E27 (Locker: party supply order slip)
+- Evidence locker: code **317**, printed on E42 (The empty podium, Forensics Specialist) · unlocks → E27 (Locker: party supply order slip)
 
 ## Records Archive (any role cranks open an aisle, picks a shelf, then a box; wrong box locks 3 s, 1 in 3 wrong boxes is a misfiled gag)
 
@@ -399,20 +396,115 @@ Marty Bloom returned on his vendor pass at 23:10, wheeled Big Bertha on his pie 
 - **HOW:** E12 (Scene photo: tracks in the mud, Field Investigator) —supports→ E09 (Dolly found behind the food court, Forensics Specialist)
 - **WHY:** E06 (Purchase records: Marty's Pie-Oneer Pies, Intelligence Analyst) —linked→ E13 (Fairgrounds map, Field Investigator)
 
+## The 3 ways it could have happened
+
+Everything above is how the case was first written. In a real game one of these is dealt (theme: big theft). The mini games that can earn a clue are in brackets.
+
+### Marty Bloom
+
+Wheeled it on a dolly under a tarp to a food stall. Sell 'Champion Pumpkin Pie' for profit. Marty Bloom came back on his own pass at 23:10, rolled Big Bertha to his stall on the pie tent dolly, under a tarp, and rented the biggest oven in the county. He was going to sell 'Champion Pumpkin Pie' by the slice.
+
+- **WHO:** E03 (Statement: Marty Bloom) contradicts E04 (Pass and patrol log). Rules out Gordon Pike and Wendy Hale.
+- **HOW:** E12 (Scene photo: where the marks go) supports E09 (Report: the pavilion forklift). Rules out Drove it out the livestock gate in a pickup truck and Hoisted it out with the pavilion forklift.
+- **WHY:** E15 (Order form: one very big oven). Rules out Eliminate the competition to finally win and Get back at the Fair Board for a firing.
+- On the board already: E09 with 3 players, E04 too with 2
+
+| | Clue | Earned by | Says |
+|---|---|---|---|
+| **needed** | E04 Pass and patrol log (intel) | D8, J4, J5 | 22:00 GATES LOCKED / 23:00 Badge 112, patrol point: duck pond / 23:10 Pass V-07 IN / 23:30 Badge 112, patrol point: goat barn / 23:55 Pass V-07 OUT / No other pass was used after 22:00. |
+| **needed** | E12 Scene photo: where the marks go (field) | D14, J8, J9 | Something heavy rolled from the podium to the food stalls, and there the marks stop. The grass is flat all the way. There is nothing at any gate wide enough for a truck, not even a tire track. |
+| **needed** | E09 Report: the pavilion forklift (forensic) | D7, D17, J2 | The pavilion forklift hasn't moved. Its battery has been flat since Tuesday, two days before the theft, and nobody has plugged it in. There is a bird's nest on the left fork. The bird would like to be left alone. |
+| **needed** | E15 Order form: one very big oven (lead) | D1, D4, D19 | Millbrook Equipment Rental: 1 industrial pie oven, for Saturday. Order note: 'Big batch. Like 1,100 lbs big. At $9 a slice this is going to make me RICH.' The name is smudged. |
+|  | E16 Print from the podium rim (forensic) | D5, J1 | A whole palm in pumpkin pulp, on the rim of the podium. Hold it against the three print cards. |
+|  | E17 Lab result: the pie tent dolly (forensic) | D17, D7, J2 | The goo on the hand dolly from the pie tent is Atlantic Giant, the prize kind. Nobody makes pie from these. They taste like wet cardboard. |
+|  | E20 Pre-sale ledger: 212 slices (intel) | J3, D11 | 212 slices of 'Champion Pumpkin Pie' sold in advance at $9 each: $1,908. Delivery: Saturday, right after the judging. Customer: 'Is it really made from the winner?' Reply: 'Trust me.' |
+|  | E32 Route card: the food court gate (intel) | D16 | The pass that came in at 23:10 went out at 23:55, through the food court gate, with nothing but a grin. Eleven hundred pounds of pumpkin never left the fairgrounds. |
+|  | E21 Signed statement: Lou, night janitor (field) | J6 | Half past eleven, somebody pushed something big and round past me, under a tarp. He had an apron on. He was humming that jingle. 'Pie-Oneer, the pie is here.' I thought it was a delivery. |
+|  | E22 Close-up: food court stall 7 (field) | J8, J9, D14 | The back flap of stall 7 is open. Inside: a huge round orange shape under a blue tarp, and a sign that says 'COMING SOON'. |
+|  | E14 Interview: Marty Bloom (cracked) (field) | a side room or the visitor | Okay. I came back. For my apron. Which I was wearing. And my dolly. Which I needed for... apron reasons. The tarp was for the apron too. It's a big apron. |
+|  | E23 Interview: Gordon Pike (rattled) (field) | a side room or the visitor | Fine! I drove past at 23:15 to glare at Bertha through the fence. I didn't get out. But I saw a little light bobbing around the food court, and somebody was humming a pie jingle. |
+|  | E24 Interview: Wendy Hale (rattled) (field) | a side room or the visitor | Okay! I do my rounds on the kiddie train. It's quicker and it has a bell. When I came round again, the food court gate was propped open with a pie tin. I closed it and said nothing. I'm saying something now. |
+|  | E25 Lab sequence: blue threads (forensic) | a side room or the visitor | The threads come from the blue tarp stencilled 'PIE TENT'. Under UV there is a handprint on it, with flour packed into every crease. Somebody bakes for a living. |
+|  | E26 CCTV: two Martys at 23:20 (intel) | a side room or the visitor | At 23:20 Marty is standing at stall 7 on CAM 02 and wheeling something round out of the pavilion on CAM 03. The one at the stall hasn't moved in an hour. It's his life-size cardboard 'Pie-Oneer'. The real one has the pumpkin. |
+|  | E27 Locker: party supply order slip (intel) | a side room or the visitor | From the evidence locker: an order slip from Millbrook Party Supply. '1 banner: CHAMPION PUMPKIN PIE, MADE FROM A WINNER. Rush job. Paid cash. Name: M. Bloom.' Dated two days before the theft. |
+|  | E28 Archive: complaints, 14 Oct (lead) | a side room or the visitor | Letter to the owner of Pie-Oneer Pies: 'Your Blue Ribbon Blueberry Pie may not be made from the blueberries that WON the blue ribbon.' In pencil: 'Keep him away from the produce. And the ribbons.' |
+|  | E31 Sealed statement: Mrs. Pike (field) | a side room or the visitor | Gordon was on the telephone to the fair from half past ten. Fourteen minutes. I timed it, for the divorce. About eleven he drove off 'to glare at a pumpkin' and he was back by half past, sulking. No pumpkin. I would have noticed eleven hundred pounds of pumpkin. |
+
+### Gordon Pike
+
+Drove it out the livestock gate in a pickup truck. Eliminate the competition to finally win. Gordon Pike phoned the fair from his kitchen, drove over, let himself in on his exhibitor pass at 23:10 and took Big Bertha out through the livestock gate in his pickup. He had already written his winner's speech. It thanks the pumpkin.
+
+- **WHO:** E01 (Statement: Gordon Pike) contradicts E04 (Pass and patrol log). Rules out Wendy Hale and Marty Bloom.
+- **HOW:** E12 (Scene photo: where the marks go) supports E09 (Report: the pavilion forklift). Rules out Wheeled it on a dolly under a tarp to a food stall and Hoisted it out with the pavilion forklift.
+- **WHY:** E15 (Typed page: a speech). Rules out Sell 'Champion Pumpkin Pie' for profit and Get back at the Fair Board for a firing.
+- On the board already: E09 with 3 players, E04 too with 2
+
+| | Clue | Earned by | Says |
+|---|---|---|---|
+| **needed** | E04 Pass and patrol log (intel) | D8, J4, J5 | 22:00 GATES LOCKED / 23:00 Badge 112, patrol point: duck pond / 23:10 Pass E-31 IN / 23:30 Badge 112, patrol point: goat barn / 23:55 Pass E-31 OUT / No other pass was used after 22:00. |
+| **needed** | E12 Scene photo: where the marks go (field) | D14, J8, J9 | Something heavy went from the podium straight to the livestock gate, and there the marks stop. On the other side, by the food stalls, the grass is as fresh as this morning. Nothing went that way. |
+| **needed** | E09 Report: the pavilion forklift (forensic) | D7, D17, J2 | The pavilion forklift hasn't moved. Its battery has been flat since Tuesday, two days before the theft, and nobody has plugged it in. There is a bird's nest on the left fork. The bird would like to be left alone. |
+| **needed** | E15 Typed page: a speech (lead) | D1, D4, D19 | 'Dear judges. First place! At last! I would like to thank my pumpkin. I would also like to thank Big Bertha, who sadly can't be with us today.' It's dated the day BEFORE the theft. No name on it, but a lot of underlining. |
+|  | E16 Print from the podium rim (forensic) | D5, J1 | A whole palm in pumpkin pulp, on the rim of the podium. Hold it against the three print cards. |
+|  | E17 Lab result: a yellow strap (forensic) | D17, D7, J2 | A yellow strap from behind the pavilion, the kind that holds a load on a truck. There's Atlantic Giant on the buckle and hay in the weave. |
+|  | E20 Paid: one trophy shelf (intel) | J3, D11 | Millbrook Joinery: 1 trophy shelf, extra strong, engraved 'FIRST PLACE'. Paid two days before the theft. Customer note: 'It has to be up by Saturday. I have a good feeling.' |
+|  | E32 Route card: the livestock gate (intel) | D16 | The pass that came in at 23:10 went out at 23:55 through the livestock gate, with a truck. On the way in the truck sat high. On the way out it nearly touched the road. |
+|  | E21 Signed statement: Lou, night janitor (field) | J6 | I didn't see his face, it was dark. But I saw the mustache. It came round the corner first. Then an engine coughed over by the goats, and I thought: that's not a goat. |
+|  | E22 Close-up: the livestock gate (field) | J8, J9, D14 | Fresh tire tracks at the livestock gate. The ones going in are light. The ones going out are three inches deep, and a goat is standing in one of them. |
+|  | E14 Interview: Marty Bloom (cracked) (field) | a side room or the visitor | Okay! I was home. Eating a pie. From the supermarket. Theirs are better than mine, all right? It's the crust. Please don't write down the crust. |
+|  | E23 Interview: Gordon Pike (cracked) (field) | a side room or the visitor | Okay! I took the truck. I only wanted to LOOK at her. Then I wanted to look at her somewhere else. You don't know what it's like, being second. Four times. FOUR. |
+|  | E24 Interview: Wendy Hale (rattled) (field) | a side room or the visitor | Okay! I do my rounds on the kiddie train. It's quicker and it has a bell. Around midnight I heard an engine coughing by the livestock gate. I told myself it was the goat. It wasn't the goat, was it. |
+|  | E25 Lab sequence: a strand of rope (forensic) | a side room or the visitor | The strand comes from a truck's tow rope. Under UV there is a thumbprint on it, in mustache wax. Extra strong hold. |
+|  | E26 CCTV: two Gordons at 23:20 (intel) | a side room or the visitor | At 23:20 Gordon is standing by the food stalls on CAM 02 and leaving the pavilion on CAM 03. The one by the stalls hasn't moved in an hour. It's scarecrow No. 4, with a broom for a mustache. The real one has the pumpkin. |
+|  | E27 Locker: picture frame receipt (intel) | a side room or the visitor | From the evidence locker: a receipt from Millbrook Frames. '1 gold frame, to fit one first prize ribbon. Paid cash. Name: G. Pike.' Dated two days before the theft. |
+|  | E28 Archive: complaints, 14 Oct (lead) | a side room or the visitor | Four complaints from the same exhibitor, one for every second place. The last one says: 'Next year there will be no Bertha to hide behind.' In pencil: 'Is that a threat? Ask the lawyer. Ask the pumpkin.' |
+|  | E31 Sealed statement: Mrs. Pike (field) | a side room or the visitor | Gordon was on the telephone to the fair from half past ten. Fourteen minutes. I timed it, for the divorce. Then he took the truck, 'for milk'. He came home after midnight with no milk and pumpkin on his boots. We have a cow. |
+
+### Wendy Hale
+
+Hoisted it out with the pavilion forklift. Get back at the Fair Board for a firing. Wendy Hale had just been told her last night was Sunday. She opened the livestock gate from the inside at 23:10, lifted Big Bertha out with the pavilion forklift and lowered her into the Fair Board chairman's swimming pool. She was wide awake for all of it.
+
+- **WHO:** E02 (Statement: Wendy Hale) contradicts E04 (Pass and patrol log). Rules out Gordon Pike and Marty Bloom.
+- **HOW:** E12 (Scene photo: where the marks go) supports E09 (Report: Gordon's green pickup). Rules out Wheeled it on a dolly under a tarp to a food stall and Drove it out the livestock gate in a pickup truck.
+- **WHY:** E15 (Letter from the Fair Board). Rules out Sell 'Champion Pumpkin Pie' for profit and Eliminate the competition to finally win.
+- On the board already: E09 with 3 players, E04 too with 2
+
+| | Clue | Earned by | Says |
+|---|---|---|---|
+| **needed** | E04 Pass and patrol log (intel) | D8, J4, J5 | 22:00 GATES LOCKED / 23:00 Badge 112, patrol point: duck pond / 23:10 Gate OPENED FROM INSIDE, badge 112 / 23:55 Gate CLOSED, badge 112 / No pass of any kind came in after 22:00. |
+| **needed** | E12 Scene photo: where the marks go (field) | D14, J8, J9 | Four deep dents in the ground, right up against the podium. Whatever stood there and picked her up was as heavy as a car. Anything you push by hand would have sunk to its handle. The heavy marks go off to the livestock gate. |
+| **needed** | E09 Report: Gordon's green pickup (forensic) | D7, D17, J2 | The back of Gordon Pike's pickup holds old hay, a rake and one sandwich. No pulp, no seeds, no scratches. Nothing heavier than the sandwich has been in there for weeks. It is the only truck anybody had near the fair that night. |
+| **needed** | E15 Letter from the Fair Board (lead) | D1, D4, D19 | 'Thank you for your service. We have to let you go. Your last night is Sunday. We need the money for a bigger podium.' No name, it's been torn off. Somebody has stabbed the word 'podium' with a pen. Eleven times. |
+|  | E16 Print from the podium rim (forensic) | D5, J1 | A whole palm in pumpkin pulp, on the rim of the podium. Hold it against the three print cards. |
+|  | E17 Lab result: black grease (forensic) | D17, D7, J2 | The black stuff on the cushion is grease from a lifting chain, with Atlantic Giant mixed in. The pavilion forklift has a lifting chain. It has just been greased. It has never been greased before. |
+|  | E20 Paid: one greeting card (intel) | J3, D11 | Millbrook Gifts: 1 card, 'Sorry For Your Loss'. To be sent to: the Fair Board. Bought the day BEFORE they lost anything. |
+|  | E32 Route card: the livestock gate (intel) | D16 | The livestock gate was opened from the inside at 23:10 and shut again at 23:55. The camera has two forks, then a lot of orange, then a yellow light going round and round. |
+|  | E21 Signed statement: Lou, night janitor (field) | J6 | Half past eleven I heard something reversing. Beep, beep, beep. Whoever it was had a big flashlight on their belt, and they said 'Evening, Lou.' So they knew me. Nobody knows me. |
+|  | E22 Close-up: the pavilion forklift (field) | J8, J9, D14 | The pavilion forklift is parked very neatly. There are pumpkin seeds on both forks. The yellow light on top is still warm. |
+|  | E14 Interview: Marty Bloom (cracked) (field) | a side room or the visitor | Okay! I was home. Eating a pie. From the supermarket. Theirs are better than mine, all right? It's the crust. Please don't write down the crust. |
+|  | E23 Interview: Gordon Pike (rattled) (field) | a side room or the visitor | Fine! I drove past at 23:15 to glare at Bertha through the fence. I didn't get out. But there was a yellow light going round and round in the pavilion, and something went beep. |
+|  | E24 Interview: Wendy Hale (cracked) (field) | a side room or the visitor | They wrote me up for sleeping. Three times. So this time I stayed awake. All night. It was the best shift I ever worked. Have you ever driven a forklift? It has a little horn. |
+|  | E25 Lab sequence: black grease (forensic) | a side room or the visitor | The grease comes from a forklift's lifting chain. Under UV there is a thumbprint in it, and the thumb had warm milk and nutmeg on it. That's what they drink in the guard booth. |
+|  | E26 CCTV: two Wendys at 23:20 (intel) | a side room or the visitor | At 23:20 Wendy is sitting at the main gate on CAM 01 and leaving the pavilion on CAM 03. The one at the gate hasn't moved in an hour. It's her jacket on a chair, with a cap on top. The real one has the pumpkin. |
+|  | E27 Locker: a carbon copy (intel) | a side room or the visitor | From the evidence locker: the carbon copy of a letter to the Fair Board. 'You want a bigger podium? You'll have a very empty one. You'll be sorry. Yours sincerely, W. Hale.' Dated two days before the theft. |
+|  | E28 Archive: complaints, 14 Oct (lead) | a side room or the visitor | Three written warnings for sleeping on duty, all for the holder of badge 112. On the back somebody has drawn a pumpkin with wings. Under it, in pencil: 'Bigger than their egos. Not by much.' |
+|  | E31 Sealed statement: Mrs. Pike (field) | a side room or the visitor | Gordon was on the telephone to the fair from half past ten. Fourteen minutes. I timed it, for the divorce. About eleven he drove off 'to glare at a pumpkin' and he was back by half past, sulking. No pumpkin. I would have noticed eleven hundred pounds of pumpkin. |
+
+
 **Designed handoffs (information that only makes sense when two roles talk)**
 
 - Field Investigator → Lead Investigator: The fairgrounds map margin names an Archive box (anyone can fetch it); the vendor file lands with the Lead.
 - Intelligence Analyst → Lead Investigator: Pass V-07 in the log only means something once Lead says V-07 is Marty's.
 - Field Investigator → Forensics Specialist: The tarp sighting and wheel tracks point Forensic at the dolly.
 - Intelligence Analyst → Field Investigator: The banner purchase plus the food court map puts the pumpkin at stall 7.
-- Forensics Specialist → Intelligence Analyst: The CCTV evidence locker code is on Forensic's 'Dolly found behind the food court'; Intel can't open the locker without it.
+- Forensics Specialist → Intelligence Analyst: The CCTV evidence locker code is on Forensic's 'The empty podium'; Intel can't open the locker without it.
 
 **Evidence chains** (pinning the first item opens the task; the other department sees only the kind of task until then)
 
 - Field Investigator pins E12 (Scene photo: tracks in the mud) → Intelligence Analyst gets D16 (Getaway route: the three gates) → E32 · identify, waiting card: "The way out"
 - Lead Investigator pins E03 (Statement: Marty Bloom) → Forensics Specialist gets D17 (Lab test: Marty's apron) → E33 · alibi, waiting card: "A second sample to test"
 - Forensics Specialist pins E09 (Dolly found behind the food court) → Field Investigator gets D18 (Re-interview: Lou, about the dolly) → E34 · reconstruct, waiting card: "One more witness question"
-- Intelligence Analyst pins E04 (Fairground pass scanner log) → Lead Investigator gets D19 (Quick word: Marty Bloom, about his pass) → E35 · statement, waiting card: "One more question for a suspect"
+- Intelligence Analyst pins E04 (Fairground pass scanner log) → Lead Investigator gets D19 (Catch the lie: Marty Bloom, about his pass) → E35 · statement, waiting card: "Somebody told a lie"
 
 **Every replay is dealt again** (P20-03): locker code, Archive box, CCTV decoys, suspect order and minigame options, plus:
 

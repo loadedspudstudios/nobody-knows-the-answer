@@ -10,8 +10,8 @@ const PLAY_SPEED: float = 3.0  # tape minutes per second
 
 var job_id: String = ""
 var wide: float = 762.0
+var on_desk: bool = false  # P33-24: beside a thing (GadgetUI), so there is no computer to open the report with
 var _v: Dictionary = {}
-var _ref: int = -1  # the reference lying on the sample
 var _lock: Label
 var _buttons: Array[Button] = []
 var _was_locked: bool = false
@@ -76,10 +76,13 @@ func _build() -> void:
 	_line = null
 	var fresh := Casework.of(self).mine(job_id)
 	if int(fresh.get("step", 0)) != int(_v.get("step", 0)) or fresh.is_empty():
-		_ref = -1
 		_playing = false
 	_v = fresh
 	if _v.is_empty():
+		return
+	if not _v["done"] and MiniGames.STEP_KIND.has(_v["now"]["type"]):  # P33: this step is played with the Lead
+		add_child(MiniView.make("%s/%d" % [job_id, int(_v["step"])]))
+		_lock = null
 		return
 	UiKit.label(str(_v["title"]), 28, UiKit.INK, self)
 	_crumbs()
@@ -90,22 +93,14 @@ func _build() -> void:
 	if str(now["prompt"]) != "":
 		UiKit.label(str(now["prompt"]), 23, UiKit.INK, self)
 	match str(now["type"]):
-		"compare":
-			_compare(now)
 		"still":
 			_tape(now)
 		"who":
 			var row := UiKit.hbox(self, 14)
 			_frame(now, row)
 			_cards(now, row, wide - 360.0)
-		"approach":
-			_approach(now)
 		"ask":
 			_ask(now)
-		"spot":
-			_spots(now)
-		"profile":
-			_profiles(now)
 		_:
 			_cards(now, self, wide)
 	if str(_v["last"]) != "" and str(now["type"]) != "ask":
@@ -137,30 +132,23 @@ func _finished() -> void:
 	var signed := str(_v.get("conf", ""))
 	RetroScreen.print_line(out, "REPORT READY" if signed == "" else "SIGNED. THEY'RE %s." % signed, 40, Color(0.75, 1.0, 0.8))
 	RetroScreen.print_line(out, str(item.get("title", "")), 28)
-	var b := RetroScreen.button("Open the report", func() -> void: open_item.emit(str(_v["eid"])), self, true)
+	if _v["kind"] == "scene":  # what the tapes turned up
+		for l: String in str(_v["last"]).split("\n"):
+			RetroScreen.print_line(out, l, 24)
+	var b := RetroScreen.button("Pack it (1 sheet)" if on_desk else "Open the report", func() -> void: open_item.emit(str(_v["eid"])), self, true)
 	b.custom_minimum_size = Vector2(230, 48)
+	if on_desk:
+		var paper := (get_tree().current_scene.get_node("Investigation") as Investigation).paper
+		b.disabled = item.is_empty() or int(paper.get(_v["role"], 0)) <= 0
 
 
 # --- P26-02: a witness on the phone ---------------------------------------------------------------
-
-const APPROACH_NOTE: Array[String] = ["never quite sure", "by the book", "only 2 questions"]
-
 
 func _desk(height: float) -> Control:
 	var c := Control.new()
 	c.custom_minimum_size = Vector2(wide, height)
 	add_child(c)
 	return c
-
-
-func _approach(now: Dictionary) -> void:
-	var desk := _desk(290)
-	var w := (wide - 32.0) / 3.0
-	for i: int in 3:
-		var b := PickCard.make(desk, Rect2(i * (w + 16.0), 0, w, 286), "%s (%s)" % [now["options"][i]["label"], APPROACH_NOTE[i]], send.bind(i))
-		b.set_meta("used", false)
-		b.disabled = _left() > 0.0
-		_buttons.append(b)
 
 
 ## Their face, the last thing they said, and three things to ask next.
@@ -183,40 +171,6 @@ func _ask(now: Dictionary) -> void:
 		b.custom_minimum_size = Vector2((wide - 24.0) / 3.0, 104)
 		b.pressed.connect(send.bind(i))
 		_centred(b, str(now["options"][i]["label"]), 25, Fonts.hand(), Rect2(12, 6, b.custom_minimum_size.x - 24, 90))
-
-
-# --- P26-05: looking round a scene, P26-06: who or what fits ---------------------------------------
-
-func _spots(now: Dictionary) -> void:
-	var v := SceneView.make(str(now["scene"]), str(now["place"]), Vector2(wide, 330 if int(_v["step"]) == 0 else 258))
-	add_child(v)
-	for i: int in 3:
-		var o: Dictionary = now["options"][i]
-		var b := _pick_button(v, i, now)
-		v.remove_child(b)
-		b.text = str(o["label"])
-		b.add_theme_font_size_override("font_size", 23)
-		v.pin(b, Vector2(float(o["pos"][0]), float(o["pos"][1])))
-		b.pressed.connect(send.bind(i))
-
-
-func _profiles(now: Dictionary) -> void:
-	var said := UiKit.hbox(self, 10)
-	for w: String in now["wanted"]:
-		var chip := PanelContainer.new()
-		chip.add_theme_stylebox_override("panel", Look.slab(Look.GOLD, 3, 9, 14, 5, 3))
-		said.add_child(chip)
-		UiKit.label(w, 24, RetroScreen.INK, chip).autowrap_mode = TextServer.AUTOWRAP_OFF
-	var row := UiKit.hbox(self, 12)
-	for i: int in 3:
-		var o: Dictionary = now["options"][i]
-		var b := _pick_button(row, i, now)
-		var w := (wide - 24.0) / 3.0
-		b.custom_minimum_size = Vector2(w, 236)
-		b.pressed.connect(send.bind(i))
-		_centred(b, str(o["label"]), 27, Fonts.bold(), Rect2(10, 8, w - 20, 62))
-		for k: int in 3:
-			_centred(b, str(o["facts"][k]), 23, Fonts.hand(), Rect2(10, 78 + k * 48, w - 20, 44))
 
 
 static func item_of(n: Node, eid: String) -> Dictionary:
@@ -272,49 +226,6 @@ func _centred(b: Control, words: String, pt: int, font: Font, area: Rect2) -> vo
 	b.add_child(l)
 	l.position = area.position
 	l.size = area.size
-
-
-# --- P25-03, P25-04: the comparison microscope --------------------------------------------------
-
-func _compare(now: Dictionary) -> void:
-	var test := str(now["test"])
-	var row := UiKit.hbox(self, 18)
-	var left := UiKit.vbox(row, 4)
-	var pic := Vector2(286, 262)
-	var sample := PatternView.make(test, now["sample"], pic, true)
-	left.add_child(sample)
-	UiKit.label("From the scene", 20, RetroScreen.MUTED, left).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var col := UiKit.vbox(row, 8)
-	var refs := UiKit.hbox(col, 10)
-	var ask := RetroScreen.button("", func() -> void: send(_ref), col, true)
-	ask.custom_minimum_size = Vector2(wide - pic.x - 18, 52)
-	var w := (wide - pic.x - 18.0 - 20.0) / 3.0
-	var cards: Array[Button] = []
-	var choose := func(i: int) -> void:
-		_ref = i
-		var ok := i >= 0 and not (i in (now["used"] as Array))
-		sample.lay_over(now["options"][i]["look"] if ok else [])
-		ask.text = "It's a match!" if ok else "Lay one over the sample"
-		ask.set_meta("used", not ok)
-		ask.disabled = not ok or _left() > 0.0
-		for j: int in cards.size():
-			cards[j].button_pressed = ok and j == i
-	for i: int in (now["options"] as Array).size():
-		var o: Dictionary = now["options"][i]
-		var b := _pick_button(refs, i, now)
-		b.toggle_mode = true
-		b.custom_minimum_size = Vector2(w, 202)
-		var side := w - 20.0
-		var p := PatternView.make(test, o["look"], Vector2(side, 132))
-		b.add_child(p)
-		p.position = Vector2(10, 10)
-		_centred(b, str(o["label"]), 20, Fonts.hand(), Rect2(6, 144, w - 12, 54))
-		b.pressed.connect(func() -> void:
-			Sfx.play_ui(get_tree(), "click")
-			choose.call(i))
-		cards.append(b)
-	_buttons.append(ask)
-	choose.call(_ref)
 
 
 # --- P25-06: the tape ------------------------------------------------------------------------------

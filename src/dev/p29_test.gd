@@ -45,7 +45,7 @@ func run() -> Dictionary:
 	var p := _me()
 	p.input_enabled = true
 	_key("case_file")
-	var opened := file.visible and file.page_count() == 3 and not p.input_enabled
+	var opened := file.visible and file.page_count() == P33Test.case_file_pages(MiniGames.of(self)) and not p.input_enabled
 	file.flip(1)
 	await _wait(CaseFile.FLIP_S + 0.15)
 	out["p29_case_file_turns_pages"] = opened and file.page == 1
@@ -60,11 +60,11 @@ func run() -> Dictionary:
 		station.call("open", r)
 		for t: Array in Roles.TOOLS[r]:
 			station.call("_show_tool", t[0])
-			var want := inv.evidence.filter(func(e: Dictionary) -> bool: return e["tool"] == t[0]).size() + inv.digs.filter(func(g: Dictionary) -> bool: return g["tool"] == t[0]).size() \
+			var want := inv.evidence.filter(func(e: Dictionary) -> bool: return e["tool"] == t[0]).size() + inv.digs.filter(func(g: Dictionary) -> bool: return g["tool"] == t[0] and MiniGames.thing_of(g) == "").size() \
 					+ inv.waiting.filter(func(w: Dictionary) -> bool: return w["tool"] == t[0]).size() \
-					+ Casework.of(self).jobs.filter(func(j: Dictionary) -> bool: return j["tool"] == t[0]).size()  # P24-06: tasks a teammate can open, P25: longer jobs
+					+ Casework.of(self).jobs.filter(func(j: Dictionary) -> bool: return j["tool"] == t[0] and MiniGames.thing_of(j) == "").size()  # P24-06: tasks a teammate can open, P25: longer jobs, P33-23: not what has a screen of its own
 			if t[0] == "theory":
-				want = 4  # P26-08: the kinds of card
+				want = 2  # P26-08: the kinds of card
 			var got := (station.get("_list") as Node).get_children().filter(func(c: Node) -> bool: return c is Button and not c.is_queued_for_deletion()).size()
 			cards_ok = cards_ok and want == got
 	(station.get("_panel") as RetroScreen).closed.emit()
@@ -219,10 +219,6 @@ func shots(prefix: String, snap: Callable) -> void:
 	station.call("_show_tool", "print_compare", "D5")
 	await _wait(0.6)
 	await snap.call(prefix + "_lift.png")
-	station.call("debug_dust", "D5")
-	station.call("_refresh_viewer")
-	await _wait(0.4)
-	await snap.call(prefix + "_lift2.png")
 	station.call("open", Roles.INTEL)
 	station.call("_show_tool", "access_logs")
 	station.set("_search", "2")
@@ -240,11 +236,6 @@ func shots(prefix: String, snap: Callable) -> void:
 	ui.call("show_toast", "📢 SUPERVISOR: Is anyone actually detecting?")
 	await _wait(0.3)
 	await snap.call(prefix + "_mail.png")
-	station.call("open", Roles.LEAD)
-	station.call("_show_tool", "accusation")
-	await _wait(0.4)
-	await snap.call(prefix + "_accusation.png")
-	station.call("close")
 	# Three printed findings on the island: one in front of the camera, highlighted; the others glint.
 	var at := 0
 	for e: Dictionary in inv.evidence:
@@ -347,6 +338,7 @@ func shots2(prefix: String, snap: Callable) -> void:
 	var ui := _scene().get_node("LobbyUI")
 	for shot: Array in editions():
 		ui.call("_on_results", shot[1])
+		ui.call("turn_page")
 		await _wait(1.6)
 		await snap.call("%s_paper_%s.png" % [prefix, shot[0]])
 	(ui.get("_results") as Control).visible = false
@@ -453,16 +445,16 @@ func desk_shots(prefix: String, snap: Callable) -> void:
 	var iv := o.get_node("Interrogation") as Interrogation
 	var case_1: Dictionary = (o.get_node("Director") as Director)._cases["case_01"]
 	var mugs: Array = (case_1["suspects"] as Array).map(func(s: Dictionary) -> Dictionary: return s["mug"])
-	var talk := {"phase": "pick", "round": 0, "rounds": 3, "name": "", "stance": "", "result": "", "open": true, "can_print": false, "mugs": mugs, "mug": {}, "log": [],
+	var talk := {"phase": "pick", "round": 0, "rounds": 3, "name": "", "asked": "", "drink": "TEA", "note": "", "result": "", "open": true, "can_print": false, "mugs": mugs, "mug": {}, "log": [],
 		"choices": (case_1["suspects"] as Array).map(func(s: Dictionary) -> String: return s["name"])}
 	iv._c_talk(talk)
 	await _wait(0.4)
 	await snap.call(prefix + "_desk_who.png")
-	talk.merge({"phase": "stance", "name": "Marty Bloom", "mug": mugs[2], "choices": Interrogation.STANCES}, true)
+	talk.merge({"phase": "stance", "asked": "Why was a blue tarp involved?", "name": "Marty Bloom", "mug": mugs[2], "choices": Interrogation.STANCES}, true)
 	iv._c_talk(talk)
 	await _wait(0.4)
 	await snap.call(prefix + "_desk_stance.png")
-	talk.merge({"phase": "question", "round": 1, "stance": "Say nothing", "choices": ["Explain the dolly tracks to the food court.", "Why was a blue tarp involved?", "Tell me about pass V-07."],
+	talk.merge({"phase": "question", "round": 1, "asked": "", "note": "hit", "choices": ["Explain the dolly tracks to the food court.", "Why was a blue tarp involved?", "Tell me about pass V-07."],
 		"log": [{"who": "LEAD", "stance": "Say nothing", "text": "Where were you after the gates locked at 22:00?"}, {"who": "SUSPECT", "text": "Home! Baking. I mean sleeping. Sleep-baking. It's a condition."}]}, true)
 	iv._c_talk(talk)
 	await _wait(0.4)
@@ -472,7 +464,7 @@ func desk_shots(prefix: String, snap: Callable) -> void:
 	await _wait(0.4)
 	await snap.call(prefix + "_desk_cracked.png")
 	(o.get_node("InterviewUI") as InterviewUI).close()
-	(o.get_node("InterviewUI") as InterviewUI)._on_observer({"name": "Marty Bloom", "round": 1, "rounds": 3, "stress": 3, "lawyer_at": 7, "crack_at": 4, "tell": "He grips his apron when you say 'tarp'.", "lead": "Cat", "result": ""})
+	(o.get_node("InterviewUI") as InterviewUI)._on_observer({"name": "Marty Bloom", "phase": "question", "round": 1, "rounds": 3, "level": 0, "near": true, "signs": ["SWEATING"], "hits": 1, "need": 2, "slips": 0, "fuse": 9, "by": "Cat", "result": ""})
 	await _wait(0.4)
 	await snap.call(prefix + "_desk_glass.png")
 	(o.get_node("InterviewUI") as InterviewUI)._on_observer({})

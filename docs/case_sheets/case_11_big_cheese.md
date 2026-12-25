@@ -46,27 +46,20 @@ Tomorrow is the Millbrook Cheese Roll. Hundreds of people will chase a wheel of 
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D1] Quick word: Colin Crumb** (interview, Suspect Files)  
-  _Colin is holding a photo of Gerald as a curd._  
-  - Did you go straight to bed?: "Yes. Well. I went to a slope. A bed is a kind of slope."  
-  - Who inherits Gerald? (locks 20s): "He's a cheese. I'd have shared him out equally."  
-  - Is $6,000 a lot for a cheese?: "It's not enough. It could never be enough."  
-- **[D2] Quick word: Fern Tully** (interview, Suspect Files)  
-  _Fern is doing stretches. For somebody with no knee, she's doing a lot._  
-  - How heavy is a cheese like that?: "Heavy? Oh, very. I'd imagine. I never really noticed."  
-  - Can I see the medals? (locks 20s): "You can hear them. Listen. Lovely."  
-  - What's wrong with the knee?: "It's got a bandage on it. That's how you can tell."  
-- **[D3] Quick word: Reverend Basil Pike** (interview, Suspect Files)  
-  _He brushes crumbs off his notes. There are a lot of crumbs._  
-  - What did you hear at ten?: "A squeak. Going away. I checked my shoes."  
-  - Do you like cheese? (locks 20s): "I like all of God's biscuits."  
-  - How is the roof?: "It's more of an idea than a roof."  
+- **[D1] Build the timeline** (timeline, Suspect Files)  
+  _Put the night in order. The gap says what to ask._  
+  - Did you go straight to bed?: "COLIN CRUMB: Did you go straight to bed?
+Yes. Well. I went to a slope. A bed is a kind of slope."  
+  - How heavy is a cheese like that?: "FERN TULLY: How heavy is a cheese like that?
+Heavy? Oh, very. I'd imagine. I never really noticed."  
+  - What did you hear at ten?: "REVEREND BASIL PIKE: What did you hear at ten?
+A squeak. Going away. I checked my shoes."  
 - **[D4] Warrant request (the mayor signs one)** (warrant, Suspect Files)  
   _The mayor will sign exactly one warrant tonight. The records go to Intel._  
   - Colin's cocoa tin: "Granted. It's cocoa."  
   - Fern's garden shed ✔ → E16 after 30s: "Warrant granted. The list reaches Intel in about 30 seconds."  
   - The vicar's biscuit cupboard: "Denied. He's suffered enough."  
-- **[D17] Quick word: Fern Tully, about the scales** (interview, Suspect Files) · opens when Intelligence Analyst pins E06  
+- **[D17] Catch the lie: Fern Tully, about the scales** (lie, Suspect Files) · opens when Intelligence Analyst pins E06  
   _Fern has stopped stretching._  
   - Are you looking forward to the weigh-in? ✔ → E34: "Why would I look forward to that? What have you heard?"  
   - Do you want a biscuit? (locks 20s): "There aren't any. Ask the vicar."  
@@ -114,7 +107,7 @@ Tomorrow is the Millbrook Cheese Roll. Hundreds of people will chase a wheel of 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
 - **[D5] Lift the print: the cushion zip** (lift, Print Compare)  
-  _Dust the zip, then pick the best of three lifts._  
+  _Brush it clean. Tell the Lead what you see._  
   - Lift 1: a soft white cloud → inconclusive, E37: "It might be a print. It might be brie."  
   - Lift 2: a duck's foot: "A duck was here. It has an alibi."  
   - Lift 3: a chalky thumb ✔ → E17: "Clean lift! It's in Print Compare now."  
@@ -145,6 +138,7 @@ Tomorrow is the Millbrook Cheese Roll. Hundreds of people will chase a wheel of 
   - Whose print is it? **Colin Crumb** ✔ ("Ridge for ridge. It's a match.") / Fern Tully ("Look at the middle. It turns the wrong way.") / Reverend Basil Pike ("Not even close. Different hand.")  
 
 - **[J2] Wheel marks on the ramp** (compare, Lab Request) → E39 (Lab: tyre marks)  
+  - Somebody shredded the note that came with it. Put it back together (mini game)  
   - What left four thin tracks? A milk float ("Too fat. And it has no wheels.") / **A pram, one wobbly wheel** ✔ ("There's the wobble, every metre.") / A wheelbarrow ("One wheel. You're three short.")  
 
 
@@ -195,8 +189,8 @@ Tomorrow is the Millbrook Cheese Roll. Hundreds of people will chase a wheel of 
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D8] Cross-reference two logs** (crossref, Surveillance)  
-  _Pick a pair of entries. If they line up, the station prints a MATCH card._  
+- **[D8] Find the fake: lost property** (crossref, Surveillance)  
+  _One thing on the tray isn't real._  
   - Tag 02 OUT 21:15 + Colin on the hill 21:30: "They line up. He walked there with a cheese."  
   - Tag 08 IN 22:40 + baker's call 21:45 (locks 15s): "No match. He'd hung up by then."  
   - Tag 05 OUT 22:03 + pram seen 22:04 ✔ → E20: "MATCH! Printing a timeline card."  
@@ -282,53 +276,54 @@ Tomorrow is the Millbrook Cheese Roll. Hundreds of people will chase a wheel of 
   - Was the baby smiling? (locks 20s): "It didn't have a face, dear. I didn't like to say."  
   - Is your dog a witness? (locks 20s): "He's asleep. He's always asleep."  
   - Did you see a name anywhere? ✔ → E36: "Now you mention it, there was a label..."  
+- **[D21] Follow the details: who saw it?** (faces, Witness Statements)  
+  _Somebody saw it happen. Find their face._  
+  - The face that fits ✔ → next hop: "It's Maureen! You can ring them now."  
 
 - **[J6] Interview: Maureen, dog walker** (witness, Witness Statements) → E22 (Signed statement: Maureen)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: What breed is the dog? ("He's a rug, mostly.") / **Who was pushing the pram?** ✔ ("Somebody sporty. Quick on their feet.") / Do you like cheese? ("It doesn't like me.")  
   - Ask: Was it raining? ("Only on the dog.") / How old was the baby? ("Mature, I'd say.") / **Was there any other noise?** ✔ ("Squeak, squeak, clink. Squeak, squeak, clink.")  
   - Ask: **What do you think was clinking?** ✔ ("Like a drawer full of spoons. Or, now you say it...") / Where do you live? ("Behind the dog.") / Did the baby cry? ("Not a peep. Very well aged. Behaved, I mean.")  
 
 - **[J7] Interview: Trevor, night fisherman** (witness, Witness Statements) → E31 (Signed statement: Trevor)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: **How far away were you?** ✔ ("Across the pond. Forty metres.") / What are you fishing for? ("Compliments.") / Is that your boot? ("It is now.")  
   - Ask: Do you know the vicar? ("He christened my boat. It sank.") / **Did he say anything?** ✔ ("Not one word. I did all the talking.") / Any ducks about? ("They don't like me. I don't know why.")  
   - Ask: Was he wearing his collar? ("I couldn't see. I felt judged, though.") / **Did he have a lid?** ✔ ("A lid? Why would a vicar... oh. Oh dear.") / Did you offer him a boot? ("I've only got the one.")  
 
 - **[J8] Scene visit: ramp, cellar, pond** (scene, Scene Photos) → E23 (Close-up: the ramp at ten)  
-  - The cellar **An empty stand** ✔ ("A dent, and a smear of rind. He was lifted.") / Forty jars of chutney ("Forty innocent jars.") / A mouse ("It's furious. It had plans.")  
-  - The hall window A biscuit tin ("Three crumbs and a sorry note.") / A clock ("It works. Good to know.") / **A photo on the sill** ✔ ("Somebody snapped the ramp at 22:03!")  
-  - The ramp A lolly stick ("Strawberry.") / A bootee ("Size nought. Never worn.") / **Four thin tracks** ✔ ("Deep ones. That's no baby.")  
+  - Search the scene (mini game) finds The cellar: An empty stand ("A dent, and a smear of rind. He was lifted."); The hall window: A photo on the sill ("Somebody snapped the ramp at 22:03!"); The ramp: Four thin tracks ("Deep ones. That's no baby.")  
 
 - **[J9] What was last year's cheese?** (identify, Scene Photos) → E42 (ID report: last year's winning wheel)  
-  - A spectator wrote three things down. A small cheddar ("Only fresh ones squeak, and they don't bounce.") / **A painted foam wheel** ✔ ("Oh no. Oh, Fern.") / A very round cat ("You'd have noticed. It would have won.")  
+  - A spectator wrote three things down. What fits the description? (mini game) finds **A painted foam wheel**: Bounces, Light as a cat, Squeaks if squeezed  
 
-## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)
+## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees their nerves)
 
-Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on another question only bad cop adds 1. Stress 7+ = lawyer, interview over. Stress 4-6 after round 3 = crack.
+Ask the sore question the way the chart in the manual says: once in 2 rounds (easy) or twice in 3 (tricky, brutal) and they crack. In brutal drawers they want a lawyer after 2 mistakes.
 
 **Colin Crumb** · cracks → E24 (Interview: Colin Crumb (rattled)): "FINE! I was on the HILL! I just wanted to CATCH one!"  
-- Round 1: sore = "Where were you at ten o'clock?" · tell: _His knees are green. He hides them at 'ten o'clock'._  
+- Round 1: sore = "Where were you at ten o'clock?" · why: _His knees are green. He hides them at 'ten o'clock'._  
   lie: "In bed! With cocoa! On a hill! In a bed, on a hill!" · calm: "My tag's on my belt. It smells of rind."  
-- Round 2: sore = "What did you think of last year's race?" · tell: _He sighs so hard at 'last year's race' that his hat moves._  
+- Round 2: sore = "What did you think of last year's race?" · why: _He sighs so hard at 'last year's race' that his hat moves._  
   lie: "I only watch! I've never tried it! Nobody's ever tried it alone!" · calm: "Forty kilos exactly. He was a chubby curd."  
-- Round 3: sore = "What would you do with a cheese that size?" · tell: _He makes a small rolling movement with his hands._  
+- Round 3: sore = "What would you do with a cheese that size?" · why: _He makes a small rolling movement with his hands._  
   lie: "I'd chase... cherish it. I'd cherish it." · calm: "A cushion? For my Gerald? He'd have hated that."  
 
 **Fern Tully** · cracks → E15 (Interview: Fern Tully (cracked)): "Foam is KINDER! Foam WAITS for you!"  
-- Round 1: sore = "What do you know about the squeaking?" · tell: _She clinks when you mention the squeaking._  
+- Round 1: sore = "What do you know about the squeaking?" · why: _She clinks when you mention the squeaking._  
   lie: "What squeaking? It's my knee. It's a squeaky knee." · calm: "I've got a tag. We've all got tags. I like tags."  
-- Round 2: sore = "Were you pleased about the new scales?" · tell: _The word 'scales' makes her sit on her medals._  
+- Round 2: sore = "Were you pleased about the new scales?" · why: _The word 'scales' makes her sit on her medals._  
   lie: "I LOVE scales! Fish have them! Lovely!" · calm: "It was a race. I won. That's what they're for."  
-- Round 3: sore = "What would you do with a cheese that size?" · tell: _She starts rocking an invisible pram._  
+- Round 3: sore = "What would you do with a cheese that size?" · why: _She starts rocking an invisible pram._  
   lie: "I'd put it back! I mean, I'd put it... on a cracker!" · calm: "A cushion sounds thoughtful. Whoever did that is nice."  
 
 **Reverend Basil Pike** · cracks → E25 (Interview: Rev. Pike (rattled)): "Thirty! I ate THIRTY! May I be forgiven, and may I have a drink of water!"  
-- Round 1: sore = "Where were you at ten o'clock?" · tell: _A crumb falls out of his sleeve at 'ten o'clock'._  
+- Round 1: sore = "Where were you at ten o'clock?" · why: _A crumb falls out of his sleeve at 'ten o'clock'._  
   lie: "In the kitchen, not eating anything!" · calm: "I've a tag, yes. I used it at twenty to eleven."  
-- Round 2: sore = "How heavy is Gerald, would you say?" · tell: _He looks guilty when you say 'heavy'._  
+- Round 2: sore = "How heavy is Gerald, would you say?" · why: _He looks guilty when you say 'heavy'._  
   lie: "I've not put on any weight! It's the coat!" · calm: "Last year? I blew my whistle and closed my eyes."  
-- Round 3: sore = "Who needs the money?" · tell: _He pats an empty tin whenever money comes up._  
+- Round 3: sore = "Who needs the money?" · why: _He pats an empty tin whenever money comes up._  
   lie: "The roof fund is fine! It's mostly buttons, but it's fine!" · calm: "I'd say grace. Then I'd need a very big knife."  
 
 ## Forensics Lab (Forensic runs one sample per case; wrong pick locks 10 s, wrong reagent order foams over for 20 s)
@@ -412,7 +407,7 @@ Fern Tully won last year by chasing a wheel of painted foam, which is much slowe
 **Evidence chains** (pinning the first item opens the task; the other department sees only the kind of task until then)
 
 - Field Investigator pins E13 (Scene photo: wheel marks) → Intelligence Analyst gets D16 (Getaway route: the three ways out) → E33 · reconstruct, waiting card: "The way out"
-- Intelligence Analyst pins E06 (Email: new rules this year) → Lead Investigator gets D17 (Quick word: Fern Tully, about the scales) → E34 · motive, waiting card: "One more question for a suspect"
+- Intelligence Analyst pins E06 (Email: new rules this year) → Lead Investigator gets D17 (Catch the lie: Fern Tully, about the scales) → E34 · motive, waiting card: "Somebody told a lie"
 - Lead Investigator pins E03 (Statement: Reverend Basil Pike) → Forensics Specialist gets D18 (Lab test: the pram blanket) → E35 · identify, waiting card: "A second sample to test"
 - Forensics Specialist pins E10 (The cushion they left) → Field Investigator gets D19 (Re-interview: Maureen, about the blanket) → E36 · alibi, waiting card: "One more witness question"
 

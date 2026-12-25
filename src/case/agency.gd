@@ -5,6 +5,7 @@ static var path: String = "user://agency.json"  # the autotest swaps in its own 
 var reputation: int = 0
 var scores: Dictionary = {}  # P18-01: Break Room high scores, game id -> [{tag, name, score}], best first
 var runs: Dictionary = {}  # P20-03: case id -> the seed it was last dealt with, so a replay differs
+var played: Dictionary = {}  # P34-06: case id -> the mini games of that deal, so a replay starts with other ones
 ## P21-01, oldest first: {id, case_id, number, title, category, solved, gold, score, team: [names], when, seconds, reason,
 ## mistake, chosen: {who, how, why}, correct: {...}, people: [{name, tag, roles, look, title, earned, pose}]}.
 ## The host's file only. What a player may read of it is cut out by CaseRecords.
@@ -20,6 +21,8 @@ static func load_or_new() -> Agency:
 			a.history = CaseRecords.clean_history((d as Dictionary).get("history", []))
 			var raw: Variant = (d as Dictionary).get("runs", {})
 			a.runs = raw if raw is Dictionary else {}
+			var games: Variant = (d as Dictionary).get("played", {})
+			a.played = games if games is Dictionary else {}
 			a.scores = _clean_scores((d as Dictionary).get("scores", {}))
 	return a
 
@@ -27,7 +30,7 @@ static func load_or_new() -> Agency:
 func save() -> void:
 	var f := FileAccess.open(path, FileAccess.WRITE)
 	if f:
-		f.store_string(JSON.stringify({"reputation": reputation, "history": history, "scores": scores, "runs": runs}, "  "))
+		f.store_string(JSON.stringify({"reputation": reputation, "history": history, "scores": scores, "runs": runs, "played": played}, "  "))
 
 
 ## Files a finished case and returns its record id.
@@ -45,6 +48,16 @@ func find(id: int) -> Dictionary:
 		if int(history[i]["id"]) == id:
 			return history[i]
 	return {}
+
+
+## P34-12: the culprits of a case this office has named correctly, in the order it caught them.
+func caught(case_id: String) -> Array[String]:
+	var out: Array[String] = []
+	for r: Dictionary in history:
+		var who := str((r.get("chosen", {}) as Dictionary).get("who", ""))
+		if r.get("solved", false) and str(r.get("case_id", "")) == case_id and who != "" and not who in out:
+			out.append(who)
+	return out
 
 
 func public() -> Dictionary:

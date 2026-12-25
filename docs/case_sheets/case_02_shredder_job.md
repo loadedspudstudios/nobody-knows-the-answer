@@ -46,27 +46,20 @@ Papyrus & Sons Paper Co. is $48,000 short ahead of Friday's audit. Last night so
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D1] Quick word: Doug Pruitt** (interview, Suspect Files)  
-  _Doug is sweating. He says the room is warm. It is not._  
-  - Do you have a dog? (locks 20s): "Yes, a beagle named... Rex. Definitely Rex. Not Gus."  
-  - Why does the keycard log say 19:12?: "Keycards make mistakes. Like people. Not me, though."  
-  - Do you like hot dogs?: "I have no feelings about hot dogs. (He is wearing a hot dog tie.)"  
-- **[D2] Quick word: Theo Marsh** (interview, Suspect Files)  
-  _Theo slides a business card across the table. It says 'Top Seller'. He printed it himself._  
-  - Where were you really at 21:00?: "...The Lucky Clover Casino. From 6 to close. I lost my car keys in a bet. Twice. But I didn't touch payroll."  
-  - Who got promoted instead of you? (locks 20s): "Nobody. They just didn't promote me. It's fine. It's FINE."  
-  - What's your best sales tip?: "Never let them see you lose your car keys."  
-- **[D3] Quick word: Linda Crane** (interview, Suspect Files)  
-  _Linda has brought a binder labelled 'THINGS I WARNED PEOPLE ABOUT'._  
-  - What did Doug say about Gus?: "'I'll look into it.' Then he changed the subject to hot dogs. Twice."  
-  - When did you leave? (locks 20s): "17:30. Badge 201. Check the log."  
-  - Is that binder evidence?: "Everything is evidence if you laminate it."  
+- **[D1] Build the timeline** (timeline, Suspect Files)  
+  _Put the night in order. The gap says what to ask._  
+  - Do you have a dog?: "DOUG PRUITT: Do you have a dog?
+Yes, a beagle named... Rex. Definitely Rex. Not Gus."  
+  - Where were you really at 21:00?: "THEO MARSH: Where were you really at 21:00?
+...The Lucky Clover Casino. From 6 to close. I lost my car keys in a bet. Twice. But I didn't touch payroll."  
+  - What did Doug say about Gus?: "LINDA CRANE: What did Doug say about Gus?
+'I'll look into it.' Then he changed the subject to hot dogs. Twice."  
 - **[D4] Warrant request (the judge signs one)** (warrant, Suspect Files)  
   _The judge will sign exactly one warrant today. The records go to Intel._  
   - Rollin' Kitchens customer file ✔ → E16 after 30s: "Warrant granted. The file reaches Intel in about 30 seconds."  
   - Theo's casino tab: "Granted. It's $3,400 and a pair of car keys. Not this case, though."  
   - The office coffee fund: "Denied. 'Leave the coffee fund alone.'"  
-- **[D19] Quick word: Doug Pruitt, about next week** (interview, Suspect Files) · opens when Intelligence Analyst pins E06  
+- **[D19] Catch the lie: Doug Pruitt, about next week** (lie, Suspect Files) · opens when Intelligence Analyst pins E06  
   _Doug has a wall calendar. He is standing in front of it._  
   - Is that a mustard stain? (locks 20s): "It's a brooch."  
   - Do you like parades? (locks 20s): "Who told you about the parade? I mean yes."  
@@ -114,7 +107,7 @@ Papyrus & Sons Paper Co. is $48,000 short ahead of Friday's audit. Last night so
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
 - **[D5] Lift the print: binder rings** (lift, Print Compare)  
-  _Dust the rings, then pick the best of three lifts._  
+  _Brush it clean. Tell the Lead what you see._  
   - Lift 1: shredder dust smear (locks 15s): "Confetti. Beautiful, useless confetti."  
   - Lift 2: a partial pinky → inconclusive, E37: "Too small. Could be anyone's pinky. Could be a raccoon."  
   - Lift 3: full green-inked thumb ✔ → E17: "Clean lift! It's in Print Compare now."  
@@ -145,6 +138,7 @@ Papyrus & Sons Paper Co. is $48,000 short ahead of Friday's audit. Last night so
   - Whose print is it? Linda Crane ("Look at the middle. It turns the wrong way.") / Theo Marsh ("The ridges don't meet.") / **Doug Pruitt** ✔ ("Ridge for ridge. It's a match.")  
 
 - **[J2] Scratches on the payroll cabinet** (compare, Lab Request) → E39 (Lab: scratches on the cabinet)  
+  - Somebody shredded the note that came with it. Put it back together (mini game)  
   - What opened this drawer? Linda's calculator holster ("Too close together. It's innocent, and so is the holster.") / **Grill tongs, deluxe** ✔ ("Two teeth, a gap, two teeth. Tongs.") / Theo's lucky dice ("Even gaps. These scratches limp.")  
 
 
@@ -195,8 +189,8 @@ Papyrus & Sons Paper Co. is $48,000 short ahead of Friday's audit. Last night so
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D8] Cross-reference two records** (crossref, Records)  
-  _Pick a pair of entries. If they line up, the station prints a MATCH card for the board._  
+- **[D8] Find the fake: lost property** (crossref, Records)  
+  _One thing on the tray isn't real._  
   - Badge 201 OUT 17:31 + Linda's email (locks 15s): "They line up: Linda asked questions, then went home. Not a crime. Usually."  
   - Badge 202 OUT 17:45 + Theo's 'sales calls': "No match. Theo's 'sales calls' appear in no log anywhere."  
   - #8812 deposits + #8812 outgoing payment ✔ → E20: "MATCH! Printing a card for the board."  
@@ -282,53 +276,54 @@ Papyrus & Sons Paper Co. is $48,000 short ahead of Friday's audit. Last night so
   - How's your back? (locks 20s): "Worse. Thank you for asking."  
   - Where did all the shreds go? ✔ → E35: "Hm. Now there's a story..."  
   - Who leaves the most mess? (locks 20s): "Whoever eats at the printer."  
+- **[D21] Follow the details: who saw it?** (faces, Witness Statements)  
+  _Somebody saw it happen. Find their face._  
+  - The face that fits ✔ → next hop: "It's Rosa! You can ring them now."  
 
 - **[J6] Interview: Rosa, cleaning crew** (witness, Witness Statements) → E22 (Signed statement: Rosa, cleaning crew)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: What do you clean first? ("The coffee machine. Out of pity.") / Do they pay you well? ("They pay me in pens.") / **Which floor were you on?** ✔ ("Second. Right outside accounting.")  
   - Ask: **Were the lights on?** ✔ ("One. Accounting. And a lot of humming.") / Do you like your boss? ("I like his bins. They're honest.") / What's on your trolley? ("Everything. And a sandwich.")  
   - Ask: What's the worst office to clean? ("Sales. Theo leaves lottery tickets everywhere.") / **Did you see anyone inside?** ✔ ("Yes. Let me tell you...") / Can you clean my desk? ("No.")  
 
 - **[J7] Interview: Mr. Fenwick, guard next door** (witness, Witness Statements) → E31 (Signed statement: Mr. Fenwick)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: **How long did you look?** ✔ ("A second or so. I was busy.") / Do you know everyone here? ("By their shoes.") / Do you work every evening? ("It feels like it.")  
   - Ask: What did you have for lunch? ("That's between me and the fridge.") / **Did she say anything?** ✔ ("No. Which isn't like her, now I think of it.") / Can you spell your name? ("Yes.")  
   - Ask: Did you see the driver? ("Nope. Tinted windows. Very mysterious car.") / **Which end do you count the spaces from?** ✔ ("The street end. Everybody does. Don't they?") / Do you like Ms. Crane? ("She brings me muffins. Bran. I don't like bran.")  
 
 - **[J8] Scene visit: the accounting office** (scene, Scene Photos) → E23 (Close-up: green pen under the desk)  
-  - Back stairs The banister ("Very clean. Rosa was here.") / A lost glove ("It's been here since spring. It has a name now.") / **The bottom step** ✔ ("Confetti. Tiny payroll confetti.")  
-  - Parking lot **Space 3** ✔ ("A drip of mustard, still wet.") / Space 2 ("One dice-shaped air freshener.") / The bike rack ("One wheel. No bike. A different case.")  
-  - Accounting The shredder ("Full. Emotionally unavailable.") / **Under the desk** ✔ ("A green pen, with a label on it.") / The window ("A pigeon. It's judging you.")  
+  - Search the scene (mini game) finds Back stairs: The bottom step ("Confetti. Tiny payroll confetti."); Parking lot: Space 3 ("A drip of mustard, still wet."); Accounting: Under the desk ("A green pen, with a label on it.")  
 
 - **[J9] Whose car was it?** (identify, Scene Photos) → E42 (ID report: the car in the lot)  
-  - Rosa saw it at half past seven. Linda's car ("Very tidy. There's a filing cabinet in it.") / Theo's car ("He said the sticker came with it.") / **Doug's car** ✔ ("You can smell the match.")  
+  - Rosa saw it at half past seven. What fits the description? (mini game) finds **Doug's car**: Big and brown, Grill sticker, Smells of onions  
 
-## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)
+## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees their nerves)
 
-Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on another question only bad cop adds 1. Stress 7+ = lawyer, interview over. Stress 4-6 after round 3 = crack.
+Ask the sore question the way the chart in the manual says: once in 2 rounds (easy) or twice in 3 (tricky, brutal) and they crack. In brutal drawers they want a lawyer after 2 mistakes.
 
 **Linda Crane** · cracks → E24 (Interview: Linda Crane (rattled)): "Fine. I kept a copy. I'll tell you what's on it."  
-- Round 1: sore = "Who has a key to accounting?" · tell: _She touches the key ring on her calculator holster whenever keys come up._  
+- Round 1: sore = "Who has a key to accounting?" · why: _She touches the key ring on her calculator holster whenever keys come up._  
   lie: "Keys? I don't hand out keys. I barely hand out staples." · calm: "I left at 17:30. My bus is at 17:42. I have never missed it."  
-- Round 2: sore = "Who is Gus Tavish?" · tell: _Her lips go tight every time someone says 'Gus'._  
+- Round 2: sore = "Who is Gus Tavish?" · why: _Her lips go tight every time someone says 'Gus'._  
   lie: "I only asked about him once. Once is not a lot. It's the minimum." · calm: "I use a black pen. Always. Green ink is for monsters."  
-- Round 3: sore = "Passed over for anything lately?" · tell: _She adjusts her glasses chain whenever promotions come up. Hard._  
+- Round 3: sore = "Passed over for anything lately?" · why: _She adjusts her glasses chain whenever promotions come up. Hard._  
   lie: "Passed over? I'm perfectly content as Senior. Senior. Not Head. Fine." · calm: "My money is fine. It's in a spreadsheet. Colour-coded."  
 
 **Theo Marsh** · cracks → E25 (Interview: Theo Marsh (rattled)): "Okay, okay. I wasn't making sales calls. But I saw something."  
-- Round 1: sore = "Where were you at 19:12?" · tell: _He rattles his lucky dice keychain whenever anyone says a time._  
+- Round 1: sore = "Where were you at 19:12?" · why: _He rattles his lucky dice keychain whenever anyone says a time._  
   lie: "19:12? On the phone. Selling. Hard. Very hard selling." · calm: "I left late. Dedicated. Check my call log. Please don't check my call log."  
-- Round 2: sore = "Who touched the payroll binder?" · tell: _He checks his hair in the window whenever the binder comes up._  
+- Round 2: sore = "Who touched the payroll binder?" · why: _He checks his hair in the window whenever the binder comes up._  
   lie: "Never touched it. Never even seen it. Is it nice? I bet it's nice." · calm: "Gus? Never met him. Is he in sales? He's not beating my numbers."  
-- Round 3: sore = "Any money trouble?" · tell: _He spins his dice whenever money comes up. Snake eyes, twice._  
+- Round 3: sore = "Any money trouble?" · why: _He spins his dice whenever money comes up. Snake eyes, twice._  
   lie: "Money trouble? I'm Top Seller. It says so on my mug. I bought the mug." · calm: "Side business? I barely have a front business."  
 
 **Doug Pruitt** · cracks → E15 (Interview: Doug Pruitt (cracked)): "Can we take a break? I need to walk my dog. My employee. My dog."  
-- Round 1: sore = "Where were you at 19:12?" · tell: _He clicks his green pen whenever 19:12 comes up. Click click click._  
+- Round 1: sore = "Where were you at 19:12?" · why: _He clicks his green pen whenever 19:12 comes up. Click click click._  
   lie: "I was home by 17:15. Watching a documentary. About shredders. No. About dogs." · calm: "I leave at 17:00 sharp. Everybody knows that. It's my brand."  
-- Round 2: sore = "Who is Gus Tavish?" · tell: _His mustache twitches every time someone says 'Gus'._  
+- Round 2: sore = "Who is Gus Tavish?" · why: _His mustache twitches every time someone says 'Gus'._  
   lie: "Gus is a real person. Good worker. Never late. Never seen. Very private." · calm: "Green is a common colour. Lots of people love green. It's nature's colour."  
-- Round 3: sore = "Got a side business?" · tell: _He licks his lips whenever food or a side business comes up._  
+- Round 3: sore = "Got a side business?" · why: _He licks his lips whenever food or a side business comes up._  
   lie: "Side business? I have one job. And one hot dog. For lunch. A normal amount of hot dogs." · calm: "I'm the office manager. I don't need money. I have the supply closet."  
 
 ## Forensics Lab (Forensic runs one sample per case; wrong pick locks 10 s, wrong reagent order foams over for 20 s)
@@ -414,7 +409,7 @@ Doug Pruitt invented employee 'Gus Tavish', paid him $4,000 a month for a year i
 - Field Investigator pins E14 (Scene photo: accounting office) → Intelligence Analyst gets D16 (Leak trace: the audit memo) → E33 · identify, waiting card: "Three copies of one secret"
 - Lead Investigator pins E03 (Statement: Doug Pruitt) → Forensics Specialist gets D17 (Lab test: the payroll keyboard) → E34 · alibi, waiting card: "A second sample to test"
 - Forensics Specialist pins E09 (Reassembled shred strips) → Field Investigator gets D18 (Re-interview: Rosa, about the bins) → E35 · reconstruct, waiting card: "One more witness question"
-- Intelligence Analyst pins E06 (Account #8812 outgoing payment) → Lead Investigator gets D19 (Quick word: Doug Pruitt, about next week) → E36 · motive, waiting card: "One more question for a suspect"
+- Intelligence Analyst pins E06 (Account #8812 outgoing payment) → Lead Investigator gets D19 (Catch the lie: Doug Pruitt, about next week) → E36 · motive, waiting card: "Somebody told a lie"
 
 **Every replay is dealt again** (P20-03): locker code, Archive box, CCTV decoys, suspect order and minigame options, plus:
 

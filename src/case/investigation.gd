@@ -10,9 +10,11 @@ signal paper_changed
 signal compare_result(evidence_id: String, suspect_index: int, match: bool)
 signal lab_changed(evidence_id: String)
 signal accusation_options_changed
+signal taped_changed
 signal final_answer(state: String, who_name: String, seconds: float)
 signal printer_changed(queue: int)
 signal digs_changed
+signal tasks_changed
 signal dig_result(dig_id: String, index: int, reply: String)
 
 const PRINT_SECONDS: float = 3.0
@@ -30,9 +32,12 @@ var paper: Dictionary = {}  # role -> sheets left (public)
 var labs: Dictionary = {}  # evidence_id -> {"state": "idle"|"running"|"done", "until_ms": int}
 var compares: Dictionary = {}  # evidence_id -> {suspect_index: bool}
 var accusation_options: Dictionary = {}  # "who"|"how"|"why" -> [[token, label] x3, or x2 where the drawer strikes one out] (Lead only)
+var taped: Array[String] = []  # P34-01: which of who, how and why hang on the Supervisor's window (everybody sees that)
+var taped_picks: Dictionary = {}  # field -> token, what those papers say (Lead only)
 var submitted: bool = false
 var suspects: Array = []  # public suspect names, in briefing order
 var digs: Array = []  # P3B: this peer's open minigames, sanitized (labels only, never replies or unlocks)
+var tasks: Array = []  # P33-18: what this player was dealt: [{title, role, parts}]
 var waiting: Array = []  # P24-06: tasks of mine that need a teammate's find first: [{id, role, tool, needs, ask}]
 var dig_state: Dictionary = {}  # dig_id -> {"replies": {index: reply}, "lock_until_ms": int, "done": bool}
 
@@ -46,6 +51,7 @@ var _queue: Array = []  # [{data}]
 var _print_busy_until: int = 0
 var _lab_due: Dictionary = {}  # evidence_id -> ticks_msec
 var _tokens: Dictionary = {}  # field -> {token: real id}
+var _taped: Dictionary = {}  # P34-01: field -> token
 var _final: Dictionary = {}  # {peer, picks, until_ms}
 var _rng := RandomNumberGenerator.new()
 var _on_submit: Callable
@@ -89,6 +95,7 @@ func host_begin(case_data: Dictionary, roles: Dictionary, on_submit: Callable) -
 	_lab_due = {}
 	_lab_started_host = {}
 	_final = {}
+	_taped = {}
 	printed_count = 0
 	submitted = false
 	submitted_by = 0
@@ -134,10 +141,36 @@ func host_begin(case_data: Dictionary, roles: Dictionary, on_submit: Callable) -
 			if g["role"] in held and _dig_host[g["id"]]["open"]:
 				my_digs.append(_sanitize_dig(g))
 		_c_begin.rpc_id(peer, mine, paper, names, opts, my_digs, _waiting_for(held))
+		_c_tasks.rpc_id(peer, _tasks_for(held))
 	_spawn_freebies()
 	var board := board_node()
 	if board:
 		board.host_begin(case_data)
+		_hang_handed(board)
+
+
+## P33-19: a small team finds a few of the clues it was handed on the board already, so there are fewer slots to fill.
+## Which ones is up to the seed, never to what they are worth.
+func _hang_handed(board: InvestigationBoard) -> void:
+	if _case.has("hung"):  # P34-08: part of the proof hangs already, so a small team has less to find
+		for eid: String in _case["hung"]:
+			_hang(board, _by_id[eid])
+		return
+	var left := InvestigationBoard.seats - maxi(1, _roles.size() - 1)  # 2 players: all but one of each, 3 players: all but two
+	if int(_case.get("team", 0)) == 0 or left <= 0:
+		return
+	var r := CaseVariation.Roll.new(int(_case["variant"]["seed"]) + 31)
+	for slot: String in InvestigationBoard.SLOTS:
+		var mine := (_case["evidence"] as Array).filter(func(e: Dictionary) -> bool: return e.get("handed", false) and e.get("slot", "") == slot)
+		for i: int in r.order(mine.size()).slice(0, left):
+			_hang(board, mine[i])
+
+
+func _hang(board: InvestigationBoard, e: Dictionary) -> void:
+	_printed[e["id"]] = true
+	var d := _sheet_data(e, false)
+	d["no"] = int(_numbers.get_or_add(e["id"], _numbers.size() + 1))
+	board.host_hang(d, InvestigationBoard.slot_rect(str(e["slot"])).get_center())
 
 
 func _starts_open(g: Dictionary) -> bool:
@@ -151,6 +184,63 @@ func _waiting_for(held: Array) -> Array:
 		if ch["to"]["role"] in held and not _dig_host[ch["to"]["dig"]]["open"]:
 			out.append({"id": ch["id"], "role": ch["to"]["role"], "tool": _digs_by_id[ch["to"]["dig"]]["tool"], "needs": ch["from"]["role"], "ask": ch["ask"]})
 	return out
+
+
+## P33-18: the set these roles were dealt. A task that needs a teammate first is called by what it asks.
+func _tasks_for(held: Array) -> Array:
+	var all := CaseDealer.tasks_of(_case)
+	var out: Array = []
+	for id: String in all:
+		if not all[id]["role"] in held:
+			continue
+		var title := ""
+		var named: String = all[id]["parts"][-1] if id.begins_with("J") else id  # a job that starts with looking for someone
+		for x: Dictionary in _case["digs"] + _case["jobs"]:
+			if x["id"] == named:
+				title = x["title"]
+		out.append({"title": _chain_of_dig[id]["ask"] if _chain_of_dig.has(id) else title, "role": all[id]["role"], "parts": all[id]["parts"]})
+	return out
+
+
+## This player's own set, as [{title, done}].
+func my_tasks() -> Array:
+	var work := Casework.of(self)
+	return tasks.map(func(t: Dictionary) -> Dictionary:
+		var done := false
+		for i: int in (t["parts"] as Array).size():
+			var id: String = t["parts"][i]
+			var job := work.mine(id)
+			var here := not job.is_empty() or digs.any(func(g: Dictionary) -> bool: return g["id"] == id)
+			var ok: bool = job.get("done", false) if not job.is_empty() else dig_state.get(id, {}).get("done", false)
+			if i == 0:
+				done = here and ok
+			elif here:
+				done = done and ok
+		var where := ""  # P33-23: the next bit of it, if that isn't on the computer
+		for x: Dictionary in digs + work.jobs:
+			if x["id"] in t["parts"] and not (x["done"] if x.has("done") else dig_state.get(x["id"], {}).get("done", false)):
+				where = MiniGames.where_of(x) if where == "" else where
+		return {"title": t["title"], "role": t["role"], "done": done, "where": where})
+
+
+## P33-21, host: how many of these roles' tasks are done, and how many they were dealt, for the playtest log.
+func host_tasks(held: Array) -> Array:
+	var work := Casework.of(self)
+	var mine := _tasks_for(held)
+	var finished := mine.filter(func(t: Dictionary) -> bool:
+		var id: String = t["parts"][0]
+		if not _dig_host.has(id):
+			return work.host_state(id).get("done", false)
+		return _dig_host[id]["solved"] or (_dig_host[id]["done"] and (t["parts"] as Array).size() == 1))  # a smudge isn't it yet
+	return [finished.size(), mine.size()]
+
+
+## P34-13, for the playtest log: how many clues of the proof the team has, of how many. A case with one culprit has none.
+func host_proof() -> Array:
+	if not _case.has("ending"):
+		return [0, 0]
+	var need := CaseEndings.needed(_case)
+	return [need.filter(func(id: String) -> bool: return _visible(_by_id[id])).size(), need.size()]
 
 
 func board_node() -> InvestigationBoard:
@@ -172,6 +262,10 @@ func _sanitize(e: Dictionary) -> Dictionary:
 	var out := {"id": e["id"], "role": e["role"], "tool": e["tool"], "kind": e["kind"], "title": e["title"], "body": e["body"], "type": EvidenceType.of(e)}
 	if e.has("timestamp"):
 		out["timestamp"] = e["timestamp"]
+	if e.has("slot"):
+		out["slot"] = e["slot"]  # P33-19: WHO, HOW or WHY, in big letters on it
+	if e.get("handed", false):
+		out["handed"] = true  # P33-18
 	if e.has("model"):
 		out["model"] = e["model"]  # P29-05: which evidence model illustrates it
 	if e.has("confidence") and _matched(e) != "":
@@ -188,7 +282,7 @@ func _sanitize(e: Dictionary) -> Dictionary:
 func _sanitize_dig(g: Dictionary) -> Dictionary:
 	## P3B: a minigame as the player sees it. Replies, unlock targets and timings stay on the host.
 	var opts: Array = []
-	for o: Dictionary in g["options"]:
+	for o: Dictionary in g["options"] if not MiniGames.KIND_OF.has(g["action"]) else []:  # P33: those are dealt by MiniGames
 		var po := {"label": o["label"]}
 		if o.has("pos"):
 			po["pos"] = o["pos"]
@@ -329,6 +423,15 @@ func _open() -> bool:
 	return true
 
 
+## P33-23: may this player use what stands on their desk right now?
+func stations_open(peer: int) -> bool:
+	var d := _distractions()
+	if d and d.stations_locked():
+		_c_toast.rpc_id(peer, "Not now. Get out first." if d.drill_until_ms > Time.get_ticks_msec() else "Not yet. Give it a moment.")
+		return false
+	return _active()
+
+
 func _station_ok(role: String) -> bool:
 	## P19-05: nothing works at a station whose computer has crashed.
 	var i := _office().get_node_or_null("Interruptions") as Interruptions
@@ -404,32 +507,6 @@ func request_theory(text: String) -> void:
 	Activity.note(self, peer, "theory")
 
 
-## P26-08: two things on the board that can't both be right, picked by the red string between them. The card says what
-## the string says. Nobody is told whether the Lead is right.
-@rpc("any_peer", "call_local", "reliable")
-func request_clash(sid: String) -> void:
-	if _open():
-		host_clash(_sender(), sid)
-
-
-func host_clash(peer: int, sid: String) -> bool:
-	var board := board_node()
-	if not _may_card(peer) or board == null or not board.strings.has(sid) or board.strings[sid]["t"] != "contradicts":
-		return false
-	var ends: Array = []
-	for k: String in ["a", "b"]:
-		var iid: String = board.strings[sid][k]
-		if not board.items.has(iid):
-			return false
-		ends.append(InvestigationBoard.short_of(board.items[iid]["d"]).merged({"iid": iid}))
-	_card(peer, EvidenceType.CLASH, "%s\n\ncan't be true if\n\n%s" % [_line_of(ends[0]), _line_of(ends[1])], {"piece": "clash", "big": "THESE CLASH", "fact": "", "ends": ends})
-	return true
-
-
-static func _line_of(end: Dictionary) -> String:
-	return "%s %s" % [end["no"], end["big"]] if end["no"] != "" else str(end["big"])
-
-
 ## P26-08: somebody who could have done it, and why the Lead thinks so.
 @rpc("any_peer", "call_local", "reliable")
 func request_chance(suspect: int, reason: int) -> void:
@@ -443,31 +520,6 @@ func host_chance(peer: int, suspect: int, reason: int) -> bool:
 		return false
 	var s: Dictionary = list[suspect]
 	_card(peer, EvidenceType.CHANCE, "%s.\n%s." % [s["name"], CHANCES[reason]], {"piece": "chance", "big": str(s["name"]).to_upper(), "fact": CHANCES[reason]}, {"mug": s.get("mug", {})})
-	return true
-
-
-## P26-07: the TIMELINE as it hangs right now, on one sheet of the Lead's paper.
-@rpc("any_peer", "call_local", "reliable")
-func request_timeline() -> void:
-	if _open():
-		host_timeline(_sender())
-
-
-func host_timeline(peer: int) -> bool:
-	var board := board_node()
-	if not _may_card(peer) or board == null:
-		return false
-	var row := board.timeline_row()
-	if row.size() < 2:
-		_c_toast.rpc_id(peer, "Pin two things with a time on them in the TIMELINE first.")
-		return false
-	if int(paper[Roles.LEAD]) <= 0:
-		_c_toast.rpc_id(peer, PAPER_LINES[0])
-		return false
-	paper[Roles.LEAD] = int(paper[Roles.LEAD]) - 1
-	_c_paper.rpc(paper)
-	var lines := row.map(func(d: Dictionary) -> String: return "%s  %s" % [d["time"], _line_of(d)])
-	_card(peer, EvidenceType.TIMELINE, "\n".join(lines), {"piece": "strip", "big": "%d THINGS, IN ORDER" % row.size(), "fact": "%s to %s" % [row[0]["time"], row.back()["time"]]})
 	return true
 
 
@@ -591,23 +643,49 @@ func request_dig(dig_id: String, index: int) -> void:
 		return
 	var peer := _sender()
 	var g: Dictionary = _digs_by_id.get(dig_id, {})
-	if g.is_empty() or not (g["role"] in _roles.get(peer, [])) or not _station_ok(g["role"]):
+	if g.is_empty() or MiniGames.KIND_OF.has(g["action"]) or not (g["role"] in _roles.get(peer, [])) or not _station_ok(g["role"]):
 		return
+	_dig(peer, g, index)
+
+
+## P33: a mini game was won, or ended with a result that proves nothing (false if this dig has none of those).
+func host_game_over(dig_id: String, won: bool) -> bool:
+	var g: Dictionary = _digs_by_id[dig_id]
+	if won and g["action"] in ["phone", "travel", "timeline"]:  # the line is open, the map has its times, the gap has a question for everybody
+		for i: int in (g["options"] as Array).size():
+			_dig(0, g, i)
+		return true
+	for i: int in (g["options"] as Array).size():
+		var o: Dictionary = g["options"][i]
+		if (won and (o.has("unlocks") or o.get("next", false))) or (not won and o.has("inconclusive")):
+			_dig(0, g, i)
+			return true
+	return false
+
+
+func dig_open(dig_id: String) -> bool:
+	return (_dig_host.get(dig_id, {}) as Dictionary).get("open", false)
+
+
+func _dig(peer: int, g: Dictionary, index: int) -> void:
+	var dig_id: String = g["id"]
 	var st: Dictionary = _dig_host[dig_id]
 	var options: Array = g["options"]
 	if not st["open"] or st["done"] or index < 0 or index >= options.size():
 		return
 	if g.has("stops") and not st["ordered"]:
 		return  # P20-02: the trail has to make sense before anyone can say where it ends
-	var repeat: bool = g.get("repeat", false)
+	var repeat: bool = g.get("repeat", false) and not MiniGames.KIND_OF.has(g["action"])
 	if st["used"].has(index) and not repeat:
 		return
 	var now := Time.get_ticks_msec()
 	if now < int(st["lock_ms"]):
-		_c_toast.rpc_id(peer, "Hang on, that's still going. %ds." % ceili((int(st["lock_ms"]) - now) / 1000.0))
+		if peer != 0:
+			_c_toast.rpc_id(peer, "Hang on, that's still going. %ds." % ceili((int(st["lock_ms"]) - now) / 1000.0))
 		return
 	st["used"][index] = true
-	Activity.note(self, peer, "dig")
+	if peer != 0:
+		Activity.note(self, peer, "dig")
 	var o: Dictionary = options[index]
 	var scale := _director().wait_scale() * Assist.factor(self, "station:" + str(g["role"]))  # P14-04: a helper halves the waits
 	var lock_s := 0.0
@@ -678,6 +756,7 @@ func _open_followups(dig_id: String) -> void:
 	for g: Dictionary in _digs_by_id.values():
 		if str(g.get("requires", "")) == dig_id:
 			_open_dig(g)
+	(_office().get_node("Casework") as Casework).host_open_after(dig_id)  # P33
 
 
 func _open_dig(g: Dictionary) -> bool:
@@ -686,6 +765,7 @@ func _open_dig(g: Dictionary) -> bool:
 	_dig_host[g["id"]]["open"] = true
 	for p: int in _holders(g["role"]):
 		_c_dig_open.rpc_id(p, _sanitize_dig(g), str((_chain_of_dig.get(g["id"], {}) as Dictionary).get("id", "")))
+	(_office().get_node("MiniGames") as MiniGames).host_opened(g["id"])
 	return true
 
 
@@ -768,14 +848,39 @@ func unlocked_ids() -> Array:
 	return _unlocked.keys()
 
 
+func is_lead(peer: int) -> bool:
+	return Roles.LEAD in _roles.get(peer, [])
+
+
+## P34-01: the Lead tapes one answer to the Supervisor's window. The third one hands it all in, so that is request_final.
+@rpc("any_peer", "call_local", "reliable")
+func request_tape(field: String, token: String) -> void:
+	if not _open() or submitted or not _final.is_empty() or not is_lead(_sender()) or not field in AnswerSpot.FIELDS:
+		return
+	if not (_tokens[field] as Dictionary).has(token) or (_taped.size() == 2 and not _taped.has(field)):
+		return
+	_taped[field] = token
+	var room := _office().get_node_or_null("SupervisorRoom") as SupervisorRoom
+	if room:
+		room.host_knock()  # he has a look
+	_send_taped()
+
+
+func _send_taped() -> void:
+	for peer: int in Net.players:
+		_c_taped.rpc_id(peer, _taped.keys(), _taped if is_lead(peer) else {})
+
+
 @rpc("any_peer", "call_local", "reliable")
 func request_final(picks: Dictionary) -> void:
-	## Lead starts holding "submit": everyone sees FINAL ANSWER? for 3 s; letting go cancels.
+	## Lead holds the last paper against the glass: everyone sees FINAL ANSWER? for 3 s; letting go cancels.
+	## What isn't in `picks` is on the window already.
 	if not _open() or submitted:
 		return
 	var peer := _sender()
-	if not (Roles.LEAD in _roles.get(peer, [])) or not _station_ok(Roles.LEAD):
+	if not is_lead(peer):
 		return
+	picks = _taped.merged(picks, true)
 	for field: String in ["who", "how", "why"]:
 		if not (_tokens[field] as Dictionary).has(str(picks.get(field, ""))):
 			return
@@ -808,11 +913,14 @@ func _submit(peer: int, picks: Dictionary) -> void:
 			if pair[0] == picks[field]:
 				chosen[field] = pair[1]
 	_c_final.rpc("done", Net.display_name(peer), 0.0)
+	_taped = {"who": picks["who"], "how": picks["how"], "why": picks["why"]}
+	_send_taped()
 	submitted_by = peer
 	_on_submit.call(correct, chosen)
 
 
-## P3-11 + P4-09: score per design section 11. Each of the case's 3 key links on the board = 5.
+## P3-11 + P4-09: score per design section 11. The steps of the proof that are on the board share 15 points: with three
+## key links that is 5 each (P34-08).
 ## P27-03: each thing rightly hung under NOT TRUE = 5, up to 10, and a wrong one takes 5 of those back.
 func score(solved: bool, seconds_left: float, seconds_total: float) -> Dictionary:
 	var left := 0
@@ -820,10 +928,11 @@ func score(solved: bool, seconds_left: float, seconds_total: float) -> Dictionar
 		left += int(paper[r])
 	var board := board_node()
 	var found := board.key_links_found() if board else 0
+	var steps := (_case.get("key_links", []) as Array).size()
 	var said := graded_calls()
 	var parts := {
 		"solved": 60 if solved else 0,
-		"links": 5 * found,
+		"links": roundi(15.0 * found / maxi(1, steps)),
 		"calls": clampi(5 * ((said["right"] as Array).size() - (said["wrong"] as Array).size()), 0, 10),
 		"time": int(round(10.0 * clampf(seconds_left / maxf(1.0, seconds_total), 0.0, 1.0))),
 		"paper": mini(5, left),
@@ -833,7 +942,7 @@ func score(solved: bool, seconds_left: float, seconds_total: float) -> Dictionar
 		total += int(parts[k])
 	parts["total"] = total
 	parts["key_found"] = found
-	parts["key_total"] = (_case.get("key_links", []) as Array).size()
+	parts["key_total"] = steps
 	parts["calls_right"] = (said["right"] as Array).size()
 	parts["calls_wrong"] = (said["wrong"] as Array).size()
 	return parts
@@ -854,7 +963,7 @@ func graded_calls() -> Dictionary:
 	return out
 
 
-## P27-05: who found what, for the results paper: the three key links and everything that wasn't true. Built once the
+## P27-05: who found what, for the results paper: the steps of the proof and everything that wasn't true. Built once the
 ## case is over; the director keeps it from the office ghosts.
 func recap() -> Dictionary:
 	var board := board_node()
@@ -865,7 +974,8 @@ func recap() -> Dictionary:
 			var ends: Array = [s["a"], s["b"]].map(func(i: String) -> String: return str(board.items[i]["d"].get("eid", "")) if board.items.has(i) else "")
 			if s["t"] == k["type"] and k["a"] in ends and k["b"] in ends:
 				tied = str(s.get("nm", ""))
-		links.append({"q": k["answers"], "ends": [_found(k["a"]), _found(k["b"])], "tied": tied, "type": k["type"]})
+		var ends: Array = [k["a"], k["b"]].filter(func(i: String) -> bool: return i != "").map(_found)  # P34-08: some clues say it alone
+		links.append({"q": k["answers"], "ends": ends, "tied": tied, "type": k["type"]})
 	var said := graded_calls()
 	var untrue: Array = []
 	for u: Dictionary in (_case.get("reliability", {}) as Dictionary).get("untrue", []):
@@ -934,7 +1044,9 @@ func host_sync_to(peer: int) -> void:
 	_c_resume.rpc_id(peer, {
 		"evidence": mine, "paper": paper, "suspects": names, "digs": my_digs, "waiting": _waiting_for(held), "dig_state": states, "labs": my_labs,
 		"compares": my_compares, "options": _public_options() if Roles.LEAD in held else {},
+		"taped": _taped.keys(), "taped_picks": _taped if Roles.LEAD in held else {},
 	})
+	_c_tasks.rpc_id(peer, _tasks_for(held))
 	_c_printer.rpc_id(peer, _queue.size())
 
 
@@ -964,7 +1076,16 @@ func host_snapshot(_to_pid: Dictionary) -> Dictionary:
 		"unlocked": _unlocked.keys(), "printed": _printed.keys(), "numbers": _numbers.duplicate(), "compares": _compares_host.duplicate(true), "sheets": sheets,
 		"signed": _signed.duplicate(), "checks": _checks.duplicate(),
 		"packed": _packed.duplicate(), "hung": _hung.duplicate(),
+		"taped": _taped_ids(),
 	}
+
+
+## The tokens are made up again when a case is resumed, so the snapshot keeps what the papers really say.
+func _taped_ids() -> Dictionary:
+	var out := {}
+	for field: String in _taped:
+		out[field] = _tokens[field][_taped[field]]
+	return out
 
 
 func host_restore(s: Dictionary, _to_peer: Dictionary) -> void:
@@ -991,6 +1112,11 @@ func host_restore(s: Dictionary, _to_peer: Dictionary) -> void:
 	_checks = s.get("checks", {})
 	_packed = s.get("packed", {})
 	_hung = s.get("hung", {})
+	_taped = {}
+	for field: String in s.get("taped", {}):
+		var token: Variant = (_tokens[field] as Dictionary).find_key(s["taped"][field])
+		if token != null:  # the paper that got crossed off this time
+			_taped[field] = token
 	for n: Node in get_tree().get_nodes_in_group("sheets"):
 		n.queue_free()  # the fresh briefing cards: the snapshot has the ones that were really lying around
 	for sh: Dictionary in s["sheets"]:
@@ -1007,6 +1133,7 @@ func _c_resume(s: Dictionary) -> void:
 	accusation_options = s["options"]
 	compares = s["compares"]
 	submitted = false
+	_c_taped(s["taped"], s["taped_picks"])
 	var now := Time.get_ticks_msec()
 	labs = {}
 	for eid: String in s["labs"]:
@@ -1031,7 +1158,7 @@ func _sheet_data(e: Dictionary, lab_result: bool) -> Dictionary:
 		pin["fact"] = "it's %s" % who
 	return {
 		"title": e["title"], "text": _cut(e["body"]) if _director().condition() == "landscape" else e["body"], "kind": e["kind"], "stamp": e.get("timestamp", ""),
-		"eid": e["id"], "role": Roles.NAMES[e["role"]] if not lab_result else "Lab result",
+		"eid": e["id"], "slot": e.get("slot", ""), "role": Roles.NAMES[e["role"]] if not lab_result else "Lab result",
 		"model": e.get("model", ""), "pin": pin,  # P29-13: what it looks like on the board
 		"type": EvidenceType.of(e), "label": _label(e, who),
 	}
@@ -1129,18 +1256,29 @@ func _c_begin(items: Array, p: Dictionary, names: Array, options: Dictionary, my
 	labs = {}
 	compares = {}
 	submitted = false
+	_c_taped([], {})
 	evidence_changed.emit()
 	paper_changed.emit()
 	accusation_options_changed.emit()
 
 
 @rpc("authority", "call_local", "reliable")
+func _c_tasks(list: Array) -> void:
+	tasks = list
+	tasks_changed.emit()
+
+
+@rpc("authority", "call_local", "reliable")
 func _c_end() -> void:
 	evidence = []
+	tasks = []
+	tasks_changed.emit()
 	digs = []
 	waiting = []
 	dig_state = {}
 	accusation_options = {}
+	accusation_options_changed.emit()
+	_c_taped([], {})
 	labs = {}
 	compares = {}
 	evidence_changed.emit()
@@ -1246,6 +1384,13 @@ func _c_lab_done(evidence_id: String, body: String, pin: Dictionary) -> void:
 			e["body"] = body
 			e["pin"] = pin
 	lab_changed.emit(evidence_id)
+
+
+@rpc("authority", "call_local", "reliable")
+func _c_taped(fields: Array, picks: Dictionary) -> void:
+	taped.assign(fields)
+	taped_picks = picks
+	taped_changed.emit()
 
 
 @rpc("authority", "call_local", "reliable")

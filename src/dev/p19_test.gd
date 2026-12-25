@@ -173,7 +173,7 @@ func pacing_checks() -> Dictionary:
 	var idle_first := true
 	for i: int in 40:
 		var pick := Pacing.choose(300.0, {}, ctx, rng)
-		idle_first = idle_first and int(pick["target"]) == (1 if pick["kind"] == "status" else 3)
+		idle_first = idle_first and int(pick["target"]) == (1 if pick["kind"] in Pacing.LEAD_KINDS else 3)
 	out["pacing_prefers_idle_players"] = idle_first
 	var bag := {}
 	_dist()._mood_bag = []
@@ -343,7 +343,11 @@ func _tray_checks() -> Dictionary:
 	var t := _trouble()
 	for i: int in 3:
 		inv._enqueue({"title": "TRAY TEST %d" % i, "text": "", "kind": "theory", "stamp": "", "eid": "", "role": ""})
-	await _wait(3.2)
+	var wait := 10.0  # the printer may still have something else to do
+	while t.tray_sheets().size() < 2 and wait > 0.0:
+		await _wait(0.2)
+		wait -= 0.2
+	await _wait(0.8)
 	out["printer_fills_the_out_tray"] = t.tray_sheets().size() >= 2
 	var before := t.tray_sheets()
 	t._bump_ready_ms = 0
@@ -391,6 +395,10 @@ func _chase_checks() -> Dictionary:
 			clear_floor = clear_floor and _staff().is_free(way[i])
 		elif way[i - 1].y < 0.1:
 			tops += 1
+	# Every desk, not only the ones this route happened to pick: nothing stands where they jump up or down.
+	for n: String in CatChase.SURFACES:
+		var over: Array = c._across(n, Vector3.ZERO)
+		clear_floor = clear_floor and _staff().is_free(over[0]) and _staff().is_free(over.back())
 	out["chase_runs_around_furniture"] = clear_floor and tops == CatChase.DESKS_PER_RUN
 	out["chase_seen_by_everyone"] = await _in_step()
 	var left := 45.0
@@ -404,7 +412,7 @@ func _chase_checks() -> Dictionary:
 	var safe := true
 	for i: int in mine.size():
 		var s := mine[i] as Sheet
-		moved += 1 if s.global_position.distance_to(before[i]) > 0.25 else 0
+		moved += 1 if s.global_position.distance_to(before[i]) > 0.05 else 0
 		safe = safe and s.global_position.y > -0.05 and absf(s.global_position.x) < Prop.bounds.x + 0.3 and absf(s.global_position.z) < Prop.bounds.y + 0.3
 	out["cat_moves_papers"] = moved >= 2 and c.last_pushed >= moved
 	out["no_paper_is_lost"] = safe

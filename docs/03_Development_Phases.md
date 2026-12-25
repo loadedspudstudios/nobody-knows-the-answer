@@ -1,5 +1,7 @@
 # Development Phases and Tasks
 
+Version 1.0 · 2026-12-24 · Case Depth added: Phases 34 to 39, one per case drawer
+
 Version 0.9 · 2026-12-23 · Phase 32 built: six case drawers from easy to unsolvable, and eight new cases
 
 Version 0.8 · 2026-12-22 · Phase 31 built: a female body, more clothes, hair and skin tones, ridiculous hats, and a comic intro you make yourself
@@ -31,12 +33,14 @@ Order rationale: networking and the session state machine come first because eve
 | 5 | **31: character expansion** (female body, skin tones, hats, comic intros) | Built out of order at Josh's request; Josh's playtest open |
 | 6 | **28: social behavior** (emotes, custom stickers, claimed desk items) | Built; Josh's playtest open |
 | 6b | **32: six case drawers** (18 cases, easy to unsolvable) | Built at Josh's request; Josh's playtest open |
+| 6c | 33: role mini games and the Lead's manual | Built; Josh's playtests open |
+| 6d | **34 to 39: Case Depth** (2 or 3 culprits per case, deeper proof per drawer; one phase per drawer, Easy first) | Designed, not started |
 | 7 | 7: external playtest of the full game | Not started |
 | 8 | 22: final polish | Not started |
 | 9 | 23: Steam (was Phase 8) | Not started |
 | After launch | C1 to C11 content roadmap (C11: 30-piece murder weapon library) (some items pulled forward into 14 to 21; C9 art detail can run alongside any step before 22) | |
 
-**Next to build: Phase 33, role mini games and the Lead's manual** (approved by Josh 2026-12-23). It comes after Phase 32 and before step 7, because it changes how every role plays.
+**Next to build: Phase 34, Case Depth for the Easy drawer** (`docs/10_Case_Depth.md`, asked for by Josh 2026-12-24). Phases 34 to 39 come before step 7, because they change what every case asks of a team.
 
 ---
 
@@ -651,11 +655,11 @@ Every department's evidence goes through one chain: receive, discover, capture, 
   - Professional: all three right is SURE, the last and one other is HALF SURE.
   - Aggressive: only two questions, both have to be right, and then they're SURE.
   - Otherwise they won't sign, and you ring again after 10 seconds. Nobody loses a statement for good.
-- **Suspect interviews** (P26-03): the Interrogation Room belongs to Field, on Field's paper. The Lead is told when somebody is in the chair and has a stool at the glass. With 2 or 3 players the Lead and Field are the same person, so somebody else watches.
+- **Suspect interviews** (P26-03): the Interrogation Room belongs to Field, on Field's paper. The Lead is told when somebody is in the chair and has a stool at the glass. Since P33-01 the Lead and Field are always two people, so the stool always has somebody to sit on it.
 - **Is it true?** (P26-04): every statement says NOT CHECKED. Field picks one line and asks Intelligence or Forensics. Whatever they send back shows on the statement (`CHECKED: #4`, or nothing found). It never says whether the line is true.
 - **Scene visit** (J8, `SceneView`): three places, three things to look at in each. The report names what was found in the first two places; the photo of the third has a red ring round it, on the page and on the board. Nine warm pictures drawn in code, the same nine places the cameras know.
 - **Identification** (J9): three things somebody said, three profiles, one that fits all three. Prints an ID REPORT with three ticks.
-- **Lead cards** (Theory Cards tab, P26-07 and P26-08): Theory (as before), Contradiction (pick one of the red strings on the board; the card has both things with a red X between them and hangs itself on its string), Opportunity (suspect, then had a way in / was there / no alibi) and the timeline as it hangs right now (1 sheet). Cards repeat what the board already says. They never tell the Lead whether they're right, and carry no stamps or question marks (P29-13).
+- **Lead cards** (Theory Cards tab, P26-07 and P26-08; only Theory and Opportunity are left since P33-16): Theory (as before), Contradiction (pick one of the red strings on the board; the card has both things with a red X between them and hangs itself on its string), Opportunity (suspect, then had a way in / was there / no alibi) and the timeline as it hangs right now (1 sheet). Cards repeat what the board already says. They never tell the Lead whether they're right, and carry no stamps or question marks (P29-13).
 - **What the Lead still has of their own:** suspect files, one "Quick word" question by phone per suspect (nobody confesses to it any more) and the warrant. What a suspect says when they crack now goes to Field. In cases 001, 004 and 008 the personnel file from the Archive still goes to the Lead.
 - Models: PROP_WatchStool, PROP_FieldClipboard, PROP_StatementPad ([plans and renders](img/p26_models.jpg)).
 - Pictures: [Field](img/p26_field.jpg), [Lead](img/p26_lead.jpg), [pages and board](img/p26_pages.jpg). To take them: `-- --host --screenshot=/tmp/x --p26_shots` (`CASE=case_05 --unlock_all` for another case, `PART=jobs` or `PART=cards` for half of them). Checks: `src/dev/p26_test.gd` inside the autotest.
@@ -846,40 +850,245 @@ Added 2026-12-23 at Josh's request. The list of mini games, the rules they follo
 
 **Step 1: the manual, with one mini game per role.** Playtest this before building the rest.
 
+_Status 2026-12-23: step 1 built (P33-01 to P33-06), P33-07 is Josh's playtest. Choices made on the way, all easy to change:_
+
+- **Teams** (P33-01): 2 players are Lead / everything else, 3 are Lead / Forensics + Intelligence / Field, because no key link of any case sits inside Forensics + Intelligence. Two people can no longer be kept from holding Who, How and Why together, so the "nobody knows" rule starts at 3 players. "Nobody can solve it without the Lead" now comes from the manual.
+- **A mini game stands in for a dig** (P33-02): `lift` is Lift the print, `crossref` is Find the fake, and the new action `faces` is Follow the details. Solving it gives what the dig gave. Follow the details (D21 in every case) finds the witness, and only then can Field ring them (J6).
+- **The manual** (P33-03) opens with [T] anywhere, on top of whatever is open. One tab per mini game, one page per kind of dirt, tray or artist. The case folder shows the weather and a stamp, dealt per case and per replay.
+- **Strikes** (P33-04): the clock runs at 1.1, 1.2 and 1.3 times the speed. A wrong answer also locks that table for 8 s and lays it out again, so guessing never beats asking.
+- **Levels** are `mini` in `data/case_tiers.json`: the drawer's level, and how many kinds play one step harder.
+- **Two left on the table?** From Tricky up the right print has a smudged twin. Lifting that one is a strike and gives the "inconclusive" result, which opens the long way round (D20).
+
 | ID | Task | Owner | Size |
 |---|---|---|---|
-| P33-01 | Rules update: Rule of Three covers menus and answers, not things you search through (CLAUDE.md, design doc, validator); the Lead only leads in teams of 2 and 3 (`Roles.slots_for`, `Assist`, hand-over when somebody leaves, the validator's 2-player split) | C | M |
-| P33-02 | Mini game core: one module format with `level` (easy, tricky, brutal) and a seed. The host builds the puzzle and its manual rules together, checks answers, and sends the evidence half to the role and the rules half to the Lead. Built on `Casework` and the digs | C | L |
-| P33-03 | The manual (L1): a book with tabs the Lead opens anywhere, pages drawn with PaperKit, rules dealt again each case, case folder facts (number, stamps, weather) on the folder | C | L |
-| P33-04 | Strikes: a wrong answer speeds the clock up a little, up to 3, shown to everybody | C | S |
-| P33-05 | First three mini games at all three levels: Lift the print (F1), Find the fake (I1), Follow the details (D6) | C | L |
-| P33-06 | Autotest: only the Lead gets manual pages, nobody gets the other half, ghosts get neither, no answer leaves the host; every seed of every level can be solved from the manual alone | C | M |
-| P33-07 | Playtest: is it fun to describe and to be described to? Is the Lead swamped with 3 people calling? Tune before step 2 | J | S |
+| P33-01 ✅ | Rules update: Rule of Three covers menus and answers, not things you search through (CLAUDE.md, design doc, validator); the Lead only leads in teams of 2 and 3 (`Roles.slots_for`, `Assist`, hand-over when somebody leaves, the validator's 2-player split) | C | M |
+| P33-02 ✅ | Mini game core: one module format with `level` (easy, tricky, brutal) and a seed. The host builds the puzzle and its manual rules together, checks answers, and sends the evidence half to the role and the rules half to the Lead. Built on `Casework` and the digs | C | L |
+| P33-03 ✅ | The manual (L1): a book with tabs the Lead opens anywhere, pages drawn with PaperKit, rules dealt again each case, case folder facts (number, stamps, weather) on the folder | C | L |
+| P33-04 ✅ | Strikes: a wrong answer speeds the clock up a little, up to 3, shown to everybody | C | S |
+| P33-05 ✅ | First three mini games at all three levels: Lift the print (F1), Find the fake (I1), Follow the details (D6) | C | L |
+| P33-06 ✅ | Autotest: only the Lead gets manual pages, nobody gets the other half, ghosts get neither, no answer leaves the host; every seed of every level can be solved from the manual alone | C | M |
+| P33-07 🟡 | Playtest: is it fun to describe and to be described to? Is the Lead swamped with 3 people calling? Tune before step 2 | J | S |
 
 **Step 2: the other mini games**, one pull request per row.
 
+_P33-08:_ a mini game can also stand in for one step of a lab job (`MiniGames.STEP_KIND`, id `J1/0`). `uv` is the UV lamp search, `compare` is Match the pattern (so the exam's print and the lab job), and every `labtest` dig is Mix the chemicals until F5 takes its share. No reference is a perfect twin any more: what the sample was found on spoils one part of it, and the manual says which part. Easy lamps show 3 marks, not 1, or there would be nothing to ask the Lead.
+
+_P33-09:_ the lab test a teammate asks for (`D17` or `D18`) is Run the right test; the others stay Mix the chemicals. Put it back together is a new first step (`ripped`) of the lab's compare job in every case: somebody shredded the note that came with the sample. That is a stand-in until the dealer (P33-18) hands mini games out. An answer can now be any whole number, so an order of 13 pieces fits (`MiniGame.count`).
+
+_P33-10:_ one step of each of Intelligence's three jobs is a mini game now: the odd transaction (`money`), the camera (`camera`) and the first step of a search (`record`). The case still writes the options of those steps, but only the right one's `label` and `reply` are used. The other steps are played as before. The manual has a chip per role at the top right, and shows only that role's tabs.
+
+_P33-11:_ the phone trace (`phone`) is the oscilloscope now, and getting through plays all three calls. The second step of a search (`message`) is Crack the message. The words of the note come from a fixed list in `MessageGame`, never from the case.
+
+_P33-12:_ Phone a witness (`phone`) is how both interviews start now, instead of choosing Friendly, Professional or Aggressive. The tone the call ends on decides how they answer the three questions after it, and being hung up on makes them HALF SURE at best. A statement they won't sign no longer means ringing again: you ask the three questions again. Search the scene (`tape`) replaces the three "what stands out?" pictures. The tapes show a house, an office and a backyard from `TapeGame`, and getting it right tells you what turned up at the case's own three places.
+
+_P33-13:_ What fits the description? (`fits`) is the identify job in Scene Photos now. The photos are vans, suitcases or toolboxes from `FitsGame`; the ID report still names the case's own thing. Two of those reports were about a person (cases 004 and 009), so they are about that person's glasses and jacket now. Could they get there? (`route`) replaces the clicks of the travel check (`travel`): drawing the quickest way gets all three replies.
+
+_P33-14:_ The stress sums are gone. Field points at a question before asking it (the mouse on a card is enough), and the suspect reacts. Whoever stands at the glass sees the reaction on a card with the suspect's face, but never which question it was. The new page in the manual (`NervesGame`) says which reactions hurt and whether to be the good cop, the bad cop or say nothing. Which page depends on the drink on the table, and only Field sees that. Question and way both right hurts them: once in 2 rounds (easy) or twice in 3 (tricky, brutal) and they crack. In brutal drawers they want a lawyer after 2 mistakes. It isn't a strike when it goes wrong, because there is only one interview per case. The question that hurts still comes from the case, so the `tell` lines are only on the case sheets now.
+
+_P33-15:_ Convince the judge (`warrant` digs, `JudgeGame`) is the Lead's own mini game, in Suspect Files. The Lead picks one of three wordings for each line of a letter. Everybody else knows one thing about the judge (lunch, pet or mood), on the last page of their own case file, and the manual says what that makes the judge want to hear. After a wrong letter a Brutal judge stays cross four times as long. Rescue the manual is a new interruption that only the Lead gets (`manual` in `Pacing`, `MiniGames.host_spoil`). It hits a page the team still needs: coffee to wipe off (easy), a page in three pieces to put in order (tricky), or a page whose other half is stuck to a teammate's shoe (brutal). That teammate has to walk over to the Lead. They are told about the shoe, never what the page says.
+
+_P33-16:_ Build the timeline (`timeline`, `TimelineGame`, `D1` in every case) and Catch the lie (`lie`, `LieGame`, opened by a teammate's pin: `D19`, or `D17` in cases 011, 012, 015 and 017) are the Lead's own, in Suspect Files. The Lead only sees cards or blank lines. The team has the words, on extra last pages of their own case file: what they heard last night by a watch that runs fast or slow, or whole statements in local slang. The host sends each player only their own role's pages (`MiniGames.notes`), and they change after a wrong answer. None of it is about the case. The timeline earns one answer from each suspect (`options`: the question and `NAME: question`, a new line, the answer); the lie earns the hidden item Quick word used to. Both replace the old Contradiction card and the printed timeline on the Lead's computer. The board keeps its red strings and its TIMELINE section, and still never says who is right.
+
+_P33-17:_ [Four models](img/p33_models.jpg) stand on the desks whose mini games they belong to: the TV cart and the face board with Field, the oscilloscope with Intelligence, the manual on the Lead's side of the island (`Office.DESK_THINGS`). Since P33-23 you use them by hand. Pictures: `-- --host --screenshot=/tmp/x --p33_desks`.
+
+_P33-18:_ `CaseDealer` (src/case/case_dealer.gd, twin tools/case_dealer.py) takes the dealt case and the size of the team and leaves only the tasks that team gets.
+
+- **A task** is one dig or one job. The second try at a smudged print belongs to its first try, and Follow the details belongs to the witness it finds. That makes six tasks for each department and three for the Lead in every case. The four side rooms are extra and open to everybody, as before.
+- **How many** is `tasks` (least and most, per player) and `lead` in `data/case_tiers.json`. In drawers A and B a job that would be two mini games in a row is only one of them (`short`).
+- **What** is random from the case seed and the team size. Tasks with a clue the team can't do without come first: the ends of the key links, then what clears the frame. Everybody gets at least one task that needs the manual, and a player with several departments gets them mixed.
+- **The rest** is handed over: those clues are in the file from the start, listed last and marked "came with the case". A two-player team in drawer F has more must-have clues than tasks, so a few of those are handed over too.
+- Each player sees their own set as a checklist at the edge of the screen. The manual only has pages for what was dealt.
+- Tests and pictures get every task (`deal_all`), unless started with `--deal`; the second case of the full test is always dealt. `tools/check_variants.py` compares both dealers.
+
+_P33-19:_ every clue says which question it speaks to: `slot` in the case file, `who`, `how` or `why`.
+
+- **On paper:** the word is a dark tag on the corner of everything that hangs on the board, and it comes first in the lists on the computers.
+- **On the board:** `slots` in `data/case_tiers.json` makes 1, 2 or 3 places under each word. A clue snaps into a free place under its own word. Under another word it hangs just above and the board says why in one line. With three places each, NOT TRUE needs the room of the MOTIVE corner, so MOTIVE goes in drawers E and F.
+- **Small teams** start with some of the clues that came with the case already hung, on white tacks: with 2 players one place under each word stays open, with 3 players two (`Investigation._hang_handed`).
+- False clues have labels like all others, and a full board proves nothing. The board never says a place is right.
+- Drawer F prints 3 sheets each instead of 2: nine places and NOT TRUE can't be filled with eight sheets.
+- Pictures: `-- --host --screenshot=/tmp/x --p33_board --deal`.
+
+_P33-20:_ `tools/validate_cases.py` deals each case with 50 seeds for 2, 3 and 4 players. It fails if a clue gets lost, a set has the wrong size, somebody has nothing to ask the Lead about, a chain between teammates can't open, or there aren't enough clues and paper to fill every place. `tools/new_case.py` writes a first guess for `slot`; check it by hand.
+
+_P33-21:_ the playtest log now holds how many of their tasks each player finished, and the strikes. `tools/busy_report.py` prints both per drawer and team size: that is the table to tune `tasks` and `mini` with after P33-22. `tools/case_odds.py` plays the dealt sets, with teammates queueing for the one Lead (`--players 2` to `4`). Its guesses about people were fitted to the targets again, so it only shows which case or team size sticks out. With 4 players it says 75, 67, 57, 40, 20 and 4 percent for drawers A to F; 2 and 3 players land within 6 points of that.
+
+_P33-23:_ Josh: "I want the interaction of the TV, oscilloscope, etc to be the object you highlight and then the UI comes up. It shouldn't be part of the computer."
+
+- `Gadget` (src/office/gadget.gd) is the thing on the desk, `GadgetUI` its screen, and `MiniGames.THING` says which mini games are played that way: Trace the call, Search the scene and Follow the details. The manual opens on [E] too, and still on [T].
+- A thing with something for you to do glints when you are near, like a dropped sheet. Your task list and your leads say where to go ("on the TV").
+- What it earns still lands on the computer, because that is where it gets printed. A crashed computer doesn't stop the things on the desk; a power cut and a fire drill do.
+- On the TV you grab a tape and push it into the VCR (drag it, or click it and then the VCR). Nothing plays until you do.
+- Pictures: `KINDS=things,tapes,wave,faces`, `--p33_shots`.
+
+_P33-24:_ Josh: "The chemicals should be on a chemistry lab to interact with, fingerprint should be an open case of microscope glass searching for the right one, or placing the evidence under the microscope to rotate and look through all the prints." He got both, on the microscope on the Forensics desk (`MicroscopeTables`):
+
+- Lift the print: put the evidence on the stage, turn it, and brush the dirt off in the lens. The marks come past one by one.
+- Match the pattern: the sample is under one lens. Take a glass slide out of the open case ([PROP_SlideCase](img/p33_slidecase.jpg)) and put it under the other. The exam table in the lab ends at the same microscope: photograph the print, then find its slide.
+- Put it back together is laid out there too, because its pieces lead to the thing you match.
+- One thing can now hold several digs and jobs ("Next one"), and a job goes on there until it is finished: `MiniGames.on_thing()`. The report can be packed right there.
+- Pictures: `KINDS=things,lift,match,ripped`, `--p33_shots`.
+
+_P33-25:_ the chemistry lab is [a bench of its own](img/p33_chembench.jpg) (PROP_ChemBench) against the wall by the Forensics desk. Mix the chemicals (`ChemTable`): take a bottle off the shelf and pour it into the flask; click an empty one to take it out again. Run the right test is the machine at the other end. The HANG IN THERE poster and its plant moved half a metre to make room.
+
+_P33-26:_ the rest of the desk. Field phones witnesses on the phone, looks at photos on the clipboard and finds the route on the map on the wall next to TEAMWORK. Intelligence has [a tray of cards](img/p33_cardtray.jpg) (PROP_CardTray) and a filing cabinet by the CCTV room for records and coded messages. The Lead has a phone to the judge and a notepad for the timeline and the lie, both on the island. Every table is drawn on the thing it belongs to (`MiniArt.top`). Follow the money and the Camera wall stay on the computer, because that is where bank records and camera pictures live; the Forensics exam (Hidden marks) stays on the exam table in the lab. Small moves to make room: the rubber duck, three desk plants and two floor plants.
+- A new one: a line in `Gadget.WHAT`, `MiniGames.THING` and `MiniGames.WHERE`, and the thing itself in office.gd. The check p33_every_thing_is_there fails if one is missing.
+
 | ID | Task | Owner | Size |
 |---|---|---|---|
-| P33-08 | Forensics, upgraded: Match the pattern (F2), UV lamp search (F3), Mix the chemicals (F4) | C | L |
-| P33-09 | Forensics, new: Run the right test (F5), Put it back together (F6) | C | L |
-| P33-10 | Intelligence, upgraded: Follow the money (I2), Camera wall (I3), Find the right record (I5) | C | L |
-| P33-11 | Intelligence, new: Trace the call on the oscilloscope (I4), Crack the message (I6) | C | L |
-| P33-12 | Field, calls and tapes: Phone a witness (D1), Search the scene on VHS (D2) | C | L |
-| P33-13 | Field, objects and routes: What fits the description? for objects only (D3), Could they get there? on the PC map (D4) | C | L |
-| P33-14 | Interrogation as a pair: Question a suspect (D5) with Behind the glass (L3), and the chart of nerves in the manual | C | M |
-| P33-15 | Lead: Rescue the manual (L2), tied to the Phase 19 interruptions; Convince the judge (L4) | C | M |
-| P33-16 | Lead: Build the timeline (L5) and Catch the lie (L6) check the answer and give a new lead. No stamps or "!?" on the board (P29-13). Quick word goes | C | M |
-| P33-17 | Models through the pipeline (art list B40): old TV with VCR and tapes, oscilloscope, face board, the manual | C+J | L |
+| P33-08 ✅ | Forensics, upgraded: Match the pattern (F2), UV lamp search (F3), Mix the chemicals (F4) | C | L |
+| P33-09 ✅ | Forensics, new: Run the right test (F5), Put it back together (F6) | C | L |
+| P33-10 ✅ | Intelligence, upgraded: Follow the money (I2), Camera wall (I3), Find the right record (I5) | C | L |
+| P33-11 ✅ | Intelligence, new: Trace the call on the oscilloscope (I4), Crack the message (I6) | C | L |
+| P33-12 ✅ | Field, calls and tapes: Phone a witness (D1), Search the scene on VHS (D2) | C | L |
+| P33-13 ✅ | Field, objects and routes: What fits the description? for objects only (D3), Could they get there? on the PC map (D4) | C | L |
+| P33-14 ✅ | Interrogation as a pair: Question a suspect (D5) with Behind the glass (L3), and the chart of nerves in the manual | C | M |
+| P33-15 ✅ | Lead: Rescue the manual (L2), tied to the Phase 19 interruptions; Convince the judge (L4) | C | M |
+| P33-16 ✅ | Lead: Build the timeline (L5) and Catch the lie (L6) check the answer and give a new lead. No stamps or "!?" on the board (P29-13). Quick word goes | C | M |
+| P33-17 ✅ | Models through the pipeline (art list B40): old TV with VCR and tapes, oscilloscope, face board, the manual | C+J | L |
 
 **Step 3: cases that deal their own set.**
 
 | ID | Task | Owner | Size |
 |---|---|---|---|
-| P33-18 | Dealer: task counts and levels per drawer in `data/case_tiers.json`, a random set per player from the case seed, clues the team must have always dealt, the rest handed over at the start | C | L |
-| P33-19 | WHO, HOW and WHY labels on every object on the board, with matching slots: 1 each in A and B, 2 in C and D, 3 in E and F. False clues are labelled too; the board never says a slot is right | C | M |
-| P33-20 | Convert all 18 cases to the new format; validator: every deal can be solved at 2, 3 and 4 players, and fills every slot | C | L |
-| P33-21 | Refit `tools/case_odds.py` and `tools/busy_report.py` to the new tasks; full smoke test with 4 clients | C | M |
+| P33-18 ✅ | Dealer: task counts and levels per drawer in `data/case_tiers.json`, a random set per player from the case seed, clues the team must have always dealt, the rest handed over at the start | C | L |
+| P33-19 ✅ | WHO, HOW and WHY labels on every object on the board, with matching slots: 1 each in A and B, 2 in C and D, 3 in E and F. False clues are labelled too; the board never says a slot is right | C | M |
+| P33-20 ✅ | Convert all 18 cases to the new format; validator: every deal can be solved at 2, 3 and 4 players, and fills every slot | C | L |
+| P33-21 ✅ | Refit `tools/case_odds.py` and `tools/busy_report.py` to the new tasks; full smoke test with 4 clients | C | M |
+| P33-23 ✅ | The TV, the oscilloscope, the face board and the manual are used by hand: highlight one, press [E], its own screen opens. They leave the computer. VHS tapes are dragged into the VCR (Josh, 2026-12-23) | C | M |
+| P33-24 ✅ | The microscope: put the evidence under it, turn it and look through the prints; an open case of glass slides to match with (Josh, 2026-12-23) | C | L |
+| P33-25 ✅ | The chemistry lab: a bench where you pour the bottles into the flask by hand, and run the test machine (Josh, 2026-12-23) | C | L |
+| P33-26 ✅ | A thing for every other mini game that fits one: phone, clipboard, wall map, card tray, filing cabinet, and for the Lead a phone and a notepad (Josh, 2026-12-23) | L F I | L |
 | P33-22 | Playtest one case from every drawer, then tune the counts and levels | J | M |
+
+## Phases 34 to 39: Case Depth (run before Phase 7)
+
+Added 2026-12-24 at Josh's request. The structure, the numbers and the culprits of all 18 cases are in [`10_Case_Depth.md`](10_Case_Depth.md). In short: every case gets 2 or 3 possible culprits, the clues that prove the answer come out of the mini games, and each drawer needs one more clue than the drawer before it.
+
+One phase per drawer, easiest first, so every phase ends with three finished cases to play. Phase 34 also builds the machinery the others use. Until its phase comes, a drawer plays as it does today.
+
+| Phase | Drawer | Cases | Clues needed (2 / 3 / 4 players) | Culprits | New culprits to write | What the drawer adds |
+|---|---|---|---|---|---|---|
+| 34 | A Easy | 001, 006, 008 | 3 / 4 / 5 | 3 each | 6 | The structure itself |
+| 35 | B Medium | 002, 007, 009 | 4 / 5 / 6 | 3 each | 6 | All three questions need a pair of clues |
+| 36 | C Tricky | 003, 004, 005 | 5 / 6 / 7 | 3 each | 6 | The first chain, and clashes that need a third clue |
+| 37 | D Hard | 010, 011, 012 | 6 / 7 / 8 | 2 each | 3 | Two chains, and clues that no longer name anybody |
+| 38 | E Brutal | 013, 014, 015 | 7 / 8 / 9 | 2 each | 3 | A chain for every question, around the framed suspect |
+| 39 | F Unsolvable | 016, 017, 018 | 8 / 9 / 10 | 2 each | 3 | A four-clue chain where no clue says it outright |
+
+**"A case" in the tasks below means:** its theme, every culprit's proof, secrets and room scenes, a pass over the opening so that it gives nothing away, a cold read of every culprit, the case sheet, and the validator green for 2, 3 and 4 players.
+
+## Phase 34: Case Depth, Easy
+
+**Exit test:** the same team plays case 001 three times and meets more than one culprit; nobody can tell which from the opening; no team can answer before anybody has played a mini game; a new team of 4 solves it in 12 minutes.
+
+| ID | Task | Owner | Size |
+|---|---|---|---|
+| P34-01 ✅ | The answer goes on the Supervisor's side window: three places (WHO, HOW, WHY), papers that face in, the last one held for 3 seconds. The Accusation Form leaves the Lead's computer (Josh, 2026-12-24) | C | M |
+| P34-02 ✅ | The verdict on the Supervisor's desk: fade to black, a lamp flickers on, the three papers, his hand with a green SOLVED or a red FAILED stamp, then the team photo (Josh, 2026-12-24). Model: the hand | C | M |
+| P34-03 ✅ | Case format: `theme`, `endings` with `proof`, `ways` and `first_on_board`, and the ladder in `data/case_tiers.json`. Cases without `endings` still load. `CASES_README.md`, `CLAUDE.md` and `tools/new_case.py` updated | C | M |
+| P34-04 ✅ | The proof checker in `tools/validate_cases.py`: one answer with all needed clues, two or more without any one of them, counts against the ladder, the same opening in every ending. With tests that break each rule | C | L |
+| P34-05 ✅ | Dealing a culprit: `CaseVariation` and `tools/case_variants.py` lay the ending over the case. The last culprit is half as likely. In E and F a lost case keeps its culprit. Resume and rejoin keep it too. The ending never leaves the host | C | L |
+| P34-06 ✅ | Dealing the mini games: `CaseDealer` and `tools/case_dealer.py` pick one of a clue's `ways`, deal needed clues first, avoid the last run's mini games, use the task numbers per team size, and never hand over a needed clue | C | L |
+| P34-07 ✅ | The Lead's three mini games can each earn a needed clue (Build the timeline gives none today) | C | M |
+| P34-08 ✅ | The board: clues that already hang there for 2 and 3 players, and scoring and the recap page by steps of the proof instead of three key links | C | M |
+| P34-09 ✅ | Case 001 The Purloined Prize Pumpkin: Marty, Gordon, Wendy | C | L |
+| P34-10 ✅ | Case 006 Where Is Mittens?: Kevin, Dennis, Barb | C | L |
+| P34-11 ✅ | Case 008 Twelve Minus One Penguins: Rex, Nina, Dolly | C | L |
+| P34-12 ✅ | Culprits caught: small mugshots on the folder and in the case record, "1 of 3". The Archive keeps one report per culprit | C | M |
+| P34-13 ✅ | `tools/case_odds.py` and `tools/busy_report.py` count needed clues; autotest: no ending, proof or `ways` reaches a client; full smoke test with 4 clients | C | M |
+| P34-14 | Playtest each Easy case twice, then tune tasks and clock. Decide whether knowing the culprits makes How and Why too easy | J | M |
+**How it was built**
+
+_P34-01:_ three `AnswerSpot`s hang on the west pane next to the door of the Supervisor's office (`SupervisorRoom`). [E] opens `AnswerUI`: three cards, what the team hung on the board for that question, and one button. `Investigation.request_tape` puts one up and `request_final` takes the last one with the 3 second hold.
+- Everybody is told which papers are up (`taped`). What they say (`taped_picks`) goes to the Lead only, and the back of the paper is blank.
+- The blinds peek when a paper goes up. A crashed island computer doesn't matter here, but a fire drill does.
+- A saved case keeps what the papers say as case ids, because the tokens are made up again when it is resumed.
+
+_P34-02:_ `VerdictScene` plays on every machine from the results the host sent: black, a lamp that needs a few tries, three papers, [his hand](img/p34_bosshand.jpg) (PROP_BossHand) and [the stamp](img/p34_verdict.jpg). It takes about 8 seconds and [Space] skips it for yourself. The host gives the results that much longer.
+- Then the pages: staff photo with poses and titles, front page, who found what. [Space] on the last one says you are done.
+- When the clock runs out it goes straight to the photo.
+- Pictures: `--p34_shots` for the window and the ending, `--p34_verdict` for the stamp.
+
+_P34-03, P34-05:_ `CaseEndings` lays one ending over the case: its clues, its solution, what the side rooms turn up. `CaseVariation` does it for every seed but 0. The ending has dice of its own, so adding one doesn't change what else a seed deals. `Director.deal_seed` draws again half of the time when it lands on the last culprit, and in E and F it keeps the culprit until somebody solves the case.
+- Seed 0 is still the case as it was first written. The old tests play that one.
+- The names of the mini games had to become neutral too ("Lab test: something sticky"), or the task list would give the answer away.
+
+_P34-04:_ `tools/case_proof.py`, run by the validator. It checks every ending at 2, 3 and 4 players, 50 deals each, and has a selftest that breaks a good case in 17 ways.
+
+_P34-06, P34-07:_ `CaseEndings.deal` gives every player the needed clues of their departments first, each from one of its `ways`, and stays away from the mini games in `Agency.played`. All three of the Lead's mini games can earn the clue for Why. With 2 players the Lead has one task and the other player one to three.
+
+_P34-08:_ `first_on_board` hangs one clue for 3 players and two for 2, on the place they belong to. The 15 points for links are shared over the steps of the proof, and a step of one clue counts when it hangs under its own word.
+
+_P34-09 to P34-11:_ nine endings for 001, 006 and 008. The false witnesses of 008 now saw it too early in the afternoon, because Dolly's live video could no longer clear her when she did it herself.
+- Claude read the needed clues of all nine endings on their own. That was not a blind read, because Claude wrote them. P34-14 is the real test.
+
+_P34-12:_ [three small photos](img/p34_caught.jpg) on the folder and on the page of an old case, filled in as culprits get caught (`CaughtRow`, `Director.agency_public["caught"]`). Everybody in the office sees them. The Archive already keeps one report per case played.
+- Pictures: `--p34_caught`.
+
+_P34-13:_ `--autotest --part=endings` on the host plays all three cases with another culprit than the first one and looks through everything the clients were sent. `tools/case_odds.py` now puts Easy at 91 to 92% for 2, 3 and 4 players against a target of 85%; it is a model, so P34-14 decides. `tools/busy_report.py` prints how much of the proof a team had and which culprits were caught.
+
+
+## Phase 35: Case Depth, Medium
+
+**Exit test:** every question needs two clues from two people, and a team that solved a case last week still has to prove it this week.
+
+| ID | Task | Owner | Size |
+|---|---|---|---|
+| P35-01 | Medium rules on: 6 clues, three untrue things, ruled-out steps for How | C | S |
+| P35-02 | Case 002 The Shredder Job: Doug, Linda, Theo | C | L |
+| P35-03 | Case 007 The Button Job: Vera, Harold, Pearl | C | L |
+| P35-04 | Case 009 The Sauce Must Not Leave: Jasper, Bruno, Tilly. Must fit two sheets of paper each | C | L |
+| P35-05 | Playtest and tune | J | M |
+
+## Phase 36: Case Depth, Tricky
+
+**Exit test:** testers use red twine for a clash and then go looking for the clue that settles it, without being told to.
+
+| ID | Task | Owner | Size |
+|---|---|---|---|
+| P36-01 | Chains: a step's result can be the end of another step, in the checker, the scoring and the recap page. Every clash needs a clue that settles it | C | M |
+| P36-02 | Case 003 The Missing Millionaire: Percy, Cassandra, Mr. Higgins | C | L |
+| P36-03 | Case 004 Death at the Karaoke Bar: Rhonda, Kyle, Mei | C | L |
+| P36-04 | Case 005 The Lighthouse Gala: Nadia, Felix, Vivian | C | L |
+| P36-05 | Playtest and tune the clock (first guess 18 minutes) | J | M |
+
+## Phase 37: Case Depth, Hard
+
+**Exit test:** no needed clue for Who names the culprit by itself, and testers can say afterwards which clue made it click.
+
+| ID | Task | Owner | Size |
+|---|---|---|---|
+| P37-01 | Clues that describe instead of name: a check that lists every needed clue holding a suspect's name, pass or job, and fails above the drawer's limit | C | M |
+| P37-02 | Case 010 Murder at the Talent Show: Gloria, Dr. Holm. Must still work with the ends of the prints cut off | C | L |
+| P37-03 | Case 011 The Big Cheese Has Rolled: Fern, Colin | C | L |
+| P37-04 | Case 012 Legs Eleven Has Leaked: Dot, Nigel | C | L |
+| P37-05 | Playtest and tune the clock (first guess 18 minutes) | J | M |
+
+## Phase 38: Case Depth, Brutal
+
+**Exit test:** most teams accuse the framed suspect the first time, and agree afterwards that the clues were fair.
+
+| ID | Task | Owner | Size |
+|---|---|---|---|
+| P38-01 | The frame with two endings: the same framed suspect and opening in both, cleared by earned clues in each. The checker proves the frame falls apart | C | M |
+| P38-02 | Case 013 Nobody Is In The Badger: Walt, Ron | C | L |
+| P38-03 | Case 014 Death by Trifle: Marigold, Toby | C | L |
+| P38-04 | Case 015 The Number 12 Is Late: Enid, Sheila | C | L |
+| P38-05 | Playtest and tune the clock (first guess 17 minutes) | J | M |
+
+## Phase 39: Case Depth, Unsolvable
+
+**Exit test:** about 1 team in 20 solves it, and a team that lost can read the report of a later win and see that every step was there.
+
+| ID | Task | Owner | Size |
+|---|---|---|---|
+| P39-01 | Unsolvable rules on: a chain of four clues and five untrue things, checked at 2, 3 and 4 players | C | M |
+| P39-02 | Case 016 Murder on the Miniature Express: Dr. Tack, Percy | C | L |
+| P39-03 | Case 017 Nobody Leaked It: Rhoda, Buck | C | L |
+| P39-04 | Case 018 Where Is Everybody?: Lottie, Dame Honoria. Must still work with a lost voice | C | L |
+| P39-05 | Compare all six drawers in `busy_report.py` and level the ladder | C | S |
+| P39-06 | Playtest and tune the clock (first guess 14 minutes) | J | M |
 
 ## Phase 22: Final polish (after the external playtest)
 
@@ -1092,6 +1301,6 @@ Nine families: 4 + 4 + 3 + 3 + 3 + 3 + 4 + 3 + 3 = 30. Every family has 3 to 5 m
 
 ## Critical path
 
-P0-03 → P0-04 → P1-01 → P1-03 → P2-04 → P3-01 → P3-02 → P3-08 → P3B-01 → P4-01 → P4-04 → P5-01 → (side rooms) → P14-01 → P14-02 → P15-02 → P16-02 → P17-02 → P19-01 → P20-03 → P24-01 → P24-06 → P25-01 → P26-02 → P27-03 → P7 → P22 → P23-02
+P0-03 → P0-04 → P1-01 → P1-03 → P2-04 → P3-01 → P3-02 → P3-08 → P3B-01 → P4-01 → P4-04 → P5-01 → (side rooms) → P14-01 → P14-02 → P15-02 → P16-02 → P17-02 → P19-01 → P20-03 → P24-01 → P24-06 → P25-01 → P26-02 → P27-03 → P34-04 → P34-06 → P34-09 → P7 → P22 → P23-02
 
 The biggest risks are **idle players** (P14-01 measures it before anything else is built on top), **reconnect** (P16-02 is the largest networking task and touches every private data path), **board feel** (P4-03, P4-04: if pinning and stringing isn't satisfying, the signature mechanic fails) and **case clarity** (paper playtests in P0-09 de-risk this cheaply). Added 2026-12-21: **evidence chores** (P24-09: if carrying evidence feels like busywork, shorten the chain before adding more departments' tools). Prototype P4-03 and P4-04 as a single-player toy in Phase 1 spare time if possible.

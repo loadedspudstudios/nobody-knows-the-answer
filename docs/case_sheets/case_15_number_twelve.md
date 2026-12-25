@@ -46,27 +46,20 @@ The Number 12 bus is late. It's now three hours late. It was parked outside the 
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D1] Quick word: Sheila Crank** (interview, Suspect Files)  
-  _She's breathing hard for somebody who had a bun._  
-  - Where's the bun?: "I put it down. Somewhere with lights."  
-  - Who else can drive the 12? (locks 20s): "Nobody. It's got a trick to it. You have to be firm."  
-  - Why was the engine on?: "For the heater. They're old. You'd do the same."  
-- **[D2] Quick word: Gavin Slick** (interview, Suspect Files)  
-  _He's put a sticker on you. You don't know where._  
-  - What's the truck for?: "Rescuing. It's very moving."  
-  - Do you want the route? (locks 20s): "I want what's best for buses. Mine."  
-  - Are those crumbs on your suit?: "Business cake."  
-- **[D3] Quick word: Enid Bracket** (interview, Suspect Files)  
-  _She offers you a barley sugar. The wrapper is already a swan._  
-  - Did you hear the bus go?: "I was at home, dear. It has a lovely engine, though."  
-  - Are your friends all right? (locks 20s): "I should think they're having a paddle. A PANIC. A panic."  
-  - How do you like the council?: "They've got nice paper."  
+- **[D1] Build the timeline** (timeline, Suspect Files)  
+  _Put the night in order. The gap says what to ask._  
+  - Where's the bun?: "SHEILA CRANK: Where's the bun?
+I put it down. Somewhere with lights."  
+  - What's the truck for?: "GAVIN SLICK: What's the truck for?
+Rescuing. It's very moving."  
+  - Did you hear the bus go?: "ENID BRACKET: Did you hear the bus go?
+I was at home, dear. It has a lovely engine, though."  
 - **[D4] Warrant request (the judge signs one)** (warrant, Suspect Files)  
   _The judge gets the Number 12 to work. She's furious. She'll sign exactly one._  
   - Gavin's sticker drawer: "Granted. It's stickers."  
   - Sheila's locker: "You've been in it. It has one sock."  
   - Enid's handbag ✔ → E16 after 30s: "Warrant granted. The list reaches Intel in about 30 seconds."  
-- **[D17] Quick word: Enid Bracket, about letters** (interview, Suspect Files) · opens when Intelligence Analyst pins E06  
+- **[D17] Catch the lie: Enid Bracket, about letters** (lie, Suspect Files) · opens when Intelligence Analyst pins E06  
   _She has got her reading glasses out. She doesn't need them._  
   - Do you write to anybody? (locks 20s): "The King. Now and then. He's very slow."  
   - Did somebody send thirty letters? ✔ → E34: "Thirty? Who told you thirty?"  
@@ -114,7 +107,7 @@ The Number 12 bus is late. It's now three hours late. It was parked outside the 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
 - **[D5] Lift the print: the locker door** (lift, Print Compare)  
-  _Dust the handle, then pick the best of three lifts._  
+  _Brush it clean. Tell the Lead what you see._  
   - Lift 1: a sticker: "'GoGo!' it says. No."  
   - Lift 2: a small, firm thumb ✔ → E17: "Clean lift! It's in Print Compare now."  
   - Lift 3: thirty years of sticky → inconclusive, E37: "It might be a print. It's certainly a sweet."  
@@ -145,6 +138,7 @@ The Number 12 bus is late. It's now three hours late. It was parked outside the 
   - Whose print is it? **Sheila Crank** ✔ ("Ridge for ridge. It's a match.") / Gavin Slick ("Look at the middle. It turns the wrong way.") / Enid Bracket ("Not even close. Different hand.")  
 
 - **[J2] How did the bus leave?** (compare, Lab Request) → E39 (Lab: the marks at the stop)  
+  - Somebody shredded the note that came with it. Put it back together (mini game)  
   - Which marks match the ones at the stop? Towed by a truck ("The back wheels would drag. They don't.") / **Driven, carefully** ✔ ("Straight, even, and a signal. Somebody's proud of this.") / Rolled down the hill ("It'd be in the Post Office.")  
 
 
@@ -195,8 +189,8 @@ The Number 12 bus is late. It's now three hours late. It was parked outside the 
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D8] Cross-reference two logs** (crossref, Surveillance)  
-  _Pick a pair of entries. If they line up, the station prints a MATCH card._  
+- **[D8] Find the fake: lost property** (crossref, Surveillance)  
+  _One thing on the tray isn't real._  
   - Truck out 10:20 + council call 10:15: "They overlap. Same truck, same flute music."  
   - Fob 12 at 10:24 + truck in 11:05 (locks 15s): "No match. Different people, different buns."  
   - Station gate log + every pass in the file ✔ → E20: "MATCH! Printing a timeline card."  
@@ -282,53 +276,54 @@ The Number 12 bus is late. It's now three hours late. It was parked outside the 
   - How much is the bun? (locks 20s): "To you? One badge."  
   - Who came out of the locker door? ✔ → E36: "Only Sheila. She was in a funny mood, though..."  
   - Who drives better, Sheila or Gavin? (locks 20s): "Whoever's not driving. They're usually lovely."  
+- **[D21] Follow the details: who saw it?** (faces, Witness Statements)  
+  _Somebody saw it happen. Find their face._  
+  - The face that fits ✔ → next hop: "It's Mo! You can ring them now."  
 
 - **[J6] Interview: Mo, the bun shop** (witness, Witness Statements) → E22 (Signed statement: Mo)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: Did Sheila buy a bun? ("Yes. She ran off with it. In time to music.") / **Who was driving the bus?** ✔ ("Well, the hat was. I saw the hat.") / Do buses usually signal? ("I had to look up what it meant.")  
   - Ask: **How did the driver look?** ✔ ("Low. Very low. And ever so upright.") / What's in a sad bun? ("Nothing. That's why it's sad.") / Did you wave? ("I did. Sheila never waves. This one nodded.")  
   - Ask: Were the passengers awake? ("No! One of them had a rubber ring on, though.") / Is that man all right? ("He's deciding.") / **What was wrong with the hat?** ✔ ("It was on her nose! It was sitting on her glasses!")  
 
 - **[J7] Interview: Trev, traffic warden** (witness, Witness Statements) → E31 (Signed statement: Trev)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: **What time was this?** ✔ ("10:40. I'd been up since four.") / Do you like your job? ("I've never been so loved.") / Did it stop? ("It couldn't. It was bouncing.")  
   - Ask: Did you see the driver? ("Man in a suit. Party hat. Singing.") / **How did it move?** ✔ ("Sort of... side to side. Up and down. Like a jelly.") / Which way did it go? ("To the park. Where buses go. To... play.")  
   - Ask: Is that ticket for me? ("It's for the pavement. You're on it.") / **What did you write for 'vehicle'?** ✔ ("'Castle, pink, wob...' Hang on. Let me read that again.") / Was it raining? ("Only children. Falling off the back.")  
 
 - **[J8] Scene visit: stop, lockers, shed** (scene, Scene Photos) → E23 (Close-up: the depot mirror)  
-  - The bus stop A bus-shaped gap ("It's very big. It's very sad.") / **A donkey in a headscarf** ✔ ("Stuffed. Somebody left it here to look like a person.") / A timetable ("Fiction.")  
-  - The locker room One sock ("Sheila's. It's a long story.") / A mop ("It has a hat on. It's not THE hat.") / **A seat cushion, missing** ✔ ("There's a square with no dust. Somebody wanted to be taller.")  
-  - The big round mirror **A tourist with a camera** ✔ ("He photographs mirrors. Bless him. He was here at 10:31!") / A pigeon ("It has seen the whole thing. It wants a bun.") / A sticker ("'GoGo!' He got the mirror too.")  
+  - Search the scene (mini game) finds The bus stop: A donkey in a headscarf ("Stuffed. Somebody left it here to look like a person."); The locker room: A seat cushion, missing ("There's a square with no dust. Somebody wanted to be taller."); The big round mirror: A tourist with a camera ("He photographs mirrors. Bless him. He was here at 10:31!")  
 
 - **[J9] What was on the back of the truck?** (identify, Scene Photos) → E42 (ID report: what Trev saw)  
-  - Trev's ticket has three clues on it. The Number 12 bus ("Buses don't wobble. Not that much.") / **A bouncy castle** ✔ ("Somebody's having a birthday.") / A very large jelly ("You're hungry. Have a bun.")  
+  - Trev's ticket has three clues on it. What fits the description? (mini game) finds **A bouncy castle**: Big and square, Has windows, Wobbles  
 
-## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)
+## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees their nerves)
 
-Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on another question only bad cop adds 1. Stress 7+ = lawyer, interview over. Stress 4-6 after round 3 = crack.
+Ask the sore question the way the chart in the manual says: once in 2 rounds (easy) or twice in 3 (tricky, brutal) and they crack. In brutal drawers they want a lawyer after 2 mistakes.
 
 **Sheila Crank** · cracks → E24 (Interview: Sheila Crank (rattled)): "I got a PERFECT! On HARD! And nobody SAW!"  
-- Round 1: sore = "Where were you at half past ten?" · tell: _Her left foot starts tapping at 'half past ten'._  
+- Round 1: sore = "Where were you at half past ten?" · why: _Her left foot starts tapping at 'half past ten'._  
   lie: "Bun! Two minutes! It was a very chewy bun!" · calm: "Can I drive one? Thirty years. You just have to be firm."  
-- Round 2: sore = "What do you think of the Number 12's route?" · tell: _She looks sad when you say 'route'._  
+- Round 2: sore = "What do you think of the Number 12's route?" · why: _She looks sad when you say 'route'._  
   lie: "I love it! Tesco and back! Who'd want more than Tesco and back?" · calm: "They're lovely. They snore in tune."  
-- Round 3: sore = "What's in your pockets?" · tell: _She jingles._  
+- Round 3: sore = "What's in your pockets?" · why: _She jingles._  
   lie: "Nothing! Forty coins! For the... parking!" · calm: "They should bring it back with a full tank, that's all."  
 
 **Gavin Slick** · cracks → E25 (Interview: Gavin Slick (rattled)): "It was a CASTLE! She's SIX! All right? I'm NICE!"  
-- Round 1: sore = "Where were you at half past ten?" · tell: _He wipes icing off his tie at 'half past ten'._  
+- Round 1: sore = "Where were you at half past ten?" · why: _He wipes icing off his tie at 'half past ten'._  
   lie: "At my desk! My desk has a flag on it! Never mind why!" · calm: "I own forty buses. I've never sat in one."  
-- Round 2: sore = "Have you been near the lockers?" · tell: _A sticker falls out of his sleeve._  
+- Round 2: sore = "Have you been near the lockers?" · why: _A sticker falls out of his sleeve._  
   lie: "Lockers? I was in the key cupboard, for stickers! Just stickers!" · calm: "The Thursday Club? Old people. Future customers. Hello!"  
-- Round 3: sore = "Would you like to go to the seaside?" · tell: _His face goes soft at 'seaside'. He puts it back._  
+- Round 3: sore = "Would you like to go to the seaside?" · why: _His face goes soft at 'seaside'. He puts it back._  
   lie: "I hate the seaside! I hate fun! I've got a reputation!" · calm: "Prison. Or a sticker."  
 
 **Enid Bracket** · cracks → E15 (Interview: Enid Bracket (cracked)): "Doreen has never SEEN the SEA!"  
-- Round 1: sore = "What did you have for lunch?" · tell: _She checks an invisible mirror at 'lunch'._  
+- Round 1: sore = "What did you have for lunch?" · why: _She checks an invisible mirror at 'lunch'._  
   lie: "A sandwich, dear. At home. No chips. Who said chips?" · calm: "Can I drive a bus? At my age? What a thing to ask a lady."  
-- Round 2: sore = "Have you been near the lockers?" · tell: _Her handbag shuts itself._  
+- Round 2: sore = "Have you been near the lockers?" · why: _Her handbag shuts itself._  
   lie: "Lockers? What would I want with a locker, dear? I've got a handbag." · calm: "The Thursday Club are my friends. Fourteen of us. Thirteen today."  
-- Round 3: sore = "Would you like to go to the seaside?" · tell: _There's sand in her shoe. It makes a noise._  
+- Round 3: sore = "Would you like to go to the seaside?" · why: _There's sand in her shoe. It makes a noise._  
   lie: "The seaside? It's very far. It's forty-one minutes. I'd imagine." · calm: "I should think a nice warm drink, dear. Whoever they are."  
 
 ## Forensics Lab (Forensic runs one sample per case; wrong pick locks 10 s, wrong reagent order foams over for 20 s)
@@ -418,7 +413,7 @@ Thirty-one times Enid asked the council for a day trip, and thirty-one times the
 **Evidence chains** (pinning the first item opens the task; the other department sees only the kind of task until then)
 
 - Field Investigator pins E13 (Photo: the roundabout) → Intelligence Analyst gets D16 (Getaway route: the three ways out) → E33 · reconstruct, waiting card: "Which way did it turn?"
-- Intelligence Analyst pins E06 (Council inbox: day trips) → Lead Investigator gets D17 (Quick word: Enid Bracket, about letters) → E34 · motive, waiting card: "Ask somebody about their letters"
+- Intelligence Analyst pins E06 (Council inbox: day trips) → Lead Investigator gets D17 (Catch the lie: Enid Bracket, about letters) → E34 · motive, waiting card: "Ask somebody about their letters"
 - Lead Investigator pins E01 (Statement: Sheila Crank) → Forensics Specialist gets D18 (Lab test: a pair of lilac gloves) → E35 · identify, waiting card: "Test what was left by the buns"
 - Forensics Specialist pins E10 (The driver's locker) → Field Investigator gets D19 (Re-interview: Mo, about the lockers) → E36 · identify, waiting card: "Ask who used the lockers"
 

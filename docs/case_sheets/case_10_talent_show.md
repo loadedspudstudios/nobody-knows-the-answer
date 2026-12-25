@@ -46,27 +46,20 @@ Ventriloquist Monty Sparkle was found under a sandbag on the stage of the cruise
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D1] Quick word: Gloria Vane** (interview, Suspect Files)  
-  _Gloria is smiling. She was smiling when you came in._  
-  - How many votes did Duke get?: "Two hundred and... why do you ask, darling?"  
-  - Can you stop smiling? (locks 20s): "No. It was a very expensive smile."  
-  - Who chose the ham?: "A committee. Of me."  
-- **[D2] Quick word: Duke Fontaine** (interview, Suspect Files)  
-  _Duke's hair is dripping on the table._  
-  - Why is your hair wet? (locks 20s): "It's a look. It's called 'Dockside'."  
-  - How do you keep winning?: "People love me. I've never met them, but the numbers are huge."  
-  - Did you like Monty?: "I liked the dummy. The dummy was honest."  
-- **[D3] Quick word: Dr. Ingrid Holm** (interview, Suspect Files)  
-  _Dr. Holm asks you to pick a card._  
-  - What time did he die?: "I took his temperature at twenty past ten. Half a degree down. I leave clocks to clock people."  
-  - Is this your card? (locks 20s): "No. It's never the card."  
-  - Where's the rabbit now?: "Retired. He has a balcony."  
+- **[D1] Build the timeline** (timeline, Suspect Files)  
+  _Put the night in order. The gap says what to ask._  
+  - How many votes did Duke get?: "GLORIA VANE: How many votes did Duke get?
+Two hundred and... why do you ask, darling?"  
+  - Why is your hair wet?: "DUKE FONTAINE: Why is your hair wet?
+It's a look. It's called 'Dockside'."  
+  - What time did he die?: "DR. INGRID HOLM: What time did he die?
+I took his temperature at twenty past ten. Half a degree down. I leave clocks to clock people."  
 - **[D4] Warrant request (the Captain signs one)** (warrant, Suspect Files)  
   _The Captain will sign exactly one warrant tonight. The records go to Intel._  
   - Duke's slippers: "Granted. They're damp. That's all they are."  
   - Gloria's cabin safe ✔ → E16 after 30s: "Warrant granted. The books reach Intel in about 30 seconds."  
   - The rabbit's balcony: "Denied. He's a resident."  
-- **[D19] Quick word: Gloria Vane, about Monty's texts** (interview, Suspect Files) · opens when Intelligence Analyst pins E06  
+- **[D19] Catch the lie: Gloria Vane, about Monty's texts** (lie, Suspect Files) · opens when Intelligence Analyst pins E06  
   _Gloria has turned her phone face down. And sat on it._  
   - What did Monty want to tell the Captain? ✔ → E36: "Tell him? Nothing! Monty was always counting things..."  
   - Is that real gold? (locks 20s): "It's real glitter, darling."  
@@ -114,7 +107,7 @@ Ventriloquist Monty Sparkle was found under a sandbag on the stage of the cruise
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
 - **[D5] Lift the print: the gold scissors** (lift, Print Compare)  
-  _Dust the handle, then pick the best of three lifts._  
+  _Brush it clean. Tell the Lead what you see._  
   - Lift 1: a blob of buffet → inconclusive, E37: "Prawn cocktail. Tuesday's."  
   - Lift 2: a ribbon: "It's just a ribbon."  
   - Lift 3: a clean thumb ✔ → E17: "Clean lift! It's in Print Compare now."  
@@ -149,6 +142,7 @@ Ventriloquist Monty Sparkle was found under a sandbag on the stage of the cruise
   - Whose print is it? Gloria Vane ("Look at the middle. It turns the wrong way.") / **Duke Fontaine** ✔ ("Ridge for ridge. It's a match.") / Dr. Ingrid Holm ("Not even close. Different hand.")  
 
 - **[J2] Marks on the cut rope** (compare, Lab Request) → E39 (Lab: marks on the rope)  
+  - Somebody shredded the note that came with it. Put it back together (mini game)  
   - What cut rope 4? Dr. Holm's trick saw ("Far too many teeth. And it's rubber.") / Cheese knife ("Smooth cut. The cheese is innocent.") / **Gold ribbon scissors** ✔ ("Two blades, meeting in the middle.")  
 
 
@@ -200,8 +194,8 @@ Ventriloquist Monty Sparkle was found under a sandbag on the stage of the cruise
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D8] Cross-reference two logs** (crossref, Surveillance)  
-  _Pick a pair of entries. If they line up, the station prints a MATCH card for the board._  
+- **[D8] Find the fake: lost property** (crossref, Surveillance)  
+  _One thing on the tray isn't real._  
   - Crew card 15 OUT 21:12 + ladder swept: "They line up: that's Barnaby, being tidy."  
   - Hot tub 21:34 + card 01 IN 21:39 (locks 15s): "No match. The tub is on the roof and Duke stays in it."  
   - Card 01 IN 21:39 + thud on the sound desk 21:45 ✔ → E20: "MATCH! Printing a timeline card."  
@@ -210,8 +204,8 @@ Ventriloquist Monty Sparkle was found under a sandbag on the stage of the cruise
   - Cabin 412: ""I'm fine. The trombone's fine. Dr. Holm was marvellous. Please don't call again.""  
   - The engraver on deck 5: ""'DUKE', yes, she ordered it on Monday. I said what if someone else wins? She laughed for ages.""  
   - The bridge: ""Princess Barbara. We changed the clocks at noon. Back one hour. It's all anyone rings about.""  
-- **[D17] Cross-reference: the host's microphone** (crossref, Surveillance) · opens when Lead Investigator pins E01  
-  _The sound desk records every microphone. Which entry goes with it?_  
+- **[D17] Find the fake: the host's microphone** (crossref, Surveillance) · opens when Lead Investigator pins E01  
+  _One thing on the tray isn't real._  
   - Host microphone + hot tub camera 21:34 (locks 15s): "No match. The duck got a different show."  
   - Host microphone + fly loft card 21:39 ✔ → E34: "MATCH! Printing a timeline card."  
   - Host microphone + trombone call 21:38 (locks 15s): "No match. That's another loud noise."  
@@ -286,53 +280,54 @@ Ventriloquist Monty Sparkle was found under a sandbag on the stage of the cruise
   - Do you carry a knife? (locks 20s): "I carry a spoon. It's for the yoghurt."  
   - How many knots do you know? (locks 20s): "Two. Double, and worse."  
   - What on this stage could cut that? ✔ → E35: "Only the big ones. Hang on..."  
+- **[D21] Follow the details: who saw it?** (faces, Witness Statements)  
+  _Somebody saw it happen. Find their face._  
+  - The face that fits ✔ → next hop: "It's Barnaby! You can ring them now."  
 
 - **[J6] Interview: Barnaby, stagehand** (witness, Witness Statements) → E22 (Signed statement: Barnaby)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: What's the best act? ("The interval.") / **Who goes up that ladder?** ✔ ("Me, and anyone with a master card.") / Do you like the sea? ("It never keeps still.")  
   - Ask: How many sandbags are there? ("Eight. I named them. I miss Four.") / Is the ship always this quiet? ("That's the engine. It's sulking.") / **Was anything out of place?** ✔ ("Glitter. On my clean ladder. Gold glitter.")  
   - Ask: **Why is your broom gold?** ✔ ("Funny you should say that...") / Are you a performer? ("I did a backflip in 1987. By accident.") / What's in the sandbags? ("You're a detective, are you?")  
 
 - **[J7] Interview: Mrs. Applegate** (witness, Witness Statements) → E31 (Signed statement: Mrs. Applegate)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: Did you enjoy the show? ("I clapped. I thought it was the end.") / Which cabin are you in? ("The one that moves.") / **How good was your view?** ✔ ("So-so. It's dim back there.")  
   - Ask: **Did she speak to you?** ✔ ("Not a word. I thought that was odd.") / Did you try the ham? ("The ham is why I was backstage.") / Do you like magic? ("I've been sawn in half. It's fine.")  
   - Ask: **Was it hanging on anything?** ✔ ("Well, now you mention it...") / What did the doctor say? ("Nothing. Very rude.") / Did you see her face? ("I looked at the coat, dear. It was a nice coat.")  
 
 - **[J8] Scene visit: the Barnacle Theatre** (scene, Scene Photos) → E23 (Close-up: up in the ropes)  
-  - Backstage The prop skull ("It's plastic. It's also the understudy.") / **Cleat number 4** ✔ ("Empty. The rope end is far too neat.") / The fire curtain ("It has been painted to look like a curtain.")  
-  - Prop table A top hat ("There's a rabbit. It wants a lawyer.") / The ham ("It's evidence. Stop eating it.") / **The ribbon scissors** ✔ ("Back on the wrong hook. With fluff on.")  
-  - Stage, interval Mr. Chips ("He's looking right at you. Stop looking.") / **Up in the ropes** ✔ ("That's a gold elbow!") / The piano ("It's on the trapdoor. Since spring.")  
+  - Search the scene (mini game) finds Backstage: Cleat number 4 ("Empty. The rope end is far too neat."); Prop table: The ribbon scissors ("Back on the wrong hook. With fluff on."); Stage, interval: Up in the ropes ("That's a gold elbow!")  
 
 - **[J9] Whose glitter is it?** (identify, Scene Photos) → E42 (ID report: the glitter)  
-  - Barnaby kept some in a jar. The magic cape ("Sewn on by a surgeon. It's going nowhere.") / The singer's slippers ("They squelch. They don't sparkle.") / **The host's jacket** ✔ ("It's still shedding. It never stops.")  
+  - Barnaby kept some in a jar. What fits the description? (mini game) finds **The host's jacket**: Gold, Sheds on ladders, Smells of hairspray  
 
-## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)
+## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees their nerves)
 
-Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on another question only bad cop adds 1. Stress 7+ = lawyer, interview over. Stress 4-6 after round 3 = crack.
+Ask the sore question the way the chart in the manual says: once in 2 rounds (easy) or twice in 3 (tricky, brutal) and they crack. In brutal drawers they want a lawyer after 2 mistakes.
 
 **Gloria Vane** · cracks → E15 (Interview: Gloria Vane (cracked)): "The SHOW must go ON! That's not a motive, it's a SAYING!"  
-- Round 1: sore = "How are the votes counted?" · tell: _Her smile gets wider when the votes come up. It shouldn't be able to._  
+- Round 1: sore = "How are the votes counted?" · why: _Her smile gets wider when the votes come up. It shouldn't be able to._  
   lie: "Fairly! By me! In the dark! Next question, darling!" · calm: "At the curtain, darling. Ask the ham."  
-- Round 2: sore = "Have you ever been up in the fly loft?" · tell: _Glitter falls off her sleeve when anyone says 'fly loft'._  
+- Round 2: sore = "Have you ever been up in the fly loft?" · why: _Glitter falls off her sleeve when anyone says 'fly loft'._  
   lie: "Never! Not since 1998! I don't even know where the ladder is, and it's got nine rungs!" · calm: "The dummy had better timing than half my acts."  
-- Round 3: sore = "Do you ever bet on the show?" · tell: _She touches a little gold book in her pocket at the word 'bet'._  
+- Round 3: sore = "Do you ever bet on the show?" · why: _She touches a little gold book in her pocket at the word 'bet'._  
   lie: "Bets? On MY show? How much? I mean, how awful!" · calm: "It's an anchor. It's gold. It holds my door open."  
 
 **Duke Fontaine** · cracks → E24 (Interview: Duke Fontaine (rattled)): "Fine! I was in the TUB! In my JACKET! It's dry clean only!"  
-- Round 1: sore = "Where were you during the interval?" · tell: _He squelches when anyone mentions the interval._  
+- Round 1: sore = "Where were you during the interval?" · why: _He squelches when anyone mentions the interval._  
   lie: "My cabin! It's a very humid cabin!" · calm: "Votes? They go in a box. I come out of it."  
-- Round 2: sore = "Have you ever been up in the fly loft?" · tell: _He checks his hands for wrinkles whenever the fly loft comes up._  
+- Round 2: sore = "Have you ever been up in the fly loft?" · why: _He checks his hands for wrinkles whenever the fly loft comes up._  
   lie: "I don't do heights. Or ladders. Or bubbles. Forget bubbles." · calm: "The dummy booed me once. I cried."  
-- Round 3: sore = "What does the Golden Anchor mean to you?" · tell: _He can't look at the trophy when you say 'Golden Anchor'._  
+- Round 3: sore = "What does the Golden Anchor mean to you?" · why: _He can't look at the trophy when you say 'Golden Anchor'._  
   lie: "I earned it! All seven! Probably!" · calm: "Mr. Chips should get his own cabin. With a window."  
 
 **Dr. Ingrid Holm** · cracks → E25 (Interview: Dr. Holm (rattled)): "I came FIRST. By FORTY. I have never told anyone that."  
-- Round 1: sore = "How are the votes counted?" · tell: _A card drops out of her sleeve when the votes come up. It's the two of clubs._  
+- Round 1: sore = "How are the votes counted?" · why: _A card drops out of her sleeve when the votes come up. It's the two of clubs._  
   lie: "I wouldn't know. I came last. I was told I came last." · calm: "In the ship's hospital, with a trombone and its owner."  
-- Round 2: sore = "What did you think of the dummy?" · tell: _She mouths the words when anyone talks about the dummy._  
+- Round 2: sore = "What did you think of the dummy?" · why: _She mouths the words when anyone talks about the dummy._  
   lie: "It said something rude about my rabbit. I'm over it. I am." · calm: "I've not been up there. I get sick on a stool."  
-- Round 3: sore = "What does the Golden Anchor mean to you?" · tell: _She sits up straight at 'Golden Anchor'._  
+- Round 3: sore = "What does the Golden Anchor mean to you?" · why: _She sits up straight at 'Golden Anchor'._  
   lie: "It's just a paperweight. A beautiful paperweight. I've made room for it." · calm: "Bet? I'm a doctor. I only bet on bones."  
 
 ## Forensics Lab (Forensic runs one sample per case; wrong pick locks 10 s, wrong reagent order foams over for 20 s)
@@ -416,9 +411,9 @@ Gloria Vane had been fixing the talent show for years and taking bets on it. Mon
 **Evidence chains** (pinning the first item opens the task; the other department sees only the kind of task until then)
 
 - Field Investigator pins E12 (Witness: Barnaby, stagehand) → Forensics Specialist gets D16 (Time of death: Monty's last interval) → E33 · reconstruct, waiting card: "The time of death"
-- Lead Investigator pins E01 (Statement: Gloria Vane) → Intelligence Analyst gets D17 (Cross-reference: the host's microphone) → E34 · alibi, waiting card: "Two records to compare"
+- Lead Investigator pins E01 (Statement: Gloria Vane) → Intelligence Analyst gets D17 (Find the fake: the host's microphone) → E34 · alibi, waiting card: "Two records to compare"
 - Forensics Specialist pins E10 (Sandbag 4 and its rope end) → Field Investigator gets D18 (Re-interview: Barnaby, about the rope) → E35 · weapon, waiting card: "One more witness question"
-- Intelligence Analyst pins E06 (Texts: Monty and Gloria) → Lead Investigator gets D19 (Quick word: Gloria Vane, about Monty's texts) → E36 · motive, waiting card: "One more question for a suspect"
+- Intelligence Analyst pins E06 (Texts: Monty and Gloria) → Lead Investigator gets D19 (Catch the lie: Gloria Vane, about Monty's texts) → E36 · motive, waiting card: "Somebody told a lie"
 
 **Every replay is dealt again** (P20-03): locker code, Archive box, CCTV decoys, suspect order and minigame options, plus:
 

@@ -2,8 +2,8 @@ class_name SuspectStandIn
 extends Node3D
 ## P10-02: the suspect in the interview chair. Built from the case's public suspect list (names only):
 ## each name always maps to the same mugshot cosmetics. Sits, fidgets, and bobs when answering.
-## The fidget is the same on every screen except behind the glass, where stress makes it worse (a tell only
-## the observer's client shows; the interviewer's client never learns the stress).
+## The fidget is the same on every screen except behind the glass, where a question that comes close makes it worse (a tell only
+## the observer's client shows; the interviewer's client never learns that).
 
 var _visual: Node3D
 var _anim: AnimationPlayer
@@ -79,8 +79,8 @@ func _process(delta: float) -> void:
 		_anim.advance(delta)
 	var iv := _iv()
 	var nerves := 0.25
-	if iv and iv.observer_view.has("stress"):  # behind the glass only
-		nerves = 0.25 + float(iv.observer_view["stress"]) / float(Interrogation.LAWYER_AT) * 1.2
+	if iv and iv.observer_view.has("signs"):  # behind the glass only
+		nerves = 0.25 + float(iv.observer_view["hits"]) * 0.3 + (0.8 if not (iv.observer_view["signs"] as Array).is_empty() else 0.0)
 	_talk_t = maxf(0.0, _talk_t - delta)
 	var talk := sin(_t * 18.0) * 0.012 * (1.0 if _talk_t > 0.0 else 0.0)
 	_visual.position.y = -0.4 + absf(talk)

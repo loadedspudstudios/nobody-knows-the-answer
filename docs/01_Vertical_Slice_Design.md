@@ -19,7 +19,7 @@ A slice playtest is a success when a group of 2 to 4 friends can:
 
 ### The Rule of Three (slice-wide constraint)
 
-Any time a player chooses between things, there are **2 or 3 options, never more**. This applies to every menu, tool list, accusation field, cosmetic category and string type in the slice. Content beyond three options is post-slice work.
+Any time a player chooses between things, there are **2 or 3 options, never more**. This applies to every menu, tool list, accusation field, cosmetic category and string type in the slice. Content beyond three options is post-slice work. Since Phase 33 it covers menus and answers only: things you search through (prints on a trunk, cards on a tray, faces, files) can be more.
 
 | Place a choice happens | Slice options |
 |---|---|
@@ -143,7 +143,7 @@ Four roles in the slice. Each role owns one workstation with exactly three tools
 
 | Role | Station | Tool 1 | Tool 2 | Tool 3 |
 |---|---|---|---|---|
-| Lead Investigator | Case island | Suspect Files (statements and alibis) | Theory Cards (write, set status) | Accusation Form |
+| Lead Investigator | Case island | Suspect Files (statements and alibis) | Theory Cards (write, set status) | The answer on the Supervisor's window (P34-01, not on the computer) |
 | Forensics Specialist | Lab bench | Print Compare (match a lifted print to 3 suspect print cards) | Evidence Exam (inspect item photos for details) | Lab Request (send a sample, result prints in 45s) |
 | Intelligence Analyst | Computer | Phone and Email Logs | Bank and Purchase Records | Camera and Keycard Logs |
 | Field Investigator | Field desk | Witness Statements | Scene Photos | Location Map |
@@ -152,8 +152,8 @@ Four roles in the slice. Each role owns one workstation with exactly three tools
 
 | Players | Assignment |
 |---|---|
-| 2 | P1: Lead + Field. P2: Forensic + Intelligence |
-| 3 | P1: Lead + Field. P2: Forensic. P3: Intelligence |
+| 2 | P1: Lead. P2: Forensic + Intelligence + Field |
+| 3 | P1: Lead. P2: Forensic + Intelligence. P3: Field |
 | 4 | One role each |
 | 5–6 (post-slice) | Add Records Clerk (filing cabinets) and Phone Desk roles |
 
@@ -161,7 +161,8 @@ Four roles in the slice. Each role owns one workstation with exactly three tools
 
 - Ties (two players want the same desk) and unclaimed roles are resolved randomly by the host when the case starts.
 - During the briefing there is a **15-second switch window**: two players who both press the swap button while looking at each other trade roles.
-- With 2 or 3 players, claiming either half of a combined pair (for example Lead) claims the whole pair (Lead + Field).
+- With 2 or 3 players, claiming one half of a combined pair (for example Forensics) claims the whole pair.
+- The Lead only leads (P33-01): they hold the manual, so they never hold evidence too. If the Lead leaves for good, whoever takes over passes their evidence roles to a teammate, as long as there is one.
 
 ### Private information, the core tension
 
@@ -225,13 +226,13 @@ The board persists for the whole case and is saved as a snapshot at the end. On 
 
 ## 11. Accusation and scoring
 
-The Lead Investigator submits at the island (tool 3). The form has three fields, each with 3 choices from the case data:
+The Lead Investigator tapes the answer to the side window of the Supervisor's office (P34-01), one paper per question, facing in. Each has 3 choices from the case data:
 
 - **Who** did it (3 suspects)
 - **How** (3 methods)
 - **Why** (3 motives)
 
-The game shuffles the order of the choices in each field every session (case data always lists the correct method first, so display order must never come from the file). Before submitting, the Lead must hold E for 3 seconds while the other players see a "FINAL ANSWER?" banner and can shout objections. **One submission per case.**
+The game shuffles the order of the choices in each field every session (case data always lists the correct method first, so display order must never come from the file). The first two papers can be changed. The third hands everything in: the Lead must hold it for 3 seconds while the other players see a "FINAL ANSWER?" banner and can shout objections. **One submission per case.**
 
 | Result | Condition |
 |---|---|
@@ -268,8 +269,8 @@ A distraction director fires one individual distraction roughly every 90 seconds
 
 ## 13. Results and return
 
-1. Accusation or timeout: a newspaper headline spins onto the screen (win: "INTERNS CRACK CASE", fail: "INTERNS BAFFLED, AGAIN").
-2. Results paper, three pages: correct solution, what you picked and the score; who found and pinned each half of the 3 key links, and what wasn't true (P27-05); the team photo and titles.
+1. After an accusation (P34-02): fade to black, a lamp flickers on over the Supervisor's desk, and his hand stamps the three papers SOLVED (green) or FAILED (red). Then the team photo with the titles. After a timeout it goes straight to the photo. The newspaper comes next (win: "INTERNS CRACK CASE", fail: "INTERNS BAFFLED, AGAIN").
+2. The paper, two pages: correct solution, what you picked and the score; then who found and pinned each half of the 3 key links, and what wasn't true (P27-05).
 3. After 10 seconds (or when everyone presses Continue), the overlay fades and players are back in the office, still standing where they were.
 4. The case folder flies onto the **Case Wall** as a frame: case number, title, SOLVED or FAILED stamp, team names, score, and the board thumbnail.
 5. The board clears with a comedic animation (the janitor sweeps it, or everything falls off). Players can propose the next case right away.
@@ -423,6 +424,8 @@ _Built in Phase 27 (P27-01)._ The corkboard has six labelled sections. Sections 
 
 _Re-planned and built in Phase 27 (P27-02, P27-03), without marks or stamps: Josh took those off the board on 2026-12-22 (P29-13)._
 
+**Every clue says WHO, HOW or WHY** (P33-19) and hangs under that word only: one place each in drawers A and B, two in C and D, three in E and F. The board never says a clue is right.
+
 **One place on the board says it all.** Next to WHO, HOW and WHY there is a fourth patch: **NOT TRUE**. Drag a statement there and the team is saying "we don't believe this". It goes grey, so everybody in the room sees it. Three things fit (Rule of Three); a fourth hangs just above the patch until one comes out. Taking something out again takes the call back.
 
 Pointing at a thing shows one short line about how good it is. Nobody picks it; it follows from what the team did:
@@ -508,6 +511,6 @@ The game **never randomly destroys or hides important evidence**. Anything dropp
 
 Murder cases get a library of 30 physical weapon pieces in lookalike families (3 to 5 items each of similar shape, colour and description: a revolver next to a starter pistol and a hot glue gun; a baseball bat next to a rolling pin). A murder case shows 3 lookalikes from one family (Rule of Three), Forensics examines them for the tell that matters, and Intelligence ties the right one to a purchase record. Full list in `03_Development_Phases.md`, C11.
 
-## 19. The Lead's manual (planned, Phase 33)
+## 19. The Lead's manual (Phase 33, step 1 built)
 
-Approved by Josh 2026-12-23. The Lead gets a manual and guides the other roles through their mini games, in the spirit of Keep Talking and Nobody Explodes. Each mini game comes in three levels, each case deals a random set that fits its drawer, and every object on the board is labelled WHO, HOW or WHY. Once built, it changes three things above: the Rule of Three covers menus and answers but not things you search through (section 1), the Lead no longer shares a player with Field in teams of 2 and 3 (section 9), and harder cases need more clues per slot (section 10). The full list is in [`09_Role_Mini_Games.md`](09_Role_Mini_Games.md).
+Approved by Josh 2026-12-23. The Lead gets a manual and guides the other roles through their mini games, in the spirit of Keep Talking and Nobody Explodes. Each mini game comes in three levels, each case deals a random set that fits its drawer, and every object on the board is labelled WHO, HOW or WHY. It changes three things above: the Rule of Three covers menus and answers but not things you search through (section 1, done), the Lead no longer shares a player with Field in teams of 2 and 3 (section 9, done), and harder cases need more clues per slot (section 10, step 3). The full list is in [`09_Role_Mini_Games.md`](09_Role_Mini_Games.md).

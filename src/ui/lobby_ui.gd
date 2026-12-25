@@ -12,7 +12,7 @@ var _results: Newspaper
 var _wardrobe: WardrobeUI
 var _records: RecordUI  # P21-02
 var _recap: RecapPage  # P27-05: page two
-var _team_page: TeamPage  # P21-01: the back of the results paper
+var _team_page: TeamPage  # P21-01, P34-02: the staff photo, before the paper
 var _turn_ms: int = 0  # when the paper turns itself over
 var _reveal: RevealSequence
 var _modal: bool = false
@@ -215,6 +215,9 @@ func open_folder(s: Dictionary) -> void:
 		var extra: Dictionary = CaseLibrary.CONDITIONS.get(str(s.get("condition", "")), {})
 		var head := str(CaseTiers.of(int(s["difficulty"]))["name"])
 		_sticker(sheet, head if extra.is_empty() else "%s, plus: %s" % [head, extra["name"]], rules, Vector2(40, 412))
+	var caught: Dictionary = (_director().agency_public.get("caught", {}) as Dictionary).get(str(s["number"]), {})
+	if not caught.is_empty() and open_to_us:  # P34-12
+		CaughtRow.make(sheet, Vector2(274, 166), caught, Look.INK, true)
 	if not open_to_us:
 		PaperKit.stamp(sheet, Vector2(330, 340), "LOCKED", -7)
 		PaperKit.write("Needs %d reputation." % int(s["unlock"]), 23, facts, false, PaperKit.STAMP_RED)
@@ -376,6 +379,9 @@ func _fill_case_file(f: CaseFile) -> void:
 	var pic := Control.new()
 	row.add_child(pic)
 	PaperKit.photo(pic, Vector2(10, 6), Vector2(180, 200), 3.0, null, "scene:%s" % b["number"], "the scene")
+	# P33-03: some rules in the manual ask for the weather and the stamp
+	PaperKit.line("Weather: %s" % CaseLibrary.WEATHER[b["weather"]], 22, pic, Vector2(0, 214), true)
+	PaperKit.stamp(p1.get_parent(), Vector2(545 - 16 * str(b["stamp"]).length(), 512), str(b["stamp"]), 7.0)
 	var p2 := f.add_page("Suspects")
 	var i := 0
 	for s: Dictionary in b["suspects"]:
@@ -410,6 +416,19 @@ func _fill_case_file(f: CaseFile) -> void:
 		slot.custom_minimum_size = Vector2(CaseFile.WIDTH, 98)
 		p3.add_child(slot)
 		_condition_sticker(slot, str(b["condition"]), Vector2(0, 2))
+	var knows := MiniGames.of(self).gossip if MiniGames.of(self) else {}
+	if not knows.is_empty() and Session.state == Session.State.INVESTIGATION:  # P33-15: for when the Lead asks
+		var p4 := f.add_page("The judge")
+		PaperKit.write("Everybody in town knows something about the judge. This is what you heard. The Lead may ask.", 23, p4, true).custom_minimum_size.x = CaseFile.WIDTH
+		PaperKit.make(PaperKit.Bit.RULE, p4, Vector2.ZERO, Vector2(CaseFile.WIDTH, 4))
+		for line: String in JudgeGame.words(knows):
+			PaperKit.write(line, 36, p4)
+	for n: Dictionary in MiniGames.of(self).notes.values() if MiniGames.of(self) and Session.state == Session.State.INVESTIGATION else []:  # P33-16
+		for sheet: Dictionary in n["sheets"]:
+			var on := f.add_page(str(sheet["head"]) if n["kind"] == "timeline" else "Statement: %s" % str(sheet["head"]))
+			PaperKit.write("The Lead can't see this. Read it out.", 23, on, true)
+			for k: int in (sheet["lines"] as Array).size():
+				PaperKit.write("%s%s" % ["" if n["kind"] == "timeline" else "%d. " % (k + 1), sheet["lines"][k]["text"]], 30 if n["kind"] == "timeline" else 36, on)
 
 
 func _case_file_key() -> void:
@@ -436,7 +455,8 @@ func _on_investigation(seconds: float) -> void:
 	_timer_title = "CASE TIMER"
 	_refresh_paper_hud()
 	show_toast("You've lost your voice! Use quick calls, request slips and the board." if _director().has_lost_voice(multiplayer.get_unique_id())
-		else "Go to your station and press E. The briefing cards are on the island, and [G] opens the case file.")
+		else ("You have the manual: press [T]. Your team can see the evidence, you can read the rules. Talk to them!" if Roles.LEAD in _director().my_roles()
+		else "Go to your station and press E. The Lead has the manual: tell them what you see. [G] opens the case file."))
 
 
 func _on_clock(left: float) -> void:
@@ -482,39 +502,63 @@ func _close_resume() -> void:
 		_set_modal(false)
 
 
+var _verdict: VerdictScene  # P34-02
+
+
 func _on_results(r: Dictionary) -> void:
 	last_result = r
-	Sfx.play_ui(get_tree(), "solved" if r["solved"] else "failed", -2.0)
 	_timer_end_ms = 0
 	_briefing.visible = false
 	close_folder()
+	_results.visible = false
+	_recap.visible = false
+	_team_page.print_page(r, multiplayer.get_unique_id())
 	_results.print_edition(r, get_tree().current_scene.get_node_or_null("InvestigationBoard") as InvestigationBoard)
-	_results.visible = true
-	_results.set_hint("[Space] Turn the page")
-	_results.spin_in()
+	_results.set_hint("[Space] Turn the page" if r.has("recap") else LAST_HINT)
 	if r.has("recap"):  # ghosts don't get one
 		_recap.print_page(r)
-	_team_page.print_page(r, multiplayer.get_unique_id())
-	_turn_ms = Time.get_ticks_msec() + PAGE_ONE_MS
+	if VerdictScene.can_play(r):
+		_verdict = VerdictScene.play(self, r)
+		_verdict.finished.connect(_show_photo)
+	else:  # the clock ran out: nothing on his desk to stamp
+		Sfx.play_ui(get_tree(), "solved" if r["solved"] else "failed", -2.0)
+		_show_photo()
 
 
-const PAGE_ONE_MS: int = 18000
-const PAGE_TWO_MS: int = 20000
+const PAGE_ONE_MS: int = 20000
+const PAGE_TWO_MS: int = 18000
+const LAST_HINT: String = "[Space] Back to the office"
 
 
-## P27-05: over to who found what, then P21-01: the team photo. There the mouse comes free to pick a pose; the number keys work too.
-func turn_page() -> void:
-	_turn_ms = 0
-	var next_is_recap := _results.visible and last_result.has("recap")
-	_results.visible = false
-	_recap.visible = next_is_recap
-	if next_is_recap:
-		_turn_ms = Time.get_ticks_msec() + PAGE_TWO_MS
-		Sfx.play_ui(get_tree(), "paper", -6.0)
-		return
+## P34-02: the team photo comes straight after the stamp. The mouse is free to pick a pose; the number keys work too.
+func _show_photo() -> void:
+	_verdict = null
 	_team_page.visible = true
+	_turn_ms = Time.get_ticks_msec() + PAGE_ONE_MS
 	Sfx.play_ui(get_tree(), "paper", -6.0)
 	_set_modal(true)
+
+
+## Then the front page, and P27-05: who found what.
+func turn_page() -> void:
+	_turn_ms = 0
+	if _team_page.visible:
+		_team_page.visible = false
+		_team_page.stop()
+		_set_modal(false)
+		_results.visible = true
+		_results.spin_in()
+		if last_result.has("recap"):
+			_turn_ms = Time.get_ticks_msec() + PAGE_TWO_MS
+	else:
+		_results.visible = false
+		_recap.visible = true
+	Sfx.play_ui(get_tree(), "paper", -6.0)
+
+
+## Is this the last page of the paper?
+func _at_the_end() -> bool:
+	return _recap.visible or (_results.visible and not last_result.has("recap"))
 
 
 func _on_lobby() -> void:
@@ -522,6 +566,9 @@ func _on_lobby() -> void:
 	_results.visible = false
 	_recap.visible = false
 	_turn_ms = 0
+	if is_instance_valid(_verdict):
+		_verdict.queue_free()
+	_verdict = null
 	_team_page.stop()
 	if _team_page.visible:
 		_team_page.visible = false
@@ -594,17 +641,25 @@ func toggle_reader_data(d: Dictionary) -> void:
 			_reader.add_child(SheetRenderer.build_page(d))
 
 
+## P33-04: the team's strikes, next to the clock they speed up.
+func _strikes() -> String:
+	var n := MiniGames.of(self).strikes if Session.state == Session.State.INVESTIGATION else 0
+	return "\nSTRIKES  " + "✗".repeat(n) + "○".repeat(MiniGames.MAX_STRIKES - n) if n > 0 else ""
+
+
 # --- per-frame + input ----------------------------------------------------------------------
 
 func _process(_delta: float) -> void:
-	if _turn_ms > 0 and Time.get_ticks_msec() > _turn_ms and (_results.visible or _recap.visible):
+	if _turn_ms > 0 and Time.get_ticks_msec() > _turn_ms and (_team_page.visible or _results.visible):
 		turn_page()
 	if _timer_end_ms > 0:
 		var left := maxi(0, _timer_end_ms - Time.get_ticks_msec()) / 1000
 		var paused := _director().clock_paused
 		if paused:
 			left = int(_director().clock_left)
-		_timer.text = "%s  %d:%02d%s" % [_timer_title, left / 60, left % 60, "  (PAUSED)" if paused else ""]
+		elif Session.state == Session.State.INVESTIGATION:
+			left = int(_director().time_left())
+		_timer.text = "%s  %d:%02d%s%s" % [_timer_title, left / 60, left % 60, "  (PAUSED)" if paused else "", _strikes()]
 		if Session.state == Session.State.BRIEFING and Time.get_ticks_msec() < _swap_end_ms:
 			_timer.text += "\nSwap roles: look at a teammate, press [F] (%ds)" % ((_swap_end_ms - Time.get_ticks_msec()) / 1000)
 	else:
@@ -661,11 +716,13 @@ func _unhandled_input(event: InputEvent) -> void:
 					show_toast("Look at the teammate you want to swap roles with.")
 		Session.State.RESULTS:
 			if event.is_action_pressed("skip"):
-				if _results.visible or _recap.visible:
-					turn_page()
-				elif _team_page.visible:
+				if is_instance_valid(_verdict):
+					_verdict.skip()
+				elif _at_the_end():
 					d.request_continue.rpc_id(1)
-					_team_page.set_hint("Waiting for the rest of the agency…")
+					(_recap if _recap.visible else _results).call("set_hint", "Waiting for the rest of the agency…")
+				else:
+					turn_page()
 			elif _team_page.visible and event is InputEventKey and event.is_pressed():
 				var pick := (event as InputEventKey).physical_keycode - KEY_1
 				if pick >= 0 and pick < 3:

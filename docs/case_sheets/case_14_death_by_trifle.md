@@ -48,27 +48,20 @@ Sir Quentin Bunn, judge of The Nation's Nicest Bake, has been found face down in
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D1] Quick word: Marigold Pudd** (interview, Suspect Files)  
-  _She has put a plate in your hand. You don't know when._  
-  - What do you think of Bruno?: "A lovely loud boy, petal. He'd never plan anything."  
-  - Who taught you to bake? (locks 20s): "My nana. She'd have had something to say about today."  
-  - Is this the evidence?: "No, it's pudding. Eat up. All of it."  
-- **[D2] Quick word: Bruno Flambini** (interview, Suspect Files)  
-  _His moustache has smudged. He pretends it hasn't._  
-  - Did you threaten him?: "I threaten the pastry! I threaten the SKY!"  
-  - What part of Italy? (locks 20s): "The... boot part."  
-  - Why almonds?: "Because is TASTY! Is not a crime to be tasty!"  
-- **[D3] Quick word: Toby Whisk** (interview, Suspect Files)  
-  _He's holding in a burp._  
-  - Where's the tea?: "What tea?"  
-  - How is the big cake? (locks 20s): "Beautiful! From the front! Don't touch it!"  
-  - Did you see Marigold?: "She gave me pudding. I didn't need it. I had it."  
+- **[D1] Build the timeline** (timeline, Suspect Files)  
+  _Put the night in order. The gap says what to ask._  
+  - What do you think of Bruno?: "MARIGOLD PUDD: What do you think of Bruno?
+A lovely loud boy, petal. He'd never plan anything."  
+  - Did you threaten him?: "BRUNO FLAMBINI: Did you threaten him?
+I threaten the pastry! I threaten the SKY!"  
+  - Where's the tea?: "TOBY WHISK: Where's the tea?
+What tea?"  
 - **[D4] Warrant request (the judge signs one)** (warrant, Suspect Files)  
   _A real judge this time. She'll sign exactly one._  
   - Bruno's spice rack: "Granted. It's all paprika. Even the salt."  
   - Marigold's cake tin ✔ → E16 after 30s: "Warrant granted. The list reaches Intel in about 30 seconds."  
   - Toby's stomach: "Denied. That's a medical matter."  
-- **[D19] Quick word: Bruno, about an email** (interview, Suspect Files) · opens when Intelligence Analyst pins E06  
+- **[D19] Catch the lie: Bruno, about an email** (lie, Suspect Files) · opens when Intelligence Analyst pins E06  
   _You show him the email. He looks behind the paper for the rest of it._  
   - Is this your spelling? (locks 20s): "Is my NAME. I think. Somebody has done it very neat."  
   - What's on page 61? (locks 20s): "The good one! The only good one! He never baked that!"  
@@ -116,7 +109,7 @@ Sir Quentin Bunn, judge of The Nation's Nicest Bake, has been found face down in
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
 - **[D5] Lift the print: the freezer lid** (lift, Print Compare)  
-  _Breathe on it, then pick the best of three lifts._  
+  _Brush it clean. Tell the Lead what you see._  
   - Lift 1: a patch of frost → inconclusive, E37: "It might be a print. It has a pea in it."  
   - Lift 2: a fish finger: "It's a finger. It's not the kind we need."  
   - Lift 3: a small pink hand ✔ → E17: "Clean lift! It's in Print Compare now."  
@@ -151,6 +144,7 @@ Sir Quentin Bunn, judge of The Nation's Nicest Bake, has been found face down in
   - Whose print is it? Marigold Pudd ("Look at the middle. It turns the wrong way.") / Bruno Flambini ("Not even close. Different hand.") / **Toby Whisk** ✔ ("Ridge for ridge. It's a match.")  
 
 - **[J2] What made this bump?** (compare, Lab Request) → E39 (Lab: the shape of the bump)  
+  - Somebody shredded the note that came with it. Put it back together (mini game)  
   - Which shape fits the bump? A rolling pin ("Too smooth. And too short.") / A cake stand ("He'd have a round one. With a frill.") / **Something long and crusty** ✔ ("Diamond cuts, all the way along. That's... no. Is it?")  
 
 
@@ -203,8 +197,8 @@ Sir Quentin Bunn, judge of The Nation's Nicest Bake, has been found face down in
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D8] Cross-reference two logs** (crossref, Surveillance)  
-  _Pick a pair of entries. If they line up, the station prints a MATCH card._  
+- **[D8] Find the fake: lost property** (crossref, Surveillance)  
+  _One thing on the tray isn't real._  
   - Rotherham call 16:30 + the scream 17:10: "He'd hung up long before that. It lines up with a sulk."  
   - Pass 06 cold store 16:12 + stock sheet ✔ → E20: "MATCH! Printing a timeline card."  
   - Bun in the door 16:33 + pass 06 16:14 (locks 15s): "No match. Nineteen minutes apart. It's somebody else's bun."  
@@ -213,8 +207,8 @@ Sir Quentin Bunn, judge of The Nation's Nicest Bake, has been found face down in
   - The Rotherham number: ""Is that the police? Has he got his vest on?""  
   - The publisher: ""Page 61? He said he made it up in the bath.""  
   - Joyce: ""She's a good girl, our Marigold. She always finishes what she starts.""  
-- **[D17] Trace it: the angry email** (crossref, Surveillance) · opens when Lead Investigator pins E02  
-  _'Chef Bruno' wrote at 11:06. Line it up with another log._  
+- **[D17] Find the fake: the angry email** (crossref, Surveillance) · opens when Lead Investigator pins E02  
+  _One thing on the tray isn't real._  
   - Bruno's phone, 11:06 (locks 15s): "No match. It's a banana. He's been talking to a banana."  
   - 11:06 email + live TV times ✔ → E34: "They line up, and he was on air! Printing a card."  
   - Pass 06, 16:12 (locks 15s): "No match. He was buying time. And butter."  
@@ -287,53 +281,54 @@ Sir Quentin Bunn, judge of The Nation's Nicest Bake, has been found face down in
   - Can you stop filming? (locks 20s): "This IS stopped. That light's just friendly."  
   - Has there been any bread at all? ✔ → E35: "In Pudding Week? No. Well, there was that one on Monday..."  
   - Is the goat a witness? (locks 20s): "He ate my notes."  
+- **[D21] Follow the details: who saw it?** (faces, Witness Statements)  
+  _Somebody saw it happen. Find their face._  
+  - The face that fits ✔ → next hop: "It's Pam! You can ring them now."  
 
 - **[J6] Interview: Pam, camera 2** (witness, Witness Statements) → E22 (Signed statement: Pam)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: Who's going to win? ("Marigold. She was always going to win.") / **What could you smell?** ✔ ("Toast. In Pudding Week. Odd, isn't it?") / Did he like the scone? ("He said 'no' with his mouth full.")  
   - Ask: Where's your tape? ("Desmond's got it. He's always got the wrong one.") / **Which oven was it?** ✔ ("Three. It's nobody's. It just sits there.") / Can you see the goat? ("Everybody can see the goat.")  
   - Ask: **When was that?** ✔ ("About ten to five. Then at ten past, screaming. Then pudding.") / Who screamed? ("The goat, first.") / What's on camera 2? ("Buns. Eleven hours of buns.")  
 
 - **[J7] Interview: Desmond, sound man** (witness, Witness Statements) → E31 (Signed statement: Desmond)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: What did the thump sound like? ("Wet. Then flaky.") / **Where were you standing?** ✔ ("In the van, with the tape on.") / Do you like Bruno? ("He's very loud in both ears.")  
   - Ask: **Was that live, or a tape?** ✔ ("Tape. It's always tape. Live is frightening.") / Can you hear me now? ("I could always hear you.") / What's a boom? ("It's a stick with a cat on it.")  
   - Ask: What did he call him? ("'You soggy bottom.' It's strong stuff.") / Did you help? ("I turned it down a bit.") / **What does the label say?** ✔ ("It says 'Past...' oh. It says 'Pastry Week'.")  
 
 - **[J8] Scene visit: table, oven, bins** (scene, Scene Photos) → E23 (Close-up: the crew's pudding)  
-  - The trifle table **A bun in a doorway** ✔ ("Holding the freezer open. Iced. Pink.") / A trifle, with a face in it ("You can see the moustache. It's perfect.") / Eleven spoons ("Waiting. Shame on them.")  
-  - The benches A mixing bowl ("It's been licked. By a professional.") / **A cardboard Marigold** ✔ ("Life size. It normally lives in the car park.") / A row of buns ("All iced. By yesterday, going by the crust.")  
-  - The crew table A tea urn ("Full. Nobody ever came for it.") / A headset ("Sticky.") / **One slice of pudding** ✔ ("With a dent in it. You put your spoon down.")  
+  - Search the scene (mini game) finds The trifle table: A bun in a doorway ("Holding the freezer open. Iced. Pink."); The benches: A cardboard Marigold ("Life size. It normally lives in the car park."); The crew table: One slice of pudding ("With a dent in it. You put your spoon down.")  
 
 - **[J9] What's missing from the freezer?** (identify, Scene Photos) → E42 (ID report: Monday's shopping)  
-  - Monday's kitchen list has three clues. A frozen turkey ("It's still in there. It's fine.") / **A baguette** ✔ ("One, on Monday. None, by Thursday.") / A wizard's staff ("That's a different show.")  
+  - Monday's kitchen list has three clues. What fits the description? (mini game) finds **A baguette**: Long, Crusty, Hard when frozen  
 
-## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)
+## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees their nerves)
 
-Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on another question only bad cop adds 1. Stress 7+ = lawyer, interview over. Stress 4-6 after round 3 = crack.
+Ask the sore question the way the chart in the manual says: once in 2 rounds (easy) or twice in 3 (tricky, brutal) and they crack. In brutal drawers they want a lawyer after 2 mistakes.
 
 **Marigold Pudd** · cracks → E15 (Interview: Marigold Pudd (cracked)): "He said 'WHO?' My NANA! He said 'WHO?'"  
-- Round 1: sore = "Who puts bread in a freezer?" · tell: _Her smile stays exactly where it is at 'freezer'._  
+- Round 1: sore = "Who puts bread in a freezer?" · why: _Her smile stays exactly where it is at 'freezer'._  
   lie: "Bread, petal? In a freezer? Whoever would do that to bread?" · calm: "I've not read it, petal. Is it nice?"  
-- Round 2: sore = "Whose recipe is on page 61?" · tell: _She folds a napkin into a very small, very hard square._  
+- Round 2: sore = "Whose recipe is on page 61?" · why: _She folds a napkin into a very small, very hard square._  
   lie: "I couldn't say. Somebody's nana's, I expect. Nobody important." · calm: "Oh, everyone's had some. You must have some."  
-- Round 3: sore = "What do you know about almonds?" · tell: _She answers a different question._  
+- Round 3: sore = "What do you know about almonds?" · why: _She answers a different question._  
   lie: "Almonds? You'd want to ask that nice loud boy about almonds." · calm: "'Fine' means fine, petal. I sleep very well."  
 
 **Bruno Flambini** · cracks → E24 (Interview: Bruno Flambini (rattled)): "It's BRIAN! Me name's BRIAN! I'm from ROTHERHAM!"  
-- Round 1: sore = "Where were you at twenty to five?" · tell: _The accent goes on holiday at 'twenty to five'._  
+- Round 1: sore = "Where were you at twenty to five?" · why: _The accent goes on holiday at 'twenty to five'._  
   lie: "On the telephone! With my agent! My agent, she is my MAMMA!" · calm: "The book? One good page. I say it to his face."  
-- Round 2: sore = "Did you like Sir Quentin?" · tell: _His moustache slides when you say 'like'._  
+- Round 2: sore = "Did you like Sir Quentin?" · why: _His moustache slides when you say 'like'._  
   lie: "I LOVE him! I HATE him! Is the same! In Italia is the same!" · calm: "Page 61, I do not know. Is too good to be Quentin."  
-- Round 3: sore = "What does 'fine' mean, about a sponge?" · tell: _He tugs his collar. There's no vest._  
+- Round 3: sore = "What does 'fine' mean, about a sponge?" · why: _He tugs his collar. There's no vest._  
   lie: "'Fine' is... in my country, in the boot part, is a compliment!" · calm: "Almonds are for the trifle! For joy!"  
 
 **Toby Whisk** · cracks → E25 (Interview: Toby Whisk (rattled)): "There's nothing IN it! The big cake! I ate the MIDDLE!"  
-- Round 1: sore = "Where were you at twenty to five?" · tell: _He covers his chin at 'twenty to five'._  
+- Round 1: sore = "Where were you at twenty to five?" · why: _He covers his chin at 'twenty to five'._  
   lie: "Tea! Tea tea tea! Who told you about the cake?" · calm: "Marigold said it was for the birds. I'd have eaten it."  
-- Round 2: sore = "Has anybody eaten the pudding?" · tell: _His stomach answers before he does._  
+- Round 2: sore = "Has anybody eaten the pudding?" · why: _His stomach answers before he does._  
   lie: "Pudding? I couldn't. I'm full. I mean I'm not hungry. I mean I'm sad." · calm: "He called me 'boy'. He called everyone 'boy'."  
-- Round 3: sore = "What do you know about almonds?" · tell: _He leans in front of the big cake._  
+- Round 3: sore = "What do you know about almonds?" · why: _He leans in front of the big cake._  
   lie: "Nuts? There were some on the... on the front. Only the front." · calm: "Not me. You have to say 'no' to cake. Out loud."  
 
 ## Forensics Lab (Forensic runs one sample per case; wrong pick locks 10 s, wrong reagent order foams over for 20 s)
@@ -424,9 +419,9 @@ Page 61 of Sir Quentin's new book was the lemon drizzle Marigold's nana made up 
 **Evidence chains** (pinning the first item opens the task; the other department sees only the kind of task until then)
 
 - Field Investigator pins E12 (Witness: Pam, camera 2) → Forensics Specialist gets D16 (Time of death: Sir Quentin's last bite) → E33 · weapon, waiting card: "Work out when he had his last bite"
-- Lead Investigator pins E02 (Statement: Bruno Flambini) → Intelligence Analyst gets D17 (Trace it: the angry email) → E34 · alibi, waiting card: "Trace an angry email"
+- Lead Investigator pins E02 (Statement: Bruno Flambini) → Intelligence Analyst gets D17 (Find the fake: the angry email) → E34 · alibi, waiting card: "Trace an angry email"
 - Forensics Specialist pins E10 (Sir Quentin's head) → Field Investigator gets D18 (Re-interview: Pam, about the bread) → E35 · weapon, waiting card: "One more witness question"
-- Intelligence Analyst pins E06 (Email from 'Chef Bruno') → Lead Investigator gets D19 (Quick word: Bruno, about an email) → E36 · motive, waiting card: "A question about an email"
+- Intelligence Analyst pins E06 (Email from 'Chef Bruno') → Lead Investigator gets D19 (Catch the lie: Bruno, about an email) → E36 · motive, waiting card: "A question about an email"
 
 **Every replay is dealt again** (P20-03): locker code, Archive box, CCTV decoys, suspect order and minigame options, plus:
 

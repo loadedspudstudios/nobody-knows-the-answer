@@ -21,7 +21,7 @@ const TAGLINES: Dictionary = {
 const RANKS: Array[String] = ["Detective", "Inspector", "Agent"]
 ## P3-02: every station has exactly three tools (Rule of Three). [tool id, label].
 const TOOLS: Dictionary = {
-	LEAD: [["suspect_files", "Suspect Files"], ["theory", "Theory Cards"], ["accusation", "Accusation Form"]],
+	LEAD: [["suspect_files", "Suspect Files"], ["theory", "Theory Cards"]],
 	FORENSIC: [["print_compare", "Print Compare"], ["evidence_exam", "Evidence Exam"], ["lab_request", "Lab Request"]],
 	INTEL: [["comms_logs", "Comms"], ["money_records", "Records"], ["access_logs", "Surveillance"]],
 	FIELD: [["witness_statements", "Witness Statements"], ["scene_photos", "Scene Photos"], ["location_map", "Location Map"]],
@@ -39,12 +39,13 @@ static func timer_scale(player_count: int) -> float:
 
 
 static func slots_for(player_count: int) -> Array:
-	## Each slot is a group of roles one player holds.
+	## Each slot is a group of roles one player holds. P33-01: the Lead only leads. They have the manual, so they must
+	## not have the evidence as well. Forensics and Intelligence never hold both ends of a key link, so they go together.
 	match player_count:
 		1, 2:
-			return [[LEAD, FIELD], [FORENSIC, INTEL]]
+			return [[LEAD], [FORENSIC, INTEL, FIELD]]
 		3:
-			return [[LEAD, FIELD], [FORENSIC], [INTEL]]
+			return [[LEAD], [FORENSIC, INTEL], [FIELD]]
 		_:
 			return [[LEAD], [FORENSIC], [INTEL], [FIELD]]
 

@@ -7,11 +7,13 @@ extends Node
 ## Phase 2 adds the full lobby loop (pass --fast for short timers): desk claims, cosmetics,
 ## a locked folder, a declined vote, a unanimous vote, reveal, briefing role swap, results,
 ## a second case with a unanimous reveal skip, and privacy checks on every client.
+## To try one part again: --part=lobby on the host stops before the first case, --part=case plays only that case.
 
 const TIMEOUT_S: float = 220.0
 
 var active: bool = false
 var _expect: int = 2
+var _part: String = ""
 var _reports: Dictionary = {}
 var _host_checks: Dictionary = {}
 var _started_ms: int = 0
@@ -32,6 +34,8 @@ var _p30: P30Test
 var _p21: P21Test
 var _p31: P31Test
 var _p32: P32Test
+var _p33: P33Test
+var _p34: P34Test
 var _p28: P28Test
 
 
@@ -88,6 +92,13 @@ func _ready() -> void:
 	_p32 = P32Test.new()
 	_p32.name = "P32"
 	add_child(_p32)
+	_p33 = P33Test.new()
+	_p33.name = "P33"
+	add_child(_p33)
+	_p34 = P34Test.new()
+	_p34.name = "P34"
+	add_child(_p34)
+	VerdictScene.off = args.has("autotest") or (args.has("screenshot") and not args.has("p34_shots"))
 	_p28 = P28Test.new()
 	_p28.name = "P28"
 	add_child(_p28)
@@ -104,6 +115,7 @@ func _ready() -> void:
 	add_child(_p17)
 	_expect = int(args.get("expect", "2"))
 	_expect_ghost = args.has("ghost")
+	_part = str(args.get("part", ""))
 	_started_ms = Time.get_ticks_msec()
 	_run.call_deferred()
 
@@ -147,16 +159,23 @@ func _run_host() -> void:
 	_host_checks["state_illegal_rejected"] = not Session.request_state(Session.State.INVESTIGATION)
 	await _wait(0.3)
 	_host_checks["state_vote_to_lobby"] = Session.request_state(Session.State.LOBBY)
-	_host_checks.merge(await _p17.host_run())
-	_host_checks.merge(await _p18.host_run())
-	_host_checks.merge(await _layout.host_run())
+	if _part != "case" and _part != "endings":
+		_host_checks.merge(await _p17.host_run())
+		_host_checks.merge(await _p18.host_run())
+		_host_checks.merge(await _layout.host_run())
 	_tell_clients_go.rpc()
 	while _reports.size() < _expect - 1 and not _timed_out():
 		await _wait(0.25)
 	for id: int in _reports:
 		var p := Player.find(get_tree(), id)
 		_host_checks["host_sees_%d_moved" % id] = p != null and p.global_position.distance_to(Vector3(0, 0, 0)) > 0.1
-	await _run_host_loop()
+	if _part != "lobby" and _part != "endings":
+		await _run_host_loop()
+	if _part == "endings":  # P34-13: a culprit it wasn't written with, three times. A run of its own, next to the other two
+		_host_checks.merge(_p34.rules())
+		_host_checks.merge(await _p34.endings())
+		_send_loop_report.rpc()
+		await _collect_loop_reports()
 	_finish()
 
 
@@ -310,16 +329,18 @@ func _run_host_loop() -> void:
 		same = same and int(_board_hashes[peer]) == bh
 	_host_checks["board_same_on_every_peer"] = same
 	_host_checks["board_survived_concurrent_edits"] = inv.board_node().items.size() >= 3 + (Net.players.size() - 1)
-	var unlocked_ok := not inv.unlocked_ids().is_empty()
+	var unlocked_ok := not inv.unlocked_ids().is_empty() or (d.roles.size() == 2 and not Roles.LEAD in d.my_roles())  # P33: then the client leads, and only talks
 	for peer: int in inv.sent_ids:
 		for eid: String in inv.sent_ids[peer]:
 			var e: Dictionary = inv._by_id[eid]
 			unlocked_ok = unlocked_ok and e["role"] in d.roles.get(peer, []) and (not e.get("hidden", false) or eid in inv.unlocked_ids())
 	_host_checks["unlocked_evidence_only_to_role_holders"] = unlocked_ok
+	_host_checks.merge(_p33.private())
 	d._deadline_ms += 40000  # room for the Phase 5 checks (and a mid-case ghost)
 	await _host_distraction_checks(inv, d)
 	_host_checks.merge(await _p19.host_run(_phone_target()))
 	_host_checks.merge(await _p29.run())
+	_host_checks.merge(await _p33.host_run())
 	_host_checks.merge(await _p24.host_run())
 	_host_checks.merge(await _p25.host_run())
 	_host_checks.merge(await _p26.host_run())
@@ -334,9 +355,12 @@ func _run_host_loop() -> void:
 	_host_checks["timeout_is_a_failed_case"] = res.get("solved", true) == false
 	var act := get_tree().current_scene.get_node("Activity") as Activity
 	var rep_ok: bool = int(act.last_report.get("party_size", 0)) == d.roles.size() and (act.last_report.get("players", []) as Array).size() == d.roles.size()
+	var tasks_done := 0
 	for pl: Dictionary in act.last_report.get("players", []):
 		rep_ok = rep_ok and pl.has("busy_pct") and pl.has("longest_gap_s") and float(pl["busy_pct"]) >= 0.0
-	_host_checks["telemetry_report_at_%d_players" % d.roles.size()] = rep_ok and (act.last_report.get("busy_pct_by_role", {}) as Dictionary).size() == 4
+		rep_ok = rep_ok and int(pl["tasks"][0]) <= int(pl["tasks"][1])  # P33-21
+		tasks_done += int(pl["tasks"][0])
+	_host_checks["telemetry_report_at_%d_players" % d.roles.size()] = rep_ok and tasks_done >= 6 and (act.last_report.get("busy_pct_by_role", {}) as Dictionary).size() == 4
 	_host_checks["paper_enforced"] = inv.paper.values().min() >= 0
 	_host_checks["case_recorded"] = d._agency.history.size() == history_before + 1
 	d.request_continue()
@@ -345,8 +369,13 @@ func _run_host_loop() -> void:
 	_host_checks.merge(_p21.rules())
 	_host_checks.merge(_p31.rules())
 	_host_checks.merge(_p32.rules())
+	_host_checks.merge(_p33.rules())
 	_host_checks.merge(await _p31.gear())
 	_host_checks.merge(_p28.rules())
+	if _part == "case":
+		_send_loop_report.rpc(false)  # nobody has been at the window yet
+		await _collect_loop_reports()
+		return
 	_host_checks.merge(_p21.after_case(res))
 	_host_checks.merge(_p21.growth())
 	# P4-11: the board clears on return, then works as a doodle board in the lobby.
@@ -357,6 +386,7 @@ func _run_host_loop() -> void:
 	_host_checks["lobby_doodle_works"] = board.host_note(1, "", Vector2(0, 0), "doodle: is the printer haunted?") != ""
 	# Second case: everyone has seen the reveal, so a unanimous skip works.
 	await _wait(0.5)
+	d.deal_all = false  # P33-18: this one is dealt like a real case
 	d.request_propose("case_01")
 	await _await_state(Session.State.REVEAL, 3.0)
 	_host_checks["second_reveal_skippable"] = d._current.get("skippable", false) == true
@@ -364,6 +394,7 @@ func _run_host_loop() -> void:
 	_host_checks["unanimous_skip_to_briefing"] = await _await_state(Session.State.BRIEFING, 0.25 * Net.players.size() + 0.25)
 	await _await_state(Session.State.INVESTIGATION, 6.0)
 	_host_checks["case_start_wipes_doodles"] = board.items.is_empty() and not board.doodle
+	_host_checks.merge(await _p33.dealt())
 	await _host_interrogation_checks(inv, d)
 	await _host_forensics_checks(inv, d)
 	await _host_cctv_checks(inv, d)
@@ -374,7 +405,7 @@ func _run_host_loop() -> void:
 	var k1 := _pin_test(inv, 1, "E03", "", Vector2(-3.0, 0.2))
 	var k2 := _pin_test(inv, 1, "E04", "23:10", Vector2(0.0, 0.2))
 	board.host_string(1, k1, k2, "contradicts")
-	board.host_move(1, k1, InvestigationBoard.DOUBT.get_center(), true)  # P27-03: and it is a lie
+	board.host_move(1, k1, InvestigationBoard.doubt_rect().get_center(), true)  # P27-03: and it is a lie
 	# The host is the Lead this time (claims persist). Try a cancelled hold, then the right answer.
 	await _wait(0.3)
 	_host_checks["lead_got_shuffled_options"] = (inv.accusation_options.get("who", []) as Array).size() == 3
@@ -386,12 +417,13 @@ func _run_host_loop() -> void:
 		for token: String in inv._tokens[field]:
 			if inv._tokens[field][token] == sol[field]:
 				picks[field] = token
-	inv.request_final(picks)
+	_host_checks.merge(await _p34.window(inv, picks))
+	inv.request_final({"why": picks["why"]})  # P34-01: the other two are on the window
 	await _wait(0.5)
 	inv.request_final_cancel()
 	await _wait(3.0)
 	_host_checks["final_answer_cancel_works"] = Session.state == Session.State.INVESTIGATION and not inv.submitted
-	inv.request_final(picks)
+	inv.request_final({"why": picks["why"]})
 	_host_checks["accusation_submits_after_hold"] = await _await_state(Session.State.RESULTS, 5.0)
 	res = (get_tree().current_scene.get_node("LobbyUI").get("last_result") as Dictionary)
 	_host_checks["correct_accusation_solves"] = res.get("solved", false) == true and int(res.get("score", 0)) >= 60
@@ -400,12 +432,23 @@ func _run_host_loop() -> void:
 	_host_checks["reputation_earned"] = int(res.get("rep", 0)) == int(res.get("score", 0)) / 10 and d._agency.reputation >= 6
 	d.request_continue()
 	await _await_state(Session.State.LOBBY, 5.0)
+	await _collect_loop_reports()
+
+
+func _collect_loop_reports() -> void:
 	while _loop_reports.size() < _expect - 1 and not _timed_out():
 		await _wait(0.25)
 	for id: int in _loop_reports:
 		var r: Dictionary = _reports.get(id, {})
 		r.merge(_loop_reports[id])
 		_reports[id] = r
+
+
+@rpc("authority", "reliable")
+func _send_loop_report(window: bool = true) -> void:
+	if window:
+		_lr.merge(_p34.outside())
+	_loop_report.rpc_id(1, _lr)
 
 
 @rpc("any_peer", "reliable")
@@ -584,7 +627,7 @@ func _tell_clients_loop() -> void:
 	peers.sort()
 	_lr["got_catalog"] = d.catalog.size() == 18
 	_lr["catalog_is_public_only"] = not JSON.stringify(d.catalog).contains("solution")
-	d.request_claim.rpc_id(1, [Roles.LEAD, Roles.FORENSIC, Roles.INTEL, Roles.FIELD][lane])
+	d.request_claim.rpc_id(1, [Roles.LEAD, Roles.FORENSIC, Roles.INTEL if Net.players.size() > 3 else Roles.FIELD, Roles.FIELD][lane])  # P33: at 3, Forensics has Intelligence too
 	var voice := get_tree().current_scene.get_node("Voice") as VoiceChat
 	# Voice packets are unreliable by design (and 4 instances share one CPU here), so everyone chatters
 	# for a few seconds and each client checks that every teammate got through at least once.
@@ -687,8 +730,8 @@ func _client_interrogation(lane: int) -> void:
 	iv.observer_view_changed.connect(func(v: Dictionary) -> void:
 		if not v.is_empty() and not Interrogation.at_glass(me.global_position):
 			_lr["observer_view_only_at_glass"] = false
-		if str(v.get("tell", "")) != "":
-			_lr["observer_saw_tell_and_stress"] = v.has("stress"))
+		if not (v.get("signs", []) as Array).is_empty():
+			_lr["observer_saw_their_nerves"] = v.has("hits"))
 	# P11-05: only the Forensic ever gets the lab screen, and they see the readout once it's done.
 	var lab := get_tree().current_scene.get_node("ForensicsLab") as ForensicsLab
 	var d := _director()
@@ -732,7 +775,7 @@ func _client_interrogation(lane: int) -> void:
 		if ar.file_found:
 			_lr["archive_found_for_everyone"] = true)
 	if lane == 1:
-		_lr["observer_saw_tell_and_stress"] = false
+		_lr["observer_saw_their_nerves"] = false
 		me.global_position = Vector3(Interrogation.GLASS_X + 0.8, 0.05, Interrogation.GLASS_Z)
 	elif me.global_position.x < -7.5:
 		me.global_position = Vector3(0, 0.05, 4.0)
@@ -905,11 +948,12 @@ func _client_digs(inv: Investigation, mine: Array) -> void:
 	## Play one minigame by trial and error (clients never know the answer): exactly one new item must arrive.
 	var target: Dictionary = {}
 	for g: Dictionary in inv.digs:
-		if g["action"] in ["lift", "hotspot", "crossref", "reinterview"]:
+		if g["action"] in ["hotspot", "reinterview"]:
 			target = g
 			break
 	if not target.is_empty():
 		_lr["minigame_unlocks_one_item"] = await _try_dig(inv, target) == 1
+	_lr.merge(await _p33.play(mine))
 	_lr.merge(await _p25.play(mine))
 	_lr.merge(await _p26.play(mine))
 	_lr.merge(_p27.keeps_quiet())
@@ -955,6 +999,10 @@ func _screenshot(prefix: String, args: Dictionary) -> void:
 	await _wait(1.0)
 	if args.has("style_shots"):
 		await _p30.shots(prefix, _snap)
+		get_tree().quit()
+		return
+	if args.has("p34_verdict"):
+		await _p34.verdict_shots(prefix, _snap)
 		get_tree().quit()
 		return
 	# Shot 1: spawn view over the shoulder toward the island and board.
@@ -1017,6 +1065,16 @@ func _screenshot(prefix: String, args: Dictionary) -> void:
 		await _p20.shots(prefix, _snap)
 	if args.has("p21_shots"):
 		await _p21.shots(prefix, _snap)
+	if args.has("p33_board"):
+		await _p33.board_shots(prefix, _snap)
+	if args.has("p33_desks"):
+		await _p33.desks(prefix, _snap)
+	if args.has("p34_caught"):
+		await _p34.caught_shots(prefix, _snap)
+	if args.has("p34_shots"):
+		await _p34.shots(prefix, _snap)
+	if args.has("p33_shots"):
+		await _p33.shots(prefix, _snap)
 	if args.has("p32_shots"):
 		await _p32.shots(prefix, _snap)
 	if args.has("p31_shots"):
@@ -1238,8 +1296,8 @@ func _p10_shots(prefix: String, p: Player) -> void:
 		p.set("_pitch", v[3])
 		await _wait(0.6)
 		if v[0] == "glass":
-			iv._c_observer({"name": "Marty Bloom", "phase": "question", "round": 1, "rounds": 3, "stress": 4, "lawyer_at": 7, "crack_at": 4,
-				"result": "", "tell": "His eyes dart to his hands whenever the dolly comes up. Pumpkin-orange fingernails.", "stance": "Say nothing", "last": [], "lead": "Josh"})
+			iv._c_observer({"name": "Marty Bloom", "phase": "question", "round": 1, "rounds": 3, "level": 0, "near": true, "signs": ["SWEATING"], "hits": 1, "need": 2, "slips": 0, "fuse": 9,
+				"result": "", "by": "Josh"})
 			await _wait(0.3)
 		await _snap("%s_p10_%s.png" % [prefix, v[0]])
 	iv._c_observer({})
@@ -1254,7 +1312,7 @@ func _p10_shots(prefix: String, p: Player) -> void:
 		p.set("_pitch", atan2(look.y, Vector2(look.x, look.z).length()))
 		await _wait(0.6)
 		await _snap("%s_p10_%s.png" % [prefix, v[0]])
-	iv._c_talk({"phase": "question", "round": 1, "rounds": 3, "name": "Marty Bloom", "stance": "Say nothing", "result": "", "open": true, "can_print": false,
+	iv._c_talk({"phase": "question", "round": 1, "rounds": 3, "name": "Marty Bloom", "asked": "", "drink": "TEA", "note": "hit", "result": "", "open": true, "can_print": false,
 		"choices": ["Explain the dolly tracks to the food court.", "Why was a blue tarp involved?", "Tell me about pass V-07."],
 		"log": [{"who": "FIELD", "stance": "Say nothing", "text": "Where were you after the gates locked at 22:00?"},
 			{"who": "SUSPECT", "text": "Home! Baking. I mean sleeping. Sleep-baking. It's a condition."}]})
@@ -1396,24 +1454,17 @@ func _loop_shots(prefix: String) -> void:
 	await _wait(0.4)
 	await _snap(prefix + "_station_forensic.png")
 	station.call("close")
-	station.call("open", Roles.LEAD)
-	station.call("_show_tool", "accusation")
-	await _wait(0.3)
-	await _snap(prefix + "_station_accusation.png")
-	station.call("close")
+	await _p34.window_shots(prefix, _snap)
 	# P3B minigame screens (the solo host borrows every role for the photos).
 	inv._roles[1] = Roles.ALL.duplicate()
 	inv.digs = (d._current["digs"] as Array).filter(func(g: Dictionary) -> bool: return not g.has("requires")).map(func(g: Dictionary) -> Dictionary: return inv._sanitize_dig(g))
 	station.call("open", Roles.LEAD)
-	inv.request_dig("D3", 0)
-	inv.request_dig("D1", 0)
 	await _wait(0.3)
 	station.call("_show_tool", "suspect_files", "D1")
 	await _wait(0.3)
 	await _snap(prefix + "_dig_interview.png")
 	station.call("close")
 	station.call("open", Roles.FORENSIC)
-	station.call("debug_dust", "D5")
 	station.call("_show_tool", "print_compare", "D5")
 	await _wait(0.3)
 	await _snap(prefix + "_dig_lift.png")
@@ -1630,10 +1681,21 @@ func _host_interrogation_checks(inv: Investigation, d: Director) -> void:
 	iv.request_pick(culprit)
 	await _wait(0.4)
 	_host_checks["suspect_stand_in_seated"] = room.stand_in.visible and iv.on_air
-	for r: int in Interrogation.ROUNDS:
-		iv.request_stance(2)  # say nothing: +2 on the sore question each round = 6, cracks without a lawyer
-		iv.request_question(iv.host_round_sore())
-		await _wait(0.35)
+	var chart := {}
+	for ch: Dictionary in MiniGames.of(self)._pages["nerves"]:  # P33-14: what the Lead would read out
+		chart[ch["which"][0]] = ch
+	var lead_right := true
+	while iv.talk_view["phase"] == "question":
+		var hurts: Array = iv.host_round_answer()
+		var nerves := iv._nerves()
+		var said := MiniGame.of("nerves").left([chart[iv.talk_view["drink"]]], {"page": iv.talk_view["drink"], "signs": nerves["signs"]}, MiniGames.of(self).facts)
+		lead_right = lead_right and said == [hurts[0] * 3 + hurts[1]]
+		iv.request_point(hurts[0])
+		await _wait(0.2)
+		iv.request_question(hurts[0])
+		iv.request_stance(hurts[1])
+		await _wait(0.2)
+	_host_checks["interview_chart_gives_the_question_and_the_way"] = lead_right
 	var crack := iv.host_debug_crack_id(culprit)
 	_host_checks["interview_crack_unlocks_hidden_statement"] = iv.host_result() == "cracked" and crack in inv.unlocked_ids() and (inv.sent_ids.get(1, []) as Array).has(crack)
 	iv.request_pick(0)
@@ -2292,11 +2354,6 @@ func _p15_shots(prefix: String, p: Player) -> void:
 	await _wait(0.5)
 	await _snap("%s_p15_find_on_board.png" % prefix)
 	st.call("close")
-	st.call("open", Roles.LEAD)
-	st.call("_show_tool", "accusation")
-	await _wait(0.5)
-	await _snap("%s_p15_accusation.png" % prefix)
-	st.call("close")
 	await _wait(0.3)
 	var nb := scene.get_node("NotebookUI") as NotebookUI
 	nb.lines = ["Darla: glasses on her head?", "Pass V-07 in 23:10, out 23:55", "Who rents an industrial pie oven??"]
@@ -2321,7 +2378,7 @@ func _p16_shots(prefix: String, p: Player) -> void:
 	d.request_propose("case_01")
 	await _await_state(Session.State.INVESTIGATION, 30.0)
 	d._deadline_ms += 900000
-	d._c_clock.rpc(680.0, false, 0.0)
+	d._c_clock.rpc(680.0, false, 0.0, 1.0)
 	d._deadline_ms = Time.get_ticks_msec() + 680000
 	d.roles = {1: ["lead"], 900001: ["intel"], 900003: ["forensic", "field"]}
 	Net.away[900001] = {"name": "Bob", "color": 1, "cosmetics": {}, "pid": "x", "until_ms": Time.get_ticks_msec() + 161000, "gone": false}

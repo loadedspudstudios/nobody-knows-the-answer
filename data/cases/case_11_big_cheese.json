@@ -61,6 +61,7 @@
   "evidence": [
     {
       "id": "E01",
+      "slot": "who",
       "role": "lead",
       "tool": "suspect_files",
       "kind": "statement",
@@ -71,6 +72,7 @@
     },
     {
       "id": "E02",
+      "slot": "who",
       "role": "lead",
       "tool": "suspect_files",
       "kind": "statement",
@@ -81,6 +83,7 @@
     },
     {
       "id": "E03",
+      "slot": "who",
       "role": "lead",
       "tool": "suspect_files",
       "kind": "statement",
@@ -91,6 +94,7 @@
     },
     {
       "id": "E04",
+      "slot": "who",
       "role": "intel",
       "tool": "access_logs",
       "kind": "log",
@@ -102,6 +106,7 @@
     },
     {
       "id": "E05",
+      "slot": "who",
       "role": "intel",
       "tool": "access_logs",
       "kind": "log",
@@ -112,6 +117,7 @@
     },
     {
       "id": "E06",
+      "slot": "why",
       "role": "intel",
       "tool": "comms_logs",
       "kind": "email",
@@ -121,6 +127,7 @@
     },
     {
       "id": "E07",
+      "slot": "who",
       "role": "intel",
       "tool": "comms_logs",
       "kind": "log",
@@ -131,6 +138,7 @@
     },
     {
       "id": "E08",
+      "slot": "why",
       "role": "intel",
       "tool": "money_records",
       "kind": "record",
@@ -141,6 +149,7 @@
     },
     {
       "id": "E09",
+      "slot": "who",
       "role": "forensic",
       "tool": "print_compare",
       "kind": "print",
@@ -153,6 +162,7 @@
     },
     {
       "id": "E10",
+      "slot": "how",
       "role": "forensic",
       "tool": "evidence_exam",
       "kind": "photo",
@@ -163,6 +173,7 @@
     },
     {
       "id": "E11",
+      "slot": "how",
       "role": "forensic",
       "tool": "lab_request",
       "kind": "lab",
@@ -174,6 +185,7 @@
     },
     {
       "id": "E12",
+      "slot": "how",
       "role": "field",
       "tool": "witness_statements",
       "kind": "statement",
@@ -185,6 +197,7 @@
     },
     {
       "id": "E13",
+      "slot": "how",
       "role": "field",
       "tool": "scene_photos",
       "kind": "photo",
@@ -196,6 +209,7 @@
     },
     {
       "id": "E14",
+      "slot": "how",
       "role": "field",
       "tool": "location_map",
       "kind": "map",
@@ -206,6 +220,7 @@
     },
     {
       "id": "E15",
+      "slot": "why",
       "role": "field",
       "tool": "witness_statements",
       "kind": "statement",
@@ -216,6 +231,7 @@
     },
     {
       "id": "E16",
+      "slot": "why",
       "role": "intel",
       "tool": "money_records",
       "kind": "record",
@@ -226,6 +242,7 @@
     },
     {
       "id": "E17",
+      "slot": "who",
       "role": "forensic",
       "tool": "print_compare",
       "kind": "print",
@@ -238,6 +255,7 @@
     },
     {
       "id": "E18",
+      "slot": "who",
       "role": "forensic",
       "tool": "evidence_exam",
       "kind": "photo",
@@ -248,6 +266,7 @@
     },
     {
       "id": "E19",
+      "slot": "who",
       "role": "forensic",
       "tool": "lab_request",
       "kind": "record",
@@ -259,6 +278,7 @@
     },
     {
       "id": "E20",
+      "slot": "how",
       "role": "intel",
       "tool": "access_logs",
       "kind": "match",
@@ -270,6 +290,7 @@
     },
     {
       "id": "E21",
+      "slot": "why",
       "role": "intel",
       "tool": "money_records",
       "kind": "record",
@@ -280,6 +301,7 @@
     },
     {
       "id": "E22",
+      "slot": "who",
       "role": "field",
       "tool": "witness_statements",
       "kind": "statement",
@@ -290,6 +312,7 @@
     },
     {
       "id": "E23",
+      "slot": "how",
       "role": "field",
       "tool": "scene_photos",
       "kind": "photo",
@@ -301,6 +324,7 @@
     },
     {
       "id": "E24",
+      "slot": "who",
       "role": "field",
       "tool": "witness_statements",
       "kind": "statement",
@@ -311,6 +335,7 @@
     },
     {
       "id": "E25",
+      "slot": "who",
       "role": "field",
       "tool": "witness_statements",
       "kind": "statement",
@@ -321,6 +346,7 @@
     },
     {
       "id": "E26",
+      "slot": "how",
       "role": "forensic",
       "tool": "lab_request",
       "kind": "record",
@@ -332,6 +358,7 @@
     },
     {
       "id": "E27",
+      "slot": "who",
       "role": "intel",
       "tool": "access_logs",
       "kind": "record",
@@ -343,6 +370,7 @@
     },
     {
       "id": "E28",
+      "slot": "why",
       "role": "intel",
       "tool": "money_records",
       "kind": "record",
@@ -353,6 +381,7 @@
     },
     {
       "id": "E29",
+      "slot": "why",
       "role": "field",
       "tool": "witness_statements",
       "kind": "statement",
@@ -363,6 +392,7 @@
     },
     {
       "id": "E30",
+      "slot": "who",
       "role": "field",
       "tool": "witness_statements",
       "kind": "statement",
@@ -373,6 +403,7 @@
     },
     {
       "id": "E31",
+      "slot": "who",
       "role": "field",
       "tool": "witness_statements",
       "kind": "statement",
@@ -383,6 +414,7 @@
     },
     {
       "id": "E32",
+      "slot": "who",
       "role": "field",
       "tool": "witness_statements",
       "kind": "statement",
@@ -394,6 +426,7 @@
     },
     {
       "id": "E33",
+      "slot": "how",
       "role": "intel",
       "tool": "access_logs",
       "kind": "log",
@@ -405,6 +438,7 @@
     },
     {
       "id": "E34",
+      "slot": "why",
       "role": "lead",
       "tool": "suspect_files",
       "kind": "statement",
@@ -415,6 +449,7 @@
     },
     {
       "id": "E35",
+      "slot": "why",
       "role": "forensic",
       "tool": "lab_request",
       "kind": "record",
@@ -425,6 +460,7 @@
     },
     {
       "id": "E36",
+      "slot": "who",
       "role": "field",
       "tool": "witness_statements",
       "kind": "statement",
@@ -435,6 +471,7 @@
     },
     {
       "id": "E37",
+      "slot": "who",
       "role": "forensic",
       "tool": "lab_request",
       "kind": "record",
@@ -446,6 +483,7 @@
     },
     {
       "id": "E38",
+      "slot": "who",
       "role": "forensic",
       "tool": "print_compare",
       "kind": "print",
@@ -459,6 +497,7 @@
     },
     {
       "id": "E39",
+      "slot": "how",
       "role": "forensic",
       "tool": "lab_request",
       "kind": "record",
@@ -470,6 +509,7 @@
     },
     {
       "id": "E40",
+      "slot": "who",
       "role": "intel",
       "tool": "access_logs",
       "kind": "photo",
@@ -481,6 +521,7 @@
     },
     {
       "id": "E41",
+      "slot": "how",
       "role": "intel",
       "tool": "comms_logs",
       "kind": "log",
@@ -492,6 +533,7 @@
     },
     {
       "id": "E42",
+      "slot": "why",
       "role": "field",
       "tool": "scene_photos",
       "kind": "record",
@@ -531,45 +573,12 @@
   ],
   "visitor": {"role": "field", "unlocks": "E32", "at": 0.4},
   "digs": [
-    {
-      "id": "D1",
-      "role": "lead",
-      "tool": "suspect_files",
-      "action": "interview",
-      "title": "Quick word: Colin Crumb",
-      "prompt": "Colin is holding a photo of Gerald as a curd.",
+    { "id": "D1", "role": "lead", "tool": "suspect_files", "action": "timeline", "title": "Build the timeline", "prompt": "Put the night in order. The gap says what to ask.",
       "options": [
-        {"label": "Did you go straight to bed?", "reply": "Yes. Well. I went to a slope. A bed is a kind of slope."},
-        {"label": "Who inherits Gerald?", "reply": "He's a cheese. I'd have shared him out equally.", "retry_s": 20},
-        {"label": "Is $6,000 a lot for a cheese?", "reply": "It's not enough. It could never be enough."}
-      ]
-    },
-    {
-      "id": "D2",
-      "role": "lead",
-      "tool": "suspect_files",
-      "action": "interview",
-      "title": "Quick word: Fern Tully",
-      "prompt": "Fern is doing stretches. For somebody with no knee, she's doing a lot.",
-      "options": [
-        {"label": "How heavy is a cheese like that?", "reply": "Heavy? Oh, very. I'd imagine. I never really noticed."},
-        {"label": "Can I see the medals?", "reply": "You can hear them. Listen. Lovely.", "retry_s": 20},
-        {"label": "What's wrong with the knee?", "reply": "It's got a bandage on it. That's how you can tell."}
-      ]
-    },
-    {
-      "id": "D3",
-      "role": "lead",
-      "tool": "suspect_files",
-      "action": "interview",
-      "title": "Quick word: Reverend Basil Pike",
-      "prompt": "He brushes crumbs off his notes. There are a lot of crumbs.",
-      "options": [
-        {"label": "What did you hear at ten?", "reply": "A squeak. Going away. I checked my shoes."},
-        {"label": "Do you like cheese?", "reply": "I like all of God's biscuits.", "retry_s": 20},
-        {"label": "How is the roof?", "reply": "It's more of an idea than a roof."}
-      ]
-    },
+        {"label": "Did you go straight to bed?", "reply": "COLIN CRUMB: Did you go straight to bed?\nYes. Well. I went to a slope. A bed is a kind of slope."},
+        {"label": "How heavy is a cheese like that?", "reply": "FERN TULLY: How heavy is a cheese like that?\nHeavy? Oh, very. I'd imagine. I never really noticed."},
+        {"label": "What did you hear at ten?", "reply": "REVEREND BASIL PIKE: What did you hear at ten?\nA squeak. Going away. I checked my shoes."}
+      ] },
     {
       "id": "D4",
       "role": "lead",
@@ -591,7 +600,7 @@
       "action": "lift",
       "model": "PROP_EvPrintCard",
       "title": "Lift the print: the cushion zip",
-      "prompt": "Dust the zip, then pick the best of three lifts.",
+      "prompt": "Brush it clean. Tell the Lead what you see.",
       "options": [
         {"label": "Lift 1: a soft white cloud", "reply": "It might be a print. It might be brie.", "inconclusive": "E37"},
         {"label": "Lift 2: a duck's foot", "reply": "A duck was here. It has an alibi."},
@@ -630,8 +639,8 @@
       "role": "intel",
       "tool": "access_logs",
       "action": "crossref",
-      "title": "Cross-reference two logs",
-      "prompt": "Pick a pair of entries. If they line up, the station prints a MATCH card.",
+      "title": "Find the fake: lost property",
+      "prompt": "One thing on the tray isn't real.",
       "options": [
         {"label": "Tag 02 OUT 21:15 + Colin on the hill 21:30", "reply": "They line up. He walked there with a cheese."},
         {"label": "Tag 08 IN 22:40 + baker's call 21:45", "reply": "No match. He'd hung up by then.", "retry_s": 15},
@@ -702,8 +711,8 @@
       "id": "D17",
       "role": "lead",
       "tool": "suspect_files",
-      "action": "interview",
-      "title": "Quick word: Fern Tully, about the scales",
+      "action": "lie",
+      "title": "Catch the lie: Fern Tully, about the scales",
       "prompt": "Fern has stopped stretching.",
       "options": [
         {"label": "Are you looking forward to the weigh-in?", "reply": "Why would I look forward to that? What have you heard?", "unlocks": "E34"},
@@ -752,6 +761,21 @@
         {"label": "Add a cracker", "reply": "That's not science. It was nice, though.", "retry_s": 20}
       ],
       "after_inconclusive": "D5"
+    },
+    {
+      "id": "D21",
+      "role": "field",
+      "tool": "witness_statements",
+      "action": "faces",
+      "title": "Follow the details: who saw it?",
+      "prompt": "Somebody saw it happen. Find their face.",
+      "options": [
+        {
+          "label": "The face that fits",
+          "reply": "It's Maureen! You can ring them now.",
+          "next": true
+        }
+      ]
     }
   ],
   "jobs": [
@@ -796,6 +820,7 @@
       "title": "Wheel marks on the ramp",
       "unlocks": "E39",
       "steps": [
+        { "type": "ripped", "prompt": "Somebody shredded the note that came with it.", "done": "Note taped up", "reply": "It says: do not shred this note." },
         {
           "type": "compare",
           "test": "toolmark",
@@ -829,7 +854,7 @@
           ]
         },
         {
-          "type": "pick",
+          "type": "money",
           "head": "TRANSACTION",
           "prompt": "Which entry looks odd?",
           "answer": 1,
@@ -872,7 +897,7 @@
           ]
         },
         {
-          "type": "pick",
+          "type": "camera",
           "head": "CAMERA",
           "prompt": "Which camera?",
           "answer": 2,
@@ -921,7 +946,7 @@
       "unlocks": "E41",
       "steps": [
         {
-          "type": "pick",
+          "type": "record",
           "head": "PHONE",
           "prompt": "Whose messages?",
           "answer": 1,
@@ -932,7 +957,7 @@
           ]
         },
         {
-          "type": "pick",
+          "type": "message",
           "head": "CALL",
           "prompt": "Which one is odd?",
           "answer": 1,
@@ -946,6 +971,7 @@
     },
     {
       "id": "J6",
+      "after": "D21",
       "kind": "witness",
       "role": "field",
       "tool": "witness_statements",
@@ -954,7 +980,7 @@
       "witness": "E12",
       "steps": [
         {
-          "type": "approach",
+          "type": "phone",
           "prompt": "Maureen is holding a lead. The dog is lying down.",
           "say": ["Oh, hello! Isn't it exciting? Poor Gerald.", "Maureen. Walk at ten, every night, rain or shine.", "I didn't touch the baby! I only LOOKED!"]
         },
@@ -1000,7 +1026,7 @@
       "witness": "E30",
       "steps": [
         {
-          "type": "approach",
+          "type": "phone",
           "prompt": "Trevor has caught a boot. He's pleased with it.",
           "say": ["Evening. Quiet. The fish are cheese people.", "Trevor. Peg nine. I saw what I saw.", "Keep your voice down! You'll upset the boot!"]
         },
@@ -1044,42 +1070,11 @@
       "title": "Scene visit: ramp, cellar, pond",
       "unlocks": "E23",
       "steps": [
-        {
-          "type": "spot",
-          "place": "The cellar",
-          "scene": "room",
-          "prompt": "What stands out?",
-          "answer": 0,
-          "options": [
-            {"label": "An empty stand", "reply": "A dent, and a smear of rind. He was lifted.", "pos": [0.2, 0.62]},
-            {"label": "Forty jars of chutney", "reply": "Forty innocent jars.", "pos": [0.52, 0.34]},
-            {"label": "A mouse", "reply": "It's furious. It had plans.", "pos": [0.8, 0.66]}
-          ]
-        },
-        {
-          "type": "spot",
-          "place": "The hall window",
-          "scene": "hall",
-          "prompt": "What stands out?",
-          "answer": 2,
-          "options": [
-            {"label": "A biscuit tin", "reply": "Three crumbs and a sorry note.", "pos": [0.22, 0.36]},
-            {"label": "A clock", "reply": "It works. Good to know.", "pos": [0.5, 0.7]},
-            {"label": "A photo on the sill", "reply": "Somebody snapped the ramp at 22:03!", "pos": [0.78, 0.4]}
-          ]
-        },
-        {
-          "type": "spot",
-          "place": "The ramp",
-          "scene": "street",
-          "prompt": "What stands out?",
-          "answer": 2,
-          "options": [
-            {"label": "A lolly stick", "reply": "Strawberry.", "pos": [0.3, 0.72]},
-            {"label": "A bootee", "reply": "Size nought. Never worn.", "pos": [0.6, 0.2]},
-            {"label": "Four thin tracks", "reply": "Deep ones. That's no baby.", "pos": [0.82, 0.64]}
-          ]
-        }
+        {"type": "tape", "prompt": "Three tapes. Find what changed.", "spots": [
+          {"place": "The cellar", "label": "An empty stand", "reply": "A dent, and a smear of rind. He was lifted."},
+          {"place": "The hall window", "label": "A photo on the sill", "reply": "Somebody snapped the ramp at 22:03!"},
+          {"place": "The ramp", "label": "Four thin tracks", "reply": "Deep ones. That's no baby."}
+        ]}
       ]
     },
     {
@@ -1090,17 +1085,7 @@
       "title": "What was last year's cheese?",
       "unlocks": "E42",
       "steps": [
-        {
-          "type": "profile",
-          "prompt": "A spectator wrote three things down.",
-          "wanted": ["Bounces", "Light as a cat", "Squeaks if squeezed"],
-          "answer": 1,
-          "options": [
-            {"label": "A small cheddar", "facts": ["Rolls", "Heavy", "Squeaks if squeezed"], "reply": "Only fresh ones squeak, and they don't bounce."},
-            {"label": "A painted foam wheel", "facts": ["Bounces", "Light as a cat", "Squeaks if squeezed"], "reply": "Oh no. Oh, Fern."},
-            {"label": "A very round cat", "facts": ["Bounces", "Light as a cat", "Scratches"], "reply": "You'd have noticed. It would have won."}
-          ]
-        }
+        {"type": "fits", "prompt": "A spectator wrote three things down.", "wanted": ["Bounces", "Light as a cat", "Squeaks if squeezed"], "done": "A painted foam wheel", "reply": "Oh no. Oh, Fern."}
       ]
     }
   ],
@@ -1118,7 +1103,7 @@
       "kind": "motive",
       "from": {"role": "intel", "item": "E06"},
       "to": {"role": "lead", "dig": "D17"},
-      "ask": "One more question for a suspect",
+      "ask": "Somebody told a lie",
       "result": "E34"
     },
     {

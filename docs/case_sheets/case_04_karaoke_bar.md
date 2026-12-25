@@ -48,27 +48,20 @@ Dean 'The Voice' Castellano, six-time karaoke champion of The Mic Drop, collapse
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D1] Quick word: Rhonda Fiske** (interview, Suspect Files)  
-  _Rhonda is wearing her red cardigan. She says it's her lucky cardigan._  
-  - Who makes Dean's honey tea?: "The bartender. Or someone. Tea makes itself, sometimes."  
-  - How's business? (locks 20s): "Booming. (A supplier calls her phone. She declines it.)"  
-  - Can I get a song request in?: "Not tonight, hon. The machine's still playing 'Bohemian Rhapsody'. We can't turn it off."  
-- **[D2] Quick word: Kyle Brennan** (interview, Suspect Files)  
-  _Kyle is humming. It's 'My Heart Will Go On'._  
-  - Did you change Dean's song?: "...Yes. To the extended version of 'My Heart Will Go On'. Seven minutes. I wanted him to tire out. That's sabotage, not murder!"  
-  - How long were you in the bathroom? (locks 20s): "Long enough. My hands are VERY clean."  
-  - Sing something for us?: "My voice is resting. For next year. When I win. Fairly."  
-- **[D3] Quick word: Mei Lin** (interview, Suspect Files)  
-  _Mei is polishing a glass. Aggressively._  
-  - What was the argument about?: "The BLENDER. It's my blender. He kept it after we broke up. It's a really good blender."  
-  - Did you make Dean's tea? (locks 20s): "No. Rhonda makes it herself. She doesn't let anyone touch the honey."  
-  - Can I have a drink?: "The glasses are all washed. Somebody washed everything. Even the dirty dishes from Tuesday."  
+- **[D1] Build the timeline** (timeline, Suspect Files)  
+  _Put the night in order. The gap says what to ask._  
+  - Who makes Dean's honey tea?: "RHONDA FISKE: Who makes Dean's honey tea?
+The bartender. Or someone. Tea makes itself, sometimes."  
+  - Did you change Dean's song?: "KYLE BRENNAN: Did you change Dean's song?
+...Yes. To the extended version of 'My Heart Will Go On'. Seven minutes. I wanted him to tire out. That's sabotage, not murder!"  
+  - What was the argument about?: "MEI LIN: What was the argument about?
+The BLENDER. It's my blender. He kept it after we broke up. It's a really good blender."  
 - **[D4] Warrant request (the judge signs one)** (warrant, Suspect Files)  
   _The judge will sign exactly one warrant today. The records go to Intel._  
   - Kyle's karaoke practice logs: "Granted. 1,412 hours of 'My Heart Will Go On'. The judge is concerned. Not this case."  
   - Key Person policy application ✔ → E16 after 30s: "Warrant granted. The application reaches Intel in about 30 seconds."  
   - Mei's blender receipt: "Denied. 'Give her the blender back, though.'"  
-- **[D19] Quick word: Rhonda Fiske, about the policy** (interview, Suspect Files) · opens when Intelligence Analyst pins E07  
+- **[D19] Catch the lie: Rhonda Fiske, about the policy** (lie, Suspect Files) · opens when Intelligence Analyst pins E07  
   _Rhonda is smiling the smile she keeps for suppliers._  
   - Is that plant all right? (locks 20s): "What plant? Oh. That plant. It's shy."  
   - Who else is insured? ✔ → E36: "Oh, everybody. Well. Not everybody..."  
@@ -116,7 +109,7 @@ Dean 'The Voice' Castellano, six-time karaoke champion of The Mic Drop, collapse
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
 - **[D5] Lift the print: tea station spoon** (lift, Print Compare)  
-  _Dust the spoon, then pick the best of three lifts._  
+  _Brush it clean. Tell the Lead what you see._  
   - Lift 1: honey-sticky smear → inconclusive, E37: "Too sticky. The card is now stuck to the brush."  
   - Lift 2: clean index finger ✔ → E17: "Clean lift! It's in Print Compare now."  
   - Lift 3: lipstick print: "That's a lip print. On a spoon. Weird, but not useful."  
@@ -151,6 +144,7 @@ Dean 'The Voice' Castellano, six-time karaoke champion of The Mic Drop, collapse
   - Whose print is it? Rhonda Fiske ("Look at the middle. It turns the wrong way.") / **Kyle Brennan** ✔ ("Ridge for ridge. It's a match.") / Mei Lin ("Not even close. Different hand.")  
 
 - **[J2] Hair in the honey lid** (compare, Lab Request) → E39 (Lab: hair in the honey lid)  
+  - Somebody shredded the note that came with it. Put it back together (mini game)  
   - Whose hair is stuck in the honey? Kyle's frosted tips ("Too blond, and far too much gel.") / Mandy the mannequin ("That's plastic. Mandy is innocent.") / **Rhonda's curls** ✔ ("Same curl, same red. It's real.")  
 
 
@@ -198,8 +192,8 @@ Dean 'The Voice' Castellano, six-time karaoke champion of The Mic Drop, collapse
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D8] Cross-reference two logs** (crossref, Surveillance)  
-  _Pick a pair of entries. If they line up, the station prints a MATCH card for the board._  
+- **[D8] Find the fake: lost property** (crossref, Surveillance)  
+  _One thing on the tray isn't real._  
   - Camera 21:58 tea station + camera 22:16 mugs ✔ → E20: "MATCH! Printing a timeline card."  
   - Karaoke log 22:05 + camera 21:58 (locks 15s): "Kyle edited the queue at 22:05. Rude, but songs aren't poison. Mostly."  
   - Mei's text 21:31 + bar finances: "No match. A blender isn't worth $500,000."  
@@ -208,8 +202,8 @@ Dean 'The Voice' Castellano, six-time karaoke champion of The Mic Drop, collapse
   - Green Thumb Nursery: ""A lady in a red cardigan asked us last month which houseplants are 'the most dangerous, hypothetically'. Thought you should know.""  
   - Mei's sister: ""I'm calling about the blender? She just wants it back. It's a really good blender.""  
   - Kyle's voice coach: ""Kyle? He's been practicing 'My Heart Will Go On' for five years. He's not ready. He'll never be ready.""  
-- **[D17] Cross-reference: the staff door** (crossref, Surveillance) · opens when Lead Investigator pins E01  
-  _The staff door has a sensor. Which entry goes with it?_  
+- **[D17] Find the fake: the staff door** (crossref, Surveillance) · opens when Lead Investigator pins E01  
+  _One thing on the tray isn't real._  
   - Staff door 21:57 + Kyle's login 22:05 (locks 15s): "No match. Kyle came from the bathrooms, singing."  
   - Staff door 21:57 + Mei's text 21:31 (locks 15s): "No match. The text is about a blender."  
   - Staff door 21:57 + red cardigan 21:58 ✔ → E34: "MATCH! Printing a timeline card."  
@@ -263,8 +257,8 @@ Dean 'The Voice' Castellano, six-time karaoke champion of The Mic Drop, collapse
   *Leads once packed: go and look round the scene (J8)*
 - **[E23] Close-up: office monitor** · *hidden until unlocked by J8*  
   A printout taped to the office monitor: 'Common houseplants: OLEANDER - very toxic - one spoonful'. The last line is highlighted twice.
-- **[E42] ID report: the person in red** · *hidden until unlocked by J9*  
-  A red cardigan, glasses pushed up on her head, and a key to the office door. Of everybody in the bar, one person fits all three: Rhonda Fiske, who owns it.
+- **[E42] ID report: the glasses** · *hidden until unlocked by J9*  
+  A red frame, a gold chain, and tape on one side. Gary saw no face, but he saw these come out of the office. Of the three pairs in the bar, that's the pair Rhonda Fiske reads the books with.
 
 **Location Map**
 
@@ -284,53 +278,54 @@ Dean 'The Voice' Castellano, six-time karaoke champion of The Mic Drop, collapse
   - Whose honey jar is that? ✔ → E35: "Oh, you don't touch THAT jar..."  
   - Do you take honey? (locks 20s): "In beer? Once. Never again."  
   - Why are you still here? (locks 20s): "I'm not sure I'm allowed to leave. I like it."  
+- **[D21] Follow the details: who saw it?** (faces, Witness Statements)  
+  _Somebody saw it happen. Find their face._  
+  - The face that fits ✔ → next hop: "It's Gary! You can ring them now."  
 
 - **[J6] Interview: Gary, regular** (witness, Witness Statements) → E22 (Signed statement: Gary, regular)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: What's your song? ("I don't sing. I clap.") / **Could you see the tea station?** ✔ ("Clear as day. It's next to the fries.") / How many fries is that? ("Tonight?")  
   - Ask: Who sings best here? ("The fryer.") / Did you see the show? ("I saw the first half of the end.") / **What colour were they wearing?** ✔ ("Red. Woolly red. Like a warm fire hydrant.")  
   - Ask: **Who brought Dean his tea?** ✔ ("I didn't see the face, but...") / What's good on the menu? ("Fries. Only the fries. Never the fish tacos.") / Are you OK? ("A man died during 'Bohemian Rhapsody'. It's still playing. No.")  
 
 - **[J7] Interview: Brenda, karaoke regular** (witness, Witness Statements) → E31 (Signed statement: Brenda)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: Do you know Rhonda well? ("She knows my order.") / Who should have won? ("Me. In spirit.") / **Did you look right at her?** ✔ ("More beside her than at her.")  
   - Ask: **Did she answer you?** ✔ ("Not in words. More in... silence.") / Do you come here often? ("I've been asked to go home less.") / What time is it now? ("Late. Or early. It's that kind of bar.")  
   - Ask: **Were your eyes open while you sang?** ✔ ("Darling, nobody's eyes are open for a key change...") / What key was the duet in? ("The key of LOVE, darling.") / Did Dean sing tonight? ("He was about to. Poor lamb.")  
 
 - **[J8] Scene visit: The Mic Drop** (scene, Scene Photos) → E23 (Close-up: office monitor)  
-  - Tea station The kettle ("Still warm. Still nervous.") / **The honey jar** ✔ ("Everything else is washed. Not this.") / The sugar ("Three packets, all called Dave.")  
-  - Behind the bar The tip jar ("Coins, and one button.") / The taco oven ("Taped shut. For good reasons.") / **The sink** ✔ ("Every mug in the bar. All of them spotless.")  
-  - Owner's office The plant ("Missing some leaves. It looks hurt.") / The window ("A pigeon. It has seen things.") / **The desk monitor** ✔ ("Something is taped to the screen.")  
+  - Search the scene (mini game) finds Tea station: The honey jar ("Everything else is washed. Not this."); Behind the bar: The sink ("Every mug in the bar. All of them spotless."); Owner's office: The desk monitor ("Something is taped to the screen.")  
 
-- **[J9] Who came out of the office?** (identify, Scene Photos) → E42 (ID report: the person in red)  
-  - Gary saw no face. He saw plenty else. Mei, bartender ("Not one bit of red. She'd hate it.") / Brenda, singer ("That scarf is not a cardigan. She checked.") / **Rhonda, owner** ✔ ("The key is on a very big key ring.")  
+- **[J9] Whose glasses were they?** (identify, Scene Photos) → E42 (ID report: the glasses)  
+  - Gary saw no face. He saw plenty else. What fits the description? (mini game) finds **Rhonda's glasses**: Red frame, On a gold chain, Tape on one side  
 
-## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)
+## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees their nerves)
 
-Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on another question only bad cop adds 1. Stress 7+ = lawyer, interview over. Stress 4-6 after round 3 = crack.
+Ask the sore question the way the chart in the manual says: once in 2 rounds (easy) or twice in 3 (tricky, brutal) and they crack. In brutal drawers they want a lawyer after 2 mistakes.
 
 **Rhonda Fiske** · cracks → E15 (Interview: Rhonda Fiske (cracked)): "Alright. I'll tell you about the tea. Just the tea."  
-- Round 1: sore = "Did you go behind the bar tonight?" · tell: _She pulls her red cardigan tighter every time someone says 'behind the bar'._  
+- Round 1: sore = "Did you go behind the bar tonight?" · why: _She pulls her red cardigan tighter every time someone says 'behind the bar'._  
   lie: "Behind the bar? I own the bar. I'm always behind it. Spiritually. Not physically." · calm: "I was in my office doing the books. The books are very long."  
-- Round 2: sore = "Who made Dean's tea?" · tell: _She smooths her cardigan every time tea is mentioned._  
+- Round 2: sore = "Who made Dean's tea?" · why: _She smooths her cardigan every time tea is mentioned._  
   lie: "Mei makes all the drinks. All of them. Every single one. Probably." · calm: "Plants? I have one. It's lovely. Don't eat it. I mean, why would anyone."  
-- Round 3: sore = "How's money?" · tell: _Her tired smile cracks at any mention of money._  
+- Round 3: sore = "How's money?" · why: _Her tired smile cracks at any mention of money._  
   lie: "Business is booming. Listen. Hear that? That's the sound of booming." · calm: "Dean was family. Very valuable family."  
 
 **Kyle Brennan** · cracks → E24 (Interview: Kyle Brennan (rattled)): "Fine. I wasn't in the bathroom. I saw someone."  
-- Round 1: sore = "What were you doing during Dean's song?" · tell: _He touches his microphone necklace whenever Dean's song comes up._  
+- Round 1: sore = "What were you doing during Dean's song?" · why: _He touches his microphone necklace whenever Dean's song comes up._  
   lie: "Bathroom. Washing hands. Thoroughly. For three and a half minutes. It was a long chorus." · calm: "I was nowhere near the bar. The bar is for losers. I mean drinkers."  
-- Round 2: sore = "Who made Dean's tea?" · tell: _He scoffs loudly whenever someone mentions Dean's tea. Jealous of the tea._  
+- Round 2: sore = "Who made Dean's tea?" · why: _He scoffs loudly whenever someone mentions Dean's tea. Jealous of the tea._  
   lie: "I don't know anything about his tea. Honey, lemon, hot water, ego." · calm: "Plants? I'm a singer. I don't do plants."  
-- Round 3: sore = "Who gains if Dean's gone?" · tell: _His frosted tips practically quiver whenever anyone mentions the title._  
+- Round 3: sore = "Who gains if Dean's gone?" · why: _His frosted tips practically quiver whenever anyone mentions the title._  
   lie: "The championship? Hadn't thought about it. I have a speech written, but that's normal." · calm: "Dean and I were friendly rivals. He was friendly. I was rivals."  
 
 **Mei Lin** · cracks → E25 (Interview: Mei Lin (rattled)): "Okay. I lied about one thing. Not the thing you think."  
-- Round 1: sore = "Where were you at 21:58?" · tell: _She wipes the same glass harder whenever 21:58 comes up._  
+- Round 1: sore = "Where were you at 21:58?" · why: _She wipes the same glass harder whenever 21:58 comes up._  
   lie: "Pouring drinks. That's all. Didn't look up once." · calm: "I'm always behind the bar. It's my job. The bar is my office."  
-- Round 2: sore = "Who made Dean's tea?" · tell: _She rolls her eyes at 'who made the tea', then checks the office door._  
+- Round 2: sore = "Who made Dean's tea?" · why: _She rolls her eyes at 'who made the tea', then checks the office door._  
   lie: "I made all the drinks. Probably. Everyone's. Look, it was busy." · calm: "I wash mugs all night. Washing mugs is the whole job."  
-- Round 3: sore = "How did you really feel about Dean?" · tell: _Her tattooed arms cross whenever Dean comes up._  
+- Round 3: sore = "How did you really feel about Dean?" · why: _Her tattooed arms cross whenever Dean comes up._  
   lie: "Haven't talked in months. Months and months. Basically years." · calm: "I get paid either way. Not much, but either way."  
 
 ## Forensics Lab (Forensic runs one sample per case; wrong pick locks 10 s, wrong reagent order foams over for 20 s)
@@ -415,9 +410,9 @@ The bar was $90,000 in debt. Three weeks ago Rhonda bought a $500,000 'key perso
 **Evidence chains** (pinning the first item opens the task; the other department sees only the kind of task until then)
 
 - Field Investigator pins E12 (Witness: DJ Lance) → Forensics Specialist gets D16 (Time of death: when was the poison swallowed?) → E33 · weapon, waiting card: "The time of death"
-- Lead Investigator pins E01 (Statement: Rhonda Fiske) → Intelligence Analyst gets D17 (Cross-reference: the staff door) → E34 · alibi, waiting card: "Two records to compare"
+- Lead Investigator pins E01 (Statement: Rhonda Fiske) → Intelligence Analyst gets D17 (Find the fake: the staff door) → E34 · alibi, waiting card: "Two records to compare"
 - Forensics Specialist pins E08 (Prints on the honey jar) → Field Investigator gets D18 (Re-interview: Gary, about the honey) → E35 · weapon, waiting card: "One more witness question"
-- Intelligence Analyst pins E07 (Insurance policy and bar finances) → Lead Investigator gets D19 (Quick word: Rhonda Fiske, about the policy) → E36 · motive, waiting card: "One more question for a suspect"
+- Intelligence Analyst pins E07 (Insurance policy and bar finances) → Lead Investigator gets D19 (Catch the lie: Rhonda Fiske, about the policy) → E36 · motive, waiting card: "Somebody told a lie"
 
 **Every replay is dealt again** (P20-03): locker code, Archive box, CCTV decoys, suspect order and minigame options, plus:
 

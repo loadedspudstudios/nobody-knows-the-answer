@@ -14,6 +14,7 @@ const KEYS: Dictionary = {
 	"vote_yes": [KEY_Y],
 	"vote_no": [KEY_N],
 	"notebook": [KEY_N],  # P15-06 (only during a case, when vote_no means nothing)
+	"manual": [KEY_T],  # P33-03: the Lead's manual, anywhere, during a case
 	"case_file": [KEY_G],  # P29-02: flip the briefing pages; open the case file during a case
 	"swap_role": [KEY_F],  # also: office ghosts flicker a lamp
 	"special": [KEY_R],  # spin your chair while seated; office ghosts rattle furniture

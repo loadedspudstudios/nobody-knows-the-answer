@@ -17,13 +17,10 @@ var _tool: String = ""
 var _item: Dictionary = {}
 var _search: String = ""
 var _zoom: int = 0
-var _picks: Dictionary = {}
-var _hold_btn: Button
 var _lab_label: Label
 var _dig: Dictionary = {}  # P3B: the minigame open in the viewer
 var _dig_lock_label: Label
 var _job: String = ""  # P25: the lab or records job open in the viewer
-var _dust: Dictionary = {}  # dig_id -> 0..1 dusting progress (lift)
 var _check_line: int = -1  # P26-04: the line of a statement picked to be checked (-1 none, -2 not checking)
 var _card: String = "theory"  # P26-08: the kind of card the Lead is making
 var _chance: Array = [-1, -1]  # suspect, reason
@@ -31,8 +28,7 @@ var _inbox_btn: Button  # P14-02/03: leads + request slips
 var _last_item: Dictionary = {}  # the last evidence item viewed (a slip answer prints it)
 var _compose: Dictionary = {}  # P14-03 slip being written: {to, kind, subject, board}
 const ACTION_VERB: Dictionary = {
-	"interview": "Ask", "reinterview": "Ask", "warrant": "Request", "lift": "Use", "hotspot": "Inspect",
-	"labtest": "Run", "crossref": "Compare", "phone": "Dial", "travel": "Check",
+	"reinterview": "Ask", "warrant": "Request", "hotspot": "Inspect", "labtest": "Run", "phone": "Dial", "travel": "Check",
 	"trail": "Follow", "getaway": "Check", "leak": "Compare", "death_window": "Time",
 }
 
@@ -40,8 +36,8 @@ const ACTION_VERB: Dictionary = {
 const JOB_ICON: Dictionary = {"exam": "print", "compare": "lab", "finance": "record", "cctv": "photo", "search": "log",
 	"witness": "statement", "scene": "photo", "identify": "mugshot"}
 const DIG_ICON: Dictionary = {  # the picture on a task card without a model
-	"interview": "statement", "reinterview": "statement", "warrant": "record", "lift": "print", "hotspot": "photo",
-	"labtest": "lab", "crossref": "match", "phone": "log", "travel": "map",
+	"timeline": "log", "lie": "statement", "reinterview": "statement", "warrant": "record", "lift": "print", "hotspot": "photo",
+	"labtest": "lab", "crossref": "mugshot", "faces": "mugshot", "phone": "log", "travel": "map",
 	"trail": "map", "getaway": "log", "leak": "email", "death_window": "lab",
 }
 
@@ -68,15 +64,18 @@ func _ready() -> void:
 	var inv := _inv()
 	inv.paper_changed.connect(_refresh_paper)
 	inv.evidence_changed.connect(func() -> void:
-		_picks = {}
 		if _panel.visible:
-			_show_tool(_tool, _job))
+			_show_tool(_tool, _job if _job != "" else str(_dig.get("id", ""))))
 	inv.compare_result.connect(func(_e: String, _i: int, _m: bool) -> void: _refresh_viewer())
 	inv.lab_changed.connect(func(_e: String) -> void: _refresh_viewer())
-	inv.dig_result.connect(func(_d: String, _i: int, _r: String) -> void: if not _dig.is_empty(): _refresh_viewer())
+	inv.dig_result.connect(func(id: String, _i: int, _r: String) -> void:
+		if _panel.visible and not _dig.is_empty():
+			if inv.dig_state[id]["done"]:
+				_show_tool(_tool, _dig["id"])  # so it says "Done" in the list too
+			else:
+				_refresh_viewer())
 	inv.digs_changed.connect(func() -> void: if _panel.visible: _show_tool(_tool, _dig.get("id", "")))
 	_watch_jobs.call_deferred()
-	inv.accusation_options_changed.connect(func() -> void: if _tool == "accusation": _refresh_viewer())
 	var leads := _leads()
 	if leads:
 		leads.changed.connect(func() -> void:
@@ -113,6 +112,8 @@ func open(r: String) -> void:
 	# P14-02/03: leads and request slips are the mail program, next to the browser on the taskbar.
 	_inbox_btn = _panel.add_chip("", _show_tool.bind("inbox"))
 	_compose_btn = _panel.add_chip("✉ New request slip", _show_tool.bind("compose"))
+	if role == Roles.LEAD:
+		_panel.add_chip("📖 Manual [T]", func() -> void: (get_parent().get_node("ManualUI") as ManualUI).open())
 	_refresh_inbox_btn()
 	var body := UiKit.hbox(_panel.body, 12)
 	var list_scroll := ScrollContainer.new()
@@ -133,7 +134,6 @@ func open(r: String) -> void:
 func close() -> void:
 	if not _panel.visible:
 		return
-	_release_hold()
 	_pack_ui().close()
 	_panel.visible = false
 	_set_modal(false)
@@ -162,7 +162,9 @@ func _refresh_paper() -> void:
 
 
 func _items(tool: String) -> Array:
-	return _inv().evidence.filter(func(e: Dictionary) -> bool: return e["tool"] == tool)
+	# P33-18: what came with the case goes under what this desk found itself
+	var all := _inv().evidence.filter(func(e: Dictionary) -> bool: return e["tool"] == tool)
+	return all.filter(func(e: Dictionary) -> bool: return not e.get("handed", false)) + all.filter(func(e: Dictionary) -> bool: return e.get("handed", false))
 
 
 func _show_tool(tool: String, keep_dig: String = "") -> void:
@@ -191,15 +193,13 @@ func _show_tool(tool: String, keep_dig: String = "") -> void:
 		c.queue_free()
 	if tool == "inbox" or tool == "compose":
 		UiKit.label("Leads point at something that can change the board. Request slips are questions from teammates." if tool == "inbox" else "Ask another station a question. Works without a microphone.", 19, UiKit.INK, _list)
-	elif tool == "theory" or tool == "accusation":
-		if tool == "accusation":
-			UiKit.label("Pick one answer in each row, then hold the button. Everyone sees FINAL ANSWER? while you hold.", 19, UiKit.INK, _list)
-		else:
-			_card_list()
+	elif tool == "theory":
+		_card_list()
 	else:
 		var items := _items(tool)
 		if items.is_empty():
-			UiKit.label("Nothing in this tool for this case.", 19, UiKit.INK, _list)
+			var elsewhere := (_inv().digs + Casework.of(self).jobs).any(func(x: Dictionary) -> bool: return x["tool"] == tool and MiniGames.thing_of(x) != "")
+			UiKit.label("Nothing on the computer. Look round your desk." if elsewhere else "Nothing here for this case.", 19, UiKit.INK, _list)
 		for e: Dictionary in items:
 			var b := RetroScreen.card(_list, str(e.get("model", "")), str(e["kind"]), str(e["title"]), _card_note(e))
 			b.set_meta("id", e["id"])
@@ -213,7 +213,7 @@ func _show_tool(tool: String, keep_dig: String = "") -> void:
 			_item = items[0]
 	# P3B: minigames for this tool sit under the evidence, marked with a diamond.
 	for g: Dictionary in _inv().digs:
-		if g["tool"] != tool:
+		if g["tool"] != tool or MiniGames.thing_of(g) != "":  # P33-23: some things have a screen of their own
 			continue
 		var st: Dictionary = _inv().dig_state.get(g["id"], {})
 		var fresh: bool = not st.get("done", false)
@@ -230,7 +230,7 @@ func _show_tool(tool: String, keep_dig: String = "") -> void:
 			_dig = g
 	# P25: the longer lab and records jobs.
 	for j: Dictionary in Casework.of(self).jobs:
-		if j["tool"] != tool:
+		if j["tool"] != tool or MiniGames.thing_of(j) != "":
 			continue
 		var id := str(j["id"])
 		var b := RetroScreen.card(_list, str(j["model"]) if j["kind"] == "exam" else "", JOB_ICON[j["kind"]], str(j["title"]), _job_note(j)[0], _job_note(j)[1])
@@ -294,6 +294,10 @@ func _view_job() -> void:
 
 func _card_note(e: Dictionary) -> String:
 	var note := (str(e["state"]).left(1) + str(e["state"]).substr(1).to_lower()) if e.has("state") else str(e["kind"]).capitalize()
+	if e.get("handed", false):
+		note = "Came with the case"
+	if e.has("slot"):
+		note = "%s  ·  %s" % [str(e["slot"]).to_upper(), note]
 	if e.has("timestamp"):
 		note += "  ·  %s" % e["timestamp"]
 	var board := get_tree().get_first_node_in_group("board") as InvestigationBoard
@@ -310,7 +314,6 @@ func _clear_viewer() -> void:
 	for b: Node in _list.get_children():
 		if b is Button:
 			(b as Button).button_pressed = b.get_meta("id", "") == open_id
-	_hold_btn = null
 	_lab_label = null
 	_dig_lock_label = null
 
@@ -329,8 +332,6 @@ func _refresh_viewer() -> void:
 		"theory":
 			_view_theory()
 			return
-		"accusation":
-			_view_accusation()
 			return
 	if _job != "":
 		_view_job()
@@ -516,13 +517,12 @@ func _process(_delta: float) -> void:
 			_lab_label.text = "At the lab… %ds (the result prints automatically)" % maxi(0, (int(st["until_ms"]) - Time.get_ticks_msec()) / 1000)
 
 
-# --- Lead: theory cards + accusation ----------------------------------------------------
+# --- Lead: theory cards ----------------------------------------------------
 
-const CARDS: Array[Array] = [["theory", "Theory", "write it yourself", "text"], ["clash", "Contradiction", "these can't both be true", "match"],
-	["chance", "Opportunity", "who could have done it?", "mugshot"], ["timeline", "Print the timeline", "1 sheet", "log"]]
+const CARDS: Array[Array] = [["theory", "Theory", "write it yourself", "text"], ["chance", "Opportunity", "who could have done it?", "mugshot"]]
 
 
-## P26-08: three kinds of card, and the timeline sheet (P26-07).
+## P26-08: the kinds of card. Contradictions and the timeline are mini games since P33-16.
 func _card_list() -> void:
 	for c: Array in CARDS:
 		var b := RetroScreen.card(_list, "", c[3], c[1], c[2])
@@ -536,16 +536,9 @@ func _view_theory() -> void:
 	for b: Node in _list.get_children():
 		if b is Button:
 			(b as Button).button_pressed = b.get_meta("id", "") == _card
-	var board := get_tree().get_first_node_in_group("board") as InvestigationBoard
 	match _card:
-		"clash":
-			_view_clash(board)
-			return
 		"chance":
 			_view_chance()
-			return
-		"timeline":
-			_view_timeline(board)
 			return
 	UiKit.label("Theory card", 28, UiKit.INK, _viewer)
 	var edit := TextEdit.new()
@@ -560,28 +553,6 @@ func _view_theory() -> void:
 			edit.text = "", _viewer)
 
 
-## P26-08: the red strings on the board, newest first. The card repeats what the string says; it doesn't say who's right.
-func _view_clash(board: InvestigationBoard) -> void:
-	UiKit.label("Which two can't both be true?", 28, UiKit.INK, _viewer)
-	var list := board.clashes() if board else []
-	if list.is_empty():
-		UiKit.label("Run a red string between two things on the board first.", 25, UiKit.INK, _viewer)
-	for c: Dictionary in list:
-		var b := Button.new()
-		b.theme_type_variation = &"CardButton"
-		b.custom_minimum_size = Vector2(762, 104)
-		b.tooltip_text = "Print it (free)"
-		_viewer.add_child(b)
-		var pic := ClashRow.new()
-		pic.ends = [c["a"], c["b"]]
-		pic.size = b.custom_minimum_size
-		pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		b.add_child(pic)
-		b.pressed.connect(func() -> void: _print_card(func() -> void: _inv().request_clash.rpc_id(1, str(c["sid"]))))
-	if not list.is_empty():
-		UiKit.label("Pick one to print it (free). Pinned, it hangs on its string.", 21, UiKit.INK, _viewer)
-
-
 func _view_chance() -> void:
 	UiKit.label("Who could have done it?", 28, UiKit.INK, _viewer)
 	var faces := Control.new()
@@ -592,7 +563,7 @@ func _view_chance() -> void:
 		var b := PickCard.make(faces, Rect2(i * 257, 0, 246, 236), str(names[i]), func() -> void:
 			_chance[0] = i
 			_refresh_viewer())
-		b.show_face(_mug_of(str(names[i])))
+		b.show_face(BoardPiece.mug_of(get_tree(), str(names[i])))
 		b.choose(_chance[0] == i)
 	var row := UiKit.hbox(_viewer, 11)
 	for i: int in Investigation.CHANCES.size():
@@ -613,46 +584,9 @@ func _view_chance() -> void:
 	out.disabled = not ready
 
 
-## The booking photo everybody was given, off the board or the floor.
-func _mug_of(who: String) -> Dictionary:
-	var board := get_tree().get_first_node_in_group("board") as InvestigationBoard
-	var seen: Array = board.items.values().map(func(it: Dictionary) -> Dictionary: return it["d"]) if board else []
-	for s: Node in get_tree().get_nodes_in_group("sheets"):
-		seen.append((s as Sheet).data)
-	for d: Dictionary in seen:
-		if str(d.get("kind", "")) == "mugshot" and str(d.get("title", "")).ends_with(who):
-			return d.get("mug", {})
-	return BoardPiece.random_face(who)
-
-
-func _view_timeline(board: InvestigationBoard) -> void:
-	UiKit.label("The night so far", 28, UiKit.INK, _viewer)
-	var row := board.timeline_row() if board else []
-	if row.size() < 2:
-		UiKit.label("Pin two things with a time on them in the TIMELINE first.", 25, UiKit.INK, _viewer)
-		return
-	var out := RetroScreen.terminal(_viewer)
-	for d: Dictionary in row.slice(-9):
-		RetroScreen.print_line(out, "%s  %s" % [d["time"], Investigation._line_of(d)], 27)
-	var b := _btn("Print it (1 sheet)", func() -> void: _print_card(func() -> void: _inv().request_timeline.rpc_id(1)), _viewer, true)
-	b.custom_minimum_size = Vector2(246, 50)
-	b.disabled = int(_inv().paper.get(role, 0)) <= 0
-
-
 func _print_card(send: Callable) -> void:
 	send.call()
 	Sfx.play_ui(get_tree(), "click")
-
-
-## Two things and the red cross between them.
-class ClashRow:
-	extends BoardPiece
-
-	func _draw() -> void:
-		for i: int in 2:
-			var r := Rect2(12 + i * (size.x / 2 + 26), 12, size.x / 2 - 50, size.y - 24)
-			clash_end(r, ends[i], 34)
-		clash_cross(size / 2, 24)
 
 
 # --- Field: is it true? (P26-04) --------------------------------------------------------
@@ -691,72 +625,6 @@ func _view_check(into: Control, wide: float) -> void:
 		_refresh_viewer(), row).custom_minimum_size = Vector2(150, 52)
 
 
-func _view_accusation() -> void:
-	var inv := _inv()
-	var top := UiKit.hbox(_viewer, 20)
-	UiKit.label("ACCUSATION FORM", 24, UiKit.INK, top)
-	if inv.submitted:
-		UiKit.label("The accusation has been filed. No take-backs.", 20, UiKit.INK, _viewer)
-		return
-	if inv.accusation_options.is_empty():
-		UiKit.label("Only the Lead Investigator can file the accusation.", 18, UiKit.INK, _viewer)
-		return
-	UiKit.label("One shot. Who, How AND Why must all be right.", 20, Color(0.6, 0.2, 0.2), top)
-	var board := get_tree().get_first_node_in_group("board") as InvestigationBoard
-	for field: String in ["who", "how", "why"]:
-		var head := UiKit.hbox(_viewer, 14)
-		UiKit.label({"who": "WHO did it?", "how": "HOW?", "why": "WHY?"}[field], 20, UiKit.INK, head)
-		# P15-03: what the team pinned in this slot, as a reminder only (no pre-pick, no hint).
-		if board:
-			var pinned := board.slot_contents(field)
-			var memo := "Your board's %s slot: %s" % [field.to_upper(), "; ".join(pinned).left(150) if not pinned.is_empty() else "(empty)"]
-			var ml := UiKit.label(memo, 17, Color(0.4, 0.4, 0.45), head)
-			ml.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			ml.custom_minimum_size = Vector2(600, 0)
-		var row := UiKit.hbox(_viewer, 8)
-		var group := ButtonGroup.new()
-		if (inv.accusation_options[field] as Array).size() < 3:  # P32-02
-			row.add_child(_struck_note())
-		for pair: Array in inv.accusation_options[field]:
-			var b := Button.new()
-			b.text = pair[1]
-			b.toggle_mode = true
-			b.button_group = group
-			b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			b.custom_minimum_size = Vector2(248, 56)
-			b.tooltip_text = pair[1]
-			b.button_pressed = _picks.get(field, "") == pair[0]
-			b.pressed.connect(func() -> void:
-				_picks[field] = pair[0]
-				_update_hold())
-			row.add_child(b)
-	_hold_btn = Button.new()
-	_hold_btn.text = "HOLD to file the accusation (3 s)"
-	_hold_btn.custom_minimum_size = Vector2(420, 52)
-	_hold_btn.button_down.connect(func() -> void: inv.request_final.rpc_id(1, _picks))
-	_hold_btn.button_up.connect(_release_hold)
-	_viewer.add_child(_hold_btn)
-	_update_hold()
-
-
-func _struck_note() -> Label:
-	var l := UiKit.label("The Supervisor crossed one off.", 17, Color(0.4, 0.4, 0.45))
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.custom_minimum_size = Vector2(248, 56)
-	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	return l
-
-
-func _update_hold() -> void:
-	if _hold_btn:
-		_hold_btn.disabled = _picks.size() < 3
-
-
-func _release_hold() -> void:
-	if _tool == "accusation" and not _inv().submitted:
-		_inv().request_final_cancel.rpc_id(1)
-
-
 # --- P3B: data-gathering minigames ---------------------------------------------------------
 
 func _dig_lock_left() -> float:
@@ -770,6 +638,9 @@ func _pick(index: int) -> void:
 
 func _view_dig() -> void:
 	var g := _dig
+	if MiniGames.KIND_OF.has(g["action"]):  # P33
+		_viewer.add_child(MiniView.make(str(g["id"])))
+		return
 	var st: Dictionary = _inv().dig_state.get(g["id"], {})
 	var replies: Dictionary = st.get("replies", {})
 	var done: bool = st.get("done", false)
@@ -782,8 +653,6 @@ func _view_dig() -> void:
 	match str(g["action"]):
 		"hotspot":
 			_dig_photo(g, usable)
-		"lift":
-			_dig_lift(g, usable)
 		"trail", "getaway", "leak", "death_window":  # P20-02
 			SignatureView.build(g, _viewer, st.get("order", []), usable, locked, _pick, func(order: Array) -> void: _inv().request_dig_order.rpc_id(1, str(g["id"]), order))
 		_:
@@ -851,41 +720,6 @@ func _dig_photo(g: Dictionary, usable: Callable) -> void:
 		photo.add_child(b)
 
 
-func _dig_lift(g: Dictionary, usable: Callable) -> void:
-	## Lift the print: brush the surface (move the mouse over it with the button held) until it's dusted.
-	var dust: float = _dust.get(g["id"], 0.0)
-	var known := dust >= 1.0 or not (_inv().dig_state.get(g["id"], {}).get("replies", {}) as Dictionary).is_empty()
-	if known:  # the card comes off the surface once it is dusted
-		_exam_mat("PROP_EvPrintCard", 150)
-		UiKit.label("Dusted. Pick the best lift:", 20, UiKit.INK, _viewer)
-		_dig_buttons(g, usable)
-		return
-	if EvidenceView.has_model(str(g.get("model", ""))):
-		_exam_mat(str(g["model"]), 210)
-	var pad := ColorRect.new()
-	pad.color = Color(0.25, 0.25, 0.28).lerp(Color(0.8, 0.8, 0.82), dust)
-	pad.custom_minimum_size = Vector2(762, 96)
-	pad.mouse_filter = Control.MOUSE_FILTER_STOP
-	_viewer.add_child(pad)
-	var cap := UiKit.label("Hold the mouse button and brush here to dust the surface: %d%%" % int(dust * 100), 18, Color(0.95, 0.95, 0.95) if dust < 0.5 else UiKit.INK, pad)
-	cap.autowrap_mode = TextServer.AUTOWRAP_OFF
-	cap.position = Vector2(16, 34)
-	var gid: String = g["id"]
-	pad.gui_input.connect(func(ev: InputEvent) -> void:
-		if ev is InputEventMouseMotion and ((ev as InputEventMouseMotion).button_mask & MOUSE_BUTTON_MASK_LEFT) != 0:
-			var before: float = _dust.get(gid, 0.0)
-			var now := minf(1.0, before + (ev as InputEventMouseMotion).relative.length() / 1600.0)
-			_dust[gid] = now
-			pad.color = Color(0.25, 0.25, 0.28).lerp(Color(0.8, 0.8, 0.82), now)
-			cap.text = "Hold the mouse button and brush here to dust the surface: %d%%" % int(now * 100)
-			if before < 1.0 and now >= 1.0:
-				_refresh_viewer.call_deferred())
-
-
-func debug_dust(dig_id: String) -> void:
-	_dust[dig_id] = 1.0
-
-
 # --- P14-02/03: leads and request slips ------------------------------------------------------
 
 func _refresh_inbox_btn() -> void:
@@ -929,7 +763,9 @@ func _view_inbox() -> void:
 		t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		t.custom_minimum_size = Vector2(500, 0)
 		var lid: String = ld["id"]
-		if str(ld["tool"]) != "":
+		if (_inv().digs + Casework.of(self).jobs).any(func(x: Dictionary) -> bool: return x["id"] == ld["dig"] and MiniGames.thing_of(x) != ""):
+			pass  # P33-23: it isn't on this computer, and the lead says where it is
+		elif str(ld["tool"]) != "":
 			_btn("Go", _go_lead.bind(ld), row).custom_minimum_size = Vector2(60, 34)
 		elif str(ld["kind"]) == "ask":  # P24-05: a question for a teammate, already written
 			_btn("Ask", func() -> void: l.request_lead_slip.rpc_id(1, lid), row).custom_minimum_size = Vector2(60, 34)

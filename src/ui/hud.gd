@@ -4,6 +4,8 @@ extends CanvasLayer
 var _prompt: Label
 var _roster: VBoxContainer
 var _state: Label
+const KEYS: String = "E interact · LMB throw · Q place/drop · Tab ping · C quick call · B emote · Enter chat · M mute · Esc menu and all keys"
+
 var _hint: Label
 var _cross: Control
 var _status: Label  # P5: fire drill countdown, caffeine, ghost cooldowns
@@ -41,7 +43,7 @@ func _ready() -> void:
 	_state.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_hint = _make_label(root, 18, Control.PRESET_BOTTOM_LEFT)
 	UiKit.place(_hint, Vector2(0, 1), Vector2(16, -36), Vector2(1200, 24))
-	_hint.text = "E interact · LMB throw · Q place/drop · Tab ping · C quick call · B emote · Enter chat · M mute · Esc menu and all keys"
+	_hint.text = KEYS
 	_hint.modulate = Color(1, 1, 1, 0.7)
 
 	_status = _make_label(root, 22, Control.PRESET_CENTER_TOP)
@@ -60,6 +62,14 @@ func _ready() -> void:
 	Session.state_changed.connect(func(_n: Session.State, _o: Session.State) -> void: _refresh_state())
 	_refresh_roster()
 	_refresh_state()
+	_watch_manual.call_deferred()
+
+
+## P33: only whoever has the manual is told how to open it.
+func _watch_manual() -> void:
+	var games := MiniGames.of(self) if get_tree().current_scene else null
+	if games:
+		games.manual_changed.connect(func() -> void: _hint.text = KEYS if games.manual.is_empty() else "T manual · G case folder · " + KEYS)
 
 
 ## P29-13: at the board the HUD keeps only who is here.

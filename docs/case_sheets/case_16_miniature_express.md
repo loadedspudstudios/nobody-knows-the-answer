@@ -46,27 +46,20 @@ Lionel Puffett, president of the Little Wickham Model Railway Club, is dead in t
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D1] Quick word: Percy Vane** (interview, Suspect Files)  
-  _He's wearing one racing glove. He puts that hand in his pocket._  
-  - How are the club's accounts?: "Four dollars. And a button."  
-  - What was Lionel's 'solution'? (locks 20s): "He wouldn't say. He just made a noise like a till."  
-  - Do you like cars?: "WHO SAID CARS?"  
-- **[D2] Quick word: Hilda Buckle** (interview, Suspect Files)  
-  _The windows shake._  
-  - WHAT WAS IN THE TEA?: "TEA. AND A BIT OF THE ENGINE."  
-  - DID YOU KILL HIM? (locks 20s): "NO. I'D HAVE TOLD YOU. I'D HAVE TOLD EVERYBODY."  
-  - Could we talk more quietly?: "THIS IS MY QUIET VOICE."  
-- **[D3] Quick word: Dr. Owen Tack** (interview, Suspect Files)  
-  _He's painting a leaf. He doesn't look up until it's done._  
-  - Were you upset about the 'bushes'?: "Goodness, no. It's on my mug. Do write that down."  
-  - How long does a tree take? (locks 20s): "Forty minutes. An oak takes an hour. Why? Who's asking about oaks?"  
-  - Could you open wide?: "That's my line."  
+- **[D1] Build the timeline** (timeline, Suspect Files)  
+  _Put the night in order. The gap says what to ask._  
+  - How are the club's accounts?: "PERCY VANE: How are the club's accounts?
+Four dollars. And a button."  
+  - WHAT WAS IN THE TEA?: "HILDA BUCKLE: WHAT WAS IN THE TEA?
+TEA. AND A BIT OF THE ENGINE."  
+  - Were you upset about the 'bushes'?: "DR. OWEN TACK: Were you upset about the 'bushes'?
+Goodness, no. It's on my mug. Do write that down."  
 - **[D4] Warrant request (the judge signs one)** (warrant, Suspect Files)  
   _The judge had a train set once. He cries, then signs exactly one._  
   - Hilda's toolbox: "You've got the bottle. There's also half a sandwich."  
   - The dentist's cupboard ✔ → E16 after 30s: "Warrant granted. The list reaches Intel in about 30 seconds."  
   - Percy's gloves: "Granted. They say 'Beige Bullet'. That's a private matter."  
-- **[D19] Quick word: Hilda Buckle, about a bottle** (interview, Suspect Files) · opens when Intelligence Analyst pins E06  
+- **[D19] Catch the lie: Hilda Buckle, about a bottle** (lie, Suspect Files) · opens when Intelligence Analyst pins E06  
   _You hold up the little brown bottle. She holds up a spanner._  
   - Will you be a good president? (locks 20s): "I'VE ORDERED THE HAT."  
   - Is this yours? ✔ → E36: "IT IS NOT. WHERE DID YOU FIND THAT?"  
@@ -114,7 +107,7 @@ Lionel Puffett, president of the Little Wickham Model Railway Club, is dead in t
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
 - **[D5] Lift the print: the timetable keyboard** (lift, Print Compare)  
-  _Dust the keys, then pick the best of three lifts._  
+  _Brush it clean. Tell the Lead what you see._  
   - Lift 1: a crumb with ridges → inconclusive, E37: "It might be a print. It might be shortbread."  
   - Lift 2: a tiny shoe: "A commuter has walked across it. On strike, perhaps."  
   - Lift 3: a neat little fingertip ✔ → E17: "Clean lift! It's in Print Compare now."  
@@ -149,6 +142,7 @@ Lionel Puffett, president of the Little Wickham Model Railway Club, is dead in t
   - Whose print is it? **Percy Vane** ✔ ("Ridge for ridge. It's a match.") / Hilda Buckle ("Look at the middle. It turns the wrong way.") / Dr. Owen Tack ("Not even close. Different hand.")  
 
 - **[J2] What's in the little coal wagons?** (compare, Lab Request) → E39 (Lab: the tiny coal wagons)  
+  - Somebody shredded the note that came with it. Put it back together (mini game)  
   - Under the moss, something grey. Match the cut edge. Real coal ("Coal doesn't bend.") / **Sheet lead from an apron** ✔ ("Soft, grey and very, very heavy.") / Chewing gum ("It's grey. It's not eleven kilos of grey.")  
 
 
@@ -204,8 +198,8 @@ Lionel Puffett, president of the Little Wickham Model Railway Club, is dead in t
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D8] Cross-reference two logs** (crossref, Surveillance)  
-  _Pick a pair of entries. If they line up, the station prints a MATCH card._  
+- **[D8] Find the fake: lost property** (crossref, Surveillance)  
+  _One thing on the tray isn't real._  
   - Slot car camera 20:47 + 'home all evening': "They line up, and he wasn't. That's Percy's secret. Not ours."  
   - 20:47 + caller 4 on Gauge Night ✔ → E20: "MATCH! Printing a timeline card."  
   - Key 2 at 20:44 + the letter (locks 15s): "No match. One of these clocks is up to something."  
@@ -214,8 +208,8 @@ Lionel Puffett, president of the Little Wickham Model Railway Club, is dead in t
   - Choo-Choo Burger: ""We're putting a fryer in the tunnel. It's going to be so tasteful.""  
   - Wickham FM: ""Caller 4? We've had the window replaced.""  
   - The surgery: ""Doctor's out. Do you have a tooth? Is it a big one?""  
-- **[D17] Trace it: who changed the settings?** (crossref, Surveillance) · opens when Lead Investigator pins E02  
-  _Somebody was on the loft computer today. Line it up with another log._  
+- **[D17] Find the fake: who changed the settings?** (crossref, Surveillance) · opens when Lead Investigator pins E02  
+  _One thing on the tray isn't real._  
   - 'Guest' + the timetable save ✔ → E34: "They line up! Printing a card."  
   - 'Guest' + slot car camera (locks 15s): "No match. His hands were full of car."  
   - Password list + anything (locks 15s): "The password is 'choochoo'. It has always been 'choochoo'."  
@@ -288,53 +282,54 @@ Lionel Puffett, president of the Little Wickham Model Railway Club, is dead in t
   - Do you like trains? (locks 20s): "I like it when they stop."  
   - Did you hear anyone earlier? ✔ → E35: "Earlier? Oh, it was like a bus station. Let me think..."  
   - Is that a budgie? (locks 20s): "He's having a lie down."  
+- **[D21] Follow the details: who saw it?** (faces, Witness Statements)  
+  _Somebody saw it happen. Find their face._  
+  - The face that fits ✔ → next hop: "It's Mrs. Lamb! You can ring them now."  
 
 - **[J6] Interview: Mrs. Lamb, downstairs** (witness, Witness Statements) → E22 (Signed statement: Mrs. Lamb)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: How long have you lived here? ("Since before trains. The little ones.") / Is the budgie all right? ("He says 'mind the doors' now.") / **What did it sound like?** ✔ ("Slow at first. Then fast. Then the bump.")  
   - Ask: Who won the quiz? ("Nobody. Somebody was shouting.") / **Was anyone up there with him?** ✔ ("That's the thing. I'd know. I know all their feet.") / Did you like Mr. Puffett? ("He gave me a ticket once. For my own ceiling.")  
   - Ask: **How many feet did you hear?** ✔ ("Two. Both his. And they weren't even on the floor.") / What does the lease say? ("'No trains after eight and no lions.'") / Do they pay you? ("Four dollars. And a button.")  
 
 - **[J7] Interview: Col, chip shop** (witness, Witness Statements) → E31 (Signed statement: Col)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: Did she say anything? ("You can't hear through glass. Well, you can hear HER.") / **What time do you make it now?** ✔ ("Quarter to nine. Hm. Long day.") / Is this cod? ("It's a fish. Let's not spoil it.")  
   - Ask: What was she wearing? ("Boiler suit. Same as every day since 1990.") / Any salt? ("It's in the sea.") / **When does she make the tea?** ✔ ("Quarter to eight. You could set your clock by... huh.")  
   - Ask: **When did you last wind that clock?** ✔ ("Wind it? You WIND it?") / Did you see a dentist? ("I'm fine. It doesn't hurt if I don't chew.") / Were there other people? ("A man with a really heavy bag. But that was hours back.")  
 
 - **[J8] Scene visit: chair, ladder, station** (scene, Scene Photos) → E23 (Close-up: the loft clock)  
-  - The president's chair A bitten biscuit ("One bite. He had plans for the rest.") / **Under the desk** ✔ ("Two slipper prints on TOP of the desk. He was relaxing.") / A tiny vicar ("He's seen worse.")  
-  - The bottom of the ladder **An open toolbox** ✔ ("No lock. Anyone could put anything in it.") / A sandwich ("Half. The other half is a cold case.") / A fire bucket ("Sand, and one very small beach.")  
-  - The model village A tiny pub ("It's open. There's a tiny fight.") / A tiny police station ("It's shut. Typical.") / **The station clock** ✔ ("It says 23:31. You check your watch. It doesn't.")  
+  - Search the scene (mini game) finds The president's chair: Under the desk ("Two slipper prints on TOP of the desk. He was relaxing."); The bottom of the ladder: An open toolbox ("No lock. Anyone could put anything in it."); The model village: The station clock ("It says 23:31. You check your watch. It doesn't.")  
 
 - **[J9] What's stuck all over the forest?** (identify, Scene Photos) → E42 (ID report: the little signs)  
-  - Three things about them, from the photo. Cocktail sticks ("There's a party in the tiny town hall. Not these.") / Model snowmen ("Wrong season. It's always June up here.") / **'Sold' signs** ✔ ("One for every tree. All eleven thousand.")  
+  - Three things about them, from the photo. What fits the description? (mini game) finds **'Sold' signs**: Tiny and white, On a stick, Says 'SOLD'  
 
-## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)
+## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees their nerves)
 
-Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on another question only bad cop adds 1. Stress 7+ = lawyer, interview over. Stress 4-6 after round 3 = crack.
+Ask the sore question the way the chart in the manual says: once in 2 rounds (easy) or twice in 3 (tricky, brutal) and they crack. In brutal drawers they want a lawyer after 2 mistakes.
 
 **Percy Vane** · cracks → E24 (Interview: Percy Vane (rattled)): "They're CARS! On a TRACK! It's the same THING!"  
-- Round 1: sore = "Where were you at 20:47?" · tell: _His thumb presses an invisible button at '20:47'._  
+- Round 1: sore = "Where were you at 20:47?" · why: _His thumb presses an invisible button at '20:47'._  
   lie: "At home! Vroom! I mean, hmm! At home!" · calm: "The timetable? Anybody can. The password's a bit famous."  
-- Round 2: sore = "Did you know about the sale?" · tell: _He relaxes when you say 'loft'. It's 'sale' that got him._  
+- Round 2: sore = "Did you know about the sale?" · why: _He relaxes when you say 'loft'. It's 'sale' that got him._  
   lie: "Sale? What sale? I'd have had to find a bigger TIN!" · calm: "Not for a week. I've been... elsewhere. In the evenings."  
-- Round 3: sore = "Is this your bottle?" · tell: _He looks at the bottle, then at Hilda's toolbox, then at the floor._  
+- Round 3: sore = "Is this your bottle?" · why: _He looks at the bottle, then at Hilda's toolbox, then at the floor._  
   lie: "I've never seen it! I've seen the box! Everyone uses that box!" · calm: "A model train? Two pounds. A car's only six ounces, and it handles better."  
 
 **Hilda Buckle** · cracks → E25 (Interview: Hilda Buckle (rattled)): "SIX! IT'S SIX AXLES! I'LL SAY IT TILL I DIE!"  
-- Round 1: sore = "Where were you at 20:47?" · tell: _She goes a darker red at '20:47'._  
+- Round 1: sore = "Where were you at 20:47?" · why: _She goes a darker red at '20:47'._  
   lie: "I WAS BUSY. I WAS WINNING. IT WAS A TRICK QUESTION." · calm: "I WANTED IT TO RUN ON TIME. IS THAT A CRIME?"  
-- Round 2: sore = "When did you last go up to the loft?" · tell: _She looks up at the ladder and salutes._  
+- Round 2: sore = "When did you last go up to the loft?" · why: _She looks up at the ladder and salutes._  
   lie: "EVERY NIGHT AT QUARTER TO SEVEN. I GIVE HER A DUST." · calm: "I READ IT ON HIS DESK. THEN I SHOUTED. YOU'LL HAVE HEARD."  
-- Round 3: sore = "Is this your bottle?" · tell: _She sniffs the bottle and looks insulted._  
+- Round 3: sore = "Is this your bottle?" · why: _She sniffs the bottle and looks insulted._  
   lie: "IF I WANTED HIM ASLEEP I'D HAVE LET PERCY READ HIM THE ACCOUNTS." · calm: "THE TREES STAY. THE TREES ARE VERY GOOD."  
 
 **Dr. Owen Tack** · cracks → E15 (Interview: Dr. Owen Tack (rattled)): "By the KILO? Who WEIGHS a WOOD?"  
-- Round 1: sore = "Who types up the timetable?" · tell: _The tweezers stop at 'timetable'. They start again._  
+- Round 1: sore = "Who types up the timetable?" · why: _The tweezers stop at 'timetable'. They start again._  
   lie: "I've no head for computers. I mend the odd key. On Sundays." · calm: "At home, with an oak. It'll vouch for me."  
-- Round 2: sore = "Did you know about the sale?" · tell: _He puts his brush down very gently at 'sale'._  
+- Round 2: sore = "Did you know about the sale?" · why: _He puts his brush down very gently at 'sale'._  
   lie: "I hadn't heard. How would I? Nobody told me. He never told me." · calm: "On Sunday, as I've said. Twice now, I think."  
-- Round 3: sore = "What will you do with the trees?" · tell: _He counts something under his breath. It takes a while._  
+- Round 3: sore = "What will you do with the trees?" · why: _He counts something under his breath. It takes a while._  
   lie: "The trees? I expect somebody will... find a scale for them." · calm: "Two pounds, the big one. If it's empty."  
 
 ## Forensics Lab (Forensic runs one sample per case; wrong pick locks 10 s, wrong reagent order foams over for 20 s)
@@ -426,9 +421,9 @@ Lionel had sold the whole railway to a theme restaurant. The trees were going fo
 **Evidence chains** (pinning the first item opens the task; the other department sees only the kind of task until then)
 
 - Field Investigator pins E12 (Witness: Mrs. Lamb, downstairs) → Forensics Specialist gets D16 (Time of death: the last biscuit) → E33 · weapon, waiting card: "Work out exactly when he was hit"
-- Lead Investigator pins E02 (Statement: Hilda Buckle) → Intelligence Analyst gets D17 (Trace it: who changed the settings?) → E34 · statement, waiting card: "See who used the loft computer"
+- Lead Investigator pins E02 (Statement: Hilda Buckle) → Intelligence Analyst gets D17 (Find the fake: who changed the settings?) → E34 · statement, waiting card: "See who used the loft computer"
 - Forensics Specialist pins E10 (Lionel's cap) → Field Investigator gets D18 (Re-interview: Mrs. Lamb, about the feet) → E35 · reconstruct, waiting card: "Ask who else went up there"
-- Intelligence Analyst pins E06 (Email: Buckle to Puffett) → Lead Investigator gets D19 (Quick word: Hilda Buckle, about a bottle) → E36 · weapon, waiting card: "Ask a suspect about the bottle"
+- Intelligence Analyst pins E06 (Email: Buckle to Puffett) → Lead Investigator gets D19 (Catch the lie: Hilda Buckle, about a bottle) → E36 · weapon, waiting card: "Ask a suspect about the bottle"
 
 **Every replay is dealt again** (P20-03): locker code, Archive box, CCTV decoys, suspect order and minigame options, plus:
 

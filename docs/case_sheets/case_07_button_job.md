@@ -46,27 +46,20 @@ The World's Second-Largest Button, four feet across and the pride of the Millbro
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D1] Quick word: Vera Plum** (interview, Suspect Files)  
-  _Vera is knitting. She doesn't look down. She doesn't blink either._  
-  - What did you do between 21:08 and 21:16?: "Do? I. Purl. One. I was on my stool."  
-  - How is the cardigan coming along? (locks 20s): "It's big. It's beige. It's behind schedule."  
-  - Could you knit me a hat?: "Yes. By Thursday. What size is your head?"  
-- **[D2] Quick word: Harold Finch** (interview, Suspect Files)  
-  _Harold does up a zip whenever he is nervous. He is nearly out of zips._  
-  - What's in the paper bag? (locks 20s): "Nothing. Magnets. NOTHING."  
-  - Why come to a button museum at all?: "To gloat. It takes longer than you'd think."  
-  - Zip or button?: "How DARE you. Zip. Always zip. Mostly zip."  
-- **[D3] Quick word: Pearl Ostrander** (interview, Suspect Files)  
-  _Pearl whispers. Lean in._  
-  - Is the museum selling the button?: "The board talked about it. I hid the paperwork behind the toggles. That's all I hid."  
-  - Who else loves that button? (locks 20s): "People come. They measure it. They sigh."  
-  - Why are you whispering?: "So I don't wake them."  
+- **[D1] Build the timeline** (timeline, Suspect Files)  
+  _Put the night in order. The gap says what to ask._  
+  - What did you do between 21:08 and 21:16?: "VERA PLUM: What did you do between 21:08 and 21:16?
+Do? I. Purl. One. I was on my stool."  
+  - What's in the paper bag?: "HAROLD FINCH: What's in the paper bag?
+Nothing. Magnets. NOTHING."  
+  - Is the museum selling the button?: "PEARL OSTRANDER: Is the museum selling the button?
+The board talked about it. I hid the paperwork behind the toggles. That's all I hid."  
 - **[D4] Warrant request (the judge signs one)** (warrant, Suspect Files)  
   _The judge will sign exactly one warrant today. The records go to Intel._  
   - Zipper Museum visitor numbers: "Granted. Four. Four visitors. The judge asks you to be kind."  
   - The planetarium's star list: "Denied. 'It's stars.'"  
   - Millbrook Van Hire ✔ → E15 after 30s: "Warrant granted. The hire records reach Intel in about 30 seconds."  
-- **[D19] Quick word: Vera Plum, about the judging** (interview, Suspect Files) · opens when Intelligence Analyst pins E07  
+- **[D19] Catch the lie: Vera Plum, about the judging** (lie, Suspect Files) · opens when Intelligence Analyst pins E07  
   _Vera is counting stitches. Out loud. At you._  
   - Does the cardigan do up yet? ✔ → E35: "It does now. Since last night..."  
   - Who is the judge? (locks 20s): "A man with a ruler. He has never laughed."  
@@ -113,7 +106,7 @@ The World's Second-Largest Button, four feet across and the pride of the Millbro
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
 - **[D5] Lift the print: trolley handle** (lift, Print Compare)  
-  _Dust the handle, then pick the best of three lifts._  
+  _Brush it clean. Tell the Lead what you see._  
   - Lift 1: gravy → inconclusive, E36: "Definitely gravy. Tuesday's."  
   - Lift 2: a woolly right hand ✔ → E16: "Clean lift! It's in Print Compare now."  
   - Lift 3: a waiter's thumb: "Colin's. He sends his regards."  
@@ -144,6 +137,7 @@ The World's Second-Largest Button, four feet across and the pride of the Millbro
   - Whose print is it? Harold Finch ("Look at the middle. It turns the wrong way.") / **Vera Plum** ✔ ("Ridge for ridge. It's a match.") / Pearl Ostrander ("Not even close. Different hand.")  
 
 - **[J2] Footprint in the floor polish** (compare, Lab Request) → E38 (Lab: footprint in the polish)  
+  - Somebody shredded the note that came with it. Put it back together (mini game)  
   - Which shoe left this in the polish? Harold's zip boots ("Bars. This one is all little V's.") / **Vera's knitted slippers** ✔ ("Every stitch. She knits her own shoes.") / Pearl's work shoes ("Diamonds. Pearl walks around the polish anyway.")  
 
 
@@ -192,8 +186,8 @@ The World's Second-Largest Button, four feet across and the pride of the Millbro
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D8] Cross-reference two logs** (crossref, Surveillance)  
-  _Pick a pair of entries. If they line up, the station prints a MATCH card for the board._  
+- **[D8] Find the fake: lost property** (crossref, Surveillance)  
+  _One thing on the tray isn't real._  
   - Band 14 magnets 21:12 + staff key 3 OUT 21:40 (locks 15s): "No match. Just two people having separate evenings."  
   - Band 22 OUT 21:16 + cafe order screen 21:17 ✔ → E19: "MATCH! Printing a timeline card."  
   - Tour IN 21:01 + tour OUT 21:40: "They line up: one tour, thirty guests, one very full bladder."  
@@ -277,53 +271,54 @@ The World's Second-Largest Button, four feet across and the pride of the Millbro
   - Who folds the napkins? (locks 20s): "Me. They're swans. They're meant to be swans."  
   - What's good here? (locks 20s): "The door. Sorry. Long night."  
   - Is a trolley missing? ✔ → E34: "Not now. But at ten past nine..."  
+- **[D21] Follow the details: who saw it?** (faces, Witness Statements)  
+  _Somebody saw it happen. Find their face._  
+  - The face that fits ✔ → next hop: "It's Colin! You can ring them now."  
 
 - **[J6] Interview: Colin, cafe waiter** (witness, Witness Statements) → E21 (Signed statement: Colin, cafe waiter)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: What's good here? ("The view of other cafes.") / **How big was the table?** ✔ ("Four feet across. Bigger than any of ours.") / Do you like buttons? ("I like zips. Don't tell the museum.")  
   - Ask: How long have you worked here? ("Since the good spoons.") / Where do lost tables go? ("I've never had to ask before.") / **Did it make any noise?** ✔ ("It hummed. Then it bumped the pie stand.")  
   - Ask: **Who was pushing the table?** ✔ ("Pushing? Now you say it...") / What soup is it? ("Minestrone. One bowl is missing.") / Do tables often leave? ("Not on their own. Not usually.")  
 
 - **[J7] Interview: Nigel, cloakroom attendant** (witness, Witness Statements) → E30 (Signed statement: Nigel)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: Is this your first Museum Night? ("And the last.") / Did you have the soup? ("The soup had me.") / **How far away was he?** ✔ ("Across the way. With a lot of coats between.")  
   - Ask: **Did you see his face?** ✔ ("It was more of a general shape.") / What's your favourite button? ("Lift, going up.") / Did you buy anything? ("A magnet. It's stuck to me.")  
   - Ask: **Was anyone else on the roof?** ✔ ("Only the scouts. With their tents. And their... oh.") / Which coat is Mr. Finch's? ("The one with the zips. All zips. No coat.") / Is this my coat? ("No.")  
 
 - **[J8] Scene visit: Button Museum** (scene, Scene Photos) → E22 (Close-up: the car park)  
-  - Hall of Buttons The skylight ("Shut. A spider lives on the handle.") / **The rope barrier** ✔ ("Unhooked, and politely put back.") / The donation box ("Eleven buttons and a zip.")  
-  - Museum cafe The cake stand ("Somebody bumped it. Hard.") / The till ("It says 'table 40'. There isn't one.") / **Table 12** ✔ ("No tablecloth. It looks embarrassed.")  
-  - Car park The fountain ("A duck. Off duty.") / The ticket booth ("'Back in 5 minutes.' It's from 2009.") / **The van in bay 9** ✔ ("Something beige. Something round.")  
+  - Search the scene (mini game) finds Hall of Buttons: The rope barrier ("Unhooked, and politely put back."); Museum cafe: Table 12 ("No tablecloth. It looks embarrassed."); Car park: The van in bay 9 ("Something beige. Something round.")  
 
 - **[J9] Which van was waiting?** (identify, Scene Photos) → E41 (ID report: the van)  
-  - A guest got stuck behind it. Cafe bread van ("It's bread. All the way down.") / **Plum Knitwear van** ✔ ("The passenger seat has a sweater on.") / Zipper Museum bus ("You have to unzip it to get in.")  
+  - A guest got stuck behind it. What fits the description? (mini game) finds **Plum Knitwear van**: Beige, Low at the back, Wool on the seats  
 
-## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)
+## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees their nerves)
 
-Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on another question only bad cop adds 1. Stress 7+ = lawyer, interview over. Stress 4-6 after round 3 = crack.
+Ask the sore question the way the chart in the manual says: once in 2 rounds (easy) or twice in 3 (tricky, brutal) and they crack. In brutal drawers they want a lawyer after 2 mistakes.
 
 **Harold Finch** · cracks → E23 (Interview: Harold Finch (rattled)): "All right! I'll tell you. But the tea towel stays out of it."  
-- Round 1: sore = "Where were you at ten past nine?" · tell: _He holds a paper bag tighter whenever anyone says ten past nine._  
+- Round 1: sore = "Where were you at ten past nine?" · why: _He holds a paper bag tighter whenever anyone says ten past nine._  
   lie: "At home. With my zips. Going up. Going down." · calm: "Nobody saw me. I am very discreet. I wore only eleven zips."  
-- Round 2: sore = "Were you ever on the roof?" · tell: _He looks at the ceiling whenever the roof comes up. He's scared of ladders._  
+- Round 2: sore = "Were you ever on the roof?" · why: _He looks at the ceiling whenever the roof comes up. He's scared of ladders._  
   lie: "I LOVE roofs. Up there all the time. Not that night. Not any night." · calm: "Wool? I'm a metal man."  
-- Round 3: sore = "How do you feel about the museum?" · tell: _His lip wobbles when anyone mentions the museum. It's a very good museum._  
+- Round 3: sore = "How do you feel about the museum?" · why: _His lip wobbles when anyone mentions the museum. It's a very good museum._  
   lie: "It's drab. It's dull. The lighting is only wonderful." · calm: "It isn't my button. I wish it were. I didn't say that."  
 
 **Vera Plum** · cracks → E14 (Interview: Vera Plum (cracked)): "I need it until half past ten! Then you can arrest me. After photographs."  
-- Round 1: sore = "Where were you at ten past nine?" · tell: _She drops a stitch every time anyone says ten past nine._  
+- Round 1: sore = "Where were you at ten past nine?" · why: _She drops a stitch every time anyone says ten past nine._  
   lie: "Knitting! On my stool! Ask my students. Don't ask how I looked." · calm: "I had eleven students. They saw my cardigan the whole time."  
-- Round 2: sore = "Tell me about the cafe trolley." · tell: _She tucks one hand up her sleeve when the trolley comes up. There's an oil mark on it._  
+- Round 2: sore = "Tell me about the cafe trolley." · why: _She tucks one hand up her sleeve when the trolley comes up. There's an oil mark on it._  
   lie: "A trolley? For cakes? I'm more of a biscuit person." · calm: "Wool gets everywhere. It's in this room now. Look down."  
-- Round 3: sore = "What happens at ten tomorrow morning?" · tell: _She checks her watch at the words 'ten tomorrow'. Then again. Then again._  
+- Round 3: sore = "What happens at ten tomorrow morning?" · why: _She checks her watch at the words 'ten tomorrow'. Then again. Then again._  
   lie: "Tomorrow? Nothing. A lie-in. A small world record." · calm: "The museum is lovely. A little bit selfish. Lovely."  
 
 **Pearl Ostrander** · cracks → E24 (Interview: Pearl Ostrander (rattled)): "I should have told someone. She brought a tape measure."  
-- Round 1: sore = "When did you last see the button?" · tell: _She presses her hand to her heart when anyone says 'last see the button'._  
+- Round 1: sore = "When did you last see the button?" · why: _She presses her hand to her heart when anyone says 'last see the button'._  
   lie: "Goodness, I hardly look at it. Only at nine. And ten. And at closing." · calm: "I was in the planetarium. In the dark. With thirty people's elbows."  
-- Round 2: sore = "Why is there wool on the pedestal?" · tell: _She looks at her duster when the pedestal comes up. It's clean. That worries her._  
+- Round 2: sore = "Why is there wool on the pedestal?" · why: _She looks at her duster when the pedestal comes up. It's clean. That worries her._  
   lie: "I dust it hourly. I'd have noticed wool. I didn't notice wool. Oh dear." · calm: "The cafe is Colin's. I don't go past the scones."  
-- Round 3: sore = "How do you feel about the museum?" · tell: _Her whisper gets quieter whenever anyone mentions the museum board._  
+- Round 3: sore = "How do you feel about the museum?" · why: _Her whisper gets quieter whenever anyone mentions the museum board._  
   lie: "The board? Lovely people. I certainly never hid any papers from them." · calm: "I'd put it on a nice cushion. That's all I'd do."  
 
 ## Forensics Lab (Forensic runs one sample per case; wrong pick locks 10 s, wrong reagent order foams over for 20 s)
@@ -409,7 +404,7 @@ Vera Plum's World's Largest Cardigan had to have a working button by 10 a.m., an
 - Field Investigator pins E12 (Scene photo: Hall of Buttons) → Intelligence Analyst gets D16 (Getaway route: the three ways out) → E32 · reconstruct, waiting card: "The way out"
 - Lead Investigator pins E02 (Statement: Vera Plum) → Forensics Specialist gets D17 (Lab test: the workshop stool) → E33 · alibi, waiting card: "A second sample to test"
 - Forensics Specialist pins E09 (Cafe trolley from the terrace) → Field Investigator gets D18 (Re-interview: Colin, about the trolley) → E34 · reconstruct, waiting card: "One more witness question"
-- Intelligence Analyst pins E07 (Email: World Record Office to V. Plum) → Lead Investigator gets D19 (Quick word: Vera Plum, about the judging) → E35 · motive, waiting card: "One more question for a suspect"
+- Intelligence Analyst pins E07 (Email: World Record Office to V. Plum) → Lead Investigator gets D19 (Catch the lie: Vera Plum, about the judging) → E35 · motive, waiting card: "Somebody told a lie"
 
 **Every replay is dealt again** (P20-03): locker code, Archive box, CCTV decoys, suspect order and minigame options, plus:
 

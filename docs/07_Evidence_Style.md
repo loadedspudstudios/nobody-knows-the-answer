@@ -101,7 +101,7 @@ Concise like Keep Talking and Nobody Explodes: the object carries the informatio
 
 - **Words live in the case data**: `"pin": {"piece": "bag", "big": "DOLLY", "fact": "says PIE TENT", "prop": "PROP_EvDolly"}`. `big` is at most 20 characters, `fact` at most 26. Suspects carry `"mug"`. The validator checks both. The fact states what the page says and never what it means.
 - **A CCTV still shows its own frame** (P25): the place, the person and the time, on the page and on the board.
-- **Phase 26 pieces:** an ID report shows its three ticks, a scene photo has one loop of red marker round the thing that matters, a contradiction card shows both things with a red X between them, an opportunity card shows a face and a reason. The X means "the Lead says these clash", never "the game says so". Every place is a `SceneView`: flat warm shapes, ink outlines, the place's name on a tag.
+- **Phase 26 pieces:** an ID report shows its three ticks, a scene photo has one loop of red marker round the thing that matters, a contradiction card shows both things with a red X between them, an opportunity card shows a face and a reason. The X means "the Lead says these clash", never "the game says so". The scene visit is a video tape on an old TV (P33-12, `MiniArt.room` and `thing`): flat warm shapes, ink outlines.
 - **Colour says who**: tack and sticky are in the player's colour. Point at a thing for its title and their name.
 - **The small tag top left is the evidence number**, in the colour of the department it came from. Two colours: two departments found it together.
 - **Twine goes behind the pieces.** White first, then red (clashes), blue (linked) or green (backs it up).

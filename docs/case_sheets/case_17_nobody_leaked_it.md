@@ -48,27 +48,20 @@ This one is embarrassing. The Nobody Agency keeps a secret list called 'Things W
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D1] Quick word: Rhoda Moss** (interview, Suspect Files)  
-  _She's wiping a leaf. It's one of the real ones._  
-  - How long have you worked here?: "Nineteen years, love. The big fern was a twig."  
-  - What do you think of the list? (locks 20s): "I shouldn't think anybody reads it properly. From the top."  
-  - Which plant's your favourite?: "The one nobody looks at."  
-- **[D2] Quick word: Buck Pane** (interview, Suspect Files)  
-  _He's standing on the bottom rung. He's holding on._  
-  - When do you do the top windows?: "Soon. When it's less windy. Inside."  
-  - What's your view like? (locks 20s): "Shoes. I know everybody's shoes."  
-  - Can you hold a page up?: "I can. I've got no idea what it'd be for. Seventeen down?"  
-- **[D3] Quick word: Vince Crisp** (interview, Suspect Files)  
-  _Something in his jacket goes 'crunch'._  
-  - Come into any money lately?: "How do you KNOW about that? I haven't told my MUM!"  
-  - Why's there mustard on your ear? (locks 20s): "It's a big machine."  
-  - What's in slot B7?: "Nothing. She's been broken a year. I say goodnight to her."  
+- **[D1] Build the timeline** (timeline, Suspect Files)  
+  _Put the night in order. The gap says what to ask._  
+  - How long have you worked here?: "RHODA MOSS: How long have you worked here?
+Nineteen years, love. The big fern was a twig."  
+  - When do you do the top windows?: "BUCK PANE: When do you do the top windows?
+Soon. When it's less windy. Inside."  
+  - Come into any money lately?: "VINCE CRISP: Come into any money lately?
+How do you KNOW about that? I haven't told my MUM!"  
 - **[D4] Warrant request (the Supervisor signs one)** (warrant, Suspect Files)  
   _It's his own office. He sighs, and signs exactly one._  
   - Vince's snack van: "Granted. He's got nine hundred bags of crisps and a trophy."  
   - Buck's ladder: "Granted. It's as good as new. Above rung three it IS new."  
   - The plant cupboard ✔ → E16 after 30s: "Warrant granted. The list reaches Intel in about 30 seconds."  
-- **[D17] Quick word: Vince Crisp, about an email** (interview, Suspect Files) · opens when Intelligence Analyst pins E08  
+- **[D17] Catch the lie: Vince Crisp, about an email** (lie, Suspect Files) · opens when Intelligence Analyst pins E08  
   _You show him the email. He holds it at arm's length._  
   - Did you want more than $900? (locks 20s): "For a CROSSWORD? No! That's loads!"  
   - Is this how you type? ✔ → E34: "Where are the numbers? I can't do it without numbers."  
@@ -116,7 +109,7 @@ This one is embarrassing. The Nobody Agency keeps a secret list called 'Things W
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
 - **[D5] Lift the print: the Supervisor's drawer** (lift, Print Compare)  
-  _Dust it quickly, he's coming back. Pick the best of three lifts._  
+  _Brush it clean. Tell the Lead what you see._  
   - Lift 1: a clean wet thumb ✔ → E17: "Clean lift! It's in Print Compare now."  
   - Lift 2: a custard cream → inconclusive, E37: "It might be a print. It's got ridges."  
   - Lift 3: a sigh: "He leaned on it. You can tell."  
@@ -147,6 +140,7 @@ This one is embarrassing. The Nobody Agency keeps a secret list called 'Things W
   - Whose print is it? Rhoda Moss ("Look at the middle. It turns the wrong way.") / **Buck Pane** ✔ ("Ridge for ridge. It's a match.") / Vince Crisp ("Not even close. Different hand.")  
 
 - **[J2] What's in the puddle?** (compare, Lab Request) → E39 (Lab: the puddle on the desk)  
+  - Somebody shredded the note that came with it. Put it back together (mini game)  
   - Match the drops from the Supervisor's desk. His coffee ("Too brown. Not sad enough.") / **Tomato feed and gin** ✔ ("That's a very happy plant. It's a plastic one.") / Window soap ("Bubbles. This has no bubbles.")  
 
 
@@ -198,8 +192,8 @@ This one is embarrassing. The Nobody Agency keeps a secret list called 'Things W
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D8] Cross-reference two logs** (crossref, Surveillance)  
-  _Pick a pair of entries. If they line up, the station prints a MATCH card._  
+- **[D8] Find the fake: lost property** (crossref, Surveillance)  
+  _One thing on the tray isn't real._  
   - Helpline 17:12 + legs on camera 17:05: "They line up. The caller and the legs are the same man."  
   - Badge 32 at 16:10 + front page 19:00 (locks 15s): "No match. He was doing a window. It's still wet."  
   - 'vince' email 16:52 + the tablet's log ✔ → E20: "MATCH! Printing a timeline card."  
@@ -283,53 +277,54 @@ This one is embarrassing. The Nobody Agency keeps a secret list called 'Things W
   - Do you read the list? (locks 20s): "I start at the bottom. I'm on there. Number 340."  
   - What's number one? ✔ → E36: "I don't know. But funny thing, about the post..."  
   - Who's your best friend here? (locks 20s): "The fern in the hall. It's a good listener."  
+- **[D21] Follow the details: who saw it?** (faces, Witness Statements)  
+  _Somebody saw it happen. Find their face._  
+  - The face that fits ✔ → next hop: "It's Sunil! You can ring them now."  
 
 - **[J6] Interview: Sunil, the cleaner** (witness, Witness Statements) → E22 (Signed statement: Sunil)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: What's in our bins? ("Mostly the word 'NO'.") / **Did you see a watering can?** ✔ ("Yes. In the wrong place. That's not like her.") / Who waters the plants? ("You don't KNOW? You say hello to her!")  
   - Ask: **When was that?** ✔ ("Five to five. I'd just done the stairs.") / Is there a man in the machine? ("Again?") / Do you like your job? ("I like the quiet. And then you lot come in.")  
   - Ask: What's that on the ceiling? ("That's how good Vince is at opening cola.") / **Did you see her as well?** ✔ ("I saw her hat. I said good evening. It didn't... it was very green, now I think.") / Can we borrow your mop? ("You wouldn't know what to do with it.")  
 
 - **[J7] Interview: Hal, the security man** (witness, Witness Statements) → E31 (Signed statement: Hal)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: **Where were you watching from?** ✔ ("From my hut. With my eyes. Mostly.") / What's in the hut? ("A cushion. And a photo of a better cushion.") / How many people came in today? ("Yes.")  
   - Ask: Did you try to stop them? ("I tutted.") / **What else was he carrying?** ✔ ("The paper. The ladder. The glue. Just normal snack things.") / Do you like crisps? ("Is that a bribe?")  
   - Ask: Did you know the other man? ("He had a big nose and he was very flat. Like a wall.") / What was in the envelope? ("Glue brushes. It said so on it.") / **What did the paper say?** ✔ ("It was a face. I thought, 'he looks tired'. It was... it was me.")  
 
 - **[J8] Scene visit: your own office** (scene, Scene Photos) → E23 (Close-up: the vending machine)  
-  - The Supervisor's desk **A wet plastic fern** ✔ ("It's having the best day of its life.") / A cold coffee ("There are eleven of them. They go back to spring.") / Your own coat ("You've been looking for that.")  
-  - The hall A real fern ("Healthy. Loved. Slightly drunk.") / 'WORLD'S BEST AGENCY' ("He bought it himself.") / **A straw hat on the big fern** ✔ ("And a pinafore. From the back, you'd say good evening.")  
-  - The vending machine Slot C4 ("Prawn. It's looking at you.") / **A photo on the board** ✔ ("A party snap from 17:01. Look behind the cake!") / Vince's shoe ("He'll want that.")  
+  - Search the scene (mini game) finds The Supervisor's desk: A wet plastic fern ("It's having the best day of its life."); The hall: A straw hat on the big fern ("And a pinafore. From the back, you'd say good evening."); The vending machine: A photo on the board ("A party snap from 17:01. Look behind the cake!")  
 
 - **[J9] What was in slot B7?** (identify, Scene Photos) → E42 (ID report: what was in B7)  
-  - People noticed three things about it. A normal tube of crisps ("They fall in the right way up.") / **A refilled tube** ✔ ("Somebody put it in from the front.") / A trapped mouse ("There's a different slot for that.")  
+  - People noticed three things about it. What fits the description? (mini game) finds **A refilled tube**: Upside down, Weighs nothing, Rattles like paper  
 
-## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)
+## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees their nerves)
 
-Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on another question only bad cop adds 1. Stress 7+ = lawyer, interview over. Stress 4-6 after round 3 = crack.
+Ask the sore question the way the chart in the manual says: once in 2 rounds (easy) or twice in 3 (tricky, brutal) and they crack. In brutal drawers they want a lawyer after 2 mistakes.
 
 **Rhoda Moss** · cracks → E15 (Interview: Rhoda Moss (rattled)): "You lot found a PUMPKIN! And it was a PIE!"  
-- Round 1: sore = "Where were you at twenty to five?" · tell: _A drip falls off the can at 'twenty to five'._  
+- Round 1: sore = "Where were you at twenty to five?" · why: _A drip falls off the can at 'twenty to five'._  
   lie: "Floor one, love. With the ferns. Ask the ferns." · calm: "I don't use the machine. I bring a tomato."  
-- Round 2: sore = "Does the Agency do a good job?" · tell: _She turns a pot round so it's facing the wall._  
+- Round 2: sore = "Does the Agency do a good job?" · why: _She turns a pot round so it's facing the wall._  
   lie: "I'm sure you do your best. With the big ones. The famous ones." · calm: "Paid? For plants? They pay me in leaves."  
-- Round 3: sore = "Who would you ring if you lost something?" · tell: _She looks at you for a long time._  
+- Round 3: sore = "Who would you ring if you lost something?" · why: _She looks at you for a long time._  
   lie: "Who would I ring? Who would I RING?" · calm: "It's a newspaper, love. They'll print what they like."  
 
 **Buck Pane** · cracks → E24 (Interview: Buck Pane (rattled)): "I can't go UP! I get to rung THREE and I go all COLD!"  
-- Round 1: sore = "Where were you at twenty to five?" · tell: _He looks at the ceiling at 'twenty to five', then quickly at the floor._  
+- Round 1: sore = "Where were you at twenty to five?" · why: _He looks at the ceiling at 'twenty to five', then quickly at the floor._  
   lie: "Up a ladder! High up! Really, really high!" · calm: "I like C4. I don't know what B7 is."  
-- Round 2: sore = "Does the Agency do a good job?" · tell: _He's cleaning the table. It was clean._  
+- Round 2: sore = "Does the Agency do a good job?" · why: _He's cleaning the table. It was clean._  
   lie: "Good job? You could do with a cleaner window. Upstairs. I mean, I DID it." · calm: "I get paid Fridays."  
-- Round 3: sore = "How do you spell 'unsolved'?" · tell: _He counts on his fingers. Six letters._  
+- Round 3: sore = "How do you spell 'unsolved'?" · why: _He counts on his fingers. Six letters._  
   lie: "How do you spell... is it seventeen down? Is it NOBODY?" · calm: "I'd like them to print the answers. The day before."  
 
 **Vince Crisp** · cracks → E25 (Interview: Vince Crisp (rattled)): "I was IN the machine! With my SANDWICH!"  
-- Round 1: sore = "What do you know about slot B7?" · tell: _Something in his jacket goes 'crunch' at 'B7'._  
+- Round 1: sore = "What do you know about slot B7?" · why: _Something in his jacket goes 'crunch' at 'B7'._  
   lie: "She's empty! She's broken! She's got nothing to do with my sandwich!" · calm: "Twenty to five? Doing the colas. They're heavy, colas."  
-- Round 2: sore = "Has anybody paid you today?" · tell: _His hand goes to his wallet._  
+- Round 2: sore = "Has anybody paid you today?" · why: _His hand goes to his wallet._  
   lie: "Paid? No! Yes! It's not what it looks like! It's CLEVERER than that!" · calm: "It's plastic. Even I know that, and I lick things."  
-- Round 3: sore = "Who would you ring if you lost something?" · tell: _He looks at the machine as if it might tell._  
+- Round 3: sore = "Who would you ring if you lost something?" · why: _He looks at the machine as if it might tell._  
   lie: "If I LOST something? I'd just reach in and... no. I'd ring somebody. I'd be on hold." · calm: "A photo of me. Holding a big cheque. No reason."  
 
 ## Forensics Lab (Forensic runs one sample per case; wrong pick locks 10 s, wrong reagent order foams over for 20 s)
@@ -421,7 +416,7 @@ Case number 1 has been on that list for nineteen years: 'Who took Rhoda Moss's g
 **Evidence chains** (pinning the first item opens the task; the other department sees only the kind of task until then)
 
 - Field Investigator pins E12 (Witness: Sunil, the cleaner) → Forensics Specialist gets D18 (Lab test: Sunil's sponge) → E35 · identify, waiting card: "Test what was wiped off a desk"
-- Intelligence Analyst pins E08 (Bank slip: The Daily Clue) → Lead Investigator gets D17 (Quick word: Vince Crisp, about an email) → E34 · motive, waiting card: "Ask a suspect about an email"
+- Intelligence Analyst pins E08 (Bank slip: The Daily Clue) → Lead Investigator gets D17 (Catch the lie: Vince Crisp, about an email) → E34 · motive, waiting card: "Ask a suspect about an email"
 - Lead Investigator pins E01 (Statement: Rhoda Moss) → Intelligence Analyst gets D16 (Leak trace: the three typed copies) → E33 · statement, waiting card: "Check who had which copy"
 - Forensics Specialist pins E11 (Lab: the Supervisor's coffee) → Field Investigator gets D19 (Re-interview: Sunil, about number 1) → E36 · statement, waiting card: "Ask who sends the damp letters"
 

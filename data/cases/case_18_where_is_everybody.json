@@ -62,6 +62,7 @@
   "evidence": [
     {
       "id": "E01",
+      "slot": "who",
       "role": "lead",
       "tool": "suspect_files",
       "kind": "statement",
@@ -72,6 +73,7 @@
     },
     {
       "id": "E02",
+      "slot": "why",
       "role": "lead",
       "tool": "suspect_files",
       "kind": "statement",
@@ -82,6 +84,7 @@
     },
     {
       "id": "E03",
+      "slot": "who",
       "role": "lead",
       "tool": "suspect_files",
       "kind": "statement",
@@ -92,6 +95,7 @@
     },
     {
       "id": "E04",
+      "slot": "how",
       "role": "intel",
       "tool": "access_logs",
       "kind": "log",
@@ -103,6 +107,7 @@
     },
     {
       "id": "E05",
+      "slot": "who",
       "role": "intel",
       "tool": "access_logs",
       "kind": "log",
@@ -113,6 +118,7 @@
     },
     {
       "id": "E06",
+      "slot": "how",
       "role": "intel",
       "tool": "comms_logs",
       "kind": "email",
@@ -122,6 +128,7 @@
     },
     {
       "id": "E07",
+      "slot": "who",
       "role": "intel",
       "tool": "comms_logs",
       "kind": "log",
@@ -132,6 +139,7 @@
     },
     {
       "id": "E08",
+      "slot": "why",
       "role": "intel",
       "tool": "money_records",
       "kind": "record",
@@ -142,6 +150,7 @@
     },
     {
       "id": "E09",
+      "slot": "who",
       "role": "forensic",
       "tool": "print_compare",
       "kind": "print",
@@ -154,6 +163,7 @@
     },
     {
       "id": "E10",
+      "slot": "how",
       "role": "forensic",
       "tool": "evidence_exam",
       "kind": "photo",
@@ -164,6 +174,7 @@
     },
     {
       "id": "E11",
+      "slot": "how",
       "role": "forensic",
       "tool": "lab_request",
       "kind": "lab",
@@ -175,6 +186,7 @@
     },
     {
       "id": "E12",
+      "slot": "who",
       "role": "field",
       "tool": "witness_statements",
       "kind": "statement",
@@ -186,6 +198,7 @@
     },
     {
       "id": "E13",
+      "slot": "how",
       "role": "field",
       "tool": "scene_photos",
       "kind": "photo",
@@ -197,6 +210,7 @@
     },
     {
       "id": "E14",
+      "slot": "how",
       "role": "field",
       "tool": "location_map",
       "kind": "map",
@@ -207,6 +221,7 @@
     },
     {
       "id": "E15",
+      "slot": "why",
       "role": "field",
       "tool": "witness_statements",
       "kind": "statement",
@@ -217,6 +232,7 @@
     },
     {
       "id": "E16",
+      "slot": "why",
       "role": "intel",
       "tool": "money_records",
       "kind": "record",
@@ -227,6 +243,7 @@
     },
     {
       "id": "E17",
+      "slot": "who",
       "role": "forensic",
       "tool": "print_compare",
       "kind": "print",
@@ -239,6 +256,7 @@
     },
     {
       "id": "E18",
+      "slot": "how",
       "role": "forensic",
       "tool": "evidence_exam",
       "kind": "photo",
@@ -249,6 +267,7 @@
     },
     {
       "id": "E19",
+      "slot": "how",
       "role": "forensic",
       "tool": "lab_request",
       "kind": "record",
@@ -260,6 +279,7 @@
     },
     {
       "id": "E20",
+      "slot": "who",
       "role": "intel",
       "tool": "access_logs",
       "kind": "match",
@@ -271,6 +291,7 @@
     },
     {
       "id": "E21",
+      "slot": "why",
       "role": "intel",
       "tool": "money_records",
       "kind": "record",
@@ -281,6 +302,7 @@
     },
     {
       "id": "E22",
+      "slot": "how",
       "role": "field",
       "tool": "witness_statements",
       "kind": "statement",
@@ -291,6 +313,7 @@
     },
     {
       "id": "E23",
+      "slot": "how",
       "role": "field",
       "tool": "scene_photos",
       "kind": "photo",
@@ -302,6 +325,7 @@
     },
     {
       "id": "E24",
+      "slot": "who",
       "role": "field",
       "tool": "witness_statements",
       "kind": "statement",
@@ -312,6 +336,7 @@
     },
     {
       "id": "E25",
+      "slot": "who",
       "role": "field",
       "tool": "witness_statements",
       "kind": "statement",
@@ -322,6 +347,7 @@
     },
     {
       "id": "E26",
+      "slot": "how",
       "role": "forensic",
       "tool": "lab_request",
       "kind": "record",
@@ -333,6 +359,7 @@
     },
     {
       "id": "E27",
+      "slot": "who",
       "role": "intel",
       "tool": "access_logs",
       "kind": "record",
@@ -344,6 +371,7 @@
     },
     {
       "id": "E28",
+      "slot": "how",
       "role": "intel",
       "tool": "money_records",
       "kind": "record",
@@ -354,6 +382,7 @@
     },
     {
       "id": "E29",
+      "slot": "why",
       "role": "field",
       "tool": "witness_statements",
       "kind": "statement",
@@ -364,6 +393,7 @@
     },
     {
       "id": "E30",
+      "slot": "who",
       "role": "field",
       "tool": "witness_statements",
       "kind": "statement",
@@ -374,6 +404,7 @@
     },
     {
       "id": "E31",
+      "slot": "who",
       "role": "field",
       "tool": "witness_statements",
       "kind": "statement",
@@ -384,6 +415,7 @@
     },
     {
       "id": "E32",
+      "slot": "how",
       "role": "field",
       "tool": "witness_statements",
       "kind": "statement",
@@ -394,6 +426,7 @@
     },
     {
       "id": "E33",
+      "slot": "how",
       "role": "field",
       "tool": "location_map",
       "kind": "map",
@@ -405,6 +438,7 @@
     },
     {
       "id": "E34",
+      "slot": "who",
       "role": "intel",
       "tool": "access_logs",
       "kind": "match",
@@ -416,6 +450,7 @@
     },
     {
       "id": "E35",
+      "slot": "who",
       "role": "forensic",
       "tool": "lab_request",
       "kind": "record",
@@ -426,6 +461,7 @@
     },
     {
       "id": "E36",
+      "slot": "who",
       "role": "lead",
       "tool": "suspect_files",
       "kind": "statement",
@@ -436,6 +472,7 @@
     },
     {
       "id": "E37",
+      "slot": "who",
       "role": "forensic",
       "tool": "lab_request",
       "kind": "record",
@@ -447,6 +484,7 @@
     },
     {
       "id": "E38",
+      "slot": "who",
       "role": "forensic",
       "tool": "print_compare",
       "kind": "print",
@@ -460,6 +498,7 @@
     },
     {
       "id": "E39",
+      "slot": "how",
       "role": "forensic",
       "tool": "lab_request",
       "kind": "record",
@@ -471,6 +510,7 @@
     },
     {
       "id": "E40",
+      "slot": "who",
       "role": "intel",
       "tool": "access_logs",
       "kind": "photo",
@@ -482,6 +522,7 @@
     },
     {
       "id": "E41",
+      "slot": "who",
       "role": "intel",
       "tool": "comms_logs",
       "kind": "log",
@@ -493,6 +534,7 @@
     },
     {
       "id": "E42",
+      "slot": "why",
       "role": "field",
       "tool": "scene_photos",
       "kind": "record",
@@ -539,45 +581,12 @@
   "phone_tips": ["Shh. I'm hiding. Who is this? How did you get this number? Have I won?", "Hello, it's the house next door's cleaner. Is a clock meant to sneeze?"],
   "visitor": {"role": "field", "unlocks": "E32", "at": 0.55},
   "digs": [
-    {
-      "id": "D1",
-      "role": "lead",
-      "tool": "suspect_files",
-      "action": "interview",
-      "title": "Quick word: Barnaby Peek",
-      "prompt": "He looks behind you. Then behind himself.",
+    { "id": "D1", "role": "lead", "tool": "suspect_files", "action": "timeline", "title": "Build the timeline", "prompt": "Put the night in order. The gap says what to ask.",
       "options": [
-        {"label": "Where have you looked?", "reply": "Everywhere! I've looked in the TEAPOT! I've looked in the TOASTER!"},
-        {"label": "Do you want to win?", "reply": "I want to go HOME. And win.", "retry_s": 20},
-        {"label": "What did you see at 14:06?", "reply": "Nothing! My eyes were SHUT! ...Why do you say 14:06?"}
-      ]
-    },
-    {
-      "id": "D2",
-      "role": "lead",
-      "tool": "suspect_files",
-      "action": "interview",
-      "title": "Quick word: Dame Honoria Hush",
-      "prompt": "She holds the trumpet to the wrong ear.",
-      "options": [
-        {"label": "How are you enjoying the final?", "reply": "FORTY dollars, dear. It's been lovely."},
-        {"label": "Is there a clock in the hall?", "reply": "A sundial. It's inside. It says it's Tuesday.", "retry_s": 20},
-        {"label": "Who owns the house next door?", "reply": "My sister. We don't speak. She copied my NAME."}
-      ]
-    },
-    {
-      "id": "D3",
-      "role": "lead",
-      "tool": "suspect_files",
-      "action": "interview",
-      "title": "Quick word: Lottie Count",
-      "prompt": "She blows her whistle before every answer. It's very loud.",
-      "options": [
-        {"label": "How high can you count?", "reply": "I've never had to stop. That's all I'll say."},
-        {"label": "Why not call it off?", "reply": "It's in the rules. Rule 9. I wrote rule 9.", "retry_s": 20},
-        {"label": "How many screws in a sign?", "reply": "Four. I mean, how would I know? Four's just a nice number."}
-      ]
-    },
+        {"label": "What did you see at 14:06?", "reply": "BARNABY PEEK: What did you see at 14:06?\nNothing! My eyes were SHUT! ...Why do you say 14:06?"},
+        {"label": "How are you enjoying the final?", "reply": "DAME HONORIA HUSH: How are you enjoying the final?\nFORTY dollars, dear. It's been lovely."},
+        {"label": "How high can you count?", "reply": "LOTTIE COUNT: How high can you count?\nI've never had to stop. That's all I'll say."}
+      ] },
     {
       "id": "D4",
       "role": "lead",
@@ -599,7 +608,7 @@
       "action": "lift",
       "model": "PROP_EvPrintCard",
       "title": "Lift the print: the back of the sign",
-      "prompt": "Turn it over and dust it, then pick the best of three lifts.",
+      "prompt": "Brush it clean. Tell the Lead what you see.",
       "options": [
         {"label": "Lift 1: a holly shape", "reply": "That's not a finger. Interesting, though."},
         {"label": "Lift 2: a long silver smear", "reply": "It might be a print. It might be a snail.", "inconclusive": "E37"},
@@ -638,8 +647,8 @@
       "role": "intel",
       "tool": "access_logs",
       "action": "crossref",
-      "title": "Cross-reference two logs",
-      "prompt": "Pick a pair of entries. If they line up, the station prints a MATCH card.",
+      "title": "Find the fake: lost property",
+      "prompt": "One thing on the tray isn't real.",
       "options": [
         {"label": "Trunk room 14:12 + hedge questions 14:12", "reply": "MATCH! Printing a timeline card.", "unlocks": "E20", "print": true},
         {"label": "Taxi 13:52 + trunk room 14:12", "reply": "No match. He never got that far. Hang on. He never got that far?", "retry_s": 15},
@@ -700,8 +709,8 @@
       "role": "intel",
       "tool": "access_logs",
       "action": "crossref",
-      "title": "Trace it: the 'I quit' text",
-      "prompt": "It went out on day two at 09:00. Line it up with another log.",
+      "title": "Find the fake: the 'I quit' text",
+      "prompt": "One thing on the tray isn't real.",
       "options": [
         {"label": "09:00 text + the tent's bacon book", "reply": "They line up! Printing a card.", "unlocks": "E34", "print": true},
         {"label": "09:00 text + Ollie's home alarm", "reply": "No match. Nobody has been home. His plant's in a bad way.", "retry_s": 15},
@@ -726,8 +735,8 @@
       "id": "D19",
       "role": "lead",
       "tool": "suspect_files",
-      "action": "interview",
-      "title": "Quick word: Dame Honoria, about signs",
+      "action": "lie",
+      "title": "Catch the lie: Dame Honoria, about signs",
       "prompt": "You hold up the sign. She puts down the trumpet.",
       "options": [
         {"label": "Is this how you spell it?", "reply": "It's how I spell it. SHE spells it with an A. After a SAINT, she says.", "retry_s": 20},
@@ -749,6 +758,21 @@
         {"label": "Question the snail", "reply": "He's gone back inside.", "retry_s": 20}
       ],
       "after_inconclusive": "D5"
+    },
+    {
+      "id": "D21",
+      "role": "field",
+      "tool": "witness_statements",
+      "action": "faces",
+      "title": "Follow the details: who saw it?",
+      "prompt": "Somebody saw it happen. Find their face.",
+      "options": [
+        {
+          "label": "The face that fits",
+          "reply": "It's Mrs. Tibbs! You can ring them now.",
+          "next": true
+        }
+      ]
     }
   ],
   "jobs": [
@@ -793,6 +817,7 @@
       "title": "What's happened to these screws?",
       "unlocks": "E39",
       "steps": [
+        { "type": "ripped", "prompt": "Somebody shredded the note that came with it.", "done": "Note taped up", "reply": "It says: do not shred this note." },
         {
           "type": "compare",
           "test": "toolmark",
@@ -826,7 +851,7 @@
           ]
         },
         {
-          "type": "pick",
+          "type": "money",
           "head": "TRANSACTION",
           "prompt": "Which entry looks odd?",
           "answer": 1,
@@ -869,7 +894,7 @@
           ]
         },
         {
-          "type": "pick",
+          "type": "camera",
           "head": "CAMERA",
           "prompt": "Which camera?",
           "answer": 1,
@@ -918,7 +943,7 @@
       "unlocks": "E41",
       "steps": [
         {
-          "type": "pick",
+          "type": "record",
           "head": "PHONE",
           "prompt": "Which folder?",
           "answer": 1,
@@ -929,7 +954,7 @@
           ]
         },
         {
-          "type": "pick",
+          "type": "message",
           "head": "CALL",
           "prompt": "Which file is odd?",
           "answer": 1,
@@ -943,6 +968,7 @@
     },
     {
       "id": "J6",
+      "after": "D21",
       "kind": "witness",
       "role": "field",
       "tool": "witness_statements",
@@ -951,7 +977,7 @@
       "witness": "E12",
       "steps": [
         {
-          "type": "approach",
+          "type": "phone",
           "prompt": "Mrs. Tibbs has a flan for you. It's not a choice.",
           "say": [
             "Sit down, love. You're thin. Everyone's thin.",
@@ -1001,7 +1027,7 @@
       "witness": "E30",
       "steps": [
         {
-          "type": "approach",
+          "type": "phone",
           "prompt": "Dirk stands very still. You talk to a tree first.",
           "say": [
             "Oh! You found me. I wasn't even playing.",
@@ -1049,42 +1075,11 @@
       "title": "Scene visit: tent, tree, next door",
       "unlocks": "E23",
       "steps": [
-        {
-          "type": "spot",
-          "place": "The officials' tent",
-          "scene": "hall",
-          "prompt": "What stands out?",
-          "answer": 2,
-          "options": [
-            {"label": "A plate of bacon rolls", "reply": "Fresh. They have them every day. For three weeks.", "pos": [0.2, 0.62]},
-            {"label": "A rule book", "reply": "Rule 9 is still wet.", "pos": [0.52, 0.34]},
-            {"label": "A tin that ticks", "reply": "There's a hum, and a tick, and some tape.", "pos": [0.8, 0.66]}
-          ]
-        },
-        {
-          "type": "spot",
-          "place": "The oak tree",
-          "scene": "garden",
-          "prompt": "What stands out?",
-          "answer": 0,
-          "options": [
-            {"label": "A scarecrow in a visor", "reply": "From the house you'd think somebody was standing here.", "pos": [0.22, 0.36]},
-            {"label": "A robin", "reply": "You've heard that robin before. Exactly that robin.", "pos": [0.5, 0.7]},
-            {"label": "A loudspeaker", "reply": "For the crowd. There is no crowd. They went home.", "pos": [0.78, 0.4]}
-          ]
-        },
-        {
-          "type": "spot",
-          "place": "The lane",
-          "scene": "gate",
-          "prompt": "What stands out?",
-          "answer": 2,
-          "options": [
-            {"label": "A postman", "reply": "He's sitting on the kerb. He's had enough.", "pos": [0.3, 0.72]},
-            {"label": "A hedge", "reply": "You ask if it's a person. It isn't.", "pos": [0.6, 0.2]},
-            {"label": "Another gate", "reply": "Another sign. HALLOW HALL. Read it again.", "pos": [0.82, 0.64]}
-          ]
-        }
+        {"type": "tape", "prompt": "Three tapes. Find what changed.", "spots": [
+          {"place": "The officials' tent", "label": "A tin that ticks", "reply": "There's a hum, and a tick, and some tape."},
+          {"place": "The oak tree", "label": "A scarecrow in a visor", "reply": "From the house you'd think somebody was standing here."},
+          {"place": "The lane", "label": "Another gate", "reply": "Another sign. HALLOW HALL. Read it again."}
+        ]}
       ]
     },
     {
@@ -1095,17 +1090,7 @@
       "title": "What's ticking under the table?",
       "unlocks": "E42",
       "steps": [
-        {
-          "type": "profile",
-          "prompt": "Three things you noticed about it.",
-          "wanted": ["Ticks", "In a biscuit tin", "Taped down"],
-          "answer": 2,
-          "options": [
-            {"label": "A clockwork mouse", "facts": ["Ticks", "Runs about", "Chased by Marmalade"], "reply": "He got it in week one."},
-            {"label": "A biscuit", "facts": ["In a biscuit tin", "Quiet", "Delicious"], "reply": "If it's ticking, don't eat it."},
-            {"label": "A stopwatch", "facts": ["Ticks", "In a biscuit tin", "Taped down"], "reply": "Somebody really doesn't want it to stop."}
-          ]
-        }
+        {"type": "fits", "prompt": "Three things you noticed about it.", "wanted": ["Ticks", "In a biscuit tin", "Taped down"], "done": "A stopwatch", "reply": "Somebody really doesn't want it to stop."}
       ]
     }
   ],

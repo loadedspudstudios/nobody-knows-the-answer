@@ -187,7 +187,7 @@ func shots(prefix: String, snap: Callable) -> void:
 		await _wait(0.4)
 		await snap.call("%s_p21_wardrobe_%s.png" % [prefix, tab])
 	(ui.get("_wardrobe") as WardrobeUI).close()
-	# Results, the first and the last page.
+	# Results, the photo and the front page.
 	var c: Dictionary = d._cases["case_01"]
 	var photo: Array = []
 	var of := {}
@@ -200,10 +200,11 @@ func shots(prefix: String, snap: Callable) -> void:
 		"titles": {1: {"id": "misidentification", "n": 1}, 2: {"id": "string_theorist", "n": 7}, 3: {"id": "coffee_addict", "n": 4}}, "news": {1: ["Cowboy hat", "Perfect disguise"]}, "photo": photo, "photo_of": of}
 	ui.call("_on_results", res)
 	await _wait(1.6)
-	await snap.call(prefix + "_p21_results1.png")
-	ui.call("turn_page")
 	(ui.get("_team_page") as TeamPage).set_pose(0, 2, 1)
 	await _wait(0.8)
+	await snap.call(prefix + "_p21_results1.png")
+	ui.call("turn_page")
+	await _wait(1.2)
 	await snap.call(prefix + "_p21_results2.png")
 	ui.call("_on_lobby")
 	# The line in the mugshot reveal.

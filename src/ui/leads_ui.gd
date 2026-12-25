@@ -4,6 +4,8 @@ extends CanvasLayer
 ## request slips waiting for them. Read-only (work them at the station). P14-06: an office ghost sees their haunt
 ## bingo card here instead. Everything shown arrived for this player alone.
 
+const MAX_TASKS: int = 6  # more only turn up when testing
+
 var _panel: PanelContainer
 var _box: VBoxContainer
 
@@ -14,6 +16,10 @@ func _leads() -> Leads:
 
 func _dist() -> Distractions:
 	return get_parent().get_node_or_null("Distractions") as Distractions
+
+
+func _inv() -> Investigation:
+	return get_parent().get_node_or_null("Investigation") as Investigation
 
 
 func _ready() -> void:
@@ -31,6 +37,12 @@ func _ready() -> void:
 	var d := _dist()
 	if d:
 		d.bingo_changed.connect(refresh)
+	var inv := _inv()
+	if inv:
+		inv.tasks_changed.connect(refresh)
+		inv.digs_changed.connect(refresh)
+		inv.dig_result.connect(func(_d: String, _i: int, _r: String) -> void: refresh())
+		Casework.of(self).jobs_changed.connect(func(_id: String) -> void: refresh())
 	Session.state_changed.connect(func(_n: Session.State, _o: Session.State) -> void: refresh())
 	refresh()
 
@@ -46,6 +58,12 @@ func refresh() -> void:
 		lines.append(["👻 HAUNT BINGO %d/3" % done, 18, UiKit.INK])
 		for sq: Dictionary in d.my_bingo:
 			lines.append(["%s %s" % ["☑" if sq["done"] else "☐", sq["text"]], 15, Color(0.2, 0.2, 0.3)])
+	if _inv() and Session.state == Session.State.INVESTIGATION:  # P33-18: the set this player was dealt
+		var tasks := _inv().my_tasks()
+		if not tasks.is_empty():
+			lines.append(["YOUR TASKS (%d/%d)" % [tasks.filter(func(t: Dictionary) -> bool: return t["done"]).size(), tasks.size()], 18, UiKit.INK])
+			for t: Dictionary in tasks.slice(0, MAX_TASKS):
+				lines.append(["%s %s" % ["☑" if t["done"] else "☐", str(t["title"]) + ("  (%s)" % t["where"] if t["where"] != "" else "")], 15, Color(0.45, 0.45, 0.5) if t["done"] else Color(0.2, 0.2, 0.3)])
 	var l := _leads()
 	if l and Session.state == Session.State.INVESTIGATION:
 		if not l.my_slips.is_empty():

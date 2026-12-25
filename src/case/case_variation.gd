@@ -1,7 +1,8 @@
 class_name CaseVariation
 ## P20-03: the same case, dealt differently. A seed picks which false witness turns up, re-rolls the locker code, the
-## Archive box and the CCTV decoys, and shuffles the suspects, minigame options and lab trays. The culprit, the method,
-## the motive and everything that proves them stay put. Seed 0 is the case exactly as written.
+## Archive box and the CCTV decoys, and shuffles the suspects, minigame options and lab trays. In a case with `endings`
+## it also picks who did it (CaseEndings). In the others the culprit, the method, the motive and everything that proves
+## them stay put. Seed 0 is the case exactly as written, with the culprit it was first written for.
 ##
 ## tools/case_variants.py is the same thing in Python, so the validator can sweep 50 seeds of every case.
 ## Change both together: tools/check_variants.py fails if they ever disagree.
@@ -37,11 +38,16 @@ static func apply(base: Dictionary, case_seed: int) -> Dictionary:
 	var c := base.duplicate(true)
 	var vary: Dictionary = c.get("vary", {})
 	c.erase("vary")
+	if case_seed == 0:
+		for k: String in ["endings", "shared", "tasks"]:
+			c.erase(k)
 	c["variant"] = {"seed": case_seed, "herring": 0}
 	if str(c.get("condition", "")) == "muted":
 		c["muted_role"] = Roles.FIELD
 	if case_seed == 0:
 		return c
+	if CaseEndings.has(base):  # P34-05: who did it this time
+		c = CaseEndings.compose(c, base["endings"][CaseEndings.pick(base, case_seed)])
 	var r := Roll.new(case_seed)
 	var pool: Array = vary.get("herrings", [])
 	var h := r.pick(pool.size() + 1)

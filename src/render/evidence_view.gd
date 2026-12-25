@@ -15,6 +15,7 @@ static var _taking: Dictionary = {}
 static var _left: Dictionary = {}  # model -> Vector3(yaw, pitch, zoom): items stay the way you turned them
 
 var turnable: bool = true
+var mat: bool = true  # the green cutting mat under it
 var _model: String = ""
 var _vp: SubViewport
 var _pivot: Node3D
@@ -172,6 +173,8 @@ func _gui_input(event: InputEvent) -> void:
 
 ## The exam mat: a dark green cutting-board grid with a ruler edge.
 func _draw() -> void:
+	if not mat:
+		return
 	draw_rect(Rect2(Vector2.ZERO, size), MAT)
 	var x := 0.0
 	while x < size.x:

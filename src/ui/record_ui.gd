@@ -122,6 +122,9 @@ func _show_record() -> void:
 	_board_spot = null
 	_desk.lay_out("CASE #%s" % r["number"], str(r["title"]))
 	_photo(r)
+	var caught: Dictionary = (_director().agency_public.get("caught", {}) as Dictionary).get(str(r["number"]), {})
+	if not caught.is_empty():  # P34-12
+		CaughtRow.make(_desk, Vector2(690, 8), caught, _desk.ink())
 	_people(r["people"])
 	_facts(r)
 	_accusation(r)

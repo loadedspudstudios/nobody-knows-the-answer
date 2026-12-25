@@ -252,6 +252,8 @@ func _set_timeout(id: int) -> void:
 		var p := en.get_peer(id)
 		if p:
 			p.set_timeout(32, DROP_TIMEOUT_MS / 2, DROP_TIMEOUT_MS)
+			# ENet answers a hiccup by not sending most of the movement for seconds. We send very little, so never do that.
+			p.throttle_configure(1000, 32, 0)
 
 
 func _on_peer_disconnected(id: int) -> void:
@@ -307,6 +309,7 @@ func host_kick(id: int, ban: bool) -> void:
 	await get_tree().create_timer(0.6).timeout  # let the message out before hanging up
 	if is_host() and players.has(id):
 		(multiplayer as SceneMultiplayer).disconnect_peer(id)
+		_drop(id)  # hanging up on someone never fires peer_disconnected, so their seat would stay taken
 
 
 func _free_color(want: int) -> int:

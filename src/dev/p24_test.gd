@@ -173,7 +173,7 @@ func _inconclusive() -> Dictionary:
 	inv._unlocked.erase(first["options"][smudge]["inconclusive"])
 	var held: Array = inv._roles[1]
 	inv._roles[1] = Roles.ALL.duplicate()
-	inv.request_dig.rpc_id(1, a, smudge)
+	inv.host_game_over(a, false)  # P33: the mini game says so
 	await _wait(0.1)
 	var nothing: bool = inv._dig_host[a]["done"] and not inv._unlocked.has(goal) and inv._unlocked.has(first["options"][smudge]["inconclusive"])
 	var s := inv._sheet_data(inv._by_id[first["options"][smudge]["inconclusive"]], false)
@@ -181,7 +181,7 @@ func _inconclusive() -> Dictionary:
 	var open: bool = inv._dig_host[b]["open"]
 	for i: int in (after["options"] as Array).size():
 		if after["options"][i].has("unlocks"):
-			inv.request_dig.rpc_id(1, b, i)
+			inv.host_game_over(b, true)
 	var t := 0.0
 	while not inv._unlocked.has(goal) and t < 8.0:
 		await _wait(0.1)

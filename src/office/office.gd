@@ -26,6 +26,19 @@ const SPAWN_POINTS: Array[Vector3] = [Vector3(-1.5, 0, 3.5), Vector3(1.5, 0, 3.5
 @onready var hud: CanvasLayer = $HUD
 @onready var director: Director = $Director
 
+## What lies on a department's desk besides the computer: [model, where, turn], and for what you can use (P33-23) which
+## mini game it is and how big it is.
+const DESK_THINGS: Dictionary = {
+	Roles.LEAD: [["PROP_CaseManual", Vector3(0.95, 0.78, 0.18), 0.2, "manual", Vector3(0.32, 0.12, 0.41)],
+		["PROP_DeskPhone", Vector3(0.55, 0.78, -0.2), -0.25, "judge", Vector3(0.28, 0.15, 0.26)], ["PROP_StatementPad", Vector3(-0.35, 0.78, 0.65), 0.12, "pad", Vector3(0.24, 0.06, 0.32)]],
+	Roles.FORENSIC: [["PROP_Microscope", Vector3(0.63, 0.78, 0.17), -0.35, "microscope", Vector3(0.24, 0.49, 0.29)]],
+	Roles.INTEL: [["PROP_Oscilloscope", Vector3(0.46, 0.78, -0.12), -0.3, "scope", Vector3(0.33, 0.30, 0.34)], ["PROP_CardTray", Vector3(0.55, 0.78, 0.23), -0.12, "cards", Vector3(0.32, 0.06, 0.24)]],
+	Roles.FIELD: [["PROP_FieldClipboard", Vector3(0.42, 0.78, -0.1), -0.12, "clipboard", Vector3(0.26, 0.05, 0.34)], ["PROP_DeskPhone", Vector3(0.6, 0.78, 0.2), -0.2, "phone", Vector3(0.28, 0.15, 0.26)],
+		["PROP_FaceBoard", Vector3(-0.42, 0.78, 0.1), 0.2, "faces", Vector3(0.40, 0.18, 0.31)]],
+}
+
+const MAP_SIZE: Vector3 = Vector3(1.03, 0.72, 0.08)
+
 var _drawers: Array[CaseDrawer] = []
 var _desks: Array[RoleDesk] = []
 var _wall_labels: Array[Label3D] = []
@@ -36,7 +49,6 @@ var _rep_label: Label3D
 var _wall_thumbs: Array[Sprite3D] = []
 var _wall_ribbons: Array[MeshInstance3D] = []
 var _clock_label: Label3D
-var _clock_end_ms: int = 0
 
 
 func _ready() -> void:
@@ -60,6 +72,15 @@ func _ready() -> void:
 	var work := Casework.new()
 	work.name = "Casework"
 	add_child(work)
+	var minis := MiniGames.new()  # P33
+	minis.name = "MiniGames"
+	add_child(minis)
+	var gadget_ui := GadgetUI.new()  # P33-23: the TV, the oscilloscope and the face board
+	gadget_ui.name = "GadgetUI"
+	add_child(gadget_ui)
+	var answer_ui := AnswerUI.new()  # P34-01: the three papers on the Supervisor's window
+	answer_ui.name = "AnswerUI"
+	add_child(answer_ui)
 	var exam := ExamUI.new()
 	exam.name = "ExamUI"
 	add_child(exam)
@@ -93,6 +114,9 @@ func _ready() -> void:
 	var slip := PhoneSlip.new()  # P29-12
 	slip.name = "PhoneSlip"
 	add_child(slip)
+	var book := ManualUI.new()  # P33-03: the Lead's
+	book.name = "ManualUI"
+	add_child(book)
 	var notebook := NotebookUI.new()  # P15-06
 	notebook.name = "NotebookUI"
 	add_child(notebook)
@@ -630,7 +654,7 @@ func _build_desks() -> void:
 			_swap_visual(base, "", Vector3.ZERO)
 			if d["role"] != "":  # P24-03: every department has its own label printer (the Lead's is on the island)
 				var maker := Toon.model("PROP_LabelMaker")
-				maker.position = Vector3(-0.42, 0.78, 0.06)
+				maker.position = Vector3(-0.42, 0.78, 0.06) if d["role"] != Roles.FIELD else Vector3(-0.4, 0.78, -0.25)  # behind the face board
 				maker.rotation.y = 0.35
 				root.add_child(maker)
 			_add_chair(root, "Chair", Vector3(0, 0, 0.75), PI)
@@ -651,14 +675,23 @@ func _build_desks() -> void:
 		glow.position = Vector3(-0.45, 1.05, 0.0)
 		root.add_child(glow)
 		var plant := Toon.model("PROP_PlantSad" if d["role"] == Roles.FIELD else "PROP_PlantSucculent")
-		plant.position = Vector3(0.66, 0.78, -0.24 if d["role"] == Roles.FIELD else 0.26)
+		plant.position = {Roles.FIELD: Vector3(0.66, 0.78, -0.24), Roles.FORENSIC: Vector3(0.73, 0.78, -0.32), Roles.INTEL: Vector3(0.7, 0.78, -0.3)}.get(d["role"], Vector3(0.66, 0.78, 0.26))
 		root.add_child(plant)
-		if d["role"] == Roles.FIELD:  # P26-02
-			for m: Array in [["PROP_FieldClipboard", Vector3(0.45, 0.78, -0.06), -0.12], ["PROP_StatementPad", Vector3(0.64, 0.78, 0.22), 0.2]]:
-				var paper := Toon.model(m[0])
-				paper.position = m[1]
-				paper.rotation.y = m[2]
-				root.add_child(paper)
+		for m: Array in DESK_THINGS.get(d["role"], []):
+			var thing: Node3D
+			if m.size() > 3:
+				thing = Gadget.make(m[3], m[0], m[4], m[2])
+				if m[3] == "microscope":  # P33-24: with its slides
+					var slides := Toon.model("PROP_SlideCase")
+					slides.position = Vector3(-0.27, 0, 0.06)
+					slides.rotation.y = 0.18
+					thing.add_child(slides)
+					(thing as Gadget).also(Vector3(0.26, 0.17, 0.2), slides.position + Vector3(0, 0, -0.02), 0.18)
+			else:
+				thing = Toon.model(m[0])
+				thing.rotation.y = m[2]
+			thing.position = m[1]
+			root.add_child(thing)
 		var monitor: StaticBody3D
 		if d["role"] == "":
 			monitor = StaticBody3D.new()  # P18-14: nobody's computer yet, so it's switched off
@@ -693,6 +726,23 @@ func _build_desks() -> void:
 		pl.outline_size = 0
 		pl.position = Vector3(0, 0, 0.017)
 		plate.add_child(pl)
+	var cart := Gadget.make("tv", "PROP_TVCart", Vector3(0.62, 1.2, 0.48), 0.35)  # P33-17: Field's tapes, clear of where the cat jumps down
+	cart.position = Vector3(-8.15, 0, -2.9)
+	add_child(cart)
+	var bench := Gadget.make("chem", "PROP_ChemBench", Vector3(1.6, 1.42, 0.62), PI / 2)  # P33-25: against the wall by the Forensics desk
+	bench.position = Vector3(-W / 2 + 0.42, 0, 0.68)
+	add_child(bench)
+	# P33-26: Field's map of the city, and Intelligence's files by the CCTV room.
+	var city := Gadget.make("map", "PROP_CityMap", MAP_SIZE, 0.0)
+	(city.get_child(1) as Node3D).scale = Vector3.ONE * 1.7
+	city.add_child(_mesh_box(Vector3(1.03, 0.76, 0.02), "darkwood", Vector3(0, 0.34, -0.024)))
+	city.position = Vector3(-W / 2 + 0.135, 1.3, -0.85)
+	city.rotation.y = PI / 2
+	add_child(city)
+	var files := Gadget.make("files", "PROP_FilingCabinet", Vector3(0.5, 1.3, 0.6), 0.0)
+	files.position = Vector3(W / 2 - 0.42, 0, -1.15)
+	files.rotation.y = -PI / 2
+	add_child(files)
 	_build_lunch_placard()
 
 
@@ -973,18 +1023,15 @@ func _build_dressing() -> void:
 	_clock_label.shaded = false
 	_clock_label.position = Vector3(3.8, 2.33, -D / 2 + 0.192)
 	dress.add_child(_clock_label)
-	director.investigation_started.connect(func(seconds: float) -> void: _clock_end_ms = Time.get_ticks_msec() + int(seconds * 1000))
-	director.results_shown.connect(func(_r: Dictionary) -> void: _clock_end_ms = 0)
-	director.clock_synced.connect(func(left: float) -> void: _clock_end_ms = Time.get_ticks_msec() + int(left * 1000))
 	# A16 plants.
-	for spot: Vector3 in [Vector3(-9.35, 0, 1.9), Vector3(9.3, 0, 4.95), Vector3(9.5, 0, -1.25), Vector3(-9.5, 0, -1.25), Vector3(9.5, 0, 2.65)]:  # P10: the NW plant moved under "HANG IN THERE"
+	for spot: Vector3 in [Vector3(-9.4, 0, 2.06), Vector3(9.3, 0, 4.95), Vector3(9.5, 0, -0.5), Vector3(-9.5, 0, -2.1), Vector3(9.5, 0, 2.65)]:  # P10: the NW plant moved under "HANG IN THERE"
 		var plant := _box(dress, "FloorPlant", Vector3(0.45, 1.2, 0.45), spot + Vector3(0, 0.6, 0), "plant")
 		_swap_visual(plant, "PROP_PlantFloor", Vector3(0, -0.6, 0), randf() * TAU)
 	# A15: the waiting area's armchairs moved into the Break Room (P18-09); its door is here now.
 	# Motivational posters (comedic details).
 	var posters: Array[Array] = [
-		["TEAMWORK", "Because Nobody\ncan do it alone.", "blue", Vector3(-W / 2 + 0.11, 1.7, -1.2), PI / 2],
-		["HANG IN THERE", "(the plant\ndid not)", "mint", Vector3(-W / 2 + 0.11, 1.7, 1.2), PI / 2],
+		["TEAMWORK", "Because Nobody\ncan do it alone.", "blue", Vector3(-W / 2 + 0.11, 1.7, -2.1), PI / 2],
+		["HANG IN THERE", "(the plant\ndid not)", "mint", Vector3(-W / 2 + 0.11, 1.7, 2.08), PI / 2],
 		["EVIDENCE", "There is no 'I' in\nevidence. There are two.", "coral", Vector3(-5.0, 1.75, D / 2 - 0.11), PI],
 		["SYNERGY", "We don't know\nwhat it means either.", "mustard", Vector3(5.0, 1.75, D / 2 - 0.11), PI],
 	]
@@ -1010,7 +1057,7 @@ func _build_dressing() -> void:
 		["PRINTER (HAUNTED?)", Vector3(5.0, 0.98, -5.94), 0.0],
 		["WATER", Vector3(9.19, 1.0, 6.2), -PI / 2],
 		["ISLAND (NOT A REAL ISLAND)", Vector3(-1.505, 0.78, 0.0), -PI / 2],
-		["COAT", Vector3(-9.45, 1.3, 0.13), 0.0],
+		["LAB (NOT A KITCHEN)", Vector3(-W / 2 + 0.115, 1.62, 0.68), PI / 2],
 		["DOOR", Vector3(-W / 2 + 0.2, 1.1, 3.2), PI / 2],
 		["WALL", Vector3(W / 2 - 0.11, 0.4, 2.2), -PI / 2],
 		["FLOOR", Vector3(0.0, 0.006, 1.2), 0.0],
@@ -1039,10 +1086,8 @@ func _tape(parent: Node3D, text: String, pos: Vector3, rot_y: float, on_floor: b
 func _process(_delta: float) -> void:
 	if _clock_label == null:
 		return
-	if _clock_end_ms > 0 and Session.state == Session.State.INVESTIGATION:
-		var left := maxi(0, (_clock_end_ms - Time.get_ticks_msec()) / 1000)
-		if director.clock_paused:
-			left = int(director.clock_left)
+	if Session.state == Session.State.INVESTIGATION:
+		var left := int(director.time_left())
 		_clock_label.text = "%02d:%02d" % [left / 60, left % 60]
 	else:
 		_clock_label.text = "--:--" if (Time.get_ticks_msec() / 600) % 2 == 0 else "  :  "
@@ -1088,7 +1133,7 @@ func _build_props() -> void:
 		["Mug2", "coffee mug", Vector3(5.75, 0.82, 2.75), "mug"],
 		["Mug3", "coffee mug", Vector3(5.55, 0.82, 2.7), "mug"],
 		["Stapler", "stapler", Vector3(-6.4, 0.82, -2.1), "stapler"],
-		["Duck", "rubber duck", Vector3(0.6, 1.0, 0.2), "duck"],
+		["Duck", "rubber duck", Vector3(0.35, 1.0, 0.6), "duck"],
 		["PaperBall1", "paper ball", Vector3(5.7, 0.82, -2.1), "paper"],
 		["PaperBall2", "paper ball", Vector3(-0.8, 1.0, -0.2), "paper"],
 	]

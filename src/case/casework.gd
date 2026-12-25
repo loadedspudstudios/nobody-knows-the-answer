@@ -16,14 +16,9 @@ signal jobs_changed(id: String)
 signal exam_opened(id: String)
 
 const KINDS: Array[String] = ["exam", "compare", "finance", "cctv", "search", "witness", "scene", "identify"]
-## P26-02: how you talk to a witness. Friendly gets them talking but never quite sure, aggressive gets it out of them
-## in two questions if both are good ones.
-const APPROACHES: Array[String] = ["Friendly", "Professional", "Aggressive"]
-const FRIENDLY: int = 0
-const AGGRESSIVE: int = 2
 const SURE: String = "SURE"
 const HALF_SURE: String = "HALF SURE"
-const NOT_SIGNING: String = "They won't sign that. Ring them again."
+const NOT_SIGNING: String = "They won't sign that. Ask them again."
 const WRONG_LOCK_S: float = 10.0
 const RETAKE_S: float = 2.0
 const CLEAN_SHOT: float = 0.24  # how far off centre a photo may be, as a share of half the picture's height
@@ -93,18 +88,32 @@ func host_begin(case_data: Dictionary) -> void:
 	for j: Dictionary in case_data.get("jobs", []):
 		_jobs[j["id"]] = j
 		_st[j["id"]] = {"step": 0, "lock_ms": 0, "used": [], "trail": [], "last": "", "good": true, "done": false, "shot": 0.0, "blurry": false,
-			"approach": -1, "hits": 0, "log": [], "conf": ""}
-		if j["kind"] == "cctv":
-			_give_frame(j, case_data)
-		elif j["kind"] == "scene" or j["kind"] == "identify":
-			_give_marks(j, case_data)
+			"approach": 1, "hung_up": 0, "hits": 0, "log": [], "conf": "", "open": not j.has("after")}
 	_c_clear.rpc()
 	for id: String in _jobs:
 		_push(id)
 
 
+## P33-18: the reports of some jobs show what the job found, also when somebody else did it and only hands it over.
+static func dress(case_data: Dictionary) -> void:
+	for j: Dictionary in case_data.get("jobs", []):
+		if j["kind"] == "cctv":
+			_give_frame(j, case_data)
+		elif j["kind"] == "scene" or j["kind"] == "identify":
+			_give_marks(j, case_data)
+
+
+## P33-05: some jobs wait for a mini game: you can't ring a witness nobody has found yet.
+func host_open_after(dig_id: String) -> void:
+	for j: Dictionary in _jobs.values():
+		if str(j.get("after", "")) == dig_id and not _st[j["id"]]["open"]:
+			_st[j["id"]]["open"] = true
+			_push(j["id"])
+			(get_parent().get_node("MiniGames") as MiniGames).host_opened("%s/%d" % [j["id"], int(_st[j["id"]]["step"])])
+
+
 ## The still carries its own picture: the page and the board piece draw the frame that was captured.
-func _give_frame(j: Dictionary, case_data: Dictionary) -> void:
+static func _give_frame(j: Dictionary, case_data: Dictionary) -> void:
 	for e: Dictionary in case_data["evidence"]:
 		if e["id"] == j["unlocks"]:
 			for s: Dictionary in j["steps"]:
@@ -114,18 +123,19 @@ func _give_frame(j: Dictionary, case_data: Dictionary) -> void:
 
 
 ## P26-05, P26-06: the report says what else was found on the way, and the thing that mattered gets a ring round it.
-func _give_marks(j: Dictionary, case_data: Dictionary) -> void:
+static func _give_marks(j: Dictionary, case_data: Dictionary) -> void:
 	for e: Dictionary in case_data["evidence"]:
 		if e["id"] != j["unlocks"]:
 			continue
 		var pin: Dictionary = e["pin"]
 		if j["kind"] == "identify":
-			pin["ticks"] = (j["steps"][0]["wanted"] as Array).duplicate()
+			if (j["steps"][0] as Dictionary).has("wanted"):
+				pin["ticks"] = (j["steps"][0]["wanted"] as Array).duplicate()
 			continue
 		pin["ring"] = true
 		var also: PackedStringArray = []
-		for s: Dictionary in (j["steps"] as Array).slice(0, -1):
-			also.append("%s: %s." % [s["place"], str(s["options"][int(s["answer"])]["label"]).to_lower()])
+		for s: Dictionary in (j["steps"][0]["spots"] as Array).slice(0, -1):
+			also.append("%s: %s." % [s["place"], str(s["label"]).to_lower()])
 		e["body"] = "%s\nAlso on site. %s" % [e["body"], " ".join(also)]
 
 
@@ -143,7 +153,7 @@ func host_state(id: String) -> Dictionary:
 func host_open_jobs(held: Array, untouched: bool = false) -> Array:
 	return _jobs.values().filter(func(j: Dictionary) -> bool:
 		var st: Dictionary = _st[j["id"]]
-		return j["role"] in held and not st["done"] and (not untouched or (int(st["step"]) == 0 and (st["used"] as Array).is_empty())))
+		return j["role"] in held and st["open"] and not st["done"] and (not untouched or (int(st["step"]) == 0 and (st["used"] as Array).is_empty())))
 
 
 # --- host: doing the work ------------------------------------------------------------------
@@ -160,22 +170,16 @@ func host_step(peer: int, id: String, step: int, payload: Variant) -> void:
 	if not _active() or j.is_empty() or not (peer in _inv()._holders(j["role"])) or not (payload is int or payload is float):
 		return
 	var st: Dictionary = _st[id]
-	if st["done"] or int(st["step"]) != step or Time.get_ticks_msec() < int(st["lock_ms"]) or not _in_place(peer, j):
+	if not st["open"] or st["done"] or int(st["step"]) != step or Time.get_ticks_msec() < int(st["lock_ms"]) or not _in_place(peer, j):
 		return
 	var s: Dictionary = j["steps"][step]
+	if MiniGames.STEP_KIND.has(s["type"]):
+		return  # P33: that one is answered with the Lead's manual
 	match str(s["type"]):
 		"photo":
 			_photo(peer, j, st, float(payload))
 		"still":
 			_still(j, st, s, float(payload))
-		"approach":
-			var how := int(payload)
-			if how < 0 or how >= APPROACHES.size():
-				return
-			st["approach"] = how
-			st["trail"].append(APPROACHES[how])
-			st["log"].append({"who": "THEM", "text": str(s["say"][how])})
-			_advance(j, st, str(s["say"][how]))
 		"ask":
 			var q := int(payload)
 			if q < 0 or q >= (s["options"] as Array).size():
@@ -196,8 +200,43 @@ func host_step(peer: int, id: String, step: int, payload: Variant) -> void:
 	_push(id)
 
 
-## The exam happens in the lab. Everything else is done at the department's own computer.
+## P33: the mini game of this step was won. `at`: where on the object, for the camera. `answer` is what won it, and
+## `tries` how often it went wrong first.
+func host_game_won(id: String, step: int, at: Array, answer: int = 0, tries: int = 0) -> void:
+	var s: Dictionary = _jobs[id]["steps"][step]
+	if s["type"] == "phone":
+		var g: Dictionary = (get_parent().get_node("MiniGames") as MiniGames)._games["%s/%d" % [id, step]]
+		var tone := WitnessGame.last_tone(answer, (g["half"]["seen"]["lines"] as Array).size())
+		_st[id].merge({"approach": tone, "hung_up": tries, "log": [{"who": "THEM", "text": str(s["say"][tone])}], "trail": [WitnessGame.TONES[tone].capitalize()]}, true)
+		_advance(_jobs[id], _st[id], str(s["say"][tone]))
+		_push(id)
+		return
+	if s["type"] == "tape":
+		_st[id]["trail"] = (s["spots"] as Array).map(func(x: Dictionary) -> String: return str(x["label"]))
+		_advance(_jobs[id], _st[id], "\n".join((s["spots"] as Array).map(func(x: Dictionary) -> String: return "%s: %s" % [x["place"], x["reply"]])))
+		_push(id)
+		return
+	var o: Dictionary = s["options"][int(s["answer"])] if s.has("options") else {"label": s["done"], "reply": s["reply"]}
+	if not at.is_empty():
+		_st[id]["found"] = at
+	_st[id]["trail"].append(str(o["label"]))
+	_advance(_jobs[id], _st[id], str(o["reply"]))
+	_push(id)
+
+
+func host_on_step(id: String, step: int) -> bool:
+	var st: Dictionary = _st.get(id, {})
+	return not st.is_empty() and st["open"] and not st["done"] and int(st["step"]) == step
+
+
+func host_in_place(peer: int, id: String) -> bool:
+	return _in_place(peer, _jobs[id])
+
+
+## The exam happens in the lab. Everything else is done at the department's own computer, or on a thing on their desk.
 func _in_place(peer: int, j: Dictionary) -> bool:
+	if MiniGames.thing_of(j) != "":
+		return true
 	if j["kind"] != "exam":
 		return _inv()._station_ok(j["role"])
 	var p := Player.find(get_tree(), peer)
@@ -220,6 +259,8 @@ func _advance(j: Dictionary, st: Dictionary, reply: String) -> void:
 	if int(st["step"]) >= (j["steps"] as Array).size():
 		st["done"] = true
 		_inv().host_job_done(j)
+	else:
+		(get_parent().get_node("MiniGames") as MiniGames).host_opened("%s/%d" % [j["id"], int(st["step"])])
 
 
 ## P25-02: a centred shot is clean. Anything else is a picture of a thumb-shaped cloud: it proves nothing, the first one
@@ -255,22 +296,18 @@ func _ask(j: Dictionary, st: Dictionary, s: Dictionary, q: int) -> void:
 	st["log"].append({"who": "YOU", "text": str(o["label"])})
 	st["log"].append({"who": "THEM", "text": says})
 	if int(st["step"]) < (j["steps"] as Array).size() - 1:
-		if how == AGGRESSIVE:
-			st["step"] = int(st["step"]) + 1  # shouted at, they give you one more question, not two
 		_advance(j, st, says)
 		return
 	var hits := int(st["hits"])
-	var all := 2 if how == AGGRESSIVE else 3
-	if useful and (how == FRIENDLY or hits >= 2):
-		st["conf"] = SURE if hits == all and how != FRIENDLY else HALF_SURE
+	if useful and hits >= 2:
+		st["conf"] = SURE if hits == 3 and int(st["hung_up"]) == 0 else HALF_SURE  # P33: a wrong word on the phone made them less sure
 		_inv().host_signed(str(j["unlocks"]), str(st["conf"]))
 		_advance(j, st, says)
 		return
-	for k: String in ["step", "hits"]:
-		st[k] = 0
-	st["approach"] = -1
-	st["trail"] = []
-	st["log"] = []
+	st["step"] = 1  # they are still on the phone: ask again
+	st["hits"] = 0
+	st["trail"] = (st["trail"] as Array).slice(0, 1)
+	st["log"] = (st["log"] as Array).slice(0, 1)
 	_wrong(j, st, NOT_SIGNING, WRONG_LOCK_S)
 
 
@@ -301,8 +338,7 @@ func _view(j: Dictionary) -> Dictionary:
 	if j["kind"] == "witness":
 		v["log"] = (st["log"] as Array).duplicate(true)
 		v["conf"] = st["conf"]
-		var short := int(st["approach"]) == AGGRESSIVE
-		v["asks"] = [maxi(1, int(st["step"]) - (1 if short and int(st["step"]) > 1 else 0)), 2 if short else 3]
+		v["asks"] = [maxi(1, int(st["step"])), 3]
 	if st["done"]:
 		v["eid"] = j["unlocks"]
 		return v
@@ -313,19 +349,18 @@ func _view(j: Dictionary) -> Dictionary:
 func _sanitize(j: Dictionary, st: Dictionary) -> Dictionary:
 	var s: Dictionary = j["steps"][int(st["step"])]
 	var out := {"type": s["type"], "prompt": s.get("prompt", ""), "used": (st["used"] as Array).duplicate()}
+	if MiniGames.STEP_KIND.has(s["type"]):
+		return {"type": s["type"], "prompt": "", "used": []}  # P33: MiniGames sends what there is to see
 	if s.has("options"):
 		out["options"] = (s["options"] as Array).map(func(o: Dictionary) -> Dictionary:
 			var po := {"label": o["label"]}
-			for k: String in ["sub", "icon", "at", "look", "pos", "facts"]:
+			for k: String in ["sub", "icon", "at", "look"]:
 				if o.has(k):
 					po[k] = o[k]
 			return po)
 	match str(s["type"]):
-		"compare":
-			out["test"] = s["test"]
-			out["sample"] = s["options"][int(s["answer"])]["look"]  # what is under the lens; finding its twin is the job
 		"photo":
-			out["at"] = _found_at(j)
+			out["at"] = st.get("found", _found_at(j))
 		"still":
 			out.merge(_tape(s, _director()._current))
 		"who":
@@ -333,13 +368,6 @@ func _sanitize(j: Dictionary, st: Dictionary) -> Dictionary:
 				if x["type"] == "still":
 					out.merge(_tape(x, _director()._current))
 			out["shot"] = st["shot"]
-		"approach":
-			out["options"] = APPROACHES.map(func(a: String) -> Dictionary: return {"label": a})
-		"spot":
-			out["place"] = s["place"]
-			out["scene"] = s["scene"]
-		"profile":
-			out["wanted"] = s["wanted"]
 	return out
 
 
@@ -352,7 +380,7 @@ func _found_at(j: Dictionary) -> Array:
 
 
 ## The tape, with everybody on it renamed: a suspect's id in the data would name them.
-func _tape(s: Dictionary, case_data: Dictionary) -> Dictionary:
+static func _tape(s: Dictionary, case_data: Dictionary) -> Dictionary:
 	var cast: Dictionary = case_data["cctv"]["cast"]
 	var alias := {}
 	var out_cast := {}
@@ -370,6 +398,8 @@ func _tape(s: Dictionary, case_data: Dictionary) -> Dictionary:
 
 
 func _push(id: String) -> void:
+	if not _st[id]["open"]:
+		return
 	for peer: int in _inv()._holders(_jobs[id]["role"]):
 		_send(peer, id)
 
@@ -387,7 +417,7 @@ func host_sync_to(peer: int) -> void:
 	if not _active():
 		return
 	for id: String in _jobs:
-		if peer in _inv()._holders(_jobs[id]["role"]):
+		if _st[id]["open"] and peer in _inv()._holders(_jobs[id]["role"]):
 			_send(peer, id)
 
 

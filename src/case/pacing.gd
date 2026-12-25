@@ -27,6 +27,7 @@ const CRUISING: float = 0.1
 const SLOWEST: float = 2.6  # gap multiplier for a team that is far behind
 const FASTEST: float = 0.62  # and for one that is far ahead
 const PARTY_GAP: Dictionary = {1: 1.7, 2: 1.35, 3: 1.15}  # fewer people, fewer interruptions
+const LEAD_KINDS: Array[String] = ["status", "manual"]  # only the Lead answers the intercom, and only the Lead has a manual
 const TEAM_KINDS: Array[String] = ["fire_drill", "power_cut", "cat_chase"]
 
 ## P19-02. weights: how likely each individual distraction is. teams: when team events are due (share of the case).
@@ -35,22 +36,22 @@ const MOODS: Dictionary = {
 	"micromanager": {
 		"name": "The Micromanager", "blurb": "He wants a status update. And then an update on the update. Give him numbers.",
 		"gap": 1.0, "teams": [0.55], "likes": "numbers", "hates": "brief",
-		"weights": {"status": 6.0, "jam": 2.0, "phone": 2.0, "crash": 2.0, "delivery": 1.0, "coffee": 1.0},
+		"weights": {"status": 6.0, "jam": 2.0, "phone": 2.0, "crash": 2.0, "delivery": 1.0, "coffee": 1.0, "manual": 2.0},
 	},
 	"bureaucrat": {
 		"name": "The Bureaucrat", "blurb": "Nothing is official until it's a form. Do it by the book, whichever book that is.",
 		"gap": 1.0, "teams": [0.6], "likes": "procedure", "hates": "drama",
-		"weights": {"form": 6.0, "status": 1.0, "jam": 2.0, "phone": 1.0, "crash": 1.0, "delivery": 2.0, "coffee": 1.0},
+		"weights": {"form": 6.0, "status": 1.0, "jam": 2.0, "phone": 1.0, "crash": 1.0, "delivery": 2.0, "coffee": 1.0, "manual": 2.0},
 	},
 	"chaos": {
 		"name": "The Chaos Coordinator", "blurb": "He read a book about shaking things up. Expect drills, blackouts, and a love of drama.",
 		"gap": 0.95, "teams": [0.35, 0.57, 0.8], "likes": "drama", "hates": "procedure",
-		"weights": {"jam": 2.0, "phone": 2.0, "crash": 2.0, "delivery": 2.0, "coffee": 2.5, "status": 1.0},
+		"weights": {"jam": 2.0, "phone": 2.0, "crash": 2.0, "delivery": 2.0, "coffee": 2.5, "manual": 2.0, "status": 1.0},
 	},
 	"slacker": {
 		"name": "The Slacker", "blurb": "He's barely here. If he asks you something, it won't matter. Keep it short.",
 		"gap": 1.6, "teams": [0.65], "likes": "brief", "hates": "numbers",
-		"weights": {"pointless": 6.0, "phone": 1.5, "jam": 1.0, "coffee": 1.0, "delivery": 0.5},
+		"weights": {"pointless": 6.0, "phone": 1.5, "jam": 1.0, "coffee": 1.0, "manual": 2.0, "delivery": 0.5},
 	},
 }
 
@@ -147,13 +148,13 @@ static func choose(now: float, hits: Dictionary, ctx: Dictionary, rng: RandomNum
 	for k: String in MOODS[ctx["mood"]]["weights"]:
 		if open.has(k) or (k in ["status", "pointless"] and (open.has("status") or open.has("pointless"))):
 			continue  # one of each at a time, and he only has one intercom
-		if k == "status" and not ok.any(func(p: int) -> bool: return p in ctx["leads"]):
+		if k in LEAD_KINDS and not ok.any(func(p: int) -> bool: return p in ctx["leads"]):
 			continue
 		weights[k] = MOODS[ctx["mood"]]["weights"][k]
 	if ok.is_empty() or weights.is_empty():
 		return {}
 	var kind := _weighted(weights, rng)
-	var pool: Array = ok.filter(func(p: int) -> bool: return p in ctx["leads"]) if kind == "status" else ok
+	var pool: Array = ok.filter(func(p: int) -> bool: return p in ctx["leads"]) if kind in LEAD_KINDS else ok
 	var idle: Array = pool.filter(func(p: int) -> bool: return float((ctx["idle"] as Dictionary).get(p, 0.0)) >= IDLE_S)
 	if not idle.is_empty():
 		pool = idle

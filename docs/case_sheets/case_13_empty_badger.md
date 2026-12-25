@@ -46,27 +46,20 @@ Barry the Badger, mascot of Mudchester Rovers, came out for the second half and 
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D1] Quick word: Ron Stubbs** (interview, Suspect Files)  
-  _He's writing 'MORE GOALS' on his clipboard. He underlines it._  
-  - WHAT DID YOU TELL THE TEAM?: "WHAT I ALWAYS TELL THEM. WORD FOR WORD."  
-  - Do you like the badger? (locks 20s): "HE GIVES AWAY OUR CORNERS. WITH HIS ELBOWS."  
-  - Is that gravy?: "IT'S TACTICS."  
-- **[D2] Quick word: Fiona Fang** (interview, Suspect Files)  
-  _Her tail is in a sling. She won't say how._  
-  - How well do you know Tim?: "I know his cartwheels. I see them when I shut my eyes."  
-  - Where do you keep your pass? (locks 20s): "On the hook, like everybody else. Why? Is it nice, my hook?"  
-  - Can we see the ferret's feet?: "They're paws. They're velvet. Don't touch."  
-- **[D3] Quick word: Walt Mossop** (interview, Suspect Files)  
-  _He's looking past you at the penalty spot._  
-  - What was on the radio?: "Songs."  
-  - How's the pitch? (locks 20s): "Better. This afternoon she's much better."  
-  - Seen any ferrets?: "One. Or thereabouts."  
+- **[D1] Build the timeline** (timeline, Suspect Files)  
+  _Put the night in order. The gap says what to ask._  
+  - WHAT DID YOU TELL THE TEAM?: "RON STUBBS: WHAT DID YOU TELL THE TEAM?
+WHAT I ALWAYS TELL THEM. WORD FOR WORD."  
+  - How well do you know Tim?: "FIONA FANG: How well do you know Tim?
+I know his cartwheels. I see them when I shut my eyes."  
+  - What was on the radio?: "WALT MOSSOP: What was on the radio?
+Songs."  
 - **[D4] Warrant request (the referee signs one)** (warrant, Suspect Files)  
   _The referee can blow for exactly one search. The list goes to Intel._  
   - The ferret's kit bag: "Granted. Eleven silver medals and a hanky."  
   - The manager's tape deck: "Denied. He's crying. Leave it."  
   - The groundsman's shed ✔ → E16 after 30s: "Warrant granted. The list reaches Intel in about 30 seconds."  
-- **[D19] Quick word: Fiona Fang, about the fur** (interview, Suspect Files) · opens when Forensics Specialist pins E10  
+- **[D19] Catch the lie: Fiona Fang, about the fur** (lie, Suspect Files) · opens when Forensics Specialist pins E10  
   _You hold up a tuft of brown fluff. She gasps._  
   - Are you moulting? (locks 20s): "I'm in POLYESTER. I don't moult. I pill."  
   - Is this yours? ✔ → E36: "Let me see that. No. No! That's OLD ferret!"  
@@ -114,7 +107,7 @@ Barry the Badger, mascot of Mudchester Rovers, came out for the second half and 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
 - **[D5] Lift the print: inside the ferret head** (lift, Print Compare)  
-  _It's warm in there. Dust it, then pick the best of three lifts._  
+  _Brush it clean. Tell the Lead what you see._  
   - Lift 1: a small velvet paw: "That's the ferret. The actual costume. It has paws."  
   - Lift 2: a damp brown blur → inconclusive, E37: "It might be a print. It might be lunch."  
   - Lift 3: a big square thumb ✔ → E17: "Clean lift! It's in Print Compare now."  
@@ -145,6 +138,7 @@ Barry the Badger, mascot of Mudchester Rovers, came out for the second half and 
   - Whose print is it? **Ron Stubbs** ✔ ("Ridge for ridge. It's a match.") / Fiona Fang ("Look at the middle. It turns the wrong way.") / Walt Mossop ("Not even close. Different hand.")  
 
 - **[J2] What rolled down the lane?** (compare, Lab Request) → E39 (Lab: the lane wheel marks)  
+  - Somebody shredded the note that came with it. Put it back together (mini game)  
   - What left these four marks? The team bus ("Bigger. Much bigger. With a horn.") / **A laundry basket, loaded** ✔ ("Small hard wheels, sunk right in.") / The pitch roller ("One wide flat stripe. No.")  
 
 
@@ -197,8 +191,8 @@ Barry the Badger, mascot of Mudchester Rovers, came out for the second half and 
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D8] Cross-reference two logs** (crossref, Surveillance)  
-  _Pick a pair of entries. If they line up, the station prints a MATCH card._  
+- **[D8] Find the fake: lost property** (crossref, Surveillance)  
+  _One thing on the tray isn't real._  
   - Helpline call 15:34 + ferret on camera 15:39: "They overlap. Same ferret, two places? The station says 'hm'."  
   - Pass 44 IN 15:36 + the tea hut hook ✔ → E20: "MATCH! Printing a timeline card."  
   - Line machine 16:01 + pies until 15:55 (locks 15s): "No match. He was still on the gravy."  
@@ -207,8 +201,8 @@ Barry the Badger, mascot of Mudchester Rovers, came out for the second half and 
   - The Mascot Helpline: ""We don't give names. We do say 'there, there'. There, there.""  
   - The bookmaker: ""She bets on herself every year. It's the nicest thing in my book.""  
   - The garden centre: ""Healing Mix? For lawns that have been through something. One regular.""  
-- **[D17] Trace it: the nameless email** (crossref, Surveillance) · opens when Field Investigator pins E12  
-  _'A Blade Of Grass' wrote to the chairman. Line it up with another log._  
+- **[D17] Find the fake: the nameless email** (crossref, Surveillance) · opens when Field Investigator pins E12  
+  _One thing on the tray isn't real._  
   - The grass (locks 15s): "No match. The grass has no email. We checked."  
   - 23:14 email + the tea hut alarm ✔ → E34: "They line up! Printing a card."  
   - Helpline call + the email (locks 15s): "No match. Different day, different tears."  
@@ -285,53 +279,54 @@ Barry the Badger, mascot of Mudchester Rovers, came out for the second half and 
   - The away bus (locks 15s): "A packed lunch and forty shin pads. No Tim."  
   - The roller shed (locks 15s): "One roller. It's asleep too."  
   - The launderette ✔ → E33: "It's the only thing down the lane with its lights on. Trail map filed."  
+- **[D21] Follow the details: who saw it?** (faces, Witness Statements)  
+  _Somebody saw it happen. Find their face._  
+  - The face that fits ✔ → next hop: "It's Poppy! You can ring them now."  
 
 - **[J6] Interview: Poppy, aged 8** (witness, Witness Statements) → E22 (Signed statement: Poppy)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: Did you like the match? ("It was nil nil. In EVERYTHING.") / **Did you see the ferret?** ✔ ("Yes. By the gate. It had a basket.") / Who's your favourite player? ("The badger. Before.")  
   - Ask: Did it wave? ("No. Freddie always waves. That's rude.") / What was in the basket? ("Washing. And a foot.") / **What was it wearing on its feet?** ✔ ("Not paws. Paws are velvet. These were...")  
   - Ask: **Can you draw how it walked?** ✔ ("Like my grandad! Like this! Ow, my back, mind the grass!") / How tall is Freddie? ("Up to here. This one was up to HERE.") / Do you want to be a detective? ("No, I want to be a badger.")  
 
 - **[J7] Interview: Len, turnstile 4** (witness, Witness Statements) → E31 (Signed statement: Len)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: How many people came in? ("Four hundred. Or one, four hundred times.") / **How do you know it was Fiona?** ✔ ("Brown, furry, big ears. Stands to reason.") / Is the coat stand all right? ("He's being very difficult.")  
   - Ask: Which way did she go? ("Down the lane. Round the grass, now I think.") / **What about her tail?** ✔ ("What about it? It was just hanging there, normal.") / Do you like badgers? ("I thought that was a panda. For nine years.")  
   - Ask: Have you got your glasses? ("They're at home, having a rest.") / What time is it? ("That's a dartboard. It says twenty.") / **Did you see a face?** ✔ ("Course I did! It had whiskers and... oh, I see what you mean.")  
 
 - **[J8] Scene visit: tunnel, tea hut, lane** (scene, Scene Photos) → E23 (Close-up: the launderette)  
-  - Players' tunnel **A tape measure** ✔ ("Extended. Exactly the width of a basket.") / Eleven pie cases ("Not the crime. A crime, though.") / A tape deck ("'KICK IT THAT WAY. KICK IT THAT WAY.'")  
-  - Tea hut An urn ("Still boiling. Since 1988.") / **A row of hooks** ✔ ("Visitors' passes, all together, for anyone to take.") / A biscuit ("You're on duty.")  
-  - The back lane A lost sock ("Orphaned.") / A puddle ("It has been stepped round, not in.") / **A lit-up window** ✔ ("Launderette. One basket. One foot. Snoring.")  
+  - Search the scene (mini game) finds Players' tunnel: A tape measure ("Extended. Exactly the width of a basket."); Tea hut: A row of hooks ("Visitors' passes, all together, for anyone to take."); The back lane: A lit-up window ("Launderette. One basket. One foot. Snoring.")  
 
 - **[J9] What was under the badger?** (identify, Scene Photos) → E42 (ID report: what moved the badger)  
-  - Three things people noticed on the pitch. A bored child ("Children don't go straight.") / A swan on wheels ("The club did have one. Different story.") / **A line-painting machine** ✔ ("Somebody strapped a badger to it.")  
+  - Three things people noticed on the pitch. What fits the description? (mini game) finds **A line-painting machine**: Goes straight, Leaves a white line, Hums  
 
-## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)
+## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees their nerves)
 
-Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on another question only bad cop adds 1. Stress 7+ = lawyer, interview over. Stress 4-6 after round 3 = crack.
+Ask the sore question the way the chart in the manual says: once in 2 rounds (easy) or twice in 3 (tricky, brutal) and they crack. In brutal drawers they want a lawyer after 2 mistakes.
 
 **Ron Stubbs** · cracks → E24 (Interview: Ron Stubbs (rattled)): "IT'S A TAPE! THE TEAM TALK'S A TAPE!"  
-- Round 1: sore = "Where were you at half time?" · tell: _He goes quiet at 'half time'. He never goes quiet._  
+- Round 1: sore = "Where were you at half time?" · why: _He goes quiet at 'half time'. He never goes quiet._  
   lie: "TEAM TALK. VERY LONG. VERY LIVE." · calm: "THE LINE MACHINE? WALT'S. WON'T LET ME TOUCH IT."  
-- Round 2: sore = "What would you win if he stayed lost?" · tell: _He wipes his mouth when you say 'win'._  
+- Round 2: sore = "What would you win if he stayed lost?" · why: _He wipes his mouth when you say 'win'._  
   lie: "WIN? NOTHING! I'M NOT EVEN HUNGRY!" · calm: "CARTWHEELS ARE FINE. ON A TUESDAY. SOMEWHERE ELSE."  
-- Round 3: sore = "What's down the back lane?" · tell: _A pie case falls out of his coat._  
+- Round 3: sore = "What's down the back lane?" · why: _A pie case falls out of his coat._  
   lie: "THE LANE? THERE'S NO PIE SHOP DOWN THERE. I'VE CHECKED." · calm: "MY PASS IS ON MY COAT. IT'S SEWN ON. MUM DID IT."  
 
 **Fiona Fang** · cracks → E25 (Interview: Fiona Fang (rattled)): "I don't want him GONE! I want to BEAT him!"  
-- Round 1: sore = "Where were you at half time?" · tell: _Her good hand holds the end of her tail at 'half time'._  
+- Round 1: sore = "Where were you at half time?" · why: _Her good hand holds the end of her tail at 'half time'._  
   lie: "Cheering! Woo! Like that! For fifteen minutes!" · calm: "I can't start a machine. I can't even sit down in this."  
-- Round 2: sore = "What would you win if he stayed lost?" · tell: _She breathes in when you say 'win'._  
+- Round 2: sore = "What would you win if he stayed lost?" · why: _She breathes in when you say 'win'._  
   lie: "It's not about winning! It's about winning FAIRLY! Once!" · calm: "Cartwheels? He's very good. He's very, very good."  
-- Round 3: sore = "Would you like him back?" · tell: _She looks at the door every time you say 'back'._  
+- Round 3: sore = "Would you like him back?" · why: _She looks at the door every time you say 'back'._  
   lie: "Him? Back? I hadn't thought! I've thought of nothing else!" · calm: "On the hook in the tea hut. Everybody's is."  
 
 **Walt Mossop** · cracks → E15 (Interview: Walt Mossop (cracked)): "He landed on SUSAN! With BOTH FEET!"  
-- Round 1: sore = "Who can start the line machine?" · tell: _He looks at his hands when you mention the machine._  
+- Round 1: sore = "Who can start the line machine?" · why: _He looks at his hands when you mention the machine._  
   lie: "Anybody could. If they knew her. If she trusted them." · calm: "Half time? Shed. Radio. Songs."  
-- Round 2: sore = "What do you think of cartwheels?" · tell: _A vein comes up at 'cartwheels'. It's green._  
+- Round 2: sore = "What do you think of cartwheels?" · why: _A vein comes up at 'cartwheels'. It's green._  
   lie: "I've no view on cartwheels. None. Forty-three of them." · calm: "I wore a tie once. Didn't care for it."  
-- Round 3: sore = "Would you like him back?" · tell: _He starts to smile, and stops it._  
+- Round 3: sore = "Would you like him back?" · why: _He starts to smile, and stops it._  
   lie: "Course I'd like him back. In a chair. Sitting still." · calm: "The lane? Hedges. I've nothing against hedges."  
 
 ## Forensics Lab (Forensic runs one sample per case; wrong pick locks 10 s, wrong reagent order foams over for 20 s)
@@ -422,9 +417,9 @@ Forty-three cartwheels a match, and Walt has filled in every hole. At half time 
 **Evidence chains** (pinning the first item opens the task; the other department sees only the kind of task until then)
 
 - Intelligence Analyst pins E04 (Gate pass log) → Field Investigator gets D16 (Last seen trail: Tim Tansy) → E33 · reconstruct, waiting card: "Follow the badger's last trip"
-- Field Investigator pins E12 (Witness: Poppy, aged 8) → Intelligence Analyst gets D17 (Trace it: the nameless email) → E34 · statement, waiting card: "Find out who sent the nameless email"
+- Field Investigator pins E12 (Witness: Poppy, aged 8) → Intelligence Analyst gets D17 (Find the fake: the nameless email) → E34 · statement, waiting card: "Find out who sent the nameless email"
 - Lead Investigator pins E02 (Statement: Fiona Fang) → Forensics Specialist gets D18 (Lab test: Len's glasses) → E35 · identify, waiting card: "A pair of glasses to test"
-- Forensics Specialist pins E10 (The empty badger) → Lead Investigator gets D19 (Quick word: Fiona Fang, about the fur) → E36 · identify, waiting card: "Ask a suspect about some old fur"
+- Forensics Specialist pins E10 (The empty badger) → Lead Investigator gets D19 (Catch the lie: Fiona Fang, about the fur) → E36 · identify, waiting card: "Ask a suspect about some old fur"
 
 **Every replay is dealt again** (P20-03): locker code, Archive box, CCTV decoys, suspect order and minigame options, plus:
 

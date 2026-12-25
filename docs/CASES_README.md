@@ -36,7 +36,7 @@ Eighteen handcrafted cases, three in each of the island's six drawers. 001 to 00
 | Interruptions ease off for a slow team | yes | yes | yes | yes | no | no |
 | Wrong answers already crossed off the form | How, Why | How | | | | |
 | Key links with an end you have to earn | 0 | 0 | 0 | 1 | 2 | 3 |
-| Things that aren't true, at least | 3 | 3 | 3 | 3 | 4 | 5 |
+| Things that aren't true, at least | 2 | 3 | 3 | 3 | 4 | 5 |
 | An obvious answer that is wrong (`frame`) | | | | | yes | yes |
 | A lost case tells you | everything | everything | everything | everything | how many were right | nothing |
 | Reputation for solving it | × 1 | × 1 | × 1.25 | × 1.5 | × 2 | × 4 |
@@ -72,6 +72,16 @@ Before publishing, ask:
 - Could every body be a sentence shorter?
 - Does it reuse existing models? New ones follow docs/06_Model_Pipeline.md and go on the art list.
 
+## Give a case more culprits
+
+For the Easy drawer (P34), and for the others when their phase comes. Read `10_Case_Depth.md` sections 5, 6 and 10 first, and use 006 as the example.
+
+1. **Clean the table (1 h).** Go through everything that is open at the start and keep only what says nothing about who did it: the statements, harmless logs, the map, the false witness. Those ids are `shared`. The locker code and the Archive note must be on one of them.
+2. **Neutral names (30 min).** Give every mini game a title in `tasks` that would fit any culprit.
+3. **The proof (1 h per culprit).** One log clashes with the culprit's statement and clears the other two. Two finds each rule out one method. One paper in the Lead's file says why. Then the lie, the false witness and the innocents' harmless secrets.
+4. **Support (1 h per culprit).** One clue for every other task and for each side room.
+5. **Check:** the validator, then `python3 tools/case_proof.py --read 006 barb` for somebody who doesn't know the answer.
+
 ## Categories, signature minigames and conditions
 
 `category` puts the stamp on the folder, sets the least evidence a case needs, and brings exactly one signature minigame.
@@ -90,7 +100,7 @@ Before publishing, ask:
 
 ## The same case, dealt differently
 
-Every run deals a case from a random seed (`src/case/case_variation.gd`). The culprit, the method, the motive and the proof never change. These do: the false witness, the locker code, the Archive box, the CCTV decoys and camera order, the order of suspects, minigame options and lab trays, and the small details. A replay always gets another false witness and another code. Seed 0 is the case as written.
+Every run deals a case from a random seed (`src/case/case_variation.gd`). In the Easy drawer that includes **who did it**: 001, 006 and 008 have three endings each (P34, format in `10_Case_Depth.md`, section 10). In the other drawers the culprit, the method, the motive and the proof never change until their phase is built. These change everywhere: the false witness, the locker code, the Archive box, the CCTV decoys and camera order, the order of suspects, minigame options and lab trays, and the small details. A replay always gets another false witness and another code. Seed 0 is the case as written.
 
 `vary` holds what the seed picks from:
 
@@ -105,31 +115,34 @@ The validator is Python and the game is GDScript, so the dealing exists twice. A
 - Every role has evidence. No single role can solve the case alone.
 - At least 3 designed **handoffs**: facts that only make sense when two roles talk.
 - At least one real **lie** (culprit) and at least one **red herring** contradiction (an innocent suspect lying about something embarrassing).
-- Exactly 3 **key links** that give the board score bonus.
-- 3 to 6 things that **aren't true**, from at least two departments (`reliability`).
-- **Nobody knows the answer** (P27-04): at 2, 3 and 4 players, no player's own items settle Who, How and Why together.
+- Exactly 3 **key links** that give the board score bonus. A case with `endings` has the steps of its `proof` instead.
+- 3 to 6 things that **aren't true**, from at least two departments (`reliability`). A case with `endings` has exactly the drawer's number: 2 in Easy.
+- **Nobody knows the answer** (P27-04): at 3 and 4 players, no player's own items settle Who, How and Why together. (With 2, one player has all the evidence and the Lead has the manual.)
 - 2 phone tip-offs: one helpful, one comedic or mildly helpful.
 
 ## Schema (short)
 
+- **The dealer** (P33-18): a team never sees every dig and job of a case. `src/case/case_dealer.gd` deals a set by drawer and team size, and the clues of the rest are handed over at the start. So every clue must also make sense without the task that earns it, and every department needs exactly six tasks (the Lead three).
+- **Mini games** (P33): a dig with the action `lift`, `crossref` or `faces` is played as Lift the print, Find the fake or Follow the details. The game deals the table and the manual by itself; the case only says what a right answer gives (the option with `unlocks`, or `next: true`) and, for `lift`, the `inconclusive` one. Every case has one `faces` dig for Field, and the job of the true witness (`J6`) has `"after": "<that dig>"`, so nobody can ring a witness who hasn't been found. A `labtest` dig is Mix the chemicals (`D17` and `D18`: Run the right test), a `phone` dig is Trace the call (a right answer plays every `reply`), and the `uv` and `compare` steps of the lab jobs are UV lamp search and Match the pattern: there the case only gives the `reply` and `label` of the right option (plus the `test` and, for `uv`, where there is room for a mark), the pictures are dealt. The same goes for `money` (step 2 of `finance`), `camera` (step 2 of `cctv`) `record` and `message` (the two steps of `search`), which are otherwise written like a `pick`. How hard they are is `mini` in `data/case_tiers.json`.
 - `suspects[]`, `methods[]`, `motives[]`: 3 each, with ids `S1..3`, `M1..3`, `W1..3`.
 - `solution`: `who`, `how`, `why` ids plus a plain-language explanation.
 - `evidence[]`: `id`, `role` (`lead|forensic|intel|field`), `tool` (role's tool id), `kind`, `title`, `body`, optional `timestamp`, `matches` (Print Compare only, the suspect id), `delay_s` (Lab Request only).
+- `slot` (P33-19, on every item of `evidence[]`): `who`, `how` or `why`, the question the clue speaks to. It is printed on the clue and decides which places on the board it fits. Both ends of a key link usually carry the question the link answers. False clues get the label they pretend to have. Each word needs at least one clue more than the drawer's `slots`, for every team size.
 - `model` (P29-05, optional, on evidence and `digs[]`): the 3D evidence model that illustrates it, `PROP_Ev*` from `assets/models/props`. A `hotspot` minigame with a model needs `at: [x, y, z]` (metres, in the model's space) on every option.
-- `jobs[]` (P25, host only): exactly one of each kind: `exam` and `compare` (Forensics), `finance`, `cctv` and `search` (Intel), `scene` and `identify` (Field), plus two `witness` calls (Field). `{id, kind, role, tool, title, unlocks, steps[]}`. `unlocks` is a hidden item of the same department. In drawers A to C no key link may need it; from D up it can be the hidden end of one. Step types: `uv` (3 spots with `at: [x, y, z]`), `photo`, `compare` (`test` and a `look` per option), `pick` (3 options with an optional `icon` and `sub`), `still` (a `window`, the `moment` when only the right person is in view, a `miss` line and a CCTV `feed`, where a track can have its own `look`) and `who` (the 3 suspects). Every step with options has an `answer` (0 to 2) and a `reply` per option.
-  - `witness` (P26): `witness` is the statement being followed up, `unlocks` what they sign. Steps: one `approach` (`prompt`, and `say`: how they pick up, for Friendly, Professional, Aggressive), then three `ask` steps. Exactly one useful question per step (`answer`). An option has a `reply`, or `replies` with one per approach. The last question must be the one that leads to the statement; its reply is hardly seen, because they sign.
-  - `scene` (P26): three `spot` steps with a `place`, a `scene` (one of the CCTV scenes) and three options with a `reply` and a `pos` (share of the picture, 0 to 1). `unlocks` is a photo; the host adds the "Also on site" lines and the red ring.
-  - `identify` (P26): one `profile` step with three `wanted` facts and three options with three `facts` each. Only the right one matches all three. `unlocks` is an item of type `ident`; the host adds the ticks.
+- `jobs[]` (P25, host only): exactly one of each kind: `exam` and `compare` (Forensics), `finance`, `cctv` and `search` (Intel), `scene` and `identify` (Field), plus two `witness` calls (Field). `{id, kind, role, tool, title, unlocks, steps[]}`. `unlocks` is a hidden item of the same department. In drawers A to C no key link may need it; from D up it can be the hidden end of one. Step types: `uv` (3 spots with `at: [x, y, z]`), `photo`, `ripped` (first step of the `compare` job, played as Put it back together: a `prompt`, what goes on the trail when it is `done`, and a `reply`), `compare` (`test` and a `look` per option), `pick` (3 options with an optional `icon` and `sub`), `still` (a `window`, the `moment` when only the right person is in view, a `miss` line and a CCTV `feed`, where a track can have its own `look`) and `who` (the 3 suspects). Every step with options has an `answer` (0 to 2) and a `reply` per option.
+  - `witness` (P26): `witness` is the statement being followed up, `unlocks` what they sign. Steps: one `phone` (played as Phone a witness: a `prompt`, and `say`: what they say once you are through, for a FRIENDLY, CALM or FIRM call), then three `ask` steps. Exactly one useful question per step (`answer`). An option has a `reply`, or `replies` with one per tone. The last question must be the one that leads to the statement; its reply is hardly seen, because they sign.
+  - `scene` (P26): one `tape` step (played as Search the scene) with a `prompt` and three `spots`: `{place, label, reply}`, what the tapes turn up at the three places of this case. `unlocks` is a photo; the host adds the "Also on site" lines and the red ring.
+  - `identify` (P26): one `fits` step (played as What fits the description?) with three `wanted` lines, what was found in `done` and a `reply`. A thing, never a person. `unlocks` is an item of type `ident`; the host adds the ticks.
   - `witness_tells` names the `job` where the truth comes out, and a dealt herring brings its own `interview` for J7.
 - `frame{}` (P32-04, drawers E and F only, host only): `{who, how, why, items, cleared_by, note}`, the answer everything points at in the first minute. `who` must be innocent; in E at least 1 of the three is wrong, in F at least 2. `items` are what everybody starts with (E 3+, F 4+, from three departments). `cleared_by` is at least two earned items from two departments that take it apart. Change which parts are right from case to case, so "the obvious answer" never becomes a rule.
 - `look` (P25-04): the numbers that draw a pattern in `PatternView`. The sample is drawn from the right option, damaged, so two options may never be the same. Lengths: print 4, casing 3, shoe 3, fabric 3, hair 4, toolmark 2 to 6, blood 3, dna 3 to 8.
 - `confidence` (P25-03, on the print that the exam earns): 80 to 99, shown as `MATCH: NAME · 94%`.
 - `type` (P25-07, optional, on evidence): the report type when the kind alone doesn't say it: `record`, `log`, `map`, `message`, `phone` or `bank`.
-- `chains[]` (P24-06, host only): 3 or more `{id, kind, from: {role, item}, to: {role, dig}, ask, result}`. Pinning `item` to the board opens `dig` for the other department, and nothing else does. `result` is what that minigame unlocks. Every department starts at least one, and a chain always crosses to the other side of a team of 2. `kind` is `identify`, `alibi`, `motive`, `weapon`, `reconstruct`, `accomplice` or `statement`. The waiting player sees only `ask` (40 characters) and which department it depends on, so `ask` says what kind of task it is, never a name, a number or what the item says.
+- `chains[]` (P24-06, host only): 3 or more `{id, kind, from: {role, item}, to: {role, dig}, ask, result}`. Pinning `item` to the board opens `dig` for the other department, and nothing else does. `result` is what that minigame unlocks. Every department starts at least one, and a chain always goes to somebody else, in a team of 3 too (Forensics and Intelligence are one person there). `kind` is `identify`, `alibi`, `motive`, `weapon`, `reconstruct`, `accomplice` or `statement`. The waiting player sees only `ask` (40 characters) and which department it depends on, so `ask` says what kind of task it is, never a name, a number or what the item says.
 - `inconclusive` (P24-04, on a minigame option): the hidden item this option gives instead of a result (`"inconclusive": true` on the item). It proves nothing and closes the minigame, so another minigame with `after_inconclusive: "<dig id>"` must unlock the same thing the right option would have.
 - `leads_from[]` (P24-05, on evidence, up to 3): follow-ups that appear in the holder's leads once the item is packed. `{dig, text}` points at one of their own minigames without giving the answer away. `{ask, kind, who}` fills in a request slip for another department (`kind` 0 where were they, 1 what did they touch, 2 why would they do it).
 - `contradictions[]`: pairs of evidence ids the board flags with "?!" when strung together. `kind` is `lie`, `red_herring`, `witness_conflict`, `forgery` or `linked_fact`. Only the host ever sees this.
-- `key_links[]`: 3 pairs plus string type, used for scoring. `answers` says which question the link settles (`who`, `how`, `why`, one each). P14-05 role balance: every player slot at 2, 3 and 4 players holds a key-link item, at 2 players every key link crosses both players, and no role holds more than 40% of the key-link items.
+- `key_links[]`: 3 pairs plus string type, used for scoring. `answers` says which question the link settles (`who`, `how`, `why`, one each). P14-05 role balance: every player with evidence at 2, 3 and 4 players holds a key-link item, at 3 players every key link crosses two players, and no role holds more than 40% of the key-link items.
 - `reliability{}` (P27-03, host only): what belongs in the NOT TRUE patch on the board.
   - `untrue[]`: 3 to 6 of `{item, kind: "lie"|"mistake"|"forgery", truth, by}`. `truth` is what really happened (42 characters at most) and is printed on the results paper. `by` is the item that shows it; it has to come from another department, unless it is the witness's own tell. Every false side of a `two_views` pair and every false witness must be listed.
   - `half[]`: items that are partly true (a cracked interview that still dodges something). They count neither way.

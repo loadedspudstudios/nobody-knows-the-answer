@@ -46,27 +46,20 @@ Three weeks ago, in the World Hide-and-Seek Final, Ollie Oxenfree went to hide. 
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D1] Quick word: Barnaby Peek** (interview, Suspect Files)  
-  _He looks behind you. Then behind himself._  
-  - Where have you looked?: "Everywhere! I've looked in the TEAPOT! I've looked in the TOASTER!"  
-  - Do you want to win? (locks 20s): "I want to go HOME. And win."  
-  - What did you see at 14:06?: "Nothing! My eyes were SHUT! ...Why do you say 14:06?"  
-- **[D2] Quick word: Dame Honoria Hush** (interview, Suspect Files)  
-  _She holds the trumpet to the wrong ear._  
-  - How are you enjoying the final?: "FORTY dollars, dear. It's been lovely."  
-  - Is there a clock in the hall? (locks 20s): "A sundial. It's inside. It says it's Tuesday."  
-  - Who owns the house next door?: "My sister. We don't speak. She copied my NAME."  
-- **[D3] Quick word: Lottie Count** (interview, Suspect Files)  
-  _She blows her whistle before every answer. It's very loud._  
-  - How high can you count?: "I've never had to stop. That's all I'll say."  
-  - Why not call it off? (locks 20s): "It's in the rules. Rule 9. I wrote rule 9."  
-  - How many screws in a sign?: "Four. I mean, how would I know? Four's just a nice number."  
+- **[D1] Build the timeline** (timeline, Suspect Files)  
+  _Put the night in order. The gap says what to ask._  
+  - What did you see at 14:06?: "BARNABY PEEK: What did you see at 14:06?
+Nothing! My eyes were SHUT! ...Why do you say 14:06?"  
+  - How are you enjoying the final?: "DAME HONORIA HUSH: How are you enjoying the final?
+FORTY dollars, dear. It's been lovely."  
+  - How high can you count?: "LOTTIE COUNT: How high can you count?
+I've never had to stop. That's all I'll say."  
 - **[D4] Warrant request (the judge signs one)** (warrant, Suspect Files)  
   _The judge is behind the curtain. You found him. He'll sign exactly one._  
   - Barnaby's magnifying glass: "Granted. It's a frame. There's no glass in it. Oh, Barnaby."  
   - Dame Honoria's trumpet: "Granted. There's a mint in it."  
   - The referee's kitbag ✔ → E16 after 30s: "Warrant granted. The list reaches Intel in about 30 seconds."  
-- **[D19] Quick word: Dame Honoria, about signs** (interview, Suspect Files) · opens when Forensics Specialist pins E10  
+- **[D19] Catch the lie: Dame Honoria, about signs** (lie, Suspect Files) · opens when Forensics Specialist pins E10  
   _You hold up the sign. She puts down the trumpet._  
   - Is this how you spell it? (locks 20s): "It's how I spell it. SHE spells it with an A. After a SAINT, she says."  
   - Did you hear the counting? (locks 20s): "WHAT? ...Yes."  
@@ -114,7 +107,7 @@ Three weeks ago, in the World Hide-and-Seek Final, Ollie Oxenfree went to hide. 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
 - **[D5] Lift the print: the back of the sign** (lift, Print Compare)  
-  _Turn it over and dust it, then pick the best of three lifts._  
+  _Brush it clean. Tell the Lead what you see._  
   - Lift 1: a holly shape: "That's not a finger. Interesting, though."  
   - Lift 2: a long silver smear → inconclusive, E37: "It might be a print. It might be a snail."  
   - Lift 3: a thumb in blue ink ✔ → E17: "Clean lift! It's in Print Compare now."  
@@ -145,6 +138,7 @@ Three weeks ago, in the World Hide-and-Seek Final, Ollie Oxenfree went to hide. 
   - Whose print is it? **Barnaby Peek** ✔ ("Ridge for ridge. It's a match.") / Dame Honoria Hush ("Look at the middle. It turns the wrong way.") / Lottie Count ("Not even close. Different hand.")  
 
 - **[J2] What's happened to these screws?** (compare, Lab Request) → E39 (Lab: marks on the screws)  
+  - Somebody shredded the note that came with it. Put it back together (mini game)  
   - Which mark matches the screw heads? Thirty years of rain ("Rust doesn't slip to the left.") / **A small screwdriver, twice** ✔ ("In, out, in, out. Always slipping left.") / A very strong snail ("He says no.")  
 
 
@@ -197,8 +191,8 @@ Three weeks ago, in the World Hide-and-Seek Final, Ollie Oxenfree went to hide. 
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D8] Cross-reference two logs** (crossref, Surveillance)  
-  _Pick a pair of entries. If they line up, the station prints a MATCH card._  
+- **[D8] Find the fake: lost property** (crossref, Surveillance)  
+  _One thing on the tray isn't real._  
   - Trunk room 14:12 + hedge questions 14:12 ✔ → E20: "MATCH! Printing a timeline card."  
   - Taxi 13:52 + trunk room 14:12 (locks 15s): "No match. He never got that far. Hang on. He never got that far?"  
   - Peeking 14:06 + gardener on camera 14:07: "They line up. Same hedge. One of them had a trowel."  
@@ -207,8 +201,8 @@ Three weeks ago, in the World Hide-and-Seek Final, Ollie Oxenfree went to hide. 
   - Ollie's mum: ""He's hiding, love. He was three weeks late being born.""  
   - The cruise company: ""We can't discuss the booking. It's a lovely cabin. She counted the portholes.""  
   - The number next door: "It rings and rings. Then somebody whispers "shh" and hangs up."  
-- **[D17] Trace it: the 'I quit' text** (crossref, Surveillance) · opens when Field Investigator pins E13  
-  _It went out on day two at 09:00. Line it up with another log._  
+- **[D17] Find the fake: the 'I quit' text** (crossref, Surveillance) · opens when Field Investigator pins E13  
+  _One thing on the tray isn't real._  
   - 09:00 text + the tent's bacon book ✔ → E34: "They line up! Printing a card."  
   - 09:00 text + Ollie's home alarm (locks 15s): "No match. Nobody has been home. His plant's in a bad way."  
   - 09:00 text + the hedge questions (locks 15s): "No match. That was day one. There were more hedges on day two."  
@@ -285,53 +279,54 @@ Three weeks ago, in the World Hide-and-Seek Final, Ollie Oxenfree went to hide. 
   - The old trunk (locks 15s): "One cat. He'd like you to close the lid."  
   - Next door ✔ → E33: "There's a second house. There's been a second house all along. Trail map filed."  
   - The lake (locks 15s): "Ducks. You ask them to come out one at a time."  
+- **[D21] Follow the details: who saw it?** (faces, Witness Statements)  
+  _Somebody saw it happen. Find their face._  
+  - The face that fits ✔ → next hop: "It's Mrs. Tibbs! You can ring them now."  
 
 - **[J6] Interview: Mrs. Tibbs, cook** (witness, Witness Statements) → E22 (Signed statement: Mrs. Tibbs)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: Is Ollie in the oven? ("People keep asking that.") / Do you like hide-and-seek? ("I'm sick of finding legs in the larder.") / **What about the old trunk?** ✔ ("Oh, he's in there. He's always in there.")  
   - Ask: **Who's in the trunk?** ✔ ("His lordship. Fat, ginger, thinks he owns the place.") / What's in the flan? ("Everything that was in the fridge.") / Did you look for Ollie? ("I looked in the biscuits. The biscuits were gone.")  
   - Ask: Would you hide in a trunk? ("I'd hide in France.") / How loud was the counting? ("I've gone off numbers.") / **Does his lordship eat ham?** ✔ ("He'd eat you if you'd got ham in your pocket. That's Marmalade for you.")  
 
 - **[J7] Interview: Dirk, the gardener** (witness, Witness Statements) → E31 (Signed statement: Dirk)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: Did he say anything? ("'There, there.' And then he cried a bit.") / **How well could you see in?** ✔ ("Through ivy. With one eye.") / Which hedges are people? ("I'm not allowed to say. It's still round one.")  
   - Ask: **What did it sound like?** ✔ ("A thump. A sort of... rolling thump. Like a small motorbike.") / What was in the sandwich? ("Ham. I could smell it. We could both smell it.") / Did you open the trunk? ("I've got a rule about trunks.")  
   - Ask: Is Ollie a friend of yours? ("I've never seen him. Nobody has. That's how good he is.") / **Was he feeding it?** ✔ ("Yes! Through a little hole! And a sort of furry... oh, no.") / Do you like cats? ("I'm more of a hedge man.")  
 
 - **[J8] Scene visit: tent, tree, next door** (scene, Scene Photos) → E23 (Close-up: the sign next door)  
-  - The officials' tent A plate of bacon rolls ("Fresh. They have them every day. For three weeks.") / A rule book ("Rule 9 is still wet.") / **A tin that ticks** ✔ ("There's a hum, and a tick, and some tape.")  
-  - The oak tree **A scarecrow in a visor** ✔ ("From the house you'd think somebody was standing here.") / A robin ("You've heard that robin before. Exactly that robin.") / A loudspeaker ("For the crowd. There is no crowd. They went home.")  
-  - The lane A postman ("He's sitting on the kerb. He's had enough.") / A hedge ("You ask if it's a person. It isn't.") / **Another gate** ✔ ("Another sign. HALLOW HALL. Read it again.")  
+  - Search the scene (mini game) finds The officials' tent: A tin that ticks ("There's a hum, and a tick, and some tape."); The oak tree: A scarecrow in a visor ("From the house you'd think somebody was standing here."); The lane: Another gate ("Another sign. HALLOW HALL. Read it again.")  
 
 - **[J9] What's ticking under the table?** (identify, Scene Photos) → E42 (ID report: the ticking tin)  
-  - Three things you noticed about it. A clockwork mouse ("He got it in week one.") / A biscuit ("If it's ticking, don't eat it.") / **A stopwatch** ✔ ("Somebody really doesn't want it to stop.")  
+  - Three things you noticed about it. What fits the description? (mini game) finds **A stopwatch**: Ticks, In a biscuit tin, Taped down  
 
-## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)
+## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees their nerves)
 
-Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on another question only bad cop adds 1. Stress 7+ = lawyer, interview over. Stress 4-6 after round 3 = crack.
+Ask the sore question the way the chart in the manual says: once in 2 rounds (easy) or twice in 3 (tricky, brutal) and they crack. In brutal drawers they want a lawyer after 2 mistakes.
 
 **Barnaby Peek** · cracks → E24 (Interview: Barnaby Peek (rattled)): "I PEEKED! At two HUNDRED! He was WEEDING!"  
-- Round 1: sore = "What were you doing at ten past two?" · tell: _He puts both hands over his eyes. He opens two fingers._  
+- Round 1: sore = "What were you doing at ten past two?" · why: _He puts both hands over his eyes. He opens two fingers._  
   lie: "Nose to the wall! Eyes shut! I didn't see any roses!" · calm: "It can't! It can't go on! I've run out of cupboards!"  
-- Round 2: sore = "Do you want him to be found?" · tell: _He checks under his chair._  
+- Round 2: sore = "Do you want him to be found?" · why: _He checks under his chair._  
   lie: "Yes! No! I want to find him! ME! Nobody else!" · calm: "A house. I'm only allowed to look in this one. It's rule 9."  
-- Round 3: sore = "What have you got planned after this?" · tell: _His eyes fill up at 'after this'._  
+- Round 3: sore = "What have you got planned after this?" · why: _His eyes fill up at 'after this'._  
   lie: "I'd get a cat! No reason! I just think I'd like a cat!" · calm: "In a trunk. No! Not a trunk! Why did I say trunk!"  
 
 **Dame Honoria Hush** · cracks → E25 (Interview: Dame Honoria (rattled)): "Of course I can HEAR! I've always been able to HEAR!"  
-- Round 1: sore = "Who's been up a ladder lately?" · tell: _She answers 'ladder' before you've finished saying it._  
+- Round 1: sore = "Who's been up a ladder lately?" · why: _She answers 'ladder' before you've finished saying it._  
   lie: "WHAT? A LADDER? I DIDN'T HEAR A THING, DEAR." · calm: "As long as it likes, dear. It's forty an hour."  
-- Round 2: sore = "What's next door?" · tell: _Her trumpet droops at 'next door'._  
+- Round 2: sore = "What's next door?" · why: _Her trumpet droops at 'next door'._  
   lie: "There's nothing next door! There's a cheap COPY next door!" · calm: "Last year they used a tent. It blew away. Ha."  
-- Round 3: sore = "How are you being paid?" · tell: _She looks at her roof and smiles._  
+- Round 3: sore = "How are you being paid?" · why: _She looks at her roof and smiles._  
   lie: "PAID? WHAT? PARDON? ...In advance would be nice." · calm: "In the bath, dear. Nobody ever looks."  
 
 **Lottie Count** · cracks → E15 (Interview: Lottie Count (rattled)): "He was found in four MINUTES last year! FOUR!"  
-- Round 1: sore = "What were you doing at ten past two?" · tell: _She gets to 206 in her head, and coughs._  
+- Round 1: sore = "What were you doing at ten past two?" · why: _She gets to 206 in her head, and coughs._  
   lie: "Counting! Out loud! All of it! In order!" · calm: "Rule 9: 'until the last player is found'. It's very clear."  
-- Round 2: sore = "What did you think of last year's final?" · tell: _The whistle falls out of her mouth at 'last year'._  
+- Round 2: sore = "What did you think of last year's final?" · why: _The whistle falls out of her mouth at 'last year'._  
   lie: "It was fine. It was short. Short can be fine. It was TOO SHORT." · calm: "Of course I do. Eventually. There's no rush."  
-- Round 3: sore = "What have you got planned after this?" · tell: _She counts something on her fingers. Portholes, maybe._  
+- Round 3: sore = "What have you got planned after this?" · why: _She counts something on her fingers. Portholes, maybe._  
   lie: "After? I haven't planned anything! It's not till the 14th!" · calm: "By the hour. We all are. Ask anybody. Ask ALL of them."  
 
 ## Forensics Lab (Forensic runs one sample per case; wrong pick locks 10 s, wrong reagent order foams over for 20 s)
@@ -423,9 +418,9 @@ The referee is paid by the hour until the last player is found. The house next d
 **Evidence chains** (pinning the first item opens the task; the other department sees only the kind of task until then)
 
 - Intelligence Analyst pins E04 (House sensor log) → Field Investigator gets D16 (Last seen trail: Ollie Oxenfree) → E33 · reconstruct, waiting card: "Follow his last steps"
-- Field Investigator pins E13 (Photo: the front gate) → Intelligence Analyst gets D17 (Trace it: the 'I quit' text) → E34 · identify, waiting card: "Find out who sent that message"
+- Field Investigator pins E13 (Photo: the front gate) → Intelligence Analyst gets D17 (Find the fake: the 'I quit' text) → E34 · identify, waiting card: "Find out who sent that message"
 - Lead Investigator pins E01 (Statement: Barnaby Peek) → Forensics Specialist gets D18 (Lab test: Mrs. Tibbs' radio) → E35 · statement, waiting card: "Test the radio from the kitchen"
-- Forensics Specialist pins E10 (The gate sign) → Lead Investigator gets D19 (Quick word: Dame Honoria, about signs) → E36 · alibi, waiting card: "Ask who has been at the gate"
+- Forensics Specialist pins E10 (The gate sign) → Lead Investigator gets D19 (Catch the lie: Dame Honoria, about signs) → E36 · alibi, waiting card: "Ask who has been at the gate"
 
 **Every replay is dealt again** (P20-03): locker code, Archive box, CCTV decoys, suspect order and minigame options, plus:
 

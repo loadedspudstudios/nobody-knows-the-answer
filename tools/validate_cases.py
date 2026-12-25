@@ -1,6 +1,6 @@
 import json, re, sys, glob, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import case_variants
+import case_variants, case_dealer, case_proof
 ROLES = {"lead":"Lead Investigator","forensic":"Forensics Specialist","intel":"Intelligence Analyst","field":"Field Investigator"}
 TOOLS = {"lead":["suspect_files"],"forensic":["print_compare","evidence_exam","lab_request"],
          "intel":["comms_logs","money_records","access_logs"],"field":["witness_statements","scene_photos","location_map"]}
@@ -8,14 +8,14 @@ TN = {"suspect_files":"Suspect Files","print_compare":"Print Compare","evidence_
       "comms_logs":"Comms","money_records":"Records","access_logs":"Surveillance",
       "witness_statements":"Witness Statements","scene_photos":"Scene Photos","location_map":"Location Map"}
 # P3B: which minigame actions each tool offers
-ACTIONS = {"suspect_files":["interview","warrant"],"print_compare":["lift"],"evidence_exam":["hotspot","death_window"],"lab_request":["labtest"],
+ACTIONS = {"suspect_files":["timeline","lie","warrant"],"print_compare":["lift"],"evidence_exam":["hotspot","death_window"],"lab_request":["labtest"],
            "comms_logs":["phone","crossref","leak"],"money_records":["crossref"],"access_logs":["crossref","getaway"],
-           "witness_statements":["reinterview"],"scene_photos":[],"location_map":["travel","trail"]}
+           "witness_statements":["reinterview","faces"],"scene_photos":[],"location_map":["travel","trail"]}
 ROOMS = {"interrogation", "forensics", "cctv", "archive"}  # P9-07, must match Office.SIDE_ROOMS
 # P25, P26: the longer jobs (must match src/case/casework.gd and src/ui/pattern_view.gd). kind -> role, the steps it takes
-JOBS = {"exam": ("forensic", ["uv", "photo", "compare"]), "compare": ("forensic", ["compare"]), "finance": ("intel", ["pick", "pick", "pick"]),
-        "cctv": ("intel", ["pick", "pick", "still", "who"]), "search": ("intel", ["pick", "pick"]),
-        "witness": ("field", ["approach", "ask", "ask", "ask"]), "scene": ("field", ["spot", "spot", "spot"]), "identify": ("field", ["profile"])}
+JOBS = {"exam": ("forensic", ["uv", "photo", "compare"]), "compare": ("forensic", ["ripped", "compare"]), "finance": ("intel", ["pick", "money", "pick"]),
+        "cctv": ("intel", ["pick", "camera", "still", "who"]), "search": ("intel", ["record", "message"]),
+        "witness": ("field", ["phone", "ask", "ask", "ask"]), "scene": ("field", ["tape"]), "identify": ("field", ["fits"])}
 JOB_MIX = sorted([*JOBS, "witness"])  # one of each, and two witnesses: one who saw it and one who thinks so
 LOOK_SIZE = {"print": (4, 4), "casing": (3, 3), "shoe": (3, 3), "fabric": (3, 3), "hair": (4, 4), "toolmark": (2, 6), "blood": (3, 3), "dna": (3, 8)}
 JOB_ICONS = {"record", "log", "mugshot", "map", "photo", "text", "post", "email"}
@@ -74,24 +74,20 @@ def check_jobs(c, cid, hidden, unlocked_by):
         for si, s in enumerate(j["steps"]):
             sid = f"{jid} step {si+1}"
             if s["type"] not in ("still", "ask") and not 1 <= len(s.get("prompt", "")) <= 60: errs.append(f"{cid}: {sid} prompt must be 1-60 characters")
-            if s["type"] == "approach":  # P26-02: how they take each of the 3 approaches (friendly, professional, aggressive)
+            if s["type"] == "phone":  # P33: what they say after Phone a witness, by the tone it ended on (friendly, calm, firm)
                 if len(s.get("say", [])) != 3 or any(not 1 <= len(x) <= 60 for x in s["say"]): errs.append(f"{cid}: {sid} needs 3 ways to say hello (1-60)")
-            if s["type"] in ("photo", "still", "approach"): continue
+            if s["type"] == "ripped" and not (1 <= len(s.get("done", "")) <= 34 and 1 <= len(s.get("reply", "")) <= 60): errs.append(f"{cid}: {sid} needs done (1-34) and reply (1-60)")
+            if s["type"] == "fits":  # P33: What fits the description?, about a thing
+                if len(s.get("wanted", [])) != 3 or any(not 1 <= len(t) <= 20 for t in s["wanted"]) or not 1 <= len(s.get("done", "")) <= 24 or not 1 <= len(s.get("reply", "")) <= 60: errs.append(f"{cid}: {sid} needs 3 wanted lines (1-20), done (1-24) and reply (1-60)")
+            if s["type"] == "tape":  # P33: Search the scene, and what the three tapes turn up
+                sp = s.get("spots", [])
+                if len(sp) != 3 or any(set(x) != {"place", "label", "reply"} or not 1 <= len(x["place"]) <= 28 or not 1 <= len(x["label"]) <= 28 or not 1 <= len(x["reply"]) <= 60 for x in sp): errs.append(f"{cid}: {sid} needs 3 spots with a place (1-28), label (1-28) and reply (1-60)")
+            if s["type"] in ("photo", "still", "phone", "ripped", "tape", "fits"): continue
             o = s.get("options", [])
             if len(o) != 3 or s.get("answer") not in (0, 1, 2): errs.append(f"{cid}: {sid} needs 3 options and an answer 0-2"); continue
-            lab, rep = {"ask": (42, 90), "spot": (28, 60), "profile": (24, 60)}.get(s["type"], (34, 60))
+            lab, rep = {"ask": (42, 90)}.get(s["type"], (34, 60))
             if len({x.get("label") for x in o}) != 3 or any(not 1 <= len(x.get("label", "")) <= lab or any(not 1 <= len(r) <= rep for r in x.get("replies", [x.get("reply", "")])) for x in o): errs.append(f"{cid}: {sid} options need different labels (1-{lab}) and replies (1-{rep})")
-            if any(len(x.get("replies", [0] * 3)) != 3 for x in o): errs.append(f"{cid}: {sid} replies are one per approach: friendly, professional, aggressive")
-            if s["type"] == "spot":
-                if not 1 <= len(s.get("place", "")) <= 28 or s.get("scene") not in CCTV_SCENES: errs.append(f"{cid}: {sid} needs a place (1-28) and a scene from {sorted(CCTV_SCENES)}")
-                ps = [x.get("pos", []) for x in o]
-                if any(len(p) != 2 or not all(0.08 <= v <= 0.92 for v in p) for p in ps): errs.append(f"{cid}: {sid} spots need a pos inside the picture")
-                elif any(abs(p[0] - q[0]) < 0.13 and abs(p[1] - q[1]) < 0.2 for i, p in enumerate(ps) for q in ps[:i]): errs.append(f"{cid}: {sid} has two spots on top of each other")
-            if s["type"] == "profile":
-                w = s.get("wanted", [])
-                if len(w) != 3 or any(len(x.get("facts", [])) != 3 for x in o) or any(not 1 <= len(t) <= 20 for t in w + [t for x in o for t in x.get("facts", [])]): errs.append(f"{cid}: {sid} needs 3 wanted lines and 3 facts per profile (1-20)")
-                elif [x["facts"] == w for x in o] != [i == s["answer"] for i in range(3)]: errs.append(f"{cid}: {sid} only the right profile may fit all 3 lines")
-
+            if any(len(x.get("replies", [0] * 3)) != 3 for x in o): errs.append(f"{cid}: {sid} replies are one per tone: friendly, calm, firm")
             if any(len(x.get("sub", "")) > 16 or x.get("icon", "record") not in JOB_ICONS for x in o): errs.append(f"{cid}: {sid} option sub is 16 characters at most and icon one of {sorted(JOB_ICONS)}")
             if s["type"] == "uv" and (len({tuple(x.get("at", [])) for x in o}) != 3 or any(len(x.get("at", [])) != 3 for x in o)): errs.append(f"{cid}: {sid} spots need three different at [x,y,z]")
             if s["type"] == "compare":
@@ -159,9 +155,39 @@ def check_nobody_knows(c, cid):
     ways["who"] += [(u["item"], u["by"]) for u in c.get("reliability", {}).get("untrue", []) if who in by.get(u["item"], {}).get("about", [])]
     ways["who"] += [(p["a"], p["b"]) for p in c["contradictions"] if p["kind"] == "lie" and any(who in by[x].get("about", []) for x in (p["a"], p["b"]) if x in by)]
     for n, slots in PARTY_SLOTS.items():
+        if n == 2: continue  # P33-01: one player has all the evidence. What they lack is the Lead's manual
         for slot in slots:
             mine = {i for i, e in by.items() if e["role"] in slot}
             if all(any(set(w) <= mine for w in ways[q]) for q in ways): errs.append(f"{cid}: at {n} players, the {'+'.join(slot)} player can settle who, how and why alone")
+def check_slots(c, cid):
+    """P33-19: every item says WHO, HOW or WHY, and an end of a key link says what that link answers."""
+    by = {e["id"]: e for e in c["evidence"]}
+    for e in c["evidence"]:
+        if e.get("slot") not in ("who", "how", "why"): errs.append(f"{cid}: {e['id']} needs slot: who, how or why")
+    for i in {k[x] for k in c["key_links"] for x in ("a", "b")}:
+        if by[i].get("slot") not in {k["answers"] for k in c["key_links"] if i in (k["a"], k["b"])}: errs.append(f"{cid}: {i} is part of a key link, so its slot must be what the link answers")
+def check_deals(c, cid):
+    """P33-20: whatever the dealer gives a team of 2, 3 or 4, nothing the case can be solved with is lost, everybody has a
+    set of the right size with something to ask the Lead about, and there is enough for every slot on the board."""
+    tasks = case_dealer.tasks_of(c); t = case_dealer.TIERS[c["difficulty"] - 1]
+    for r, n in (("lead", 3), ("forensic", 6), ("intel", 6), ("field", 6)):
+        if sum(x["role"] == r for x in tasks.values()) != n: errs.append(f"{cid}: {r} needs exactly {n} tasks to deal from")
+    if t["paper"] * 4 < t["slots"] * 3 + 3: errs.append(f"{cid}: drawer {t['letter']} has too little paper for its slots and the NOT TRUE patch")
+    earned = {x["gives"] for x in tasks.values() if x["gives"]}
+    other = {e["id"] for e in c["evidence"] if e.get("hidden") and e["id"] not in earned and not e.get("inconclusive")}  # the rooms and the visitor
+    for n, slots in case_dealer.SLOTS.items():
+        d = case_dealer.deal(c, n)
+        start = {e["id"] for e in d["evidence"] if not e.get("hidden")}
+        got = start | {tasks[i]["gives"] for s in d["dealt"] for i in s if tasks[i]["gives"]}
+        if got | other != {e["id"] for e in c["evidence"] if not e.get("inconclusive")}: errs.append(f"{cid}: at {n} players a clue is lost: {sorted({e['id'] for e in c['evidence'] if not e.get('inconclusive')} - got - other)}")
+        for s, slot in zip(d["dealt"], slots):
+            lo, hi = (t["lead"], t["lead"]) if "lead" in slot else t["tasks"]
+            if not lo <= len(s) <= hi or len(set(s)) != len(s) or any(tasks[i]["role"] not in slot for i in s): errs.append(f"{cid}: at {n} players the {'+'.join(slot)} player gets a bad set {s}")
+            if all(tasks[i]["solo"] for i in s): errs.append(f"{cid}: at {n} players the {'+'.join(slot)} player has nothing that needs the manual")
+        for h in d["chains"]:
+            if h["from"]["item"] not in got | other: errs.append(f"{cid}: at {n} players chain {h['id']} can never open")
+        for q in ("who", "how", "why"):
+            if sum(e["slot"] == q for e in d["evidence"] if e["id"] in got) < t["slots"] + 1: errs.append(f"{cid}: at {n} players there isn't enough to fill the {q} slots")
 src, out = sys.argv[1], sys.argv[2]
 MODELS = os.path.join(src, "..", "..", "assets", "models", "props")
 # P12: CCTV feed vocabulary (must match src/ui/cctv_feed.gd)
@@ -180,7 +206,7 @@ def archive_shelf(date):  # "14 Oct" -> 0 (Jan-Apr, bottom), 1 (May-Aug, middle)
     return MONTHS.index(parts[1]) // 4
 # P14-05: who holds which roles at each party size (must match Roles.slots_for in src/case/roles.gd)
 PIECES = ["quote", "bag", "print", "photo", "news", "slip", "map"]
-PARTY_SLOTS = {2: [("lead", "field"), ("forensic", "intel")], 3: [("lead", "field"), ("forensic",), ("intel",)], 4: [("lead",), ("forensic",), ("intel",), ("field",)]}
+PARTY_SLOTS = {2: [("lead",), ("forensic", "intel", "field")], 3: [("lead",), ("forensic", "intel"), ("field",)], 4: [("lead",), ("forensic",), ("intel",), ("field",)]}
 # P20-01: what a case of each category must hold (at least): evidence per tool, and its signature minigame.
 # The last four are designed in docs/08_Later_Categories.md; their minigames don't exist yet, so no case can use them.
 CATEGORY_MIX = {
@@ -207,6 +233,9 @@ def dealt_cases():
         yield f, base, case_variants.apply(base, 0), base["id"]
         if len(errs) > before: continue  # fix the case itself first
         if not check_vary(base): continue
+        if base.get("endings"):  # P34: more than one possible culprit
+            errs.extend(case_proof.check(base, SWEEP, check_items, check_rooms, errs))
+            continue
         seen = set()
         for seed in range(1, SWEEP + 1):
             c = case_variants.apply(base, seed)
@@ -236,10 +265,8 @@ def check_vary(c):
     if text.count(lk["code"]) != 2: errs.append(f"{cid}: locker code {lk['code']} may only appear on {lk['clue']} and in the cctv block, because it is re-rolled")
     if not re.fullmatch(r"[A-Z]+-\d\d", c["archive"]["box"]): errs.append(f"{cid}: archive box must look like PR-27")
     return len(errs) == bad
-for f, base, c, cid in dealt_cases():
-    for k in ("suspects","methods","motives"):
-        if len(c[k]) != 3: errs.append(f"{cid}: {k} must have 3")
-    ids = {e["id"] for e in c["evidence"]}
+def check_items(c, cid):
+    """What every item, dig and pin needs, whoever did it."""
     # P29-05: evidence models must exist, and a hotspot exam on a model needs a 3D point for every spot
     for x in c["evidence"] + c.get("digs", []):
         m = x.get("model")
@@ -255,119 +282,10 @@ for f, base, c, cid in dealt_cases():
         if not 1 <= len(pin.get("big", "")) <= 20: errs.append(f"{cid}: {e['id']} pin.big must be 1-20 characters")
         if not 1 <= len(pin.get("fact", "")) <= 26: errs.append(f"{cid}: {e['id']} pin.fact must be 1-26 characters")
         if pin.get("piece") in ("bag", "photo") and not os.path.exists(os.path.join(MODELS, pin.get("prop", "") + ".glb")): errs.append(f"{cid}: {e['id']} pin.prop has no model {pin.get('prop')}")
-    for x in c["suspects"]:
-        if set(x.get("mug", {})) != {"skin", "hair", "hair_color", "hat", "face", "glasses", "top"}: errs.append(f"{cid}: suspect {x['id']} needs a mug (the face on their mugshot)")
-    if len(ids) != len(c["evidence"]): errs.append(f"{cid}: duplicate evidence ids")
-    s = c["solution"]
-    if s["who"] not in {x["id"] for x in c["suspects"]}: errs.append(f"{cid}: bad who")
-    if s["how"] not in {x["id"] for x in c["methods"]}: errs.append(f"{cid}: bad how")
-    if s["why"] not in {x["id"] for x in c["motives"]}: errs.append(f"{cid}: bad why")
-    for e in c["evidence"]:
-        if e["tool"] not in TOOLS[e["role"]]: errs.append(f"{cid}: {e['id']} tool {e['tool']} not in role {e['role']}")
-        if e["tool"]=="print_compare" and e.get("matches") not in {x["id"] for x in c["suspects"]}: errs.append(f"{cid}: {e['id']} bad match")
-    for r in ROLES:
-        if not any(e["role"]==r for e in c["evidence"]): errs.append(f"{cid}: role {r} has no evidence")
-    for p in c["contradictions"]+c["key_links"]:
-        for k in ("a","b"):
-            if p[k] not in ids: errs.append(f"{cid}: link refs missing {p[k]}")
-    if len(c["key_links"])!=3: errs.append(f"{cid}: need 3 key links")
-    # P14-05: role balance. Each key link answers one of Who / How / Why (all three covered). Every player slot at
-    # 2, 3 and 4 players holds a key-link item; at 2 players every key link crosses both players (so each of them
-    # holds an item on the Who, How and Why links); no single role holds more than 40% of the key-link items.
-    if sorted(k.get("answers", "") for k in c["key_links"]) != ["how", "who", "why"]:
-        errs.append(f"{cid}: key links must answer who, how and why once each (key_links[].answers)")
-    key_items = {k[x] for k in c["key_links"] for x in ("a", "b") if k[x] in ids}
-    key_roles = [ev_role(c, i) for i in key_items]
-    for r in ROLES:
-        if key_roles and key_roles.count(r) / len(key_roles) > 0.4: errs.append(f"{cid}: role {r} holds {key_roles.count(r)} of {len(key_roles)} key-link items (max 40%)")
-    for n, slots in PARTY_SLOTS.items():
-        for slot in slots:
-            if not any(r in slot for r in key_roles): errs.append(f"{cid}: at {n} players, the {'+'.join(slot)} player holds no key-link item")
-    for k in c["key_links"]:
-        ra, rb = ev_role(c, k["a"]), ev_role(c, k["b"])
-        if any(ra in slot and rb in slot for slot in PARTY_SLOTS[2]): errs.append(f"{cid}: key link {k['a']}-{k['b']} ({k.get('answers')}) sits with one player at 2 players")
-    # P9-07: side rooms a case opens (doors stay locked otherwise during the case)
-    rooms = c.get("rooms", [])
-    if not isinstance(rooms, list) or any(r not in ROOMS for r in rooms) or len(set(rooms)) != len(rooms):
-        errs.append(f"{cid}: rooms must be a list of distinct ids from {sorted(ROOMS)}")
-    # P3B-01: hidden evidence + minigames ("digs")
-    digs = c.get("digs", []); dg = {g["id"]: g for g in digs}
-    if len(dg) != len(digs): errs.append(f"{cid}: duplicate dig ids")
-    hidden = {e["id"] for e in c["evidence"] if e.get("hidden")}
-    if len(hidden) < 3: errs.append(f"{cid}: needs 3+ hidden items (has {len(hidden)})")
-    for p in c["key_links"]:
-        for k in ("a","b"):
-            if p[k] in hidden and c["difficulty"] < 4: errs.append(f"{cid}: key link uses hidden item {p[k]} (key links must stay reachable without minigames)")
-    unlocked_by = {}
-    for g in digs:
-        gid = g["id"]
-        if g["role"] not in TOOLS or g["tool"] not in TOOLS[g["role"]]: errs.append(f"{cid}: {gid} tool {g['tool']} not in role {g['role']}")
-        if g.get("action") not in ACTIONS.get(g["tool"], []): errs.append(f"{cid}: {gid} action {g.get('action')} not allowed on {g['tool']}")
-        if not 2 <= len(g["options"]) <= 3: errs.append(f"{cid}: {gid} has {len(g['options'])} options (Rule of Three: 2-3)")
-        if g.get("requires") and g["requires"] not in dg: errs.append(f"{cid}: {gid} requires missing dig {g['requires']}")
-        for i, o in enumerate(g["options"]):
-            if not o.get("label") or not o.get("reply"): errs.append(f"{cid}: {gid} option {i} needs label + reply")
-            if len(o["label"]) > 60: errs.append(f"{cid}: {gid} option {i} label too long")
-            if g["action"] == "hotspot" and not (isinstance(o.get("pos"), list) and len(o["pos"]) == 2): errs.append(f"{cid}: {gid} option {i} needs pos [x,y]")
-            if o.get("next") and o.get("unlocks"): errs.append(f"{cid}: {gid} option {i} can't both unlock and open the next hop")
-            u = o.get("unlocks")
-            if u:
-                if u not in hidden: errs.append(f"{cid}: {gid} unlocks {u}, which is not a hidden item")
-                unlocked_by.setdefault(u, []).append(f"{gid}#{i+1}")
-            # P24-04: a test that proves nothing. The option closes the minigame, so another test has to get to the same place.
-            n = o.get("inconclusive")
-            if n:
-                if u or o.get("next"): errs.append(f"{cid}: {gid} option {i} is inconclusive, so it can't unlock anything else")
-                ne = next((e for e in c["evidence"] if e["id"] == n), None)
-                if ne is None or not ne.get("hidden") or not ne.get("inconclusive") or ne["role"] != g["role"]: errs.append(f"{cid}: {gid} option {i} inconclusive must name a hidden {g['role']} item marked inconclusive")
-                unlocked_by.setdefault(n, []).append(f"{gid}#{i+1}")
-                after = [d for d in digs if d.get("after_inconclusive") == gid]
-                want_u = {x["unlocks"] for x in g["options"] if x.get("unlocks")}
-                got_u = {x["unlocks"] for d in after for x in d["options"] if x.get("unlocks")}
-                if len(after) != 1 or not want_u or not want_u <= got_u or any(d["role"] != g["role"] for d in after):
-                    errs.append(f"{cid}: {gid} can end inconclusive, so exactly one {g['role']} minigame needs after_inconclusive {gid} and must unlock {sorted(want_u)} too")
-                if any(x.get("inconclusive") or x.get("next") for d in after for x in d["options"]): errs.append(f"{cid}: the test after {gid} can't be inconclusive as well")
-        # P20-02: signature minigames. The deciding fact sits with somebody else, across the 2-player split.
-        if g["action"] in SIGNATURES:
-            if len(g["options"]) != 3 or sum(bool(o.get("unlocks")) for o in g["options"]) != 1: errs.append(f"{cid}: {gid} needs 3 options, exactly one of them right")
-            if not g.get("needs"): errs.append(f"{cid}: {gid} needs a 'needs' list: which of a teammate's items hold the deciding facts")
-            for nd in g.get("needs", []):
-                ne = next((e for e in c["evidence"] if e["id"] == nd.get("eid")), None)
-                if ne is None or ne.get("hidden") or not nd.get("text") or nd["text"] not in ne["body"]: errs.append(f"{cid}: {gid} needs {nd.get('eid')}, which must be a visible item whose body says '{nd.get('text')}'")
-                elif any(ne["role"] in slot and g["role"] in slot for slot in PARTY_SLOTS[2]): errs.append(f"{cid}: {gid} needs {nd['eid']}, which the same player holds in a team of 2")
-        if g["action"] == "trail":
-            st = g.get("stops", [])
-            if len(st) != 3 or any(not x.get("label") or len(x["label"]) > 16 or len(x.get("pos", [])) != 2 for x in st) or sorted(g.get("order", [])) != [0, 1, 2]:
-                errs.append(f"{cid}: {gid} needs 3 stops (label up to 16 characters, pos) and the order they really happened in")
-            spots = [x.get("pos", [0, 0]) for x in st + g["options"]]
-            if any(abs(p[0] - q[0]) < 0.2 and abs(p[1] - q[1]) < 0.14 for i, p in enumerate(spots) for q in spots[:i]): errs.append(f"{cid}: {gid} has two places on top of each other on the map")
-        want = {"trail": ("pos",), "getaway": ("card", "cam"), "leak": ("copy",), "death_window": ("from", "to")}.get(g["action"], ())
-        for i, o in enumerate(g["options"]):
-            if any(k not in o for k in want): errs.append(f"{cid}: {gid} option {i} needs {' and '.join(want)}")
-            if want and len(o["label"]) > 18: errs.append(f"{cid}: {gid} option {i} label must be 18 characters or less to fit its button")
-            if any(len(o.get(k, "")) > 34 for k in ("card", "cam")): errs.append(f"{cid}: {gid} option {i} card and cam must be 34 characters or less")
-        if g["action"] == "leak" and len({o.get("copy") for o in g["options"]}) != 3: errs.append(f"{cid}: {gid} needs three different copies")
-        if g["action"] == "death_window" and (len(g.get("clues", [])) != 3 or [x.get("icon") for x in g["clues"]] != ["temp", "watch", "meal"] or any(len(x["big"]) > 24 or len(x["fact"]) > 36 for x in g["clues"])):
-            errs.append(f"{cid}: {gid} needs clues temp, watch and meal, each with a big (24) and a fact (36)")
-    # P20-01: the category stamp decides the minimum evidence mix and the signature minigame
-    cat = c.get("category")
-    if cat not in CATEGORY_MIX: errs.append(f"{cid}: category must be one of {sorted(CATEGORY_MIX)}")
-    else:
-        mix, sig = CATEGORY_MIX[cat]
-        for t, n in mix.items():
-            have = sum(1 for e in c["evidence"] if e["tool"] == t)
-            if have < n: errs.append(f"{cid}: a {cat} case needs {n}+ {TN[t]} items (has {have})")
-        if sig is None: errs.append(f"{cid}: {cat} cases have no signature minigame yet (docs/08_Later_Categories.md)")
-        elif sum(1 for g in digs if g["action"] == sig) != 1: errs.append(f"{cid}: a {cat} case needs exactly one {sig} minigame")
-        if any(g["action"] in SIGNATURES - {sig} for g in digs): errs.append(f"{cid}: has another category's signature minigame")
-    # P20-06: special conditions
-    cond = c.get("condition", "")
-    if cond and cond not in CONDITIONS: errs.append(f"{cid}: condition must be one of {sorted(CONDITIONS)}")
-    if cond == "short_paper" and max(key_roles.count(r) for r in ROLES) > 2: errs.append(f"{cid}: one role holds more than 2 key-link items, but there are only 2 sheets each")
-    # P20-05: nothing left over from the template
-    if "TODO" in json.dumps(c): errs.append(f"{cid}: still has {json.dumps(c).count('TODO')} TODOs")
-    # P10-06: the Interrogation Room script. One interview per case: Field (P26-03) picks 1 of 3 suspects, then 3 rounds
-    # of stance + 1 of 3 questions. Each suspect has one sore question per round (the observer's tell points at it)
+def check_rooms(c, cid, rooms, hidden, unlocked_by):
+    """The four side rooms and the visitor at the front desk."""
+    # P10-06: the Interrogation Room script. One interview per case: Field (P26-03) picks 1 of 3 suspects, then 2 or 3
+    # rounds of 1 of 3 questions + a stance (P33-14: Question a suspect). Each suspect has one sore question per round
     # and cracks into a hidden Field statement.
     iv = c.get("interrogation")
     if iv is not None:
@@ -475,7 +393,129 @@ for f, base, c, cid in dealt_cases():
     elif ve["id"] in unlocked_by: errs.append(f"{cid}: visitor item {ve['id']} is also unlocked by {unlocked_by[ve['id']]}")
     else: unlocked_by.setdefault(ve["id"], []).append("visitor at the front desk")
     if not isinstance(vi.get("at"), (int, float)) or not 0.25 <= vi["at"] <= 0.6: errs.append(f"{cid}: visitor 'at' must be a share of the case between 0.25 and 0.6")
+for f, base, c, cid in dealt_cases():
+    for k in ("suspects","methods","motives"):
+        if len(c[k]) != 3: errs.append(f"{cid}: {k} must have 3")
+    ids = {e["id"] for e in c["evidence"]}
+    check_items(c, cid)
+    for x in c["suspects"]:
+        if set(x.get("mug", {})) != {"skin", "hair", "hair_color", "hat", "face", "glasses", "top"}: errs.append(f"{cid}: suspect {x['id']} needs a mug (the face on their mugshot)")
+    if len(ids) != len(c["evidence"]): errs.append(f"{cid}: duplicate evidence ids")
+    s = c["solution"]
+    if s["who"] not in {x["id"] for x in c["suspects"]}: errs.append(f"{cid}: bad who")
+    if s["how"] not in {x["id"] for x in c["methods"]}: errs.append(f"{cid}: bad how")
+    if s["why"] not in {x["id"] for x in c["motives"]}: errs.append(f"{cid}: bad why")
+    for e in c["evidence"]:
+        if e["tool"] not in TOOLS[e["role"]]: errs.append(f"{cid}: {e['id']} tool {e['tool']} not in role {e['role']}")
+        if e["tool"]=="print_compare" and e.get("matches") not in {x["id"] for x in c["suspects"]}: errs.append(f"{cid}: {e['id']} bad match")
+    for r in ROLES:
+        if not any(e["role"]==r for e in c["evidence"]): errs.append(f"{cid}: role {r} has no evidence")
+    for p in c["contradictions"]+c["key_links"]:
+        for k in ("a","b"):
+            if p[k] not in ids: errs.append(f"{cid}: link refs missing {p[k]}")
+    if len(c["key_links"])!=3: errs.append(f"{cid}: need 3 key links")
+    # P14-05: role balance. Each key link answers one of Who / How / Why (all three covered). Every player slot at
+    # 2, 3 and 4 players holds a key-link item; at 3 and 4 players every key link crosses two players (P33-01: at 2
+    # the Lead has the manual and the other player has everything else); no single role holds more than 40% of the key-link items.
+    if sorted(k.get("answers", "") for k in c["key_links"]) != ["how", "who", "why"]:
+        errs.append(f"{cid}: key links must answer who, how and why once each (key_links[].answers)")
+    key_items = {k[x] for k in c["key_links"] for x in ("a", "b") if k[x] in ids}
+    key_roles = [ev_role(c, i) for i in key_items]
+    for r in ROLES:
+        if key_roles and key_roles.count(r) / len(key_roles) > 0.4: errs.append(f"{cid}: role {r} holds {key_roles.count(r)} of {len(key_roles)} key-link items (max 40%)")
+    for n, slots in PARTY_SLOTS.items():
+        for slot in slots:
+            if not any(r in slot for r in key_roles): errs.append(f"{cid}: at {n} players, the {'+'.join(slot)} player holds no key-link item")
+    for k in c["key_links"]:
+        ra, rb = ev_role(c, k["a"]), ev_role(c, k["b"])
+        if ra == rb or {ra, rb} == {"forensic", "intel"}: errs.append(f"{cid}: key link {k['a']}-{k['b']} ({k.get('answers')}) sits with one player at 3 players")
+    # P9-07: side rooms a case opens (doors stay locked otherwise during the case)
+    rooms = c.get("rooms", [])
+    if not isinstance(rooms, list) or any(r not in ROOMS for r in rooms) or len(set(rooms)) != len(rooms):
+        errs.append(f"{cid}: rooms must be a list of distinct ids from {sorted(ROOMS)}")
+    # P3B-01: hidden evidence + minigames ("digs")
+    digs = c.get("digs", []); dg = {g["id"]: g for g in digs}
+    if len(dg) != len(digs): errs.append(f"{cid}: duplicate dig ids")
+    hidden = {e["id"] for e in c["evidence"] if e.get("hidden")}
+    if len(hidden) < 3: errs.append(f"{cid}: needs 3+ hidden items (has {len(hidden)})")
+    for p in c["key_links"]:
+        for k in ("a","b"):
+            if p[k] in hidden and c["difficulty"] < 4: errs.append(f"{cid}: key link uses hidden item {p[k]} (key links must stay reachable without minigames)")
+    unlocked_by = {}
+    for g in digs:
+        gid = g["id"]
+        if g["role"] not in TOOLS or g["tool"] not in TOOLS[g["role"]]: errs.append(f"{cid}: {gid} tool {g['tool']} not in role {g['role']}")
+        if g.get("action") not in ACTIONS.get(g["tool"], []): errs.append(f"{cid}: {gid} action {g.get('action')} not allowed on {g['tool']}")
+        if not 2 <= len(g["options"]) <= 3 and g["action"] != "faces": errs.append(f"{cid}: {gid} has {len(g['options'])} options (Rule of Three: 2-3)")
+        if g.get("requires") and g["requires"] not in dg: errs.append(f"{cid}: {gid} requires missing dig {g['requires']}")
+        for i, o in enumerate(g["options"]):
+            if not o.get("label") or not o.get("reply"): errs.append(f"{cid}: {gid} option {i} needs label + reply")
+            if len(o["label"]) > 60: errs.append(f"{cid}: {gid} option {i} label too long")
+            if g["action"] == "hotspot" and not (isinstance(o.get("pos"), list) and len(o["pos"]) == 2): errs.append(f"{cid}: {gid} option {i} needs pos [x,y]")
+            if o.get("next") and o.get("unlocks"): errs.append(f"{cid}: {gid} option {i} can't both unlock and open the next hop")
+            u = o.get("unlocks")
+            if u:
+                if u not in hidden: errs.append(f"{cid}: {gid} unlocks {u}, which is not a hidden item")
+                unlocked_by.setdefault(u, []).append(f"{gid}#{i+1}")
+            # P24-04: a test that proves nothing. The option closes the minigame, so another test has to get to the same place.
+            n = o.get("inconclusive")
+            if n:
+                if u or o.get("next"): errs.append(f"{cid}: {gid} option {i} is inconclusive, so it can't unlock anything else")
+                ne = next((e for e in c["evidence"] if e["id"] == n), None)
+                if ne is None or not ne.get("hidden") or not ne.get("inconclusive") or ne["role"] != g["role"]: errs.append(f"{cid}: {gid} option {i} inconclusive must name a hidden {g['role']} item marked inconclusive")
+                unlocked_by.setdefault(n, []).append(f"{gid}#{i+1}")
+                after = [d for d in digs if d.get("after_inconclusive") == gid]
+                want_u = {x["unlocks"] for x in g["options"] if x.get("unlocks")}
+                got_u = {x["unlocks"] for d in after for x in d["options"] if x.get("unlocks")}
+                if len(after) != 1 or not want_u or not want_u <= got_u or any(d["role"] != g["role"] for d in after):
+                    errs.append(f"{cid}: {gid} can end inconclusive, so exactly one {g['role']} minigame needs after_inconclusive {gid} and must unlock {sorted(want_u)} too")
+                if any(x.get("inconclusive") or x.get("next") for d in after for x in d["options"]): errs.append(f"{cid}: the test after {gid} can't be inconclusive as well")
+        # P33-05: sixteen faces, one right one. Finding it opens whatever waits for that person.
+        if g["action"] == "faces" and (len(g["options"]) != 1 or not g["options"][0].get("next") or not any(j.get("after") == gid for j in c.get("jobs", []))):
+            errs.append(f"{cid}: {gid} needs exactly one option, with next, and a job that comes after it")
+        # P20-02: signature minigames. The deciding fact sits with somebody else, also in a team of 3.
+        if g["action"] in SIGNATURES:
+            if len(g["options"]) != 3 or sum(bool(o.get("unlocks")) for o in g["options"]) != 1: errs.append(f"{cid}: {gid} needs 3 options, exactly one of them right")
+            if not g.get("needs"): errs.append(f"{cid}: {gid} needs a 'needs' list: which of a teammate's items hold the deciding facts")
+            for nd in g.get("needs", []):
+                ne = next((e for e in c["evidence"] if e["id"] == nd.get("eid")), None)
+                if ne is None or ne.get("hidden") or not nd.get("text") or nd["text"] not in ne["body"]: errs.append(f"{cid}: {gid} needs {nd.get('eid')}, which must be a visible item whose body says '{nd.get('text')}'")
+                elif any(ne["role"] in slot and g["role"] in slot for slot in PARTY_SLOTS[3]): errs.append(f"{cid}: {gid} needs {nd['eid']}, which the same player holds in a team of 3")
+        if g["action"] == "trail":
+            st = g.get("stops", [])
+            if len(st) != 3 or any(not x.get("label") or len(x["label"]) > 16 or len(x.get("pos", [])) != 2 for x in st) or sorted(g.get("order", [])) != [0, 1, 2]:
+                errs.append(f"{cid}: {gid} needs 3 stops (label up to 16 characters, pos) and the order they really happened in")
+            spots = [x.get("pos", [0, 0]) for x in st + g["options"]]
+            if any(abs(p[0] - q[0]) < 0.2 and abs(p[1] - q[1]) < 0.14 for i, p in enumerate(spots) for q in spots[:i]): errs.append(f"{cid}: {gid} has two places on top of each other on the map")
+        want = {"trail": ("pos",), "getaway": ("card", "cam"), "leak": ("copy",), "death_window": ("from", "to")}.get(g["action"], ())
+        for i, o in enumerate(g["options"]):
+            if any(k not in o for k in want): errs.append(f"{cid}: {gid} option {i} needs {' and '.join(want)}")
+            if want and len(o["label"]) > 18: errs.append(f"{cid}: {gid} option {i} label must be 18 characters or less to fit its button")
+            if any(len(o.get(k, "")) > 34 for k in ("card", "cam")): errs.append(f"{cid}: {gid} option {i} card and cam must be 34 characters or less")
+        if g["action"] == "leak" and len({o.get("copy") for o in g["options"]}) != 3: errs.append(f"{cid}: {gid} needs three different copies")
+        if g["action"] == "death_window" and (len(g.get("clues", [])) != 3 or [x.get("icon") for x in g["clues"]] != ["temp", "watch", "meal"] or any(len(x["big"]) > 24 or len(x["fact"]) > 36 for x in g["clues"])):
+            errs.append(f"{cid}: {gid} needs clues temp, watch and meal, each with a big (24) and a fact (36)")
+    # P20-01: the category stamp decides the minimum evidence mix and the signature minigame
+    cat = c.get("category")
+    if cat not in CATEGORY_MIX: errs.append(f"{cid}: category must be one of {sorted(CATEGORY_MIX)}")
+    else:
+        mix, sig = CATEGORY_MIX[cat]
+        for t, n in mix.items():
+            have = sum(1 for e in c["evidence"] if e["tool"] == t)
+            if have < n: errs.append(f"{cid}: a {cat} case needs {n}+ {TN[t]} items (has {have})")
+        if sig is None: errs.append(f"{cid}: {cat} cases have no signature minigame yet (docs/08_Later_Categories.md)")
+        elif sum(1 for g in digs if g["action"] == sig) != 1: errs.append(f"{cid}: a {cat} case needs exactly one {sig} minigame")
+        if any(g["action"] in SIGNATURES - {sig} for g in digs): errs.append(f"{cid}: has another category's signature minigame")
+    # P20-06: special conditions
+    cond = c.get("condition", "")
+    if cond and cond not in CONDITIONS: errs.append(f"{cid}: condition must be one of {sorted(CONDITIONS)}")
+    if cond == "short_paper" and max(key_roles.count(r) for r in ROLES) > 2: errs.append(f"{cid}: one role holds more than 2 key-link items, but there are only 2 sheets each")
+    # P20-05: nothing left over from the template
+    if "TODO" in json.dumps(c): errs.append(f"{cid}: still has {json.dumps(c).count('TODO')} TODOs")
+    check_rooms(c, cid, rooms, hidden, unlocked_by)
     check_jobs(c, cid, hidden, unlocked_by)
+    check_slots(c, cid)
+    if len(errs) == 0: check_deals(c, cid)
     jb = {j["id"]: j for j in c.get("jobs", [])}
     for h in hidden:
         if h not in unlocked_by: errs.append(f"{cid}: hidden item {h} can never be unlocked")
@@ -490,7 +530,7 @@ for f, base, c, cid in dealt_cases():
         if h.get("kind") not in CHAIN_KINDS: errs.append(f"{cid}: chain {hid} kind must be one of {sorted(CHAIN_KINDS)}")
         if he is None or he["role"] != hf.get("role"): errs.append(f"{cid}: chain {hid} must start from an item its department holds"); continue
         if hg is None or hg["role"] != ht.get("role"): errs.append(f"{cid}: chain {hid} must open a minigame of the department it names"); continue
-        if any(hf["role"] in slot and ht["role"] in slot for slot in PARTY_SLOTS[2]): errs.append(f"{cid}: chain {hid} stays with one player in a team of 2")
+        if any(hf["role"] in slot and ht["role"] in slot for slot in PARTY_SLOTS[3]): errs.append(f"{cid}: chain {hid} stays with one player in a team of 3")
         if h.get("result") not in [o.get("unlocks") for o in hg["options"]]: errs.append(f"{cid}: chain {hid} result {h.get('result')} is not what {hg['id']} unlocks")
         if h.get("result") in key_items: errs.append(f"{cid}: chain {hid} result is a key-link item")
         # the waiting player reads "ask" before anything is pinned, so it can only say what kind of task it is
@@ -639,20 +679,23 @@ for f, base, c, cid in dealt_cases():
             where = "exam table in the Forensics Lab" if j["kind"] == "exam" else TN[j["tool"]]
             L.append(f"- **[{j['id']}] {j['title']}** ({j['kind']}, {where}) → {j['unlocks']} ({ev[j['unlocks']]['title']})  ")
             for sp in j["steps"]:
-                if sp["type"] == "approach": L.append("  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  ")
+                if sp["type"] == "phone": L.append("  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  ")
+                elif sp["type"] == "fits": L.append(f"  - {sp['prompt']} What fits the description? (mini game) finds **{sp['done']}**: {', '.join(sp['wanted'])}  ")
+                elif sp["type"] == "tape": L.append("  - Search the scene (mini game) finds " + "; ".join(f"{x['place']}: {x['label']} (\"{x['reply']}\")" for x in sp["spots"]) + "  ")
                 elif sp["type"] == "photo": L.append("  - Photograph it dead centre (a sloppy shot is INCONCLUSIVE; take another)  ")
+                elif sp["type"] == "ripped": L.append(f"  - {sp['prompt']} Put it back together (mini game)  ")
                 elif sp["type"] == "still": L.append(f"  - Tape {sp['window'][0]}-{sp['window'][1]}, {sp['feed']['place']}: capture between {sp['moment'][0]} and {sp['moment'][1]}  ")
                 else: L.append(f"  - {sp.get('place', sp.get('prompt', 'Ask:'))} " + " / ".join((f"**{o['label']}** ✔" if i == sp["answer"] else o["label"]) + f" (\"{o.get('reply') or o['replies'][1]}\")" for i, o in enumerate(sp["options"])) + "  ")
             L.append("")
     iv = c.get("interrogation")
     if iv:
-        L += ["## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)", "",
-              "Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on another question only bad cop adds 1. "
-              "Stress 7+ = lawyer, interview over. Stress 4-6 after round 3 = crack.", ""]
+        L += ["## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees their nerves)", "",
+              "Ask the sore question the way the chart in the manual says: once in 2 rounds (easy) or twice in 3 (tricky, brutal) and they crack. "
+              "In brutal drawers they want a lawyer after 2 mistakes.", ""]
         for sid, sc in iv["suspects"].items():
             L.append(f"**{sus[sid]['name']}** · cracks → {sc['crack']} ({ev[sc['crack']]['title']}): \"{sc['crack_line']}\"  ")
             for i, r in enumerate(sc["rounds"]):
-                L.append(f"- Round {i+1}: sore = \"{iv['questions'][i][r['sore']]}\" · tell: _{r['tell']}_  ")
+                L.append(f"- Round {i+1}: sore = \"{iv['questions'][i][r['sore']]}\" · why: _{r['tell']}_  ")
                 L.append(f"  lie: \"{r['lie']}\" · calm: \"{r['calm']}\"  ")
             L.append("")
     lab = c.get("forensics_lab")
@@ -701,6 +744,7 @@ for f, base, c, cid in dealt_cases():
               f"- {lab_of('suspects', fr['who'])} · {lab_of('methods', fr['how'])} · {lab_of('motives', fr['why'])}. Built from " + ", ".join(f"{i} ({ev[i]['title']})" for i in fr["items"]),
               "- Taken apart by " + ", ".join(f"{i} ({ev[i]['title']}, {ROLES[ev[i]['role']]})" for i in fr["cleared_by"]) + f". {fr['note']}"]
     L += ["", "**Key links (score bonus)**", ""] + [f"- **{p.get('answers', '?').upper()}:** {p['a']} ({ev[p['a']]['title']}, {ROLES[ev[p['a']]['role']]}) —{p['type']}→ {p['b']} ({ev[p['b']]['title']}, {ROLES[ev[p['b']]['role']]})" for p in c["key_links"]]
+    if base.get("endings"): L += case_proof.sheet(base)
     L += ["", "**Designed handoffs (information that only makes sense when two roles talk)**", ""] + [f"- {ROLES[h['from']]} → {ROLES[h['to']]}: {h['clue']}" for h in c["handoffs"]]
     v = base.get("vary", {})
     L += ["", "**Evidence chains** (pinning the first item opens the task; the other department sees only the kind of task until then)", ""]

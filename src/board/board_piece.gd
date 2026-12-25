@@ -27,11 +27,11 @@ var prop: Texture2D = null
 var mug: Dictionary = {}
 var no: String = ""  # P24-01: "#14", on a tag in the colour of the department it came from
 var from: Array = []
+var slot: String = ""  # P33-19: "who", "how" or "why"
 var time: String = ""  # stills: burned into the picture
 var title: String = ""
 var ring: bool = false  # P26-05: somebody put a red ring round the thing that matters
 var ticks: Array = []  # P26-06: the three things that fit
-var ends: Array = []  # P26-08: the two things that clash
 
 
 ## The object, words and picture for a pinned sheet's data. Sheets without `pin` data (theories, selfies, interview
@@ -68,12 +68,12 @@ static func build(d: Dictionary) -> BoardPiece:
 	b.mug = d.get("mug", {})
 	b.no = EvidenceType.number(d)
 	b.from = (d.get("label", {}) as Dictionary).get("from", [])
+	b.slot = str(d.get("slot", ""))
 	b.time = str(d.get("stamp", ""))
 	b.title = str(d.get("title", ""))
 	var pin: Dictionary = d.get("pin", {})
 	b.ring = pin.get("ring", false)
 	b.ticks = pin.get("ticks", [])
-	b.ends = pin.get("ends", [])
 	if b.piece in ["mug", "chance"] and b.mug.is_empty():
 		b.mug = random_face(b.big)
 	var frame: Dictionary = (d.get("pin", {}) as Dictionary).get("frame", {})
@@ -84,6 +84,7 @@ static func build(d: Dictionary) -> BoardPiece:
 		tag.piece = "tag"
 		tag.no = b.no
 		tag.from = b.from
+		tag.slot = b.slot
 		b.add_child(tag)
 	return b
 
@@ -187,8 +188,6 @@ func _draw() -> void:
 			_strip()
 		"ident":
 			_ident()
-		"clash":
-			_clash()
 		"chance":
 			_opportunity()
 		"tag":
@@ -197,6 +196,8 @@ func _draw() -> void:
 			_quote()
 	if no != "":
 		_number()
+	if slot != "":
+		_slot_label()
 
 
 ## P24-01: the evidence number, on a tag hanging over the top left corner.
@@ -211,6 +212,15 @@ func _number() -> void:
 		draw_rect(Rect2(half.position, Vector2(14, half.size.y)), EvidenceType.color(from[1]))
 	_outline(_rect(r, 12), 4.0)
 	_words(no, Fonts.bold(), r.grow(-3), 50, INK, 1)
+
+
+## P33-19: the question it helps with, on a dark label over the top right corner.
+func _slot_label() -> void:
+	var r := Rect2(262, 2, 138, 66)
+	draw_colored_polygon(_rect(Rect2(r.position + Vector2(4, 6), r.size), 12), Color(0.12, 0.07, 0.03, 0.30))
+	draw_colored_polygon(_rect(r, 12), Look.NIGHT)
+	_outline(_rect(r, 12), 4.0)
+	_words(slot.to_upper(), Fonts.bold(), r.grow(-3), 56, CARD, 1)
 
 
 ## A cut-out shape: soft shadow, a lit face, dark outline.
@@ -585,36 +595,6 @@ func _ident() -> void:
 	_words(fact, Fonts.hand(), Rect2(26, 396, 360, 54), 40, PaperKit.STAMP_RED, 1)
 
 
-## P26-08: one of the two things that clash: its number in its department's colour, and its big words.
-func clash_end(r: Rect2, end: Dictionary, most: int) -> void:
-	_tint(_rect(r, 12), CARD.lightened(0.3), 0.04)
-	_outline(_rect(r, 12), 4.0)
-	var words := r.grow_individual(-12, -6, -12, -6)
-	if str(end["no"]) != "":
-		var tag := Rect2(r.position + Vector2(10, r.size.y / 2 - 27), Vector2(82, 54))
-		var from_role: Array = end["from"]
-		_tint(_rect(tag, 10), EvidenceType.color(from_role[0]) if not from_role.is_empty() else CARD, 0.05)
-		_outline(_rect(tag, 10), 3.5)
-		_words(str(end["no"]), Fonts.bold(), tag.grow(-3), 42, INK, 1)
-		words = words.grow_individual(-88, 0, 0, 0)
-	_words(str(end["big"]), Fonts.bold(), words, most, INK, 2)
-
-
-func clash_cross(c: Vector2, r: float) -> void:
-	for pen: Array in [[INK, r * 0.95], [Look.RED, r * 0.6]]:
-		for s: float in [-1.0, 1.0]:
-			draw_line(c + Vector2(-r, -r * s), c + Vector2(r, r * s), pen[0], pen[1], true)
-
-
-## Two things that can't both be true.
-func _clash() -> void:
-	_shape(_rect(BOX), Color(0.95, 0.80, 0.76))
-	_words("CAN'T BOTH BE TRUE", Fonts.bold(), Rect2(28, 22, 356, 56), 46, INK, 1)
-	for i: int in mini(2, ends.size()):
-		clash_end(Rect2(30, 84 + i * 208, 352, 152), ends[i], 60)
-	clash_cross(Vector2(206, 264), 34)
-
-
 ## Somebody who could have done it.
 func _opportunity() -> void:
 	_shape(_rect(BOX), Look.GOLD)
@@ -738,3 +718,15 @@ func _face(c: Vector2) -> void:
 		"visor":
 			draw_line(c + Vector2(-78, -46), c + Vector2(78, -46), Palette.COLORS["mint"], 26.0)
 			part.call(_oval(c + Vector2(0, -36), 100, 14), Palette.COLORS["plant"])
+
+
+## The booking photo everybody was given, off the board or the floor.
+static func mug_of(tree: SceneTree, who: String) -> Dictionary:
+	var board := tree.get_first_node_in_group("board") as InvestigationBoard
+	var seen: Array = board.items.values().map(func(it: Dictionary) -> Dictionary: return it["d"]) if board else []
+	for s: Node in tree.get_nodes_in_group("sheets"):
+		seen.append((s as Sheet).data)
+	for d: Dictionary in seen:
+		if str(d.get("kind", "")) == "mugshot" and str(d.get("title", "")).ends_with(who):
+			return d.get("mug", {})
+	return random_face(who)

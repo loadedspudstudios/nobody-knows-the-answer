@@ -61,6 +61,7 @@
   "evidence": [
     {
       "id": "E01",
+      "slot": "who",
       "role": "lead",
       "tool": "suspect_files",
       "kind": "statement",
@@ -71,6 +72,7 @@
     },
     {
       "id": "E02",
+      "slot": "who",
       "role": "lead",
       "tool": "suspect_files",
       "kind": "statement",
@@ -81,6 +83,7 @@
     },
     {
       "id": "E03",
+      "slot": "who",
       "role": "lead",
       "tool": "suspect_files",
       "kind": "statement",
@@ -91,6 +94,7 @@
     },
     {
       "id": "E04",
+      "slot": "who",
       "role": "intel",
       "tool": "access_logs",
       "kind": "log",
@@ -102,6 +106,7 @@
     },
     {
       "id": "E05",
+      "slot": "who",
       "role": "intel",
       "tool": "access_logs",
       "kind": "log",
@@ -112,6 +117,7 @@
     },
     {
       "id": "E06",
+      "slot": "why",
       "role": "intel",
       "tool": "comms_logs",
       "kind": "email",
@@ -121,6 +127,7 @@
     },
     {
       "id": "E07",
+      "slot": "who",
       "role": "intel",
       "tool": "comms_logs",
       "kind": "log",
@@ -131,6 +138,7 @@
     },
     {
       "id": "E08",
+      "slot": "why",
       "role": "intel",
       "tool": "money_records",
       "kind": "record",
@@ -141,6 +149,7 @@
     },
     {
       "id": "E09",
+      "slot": "who",
       "role": "forensic",
       "tool": "print_compare",
       "kind": "print",
@@ -153,6 +162,7 @@
     },
     {
       "id": "E10",
+      "slot": "how",
       "role": "forensic",
       "tool": "evidence_exam",
       "kind": "photo",
@@ -163,6 +173,7 @@
     },
     {
       "id": "E11",
+      "slot": "how",
       "role": "forensic",
       "tool": "lab_request",
       "kind": "lab",
@@ -174,6 +185,7 @@
     },
     {
       "id": "E12",
+      "slot": "how",
       "role": "field",
       "tool": "witness_statements",
       "kind": "statement",
@@ -185,6 +197,7 @@
     },
     {
       "id": "E13",
+      "slot": "why",
       "role": "field",
       "tool": "scene_photos",
       "kind": "photo",
@@ -196,6 +209,7 @@
     },
     {
       "id": "E14",
+      "slot": "how",
       "role": "field",
       "tool": "location_map",
       "kind": "map",
@@ -206,6 +220,7 @@
     },
     {
       "id": "E15",
+      "slot": "why",
       "role": "field",
       "tool": "witness_statements",
       "kind": "statement",
@@ -216,6 +231,7 @@
     },
     {
       "id": "E16",
+      "slot": "why",
       "role": "intel",
       "tool": "money_records",
       "kind": "record",
@@ -226,6 +242,7 @@
     },
     {
       "id": "E17",
+      "slot": "who",
       "role": "forensic",
       "tool": "print_compare",
       "kind": "print",
@@ -238,6 +255,7 @@
     },
     {
       "id": "E18",
+      "slot": "how",
       "role": "forensic",
       "tool": "evidence_exam",
       "kind": "photo",
@@ -248,6 +266,7 @@
     },
     {
       "id": "E19",
+      "slot": "how",
       "role": "forensic",
       "tool": "lab_request",
       "kind": "record",
@@ -259,6 +278,7 @@
     },
     {
       "id": "E20",
+      "slot": "who",
       "role": "intel",
       "tool": "access_logs",
       "kind": "match",
@@ -270,6 +290,7 @@
     },
     {
       "id": "E21",
+      "slot": "why",
       "role": "intel",
       "tool": "money_records",
       "kind": "record",
@@ -280,6 +301,7 @@
     },
     {
       "id": "E22",
+      "slot": "how",
       "role": "field",
       "tool": "witness_statements",
       "kind": "statement",
@@ -290,6 +312,7 @@
     },
     {
       "id": "E23",
+      "slot": "how",
       "role": "field",
       "tool": "scene_photos",
       "kind": "photo",
@@ -301,6 +324,7 @@
     },
     {
       "id": "E24",
+      "slot": "who",
       "role": "field",
       "tool": "witness_statements",
       "kind": "statement",
@@ -311,6 +335,7 @@
     },
     {
       "id": "E25",
+      "slot": "who",
       "role": "field",
       "tool": "witness_statements",
       "kind": "statement",
@@ -321,6 +346,7 @@
     },
     {
       "id": "E26",
+      "slot": "how",
       "role": "forensic",
       "tool": "lab_request",
       "kind": "record",
@@ -332,6 +358,7 @@
     },
     {
       "id": "E27",
+      "slot": "who",
       "role": "intel",
       "tool": "access_logs",
       "kind": "record",
@@ -343,6 +370,7 @@
     },
     {
       "id": "E28",
+      "slot": "how",
       "role": "intel",
       "tool": "money_records",
       "kind": "record",
@@ -353,6 +381,7 @@
     },
     {
       "id": "E29",
+      "slot": "why",
       "role": "lead",
       "tool": "suspect_files",
       "kind": "record",
@@ -363,6 +392,7 @@
     },
     {
       "id": "E30",
+      "slot": "who",
       "role": "field",
       "tool": "witness_statements",
       "kind": "statement",
@@ -373,6 +403,7 @@
     },
     {
       "id": "E31",
+      "slot": "who",
       "role": "field",
       "tool": "witness_statements",
       "kind": "statement",
@@ -383,6 +414,7 @@
     },
     {
       "id": "E32",
+      "slot": "who",
       "role": "field",
       "tool": "witness_statements",
       "kind": "statement",
@@ -393,6 +425,7 @@
     },
     {
       "id": "E33",
+      "slot": "how",
       "role": "forensic",
       "tool": "evidence_exam",
       "kind": "photo",
@@ -404,6 +437,7 @@
     },
     {
       "id": "E34",
+      "slot": "who",
       "role": "intel",
       "tool": "access_logs",
       "kind": "match",
@@ -415,6 +449,7 @@
     },
     {
       "id": "E35",
+      "slot": "how",
       "role": "field",
       "tool": "witness_statements",
       "kind": "statement",
@@ -425,6 +460,7 @@
     },
     {
       "id": "E36",
+      "slot": "who",
       "role": "lead",
       "tool": "suspect_files",
       "kind": "statement",
@@ -435,6 +471,7 @@
     },
     {
       "id": "E37",
+      "slot": "who",
       "role": "forensic",
       "tool": "lab_request",
       "kind": "record",
@@ -446,6 +483,7 @@
     },
     {
       "id": "E38",
+      "slot": "who",
       "role": "forensic",
       "tool": "print_compare",
       "kind": "print",
@@ -459,6 +497,7 @@
     },
     {
       "id": "E39",
+      "slot": "how",
       "role": "forensic",
       "tool": "lab_request",
       "kind": "record",
@@ -470,6 +509,7 @@
     },
     {
       "id": "E40",
+      "slot": "who",
       "role": "intel",
       "tool": "access_logs",
       "kind": "photo",
@@ -481,6 +521,7 @@
     },
     {
       "id": "E41",
+      "slot": "why",
       "role": "intel",
       "tool": "comms_logs",
       "kind": "log",
@@ -492,6 +533,7 @@
     },
     {
       "id": "E42",
+      "slot": "how",
       "role": "field",
       "tool": "scene_photos",
       "kind": "record",
@@ -536,45 +578,12 @@
   ],
   "visitor": {"role": "field", "unlocks": "E32", "at": 0.5},
   "digs": [
-    {
-      "id": "D1",
-      "role": "lead",
-      "tool": "suspect_files",
-      "action": "interview",
-      "title": "Quick word: Marigold Pudd",
-      "prompt": "She has put a plate in your hand. You don't know when.",
+    { "id": "D1", "role": "lead", "tool": "suspect_files", "action": "timeline", "title": "Build the timeline", "prompt": "Put the night in order. The gap says what to ask.",
       "options": [
-        {"label": "What do you think of Bruno?", "reply": "A lovely loud boy, petal. He'd never plan anything."},
-        {"label": "Who taught you to bake?", "reply": "My nana. She'd have had something to say about today.", "retry_s": 20},
-        {"label": "Is this the evidence?", "reply": "No, it's pudding. Eat up. All of it."}
-      ]
-    },
-    {
-      "id": "D2",
-      "role": "lead",
-      "tool": "suspect_files",
-      "action": "interview",
-      "title": "Quick word: Bruno Flambini",
-      "prompt": "His moustache has smudged. He pretends it hasn't.",
-      "options": [
-        {"label": "Did you threaten him?", "reply": "I threaten the pastry! I threaten the SKY!"},
-        {"label": "What part of Italy?", "reply": "The... boot part.", "retry_s": 20},
-        {"label": "Why almonds?", "reply": "Because is TASTY! Is not a crime to be tasty!"}
-      ]
-    },
-    {
-      "id": "D3",
-      "role": "lead",
-      "tool": "suspect_files",
-      "action": "interview",
-      "title": "Quick word: Toby Whisk",
-      "prompt": "He's holding in a burp.",
-      "options": [
-        {"label": "Where's the tea?", "reply": "What tea?"},
-        {"label": "How is the big cake?", "reply": "Beautiful! From the front! Don't touch it!", "retry_s": 20},
-        {"label": "Did you see Marigold?", "reply": "She gave me pudding. I didn't need it. I had it."}
-      ]
-    },
+        {"label": "What do you think of Bruno?", "reply": "MARIGOLD PUDD: What do you think of Bruno?\nA lovely loud boy, petal. He'd never plan anything."},
+        {"label": "Did you threaten him?", "reply": "BRUNO FLAMBINI: Did you threaten him?\nI threaten the pastry! I threaten the SKY!"},
+        {"label": "Where's the tea?", "reply": "TOBY WHISK: Where's the tea?\nWhat tea?"}
+      ] },
     {
       "id": "D4",
       "role": "lead",
@@ -596,7 +605,7 @@
       "action": "lift",
       "model": "PROP_EvPrintCard",
       "title": "Lift the print: the freezer lid",
-      "prompt": "Breathe on it, then pick the best of three lifts.",
+      "prompt": "Brush it clean. Tell the Lead what you see.",
       "options": [
         {"label": "Lift 1: a patch of frost", "reply": "It might be a print. It has a pea in it.", "inconclusive": "E37"},
         {"label": "Lift 2: a fish finger", "reply": "It's a finger. It's not the kind we need."},
@@ -635,8 +644,8 @@
       "role": "intel",
       "tool": "access_logs",
       "action": "crossref",
-      "title": "Cross-reference two logs",
-      "prompt": "Pick a pair of entries. If they line up, the station prints a MATCH card.",
+      "title": "Find the fake: lost property",
+      "prompt": "One thing on the tray isn't real.",
       "options": [
         {"label": "Rotherham call 16:30 + the scream 17:10", "reply": "He'd hung up long before that. It lines up with a sulk."},
         {"label": "Pass 06 cold store 16:12 + stock sheet", "reply": "MATCH! Printing a timeline card.", "unlocks": "E20", "print": true},
@@ -696,8 +705,8 @@
       "role": "intel",
       "tool": "access_logs",
       "action": "crossref",
-      "title": "Trace it: the angry email",
-      "prompt": "'Chef Bruno' wrote at 11:06. Line it up with another log.",
+      "title": "Find the fake: the angry email",
+      "prompt": "One thing on the tray isn't real.",
       "options": [
         {"label": "Bruno's phone, 11:06", "reply": "No match. It's a banana. He's been talking to a banana.", "retry_s": 15},
         {"label": "11:06 email + live TV times", "reply": "They line up, and he was on air! Printing a card.", "unlocks": "E34", "print": true},
@@ -721,8 +730,8 @@
       "id": "D19",
       "role": "lead",
       "tool": "suspect_files",
-      "action": "interview",
-      "title": "Quick word: Bruno, about an email",
+      "action": "lie",
+      "title": "Catch the lie: Bruno, about an email",
       "prompt": "You show him the email. He looks behind the paper for the rest of it.",
       "options": [
         {"label": "Is this your spelling?", "reply": "Is my NAME. I think. Somebody has done it very neat.", "retry_s": 20},
@@ -744,6 +753,21 @@
         {"label": "Eat the pea", "reply": "That was evidence. It was labelled.", "retry_s": 20}
       ],
       "after_inconclusive": "D5"
+    },
+    {
+      "id": "D21",
+      "role": "field",
+      "tool": "witness_statements",
+      "action": "faces",
+      "title": "Follow the details: who saw it?",
+      "prompt": "Somebody saw it happen. Find their face.",
+      "options": [
+        {
+          "label": "The face that fits",
+          "reply": "It's Pam! You can ring them now.",
+          "next": true
+        }
+      ]
     }
   ],
   "jobs": [
@@ -788,6 +812,7 @@
       "title": "What made this bump?",
       "unlocks": "E39",
       "steps": [
+        { "type": "ripped", "prompt": "Somebody shredded the note that came with it.", "done": "Note taped up", "reply": "It says: do not shred this note." },
         {
           "type": "compare",
           "test": "toolmark",
@@ -821,7 +846,7 @@
           ]
         },
         {
-          "type": "pick",
+          "type": "money",
           "head": "TRANSACTION",
           "prompt": "Which entry looks odd?",
           "answer": 2,
@@ -864,7 +889,7 @@
           ]
         },
         {
-          "type": "pick",
+          "type": "camera",
           "head": "CAMERA",
           "prompt": "Which camera?",
           "answer": 2,
@@ -913,7 +938,7 @@
       "unlocks": "E41",
       "steps": [
         {
-          "type": "pick",
+          "type": "record",
           "head": "PHONE",
           "prompt": "Whose messages?",
           "answer": 1,
@@ -924,7 +949,7 @@
           ]
         },
         {
-          "type": "pick",
+          "type": "message",
           "head": "CALL",
           "prompt": "Which one is odd?",
           "answer": 2,
@@ -938,6 +963,7 @@
     },
     {
       "id": "J6",
+      "after": "D21",
       "kind": "witness",
       "role": "field",
       "tool": "witness_statements",
@@ -946,7 +972,7 @@
       "witness": "E12",
       "steps": [
         {
-          "type": "approach",
+          "type": "phone",
           "prompt": "Pam has a camera on her shoulder and a spoon in her pocket.",
           "say": ["Hiya! Mind the cable. And that one. And that one.", "Pam Okoro, camera 2. I film hands, mostly.", "I had TWO HELPINGS! Is that what this is ABOUT?"]
         },
@@ -992,7 +1018,7 @@
       "witness": "E30",
       "steps": [
         {
-          "type": "approach",
+          "type": "phone",
           "prompt": "Desmond lifts one headphone. Only one.",
           "say": ["Hello. HELLO. Sorry. Hello.", "Desmond. Sound. I hear everything. It's a burden.", "Ow! Not into the MICROPHONE!"]
         },
@@ -1036,42 +1062,11 @@
       "title": "Scene visit: table, oven, bins",
       "unlocks": "E23",
       "steps": [
-        {
-          "type": "spot",
-          "place": "The trifle table",
-          "scene": "stage",
-          "prompt": "What stands out?",
-          "answer": 0,
-          "options": [
-            {"label": "A bun in a doorway", "reply": "Holding the freezer open. Iced. Pink.", "pos": [0.2, 0.62]},
-            {"label": "A trifle, with a face in it", "reply": "You can see the moustache. It's perfect.", "pos": [0.52, 0.34]},
-            {"label": "Eleven spoons", "reply": "Waiting. Shame on them.", "pos": [0.8, 0.66]}
-          ]
-        },
-        {
-          "type": "spot",
-          "place": "The benches",
-          "scene": "room",
-          "prompt": "What stands out?",
-          "answer": 1,
-          "options": [
-            {"label": "A mixing bowl", "reply": "It's been licked. By a professional.", "pos": [0.22, 0.36]},
-            {"label": "A cardboard Marigold", "reply": "Life size. It normally lives in the car park.", "pos": [0.5, 0.7]},
-            {"label": "A row of buns", "reply": "All iced. By yesterday, going by the crust.", "pos": [0.78, 0.4]}
-          ]
-        },
-        {
-          "type": "spot",
-          "place": "The crew table",
-          "scene": "stalls",
-          "prompt": "What stands out?",
-          "answer": 2,
-          "options": [
-            {"label": "A tea urn", "reply": "Full. Nobody ever came for it.", "pos": [0.3, 0.72]},
-            {"label": "A headset", "reply": "Sticky.", "pos": [0.6, 0.2]},
-            {"label": "One slice of pudding", "reply": "With a dent in it. You put your spoon down.", "pos": [0.82, 0.64]}
-          ]
-        }
+        {"type": "tape", "prompt": "Three tapes. Find what changed.", "spots": [
+          {"place": "The trifle table", "label": "A bun in a doorway", "reply": "Holding the freezer open. Iced. Pink."},
+          {"place": "The benches", "label": "A cardboard Marigold", "reply": "Life size. It normally lives in the car park."},
+          {"place": "The crew table", "label": "One slice of pudding", "reply": "With a dent in it. You put your spoon down."}
+        ]}
       ]
     },
     {
@@ -1082,17 +1077,7 @@
       "title": "What's missing from the freezer?",
       "unlocks": "E42",
       "steps": [
-        {
-          "type": "profile",
-          "prompt": "Monday's kitchen list has three clues.",
-          "wanted": ["Long", "Crusty", "Hard when frozen"],
-          "answer": 1,
-          "options": [
-            {"label": "A frozen turkey", "facts": ["Round", "Has legs", "Hard when frozen"], "reply": "It's still in there. It's fine."},
-            {"label": "A baguette", "facts": ["Long", "Crusty", "Hard when frozen"], "reply": "One, on Monday. None, by Thursday."},
-            {"label": "A wizard's staff", "facts": ["Long", "Knobbly", "Glows"], "reply": "That's a different show."}
-          ]
-        }
+        {"type": "fits", "prompt": "Monday's kitchen list has three clues.", "wanted": ["Long", "Crusty", "Hard when frozen"], "done": "A baguette", "reply": "One, on Monday. None, by Thursday."}
       ]
     }
   ],

@@ -119,7 +119,7 @@ func refresh() -> void:
 			var give := UiKit.hbox(_rows, 8)
 			UiKit.label("    Hand their role to:", 21, UiKit.INK, give)
 			for to: int in ids:
-				if not (d.roles.get(to, []) as Array).is_empty():
+				if to in d.hand_over_to(id):
 					_button("Me" if to == 1 else Net.display_name(to), func() -> void: d.host_hand_over(id, to), give)
 	if not host:
 		return

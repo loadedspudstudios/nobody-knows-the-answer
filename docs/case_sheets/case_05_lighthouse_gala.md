@@ -46,27 +46,20 @@ Professor Edmund Shaw, maritime historian, was found dead at the bottom of the l
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D1] Quick word: Nadia Okafor** (interview, Suspect Files)  
-  _Nadia is calm. Very calm. Practiced calm._  
-  - Who was the donor on the phone?: "A donor. A generous one. Anonymous. Very anonymous."  
-  - Is the Captain's Compass real? (locks 20s): "Of course. Our most treasured artifact. Please don't touch the maker's mark."  
-  - Can I have the telescope?: "It's evidence now. Also it was never for sale. Probably."  
-- **[D2] Quick word: Felix Moreau** (interview, Suspect Files)  
-  _Felix adjusts his monocle. It falls out. He puts it back._  
-  - Why did you go up the lighthouse?: "A note said to meet Edmund at the top! I went up at 21:28, nobody there, I came down. I'm twitchy by nature."  
-  - Did you want his discovery? (locks 20s): "I wanted to footnote it to death, not him."  
-  - Why the monocle?: "Brand recognition."  
-- **[D3] Quick word: Vivian Shaw** (interview, Suspect Files)  
-  _Vivian is still in her dancing shoes._  
-  - About the life insurance...: "Bought in 2011, when we got the boat. Everyone has insurance. I have insurance on my dance shoes."  
-  - Where were you at 21:45? (locks 20s): "Doing the worm. Twice. There are witnesses. And a video. And regrets."  
-  - Can you teach me the worm?: "Later. You're working."  
+- **[D1] Build the timeline** (timeline, Suspect Files)  
+  _Put the night in order. The gap says what to ask._  
+  - Who was the donor on the phone?: "NADIA OKAFOR: Who was the donor on the phone?
+A donor. A generous one. Anonymous. Very anonymous."  
+  - Why did you go up the lighthouse?: "FELIX MOREAU: Why did you go up the lighthouse?
+A note said to meet Edmund at the top! I went up at 21:28, nobody there, I came down. I'm twitchy by nature."  
+  - Where were you at 21:45?: "VIVIAN SHAW: Where were you at 21:45?
+Doing the worm. Twice. There are witnesses. And a video. And regrets."  
 - **[D4] Warrant request (the judge signs one)** (warrant, Suspect Files)  
   _The judge will sign exactly one warrant today. The records go to Intel._  
   - Meridian Antiquities emails ✔ → E18 after 30s: "Warrant granted. The emails reach Intel in about 30 seconds."  
   - Vivian's insurance file: "Granted. Intel already has it. The judge says 'read your own files'."  
   - The caterer's shrimp invoice: "Denied. 'We will never know who took the shrimp.'"  
-- **[D19] Quick word: Nadia Okafor, about the consulting** (interview, Suspect Files) · opens when Intelligence Analyst pins E07  
+- **[D19] Catch the lie: Nadia Okafor, about the consulting** (lie, Suspect Files) · opens when Intelligence Analyst pins E07  
   _Nadia has started tidying a desk that is already tidy._  
   - How is Geneva? (locks 20s): "Clean. Expensive. I've heard."  
   - What did you advise them on? ✔ → E38: "Oh, this and that. Mostly this..."  
@@ -116,7 +109,7 @@ Professor Edmund Shaw, maritime historian, was found dead at the bottom of the l
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
 - **[D5] Lift the print: lighthouse railing** (lift, Print Compare)  
-  _Dust the railing, then pick the best of three lifts._  
+  _Brush it clean. Tell the Lead what you see._  
   - Lift 1: a monocle smudge (locks 15s): "A perfect circle of nose grease. Very Felix. Not a print."  
   - Lift 2: rail dust and salt → inconclusive, E39: "Sea air ruined this one."  
   - Lift 3: clean full fingertip ✔ → E19: "Clean lift! It's in Print Compare now."  
@@ -151,6 +144,7 @@ Professor Edmund Shaw, maritime historian, was found dead at the bottom of the l
   - Whose print is it? **Dr. Felix Moreau** ✔ ("Ridge for ridge. It's a match.") / Vivian Shaw ("The ridges don't meet.") / Nadia Okafor ("Not even close. Different hand.")  
 
 - **[J2] The red spot on the telescope** (compare, Lab Request) → E41 (Lab: the spot on the telescope)  
+  - Somebody shredded the note that came with it. Put it back together (mini game)  
   - Whose is it? A clump looks speckled. Felix Moreau ("Wrong wells. Felix keeps his blood inside.") / **Edmund Shaw** ✔ ("All three wells agree. It's the professor's.") / Cocktail sauce ("It's not sauce. The lab checked with a shrimp.")  
 
 
@@ -204,8 +198,8 @@ Professor Edmund Shaw, maritime historian, was found dead at the bottom of the l
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D8] Cross-reference two logs** (crossref, Surveillance)  
-  _Pick a pair of entries. If they line up, the station prints a MATCH card for the board._  
+- **[D8] Find the fake: lost property** (crossref, Surveillance)  
+  _One thing on the tray isn't real._  
   - Guest pass F-12 21:28 + pass F-12 21:33 (locks 15s): "They line up: Felix went up and came down five minutes later. Twitchy, not deadly."  
   - Printer log 20:55 + master key 21:41 ✔ → E22: "MATCH! Printing a timeline card."  
   - Director phone log + Vivian's policy: "No match. That policy is from 2011."  
@@ -214,8 +208,8 @@ Professor Edmund Shaw, maritime historian, was found dead at the bottom of the l
   - Meridian Antiquities, Geneva: ""Returning Ms. Okafor's call about acquiring a second item from the collection. Is she available? No? We'll call back.""  
   - Gala caterer: ""Someone took a whole tray of shrimp up the staff corridor at 9:40 and never brought it back. Not a clue, just upsetting.""  
   - Vivian's dance instructor: ""Vivian? My best student. The worm at 9:45 was historic. Two worms. I cried.""  
-- **[D17] Cross-reference: the key register** (crossref, Surveillance) · opens when Lead Investigator pins E01  
-  _Every museum key is in the register. Which entry goes with it?_  
+- **[D17] Find the fake: the key register** (crossref, Surveillance) · opens when Lead Investigator pins E01  
+  _One thing on the tray isn't real._  
   - Lighthouse door 21:41 + key register ✔ → E36: "MATCH! Printing a card for the board."  
   - Felix's pass 21:28 + key register (locks 15s): "No match. A guest pass opens a door. It doesn't open a case."  
   - Cloakroom tickets + key register (locks 15s): "No match. Those are coats."  
@@ -290,53 +284,54 @@ Professor Edmund Shaw, maritime historian, was found dead at the bottom of the l
   - How many shrimp are left? (locks 20s): "One. Nobody wants to be the one."  
   - Can you do a trick with that tray? (locks 20s): "I could. Before the punch."  
   - Who gave the professor a note? ✔ → E37: "Ah. That was me. Sort of..."  
+- **[D21] Follow the details: who saw it?** (faces, Witness Statements)  
+  _Somebody saw it happen. Find their face._  
+  - The face that fits ✔ → next hop: "It's Omar! You can ring them now."  
 
 - **[J6] Interview: Omar, gala bartender** (witness, Witness Statements) → E24 (Signed statement: Omar, gala bartender)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: How's the champagne? ("Flat. Like the speeches.") / Who tips best? ("The dead fish exhibit.") / **What could you see from the bar?** ✔ ("The staff corridor, and the lighthouse door.")  
   - Ask: **Who used the staff corridor?** ✔ ("Staff. One of them in rather a hurry.") / Did the jazz band ever stop? ("They took one break. For shrimp.") / Is that a real bow tie? ("It clips on. Tell nobody.")  
   - Ask: Best drink at the gala? ("The 'Shipwreck'. It's rum and regret.") / **Did anyone else go up?** ✔ ("Actually, yes...") / Who took the shrimp? ("I don't want to talk about the shrimp.")  
 
 - **[J7] Interview: Captain Hal, retired keeper** (witness, Witness Statements) → E33 (Signed statement: Captain Hal)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: **Did you ever look away?** ✔ ("Once or twice. It's a long half hour.") / Do you like museums? ("I like the chairs.") / Did you know the professor? ("He corrected my name tag.")  
   - Ask: What's your favourite boat? ("A dry one.") / **How was the punch?** ✔ ("Strong. I've had three. Or it's had me.") / Is it always this windy? ("That's the accordion.")  
   - Ask: Ever seen a ghost in the lighthouse? ("Twice. Both times it was a seagull.") / **Which way was your stool facing?** ✔ ("Facing? Well now...") / Did you know Edmund? ("Good man. Terrible at knots.")  
 
 - **[J8] Scene visit: Harbor Museum** (scene, Scene Photos) → E25 (Close-up: lighthouse top landing)  
-  - Gallery The visitor book ("'Too many anchors.' Five stars.") / A stuffed gull ("It has a better view than any of us.") / **The compass case** ✔ ("No scratches. Somebody had a key.")  
-  - Foot of the stairs **The telescope case** ✔ ("Unlocked. Neatly, too.") / A single shrimp ("Nobody will ever explain this.") / The fire bucket ("Full of sand and old gum.")  
-  - Lighthouse The lamp room ("Bright. Extremely bright. Ow.") / **The top landing** ✔ ("Something is caught on the railing.") / The window ("A seagull. A step up from pigeons.")  
+  - Search the scene (mini game) finds Gallery: The compass case ("No scratches. Somebody had a key."); Foot of the stairs: The telescope case ("Unlocked. Neatly, too."); Lighthouse: The top landing ("Something is caught on the railing.")  
 
 - **[J9] Whose keys were they?** (identify, Scene Photos) → E44 (ID report: the big key ring)  
-  - Omar heard them before he saw them. The caterer's ("That IS a donut. It's a bit stale.") / **The director's** ✔ ("The iron one opens the lighthouse.") / Captain Hal's ("His opens a boat. The boat sank.")  
+  - Omar heard them before he saw them. What fits the description? (mini game) finds **The director's**: Ring like a donut, One iron key, Blue ribbon  
 
-## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)
+## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees their nerves)
 
-Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on another question only bad cop adds 1. Stress 7+ = lawyer, interview over. Stress 4-6 after round 3 = crack.
+Ask the sore question the way the chart in the manual says: once in 2 rounds (easy) or twice in 3 (tricky, brutal) and they crack. In brutal drawers they want a lawyer after 2 mistakes.
 
 **Dr. Felix Moreau** · cracks → E26 (Interview: Felix Moreau (rattled)): "Very well. I went up. Briefly. Academically."  
-- Round 1: sore = "Did you go near the lighthouse?" · tell: _He fiddles with his unlit pipe whenever anyone says 'lighthouse'._  
+- Round 1: sore = "Did you go near the lighthouse?" · why: _He fiddles with his unlit pipe whenever anyone says 'lighthouse'._  
   lie: "I never went near it. I don't even like tall things. Or light. Or houses." · calm: "I was at the buffet, arguing with a shrimp about maritime history."  
-- Round 2: sore = "Who wrote the note signed 'F.M.'?" · tell: _His monocle pops out whenever 'F.M.' is mentioned._  
+- Round 2: sore = "Who wrote the note signed 'F.M.'?" · why: _His monocle pops out whenever 'F.M.' is mentioned._  
   lie: "Lots of people are F.M. Frank Miller. Fiona Mbeki. Fudge Muffin." · calm: "I don't have keys. I have opinions."  
-- Round 3: sore = "What did Edmund discover?" · tell: _He sniffs whenever the discovery comes up. Jealousy, possibly._  
+- Round 3: sore = "What did Edmund discover?" · why: _He sniffs whenever the discovery comes up. Jealousy, possibly._  
   lie: "His discovery? A fluke. A lucky fluke. I'd have found it next week." · calm: "The Compass? Lovely piece. I've written four papers about it."  
 
 **Vivian Shaw** · cracks → E27 (Interview: Vivian Shaw (rattled)): "Fine. He told me something at dinner."  
-- Round 1: sore = "Who saw you between 21:30 and 22:15?" · tell: _She taps a dance shoe whenever witnesses come up._  
+- Round 1: sore = "Who saw you between 21:30 and 22:15?" · why: _She taps a dance shoe whenever witnesses come up._  
   lie: "Everyone saw me. I was dancing. Like a swan. A swan with a secret." · calm: "Ballroom. All night. Dancing for two."  
-- Round 2: sore = "Who wrote the note signed 'F.M.'?" · tell: _She grips her pearls whenever the note is mentioned._  
+- Round 2: sore = "Who wrote the note signed 'F.M.'?" · why: _She grips her pearls whenever the note is mentioned._  
   lie: "I've never seen the note. I haven't read Edmund's mail since... Tuesday." · calm: "I don't have keys to anything. Edmund kept them all."  
-- Round 3: sore = "Who gains if Edmund's gone?" · tell: _She stops blinking whenever someone mentions the insurance._  
+- Round 3: sore = "Who gains if Edmund's gone?" · why: _She stops blinking whenever someone mentions the insurance._  
   lie: "Insurance? Barely thought about it. Just the once. A day." · calm: "The Compass? Edmund visited it more than he visited me."  
 
 **Nadia Okafor** · cracks → E17 (Interview: Nadia Okafor (cracked)): "I may need to revise my statement. Procedurally."  
-- Round 1: sore = "Who saw you between 21:30 and 22:15?" · tell: _She grips her clipboard tighter whenever anyone asks who saw her._  
+- Round 1: sore = "Who saw you between 21:30 and 22:15?" · why: _She grips her clipboard tighter whenever anyone asks who saw her._  
   lie: "My donor saw me. Over the phone. Phones can see. Basically." · calm: "I was in my office from 21:30 to 22:15. It's on my calendar."  
-- Round 2: sore = "Who has keys to the lighthouse?" · tell: _Her hand drifts to her lanyard whenever keys come up. The lanyard isn't there._  
+- Round 2: sore = "Who has keys to the lighthouse?" · why: _Her hand drifts to her lanyard whenever keys come up. The lanyard isn't there._  
   lie: "Keys? One set. Procedure. I keep it... somewhere. Procedurally." · calm: "Notes get printed all the time. It's a museum. We print."  
-- Round 3: sore = "Tell me about the Captain's Compass." · tell: _Her eye twitches at the word 'Compass'._  
+- Round 3: sore = "Tell me about the Captain's Compass." · why: _Her eye twitches at the word 'Compass'._  
   lie: "The Compass is real. Very real. One hundred percent original. Don't look at it." · calm: "Edmund's discovery was a triumph for the museum. Write that down."  
 
 ## Forensics Lab (Forensic runs one sample per case; wrong pick locks 10 s, wrong reagent order foams over for 20 s)
@@ -422,9 +417,9 @@ Shaw discovered the museum's famous Captain's Compass was a replica. Nadia had s
 **Evidence chains** (pinning the first item opens the task; the other department sees only the kind of task until then)
 
 - Field Investigator pins E14 (Witness: gala guest) → Forensics Specialist gets D16 (Time of death: the last hour) → E35 · reconstruct, waiting card: "The time of death"
-- Lead Investigator pins E01 (Statement: Nadia Okafor) → Intelligence Analyst gets D17 (Cross-reference: the key register) → E36 · statement, waiting card: "Two records to compare"
+- Lead Investigator pins E01 (Statement: Nadia Okafor) → Intelligence Analyst gets D17 (Find the fake: the key register) → E36 · statement, waiting card: "Two records to compare"
 - Forensics Specialist pins E11 (Lab: note signed 'F.M.') → Field Investigator gets D18 (Re-interview: Omar, about the note) → E37 · reconstruct, waiting card: "One more witness question"
-- Intelligence Analyst pins E07 (Financial records (subpoenaed)) → Lead Investigator gets D19 (Quick word: Nadia Okafor, about the consulting) → E38 · motive, waiting card: "One more question for a suspect"
+- Intelligence Analyst pins E07 (Financial records (subpoenaed)) → Lead Investigator gets D19 (Catch the lie: Nadia Okafor, about the consulting) → E38 · motive, waiting card: "Somebody told a lie"
 
 **Every replay is dealt again** (P20-03): locker code, Archive box, CCTV decoys, suspect order and minigame options, plus:
 

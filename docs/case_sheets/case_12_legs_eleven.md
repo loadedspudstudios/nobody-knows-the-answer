@@ -48,27 +48,20 @@ The Golden Jackpot at Lucky Lil's Bingo Hall is drawn in secret at 19:00 and cal
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D1] Quick word: Dot Pringle** (interview, Suspect Files)  
-  _Dot doesn't look up. The needles don't stop._  
-  - Did you go anywhere tonight?: "To sleep, a bit. Then to 1961. Then back."  
-  - What are you knitting? (locks 20s): "A balaclava. For a horse. Mind your own."  
-  - Do you like the new pillar?: "What pillar? I see no pillar. I SAW no pillar."  
-- **[D2] Quick word: Nigel Gold** (interview, Suspect Files)  
-  _He checks his teeth in your badge. Twice._  
-  - Who sees the numbers first?: "Me, me. Then the safe. Then me again at half past."  
-  - Do you get on with the Palace? (locks 20s): "Lovely people, lovely people. Terrible curtains."  
-  - Why is your shoe orange?: "Is it? Is it?"  
-- **[D3] Quick word: Kayleigh Finch** (interview, Suspect Files)  
-  _She rattles when she breathes._  
-  - Are all ninety balls here?: "Ninety. Yes. Ninety round things."  
-  - What's the jet ski for? (locks 20s): "Going fast, away from here, over water."  
-  - Which ball is your favourite?: "Not 42! I mean, 42! They're all... please stop."  
+- **[D1] Build the timeline** (timeline, Suspect Files)  
+  _Put the night in order. The gap says what to ask._  
+  - Did you go anywhere tonight?: "DOT PRINGLE: Did you go anywhere tonight?
+To sleep, a bit. Then to 1961. Then back."  
+  - Who sees the numbers first?: "NIGEL GOLD: Who sees the numbers first?
+Me, me. Then the safe. Then me again at half past."  
+  - Are all ninety balls here?: "KAYLEIGH FINCH: Are all ninety balls here?
+Ninety. Yes. Ninety round things."  
 - **[D4] Warrant request (the judge signs one)** (warrant, Suspect Files)  
   _The judge is on her last card and needs one number. She'll sign exactly one._  
   - Nigel's dressing room: "Granted. Forty bottles of mouthwash and a waltz CD."  
   - Dot's knitting bag ✔ → E16 after 30s: "Warrant granted. The list reaches Intel in about 30 seconds."  
   - Kayleigh's egg box: "Denied. The judge says let the girl have her eggs."  
-- **[D17] Quick word: Dot Pringle, about the seat** (interview, Suspect Files) · opens when Intelligence Analyst pins E06  
+- **[D17] Catch the lie: Dot Pringle, about the seat** (lie, Suspect Files) · opens when Intelligence Analyst pins E06  
   _The needles have stopped. That's new._  
   - How do you like your new chair? (locks 20s): "It's a chair. It has legs. So do I."  
   - Do you miss seat 9? ✔ → E34: "Seat what? Who told you about seat 9?"  
@@ -116,7 +109,7 @@ The Golden Jackpot at Lucky Lil's Bingo Hall is drawn in secret at 19:00 and cal
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
 - **[D5] Lift the print: the office door** (lift, Print Compare)  
-  _Dust the handle, then pick the best of three lifts._  
+  _Brush it clean. Tell the Lead what you see._  
   - Lift 1: a pink smear → inconclusive, E37: "It might be a print. It's definitely roses."  
   - Lift 2: a soft, shiny thumb ✔ → E17: "Clean lift! It's in Print Compare now."  
   - Lift 3: a heart: "Somebody has drawn a heart. It's Kayleigh. It's to the balls."  
@@ -147,6 +140,7 @@ The Golden Jackpot at Lucky Lil's Bingo Hall is drawn in secret at 19:00 and cal
   - Whose print is it? Dot Pringle ("Look at the middle. It turns the wrong way.") / **Nigel Gold** ✔ ("Ridge for ridge. It's a match.") / Kayleigh Finch ("Not even close. Different hand.")  
 
 - **[J2] What is this scarf doing?** (compare, Lab Request) → E39 (Lab: the scarf stitches)  
+  - Somebody shredded the note that came with it. Put it back together (mini game)  
   - Which stitch chart matches the scarf? A tea cosy ("Tea cosies have a hole. For the tea.") / A horse's hat ("She lied about the horse.") / **A list of numbers** ✔ ("Plain is one. Purl is ten. Oh, that's clever.")  
 
 
@@ -197,8 +191,8 @@ The Golden Jackpot at Lucky Lil's Bingo Hall is drawn in secret at 19:00 and cal
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D8] Cross-reference two logs** (crossref, Surveillance)  
-  _Pick a pair of entries. If they line up, the station prints a MATCH card._  
+- **[D8] Find the fake: lost property** (crossref, Surveillance)  
+  _One thing on the tray isn't real._  
   - Card 07 OUT 19:06 + Nigel dancing 19:20: "They line up. He went straight to the cone."  
   - Card 12 IN 20:12 + singing 19:10 (locks 15s): "No match. An hour apart, and a different mood."  
   - Card 88 IN 19:24 + the loo log ✔ → E20: "MATCH! Printing a timeline card."  
@@ -282,53 +276,54 @@ The Golden Jackpot at Lucky Lil's Bingo Hall is drawn in secret at 19:00 and cal
   - Did you win anything? (locks 20s): "A ham, once. It changed me."  
   - Why was she peeping at her hand? ✔ → E36: "I thought she'd hurt it. But you know, there was something ON it..."  
   - Who has the seven sugars? (locks 20s): "I've nothing to say about that."  
+- **[D21] Follow the details: who saw it?** (faces, Witness Statements)  
+  _Somebody saw it happen. Find their face._  
+  - The face that fits ✔ → next hop: "It's Beryl from table 4! You can ring them now."  
 
 - **[J6] Interview: Beryl from table 4** (witness, Witness Statements) → E22 (Signed statement: Beryl)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: Did you see the draw? ("Nobody sees the draw. That's the draw of it.") / **Who was the scarf for?** ✔ ("A cold boy, she said. He wasn't one of ours.") / Is Dot good at bingo? ("She's good at staring.")  
   - Ask: **When did he come?** ✔ ("Just before my third scone. So, ten to eight.") / How long have you known her? ("Since before you could get decimal money.") / What's the prize? ("A cruise. To the other side of the bay.")  
   - Ask: Did he have cold hands? ("I didn't hold them. I'd have liked to.") / Would you like a scarf? ("I've got eleven. She's always 'practising'.") / **How long was the scarf?** ✔ ("That's the thing. It would've been short on a hamster.")  
 
 - **[J7] Interview: Ron, car park attendant** (witness, Witness Statements) → E31 (Signed statement: Ron)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: Which bay were they in? ("Twelve. It's always twelve.") / **How good was your view?** ✔ ("Thirty yards, one lamp. Half a lamp.") / Do you play bingo? ("I'm not allowed. I shout 'house' at cars.")  
   - Ask: Did they drive off? ("Neither of them had a car. That should've been a clue.") / What did he whisper? ("'Two little ducks.' Twice.") / **What did the thin man look like?** ✔ ("Orange. White stripe. Very good posture.")  
   - Ask: **Did he have any legs?** ✔ ("He had a... base. A square... oh, for heaven's sake.") / Was he tall? ("Up to the caller's belt.") / Is the puddle really called Alan? ("He was here before me.")  
 
 - **[J8] Scene visit: table 4, tin, Palace** (scene, Scene Photos) → E23 (Close-up: the Palace coat hook)  
-  - Table 4 Four bingo cards ("All losing. Somebody drew a face on one.") / **A cardigan on a chair** ✔ ("With a teapot for a head. People have been chatting to it.") / Seven sugar papers ("A cry for help.")  
-  - The office **A tin, out of place** ✔ ("Slid just far enough to read what's behind it.") / A safe ("Locked. The key is in it. But locked.") / A cactus ("It saw everything. It's saying nothing.")  
-  - The Palace, backstage A curtain ("They weren't lying about the curtains.") / A bow tie ("Clip-on. Of course.") / **A tiny scarf on a hook** ✔ ("You've found the smallest scarf in the world. And a ruler.")  
+  - Search the scene (mini game) finds Table 4: A cardigan on a chair ("With a teapot for a head. People have been chatting to it."); The office: A tin, out of place ("Slid just far enough to read what's behind it."); The Palace, backstage: A tiny scarf on a hook ("You've found the smallest scarf in the world. And a ruler.")  
 
 - **[J9] What did they point with?** (identify, Scene Photos) → E42 (ID report: the thing on the easel)  
-  - The Palace crowd wrote three things down. A snooker cue ("Wrong pub, wrong game.") / **A knitting needle** ✔ ("Size four. With teeth marks.") / A bus aerial ("The driver would like that back.")  
+  - The Palace crowd wrote three things down. What fits the description? (mini game) finds **A knitting needle**: Thin and metal, Has a 4 on it, Chewed  
 
-## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)
+## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees their nerves)
 
-Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on another question only bad cop adds 1. Stress 7+ = lawyer, interview over. Stress 4-6 after round 3 = crack.
+Ask the sore question the way the chart in the manual says: once in 2 rounds (easy) or twice in 3 (tricky, brutal) and they crack. In brutal drawers they want a lawyer after 2 mistakes.
 
 **Dot Pringle** · cracks → E15 (Interview: Dot Pringle (cracked)): "Sixty YEARS! I had it WARM! They put a PILLAR in it!"  
-- Round 1: sore = "Where were you at twenty past seven?" · tell: _She drops a stitch at 'twenty past seven'. She never drops a stitch._  
+- Round 1: sore = "Where were you at twenty past seven?" · why: _She drops a stitch at 'twenty past seven'. She never drops a stitch._  
   lie: "Sat! I was sat! Ask my cardigan!" · calm: "The office? Anyone with a card and a good excuse, dear."  
-- Round 2: sore = "How did you feel about the new pillar?" · tell: _The needles go off like a machine gun at 'pillar'._  
+- Round 2: sore = "How did you feel about the new pillar?" · why: _The needles go off like a machine gun at 'pillar'._  
   lie: "What pillar? I like pillars! I LOVE a pillar!" · calm: "The Palace? Common. Warm, though. So I've heard."  
-- Round 3: sore = "Who saw the sheet with the numbers on?" · tell: _She slides the back of her hand under the table._  
+- Round 3: sore = "Who saw the sheet with the numbers on?" · why: _She slides the back of her hand under the table._  
   lie: "Numbers? I can't see numbers. I'm eighty-four." · calm: "When I'm nervous? I've never been nervous. I knit."  
 
 **Nigel Gold** · cracks → E24 (Interview: Nigel Gold (rattled)): "Her name is SUE! Her name is SUE and she's a very good listener!"  
-- Round 1: sore = "What did you do straight after the draw?" · tell: _He looks at the car park every time you say 'after'._  
+- Round 1: sore = "What did you do straight after the draw?" · why: _He looks at the car park every time you say 'after'._  
   lie: "I warmed up my voice! My voice! For forty minutes!" · calm: "I can get in, I can get in. I do the draw."  
-- Round 2: sore = "What do you think of Full House Palace?" · tell: _His teeth stop shining for a second._  
+- Round 2: sore = "What do you think of Full House Palace?" · why: _His teeth stop shining for a second._  
   lie: "The Palace? I've never danced there! I mean, never BEEN there!" · calm: "The pillar? I bow to it. It's only polite."  
-- Round 3: sore = "What do you do with your hands when you're nervous?" · tell: _His hands are holding something that isn't there. It's cone-shaped._  
+- Round 3: sore = "What do you do with your hands when you're nervous?" · why: _His hands are holding something that isn't there. It's cone-shaped._  
   lie: "I hold a microphone! A microphone! A big, orange microphone!" · calm: "The jackpot? New shoes. New shoes."  
 
 **Kayleigh Finch** · cracks → E25 (Interview: Kayleigh Finch (rattled)): "It's an EGG! 42 is an EGG!"  
-- Round 1: sore = "What did you do straight after the draw?" · tell: _Something in her pocket cracks._  
+- Round 1: sore = "What did you do straight after the draw?" · why: _Something in her pocket cracks._  
   lie: "After the draw I counted them! Ninety! Exactly ninety round things!" · calm: "Twenty past seven? Singing. They like the one about the boat."  
-- Round 2: sore = "Does anyone here owe you anything?" · tell: _She looks at the drinks machine and sighs._  
+- Round 2: sore = "Does anyone here owe you anything?" · why: _She looks at the drinks machine and sighs._  
   lie: "Nobody owes me anything! Nothing round, anyway!" · calm: "The Palace use plastic balls. I can't even look at them."  
-- Round 3: sore = "Who saw the sheet with the numbers on?" · tell: _She rattles the word 'numbers' right out of you._  
+- Round 3: sore = "Who saw the sheet with the numbers on?" · why: _She rattles the word 'numbers' right out of you._  
   lie: "The sheet? I didn't look! I only saw it wasn't 42!" · calm: "I'd buy the rest of the jet ski. The front."  
 
 ## Forensics Lab (Forensic runs one sample per case; wrong pick locks 10 s, wrong reagent order foams over for 20 s)
@@ -410,7 +405,7 @@ Dot had sat in seat 9 since 1961. Last month the hall put a pillar through it. F
 
 **Evidence chains** (pinning the first item opens the task; the other department sees only the kind of task until then)
 
-- Intelligence Analyst pins E06 (Email: about seat 9) → Lead Investigator gets D17 (Quick word: Dot Pringle, about the seat) → E34 · motive, waiting card: "A question about a chair"
+- Intelligence Analyst pins E06 (Email: about seat 9) → Lead Investigator gets D17 (Catch the lie: Dot Pringle, about the seat) → E34 · motive, waiting card: "A question about a chair"
 - Lead Investigator pins E03 (Statement: Kayleigh Finch) → Forensics Specialist gets D18 (Lab test: Beryl's napkin) → E35 · alibi, waiting card: "A napkin to test"
 - Field Investigator pins E12 (Witness: Beryl from table 4) → Intelligence Analyst gets D16 (Leak trace: the three typed copies) → E33 · identify, waiting card: "Compare the typed copies"
 - Forensics Specialist pins E09 (Print on the number sheet) → Field Investigator gets D19 (Re-interview: Beryl, about the hand) → E36 · alibi, waiting card: "One more witness question"

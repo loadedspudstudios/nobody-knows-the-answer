@@ -24,37 +24,24 @@ func _wait(s: float) -> void:
 	await get_tree().create_timer(s).timeout
 
 
-## A client in Field works out who or what fits, by trying.
+## A client in Field has worked out what fits (P33Test plays it): one report, and it is theirs.
 func play(mine: Array) -> Dictionary:
 	if not Roles.FIELD in mine:
 		return {}
-	var id := ""
-	for j: Dictionary in _work().jobs:
-		if j["kind"] == "identify":
-			id = str(j["id"])
-	var before := _inv().evidence.size()
-	var t0 := Time.get_ticks_msec()
-	while not _work().mine(id).get("done", true) and Time.get_ticks_msec() - t0 < 40000:
-		var j := _work().mine(id)
-		if Time.get_ticks_msec() > int(j["lock_until_ms"]):
-			for i: int in 3:
-				if not (i in (j["now"]["used"] as Array)):
-					_work().request_step.rpc_id(1, id, int(j["step"]), i)
-					break
-		await _wait(0.15)
-	return {"p26_identification_earns_one_report": bool(_work().mine(id).get("done", false)) and _inv().evidence.size() == before + 1}
+	var done := _work().jobs.filter(func(j: Dictionary) -> bool: return j["kind"] == "identify" and j["done"])
+	return {"p26_identification_earns_one_report": done.size() == 1 and _inv().evidence.filter(func(e: Dictionary) -> bool: return e["id"] == done[0]["eid"]).size() == 1}
 
 
 func _jobs(kind: String) -> Array:
 	return _work()._jobs.values().filter(func(j: Dictionary) -> bool: return j["kind"] == kind)
 
 
-## Ring a witness: how = the approach, picks = which question each time (-1 for the useful one, -2 for a useless one).
-func _ring(j: Dictionary, how: int, picks: Array) -> Dictionary:
+## Ring a witness: tries = how often they hung up first, picks = which question each time (-1 for the useful one, -2 for a useless one).
+func _ring(j: Dictionary, tries: int, picks: Array) -> Dictionary:
 	var work := _work()
 	var st := work.host_state(j["id"])
 	st["lock_ms"] = 0
-	work.host_step(1, j["id"], 0, how)
+	work.host_game_won(j["id"], 0, [], 0, tries)
 	for p: int in picks:
 		var at := int(st["step"])
 		var a := int(j["steps"][at]["answer"])
@@ -65,7 +52,7 @@ func _ring(j: Dictionary, how: int, picks: Array) -> Dictionary:
 ## Put a finished job back to its start, for the next try.
 func _again(j: Dictionary) -> void:
 	(_work().host_state(j["id"]) as Dictionary).merge({"step": 0, "lock_ms": 0, "used": [], "trail": [], "last": "", "done": false,
-		"approach": -1, "hits": 0, "log": [], "conf": ""}, true)
+		"approach": 1, "hung_up": 0, "hits": 0, "log": [], "conf": ""}, true)
 
 
 ## The host, during a case.
@@ -79,42 +66,39 @@ func host_run() -> Dictionary:
 	inv._roles[1] = [Roles.FIELD]
 	# P26-02: what each way of asking gets you
 	var w: Dictionary = _jobs("witness")[0]
+	work.host_open_after("D21")  # P33: somebody has found them
+	var was: Dictionary = work.host_state(w["id"]).duplicate(true)
+	_again(w)
+	work.host_state(w["id"])["step"] = 1
 	inv._roles[1] = [Roles.LEAD]
-	work.host_step(1, w["id"], 0, 1)
-	var kept_out := int(work.host_state(w["id"])["step"]) == 0
+	work.host_step(1, w["id"], 1, 1)
+	var kept_out := int(work.host_state(w["id"])["step"]) == 1
 	inv._roles[1] = [Roles.FIELD]
 	out["p26_only_field_rings_witnesses"] = kept_out
-	var was: Dictionary = work.host_state(w["id"]).duplicate(true)
 	var got: Array = []
-	for t: Array in [[0, [-1, -1, -1]], [0, [-2, -2, -1]], [1, [-1, -1, -1]], [1, [-2, -1, -1]], [2, [-1, -1]]]:
+	for t: Array in [[0, [-1, -1, -1]], [0, [-2, -1, -1]], [1, [-1, -1, -1]]]:
 		_again(w)
 		var st := _ring(w, t[0], t[1])
 		got.append(str(st["conf"]) if st["done"] else "")
-	out["p26_how_you_ask_decides_how_sure"] = got == [Casework.HALF_SURE, Casework.HALF_SURE, Casework.SURE, Casework.HALF_SURE, Casework.SURE]
+	out["p26_how_you_ask_decides_how_sure"] = got == [Casework.SURE, Casework.HALF_SURE, Casework.HALF_SURE]
 	var refused: Array = []
-	for t: Array in [[0, [-1, -1, -2]], [1, [-2, -2, -1]], [2, [-2, -1]]]:
+	for t: Array in [[0, [-1, -1, -2]], [1, [-2, -2, -1]]]:
 		_again(w)
 		var st := _ring(w, t[0], t[1])
-		refused.append(not st["done"] and int(st["step"]) == 0 and int(st["lock_ms"]) > Time.get_ticks_msec())
-	out["p26_bad_questions_mean_no_signature"] = refused == [true, true, true]
+		refused.append(not st["done"] and int(st["step"]) == 1 and int(st["lock_ms"]) > Time.get_ticks_msec())
+	out["p26_bad_questions_mean_no_signature"] = refused == [true, true]
 	_again(w)
-	var st2 := _ring(w, 1, [-1, -1, -1])
+	var st2 := _ring(w, 0, [-1, -1, -1])
 	out["p26_statement_is_signed_and_typed"] = bool(st2["done"]) and w["unlocks"] in inv.unlocked_ids() and EvidenceType.of(inv._by_id[w["unlocks"]]) == EvidenceType.STATEMENT \
 		and inv._state(inv._by_id[w["unlocks"]], "").begins_with(Casework.SURE)
-	if was["done"]:
-		work._st[w["id"]] = was
+	work._st[w["id"]] = was
 	# P26-05, P26-06
 	for kind: String in ["scene", "identify"]:
 		var j: Dictionary = _jobs(kind)[0]
 		var s := work.host_state(j["id"])
-		if not s["done"]:
-			s["lock_ms"] = 0
-			work.host_step(1, j["id"], int(s["step"]), (int(j["steps"][int(s["step"])]["answer"]) + 1) % 3)
-			var locked := int(s["lock_ms"]) > Time.get_ticks_msec()
-			s["lock_ms"] = 0
-			for i: int in range(int(s["step"]), (j["steps"] as Array).size()):
-				work.host_step(1, j["id"], i, int(j["steps"][i]["answer"]))
-			out["p26_%s_wrong_pick_costs_time" % kind] = locked
+		var g: Dictionary = (_scene().get_node("MiniGames") as MiniGames)._games[j["id"] + "/0"]  # P33: both are mini games now
+		g["lock_ms"] = 0
+		(_scene().get_node("MiniGames") as MiniGames).host_answer(1, j["id"] + "/0", int(g["try"]), int(g["half"]["answer"]))
 		var e: Dictionary = inv._by_id[j["unlocks"]]
 		var marks: Dictionary = inv._sheet_data(e, false)["pin"]
 		out["p26_%s_report" % kind] = bool(s["done"]) and j["unlocks"] in inv.unlocked_ids() and (marks.get("ring", false) if kind == "scene" else marks.get("ticks", []) == j["steps"][0]["wanted"])
@@ -138,34 +122,10 @@ func host_run() -> Dictionary:
 	# P26-07, P26-08
 	inv._roles[1] = [Roles.LEAD]
 	var queue := inv._queue.duplicate()
-	var paper := inv.paper.duplicate()
-	var stamped: Array = inv._case["evidence"].filter(func(e: Dictionary) -> bool: return inv._sheet_data(e, false).get("stamp", "") != "" and not e.get("hidden", false))
-	var pins: Array = []
-	for i: int in 2:
-		pins.append(board._add_item(1, inv._sheet_data(stamped[i], false), Vector2(InvestigationBoard.TIMELINE_X + 0.5 + i * 0.5, 0.2 + i * 0.4)))
-	inv.paper[Roles.LEAD] = 1
-	var n := inv._queue.size()
-	var sheet: Dictionary = {}
-	if inv.host_timeline(1):
-		sheet = inv._queue.back()
-	out["p26_timeline_prints_for_one_sheet"] = inv._queue.size() == n + 1 and int(inv.paper[Roles.LEAD]) == 0 and str(sheet.get("text", "")).split("\n").size() >= 2 and not inv.host_timeline(1)
-	board.host_string(1, pins[0], pins[1], "supports")
-	var blue := board.clashes().size()
-	for k: String in board.strings.keys():
-		if [board.strings[k]["a"], board.strings[k]["b"]].all(func(x: String) -> bool: return x in pins):
-			board.strings[k]["t"] = "contradicts"
-			out["p26_red_string_makes_a_card"] = board.clashes().size() == blue + 1 and inv.host_clash(1, k) and (inv._queue.back()["pin"]["ends"] as Array).size() == 2 \
-				and not ["kind", "note", "contradiction"].any(func(x: String) -> bool: return (inv._queue.back()["pin"] as Dictionary).has(x))
-			board.strings[k]["t"] = "supports"
-			out["p26_blue_string_makes_none"] = not inv.host_clash(1, k)
 	out["p26_opportunity_card"] = inv.host_chance(1, 1, 2) and str(inv._queue.back()["text"]).contains(Investigation.CHANCES[2]) and not inv.host_chance(1, 3, 0) and not inv.host_chance(1, 0, 3)
 	inv._roles[1] = [Roles.INTEL]
-	out["p26_cards_are_the_leads"] = not inv.host_chance(1, 0, 0) and not inv.host_timeline(1)
-	for iid: String in pins:
-		board._remove_item(iid)
+	out["p26_cards_are_the_leads"] = not inv.host_chance(1, 0, 0)
 	inv._queue = queue
-	inv.paper = paper
-	inv._c_paper.rpc(paper)
 	inv._roles[1] = held
 	work.host_sync_to(1)
 	return out
@@ -195,6 +155,7 @@ func shots(prefix: String, snap: Callable) -> void:
 	for r: String in Roles.ALL:
 		inv.paper[r] = 6
 	inv._c_paper.rpc(inv.paper)
+	work.host_open_after("D21")
 	work.host_sync_to(1)
 	for e: Dictionary in inv._case["evidence"]:
 		if not e.get("hidden", false) and not inv.evidence.any(func(x: Dictionary) -> bool: return x["id"] == e["id"]):
@@ -206,7 +167,10 @@ func shots(prefix: String, snap: Callable) -> void:
 		for i: int in (j["steps"] as Array).size():
 			await _wait(0.4)
 			await snap.call("%s_%s_%s_%d.png" % [prefix, j["kind"], j["id"], i])
-			work.host_step(1, j["id"], i, int(j["steps"][i].get("answer", 1)))
+			if MiniGames.STEP_KIND.has(j["steps"][i]["type"]):
+				work.host_game_won(j["id"], i, [], 0)
+			else:
+				work.host_step(1, j["id"], i, int(j["steps"][i]["answer"]))
 		await _wait(0.5)
 		await snap.call("%s_%s_%s_done.png" % [prefix, j["kind"], j["id"]])
 	var w: Dictionary = _jobs("witness")[0]
@@ -236,7 +200,7 @@ func shots(prefix: String, snap: Callable) -> void:
 	var b := board._add_item(1, inv._sheet_data(inv._by_id[pair[1]], false), Vector2(-1.0, 0.3))
 	board.host_string(1, a, b, "contradicts")
 	await _page(station, Roles.LEAD, "theory")
-	for c: String in ["theory", "clash", "chance", "timeline"]:
+	for c: String in ["theory", "chance"]:
 		station.set("_card", c)
 		station.set("_chance", [2, 1])
 		station.call("_refresh_viewer")
@@ -244,11 +208,7 @@ func shots(prefix: String, snap: Callable) -> void:
 		await snap.call("%s_card_%s.png" % [prefix, c])
 	station.call("close")
 	inv._queue.clear()
-	for sid: String in board.strings:
-		if board.strings[sid]["t"] == "contradicts":
-			inv.host_clash(1, sid)
 	inv.host_chance(1, 2, 1)
-	inv.host_timeline(1)
 	var cards: Array = inv._queue.duplicate(true)
 	inv._queue.clear()
 	for kind: String in ["witness", "scene", "identify"]:
@@ -258,7 +218,7 @@ func shots(prefix: String, snap: Callable) -> void:
 	for i: int in cards.size():
 		var data: Dictionary = cards[i]
 		var at := Vector2(-1.8, -0.1) if i == 0 else Vector2(-3.6 + i * 0.75, -0.75)
-		board._add_item(1, data, board._between(data, at) if data["type"] == EvidenceType.CLASH else at)
+		board._add_item(1, data, at)
 		var img := (await SheetRenderer.render(_scene(), data) as Texture2D).get_image()
 		if img.is_compressed():
 			img.decompress()
@@ -276,19 +236,6 @@ func shots(prefix: String, snap: Callable) -> void:
 	await _wait(0.5)
 	await snap.call(prefix + "_board.png")
 	bui.call("close")
-	# all nine places
-	var wall := Panel.new()
-	wall.size = Vector2(1280, 720)
-	_scene().get_node("LobbyUI").add_child(wall)
-	var n := 0
-	for s: String in ["gate", "hall", "room", "lot", "stage", "garden", "dock", "street", "stalls"]:
-		var v := SceneView.make(s, s.capitalize(), Vector2(416, 230))
-		wall.add_child(v)
-		v.position = Vector2(8 + (n % 3) * 424, 6 + (n / 3) * 238)
-		n += 1
-	await _wait(0.4)
-	await snap.call(prefix + "_scenes.png")
-	wall.queue_free()
 	# the desks
 	var glass := Vector3(Interrogation.GLASS_X, 0, Interrogation.GLASS_Z)
 	for spot: Array in [["glass", glass + Vector3(2.6, 0.05, 1.5), glass + Vector3(0.2, 0.9, 0.2)], ["desk", Vector3(-5.75, 0.05, -1.35), Vector3(-5.55, 0.78, -2.3)]]:

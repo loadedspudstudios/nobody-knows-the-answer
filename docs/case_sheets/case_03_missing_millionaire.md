@@ -46,27 +46,20 @@ Eccentric shipping millionaire Reginald Vanderhoff vanished from his own 70th bi
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D1] Quick word: Percy Vanderhoff** (interview, Suspect Files)  
-  _Percy's trousers are still damp. He insists it's fashion._  
-  - What do you do for a living? (locks 20s): "I'm an entrepreneur. I have many ventures. Most of them are 'pending'."  
-  - Why is there sand in your punch?: "Sand? In punch? That's a garnish."  
-  - Nice sweater. Pastel?: "Seafoam. Thank you for noticing."  
-- **[D2] Quick word: Cassandra Vanderhoff** (interview, Suspect Files)  
-  _Cassandra keeps checking her phone. It says 'Sis'._  
-  - Who did you call at 21:28?: "My sister! I was in the garden planning Reggie's surprise cruise. Which is ruined now. Thanks, kidnapper."  
-  - Do you inherit everything? (locks 20s): "Half goes to the yacht club. The other half to his cat. I get the cake."  
-  - What's your favorite cake?: "The one nobody has cut yet. Somebody cut the cake, please."  
-- **[D3] Quick word: Mr. Higgins** (interview, Suspect Files)  
-  _Mr. Higgins stands perfectly straight. His bag clinks._  
-  - What's in the bag?: "...Three bottles of the 1982. After thirty-one years, a retirement gift. To myself. From the cellar. I am deeply ashamed."  
-  - Did you see Reginald leave? (locks 20s): "Master Reginald took a note from his coat at 21:10 and smiled. Then he went toward the garden."  
-  - Can you make me a sandwich?: "I am off duty. But yes."  
+- **[D1] Build the timeline** (timeline, Suspect Files)  
+  _Put the night in order. The gap says what to ask._  
+  - What do you do for a living?: "PERCY VANDERHOFF: What do you do for a living?
+I'm an entrepreneur. I have many ventures. Most of them are 'pending'."  
+  - Who did you call at 21:28?: "CASSANDRA VANDERHOFF: Who did you call at 21:28?
+My sister! I was in the garden planning Reggie's surprise cruise. Which is ruined now. Thanks, kidnapper."  
+  - What's in the bag?: "MR. HIGGINS: What's in the bag?
+...Three bottles of the 1982. After thirty-one years, a retirement gift. To myself. From the cellar. I am deeply ashamed."  
 - **[D4] Warrant request (the judge signs one)** (warrant, Suspect Files)  
   _The judge will sign exactly one warrant today. The records go to Intel._  
   - The cellar inventory: "Granted. Three bottles missing. Intel already suspects the butler. Not this case."  
   - The catering company's van log: "Granted. The van never moved. 'It was full of shrimp.'"  
   - Gull Island Marina Cafe Wi-Fi log ✔ → E17 after 30s: "Warrant granted. The Wi-Fi log reaches Intel in about 30 seconds."  
-- **[D19] Quick word: Percy Vanderhoff, about his shoes** (interview, Suspect Files) · opens when Forensics Specialist pins E10  
+- **[D19] Catch the lie: Percy Vanderhoff, about his shoes** (lie, Suspect Files) · opens when Forensics Specialist pins E10  
   _Percy has put his feet behind a plant._  
   - When did you last wear these? ✔ → E37: "Tonight. For dancing. Only dancing..."  
   - Can I try them on? (locks 20s): "They're a forty-three. And damp."  
@@ -116,7 +109,7 @@ Eccentric shipping millionaire Reginald Vanderhoff vanished from his own 70th bi
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
 - **[D5] Lift the print: yacht wheel** (lift, Print Compare)  
-  _Dust the wheel, then pick the best of three lifts._  
+  _Brush it clean. Tell the Lead what you see._  
   - Lift 1: salty but clean ridges ✔ → E18: "Clean lift! It's in Print Compare now."  
   - Lift 2: a seagull footprint (locks 15s): "A seagull. It also has no alibi, but it can't send email."  
   - Lift 3: sunscreen smear → inconclusive, E38: "SPF 50. Very responsible. Very useless."  
@@ -147,6 +140,7 @@ Eccentric shipping millionaire Reginald Vanderhoff vanished from his own 70th bi
   - Whose print is it? **Percy Vanderhoff** ✔ ("Ridge for ridge. It's a match.") / Cassandra Vanderhoff ("The ridges don't meet.") / Mr. Higgins ("Not even close. Different hand.")  
 
 - **[J2] Threads on the boathouse latch** (compare, Lab Request) → E40 (Lab: threads on the latch)  
+  - Somebody shredded the note that came with it. Put it back together (mini game)  
   - Whose clothes got caught? **Percy's sweater** ✔ ("Same knit, same pink. Cashmere.") / Higgins's tailcoat ("Too dark, and far too well ironed.") / Cassandra's gown ("No sparkle. Cassandra's gown leaves sparkle.")  
 
 
@@ -198,8 +192,8 @@ Eccentric shipping millionaire Reginald Vanderhoff vanished from his own 70th bi
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
-- **[D8] Cross-reference two logs** (crossref, Surveillance)  
-  _Pick a pair of entries. If they line up, the station prints a MATCH card for the board._  
+- **[D8] Find the fake: lost property** (crossref, Surveillance)  
+  _One thing on the tray isn't real._  
   - Cassandra's call 21:28 + boathouse door 21:20 (locks 15s): "Close in time, but her phone was in the garden, not the boathouse. Sis says hi."  
   - Yacht departs 21:25 + overdue loan notice: "Interesting together, but not a time match."  
   - Yacht at Gull Island 23:05 + ransom email 23:47 ✔ → E21: "MATCH! Printing a timeline card."  
@@ -208,8 +202,8 @@ Eccentric shipping millionaire Reginald Vanderhoff vanished from his own 70th bi
   - Gull Island Marina Cafe: ""A young man in a pastel sweater used our Wi-Fi last night and didn't buy anything. Also there's an old man here yelling about cake.""  
   - Lucky Seven Lending: ""Calling for Percy Vanderhoff. Tell him we're very patient people. Until Friday.""  
   - 'Sis' (from Cassandra's phone): ""Is the cruise still a surprise? Tell Reggie nothing! Oh no. Is he missing? Is the cruise off?""  
-- **[D17] Cross-reference: 23:35 at the side door** (crossref, Surveillance) · opens when Field Investigator pins E14  
-  _Somebody came in wet at 23:35. What else happened just before that?_  
+- **[D17] Find the fake: 23:35 at the side door** (crossref, Surveillance) · opens when Field Investigator pins E14  
+  _One thing on the tray isn't real._  
   - Cassandra's call ends 21:41 + side door 23:35 (locks 15s): "No match. That's just two people being late."  
   - Yacht back at the dock 23:30 + side door 23:35 ✔ → E35: "MATCH! Printing a timeline card."  
   - Catering van 20:10 + side door 23:35 (locks 15s): "No match. The van never moved. Neither did the shrimp."  
@@ -288,53 +282,54 @@ Eccentric shipping millionaire Reginald Vanderhoff vanished from his own 70th bi
   - Wine cellar (locks 15s): "Bottles, dust, and one butler's guilty footprint. No Reginald."  
   - Gull Island ✔ → E34: "The only thing past the dock that a yacht can reach. Trail map filed."  
   - Catering van (locks 15s): "Forty vol-au-vents. None of them Reginald."  
+- **[D21] Follow the details: who saw it?** (faces, Witness Statements)  
+  _Somebody saw it happen. Find their face._  
+  - The face that fits ✔ → next hop: "It's Tyler! You can ring them now."  
 
 - **[J6] Interview: Tyler, valet** (witness, Witness Statements) → E23 (Signed statement: Tyler, valet)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: **Where were you standing?** ✔ ("Side door. It's where the snacks come out.") / Best car tonight? ("A golf cart. Great manners.") / Do you like punch? ("I've seen what it does to people.")  
   - Ask: How many cars did you park? ("Forty. I know where thirty-nine are.") / **How wet was he?** ✔ ("To the knees. Like he'd walked out of the sea.") / Did you try the shrimp? ("The shrimp tried me.")  
   - Ask: Were you tipped well tonight? ("Two dollars and a breath mint. Worst party ever.") / Can I borrow a car? ("No.") / **Which way did Percy come from?** ✔ ("Huh. Now that you ask...")  
 
 - **[J7] Interview: Bunny Ashcombe, guest** (witness, Witness Statements) → E32 (Signed statement: Bunny Ashcombe)  
-  - Friendly: 3 questions, half sure at best. Professional: 3 questions, needs 2 good ones. Aggressive: skips the middle question, needs both. The last question always counts  
+  - Phone a witness (mini game), then 3 questions. Needs 2 good ones and the last one. SURE with all 3 good and nobody hung up on  
   - Ask: Nice party? ("The balloons were excellent company.") / **How close were you?** ✔ ("Close. It was a big room, though.") / Did you bring a gift? ("I brought myself.")  
   - Ask: What were you wearing? ("Most of it.") / Who made the cake? ("Somebody very brave.") / **Did he ever say a full sentence?** ✔ ("Not a sentence, no. More of a presence.")  
   - Ask: What did Percy say about yachts? ("'Mm.' And 'yes'. Mostly 'mm'.") / Did you see Reginald leave? ("Reginald who? Oh, the birthday boy! Is he still in the bathroom?") / **How many champagnes had you had?** ✔ ("Define 'had'...")  
 
 - **[J8] Scene visit: Vanderhoff Mansion** (scene, Scene Photos) → E24 (Close-up: party photo booth strip)  
-  - Boathouse **The mooring rope** ✔ ("Still dripping. Tied in a great hurry.") / A deckchair ("Occupied by a crab.") / The oars ("Gold plated. Nobody has ever rowed here.")  
-  - Side door A stone lion ("It's wearing a party hat. It suits him.") / **The doormat** ✔ ("Salt water, and one strand of seaweed.") / The hedge ("Clipped to look like a yacht.")  
-  - Party photo booth The cake ("Uncut. Everybody is still upset.") / **The window behind the guests** ✔ ("Two people on the boathouse path.") / The DJ booth ("DJ Spinz, mid-air. Majestic.")  
+  - Search the scene (mini game) finds Boathouse: The mooring rope ("Still dripping. Tied in a great hurry."); Side door: The doormat ("Salt water, and one strand of seaweed."); Party photo booth: The window behind the guests ("Two people on the boathouse path.")  
 
 - **[J9] Which boat was it?** (identify, Scene Photos) → E43 (ID report: the boat)  
-  - A crab fisherman saw one go by. The harbor patrol ("You could see this one from space.") / **The Golden Goose** ✔ ("That's a goose. No doubt about it.") / The catering dinghy ("That goose is a pate platter.")  
+  - A crab fisherman saw one go by. What fits the description? (mini game) finds **The Golden Goose**: White hull, Goose on the front, No lights on  
 
-## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees the tells)
+## Interrogation Room (Field interviews 1 of 3 suspects; the Lead behind the glass sees their nerves)
 
-Stance on the sore question adds stress (good cop +1, silent +2, bad cop +3); on another question only bad cop adds 1. Stress 7+ = lawyer, interview over. Stress 4-6 after round 3 = crack.
+Ask the sore question the way the chart in the manual says: once in 2 rounds (easy) or twice in 3 (tricky, brutal) and they crack. In brutal drawers they want a lawyer after 2 mistakes.
 
 **Percy Vanderhoff** · cracks → E16 (Interview: Percy Vanderhoff (cracked)): "Fine! FINE. It was a boat. A small boat. A boat-ette."  
-- Round 1: sore = "Did you leave the ballroom tonight?" · tell: _He re-ties the sweater on his shoulders every time someone says 'leave'._  
+- Round 1: sore = "Did you leave the ballroom tonight?" · why: _He re-ties the sweater on his shoulders every time someone says 'leave'._  
   lie: "Leave? The ballroom? Never. I was the ballroom. I was its heart." · calm: "I gave a toast. It was moving. People wept. Mostly from the punch."  
-- Round 2: sore = "Why are your clothes wet?" · tell: _He wiggles his damp boat shoes whenever anyone says 'wet'._  
+- Round 2: sore = "Why are your clothes wet?" · why: _He wiggles his damp boat shoes whenever anyone says 'wet'._  
   lie: "Punch. It was punch. Salty punch. A coastal recipe." · calm: "Emails? I don't know how emails work. I have people for that."  
-- Round 3: sore = "Any debts we should know about?" · tell: _He goes pale at the word 'debt'. Paler than the sweater._  
+- Round 3: sore = "Any debts we should know about?" · why: _He goes pale at the word 'debt'. Paler than the sweater._  
   lie: "Debts? I'm an entrepreneur. We don't have debts. We have 'runway'." · calm: "Uncle Reggie is a dear. Was. Is! Is a dear."  
 
 **Cassandra Vanderhoff** · cracks → E25 (Interview: Cassandra Vanderhoff (rattled)): "All right. I stepped out. I saw them go."  
-- Round 1: sore = "Did you leave the ballroom tonight?" · tell: _She lowers her sunglasses whenever someone asks if she left. Then puts them back._  
+- Round 1: sore = "Did you leave the ballroom tonight?" · why: _She lowers her sunglasses whenever someone asks if she left. Then puts them back._  
   lie: "I didn't move. Not one sequin. Ask the sequins." · calm: "I was in the ballroom. Everyone saw me. I'm very hard to miss."  
-- Round 2: sore = "Who had the boathouse key?" · tell: _Her hand goes to her clutch whenever keys come up. Something jingles._  
+- Round 2: sore = "Who had the boathouse key?" · why: _Her hand goes to her clutch whenever keys come up. Something jingles._  
   lie: "Keys? I don't carry keys. I carry a small, empty purse." · calm: "This gown cost more than your car. It does not get wet."  
-- Round 3: sore = "Who inherits the fortune?" · tell: _She stiffens at the word 'inherit'. Everyone looks at her when they say it._  
+- Round 3: sore = "Who inherits the fortune?" · why: _She stiffens at the word 'inherit'. Everyone looks at her when they say it._  
   lie: "I don't even know what's in the will. I've never read it. Twice." · calm: "Reginald and I were very happy. He liked boats. I liked shoes."  
 
 **Mr. Higgins** · cracks → E26 (Interview: Mr. Higgins (rattled)): "Very well. My bag. And the boat. In that order."  
-- Round 1: sore = "Where were you at 21:15?" · tell: _His eyebrows rise a millimetre whenever 21:00 comes up. For him, that's screaming._  
+- Round 1: sore = "Where were you at 21:15?" · why: _His eyebrows rise a millimetre whenever 21:00 comes up. For him, that's screaming._  
   lie: "Serving drinks. In the ballroom. With great dignity and no detours." · calm: "Thirty-one years. I have never left a ballroom without permission."  
-- Round 2: sore = "Who had the boathouse key?" · tell: _He straightens his gloves whenever the boathouse comes up._  
+- Round 2: sore = "Who had the boathouse key?" · why: _He straightens his gloves whenever the boathouse comes up._  
   lie: "The boathouse key is where it always is. I assume. I haven't looked. Tonight." · calm: "Butlers do not get wet, sir. It is in the contract."  
-- Round 3: sore = "How did Reginald treat you?" · tell: _His jaw sets whenever anyone asks how Reginald treated him._  
+- Round 3: sore = "How did Reginald treat you?" · why: _His jaw sets whenever anyone asks how Reginald treated him._  
   lie: "Mr. Vanderhoff is a fine employer. Thirty-one years. No raise. Fine employer." · calm: "I inherit nothing. I have made peace with that. Mostly."  
 
 ## Forensics Lab (Forensic runs one sample per case; wrong pick locks 10 s, wrong reagent order foams over for 20 s)
@@ -420,9 +415,9 @@ Percy owed $1.8M to Lucky Seven Lending. He left a note luring Reginald to the b
 **Evidence chains** (pinning the first item opens the task; the other department sees only the kind of task until then)
 
 - Intelligence Analyst pins E04 (Boathouse sensors and yacht GPS) → Field Investigator gets D16 (Last seen trail: Reginald) → E34 · reconstruct, waiting card: "The trail of sightings"
-- Field Investigator pins E14 (Witness: Tyler, valet) → Intelligence Analyst gets D17 (Cross-reference: 23:35 at the side door) → E35 · alibi, waiting card: "Two records to compare"
+- Field Investigator pins E14 (Witness: Tyler, valet) → Intelligence Analyst gets D17 (Find the fake: 23:35 at the side door) → E35 · alibi, waiting card: "Two records to compare"
 - Lead Investigator pins E01 (Statement: Percy Vanderhoff) → Forensics Specialist gets D18 (Lab test: the party punch bowl) → E36 · statement, waiting card: "A second sample to test"
-- Forensics Specialist pins E10 (Coat check: Percy's boat shoes) → Lead Investigator gets D19 (Quick word: Percy Vanderhoff, about his shoes) → E37 · identify, waiting card: "One more question for a suspect"
+- Forensics Specialist pins E10 (Coat check: Percy's boat shoes) → Lead Investigator gets D19 (Catch the lie: Percy Vanderhoff, about his shoes) → E37 · identify, waiting card: "Somebody told a lie"
 
 **Every replay is dealt again** (P20-03): locker code, Archive box, CCTV decoys, suspect order and minigame options, plus:
 
