@@ -12,6 +12,8 @@ four players. So use it to compare cases and to spot one that sits in the wrong 
 tools/busy_report.py: it prints the real win rate per drawer from the playtest log, and that is what solve_target should
 be judged against.
 
+P34-13: a case with several culprits is dealt with all of them, and needs every clue of its proof. A step can be one clue.
+
 It assumes a first visit. A team that has seen a case's answer solves it every time, which is why lost cases in the
 last two drawers don't print theirs.
 """
@@ -105,13 +107,14 @@ def play(c, t, dealt, rnd):
     held = [sum(1 for i in seen if owner[role_of[i]] == p) for p in range(n)]
 
     def shared(i):  # a sheet of paper is the sure way to show somebody; saying it out loud works for sharper teams
+        if i in c.get("hung", []): return True  # P34-13: it hangs on the board already
         return i in seen and rnd.random() < min(1.0, t["paper"] * len(slots[owner[role_of[i]]]) / (0.75 * held[owner[role_of[i]]]) + 0.55 * skill)
 
     fr = c.get("frame")
     through = fr is not None and any(i in seen and rnd.random() < THROUGH[0] + THROUGH[1] * skill for i in fr["cleared_by"])
     noise = 1.0 - NOISE * max(0, len(c["reliability"]["untrue"]) - 3)
     for q in ("who", "how", "why"):
-        ends = [[shared(k["a"]), shared(k["b"])] for k in c["key_links"] if k["answers"] == q]
+        ends = [[shared(k[x]) for x in ("a", "b") if k[x]] for k in c["key_links"] if k["answers"] == q]
         if any(all(e) for e in ends) and rnd.random() < (SEE_LINK[0] + SEE_LINK[1] * skill) * noise: p = SURE
         elif fr is None or through: p = (HALF_LINK + 0.3 * (skill - 0.5) + (0.12 if any(any(e) for e in ends) else -0.1)) * noise
         else: p = FRAMED_RIGHT if fr[q] == c["solution"][q] else FOOLED

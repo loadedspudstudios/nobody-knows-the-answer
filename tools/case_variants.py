@@ -1,6 +1,7 @@
 """P20-03: the Python twin of src/case/case_variation.gd. Same seed in, same case out.
 Change both together; tools/check_variants.py compares them. The validator uses this to sweep 50 seeds per case."""
 import copy
+import case_endings
 
 ROLES = ["lead", "forensic", "intel", "field"]
 DECOY_GAP_MIN = 6
@@ -64,12 +65,16 @@ def decoy_ok(cc, t):
     return len(seen) >= 2
 
 
-def apply(base, seed):
+def apply(base, seed, ending=None):
+    """`ending`: for the validator, to look at one culprit without waiting for a seed that picks them."""
     c = copy.deepcopy(base)
     vary = c.pop("vary", {})
     c["variant"] = {"seed": seed, "herring": 0}
     if c.get("condition") == "muted": c["muted_role"] = "field"
-    if seed == 0: return c
+    if seed == 0:
+        for k in ("endings", "shared", "tasks"): c.pop(k, None)
+        return c
+    if base.get("endings"): c = case_endings.compose(c, base["endings"][case_endings.pick(base, seed) if ending is None else ending])  # P34-05
     r = Roll(seed)
     pool = vary.get("herrings", [])
     h = r.pick(len(pool) + 1)

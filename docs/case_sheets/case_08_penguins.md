@@ -86,10 +86,12 @@ On my back, in a flamingo pond. Two million people saw it."
 **Evidence Exam**
 
 - **[E09] A small yellow raincoat**  
-  A child's raincoat from a bin at the harbour. Wet on the INSIDE. The sleeves were never used. In the pocket, a cloakroom slip: 'Zoo lost property is in the CCTV evidence locker. Code 539.'
+  A child's raincoat from a bin at the harbour. Wet on the INSIDE. The sleeves were never used. The pocket is full of pool water.
   *Leads once packed: look closer at the raincoat (D6)*
 - **[E17] Detail: inside the hood** · *hidden until unlocked by D6#2*  
   Folded inside the raincoat's hood is a tiny paper hat, hand-made, with 'ROYAL ICES' on it in crayon. There is a bite out of the brim.
+- **[E42] Sir Waddles's name plate**  
+  'SIR WADDLES. DO NOT TOUCH HIM. HE KNOWS WHAT HE IS DOING.' There is a bite out of one corner. On the back, a sticker: 'Zoo lost property is in the CCTV evidence locker. Code 539.'
 
 **Lab Request**
 
@@ -135,7 +137,7 @@ On my back, in a flamingo pond. Two million people saw it."
   - Ask a penguin (locks 20s): "Eleven penguins, no comment."  
 
 - **[J1] Souvenir mug, full of fish** (exam, exam table in the Forensics Lab) → E37 (Print on the souvenir mug)  
-  - Turn the mug. Shine the lamp. Click the print. Smear A ("Sprats. The mug is full of sprats.") / Smear B ("Penguin. He had a look.") / **Fingerprint** ✔ ("Ridges! That's a fingerprint.")  
+  - Turn the mug. Shine the lamp. Click the print. Smear A ("Herring. The mug is full of herring.") / Smear B ("Penguin. He had a look.") / **Fingerprint** ✔ ("Ridges! That's a fingerprint.")  
   - Photograph it dead centre (a sloppy shot is INCONCLUSIVE; take another)  
   - Whose print is it? Nina Patel ("Look at the middle. It turns the wrong way.") / **Rex Calloway** ✔ ("Ridge for ridge. It's a match.") / Dolly Vance ("Not even close. Different hand.")  
 
@@ -190,6 +192,11 @@ On my back, in a flamingo pond. Two million people saw it."
   At 15:04 Rex is serving at his van on CAM 03 and leaving by the main gate on CAM 02 with a child. The one at the van is a six-foot plastic ice cream cone in his spare hat and apron. It has served two people.
 - **[E39] Still: the gift shop** · 14:52 · *hidden until unlocked by J4*  
   A frame from the gift shop at 14:52. Rex Calloway is measuring a very small raincoat against his knee. He looks pleased with it.
+- **[E43] Sir Waddles's feeding chart** · 14:30  
+  14:00 kitchen door: asked for lunch, loudly  
+  14:15 weighing room: 62 cm, 6 kg, bit the scales  
+  14:30 penguin pool: at home. Ate four herring and one finger  
+  16:00 penguin pool: not at home
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
@@ -240,8 +247,8 @@ On my back, in a flamingo pond. Two million people saw it."
   I didn't count at quarter to three. I went and bought an ice cream. Nobody served me! There was only that big plastic cone, in a paper hat. I waited ten minutes. I said please to it.
 - **[E24] Interview: Dolly Vance (rattled)** · *hidden until unlocked by interview S3*  
   All right, I love penguins. I have a penguin lamp. When I fell over I saw a yellow raincoat go past with a man in a paper hat, and I thought, that child has beautiful posture.
-- **[E29] Witness: Mr. Boggs, bench by the gate** · 15:03  
-  That phone girl with the sunglasses went right past my bench at three minutes past three, with a penguin tucked under her arm. Black and white. Didn't wriggle.
+- **[E29] Witness: Mr. Boggs, bench by the gate** · 14:20  
+  That phone girl with the sunglasses went right past my bench at twenty past two, with a penguin tucked under her arm. Black and white. Didn't wriggle.
 - **[E30] Signed statement: Mr. Boggs** · *hidden until unlocked by J7*  
   It didn't wriggle because it had a zip. And a shoulder strap. My wife had a handbag like that. I called it a penguin too. She's not my wife any more.
 - **[E31] Sealed statement: the vet** · 14:45 · *hidden until unlocked by visitor at the front desk*  
@@ -260,7 +267,7 @@ On my back, in a flamingo pond. Two million people saw it."
 **Location Map**
 
 - **[E13] Zoo and harbour map**  
-  Penguin pool, gift shop, main gate: a straight walk, five minutes. Ice cream pitch 2 outside the gate has been empty since 15:15. Note in the margin: 'Trader complaints: Records Archive, PERSONNEL, filed 2 Aug, box PR-33.'
+  Penguin pool, gift shop, main gate: a straight walk, five minutes. The flamingo pond is on the far side of the hill. Note in the margin: 'Old complaints: Records Archive, PERSONNEL, filed 2 Aug, box PR-33.'
   *Leads once packed: check the walking times (D14)*
 - **[E32] Trail map: pool to harbour** · 15:40 · *hidden until unlocked by D16#1*  
   The trail: penguin pool, gift shop, main gate, then a small van to the harbour. There's a queue all the way round the lighthouse. Everyone in it has a plaster on one finger.
@@ -309,23 +316,23 @@ Ask the sore question the way the chart in the manual says: once in 2 rounds (ea
 - Round 1: sore = "Where were you at quarter to three?" · why: _She blows her whistle very quietly whenever anyone says quarter to three._  
   lie: "Counting! One, two, all the way up. It takes ages. Twelve of them." · calm: "I'm here every day. Ask the sardines."  
 - Round 2: sore = "Do you like penguins?" · why: _She wipes her eyes with a sardine when anyone asks if she likes penguins._  
-  lie: "They're colleagues. Strictly colleagues. I don't have favourites. He's my favourite." · calm: "Sprats? We use herring. They'd write to the papers."  
+  lie: "They're colleagues. Strictly colleagues. I don't have favourites. He's my favourite." · calm: "Herring. If it was anything else they'd write to the papers."  
 - Round 3: sore = "What happens if he isn't back by five?" · why: _She grips her clipboard at the words 'by five'. It says 'TWELVE' in fresh ink._  
   lie: "Nothing happens. I've already written twelve. In pen." · calm: "I wouldn't take one home. I live with them already."  
 
 **Rex Calloway** · cracks → E14 (Interview: Rex Calloway (cracked)): "Turn off the light. He doesn't like the light. I mean I don't."  
 - Round 1: sore = "Have you ever been inside the zoo?" · why: _Sprinkles fall out of his beard when anyone says 'inside the zoo'._  
-  lie: "Inside? Me? It's an outside job. Ice cream. Outside. I'd melt." · calm: "Loads of people saw me at my van. Very tall fellow, wasn't I."  
-- Round 2: sore = "Tell me about a yellow raincoat." · why: _He hums loudly over the word 'raincoat'._  
-  lie: "It wasn't raining. So nobody bought one. For anyone. Of any height." · calm: "I like all animals. Equally. From the van."  
+  lie: "Inside? Me? It's an outside job. Ice cream. Outside. I'd melt." · calm: "Loads of people saw me at my van. Well. Four."  
+- Round 2: sore = "Did you take anything out of the zoo?" · why: _He hums loudly over the word 'take'._  
+  lie: "Take? I give. Cones. To people. For money. I've never taken anything off anyone." · calm: "I like all animals. Equally. From the van."  
 - Round 3: sore = "How's business?" · why: _His paper hat goes damp when anyone asks about business._  
-  lie: "Booming. Always booming. Since about 15:40." · calm: "Me? With a penguin? I'd give him a stool. As an example."  
+  lie: "Booming. Always booming. Ask my calculator. Don't ask my calculator." · calm: "Me? With a penguin? I'd give him a cone. He'd bite it."  
 
 **Dolly Vance** · cracks → E24 (Interview: Dolly Vance (rattled)): "Don't film this. I have a penguin lamp."  
 - Round 1: sore = "Who saw you this afternoon?" · why: _Her thumb stops scrolling when anyone asks who saw her. That never happens._  
   lie: "Nobody. I'm a very private person. Two million people. Very private." · calm: "I've got a press pass. I go in, I film, I leave."  
 - Round 2: sore = "Do you like penguins?" · why: _She takes her sunglasses off at the word 'penguins'. She has kind eyes._  
-  lie: "Ew. Penguins. With their little faces. And their little walk. Ew." · calm: "I don't do yellow. It fights with the filter."  
+  lie: "Ew. Penguins. With their little faces. And their little walk. Ew." · calm: "I took photos. That's what taking is, for me."  
 - Round 3: sore = "What would you do with a penguin?" · why: _She smiles before she can stop herself when anyone says 'what would you do with a penguin'._  
   lie: "Nothing. Certainly not knit him a jumper. I haven't got the pattern here." · calm: "Business is numbers. Mine are fine."  
 
@@ -342,7 +349,7 @@ Ask the sore question the way the chart in the manual says: once in 2 rounds (ea
 - CAM 01 Flamingo pond (garden): giant sunglasses, phone 14:30-15:20; family with balloons 14:36-14:47  
 - CAM 02 Main gate (gate): striped apron, paper hat 15:01-15:07; very short, yellow raincoat 15:01-15:07; family with balloons 15:12-15:20  
 - CAM 03 Ice cream pitch 2 (street): striped apron, paper hat 14:31-15:14; visor, wet boots 14:45-14:55  
-- Evidence locker: code **539**, printed on E09 (A small yellow raincoat, Forensics Specialist) · unlocks → E27 (Locker: a dropped shopping list)
+- Evidence locker: code **539**, printed on E42 (Sir Waddles's name plate, Forensics Specialist) · unlocks → E27 (Locker: a dropped shopping list)
 
 ## Records Archive (any role cranks open an aisle, picks a shelf, then a box; wrong box locks 3 s, 1 in 3 wrong boxes is a misfiled gag)
 
@@ -373,7 +380,7 @@ Ice cream sales were down, so Rex Calloway ordered a sign saying 'COME AND MEET 
 **Same Event, Two Views (host only; strung together they flag ?!)**
 
 - **V1: Did Nina count the penguins at 14:45?** E01 (Statement: Nina Patel, Lead Investigator) vs E05 (Penguin house door log, Intelligence Analyst): **E05 is right**, explained by E23 (Interview: Nina Patel (rattled)). Nina says she counted twelve; her card wasn't used between 14:36 and 15:50. Her interview admits she was queueing for ice cream.
-- **V2: Where was Dolly at 15:03?** E29 (Witness: Mr. Boggs, bench by the gate, Field Investigator) vs E07 (Dolly's live video, Intelligence Analyst): **E07 is right**, explained by E30 (Signed statement: Mr. Boggs). Mr. Boggs saw a black and white handbag; Dolly was live on video with the flamingos from 14:40 to 15:31.
+- **V2: Where was Sir Waddles at 14:20?** E29 (Witness: Mr. Boggs, bench by the gate, Field Investigator) vs E43 (Sir Waddles's feeding chart, Intelligence Analyst): **E43 is right**, explained by E30 (Signed statement: Mr. Boggs). Mr. Boggs saw a black and white handbag; the feeding chart has Sir Waddles at his lunch at 14:30.
 
 **Unreliable witnesses**
 
@@ -382,7 +389,7 @@ Ice cream sales were down, so Rex Calloway ordered a sign saying 'COME AND MEET 
 **Doubtful mark → verification lead**
 
 - E29 (Witness: Mr. Boggs, bench by the gate) → Field Investigator: Call Mr. Boggs (Witness Statements).
-- E07 (Dolly's live video) → Intelligence Analyst: Watch Dolly's live video again (Phone and Email Logs).
+- E43 (Sir Waddles's feeding chart) → Intelligence Analyst: Read the feeding chart again (Camera and Keycard Logs).
 - E01 (Statement: Nina Patel) → Intelligence Analyst: Check the penguin house door log (Camera and Keycard Logs).
 - E05 (Penguin house door log) → Lead Investigator: Ask Nina about the 14:45 count (Suspect Files).
 
@@ -398,6 +405,104 @@ Ice cream sales were down, so Rex Calloway ordered a sign saying 'COME AND MEET 
 - **WHO:** E02 (Statement: Rex Calloway, Lead Investigator) —contradicts→ E04 (Gate and gift shop log, Intelligence Analyst)
 - **HOW:** E11 (Witness: Tam, gift shop, Field Investigator) —linked→ E09 (A small yellow raincoat, Forensics Specialist)
 - **WHY:** E06 (Orders: Rex's Royal Ices, Intelligence Analyst) —supports→ E02 (Statement: Rex Calloway, Lead Investigator)
+
+## The 3 ways it could have happened
+
+Everything above is how the case was first written. In a real game one of these is dealt (theme: kidnapping). The mini games that can earn a clue are in brackets.
+
+### Rex Calloway
+
+Walked him out of the gate in a child's raincoat. A star attraction for an ice cream van. Ice cream sales were down, so Rex Calloway ordered a sign saying 'COME AND MEET A REAL PENGUIN' before he had one. He braved the geese, buttoned Sir Waddles into a yellow raincoat from the gift shop, took him by the flipper and walked him out of the main gate at 15:05 as a very short child. Sir Waddles was found on a stool in the van at the harbour, biting customers.
+
+- **WHO:** E02 (Statement: Rex Calloway) contradicts E04 (Gate and keycard log). Rules out Nina Patel and Dolly Vance.
+- **HOW:** E12 (Scene photo: the ice cream freezer) supports E10 (Report: the zoo's laundry). Rules out Hid him in an ice cream freezer on wheels and Sent him out with the zoo's laundry.
+- **WHY:** E15 (Order: one painted sign). Rules out A video that gets ten million views and To take him home as a pet.
+- On the board already: E10 with 3 players, E04 too with 2
+
+| | Clue | Earned by | Says |
+|---|---|---|---|
+| **needed** | E04 Gate and keycard log (intel) | D8, J4, J5 | 14:40 Press pass 7: flamingo pond, live on video, until 15:31 / 14:45 Keeper card 5: penguin pool. Counted: twelve / 14:50 Keeper card 5: tortoise house, with the vet, until 15:50 / 14:52 Day ticket 88 IN, main gate. Trade discount / 15:05 Day ticket 88 OUT, main gate, walking slowly |
+| **needed** | E12 Scene photo: the ice cream freezer (field) | D14, J8, J9 | The zoo café has the only ice cream freezer on wheels. The lid is frozen shut and the wheels are frozen to the floor. A note says 'BACK IN JUNE'. Nobody has put anything in it since last summer. |
+| **needed** | E10 Report: the zoo's laundry (forensic) | D7, D18, J2 | The whole of today's laundry was unfolded: forty towels, nine aprons, one sock. No feathers, no fish, no bite marks. A penguin who sheds when he's annoyed was never in there. |
+| **needed** | E15 Order: one painted sign (lead) | D1, D4, D19 | A sign painter's bill, three days old: 1 sign, 'COME AND MEET A REAL PENGUIN! FREE WITH ANY TWO SCOOPS.' 1 stool, extra small. Under 'Where shall we hang it?' somebody wrote 'on the van'. |
+|  | E16 Print on the side gate latch (forensic) | D5, J1 | One clear thumb on the latch of the side gate, a bit sticky. Compare it with the three print cards. |
+|  | E18 Lab result: a wet button (forensic) | D18, D7, J2 | A yellow plastic button from beside the pool, off a very small raincoat. One black feather is caught in the hole. The lab says it came off during an argument. |
+|  | E20 A sales book (intel) | J3, D11 | Monday 4 cones. Tuesday 3 cones. Wednesday 1 cone, refunded. Today from 15:40: 61 cones. Written beside it: 'HE IS A STAR', and a small drawing of a penguin in a crown. |
+|  | E39 Still: the gift shop (intel) | D17 | A frame from the gift shop at 14:55. Somebody in a paper hat is measuring a very small raincoat against their knee. They look pleased with it. |
+|  | E21 Signed statement: Tam, gift shop (field) | J6 | Beard, with sprinkles in it. He bought our smallest raincoat and paid in sticky coins. He asked if it came with a longer nose. I thought, poor kid. |
+|  | E22 Close-up: the main gate (field) | J8, J9, D14 | Somebody in a striped apron holds hands with a very small person in a yellow raincoat. Under the hood: a beak. The grown-up is looking at the sky and whistling. |
+|  | E32 Trail map: pool to harbour (field) | D16 | Kitchen, scales, pool, and then a small van to the harbour. There's a queue all the way round the lighthouse. Everyone in it has a plaster on one finger. |
+|  | E23 Interview: Nina Patel (rattled) (field) | a side room or the visitor | All right. I counted twelve, and then I gave Sir Waddles an extra sardine and told him he was pretty. We're not meant to have favourites. When I came back from the tortoise he was gone, and there was a sprinkle in the pool. |
+|  | E14 Interview: Rex Calloway (cracked) (field) | a side room or the visitor | Look, he walked out with me! He held my hand! Flipper. I went past the GEESE for him. He has his own stool, he has a little hat, and he has bitten nine people, and they all came BACK. |
+|  | E24 Interview: Dolly Vance (rattled) (field) | a side room or the visitor | All right, I love penguins. I have a penguin lamp. But I was in that pond with the flamingos the whole time, and two million people watched me fall over. When I fell over I saw a yellow raincoat go past, and I thought, that child has beautiful posture. |
+|  | E25 Lab sequence: a yellow sleeve (forensic) | a side room or the visitor | Pool water, sprat oil and icing sugar, all in one hand-sized patch on a yellow sleeve. Somebody who sells sweets held a flipper all the way to the gate. |
+|  | E26 CCTV: two Rexes at 15:04 (intel) | a side room or the visitor | At 15:04 Rex is serving at his van on CAM 03 and leaving by the main gate on CAM 02. The one at the van is a six-foot plastic ice cream cone in his spare hat and apron. It has served two people. |
+|  | E27 Locker: a dropped shopping list (intel) | a side room or the visitor | Zoo lost property: a list on the back of an ice cream menu. 'Sprats: yes. Stool: yes. Raincoat: yes. Penguin: PENDING.' The last word has been crossed out and replaced with 'yes'. |
+|  | E28 Archive: an old warning letter (lead) | a side room or the visitor | Last winter's warning letter to a trader: 'Your sign said COME AND MEET A REAL SNOWMAN. It was your brother. He was very cold.' The answer: 'Next time I'll use a professional.' |
+|  | E31 Sealed statement: the vet (field) | a side room or the visitor | Nina was with me from ten to three until ten to four, holding the tortoise's head. It's a slow tortoise. She only let go once, to wave at a sardine. |
+
+### Nina Patel
+
+Sent him out with the zoo's laundry. To take him home as a pet. Nina Patel had asked five times to take Sir Waddles home for the weekend, and five times the zoo said no. At a quarter to three, when she should have been counting, she tucked him into the laundry trolley under forty towels and pushed him out past the gate. He was found in her bath, in a small knitted jumper, being read to.
+
+- **WHO:** E01 (Statement: Nina Patel) contradicts E04 (Gate and keycard log). Rules out Rex Calloway and Dolly Vance.
+- **HOW:** E12 (Scene photo: the ice cream freezer) supports E10 (Report: every raincoat in the zoo). Rules out Walked him out of the gate in a child's raincoat and Hid him in an ice cream freezer on wheels.
+- **WHY:** E15 (Order: one paddling pool). Rules out A star attraction for an ice cream van and A video that gets ten million views.
+- On the board already: E10 with 3 players, E04 too with 2
+
+| | Clue | Earned by | Says |
+|---|---|---|---|
+| **needed** | E04 Gate and keycard log (intel) | D8, J4, J5 | 14:40 Ice cream pitch 2, outside the gate: van open, till going, until 16:10 / 14:40 Press pass 7: flamingo pond, live on video, until 15:31 / 14:45 Penguin pool: count not done. No card used / 14:45 Keeper card 5: back corridor door, propped open with a boot / 15:04 Keeper card 5 OUT, main gate |
+| **needed** | E12 Scene photo: the ice cream freezer (field) | D14, J8, J9 | The zoo café has the only ice cream freezer on wheels. The lid is frozen shut and the wheels are frozen to the floor. A note says 'BACK IN JUNE'. Nobody has put anything in it since last summer. |
+| **needed** | E10 Report: every raincoat in the zoo (forensic) | D7, D18, J2 | Every child's raincoat in the zoo is still in the gift shop, on its peg, bone dry, with the price tag on. All seven. Nobody has bought, borrowed or worn one today. |
+| **needed** | E15 Order: one paddling pool (lead) | D1, D4, D19 | A paddling pool, a night light and one very small pair of slippers, to a home address. In the gift message: 'Welcome home, my darling. No more zoo. No more people. Just us.' |
+|  | E16 Print on the side gate latch (forensic) | D5, J1 | One clear thumb on the latch of the side gate, and a scale from a herring. Compare it with the three print cards. |
+|  | E18 Lab result: fluff by the pool (forensic) | D18, D7, J2 | White fluff from a zoo towel, on the floor beside the pool, where no towel should be. It's wrapped round one black feather, quite gently. |
+|  | E20 Five letters to the director (intel) | J3, D11 | Five letters, five answers. 'Can he come home with me for the weekend?' 'No.' 'For one night?' 'No.' 'For tea?' 'No.' Number six was never posted. It just says 'FINE.' |
+|  | E39 Still: the back corridor (intel) | D17 | A frame from the back corridor at 14:50. Somebody in wet boots is bending over a laundry trolley and telling the towels to be quiet. |
+|  | E21 Signed statement: Tam, gift shop (field) | J6 | A laundry trolley went past my door and the towels honked. The person pushing it honked too, very fast, and said it was her. She had a whistle on. |
+|  | E22 Close-up: the main gate (field) | J8, J9, D14 | A tall pile of white towels going out of the main gate on wheels. Between the third towel and the fourth there is a beak. It's asleep. |
+|  | E32 Trail map: pool to cottage (field) | D16 | Kitchen, scales, pool, and then little trolley wheels all the way to a cottage behind the zoo. There's splashing inside, and somebody is reading 'The Three Bears' out loud. |
+|  | E23 Interview: Nina Patel (cracked) (field) | a side room or the visitor | I asked FIVE TIMES. Politely! With cards! He's not a tap dancer, he's a tired old gentleman, and he wants a bath and a story. I put him under the towels. He was asleep before the gate. |
+|  | E14 Interview: Rex Calloway (rattled) (field) | a side room or the visitor | I've never been inside because of the geese. There. A goose got me when I was six. I've been outside that gate for eleven years, and I've never once gone in. I did see a pile of towels go by at four minutes past three. It looked very comfortable. |
+|  | E24 Interview: Dolly Vance (rattled) (field) | a side room or the visitor | All right, I love penguins. I have a penguin lamp. But I was in that pond with the flamingos the whole time, and two million people watched me fall over. Then a laundry trolley went past, and it smelled of herring, and I got a bit emotional. |
+|  | E25 Lab sequence: a wet towel (forensic) | a side room or the visitor | Pool water, herring oil and green wool from a keeper's mitten, all in one patch in the shape of a hug. The towel has been folded in the zoo's own special way. |
+|  | E26 CCTV: two Ninas at 15:04 (intel) | a side room or the visitor | At 15:04 Nina is queueing for an ice cream on CAM 03 and leaving by the main gate on CAM 02. The one in the queue is a mop in her spare visor. It has been waiting for eighteen minutes and nobody has minded. |
+|  | E27 Locker: a laundry list (intel) | a side room or the visitor | Zoo lost property: today's laundry list. '40 towels. 1 guest. DO NOT IRON THE GUEST.' Then, in smaller letters: 'He likes the soft side up.' |
+|  | E28 Archive: an old staff file (lead) | a side room or the visitor | A staff file from three years ago: 'Took a baby otter home for one night. Says she thought it was her scarf.' The answer underneath: 'It was a very affectionate scarf.' |
+|  | E31 Sealed statement: the vet (field) | a side room or the visitor | Nina was going to hold the tortoise at ten to three. She never came. I did it on my own. She sent a message at four: 'Sorry, busy, do penguins like bubbles, asking for a friend.' |
+
+### Dolly Vance
+
+Hid him in an ice cream freezer on wheels. A video that gets ten million views. Dolly Vance's flamingos were getting eleven likes a day. She borrowed the zoo café's ice cream freezer, slid Sir Waddles in between the choc ices and wheeled him to her studio by the beach for 'Penguin Reads The News'. It has nine million views so far. He was found under the ring light, biting the microphone.
+
+- **WHO:** E03 (Statement: Dolly Vance) contradicts E04 (Gate and keycard log). Rules out Nina Patel and Rex Calloway.
+- **HOW:** E12 (Scene photo: the raincoat rail) supports E10 (Report: the zoo's laundry). Rules out Walked him out of the gate in a child's raincoat and Sent him out with the zoo's laundry.
+- **WHY:** E15 (Draft: tonight's post). Rules out A star attraction for an ice cream van and To take him home as a pet.
+- On the board already: E10 with 3 players, E04 too with 2
+
+| | Clue | Earned by | Says |
+|---|---|---|---|
+| **needed** | E04 Gate and keycard log (intel) | D8, J4, J5 | 14:40 Ice cream pitch 2, outside the gate: van open, till going, until 16:10 / 14:45 Keeper card 5: penguin pool. Counted: twelve / 14:50 Keeper card 5: tortoise house, with the vet, until 15:50 / 14:55 Flamingo pond: empty, apart from flamingos / 14:55 Press pass 7: penguin pool, side gate / 15:04 Press pass 7 OUT, main gate |
+| **needed** | E12 Scene photo: the raincoat rail (field) | D14, J8, J9 | Every child's raincoat in the zoo is still in the gift shop, on its peg, bone dry, with the price tag on. All seven. Nobody has bought, borrowed or worn one today. |
+| **needed** | E10 Report: the zoo's laundry (forensic) | D7, D18, J2 | The whole of today's laundry was unfolded: forty towels, nine aprons, one sock. No feathers, no fish, no bite marks. A penguin who sheds when he's annoyed was never in there. |
+| **needed** | E15 Draft: tonight's post (lead) | D1, D4, D19 | An unposted draft, written this morning: 'TONIGHT, LIVE: a REAL penguin reads the news!!! 10 million views, EASY.' Underneath, a list: 'desk, tiny tie, microphone, penguin (get one)'. |
+|  | E16 Print on the side gate latch (forensic) | D5, J1 | One clear thumb on the latch of the side gate, with glitter in it. Compare it with the three print cards. |
+|  | E18 Lab result: a choc ice (forensic) | D18, D7, J2 | One choc ice, found by the pool. It has a beak-shaped bite out of it and one black feather frozen to the wrapper. The lab would like to know who gets the rest. |
+|  | E20 A video channel's numbers (intel) | J3, D11 | Monday: 2 million views. Tuesday: 900. Today: 11 likes, nine of them from her mother. Somebody typed underneath: 'NEED SOMETHING SHORTER. WITH A FACE.' |
+|  | E39 Still: the café's back door (intel) | D17 | A frame from behind the zoo café at 14:52. Somebody in giant sunglasses is pushing an ice cream freezer with one hand and filming herself with the other. |
+|  | E21 Signed statement: Tam, gift shop (field) | J6 | A freezer on wheels went past and it sneezed. The lady pushing it said 'Bless me.' She never looked up from her phone. She hit the postcard stand twice. |
+|  | E22 Close-up: the main gate (field) | J8, J9, D14 | The main gate at 15:04. An ice cream freezer is going out on squeaky wheels. The lid is open a crack for air, and a flipper is sticking out. It's waving. |
+|  | E32 Trail map: pool to studio (field) | D16 | Kitchen, scales, pool, and then a line of melted vanilla to a studio by the beach. There's a very small news desk in the window, and a very small newsreader. |
+|  | E23 Interview: Nina Patel (rattled) (field) | a side room or the visitor | All right. I counted twelve, and then I gave Sir Waddles an extra sardine and told him he was pretty. We're not meant to have favourites. Then I went to the tortoise. The café's freezer was squeaking about. I thought, that's early for June. |
+|  | E14 Interview: Rex Calloway (rattled) (field) | a side room or the visitor | I've never been inside because of the geese. There. A goose got me when I was six. I've been outside that gate for eleven years, and I've never once gone in. Somebody else went past with an ice cream freezer, though. I took that personally. |
+|  | E24 Interview: Dolly Vance (cracked) (field) | a side room or the visitor | Fine! He was in with the choc ices! For ten minutes! He LOVED it, he's a PENGUIN. And he looked straight into the camera and he bit the microphone, and it was the best thing I've ever made. |
+|  | E25 Lab sequence: something sparkly (forensic) | a side room or the visitor | Pink glitter, vanilla ice cream and one fingerprint made of face powder, all off the handle of a freezer. Somebody pushed it with her best side to the camera. |
+|  | E26 CCTV: two Dollys at 15:04 (intel) | a side room or the visitor | At 15:04 Dolly is filming at the pond on CAM 01 and leaving by the main gate on CAM 02. The one at the pond is a flamingo in her spare sunglasses. It has better posture. |
+|  | E27 Locker: a café receipt (intel) | a side room or the visitor | Zoo lost property: a note from the zoo café. 'Borrowed: 1 ice cream freezer, with wheels. Reason: a friend is too hot. Back by: whenever he's famous.' |
+|  | E28 Archive: an old complaint (lead) | a side room or the visitor | Last year's complaint from a petting farm: 'She borrowed a goat to read the weather. It ate the weather.' The answer: 'It got four million views. I'm not sorry. It was cloudy.' |
+|  | E31 Sealed statement: the vet (field) | a side room or the visitor | Nina was with me from ten to three until ten to four, holding the tortoise's head. It's a slow tortoise. She only let go once, to wave at a sardine. |
+
 
 **Designed handoffs (information that only makes sense when two roles talk)**
 

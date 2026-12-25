@@ -12,7 +12,10 @@ P32-06: also the real win rate per drawer and per case, next to the drawer's tar
 only: a team that has seen a case before would make it look easier than it is.
 
 P33-21: also how much of its dealt set each player finished and how many strikes the team took, per drawer and party size,
-to retune `tasks` and `mini` in data/case_tiers.json. Cases logged before P33-21 don't have those numbers and are left out.
+to retune `tasks`, `deal` and `mini` in data/case_tiers.json. Cases logged before P33-21 don't have those numbers and are left out.
+
+P34-13: for the cases with several culprits, how much of the proof the team had when it ended, and how often each culprit
+was caught.
 """
 import json, os, sys, glob
 from collections import defaultdict
@@ -52,6 +55,21 @@ def main():
         print(f"{n} players: exit test met in {ok} of {total} cases")
     win_rates(rows)
     task_sets(rows)
+    proofs(rows)
+
+
+def proofs(rows):
+    tiers, cases = files()
+    had, who = defaultdict(list), defaultdict(list)
+    for r in rows:
+        if r.get("case") not in cases or not r.get("culprit"): continue
+        had[(cases[r["case"]]["difficulty"], r["party_size"])].append(r["proof"])
+        who[(cases[r["case"]]["number"], r["culprit"])].append(bool(r["solved"]))
+    if not had: return
+    print("\nClues of the proof the team had at the end:")
+    for (tier, n), got in sorted(had.items()):
+        print(f"  {tiers[tier]['letter'] + ' ' + tiers[tier]['name']:<14}{n} players  {sum(a for a, _ in got) / len(got):.1f} of {sum(b for _, b in got) / len(got):.1f}")
+    print("Caught: " + ", ".join(f"{num} {name} {sum(w)} of {len(w)}" for (num, name), w in sorted(who.items())))
 
 
 def task_sets(rows):

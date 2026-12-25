@@ -8,6 +8,9 @@ class_name CaseTiers
 ##   mini   how hard the role mini games are: [0 easy, 1 tricky, 2 brutal; how many of them are one step harder]
 ##   rep    reputation for solving it        truth  what a lost case tells you: "all", "count" (how many of the three
 ##                                                  were right) or "none"
+## Cases with more than one culprit (docs/10_Case_Depth.md): `culprits` per case, `need` clues to prove it and `deal` mini
+## games per player for each team size, `lead_deal` the same for the Lead, how many needed clues are `open` from the start,
+## and how many things are `untrue`. Drawers without these have no such cases yet.
 ## Export note: add "data/*.json" to the export preset's non-resource include filter.
 
 const PATH: String = "res://data/case_tiers.json"

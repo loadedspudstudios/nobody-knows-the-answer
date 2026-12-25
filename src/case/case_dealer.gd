@@ -15,7 +15,9 @@ const GAMES_IN_JOB: Array[String] = ["ripped", "compare", "record", "message"]
 
 ## `team`: how many people are playing. The case that comes back has only the dealt tasks in it, and `dealt`: what each
 ## of the players got, a list of task ids per slot of Roles.slots_for().
-static func deal(base: Dictionary, team: int) -> Dictionary:
+static func deal(base: Dictionary, team: int, avoid: Array = []) -> Dictionary:
+	if base.has("ending"):
+		return CaseEndings.deal(base, team, avoid)  # P34-06
 	var c := base.duplicate(true)
 	var t := CaseTiers.of(int(c["difficulty"]))
 	var r := CaseVariation.Roll.new(int(c["variant"]["seed"]) + 7919 * team)
@@ -34,7 +36,7 @@ static func deal(base: Dictionary, team: int) -> Dictionary:
 				kept[part] = true
 	_strip(c, kept)
 	if t["short"]:
-		_shorten(c, r)
+		shorten(c, r)
 	c["dealt"] = dealt
 	return c
 
@@ -128,7 +130,7 @@ static func _strip(c: Dictionary, kept: Dictionary) -> void:
 
 
 ## The easy drawers: one mini game per job, not two in a row.
-static func _shorten(c: Dictionary, r: CaseVariation.Roll) -> void:
+static func shorten(c: Dictionary, r: CaseVariation.Roll) -> void:
 	for j: Dictionary in c["jobs"]:
 		var steps: Array = j["steps"]
 		if steps.size() == 2 and steps.all(func(s: Dictionary) -> bool: return s["type"] in GAMES_IN_JOB):

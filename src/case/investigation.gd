@@ -152,6 +152,10 @@ func host_begin(case_data: Dictionary, roles: Dictionary, on_submit: Callable) -
 ## P33-19: a small team finds a few of the clues it was handed on the board already, so there are fewer slots to fill.
 ## Which ones is up to the seed, never to what they are worth.
 func _hang_handed(board: InvestigationBoard) -> void:
+	if _case.has("hung"):  # P34-08: part of the proof hangs already, so a small team has less to find
+		for eid: String in _case["hung"]:
+			_hang(board, _by_id[eid])
+		return
 	var left := InvestigationBoard.seats - maxi(1, _roles.size() - 1)  # 2 players: all but one of each, 3 players: all but two
 	if int(_case.get("team", 0)) == 0 or left <= 0:
 		return
@@ -159,11 +163,14 @@ func _hang_handed(board: InvestigationBoard) -> void:
 	for slot: String in InvestigationBoard.SLOTS:
 		var mine := (_case["evidence"] as Array).filter(func(e: Dictionary) -> bool: return e.get("handed", false) and e.get("slot", "") == slot)
 		for i: int in r.order(mine.size()).slice(0, left):
-			var e: Dictionary = mine[i]
-			_printed[e["id"]] = true
-			var d := _sheet_data(e, false)
-			d["no"] = int(_numbers.get_or_add(e["id"], _numbers.size() + 1))
-			board.host_hang(d, InvestigationBoard.slot_rect(slot).get_center())
+			_hang(board, mine[i])
+
+
+func _hang(board: InvestigationBoard, e: Dictionary) -> void:
+	_printed[e["id"]] = true
+	var d := _sheet_data(e, false)
+	d["no"] = int(_numbers.get_or_add(e["id"], _numbers.size() + 1))
+	board.host_hang(d, InvestigationBoard.slot_rect(str(e["slot"])).get_center())
 
 
 func _starts_open(g: Dictionary) -> bool:
@@ -226,6 +233,14 @@ func host_tasks(held: Array) -> Array:
 			return work.host_state(id).get("done", false)
 		return _dig_host[id]["solved"] or (_dig_host[id]["done"] and (t["parts"] as Array).size() == 1))  # a smudge isn't it yet
 	return [finished.size(), mine.size()]
+
+
+## P34-13, for the playtest log: how many clues of the proof the team has, of how many. A case with one culprit has none.
+func host_proof() -> Array:
+	if not _case.has("ending"):
+		return [0, 0]
+	var need := CaseEndings.needed(_case)
+	return [need.filter(func(id: String) -> bool: return _visible(_by_id[id])).size(), need.size()]
 
 
 func board_node() -> InvestigationBoard:
@@ -904,7 +919,8 @@ func _submit(peer: int, picks: Dictionary) -> void:
 	_on_submit.call(correct, chosen)
 
 
-## P3-11 + P4-09: score per design section 11. Each of the case's 3 key links on the board = 5.
+## P3-11 + P4-09: score per design section 11. The steps of the proof that are on the board share 15 points: with three
+## key links that is 5 each (P34-08).
 ## P27-03: each thing rightly hung under NOT TRUE = 5, up to 10, and a wrong one takes 5 of those back.
 func score(solved: bool, seconds_left: float, seconds_total: float) -> Dictionary:
 	var left := 0
@@ -912,10 +928,11 @@ func score(solved: bool, seconds_left: float, seconds_total: float) -> Dictionar
 		left += int(paper[r])
 	var board := board_node()
 	var found := board.key_links_found() if board else 0
+	var steps := (_case.get("key_links", []) as Array).size()
 	var said := graded_calls()
 	var parts := {
 		"solved": 60 if solved else 0,
-		"links": 5 * found,
+		"links": roundi(15.0 * found / maxi(1, steps)),
 		"calls": clampi(5 * ((said["right"] as Array).size() - (said["wrong"] as Array).size()), 0, 10),
 		"time": int(round(10.0 * clampf(seconds_left / maxf(1.0, seconds_total), 0.0, 1.0))),
 		"paper": mini(5, left),
@@ -925,7 +942,7 @@ func score(solved: bool, seconds_left: float, seconds_total: float) -> Dictionar
 		total += int(parts[k])
 	parts["total"] = total
 	parts["key_found"] = found
-	parts["key_total"] = (_case.get("key_links", []) as Array).size()
+	parts["key_total"] = steps
 	parts["calls_right"] = (said["right"] as Array).size()
 	parts["calls_wrong"] = (said["wrong"] as Array).size()
 	return parts
@@ -946,7 +963,7 @@ func graded_calls() -> Dictionary:
 	return out
 
 
-## P27-05: who found what, for the results paper: the three key links and everything that wasn't true. Built once the
+## P27-05: who found what, for the results paper: the steps of the proof and everything that wasn't true. Built once the
 ## case is over; the director keeps it from the office ghosts.
 func recap() -> Dictionary:
 	var board := board_node()
@@ -957,7 +974,8 @@ func recap() -> Dictionary:
 			var ends: Array = [s["a"], s["b"]].map(func(i: String) -> String: return str(board.items[i]["d"].get("eid", "")) if board.items.has(i) else "")
 			if s["t"] == k["type"] and k["a"] in ends and k["b"] in ends:
 				tied = str(s.get("nm", ""))
-		links.append({"q": k["answers"], "ends": [_found(k["a"]), _found(k["b"])], "tied": tied, "type": k["type"]})
+		var ends: Array = [k["a"], k["b"]].filter(func(i: String) -> bool: return i != "").map(_found)  # P34-08: some clues say it alone
+		links.append({"q": k["answers"], "ends": ends, "tied": tied, "type": k["type"]})
 	var said := graded_calls()
 	var untrue: Array = []
 	for u: Dictionary in (_case.get("reliability", {}) as Dictionary).get("untrue", []):

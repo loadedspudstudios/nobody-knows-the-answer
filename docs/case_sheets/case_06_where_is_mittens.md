@@ -83,10 +83,12 @@ I... was at Sudsy's at 07:45. Every Saturday. Please don't tell the HOA. I AM th
 **Evidence Exam**
 
 - **[E10] Red wagon (Pham driveway)**  
-  A blanket covered in orange fur. A faint smell of tuna. A sticker: 'Kev's Pet Finders Official Vehicle'. Property tag: 'Bagged contents in the CCTV evidence locker. Code 628.'
+  A blanket covered in orange fur. A faint smell of tuna. A sticker: 'Kev's Pet Finders Official Vehicle'.
   *Leads once packed: dust the wagon's handle (D5); look closer at the wagon (D6)*
 - **[E19] Detail: note under the wagon blanket** · *hidden until unlocked by D6#2*  
   Tucked under the blanket: a note in orange crayon. 'MITTENS - TREE HOUSE - FEED AT 12 AND 5 - DO NOT TELL MOM.'
+- **[E45] Mittens's own cushion**  
+  Her only permitted cushion, with a dent in it the size of a large cat. Orange fur on everything within two metres. Tag: 'The rest of her things are in the CCTV evidence locker. Code 628.'
 
 **Lab Request**
 
@@ -147,14 +149,15 @@ I... was at Sudsy's at 07:45. Every Saturday. Please don't tell the HOA. I AM th
 
 - **[E08] Maple Court neighborhood app** · 09:30  
   09:30 Hendersons: 'MITTENS IS MISSING. $50 reward. She is on a diet, do not feed her.'  
-  09:34 Kevin Pham: 'Lost a cat? Kev's Pet Finders can find ANY pet. Rates negotiable.'
+  09:34 Kevin Pham: 'Lost a cat? Kev's Pet Finders can find ANY pet. Rates negotiable.'  
+  09:41 Neighborhood Watch: 'All lost-pet reports are kept in the Records Archive: WITNESS STATEMENTS, filed 30 Sep, box W-19.'
 
 **Records**
 
 - **[E06] Kev's Pet Finders ledger (from piggy bank)**  
   Garcia dog: FOUND! +$40  
   Pemberton parrot: FOUND! +$25  
-  Mittens: $50 pending (written in crayon, dated Saturday 07:50) Stapled to the back: a Neighborhood Watch slip. 'All lost-pet reports are kept in the Records Archive: WITNESS STATEMENTS, filed 30 Sep, box W-19.'
+  Mittens: $50 pending (written in crayon, dated Saturday 07:50)
   *Leads once packed: find out where the money goes (J3)*
 - **[E07] Pet store receipts: B. Kowalski**  
   Every week: 40 cans of Gourmet Salmon Supreme cat food. Barb does not own a cat.
@@ -189,6 +192,11 @@ I... was at Sudsy's at 07:45. Every Saturday. Please don't tell the HOA. I AM th
   The delivery sheet says 'BREAK (business)' in orange crayon.
 - **[E41] Still: the print shop** · 08:10 · *hidden until unlocked by J4*  
   A frame from Copy Cat Print Shop at 08:10. Kevin Pham is standing on a box to reach the counter. He's paying in quarters, an hour before Mittens was reported missing.
+- **[E44] Doorbell camera, house 1** · 07:40  
+  07:00 orange cat asleep on a silver sedan  
+  07:38 orange cat walks past house 2, slowly  
+  07:40 orange cat sits by the hedge, alone. Nobody near her  
+  07:44 newspaper hits the camera. No picture after that
 
 **Minigames** (one pick at a time; ✔ unlocks hidden evidence)
 
@@ -311,24 +319,24 @@ Ask the sore question the way the chart in the manual says: once in 2 rounds (ea
 **Kevin Pham** · cracks → E16 (Interview: Kevin Pham (cracked)): "OKAY. Fine. But for the record, she LIKES the tree house."  
 - Round 1: sore = "What route did you take this morning?" · why: _He tightens his helmet strap whenever someone asks about his route._  
   lie: "Normal route. Very normal. Professional. I definitely went past houses." · calm: "I was delivering papers. I'm a professional. Here's my card."  
-- Round 2: sore = "Why was a wagon meowing?" · why: _He looks at his wagon every time someone says 'meow'._  
-  lie: "That was me. I meow. When I deliver. It's my brand." · calm: "Tuna is a normal food. For growing boys. Lots of tuna."  
+- Round 2: sore = "What is that smell?" · why: _He sniffs his sleeve every time someone says 'smell'._  
+  lie: "That's me. I smell. When I deliver. It's my brand." · calm: "Cat food is for cats. I'm a boy. Ask anybody."  
 - Round 3: sore = "Who wants the reward?" · why: _His eyes light up whenever someone says 'reward'._  
   lie: "Reward? There's a reward? How much? I mean, how sad." · calm: "Mittens is a nice cat. I'm a nice finder. We're very nice."  
 
 **Dennis Trout** · cracks → E25 (Interview: Dennis Trout (rattled)): "Fine. I washed the car. And I saw a violation."  
-- Round 1: sore = "Where were you at 07:40?" · why: _He blows his whistle a little whenever 07:40 comes up. Nervous habit._  
+- Round 1: sore = "Where were you at eight o'clock?" · why: _He blows his whistle a little whenever eight o'clock comes up. Nervous habit._  
   lie: "Indoors. Reading the rulebook. Out loud. To myself." · calm: "I was home. As the HOA requires."  
-- Round 2: sore = "Why was a wagon meowing?" · why: _He clicks his pen whenever the wagon comes up. He wants to write it a ticket._  
-  lie: "Didn't see a wagon. Didn't hear a wagon. Wagons are rule 31." · calm: "I don't buy tuna. Tuna is a smell violation."  
+- Round 2: sore = "What is that smell?" · why: _He clicks his pen whenever a smell comes up. He wants to write it a ticket._  
+  lie: "I don't smell anything. Smells are rule 31." · calm: "I don't buy cat food. Cats are rules 40 to 62."  
 - Round 3: sore = "Does Mittens bother you?" · why: _His knuckles go white on the clipboard whenever anyone asks if Mittens bothers him._  
   lie: "Bother me? She sleeps on my car. Every day. It's fine. It's FINE." · calm: "Rewards are an HOA matter. Forms are required."  
 
 **Barb Kowalski** · cracks → E26 (Interview: Barb Kowalski (rattled)): "All right. I feed her. Every morning. Except today."  
 - Round 1: sore = "When did you last see Mittens?" · why: _Her cat earrings jingle whenever someone asks when she last saw Mittens._  
   lie: "Weeks. Months. Who's Mittens? Never heard of her. Lovely cat." · calm: "I was in my garden. Gardening. Not cat-related."  
-- Round 2: sore = "Who buys that tuna?" · why: _She clutches her cat tote whenever tuna is mentioned. It clinks._  
-  lie: "Tuna? I'm a vegetarian. Since this morning." · calm: "My backyard has tomatoes. And no cats. Usually."  
+- Round 2: sore = "Who buys all that cat food?" · why: _She clutches her bag whenever cat food is mentioned. It clinks._  
+  lie: "Cat food? I'm a vegetarian. Since this morning." · calm: "My backyard has tomatoes. And no cats. Usually."  
 - Round 3: sore = "Have you ever wanted a cat?" · why: _She smiles sadly at the word 'cat'. Very sadly._  
   lie: "I'm not a cat lady. I'm a lady who has cat things. Big difference." · calm: "Rewards are vulgar. Although $50 is $50."  
 
@@ -345,11 +353,11 @@ Ask the sore question the way the chart in the manual says: once in 2 rounds (ea
 - CAM 01 Maple Court (doorbell cam) (street): orange cat (Mittens) 07:20-07:34; polo in khakis, whistle 07:25-07:31; giant bike helmet, lanyard 07:36-07:44; polo in khakis, whistle 08:02-08:12  
 - CAM 02 Henderson hedge (garden): orange cat (Mittens) 07:37-07:44; giant bike helmet, lanyard 07:38-07:46; cat cardigan, cat earrings 08:00-08:10  
 - CAM 03 Pham driveway (lot): giant bike helmet, lanyard 07:48-07:55  
-- Evidence locker: code **628**, printed on E10 (Red wagon (Pham driveway), Forensics Specialist) · unlocks → E29 (Locker: corner store receipt)
+- Evidence locker: code **628**, printed on E45 (Mittens's own cushion, Forensics Specialist) · unlocks → E29 (Locker: corner store receipt)
 
 ## Records Archive (any role cranks open an aisle, picks a shelf, then a box; wrong box locks 3 s, 1 in 3 wrong boxes is a misfiled gag)
 
-**Clue:** E06 (Kev's Pet Finders ledger (from piggy bank), Intelligence Analyst) · aisle **Witness** · filed 30 Sep → shelf **top (Sep to Dec, needs the ladder)** · boxes: W-16 / **W-19** ✔ / W-22 · unlocks → E30 (Archive: lost-pet reports)
+**Clue:** E08 (Maple Court neighborhood app, Intelligence Analyst) · aisle **Witness** · filed 30 Sep → shelf **top (Sep to Dec, needs the ladder)** · boxes: W-16 / **W-19** ✔ / W-22 · unlocks → E30 (Archive: lost-pet reports)
 
 ## Phone tip-offs (whoever answers hears one)
 
@@ -377,7 +385,7 @@ Kev's Pet Finders has a 100% success rate because Kevin hides the pets first. At
 **Same Event, Two Views (host only; strung together they flag ?!)**
 
 - **V1: Did Dennis wash his car this morning?** E02 (Statement: Dennis Trout, Lead Investigator) vs E05 (Sudsy's Car Wash loyalty card, Intelligence Analyst): **E05 is right**, explained by E25 (Interview: Dennis Trout (rattled)). Dennis says he didn't; his car wash card says every Saturday at 07:45. His interview admits it.
-- **V2: Who carried Mittens off at 07:40?** E31 (Witness: Mr. Delgado, house 5, jogger, Field Investigator) vs E04 (Doorbell camera, house 2, Intelligence Analyst): **E04 is right**, explained by E32 (Signed statement: Mr. Delgado). Mr. Delgado wasn't wearing his contacts and saw Barb's orange box of salmon tins; the doorbell camera shows a meowing red wagon at 07:42.
+- **V2: Who carried Mittens off at 07:40?** E31 (Witness: Mr. Delgado, house 5, jogger, Field Investigator) vs E44 (Doorbell camera, house 1, Intelligence Analyst): **E44 is right**, explained by E32 (Signed statement: Mr. Delgado). Mr. Delgado wasn't wearing his contacts and saw Barb's orange box of salmon tins; the doorbell camera shows Mittens sitting by the hedge at 07:40.
 
 **Unreliable witnesses**
 
@@ -386,7 +394,7 @@ Kev's Pet Finders has a 100% success rate because Kevin hides the pets first. At
 **Doubtful mark → verification lead**
 
 - E31 (Witness: Mr. Delgado, house 5, jogger) → Field Investigator: Call Mr. Delgado (Witness Statements).
-- E04 (Doorbell camera, house 2) → Intelligence Analyst: Re-check the doorbell camera (Camera and Keycard Logs).
+- E44 (Doorbell camera, house 1) → Intelligence Analyst: Re-check the doorbell camera (Camera and Keycard Logs).
 - E02 (Statement: Dennis Trout) → Intelligence Analyst: Check the car wash loyalty card (Camera and Keycard Logs).
 - E05 (Sudsy's Car Wash loyalty card) → Lead Investigator: Ask Dennis about his Saturday mornings (Suspect Files).
 
@@ -403,6 +411,104 @@ Kev's Pet Finders has a 100% success rate because Kevin hides the pets first. At
 - **WHO:** E09 (Prints on tuna can under the hedge, Forensics Specialist) —supports→ E01 (Statement: Kevin Pham, Lead Investigator)
 - **HOW:** E04 (Doorbell camera, house 2, Intelligence Analyst) —supports→ E14 (Scene photos: Maple Court, Field Investigator)
 - **WHY:** E06 (Kev's Pet Finders ledger (from piggy bank), Intelligence Analyst) —contradicts→ E01 (Statement: Kevin Pham, Lead Investigator)
+
+## The 3 ways it could have happened
+
+Everything above is how the case was first written. In a real game one of these is dealt (theme: kidnapping). The mini games that can earn a clue are in brackets.
+
+### Kevin Pham
+
+Lured her into a wagon with tuna. 'Find' her later and collect the reward. Kev's Pet Finders has a 100% success rate because Kevin hides the pets first. At eight o'clock he lured Mittens into his red wagon with a can of tuna and parked her in his tree house with a cushion. The 'FOUND!' flyers were ordered before anybody knew she was lost.
+
+- **WHO:** E01 (Statement: Kevin Pham) contradicts E04 (Neighborhood Watch notebook). Rules out Dennis Trout and Barb Kowalski.
+- **HOW:** E14 (Scene photo: the morning dew) supports E10 (Report: every box in every garage). Rules out Trapped her in a garage under a cardboard box and Shooed her into a moving truck.
+- **WHY:** E17 (Order: 50 flyers). Rules out Stop her sleeping on a car hood and Keep her as a secret pet.
+- On the board already: E10 with 3 players, E04 too with 2
+
+| | Clue | Earned by | Says |
+|---|---|---|---|
+| **needed** | E04 Neighborhood Watch notebook (intel) | D8, J4, J5 | 08:00 Trout: on his own porch, reading rules out loud. Still there at 08:30 / 08:00 Kowalski: at her kitchen window, on the phone. Still there at 08:30 / 08:05 Paper route 3: bike parked behind house 3, bag still full. Nobody is delivering anything / 08:30 Bike still parked |
+| **needed** | E14 Scene photo: the morning dew (field) | D14, J8, J9 | Paw prints in the dew go as far as the hedge, and there they stop all at once. The moving truck stood at the far end of the street. There isn't one paw print within thirty metres of it. |
+| **needed** | E10 Report: every box in every garage (forensic) | D7, D18, J2 | Every cardboard box in every garage on Maple Court, checked one by one: dust, spiders, one Christmas tree. Not a single orange hair. Mittens sheds on people just by looking at them, so she was never under any of these. |
+| **needed** | E17 Order: 50 flyers (lead) | D1, D4, D19 | Copy Cat Print Shop, 08:40 this morning: 50 flyers. 'CAT FOUND! PLEASE HAVE THE $50 READY.' The reward wasn't offered until 09:30. The name is under a jam stain. Paid in quarters. |
+|  | E18 Print from the hedge gate (forensic) | D5, J1 | One good thumb on the little gate by the hedge, slightly sticky. Hold it against the three print cards. |
+|  | E20 Lab result: fish on the grass (forensic) | D18, D7, J2 | Tuna, brand 'Captain Chunk Kids' Pack'. Small bits, a paw apart, in a straight line. The last bit has a wheel mark through it. |
+|  | E22 Business plan, in crayon (intel) | J3, D11 | 'Step 1: Pet goes missing. Step 2: Reward. Step 3: Find pet. Step 4: PROFIT.' Step 1 is circled twice. Somebody wrote 'how??' next to it, and then crossed it out. |
+|  | E41 Photo: the paper bag (intel) | D17 | The bag for route 3, photographed at nine o'clock behind house 3. It holds 49 newspapers and a sandwich. The sandwich has been started. |
+|  | E23 Signed statement: Mrs. Ono (field) | J6 | My paper comes at seven. Today it came at quarter past nine, and it smelled of tuna. The boy had a can opener on a string round his neck, like a medal. |
+|  | E24 Close-up: the tree house (field) | J8, J9, D14 | Two green eyes and an orange tail in the tree house window. Wheel marks from a small wagon at the foot of the ladder. A cardboard sign says 'PET HOTEL (SECRET)'. |
+|  | E34 Trail map: hedge to tree house (field) | D16 | Car hood, house 2, the hedge, and then a slow roll up the street on small wheels. The trail ends at a rope ladder. There is orange fur on every rung. |
+|  | E16 Interview: Kevin Pham (cracked) (field) | a side room or the visitor | Okay, FINE. I have a tree house. There's a cushion in it. And tuna. The tuna is for ME. I am a growing boy. That meow you can hear is also me. |
+|  | E25 Interview: Dennis Trout (rattled) (field) | a side room or the visitor | Fine. I washed my car at half past seven. In my own drive. In the dark, nearly. While I was rinsing, a red wagon rolled past with a blanket on it. The blanket meowed. That's a noise violation. I wrote it down. |
+|  | E26 Interview: Barb Kowalski (rattled) (field) | a side room or the visitor | All right, I DO feed Mittens. Every morning. Salmon. This morning she never came. That boy went past with his wagon and a can opener. Cats always follow the tuna. I said that to my sister. |
+|  | E27 Lab sequence: crumbs from the hedge (forensic) | a side room or the visitor | Captain Chunk tuna mixed with orange crayon. The fingers that crumbled it were small: about nine years old. |
+|  | E28 CCTV: two Kevins at 08:05 (intel) | a side room or the visitor | At 08:05 Kevin is on his paper round on CAM 01 and crouching by the hedge on CAM 02. Zoom in on the round: it's his little sister in his giant helmet. She says she was paid in cookies. |
+|  | E29 Locker: corner store receipt (intel) | a side room or the visitor | From the evidence locker: a corner store receipt. '3x TUNA. 1x CUSHION, PLUSH. Paid with: petty cash, all coins.' Somebody asked for a receipt 'for the business'. |
+|  | E30 Archive: lost-pet reports (field) | a side room or the visitor | Lost-pet reports, 30 Sep. Garcia dog: lost Tuesday, found Wednesday by Kev's Pet Finders. Pemberton parrot: lost Monday, found Tuesday by Kev's Pet Finders. Watch captain's note: 'Suspicious? He's nine.' |
+|  | E33 Sealed statement: Barb Kowalski's sister (field) | a side room or the visitor | Barb rang me at quarter to eight and we talked until half past, same as every morning. She kept putting the phone down to call 'Mittens! Breakfast!' out of the window. No cat came. I had to hear about it for half an hour. |
+
+### Dennis Trout
+
+Shooed her into a moving truck. Stop her sleeping on a car hood. Dennis Trout had scrubbed paw prints off his silver sedan every morning for a year. At eight o'clock he shooed Mittens down the street and up the ramp of a moving truck, blew his whistle and waved it off. He wrote rule 213 to make it legal. The truck has been stopped, and Mittens is asleep on the piano.
+
+- **WHO:** E02 (Statement: Dennis Trout) contradicts E04 (Neighborhood Watch notebook). Rules out Kevin Pham and Barb Kowalski.
+- **HOW:** E14 (Scene photo: the morning dew) supports E10 (Report: every box in every garage). Rules out Lured her into a wagon with tuna and Trapped her in a garage under a cardboard box.
+- **WHY:** E17 (Draft: rule 213). Rules out 'Find' her later and collect the reward and Keep her as a secret pet.
+- On the board already: E10 with 3 players, E04 too with 2
+
+| | Clue | Earned by | Says |
+|---|---|---|---|
+| **needed** | E04 Neighborhood Watch notebook (intel) | D8, J4, J5 | 08:00 Paper route 3: bell, paper, bell, paper. Nine houses done by 08:30 / 08:00 Kowalski: at her kitchen window, on the phone. Still there at 08:30 / 08:05 Trout: front door wide open, nobody home. Whistle heard at the far end of the street / 08:30 Trout walks home, humming |
+| **needed** | E14 Scene photo: the morning dew (field) | D14, J8, J9 | Paw prints down the middle of the street, far apart: she was in a hurry. No wheel marks anywhere in the dew. The paperboy's wagon hasn't moved today. There is a snail asleep on the front wheel. |
+| **needed** | E10 Report: every box in every garage (forensic) | D7, D18, J2 | Every cardboard box in every garage on Maple Court, checked one by one: dust, spiders, one Christmas tree. Not a single orange hair. Mittens sheds on people just by looking at them, so she was never under any of these. |
+| **needed** | E17 Draft: rule 213 (lead) | D1, D4, D19 | A new rule, typed this morning: 'Rule 213. No cats on sedans. Any cat on a sedan will be relocated, FAR.' Clipped to it: a photo of paw prints on a silver hood, with eleven red arrows. |
+|  | E18 Print from the hedge gate (forensic) | D5, J1 | One good thumb on the little gate by the hedge. It smells of car wax. Hold it against the three print cards. |
+|  | E20 Lab result: spit on the pavement (forensic) | D18, D7, J2 | Somebody blew a whistle here, very hard, for a long time. The fluff in it comes from a moving blanket, the kind they wrap round sofas. |
+|  | E22 Paid: 31 car washes (intel) | J3, D11 | Receipts for 31 bottles of car shampoo, all from May. On the back, thirty-one times, in smaller and smaller letters: 'paws'. |
+|  | E41 Photo: the end of the street (intel) | D17 | Taken by the speed camera at 08:09: the back of a man at the end of Maple Court, polo tucked into khakis, waving goodbye to something out of frame. He looks happy. It's the only photo of him looking happy. |
+|  | E23 Signed statement: Mrs. Ono (field) | J6 | I heard 'Shoo' at my window at eight. Then 'Shoo' at the corner. Then 'Shoo' a long way off, and a whistle. I used to teach him. He was like that at six. |
+|  | E24 Close-up: where the truck stood (field) | J8, J9, D14 | The end of the street, where the moving truck was loading. Oily marks from a ramp, and on top of them four round paw prints. They go up. None come down. |
+|  | E34 Trail map: hedge to moving truck (field) | D16 | Car hood, house 2, the hedge, and then a very straight line down the street, away from the shouting. The trail ends where the truck's ramp was. |
+|  | E16 Interview: Kevin Pham (rattled) (field) | a side room or the visitor | Okay, FINE. It's 100 percent of two pets. And one of them was a stuffed parrot. I really was delivering papers. I did hear a whistle. It went all the way down the street. |
+|  | E25 Interview: Dennis Trout (cracked) (field) | a side room or the visitor | Three hundred and sixty-five paw prints. I counted. I only said shoo. She went up the ramp by HERSELF. There was a piano. She likes pianos. Rule 213. It's all in rule 213. |
+|  | E26 Interview: Barb Kowalski (rattled) (field) | a side room or the visitor | All right, I DO feed Mittens. Every morning. Salmon. This morning she never came. But I heard Dennis shouting at somebody, all the way to the corner. He never goes to the corner. |
+|  | E27 Lab sequence: a shiny smear (forensic) | a side room or the visitor | The smear is 'Secret Wax', the most expensive one there is, with a beige thread in it. Somebody leaned on the gate in ironed trousers. |
+|  | E28 CCTV: two Dennises at 08:05 (intel) | a side room or the visitor | At 08:05 Dennis is standing in his front garden on CAM 01 and running past the hedge on CAM 02. The one in the garden never blinks. It's his life-size 'I AM WATCHING THIS LAWN' sign. |
+|  | E29 Locker: the movers' paperwork (intel) | a side room or the visitor | From the evidence locker: a page from the moving company. '1 piano. 41 boxes of books. 1 extra item, LIVE, do not return.' The last line is in different handwriting and signed 'D.T.' |
+|  | E30 Archive: lost-pet reports (field) | a side room or the visitor | Lost-pet reports, 30 Sep. One neighbour has used the form 31 times to report the same cat as FOUND, on the same car. Under 'What would you like us to do?' it says: 'Lose her.' |
+|  | E33 Sealed statement: Barb Kowalski's sister (field) | a side room or the visitor | Barb rang me at quarter to eight and we talked until half past, same as every morning. She kept putting the phone down to call 'Mittens! Breakfast!' out of the window. No cat came. I had to hear about it for half an hour. |
+
+### Barb Kowalski
+
+Trapped her in a garage under a cardboard box. Keep her as a secret pet. Barb Kowalski is not a cat lady. She has only bought the bed, the bowl and the bell. At eight o'clock she called Mittens over with salmon, popped a cardboard box over her and slid the box into her garage. The box has air holes, a window and curtains.
+
+- **WHO:** E03 (Statement: Barb Kowalski) contradicts E04 (Neighborhood Watch notebook). Rules out Kevin Pham and Dennis Trout.
+- **HOW:** E14 (Scene photo: the morning dew) supports E10 (Report: the moving truck). Rules out Lured her into a wagon with tuna and Shooed her into a moving truck.
+- **WHY:** E17 (Order: one very small bed). Rules out 'Find' her later and collect the reward and Stop her sleeping on a car hood.
+- On the board already: E10 with 3 players, E04 too with 2
+
+| | Clue | Earned by | Says |
+|---|---|---|---|
+| **needed** | E04 Neighborhood Watch notebook (intel) | D8, J4, J5 | 08:00 Paper route 3: bell, paper, bell, paper. Nine houses done by 08:30 / 08:00 Trout: on his own porch, reading rules out loud. Still there at 08:30 / 08:05 Kowalski: on her knees on the pavement, saying 'puss puss puss'. Orange cat comes when she calls. They know each other / 08:20 Nobody on the pavement |
+| **needed** | E14 Scene photo: the morning dew (field) | D14, J8, J9 | Paw prints from the hedge, in no hurry at all, and then none. No wheel marks anywhere in the dew. The paperboy's wagon hasn't moved today. There is a snail asleep on the front wheel. |
+| **needed** | E10 Report: the moving truck (forensic) | D7, D18, J2 | The moving truck was stopped at Swanbridge and searched: one piano, 41 boxes of books, one sad plant. Not a single orange hair. The driver is badly allergic to cats and hasn't sneezed all day. |
+| **needed** | E17 Order: one very small bed (lead) | D1, D4, D19 | Paws & Claws: 1 very small bed, with an M on it. 1 bell. 1 bowl. Delivery note: 'Please leave it round the back. Nobody must know. She's moving in with me, and she is going to be SO happy.' |
+|  | E18 Print from the hedge gate (forensic) | D5, J1 | One good thumb on the little gate by the hedge. It smells of salmon. Hold it against the three print cards. |
+|  | E20 Lab result: brown crumbs (forensic) | D18, D7, J2 | Little round bits of fresh cardboard, cut out with nail scissors. About the size of an air hole. There are twenty-four of them, all very neat. |
+|  | E22 Paid: 40 cans of salmon (intel) | J3, D11 | Every week: 40 cans of Gourmet Salmon Supreme. This week also: 1 cardigan, extra extra small, in orange. The customer doesn't own a cat. Not officially. |
+|  | E41 Photo: a garage window (intel) | D17 | Taken by the house 5 camera at 08:30: somebody in a cat-print cardigan is hanging curtains in a garage window. They are very small curtains. |
+|  | E23 Signed statement: Mrs. Ono (field) | J6 | She went past my window with a big box in her arms, singing to it. A lullaby. I thought, well, we all get lonely. Then the box sang back. |
+|  | E24 Close-up: a garage door (field) | J8, J9, D14 | The gap under a garage door, with orange fur along all of it. Behind the glass: the corner of a cardboard box, a saucer, and one round paw. |
+|  | E34 Trail map: hedge to garage (field) | D16 | Car hood, house 2, the hedge. Then eleven slow footsteps in soft slippers, carrying something heavy. The trail ends at a garage door with a cushion against the draught. |
+|  | E16 Interview: Kevin Pham (rattled) (field) | a side room or the visitor | Okay, FINE. It's 100 percent of two pets. And one of them was a stuffed parrot. I really was delivering papers. I did see Miss Barb with a big box. She said it was 'just warm air'. |
+|  | E25 Interview: Dennis Trout (rattled) (field) | a side room or the visitor | Fine. I washed my car at half past seven. In my own drive. In the dark, nearly. While I was rinsing I heard somebody sing to a box. There is no rule about that. There will be. |
+|  | E26 Interview: Barb Kowalski (cracked) (field) | a side room or the visitor | She came when I called. She walked under that box by herself, nearly. It has curtains. It has a little window. At home she gets diet biscuits. DIET. BISCUITS. I'm not sorry. |
+|  | E27 Lab sequence: fluff from the gate (forensic) | a side room or the visitor | Coral wool from a hand-knitted cardigan with cats on it. Under UV there's a little salmon on it, in the shape of a hug. |
+|  | E28 CCTV: two Barbs at 08:05 (intel) | a side room or the visitor | At 08:05 Barb is standing in her garden on CAM 01 and kneeling by the hedge on CAM 02. The one in the garden is waving with both arms. It's her cardigan, on the washing line, with a hat on. |
+|  | E29 Locker: hardware store receipt (intel) | a side room or the visitor | From the evidence locker: a hardware store receipt. '1x BOX, LARGE. 1x NAIL SCISSORS.' The shop has written on it: 'Customer asked if 24 air holes is enough. For what? Would not say.' |
+|  | E30 Archive: lost-pet reports (field) | a side room or the visitor | Lost-pet reports, 30 Sep. Four from house 4, all the same. 'FOUND: one cat, orange. The owner can collect her. Or not. There's no hurry. She has already eaten.' |
+|  | E33 Sealed statement: Barb Kowalski's sister (field) | a side room or the visitor | Barb rings me at quarter to eight, every morning. Today she rang at nine, out of breath, and whispered 'She's so soft.' I said, who is? She said 'Nobody.' And then nobody purred. |
+
 
 **Designed handoffs (information that only makes sense when two roles talk)**
 

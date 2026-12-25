@@ -215,6 +215,9 @@ func open_folder(s: Dictionary) -> void:
 		var extra: Dictionary = CaseLibrary.CONDITIONS.get(str(s.get("condition", "")), {})
 		var head := str(CaseTiers.of(int(s["difficulty"]))["name"])
 		_sticker(sheet, head if extra.is_empty() else "%s, plus: %s" % [head, extra["name"]], rules, Vector2(40, 412))
+	var caught: Dictionary = (_director().agency_public.get("caught", {}) as Dictionary).get(str(s["number"]), {})
+	if not caught.is_empty() and open_to_us:  # P34-12
+		CaughtRow.make(sheet, Vector2(274, 166), caught, Look.INK, true)
 	if not open_to_us:
 		PaperKit.stamp(sheet, Vector2(330, 340), "LOCKED", -7)
 		PaperKit.write("Needs %d reputation." % int(s["unlock"]), 23, facts, false, PaperKit.STAMP_RED)

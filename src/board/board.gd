@@ -1017,10 +1017,14 @@ func host_cursor(p: Vector2, on: bool) -> void:
 	_c_cursor.rpc(1, p, on)
 
 
-## P4-09: key links found = a string of the right type between the two listed items (either direction).
+## P4-09: key links found = a string of the right type between the two listed items (either direction). P34-08: a clue
+## that says it all by itself counts once it hangs in a place under its own word.
 func key_links_found() -> int:
 	var found := 0
 	for k: Dictionary in _case.get("key_links", []):
+		if k["b"] == "":
+			found += 1 if items.values().any(func(it: Dictionary) -> bool: return str(it["d"].get("eid", "")) == k["a"] and slot_at(it["p"]) == k["answers"] and not it.has("w")) else 0
+			continue
 		for sid: String in strings:
 			var s: Dictionary = strings[sid]
 			if s["t"] != k["type"] or not (items.has(s["a"]) and items.has(s["b"])):
