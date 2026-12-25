@@ -35,6 +35,7 @@ var _p21: P21Test
 var _p31: P31Test
 var _p32: P32Test
 var _p33: P33Test
+var _p34: P34Test
 var _p28: P28Test
 
 
@@ -94,6 +95,10 @@ func _ready() -> void:
 	_p33 = P33Test.new()
 	_p33.name = "P33"
 	add_child(_p33)
+	_p34 = P34Test.new()
+	_p34.name = "P34"
+	add_child(_p34)
+	VerdictScene.off = args.has("autotest") or (args.has("screenshot") and not args.has("p34_shots"))
 	_p28 = P28Test.new()
 	_p28.name = "P28"
 	add_child(_p28)
@@ -363,7 +368,7 @@ func _run_host_loop() -> void:
 	_host_checks.merge(await _p31.gear())
 	_host_checks.merge(_p28.rules())
 	if _part == "case":
-		_send_loop_report.rpc()
+		_send_loop_report.rpc(false)  # nobody has been at the window yet
 		await _collect_loop_reports()
 		return
 	_host_checks.merge(_p21.after_case(res))
@@ -407,12 +412,13 @@ func _run_host_loop() -> void:
 		for token: String in inv._tokens[field]:
 			if inv._tokens[field][token] == sol[field]:
 				picks[field] = token
-	inv.request_final(picks)
+	_host_checks.merge(await _p34.window(inv, picks))
+	inv.request_final({"why": picks["why"]})  # P34-01: the other two are on the window
 	await _wait(0.5)
 	inv.request_final_cancel()
 	await _wait(3.0)
 	_host_checks["final_answer_cancel_works"] = Session.state == Session.State.INVESTIGATION and not inv.submitted
-	inv.request_final(picks)
+	inv.request_final({"why": picks["why"]})
 	_host_checks["accusation_submits_after_hold"] = await _await_state(Session.State.RESULTS, 5.0)
 	res = (get_tree().current_scene.get_node("LobbyUI").get("last_result") as Dictionary)
 	_host_checks["correct_accusation_solves"] = res.get("solved", false) == true and int(res.get("score", 0)) >= 60
@@ -434,7 +440,9 @@ func _collect_loop_reports() -> void:
 
 
 @rpc("authority", "reliable")
-func _send_loop_report() -> void:
+func _send_loop_report(window: bool = true) -> void:
+	if window:
+		_lr.merge(_p34.outside())
 	_loop_report.rpc_id(1, _lr)
 
 
@@ -988,6 +996,10 @@ func _screenshot(prefix: String, args: Dictionary) -> void:
 		await _p30.shots(prefix, _snap)
 		get_tree().quit()
 		return
+	if args.has("p34_verdict"):
+		await _p34.verdict_shots(prefix, _snap)
+		get_tree().quit()
+		return
 	# Shot 1: spawn view over the shoulder toward the island and board.
 	await _snap(prefix + "_1.png")
 	# Shot 2: walk toward the board.
@@ -1052,6 +1064,8 @@ func _screenshot(prefix: String, args: Dictionary) -> void:
 		await _p33.board_shots(prefix, _snap)
 	if args.has("p33_desks"):
 		await _p33.desks(prefix, _snap)
+	if args.has("p34_shots"):
+		await _p34.shots(prefix, _snap)
 	if args.has("p33_shots"):
 		await _p33.shots(prefix, _snap)
 	if args.has("p32_shots"):
@@ -1433,11 +1447,7 @@ func _loop_shots(prefix: String) -> void:
 	await _wait(0.4)
 	await _snap(prefix + "_station_forensic.png")
 	station.call("close")
-	station.call("open", Roles.LEAD)
-	station.call("_show_tool", "accusation")
-	await _wait(0.3)
-	await _snap(prefix + "_station_accusation.png")
-	station.call("close")
+	await _p34.window_shots(prefix, _snap)
 	# P3B minigame screens (the solo host borrows every role for the photos).
 	inv._roles[1] = Roles.ALL.duplicate()
 	inv.digs = (d._current["digs"] as Array).filter(func(g: Dictionary) -> bool: return not g.has("requires")).map(func(g: Dictionary) -> Dictionary: return inv._sanitize_dig(g))
@@ -2336,11 +2346,6 @@ func _p15_shots(prefix: String, p: Player) -> void:
 	st.call("_refresh_viewer")
 	await _wait(0.5)
 	await _snap("%s_p15_find_on_board.png" % prefix)
-	st.call("close")
-	st.call("open", Roles.LEAD)
-	st.call("_show_tool", "accusation")
-	await _wait(0.5)
-	await _snap("%s_p15_accusation.png" % prefix)
 	st.call("close")
 	await _wait(0.3)
 	var nb := scene.get_node("NotebookUI") as NotebookUI

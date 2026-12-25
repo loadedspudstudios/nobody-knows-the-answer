@@ -285,9 +285,10 @@ func host_run() -> Dictionary:
 		g["lock_ms"] = 0
 		mg.host_answer(1, id, int(g["try"]), other.call())
 	var t0 := d.time_left()
+	var began := Time.get_ticks_msec()
 	await _wait(1.0)
-	var ran := t0 - d.time_left()
-	out["p33_three_strikes_is_the_most"] = mg.strikes == 3 and is_equal_approx(d.clock_rate, 1.3) and ran > 1.2 and ran < 1.75
+	var ran := (t0 - d.time_left()) / ((Time.get_ticks_msec() - began) / 1000.0)  # per real second: a slow machine waits longer
+	out["p33_three_strikes_is_the_most"] = mg.strikes == 3 and is_equal_approx(d.clock_rate, 1.3) and ran > 1.2 and ran < 1.4
 	# a saved case comes back with the same table
 	var saved: Dictionary = JSON.parse_string(JSON.stringify(mg.host_snapshot({})))
 	before = str(g["half"])

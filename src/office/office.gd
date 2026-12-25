@@ -78,6 +78,9 @@ func _ready() -> void:
 	var gadget_ui := GadgetUI.new()  # P33-23: the TV, the oscilloscope and the face board
 	gadget_ui.name = "GadgetUI"
 	add_child(gadget_ui)
+	var answer_ui := AnswerUI.new()  # P34-01: the three papers on the Supervisor's window
+	answer_ui.name = "AnswerUI"
+	add_child(answer_ui)
 	var exam := ExamUI.new()
 	exam.name = "ExamUI"
 	add_child(exam)

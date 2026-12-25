@@ -984,8 +984,8 @@ One phase per drawer, easiest first, so every phase ends with three finished cas
 
 | ID | Task | Owner | Size |
 |---|---|---|---|
-| P34-01 | The answer goes on the Supervisor's side window: three places (WHO, HOW, WHY), papers that face in, the last one held for 3 seconds. The Accusation Form leaves the Lead's computer (Josh, 2026-12-24) | C | M |
-| P34-02 | The verdict on the Supervisor's desk: fade to black, a lamp flickers on, the three papers, his hand with a green SOLVED or a red FAILED stamp, then the team photo (Josh, 2026-12-24). Model: the hand | C | M |
+| P34-01 ✅ | The answer goes on the Supervisor's side window: three places (WHO, HOW, WHY), papers that face in, the last one held for 3 seconds. The Accusation Form leaves the Lead's computer (Josh, 2026-12-24) | C | M |
+| P34-02 ✅ | The verdict on the Supervisor's desk: fade to black, a lamp flickers on, the three papers, his hand with a green SOLVED or a red FAILED stamp, then the team photo (Josh, 2026-12-24). Model: the hand | C | M |
 | P34-03 | Case format: `theme`, `endings` with `proof`, `ways` and `first_on_board`, and the ladder in `data/case_tiers.json`. Cases without `endings` still load. `CASES_README.md`, `CLAUDE.md` and `tools/new_case.py` updated | C | M |
 | P34-04 | The proof checker in `tools/validate_cases.py`: one answer with all needed clues, two or more without any one of them, counts against the ladder, the same opening in every ending. With tests that break each rule | C | L |
 | P34-05 | Dealing a culprit: `CaseVariation` and `tools/case_variants.py` lay the ending over the case. The last culprit is half as likely. In E and F a lost case keeps its culprit. Resume and rejoin keep it too. The ending never leaves the host | C | L |
@@ -998,6 +998,18 @@ One phase per drawer, easiest first, so every phase ends with three finished cas
 | P34-12 | Culprits caught: small mugshots on the folder and in the case record, "1 of 3". The Archive keeps one report per culprit | C | M |
 | P34-13 | `tools/case_odds.py` and `tools/busy_report.py` count needed clues; autotest: no ending, proof or `ways` reaches a client; full smoke test with 4 clients | C | M |
 | P34-14 | Playtest each Easy case twice, then tune tasks and clock. Decide whether knowing the culprits makes How and Why too easy | J | M |
+**How it was built**
+
+_P34-01:_ three `AnswerSpot`s hang on the west pane next to the door of the Supervisor's office (`SupervisorRoom`). [E] opens `AnswerUI`: three cards, what the team hung on the board for that question, and one button. `Investigation.request_tape` puts one up and `request_final` takes the last one with the 3 second hold.
+- Everybody is told which papers are up (`taped`). What they say (`taped_picks`) goes to the Lead only, and the back of the paper is blank.
+- The blinds peek when a paper goes up. A crashed island computer doesn't matter here, but a fire drill does.
+- A saved case keeps what the papers say as case ids, because the tokens are made up again when it is resumed.
+
+_P34-02:_ `VerdictScene` plays on every machine from the results the host sent: black, a lamp that needs a few tries, three papers, [his hand](img/p34_bosshand.jpg) (PROP_BossHand) and [the stamp](img/p34_verdict.jpg). It takes about 8 seconds and [Space] skips it for yourself. The host gives the results that much longer.
+- Then the pages: staff photo with poses and titles, front page, who found what. [Space] on the last one says you are done.
+- When the clock runs out it goes straight to the photo.
+- Pictures: `--p34_shots` for the window and the ending, `--p34_verdict` for the stamp.
+
 
 ## Phase 35: Case Depth, Medium
 

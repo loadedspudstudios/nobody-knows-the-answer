@@ -12,7 +12,7 @@ var _results: Newspaper
 var _wardrobe: WardrobeUI
 var _records: RecordUI  # P21-02
 var _recap: RecapPage  # P27-05: page two
-var _team_page: TeamPage  # P21-01: the back of the results paper
+var _team_page: TeamPage  # P21-01, P34-02: the staff photo, before the paper
 var _turn_ms: int = 0  # when the paper turns itself over
 var _reveal: RevealSequence
 var _modal: bool = false
@@ -499,39 +499,63 @@ func _close_resume() -> void:
 		_set_modal(false)
 
 
+var _verdict: VerdictScene  # P34-02
+
+
 func _on_results(r: Dictionary) -> void:
 	last_result = r
-	Sfx.play_ui(get_tree(), "solved" if r["solved"] else "failed", -2.0)
 	_timer_end_ms = 0
 	_briefing.visible = false
 	close_folder()
+	_results.visible = false
+	_recap.visible = false
+	_team_page.print_page(r, multiplayer.get_unique_id())
 	_results.print_edition(r, get_tree().current_scene.get_node_or_null("InvestigationBoard") as InvestigationBoard)
-	_results.visible = true
-	_results.set_hint("[Space] Turn the page")
-	_results.spin_in()
+	_results.set_hint("[Space] Turn the page" if r.has("recap") else LAST_HINT)
 	if r.has("recap"):  # ghosts don't get one
 		_recap.print_page(r)
-	_team_page.print_page(r, multiplayer.get_unique_id())
-	_turn_ms = Time.get_ticks_msec() + PAGE_ONE_MS
+	if VerdictScene.can_play(r):
+		_verdict = VerdictScene.play(self, r)
+		_verdict.finished.connect(_show_photo)
+	else:  # the clock ran out: nothing on his desk to stamp
+		Sfx.play_ui(get_tree(), "solved" if r["solved"] else "failed", -2.0)
+		_show_photo()
 
 
-const PAGE_ONE_MS: int = 18000
-const PAGE_TWO_MS: int = 20000
+const PAGE_ONE_MS: int = 20000
+const PAGE_TWO_MS: int = 18000
+const LAST_HINT: String = "[Space] Back to the office"
 
 
-## P27-05: over to who found what, then P21-01: the team photo. There the mouse comes free to pick a pose; the number keys work too.
-func turn_page() -> void:
-	_turn_ms = 0
-	var next_is_recap := _results.visible and last_result.has("recap")
-	_results.visible = false
-	_recap.visible = next_is_recap
-	if next_is_recap:
-		_turn_ms = Time.get_ticks_msec() + PAGE_TWO_MS
-		Sfx.play_ui(get_tree(), "paper", -6.0)
-		return
+## P34-02: the team photo comes straight after the stamp. The mouse is free to pick a pose; the number keys work too.
+func _show_photo() -> void:
+	_verdict = null
 	_team_page.visible = true
+	_turn_ms = Time.get_ticks_msec() + PAGE_ONE_MS
 	Sfx.play_ui(get_tree(), "paper", -6.0)
 	_set_modal(true)
+
+
+## Then the front page, and P27-05: who found what.
+func turn_page() -> void:
+	_turn_ms = 0
+	if _team_page.visible:
+		_team_page.visible = false
+		_team_page.stop()
+		_set_modal(false)
+		_results.visible = true
+		_results.spin_in()
+		if last_result.has("recap"):
+			_turn_ms = Time.get_ticks_msec() + PAGE_TWO_MS
+	else:
+		_results.visible = false
+		_recap.visible = true
+	Sfx.play_ui(get_tree(), "paper", -6.0)
+
+
+## Is this the last page of the paper?
+func _at_the_end() -> bool:
+	return _recap.visible or (_results.visible and not last_result.has("recap"))
 
 
 func _on_lobby() -> void:
@@ -539,6 +563,9 @@ func _on_lobby() -> void:
 	_results.visible = false
 	_recap.visible = false
 	_turn_ms = 0
+	if is_instance_valid(_verdict):
+		_verdict.queue_free()
+	_verdict = null
 	_team_page.stop()
 	if _team_page.visible:
 		_team_page.visible = false
@@ -620,7 +647,7 @@ func _strikes() -> String:
 # --- per-frame + input ----------------------------------------------------------------------
 
 func _process(_delta: float) -> void:
-	if _turn_ms > 0 and Time.get_ticks_msec() > _turn_ms and (_results.visible or _recap.visible):
+	if _turn_ms > 0 and Time.get_ticks_msec() > _turn_ms and (_team_page.visible or _results.visible):
 		turn_page()
 	if _timer_end_ms > 0:
 		var left := maxi(0, _timer_end_ms - Time.get_ticks_msec()) / 1000
@@ -686,11 +713,13 @@ func _unhandled_input(event: InputEvent) -> void:
 					show_toast("Look at the teammate you want to swap roles with.")
 		Session.State.RESULTS:
 			if event.is_action_pressed("skip"):
-				if _results.visible or _recap.visible:
-					turn_page()
-				elif _team_page.visible:
+				if is_instance_valid(_verdict):
+					_verdict.skip()
+				elif _at_the_end():
 					d.request_continue.rpc_id(1)
-					_team_page.set_hint("Waiting for the rest of the agency…")
+					(_recap if _recap.visible else _results).call("set_hint", "Waiting for the rest of the agency…")
+				else:
+					turn_page()
 			elif _team_page.visible and event is InputEventKey and event.is_pressed():
 				var pick := (event as InputEventKey).physical_keycode - KEY_1
 				if pick >= 0 and pick < 3:

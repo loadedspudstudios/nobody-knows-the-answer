@@ -17,8 +17,6 @@ var _tool: String = ""
 var _item: Dictionary = {}
 var _search: String = ""
 var _zoom: int = 0
-var _picks: Dictionary = {}
-var _hold_btn: Button
 var _lab_label: Label
 var _dig: Dictionary = {}  # P3B: the minigame open in the viewer
 var _dig_lock_label: Label
@@ -66,7 +64,6 @@ func _ready() -> void:
 	var inv := _inv()
 	inv.paper_changed.connect(_refresh_paper)
 	inv.evidence_changed.connect(func() -> void:
-		_picks = {}
 		if _panel.visible:
 			_show_tool(_tool, _job if _job != "" else str(_dig.get("id", ""))))
 	inv.compare_result.connect(func(_e: String, _i: int, _m: bool) -> void: _refresh_viewer())
@@ -79,7 +76,6 @@ func _ready() -> void:
 				_refresh_viewer())
 	inv.digs_changed.connect(func() -> void: if _panel.visible: _show_tool(_tool, _dig.get("id", "")))
 	_watch_jobs.call_deferred()
-	inv.accusation_options_changed.connect(func() -> void: if _tool == "accusation": _refresh_viewer())
 	var leads := _leads()
 	if leads:
 		leads.changed.connect(func() -> void:
@@ -138,7 +134,6 @@ func open(r: String) -> void:
 func close() -> void:
 	if not _panel.visible:
 		return
-	_release_hold()
 	_pack_ui().close()
 	_panel.visible = false
 	_set_modal(false)
@@ -198,11 +193,8 @@ func _show_tool(tool: String, keep_dig: String = "") -> void:
 		c.queue_free()
 	if tool == "inbox" or tool == "compose":
 		UiKit.label("Leads point at something that can change the board. Request slips are questions from teammates." if tool == "inbox" else "Ask another station a question. Works without a microphone.", 19, UiKit.INK, _list)
-	elif tool == "theory" or tool == "accusation":
-		if tool == "accusation":
-			UiKit.label("Pick one answer in each row, then hold the button. Everyone sees FINAL ANSWER? while you hold.", 19, UiKit.INK, _list)
-		else:
-			_card_list()
+	elif tool == "theory":
+		_card_list()
 	else:
 		var items := _items(tool)
 		if items.is_empty():
@@ -322,7 +314,6 @@ func _clear_viewer() -> void:
 	for b: Node in _list.get_children():
 		if b is Button:
 			(b as Button).button_pressed = b.get_meta("id", "") == open_id
-	_hold_btn = null
 	_lab_label = null
 	_dig_lock_label = null
 
@@ -341,8 +332,6 @@ func _refresh_viewer() -> void:
 		"theory":
 			_view_theory()
 			return
-		"accusation":
-			_view_accusation()
 			return
 	if _job != "":
 		_view_job()
@@ -528,7 +517,7 @@ func _process(_delta: float) -> void:
 			_lab_label.text = "At the lab… %ds (the result prints automatically)" % maxi(0, (int(st["until_ms"]) - Time.get_ticks_msec()) / 1000)
 
 
-# --- Lead: theory cards + accusation ----------------------------------------------------
+# --- Lead: theory cards ----------------------------------------------------
 
 const CARDS: Array[Array] = [["theory", "Theory", "write it yourself", "text"], ["chance", "Opportunity", "who could have done it?", "mugshot"]]
 
@@ -574,7 +563,7 @@ func _view_chance() -> void:
 		var b := PickCard.make(faces, Rect2(i * 257, 0, 246, 236), str(names[i]), func() -> void:
 			_chance[0] = i
 			_refresh_viewer())
-		b.show_face(_mug_of(str(names[i])))
+		b.show_face(BoardPiece.mug_of(get_tree(), str(names[i])))
 		b.choose(_chance[0] == i)
 	var row := UiKit.hbox(_viewer, 11)
 	for i: int in Investigation.CHANCES.size():
@@ -593,18 +582,6 @@ func _view_chance() -> void:
 		_refresh_viewer(), _viewer, true)
 	out.custom_minimum_size = Vector2(246, 50)
 	out.disabled = not ready
-
-
-## The booking photo everybody was given, off the board or the floor.
-func _mug_of(who: String) -> Dictionary:
-	var board := get_tree().get_first_node_in_group("board") as InvestigationBoard
-	var seen: Array = board.items.values().map(func(it: Dictionary) -> Dictionary: return it["d"]) if board else []
-	for s: Node in get_tree().get_nodes_in_group("sheets"):
-		seen.append((s as Sheet).data)
-	for d: Dictionary in seen:
-		if str(d.get("kind", "")) == "mugshot" and str(d.get("title", "")).ends_with(who):
-			return d.get("mug", {})
-	return BoardPiece.random_face(who)
 
 
 func _print_card(send: Callable) -> void:
@@ -646,72 +623,6 @@ func _view_check(into: Control, wide: float) -> void:
 	_btn("Never mind", func() -> void:
 		_check_line = -2
 		_refresh_viewer(), row).custom_minimum_size = Vector2(150, 52)
-
-
-func _view_accusation() -> void:
-	var inv := _inv()
-	var top := UiKit.hbox(_viewer, 20)
-	UiKit.label("ACCUSATION FORM", 24, UiKit.INK, top)
-	if inv.submitted:
-		UiKit.label("The accusation has been filed. No take-backs.", 20, UiKit.INK, _viewer)
-		return
-	if inv.accusation_options.is_empty():
-		UiKit.label("Only the Lead Investigator can file the accusation.", 18, UiKit.INK, _viewer)
-		return
-	UiKit.label("One shot. Who, How AND Why must all be right.", 20, Color(0.6, 0.2, 0.2), top)
-	var board := get_tree().get_first_node_in_group("board") as InvestigationBoard
-	for field: String in ["who", "how", "why"]:
-		var head := UiKit.hbox(_viewer, 14)
-		UiKit.label({"who": "WHO did it?", "how": "HOW?", "why": "WHY?"}[field], 20, UiKit.INK, head)
-		# P15-03: what the team pinned in this slot, as a reminder only (no pre-pick, no hint).
-		if board:
-			var pinned := board.slot_contents(field)
-			var memo := "Your board's %s slot: %s" % [field.to_upper(), "; ".join(pinned).left(150) if not pinned.is_empty() else "(empty)"]
-			var ml := UiKit.label(memo, 17, Color(0.4, 0.4, 0.45), head)
-			ml.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			ml.custom_minimum_size = Vector2(600, 0)
-		var row := UiKit.hbox(_viewer, 8)
-		var group := ButtonGroup.new()
-		if (inv.accusation_options[field] as Array).size() < 3:  # P32-02
-			row.add_child(_struck_note())
-		for pair: Array in inv.accusation_options[field]:
-			var b := Button.new()
-			b.text = pair[1]
-			b.toggle_mode = true
-			b.button_group = group
-			b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			b.custom_minimum_size = Vector2(248, 56)
-			b.tooltip_text = pair[1]
-			b.button_pressed = _picks.get(field, "") == pair[0]
-			b.pressed.connect(func() -> void:
-				_picks[field] = pair[0]
-				_update_hold())
-			row.add_child(b)
-	_hold_btn = Button.new()
-	_hold_btn.text = "HOLD to file the accusation (3 s)"
-	_hold_btn.custom_minimum_size = Vector2(420, 52)
-	_hold_btn.button_down.connect(func() -> void: inv.request_final.rpc_id(1, _picks))
-	_hold_btn.button_up.connect(_release_hold)
-	_viewer.add_child(_hold_btn)
-	_update_hold()
-
-
-func _struck_note() -> Label:
-	var l := UiKit.label("The Supervisor crossed one off.", 17, Color(0.4, 0.4, 0.45))
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.custom_minimum_size = Vector2(248, 56)
-	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	return l
-
-
-func _update_hold() -> void:
-	if _hold_btn:
-		_hold_btn.disabled = _picks.size() < 3
-
-
-func _release_hold() -> void:
-	if _tool == "accusation" and not _inv().submitted:
-		_inv().request_final_cancel.rpc_id(1)
 
 
 # --- P3B: data-gathering minigames ---------------------------------------------------------

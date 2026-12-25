@@ -85,7 +85,6 @@ func shots(prefix: String, snap: Callable) -> void:
 	var d := _d()
 	var inv := _inv()
 	var ui := _scene().get_node("LobbyUI")
-	var station := _scene().get_node("StationUI")
 	ui.call("_close_resume")
 	Player.find(get_tree(), 1).request_release.rpc_id(1, Vector3(0, 0, -1), false)
 	d.unlock_all = true
@@ -108,11 +107,10 @@ func shots(prefix: String, snap: Callable) -> void:
 		d.request_propose(id)
 		await _until(Session.State.INVESTIGATION)
 		await _wait(0.6)
-		station.call("open", Roles.LEAD)
-		station.call("_show_tool", "accusation", "")
+		(_scene().get_node("AnswerUI") as AnswerUI).open("how")
 		await _wait(0.5)
 		await snap.call("%s_form_%s.png" % [prefix, id])
-		(station.get("_panel") as RetroScreen).closed.emit()
+		(_scene().get_node("AnswerUI") as AnswerUI).close()
 		var got := {}
 		d.results_shown.connect(func(r: Dictionary) -> void: got.merge(r), CONNECT_ONE_SHOT)
 		var sol: Dictionary = inv._case["solution"]
@@ -124,6 +122,7 @@ func shots(prefix: String, snap: Callable) -> void:
 					picks[field] = token
 		inv._submit(1, picks)
 		await _until(Session.State.RESULTS)
+		ui.call("turn_page")
 		await _wait(1.6)
 		await snap.call("%s_front_%s.png" % [prefix, id])
 		var sent := JSON.stringify(got)

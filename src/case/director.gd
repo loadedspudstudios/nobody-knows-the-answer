@@ -909,7 +909,7 @@ func _finish_case(solved: bool, reason: String, correct: Dictionary, chosen: Dic
 			result["right"] = right
 	Session.request_state(Session.State.RESULTS)
 	_continues = {}
-	_deadline_ms = Time.get_ticks_msec() + int(_t["results"] * 1000)
+	_deadline_ms = Time.get_ticks_msec() + int((_t["results"] + (0.0 if chosen.is_empty() or float(_t["results"]) < 10.0 else VerdictScene.SECONDS)) * 1000)
 	var with_recap := result.merged({"recap": _investigation().recap()})  # P27-05
 	for p: int in [1] + Array(multiplayer.get_peers()):
 		_c_results.rpc_id(p, result if is_ghost(p) or sealed != "" else with_recap)

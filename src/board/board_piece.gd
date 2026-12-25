@@ -718,3 +718,15 @@ func _face(c: Vector2) -> void:
 		"visor":
 			draw_line(c + Vector2(-78, -46), c + Vector2(78, -46), Palette.COLORS["mint"], 26.0)
 			part.call(_oval(c + Vector2(0, -36), 100, 14), Palette.COLORS["plant"])
+
+
+## The booking photo everybody was given, off the board or the floor.
+static func mug_of(tree: SceneTree, who: String) -> Dictionary:
+	var board := tree.get_first_node_in_group("board") as InvestigationBoard
+	var seen: Array = board.items.values().map(func(it: Dictionary) -> Dictionary: return it["d"]) if board else []
+	for s: Node in tree.get_nodes_in_group("sheets"):
+		seen.append((s as Sheet).data)
+	for d: Dictionary in seen:
+		if str(d.get("kind", "")) == "mugshot" and str(d.get("title", "")).ends_with(who):
+			return d.get("mug", {})
+	return random_face(who)

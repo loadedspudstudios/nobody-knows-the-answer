@@ -143,7 +143,7 @@ Four roles in the slice. Each role owns one workstation with exactly three tools
 
 | Role | Station | Tool 1 | Tool 2 | Tool 3 |
 |---|---|---|---|---|
-| Lead Investigator | Case island | Suspect Files (statements and alibis) | Theory Cards (write, set status) | Accusation Form |
+| Lead Investigator | Case island | Suspect Files (statements and alibis) | Theory Cards (write, set status) | The answer on the Supervisor's window (P34-01, not on the computer) |
 | Forensics Specialist | Lab bench | Print Compare (match a lifted print to 3 suspect print cards) | Evidence Exam (inspect item photos for details) | Lab Request (send a sample, result prints in 45s) |
 | Intelligence Analyst | Computer | Phone and Email Logs | Bank and Purchase Records | Camera and Keycard Logs |
 | Field Investigator | Field desk | Witness Statements | Scene Photos | Location Map |
@@ -226,13 +226,13 @@ The board persists for the whole case and is saved as a snapshot at the end. On 
 
 ## 11. Accusation and scoring
 
-The Lead Investigator submits at the island (tool 3). The form has three fields, each with 3 choices from the case data:
+The Lead Investigator tapes the answer to the side window of the Supervisor's office (P34-01), one paper per question, facing in. Each has 3 choices from the case data:
 
 - **Who** did it (3 suspects)
 - **How** (3 methods)
 - **Why** (3 motives)
 
-The game shuffles the order of the choices in each field every session (case data always lists the correct method first, so display order must never come from the file). Before submitting, the Lead must hold E for 3 seconds while the other players see a "FINAL ANSWER?" banner and can shout objections. **One submission per case.**
+The game shuffles the order of the choices in each field every session (case data always lists the correct method first, so display order must never come from the file). The first two papers can be changed. The third hands everything in: the Lead must hold it for 3 seconds while the other players see a "FINAL ANSWER?" banner and can shout objections. **One submission per case.**
 
 | Result | Condition |
 |---|---|
@@ -269,8 +269,8 @@ A distraction director fires one individual distraction roughly every 90 seconds
 
 ## 13. Results and return
 
-1. Accusation or timeout: a newspaper headline spins onto the screen (win: "INTERNS CRACK CASE", fail: "INTERNS BAFFLED, AGAIN").
-2. Results paper, three pages: correct solution, what you picked and the score; who found and pinned each half of the 3 key links, and what wasn't true (P27-05); the team photo and titles.
+1. After an accusation (P34-02): fade to black, a lamp flickers on over the Supervisor's desk, and his hand stamps the three papers SOLVED (green) or FAILED (red). Then the team photo with the titles. After a timeout it goes straight to the photo. The newspaper comes next (win: "INTERNS CRACK CASE", fail: "INTERNS BAFFLED, AGAIN").
+2. The paper, two pages: correct solution, what you picked and the score; then who found and pinned each half of the 3 key links, and what wasn't true (P27-05).
 3. After 10 seconds (or when everyone presses Continue), the overlay fades and players are back in the office, still standing where they were.
 4. The case folder flies onto the **Case Wall** as a frame: case number, title, SOLVED or FAILED stamp, team names, score, and the board thumbnail.
 5. The board clears with a comedic animation (the janitor sweeps it, or everything falls off). Players can propose the next case right away.
