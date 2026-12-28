@@ -7,8 +7,8 @@ extends SideRoom
 ##   x 0.9 to 2.2          paper-plane runway along the door wall
 ##   the middle            the chair-racing track with the lounge inside it
 ##   x 8.3 to 10           paper basketball lane, then the dartboard on the far wall
-##   +Z wall               whiteboard, coffee bar, vending machine, photocopier, water cooler
-##   -Z wall               the 3 filing cabinets, then the wardrobe mirror and the coat rack
+##   +Z wall               whiteboard, coffee bar, wardrobe mirror and coat rack, vending machine, photocopier, water cooler
+##   -Z wall               the 3 filing cabinets
 
 const ROOM_DEPTH: float = 10.0
 const Z_LOW: float = -11.7
@@ -28,7 +28,13 @@ const TRACK_C: Vector2 = Vector2(5.2, -5.2)
 const TRACK_HALF: float = 2.2
 const TRACK_IN: float = 1.6
 const TRACK_OUT: float = 2.9
-const WARDROBE_X: float = 7.2
+## The +Z wall, from the door outwards. The whiteboard is 2.9 m wide and hangs too low for the coffee bar to go under it.
+const BOARD_X: float = 1.65
+const COFFEE_X: float = 4.2
+const WARDROBE_X: float = 5.7
+const SNACKS_X: float = 7.5
+const COPIER_X: float = 8.55
+const COOLER_X: float = 9.35
 const RUNWAY_Z: float = -0.9
 const TAPE_Y: float = 0.006
 
@@ -205,7 +211,7 @@ func _toy_model(model: String, drop: float) -> Node3D:
 func _build_service_wall() -> void:
 	# The high scores whiteboard: 7 activities and tonight's explorers, in 2 rows of 4.
 	scoreboard = Toon.model("PROP_ScoreBoard", 0.008)
-	scoreboard.position = Vector3(2.0, 0.92, Z_HIGH - 0.055)
+	scoreboard.position = Vector3(BOARD_X, 0.92, Z_HIGH - 0.055)
 	scoreboard.rotation.y = PI
 	dressing.add_child(scoreboard)
 	var ids: Array = BreakGames.GAMES.keys() + ["tonight"]
@@ -222,21 +228,21 @@ func _build_service_wall() -> void:
 		l.position = Vector3(-1.36 + (i % 4) * 0.7, 1.6 - (i / 4) * 0.74, -0.008)
 		scoreboard.add_child(l)
 		_cells[ids[i]] = l
-	_sign("HALL OF FAME (AND SHAME)", Vector3(2.0, 2.76, Z_HIGH - 0.012), PI, 64, 0.0028)
+	_sign("HALL OF FAME (AND SHAME)", Vector3(BOARD_X, 2.76, Z_HIGH - 0.012), PI, 64, 0.0028)
 
-	_station("coffee", "Bar", "PROP_CoffeeBar", Vector3(4.6, 0, Z_HIGH - 0.36), PI, Vector3(1.9, 1.0, 0.66))
-	_sign("SUPERVISOR'S ORDERS", Vector3(4.6, 1.95, Z_HIGH - 0.012), PI, 56, 0.003)
-	_station("snacks", "Machine", "PROP_VendingMachine", Vector3(6.2, 0, Z_HIGH - 0.44), PI, Vector3(1.0, 1.95, 0.76))
+	_station("coffee", "Bar", "PROP_CoffeeBar", Vector3(COFFEE_X, 0, Z_HIGH - 0.36), PI, Vector3(1.9, 1.0, 0.66))
+	_sign("SUPERVISOR'S ORDERS", Vector3(COFFEE_X, 1.95, Z_HIGH - 0.012), PI, 56, 0.003)
+	_station("snacks", "Machine", "PROP_VendingMachine", Vector3(SNACKS_X, 0, Z_HIGH - 0.44), PI, Vector3(1.0, 1.95, 0.76))
 	var snack := games.game("snacks") as SnackGame
 	var kinds: Array[Array] = [["PROP_SnackChips", "bag of crisps", Vector3(0.14, 0.2, 0.07)], ["PROP_SnackBar", "chocolate bar", Vector3(0.05, 0.03, 0.14)], ["PROP_SnackCan", "fizzy coffee", Vector3(0.07, 0.12, 0.07)]]
 	for i: int in 9:
 		var k: Array = kinds[i % 3]
 		var sh := BoxShape3D.new()
 		sh.size = k[2]
-		snack.snacks.append(_toy("Snack%d" % i, k[1], sh, [_toy_model(k[0], (k[2] as Vector3).y / 2)] as Array[Node3D], 0.15, Vector3(6.2, 0.4, 1.4), (k[2] as Vector3).y / 2 + 0.005))
+		snack.snacks.append(_toy("Snack%d" % i, k[1], sh, [_toy_model(k[0], (k[2] as Vector3).y / 2)] as Array[Node3D], 0.15, Vector3(SNACKS_X, 0.4, 1.4), (k[2] as Vector3).y / 2 + 0.005))
 
 	var copier := games.game("copier") as CopierGame
-	var pc := _station("copier", "Copier", "PROP_Photocopier", Vector3(7.5, 0, Z_HIGH - 0.38), PI, Vector3(1.0, 0.92, 0.66))
+	var pc := _station("copier", "Copier", "PROP_Photocopier", Vector3(COPIER_X, 0, Z_HIGH - 0.38), PI, Vector3(1.0, 0.92, 0.66))
 	copier.seat = _add_seat(pc, "CopierSeat", "the photocopier", Vector3.ZERO, Vector3.ZERO, 0.48, Vector3(0, 0, 0.95))
 	copier.glow = OmniLight3D.new()
 	copier.glow.light_color = Color(0.6, 1.0, 0.85)
@@ -245,14 +251,14 @@ func _build_service_wall() -> void:
 	copier.glow.position = Vector3(0, 1.0, 0.1)
 	copier.glow.visible = false
 	pc.add_child(copier.glow)
-	_sign("PLEASE DO NOT SIT ON THE COPIER\n(everybody sits on the copier)", Vector3(7.5, 1.75, Z_HIGH - 0.012), PI, 36, 0.0028)
+	_sign("PLEASE DO NOT SIT ON THE COPIER\n(everybody sits on the copier)", Vector3(COPIER_X + 0.35, 1.75, Z_HIGH - 0.012), PI, 36, 0.0028)
 
 	var cooler := Fixture.new()
 	cooler.name = "BreakCooler"
 	cooler.display_name = "the water cooler"
 	cooler.verb = "Gossip at"
 	cooler.lines = PackedStringArray(["{name} heard the Supervisor lives in the vent.", "{name} says the butler did it. There is no butler.", "{name} drinks. The cooler goes GLUG in agreement.", "{name} heard the copier has seen things."])
-	cooler.position = Vector3(8.75, 0, Z_HIGH - 0.3)
+	cooler.position = Vector3(COOLER_X, 0, Z_HIGH - 0.3)
 	cooler.rotation.y = PI
 	var col := CollisionShape3D.new()
 	var box := BoxShape3D.new()
@@ -493,17 +499,19 @@ func _build_filing() -> void:
 	_sign("45 seconds. 3 drawers. No talking to the sandwich.", Vector3(5.2, 1.8, Z_LOW + 0.012), 0.0, 40, 0.0028)
 
 
-# --- the wardrobe (P31-12) --------------------------------------------------------------------------------------
+# --- the wardrobe (P31-12, P31-13) --------------------------------------------------------------------------------------
 
-## Josh, 2026-12-22: "The Wardrobe should be in the break room." Clear of the race track and the darts line.
+## Josh, 2026-12-22: "The Wardrobe should be in the break room."
+## 2026-12-28: on the service wall, between the coffee bar and the vending machine.
 func _build_wardrobe() -> void:
 	var w := Wardrobe.new()
 	w.name = "WardrobeMirror"
-	w.position = Vector3(WARDROBE_X, 0, Z_LOW + 0.3)
+	w.position = Vector3(WARDROBE_X, 0, Z_HIGH - 0.3)
+	w.rotation.y = PI
 	_part(w, Vector3(1.0, 2.0, 0.3), Vector3(0, 1.0, 0), 0.0)
 	w.add_child(Toon.model("PROP_StandingMirror"))
 	dressing.add_child(w)
 	var rack := Toon.model("PROP_CoatRack")
-	rack.position = Vector3(WARDROBE_X + 0.95, 0, Z_LOW + 0.35)
+	rack.position = Vector3(WARDROBE_X + 0.9, 0, Z_HIGH - 0.35)
 	dressing.add_child(rack)
-	_sign("WARDROBE", Vector3(WARDROBE_X, 2.3, Z_LOW + 0.012), 0.0, 80, 0.004)
+	_sign("WARDROBE", Vector3(WARDROBE_X, 2.42, Z_HIGH - 0.012), PI, 64, 0.004)

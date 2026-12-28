@@ -248,7 +248,7 @@ func _filing(out: Dictionary) -> void:
 
 func _copier_and_snacks(out: Dictionary) -> void:
 	var g := _hub().game("copier") as CopierGame
-	_stand(Vector3(7.5, 0.05, 0.9), Vector3(7.5, 0.8, 2.0))
+	_stand(Vector3(BreakRoom.COPIER_X, 0.05, 0.9), Vector3(BreakRoom.COPIER_X, 0.8, 2.0))
 	await _wait(0.1)
 	g.host_use("Copier", _me())
 	await _wait(0.2)
@@ -362,7 +362,7 @@ func _go() -> void:
 	me.request_interact.rpc_id(1, bar.get_path())  # from across the building: ignored
 	await _wait(0.4)
 	r["too_far_for_coffee"] = _ui().question.is_empty()
-	_stand(Vector3(4.2 + Net.color_index(multiplayer.get_unique_id()) * 0.3, 0.05, 0.9), Vector3(4.6, 1.0, 2.0))
+	_stand(Vector3(BreakRoom.COFFEE_X - 0.4 + Net.color_index(multiplayer.get_unique_id()) * 0.3, 0.05, 0.9), Vector3(BreakRoom.COFFEE_X, 1.0, 2.0))
 	await _wait(0.5)
 	var asked := 0
 	for press: int in 3:  # the host can be a moment behind on where we stand; a person presses again
@@ -448,11 +448,11 @@ func shots(prefix: String, snap: Callable) -> void:
 		"filing": [{"name": "Josh", "score": 23.0}], "copier": [{"name": "Marty", "score": 31.0}]}, {"a": {"name": "Josh", "n": 5}, "b": {"name": "Dana", "n": 3}, "c": {"name": "Marty", "n": 2}})
 	await _wait(1.0)
 	for v: Array in [["door", Vector3(0.7, 0.05, 0.0), Vector3(6.0, 0.9, -4.0)], ["far", Vector3(9.4, 0.05, -11.0), Vector3(3.0, 0.9, -3.0)],
-			["service", Vector3(4.6, 0.05, -1.4), Vector3(4.6, 1.2, 2.3)], ["board", Vector3(2.0, 0.05, 0.2), Vector3(2.0, 1.7, 2.3)],
+			["service", Vector3(BreakRoom.WARDROBE_X, 0.05, -1.4), Vector3(BreakRoom.WARDROBE_X, 1.2, 2.3)], ["board", Vector3(BreakRoom.BOARD_X, 0.05, 0.2), Vector3(BreakRoom.BOARD_X, 1.7, 2.3)],
 			["hoops", Vector3(9.1, 0.05, 0.3), Vector3(9.3, 0.6, -4.0)], ["darts", Vector3(7.3, 0.05, -10.2), Vector3(10.0, 1.6, -10.0)],
 			["filing", Vector3(5.2, 0.05, -9.4), Vector3(5.2, 1.2, -11.7)], ["runway", Vector3(1.4, 0.05, -0.4), Vector3(1.3, 0.8, -8.0)],
 			["track", Vector3(2.9, 0.05, -2.0), Vector3(3.6, 0.7, -7.0)], ["lounge", Vector3(5.2, 0.05, -2.6), Vector3(5.3, 0.6, -7.0)],
-			["copier", Vector3(7.6, 0.05, 0.4), Vector3(7.5, 0.8, 2.3)]]:
+			["copier", Vector3(BreakRoom.COPIER_X + 0.1, 0.05, 0.4), Vector3(BreakRoom.COPIER_X, 0.8, 2.3)]]:
 		_stand(v[1], v[2])
 		await _wait(0.5)
 		await snap.call("%s_p18_%s.png" % [prefix, v[0]])
@@ -496,7 +496,7 @@ func shots(prefix: String, snap: Callable) -> void:
 	await snap.call("%s_p18_race.png" % prefix)
 	race.host_stop()
 	var copier := hub.game("copier") as CopierGame
-	_stand(Vector3(7.5, 0.05, 0.9), Vector3(7.5, 0.8, 2.0))
+	_stand(Vector3(BreakRoom.COPIER_X, 0.05, 0.9), Vector3(BreakRoom.COPIER_X, 0.8, 2.0))
 	await _wait(0.2)
 	for pose: int in 3:
 		copier.host_use("", _me())
@@ -509,9 +509,9 @@ func shots(prefix: String, snap: Callable) -> void:
 	for i: int in copier.copies().size():
 		var s := copier.copies()[i] as Sheet
 		s.freeze = true
-		s.global_position = room.to_global(Vector3(7.05 + i * 0.26, 1.35, 1.9))
+		s.global_position = room.to_global(Vector3(BreakRoom.COPIER_X - 0.45 + i * 0.26, 1.35, 1.9))
 		s.global_rotation = Vector3(PI / 2, room.global_rotation.y + PI, 0) + Vector3(0, PI, PI)
-	_stand(Vector3(7.3, 0.05, 1.3), Vector3(7.31, 1.35, 1.9))
+	_stand(Vector3(BreakRoom.COPIER_X - 0.2, 0.05, 1.3), Vector3(BreakRoom.COPIER_X - 0.19, 1.35, 1.9))
 	await _wait(1.5)
 	await snap.call("%s_p18_selfies.png" % prefix)
 	copier.host_stop()

@@ -790,6 +790,7 @@ Added and built 2026-12-22 at Josh's request: a female body, all the outfits for
 | P31-09 ✅ | Autotest: every piece exists for both bodies, old profiles still load, looks and intros reach everyone, junk is cleaned | C | S |
 | P31-11 ✅ | Fix from Josh's first playtest: the wardrobe broke the second time you opened it (its tabs still pointed at the first visit's buttons) and left you stuck. The autotest now visits it three times on every machine | C | S |
 | P31-12 ✅ | The wardrobe mirror and coat rack moved to the Break Room, beside the filing cabinets, at Josh's request. The Break Room is shut during a case, so clothes change between cases, as before | C | S |
+| P31-13 ✅ | The wardrobe mirror and coat rack moved to the Break Room's service wall, between the coffee bar and the vending machine (Josh, 2026-12-28). The whiteboard and coffee bar moved right; the vending machine, copier and water cooler moved left | C | S |
 | P31-10 | Playtest: which clothes poke through, which hat is too much, does the disco ball distract in a case? | J | S |
 
 Pictures: `img/p31_office.jpg`, `img/p31_bodies_and_skins.jpg`, `img/p31_hats.jpg`, `img/p31_wardrobe.jpg`, `img/p31_comic_intros.jpg`.
