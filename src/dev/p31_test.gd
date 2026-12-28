@@ -161,7 +161,7 @@ func shots(prefix: String, snap: Callable, only: String = "") -> void:
 		var room := (get_tree().current_scene.get_node("BreakGames") as BreakGames).room
 		Player.find(get_tree(), 1).request_release.rpc_id(1, Vector3.FORWARD, false)
 		room.door.host_set_open(true)
-		for v: Array in [["wardrobe", Vector3(6.6, 0.05, -9.4), -0.25], ["wardrobe_wide", Vector3(8.6, 0.05, -5.6), 0.5]]:
+		for v: Array in [["wardrobe_wall", Vector3(3.4, 0.05, -2.6), PI - 0.42], ["wardrobe_wall_left", Vector3(8.0, 0.05, -2.2), PI], ["wardrobe", Vector3(BreakRoom.WARDROBE_X, 0.05, 0.3), PI]]:
 			var p := Player.find(get_tree(), 1)
 			p.global_position = room.to_global(v[1])
 			p.set("_yaw", room.global_rotation.y + v[2])
